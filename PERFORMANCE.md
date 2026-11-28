@@ -27,9 +27,15 @@ Each cell reads start-up + work = total, in seconds.
 Every converted run printed exactly what the native build printed: each case's output was compared by SHA-256 before
 any run was timed.
 
-There is no Native AOT column yet. A Native AOT publish of `checkdemo` for win-x64 on this machine did not finish in
-2.5 hours: the AOT compiler was still working, at a 13 GB peak, when it was stopped. It did not run out of memory.
-<!-- The publish: dotnet publish checkdemo.csproj -c Release -r win-x64 -p:PublishAot=true
+Native AOT measurements are a work in progress and are not reported yet. Publishing a program this large with Native
+AOT currently takes hours and a lot of memory; go2cs's
+[known issues](https://go2cs.net/KnownIssues.html#a-native-aot-publish-of-a-program-that-references-the-packages-is-slow-and-large)
+page explains why.
+<!-- 2026-11-28 (owner): AOT runs stopped as impractical (a full-trim publish took 7.2 h); the page reports none.
+     Earlier wording: "There is no Native AOT column yet. A Native AOT publish of `checkdemo` for win-x64 on this
+     machine did not finish in 2.5 hours: the AOT compiler was still working, at a 13 GB peak, when it was stopped. It
+     did not run out of memory."
+     The publish: dotnet publish checkdemo.csproj -c Release -r win-x64 -p:PublishAot=true
      -p:GoStdLibVersion=1.26.11.1; SDK 10.0.400, ILC 10.0.11; started 02:55, stopped at 05:30 local (9,295 s), ilc.exe
      at about 2.6 CPU-hours. One attempt, as ruled; not retried. -->
 
