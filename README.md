@@ -40,8 +40,8 @@ How it was measured:
 - **No hand edits:** none of the converted C# is edited by hand.
 
 TypeScript's own Go tests, converted to C# and run against native `go test`, are tracked in [TESTS.md](TESTS.md): the
-unit tests of four compiler packages match native on linux/amd64 at go2cs master, with fixes newer than 1.26.11.1.
-Windows and macOS have not been run.
+unit tests of four compiler packages match native on linux/amd64 and windows/amd64 at go2cs master, with fixes newer
+than 1.26.11.1. macOS has not been run.
 
 ## What is not covered
 
