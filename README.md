@@ -1,6 +1,6 @@
 # typescript-go-cs
 
-[![converted by go2cs][go2cs-badge]](https://go2cs.net)
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net)
 
 TypeScript's native Go port (the `tsc` module of [microsoft/TypeScript](https://github.com/microsoft/TypeScript))
 converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs) and run against the native Go build's own outputs.
@@ -8,7 +8,8 @@ It is pinned to the last TypeScript commit before TypeScript moved to Go 1.27, a
 
 > [!IMPORTANT]
 > **This is a work in progress, and a proof of what go2cs can do, i.e., produce operational .NET code transpiled from Go
-> source. The code in this repository is _not_ intended to replace the official TypeScript compiler.** To compile
+> source, here a large real-world Go program: TypeScript's own compiler, type checker and emitter. The code in this
+> repository is _not_ intended to replace the official TypeScript compiler.** To compile
 > TypeScript, use the official [TypeScript](https://www.typescriptlang.org/) toolchain. This repository is not
 > affiliated with or endorsed by Microsoft or the TypeScript team. TypeScript is a trademark of Microsoft; its name is
 > used here only to say what was converted.
@@ -43,7 +44,16 @@ TypeScript's own Go tests, converted to C# and run against native `go test`, are
 unit tests of four compiler packages match native on linux/amd64 and windows/amd64 at go2cs master, with fixes newer
 than 1.26.11.1. macOS has not been run.
 
-## What is not covered
+Performance parity is not a _current_ goal of go2cs, nor of this proof (see the
+[FAQ](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). go2cs brings Go code to .NET with behavioral
+parity first, while keeping the converted code close to the Go it came from; performance passes come later. Expect
+the converted TypeScript code to run slower in .NET than the native Go build. Measured times, and where the time goes,
+are in [PERFORMANCE.md](PERFORMANCE.md).
+
+The demo projects turn on server garbage collection with dynamic adaptation off. That makes type-check faster and uses
+more memory; go2cs's [tuning guide](https://go2cs.net/Tuning.html) explains the setting.
+
+### What is not covered
 
 - the language service and its LSP server
 - `cmd/tsc`, the command-line compiler
@@ -51,15 +61,6 @@ than 1.26.11.1. macOS has not been run.
 - the five packages go2cs refuses to convert today: `internal/ls`, `internal/ls/lsconv`, `internal/ls/autoimport`,
   `internal/project` and `internal/fourslash`. Each one uses a generic constraint that go2cs cannot yet express in C#,
   and none of them is on the parse, type-check or emit path measured above.
-
-Performance parity is not a goal of go2cs, nor of this proof (see the
-[FAQ](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). go2cs strives to bring Go code to .NET with visual
-and behavioral parity first; performance optimizations are currently secondary. Expect the converted TypeScript code to
-run slower in .NET than the native Go build. Measured times, and where the time goes, are in
-[PERFORMANCE.md](PERFORMANCE.md).
-
-The demo projects turn on server garbage collection with dynamic adaptation off. That makes type-check faster and uses
-more memory; go2cs's [tuning guide](https://go2cs.net/Tuning.html) explains the setting.
 
 ## What is here
 
@@ -97,5 +98,3 @@ project directories). [PROOF.md](PROOF.md) shows how to run each comparison.
   ([LICENSE](LICENSE)) and [NOTICE.txt](NOTICE.txt) verbatim, each third-party Go module's license at its root under
   `pkg/`, and [MODIFICATIONS.md](MODIFICATIONS.md), the record of every change made to the source.
 - go2cs, the converter, is licensed separately; see its repository.
-
-[go2cs-badge]: https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg
