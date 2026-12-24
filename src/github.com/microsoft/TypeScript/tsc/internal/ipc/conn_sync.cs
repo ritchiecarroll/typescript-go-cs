@@ -9,12 +9,10 @@ using sync = sync_package;
 using time = time_package;
 using json = go.github.com.microsoft.TypeScript.tsc.@internal.json_package;
 using jsonrpc = go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package;
-using MethodImplAttribute = global::System.Runtime.CompilerServices.MethodImplAttribute;
-using MethodImplOptions = global::System.Runtime.CompilerServices.MethodImplOptions;
+using System.Runtime.CompilerServices;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
 using runtime;
-using static ipc_package;
 
 partial class ipc_package {
 
@@ -34,9 +32,7 @@ public static ж<SyncConn> NewSyncConn(io.ReadWriteCloser rwc, Protocol protocol
     ));
 }
 
-} partial class ipcᴛSyncConn {
-
-public static void SetCollectTiming(this ref SyncConn c, bool enabled) {
+internal static void SetCollectTiming⁔(/*this*/ ref SyncConn c, bool enabled) {
     if (enabled) {
         c.timing = newTimingCollector();
     } else {
@@ -44,7 +40,7 @@ public static void SetCollectTiming(this ref SyncConn c, bool enabled) {
     }
 }
 
-public static error Run(this ж<SyncConn> Ꮡc, context.Context ctx) {
+internal static error Run⁔(/*this*/ ж<SyncConn> Ꮡc, context.Context ctx) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     for (;;) {
@@ -75,147 +71,132 @@ public static error Run(this ж<SyncConn> Ꮡc, context.Context ctx) {
     }
 }
 
-internal static error /*retErr*/ handleRequest(this ж<SyncConn> Ꮡc, context.Context ctx, ж<Message> Ꮡmsg) {
-    error retErr = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var msg = ref Ꮡmsg.DerefOrNull();
+internal static error /*retErr*/ handleRequest⁔(/*this*/ ж<SyncConn> Ꮡc, context.Context ctx, ж<Message> Ꮡmsg) { error retErr = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var msg = ref Ꮡmsg.DerefOrNull();
 
-        var exprᴛ1 = msg.Method;
-        switch (ᐧ) {
-        case {} when exprᴛ1 == ((@string)MethodGetServerTiming): {
-            c.mu.Lock();
-            var writeErrΔ2 = c.protocol.WriteResponse(msg.ID, serverTimingSnapshot(c.timing));
-            c.mu.Unlock();
-            if (writeErrΔ2 != nil) {
-                retErr = fmt.Errorf("ipc: failed to write server timing response: %w"u8, writeErrΔ2); goto ᒐdone;
-            }
-            retErr = default; goto ᒐdone;
-        }
-        case {} when exprᴛ1 == ((@string)MethodResetServerTiming): {
-            if (c.timing != nil) {
-                c.timing.reset();
-            }
-            c.mu.Lock();
-            var writeErrΔ3 = c.protocol.WriteResponse(msg.ID, default);
-            c.mu.Unlock();
-            if (writeErrΔ3 != nil) {
-                retErr = fmt.Errorf("ipc: failed to write reset server timing response: %w"u8, writeErrΔ3); goto ᒐdone;
-            }
-            retErr = default; goto ᒐdone;
-        }}
-
-        any result = default;
-        ref var err = ref heap<error>(out var Ꮡerr);
-
-        var start = new time.Time();
-        if (c.timing != nil) {
-            start = time.Now();
-        }
-
-        defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-            var r = recover(); if (r != nil) {
-                @string stack = (@string)debug.Stack();
-                Ꮡerr.ValueSlot = fmt.Errorf("panic: %v\n%s"u8, r, stack);
-
-                Ꮡc.Value.mu.Lock();
-                var writeErrΔ4 = Ꮡc.Value.protocol.WriteError(Ꮡmsg.Value.ID, Ꮡ(new jsonrpc.ResponseError(
-                    Code: jsonrpc.CodeInternalError,
-                    Message: Ꮡerr.ValueSlot.Error()
-                )));
-                Ꮡc.Value.mu.Unlock();
-
-                if (writeErrΔ4 != nil) {
-                    retErr = fmt.Errorf("ipc: failed to write panic error response: %w (original panic: %v)"u8, writeErrΔ4, r);
-                }
-            }
-        }, ref ᒐ);
-
-        (result, err) = c.handler.HandleRequest(ctx, msg.Method, msg.Params);
-
-        if (c.timing != nil) {
-            c.timing.record(msg.Method, time.Since(start));
-        }
-
+    var exprᴛ1 = msg.Method;
+    switch (ᐧ) {
+    case {} when exprᴛ1 == ((@string)MethodGetServerTiming): {
         c.mu.Lock();
-        defer(Ꮡc.Ꮡmu.Unlock, ref ᒐ);
-
-        error writeErr = default;
-        if (err != nil) {
-            writeErr = c.protocol.WriteError(msg.ID, Ꮡ(new jsonrpc.ResponseError(
-                Code: jsonrpc.CodeInternalError,
-                Message: err.Error()
-            )));
-        } else {
-            writeErr = c.protocol.WriteResponse(msg.ID, result);
+        var evalᴛ1 = serverTimingSnapshot(c.timing);
+        var writeErrΔ2 = c.protocol.WriteResponse(msg.ID, evalᴛ1);
+        c.mu.Unlock();
+        if (writeErrΔ2 != nil) {
+            retErr = fmt.Errorf("ipc: failed to write server timing response: %w"u8, writeErrΔ2); goto ᒐdone;
         }
-
-        if (writeErr != nil) {
-            retErr = fmt.Errorf("ipc: failed to write response: %w"u8, writeErr); goto ᒐdone;
-        }
-        retErr = default;
+        retErr = default; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return retErr;
-}
+    case {} when exprᴛ1 == ((@string)MethodResetServerTiming): {
+        if (c.timing != nil) {
+            c.timing.reset();
+        }
+        c.mu.Lock();
+        var writeErrΔ3 = c.protocol.WriteResponse(msg.ID, default);
+        c.mu.Unlock();
+        if (writeErrΔ3 != nil) {
+            retErr = fmt.Errorf("ipc: failed to write reset server timing response: %w"u8, writeErrΔ3); goto ᒐdone;
+        }
+        retErr = default; goto ᒐdone;
+    }}
 
-internal static void handleNotification(this ref SyncConn c, context.Context ctx, ж<Message> Ꮡmsg) {
+    any result = default;
+    ref var err = ref heap<error>(out var Ꮡerr);
+
+    var start = new time.Time();
+    if (c.timing != nil) {
+        start = time.Now();
+    }
+
+    defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*SyncConn).handleRequest.func1")] () => {
+        var r = recover(); if (r != nil) {
+            @string stack = (@string)debug.Stack();
+            Ꮡerr.ValueSlot = fmt.Errorf("panic: %v\n%s"u8, r, stack);
+
+            Ꮡc.Value.mu.Lock();
+            var evalᴛ2 = Ꮡerr.ValueSlot.Error();
+            var writeErrΔ4 = Ꮡc.Value.protocol.WriteError(Ꮡmsg.Value.ID, Ꮡ(new jsonrpc.ResponseError(
+                Code: jsonrpc.CodeInternalError,
+                Message: evalᴛ2
+            )));
+            Ꮡc.Value.mu.Unlock();
+
+            if (writeErrΔ4 != nil) {
+                retErr = fmt.Errorf("ipc: failed to write panic error response: %w (original panic: %v)"u8, writeErrΔ4, r);
+            }
+        }
+    }, ref ᒐ);
+
+    (result, err) = c.handler.HandleRequest(ctx, msg.Method, msg.Params);
+
+    if (c.timing != nil) {
+        var evalᴛ3 = time.Since(start);
+        c.timing.record(msg.Method, evalᴛ3);
+    }
+
+    c.mu.Lock();
+    defer(Ꮡc.Ꮡmu.Unlock, ref ᒐ);
+
+    error writeErr = default;
+    if (err != nil) {
+        var evalᴛ4 = err.Error();
+        writeErr = c.protocol.WriteError(msg.ID, Ꮡ(new jsonrpc.ResponseError(
+            Code: jsonrpc.CodeInternalError,
+            Message: evalᴛ4
+        )));
+    } else {
+        writeErr = c.protocol.WriteResponse(msg.ID, result);
+    }
+
+    if (writeErr != nil) {
+        retErr = fmt.Errorf("ipc: failed to write response: %w"u8, writeErr); goto ᒐdone;
+    }
+    retErr = default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return retErr; }
+
+internal static partial void handleNotification⁔(/*this*/ ref SyncConn c, context.Context ctx, ж<Message> Ꮡmsg) {
     ref var msg = ref Ꮡmsg.DerefOrNull();
 
     _ = c.handler.HandleNotification(ctx, msg.Method, msg.Params);
 }
 
-public static (jsontext.Value, error) Call(this ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static (jsontext.Value, error) Call⁔(/*this*/ ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        c.mu.Lock();
-        ᒐd1 = true;
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        var id = jsonrpc.NewIDString(method);
+    var id = jsonrpc.NewIDString(method);
 
-        var errΔ1 = c.protocol.WriteRequest(id, method, @params); if (errΔ1 != nil) {
-            return (default, errΔ1);
-        }
-
-        if (ctx.Err() != nil) {
-            return (default, ctx.Err());
-        }
-
-        var (msg, err) = c.protocol.ReadMessage();
-        if (err != nil) {
-            return (default, err);
-        }
-
-        if (msg.IsResponse() && msg.ID != nil && msg.ID.String() == method) {
-            if (msg.Error != nil) {
-                return (default, fmt.Errorf("ipc: remote error [%d]: %s"u8, msg.Error.Code, msg.Error.Message));
-            }
-            return (msg.Result, default);
-        }
-
-        return (default, fmt.Errorf("ipc: unexpected message while waiting for %q response"u8, method));
+    var errΔ1 = c.protocol.WriteRequest(id, method, @params); if (errΔ1 != nil) {
+        return (default, errΔ1);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
 
-public static error Notify(this ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-
-        c.mu.Lock();
-        ᒐd1 = true;
-        return c.protocol.WriteNotification(method, @params);
+    if (ctx.Err() != nil) {
+        return (default, ctx.Err());
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
 
-} // end ipcᴛSyncConn
+    var (msg, err) = c.protocol.ReadMessage();
+    if (err != nil) {
+        return (default, err);
+    }
+
+    if (msg.IsResponse() && msg.ID != nil && msg.ID.String() == method) {
+        if (msg.Error != nil) {
+            return (default, fmt.Errorf("ipc: remote error [%d]: %s"u8, msg.Error.Code, msg.Error.Message));
+        }
+        return (msg.Result, default);
+    }
+
+    return (default, fmt.Errorf("ipc: unexpected message while waiting for %q response"u8, method));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
+
+internal static error Notify⁔(/*this*/ ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
+    return c.protocol.WriteNotification(method, @params);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
+
+} // end ipc_package

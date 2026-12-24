@@ -216,10 +216,10 @@ internal static u128 /*acc*/ hashAny128(str s) {
         acc.Lo = ((u64)l) * (uint64)prime64_1;
         acc.Hi = ~(((u64)l) * (uint64)prime64_2);
 
-        var accs = new u64[]{
+        var accs = array<u64>([
             prime32_3, prime64_1, prime64_2, prime64_3,
             prime64_4, prime32_2, prime64_5, prime32_1
-        }.array();
+        ]);
 
         if (hasAVX512 && l >= avx512Switch) {
             accumAVX512(ref accs, p, key, (u64)l);

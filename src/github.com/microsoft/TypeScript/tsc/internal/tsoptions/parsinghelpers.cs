@@ -12,7 +12,6 @@ using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static tsoptions_package;
 
 partial class tsoptions_package {
 
@@ -50,9 +49,16 @@ internal static ж<collections.OrderedMap<@string, slice<@string>>> parseStringM
     {
         var (m, ok) = value._<ж<collections.OrderedMap<@string, any>>>(ᐧ); if (ok) {
             var result = collections.NewOrderedMapWithSizeHint<@string, slice<@string>>(m.Size());
-            foreach (var (k, v) in range<@string, any>(m.Entries().Invoke)) {
-                result.Set(k, ParseStringArray(v));
-            }
+            // for k, v := range m.Entries()
+            var seqᴛ1 = m.Entries();
+            var rangeᴛ1 = new golib.RangeFuncState();
+            var resultʗ1 = result;
+            seqᴛ1([GoFunc("parseStringMap-range1")] (@string k, any v) => {
+                rangeᴛ1.Enter();
+                resultʗ1.Set(k, ParseStringArray(v));
+                return rangeᴛ1.Continue();
+            });
+            rangeᴛ1.Exit();
             return result;
         }
     }
@@ -252,84 +258,68 @@ partial interface optionParser {
 }
 
 partial struct compilerOptionsParser {
-    /*embed*/ public ж<github.com.microsoft.TypeScript.tsc.@internal.core_package.CompilerOptions> CompilerOptions;
+    /*embed*/ public ж<go.github.com.microsoft.TypeScript.tsc.@internal.core_package.CompilerOptions> CompilerOptions;
 }
 
-} partial class tsoptionsᴛcompilerOptionsParser {
-
-internal static slice<ж<ast.Diagnostic>> ParseOption(this ref compilerOptionsParser o, @string key, any value) {
+internal static slice<ж<ast.Diagnostic>> ParseOption⁔(/*this*/ ref compilerOptionsParser o, @string key, any value) {
     return ParseCompilerOptions(key, value, o.CompilerOptions);
 }
 
-internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref compilerOptionsParser o) {
+internal static ж<diagnostics.Message> UnknownOptionDiagnostic⁔(/*this*/ ref compilerOptionsParser o) {
     return extraKeyDiagnostics("compilerOptions");
 }
 
-internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref compilerOptionsParser o) {
+internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic⁔(/*this*/ ref compilerOptionsParser o) {
     return extraKeyDidYouMeanDiagnostics("compilerOptions");
 }
 
-} partial class tsoptions_package {
-
 partial struct watchOptionsParser {
-    /*embed*/ public ж<github.com.microsoft.TypeScript.tsc.@internal.core_package.WatchOptions> WatchOptions;
+    /*embed*/ public ж<go.github.com.microsoft.TypeScript.tsc.@internal.core_package.WatchOptions> WatchOptions;
 }
 
-} partial class tsoptionsᴛwatchOptionsParser {
-
-internal static slice<ж<ast.Diagnostic>> ParseOption(this ref watchOptionsParser o, @string key, any value) {
+internal static slice<ж<ast.Diagnostic>> ParseOption⁔(/*this*/ ref watchOptionsParser o, @string key, any value) {
     return ParseWatchOptions(key, value, o.WatchOptions);
 }
 
-internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref watchOptionsParser o) {
+internal static ж<diagnostics.Message> UnknownOptionDiagnostic⁔(/*this*/ ref watchOptionsParser o) {
     return extraKeyDiagnostics("watchOptions");
 }
 
-internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref watchOptionsParser o) {
+internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic⁔(/*this*/ ref watchOptionsParser o) {
     return extraKeyDidYouMeanDiagnostics("watchOptions");
 }
 
-} partial class tsoptions_package {
-
 partial struct typeAcquisitionParser {
-    /*embed*/ public ж<github.com.microsoft.TypeScript.tsc.@internal.core_package.TypeAcquisition> TypeAcquisition;
+    /*embed*/ public ж<go.github.com.microsoft.TypeScript.tsc.@internal.core_package.TypeAcquisition> TypeAcquisition;
 }
 
-} partial class tsoptionsᴛtypeAcquisitionParser {
-
-internal static slice<ж<ast.Diagnostic>> ParseOption(this ref typeAcquisitionParser o, @string key, any value) {
+internal static slice<ж<ast.Diagnostic>> ParseOption⁔(/*this*/ ref typeAcquisitionParser o, @string key, any value) {
     return ParseTypeAcquisition(key, value, o.TypeAcquisition);
 }
 
-internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref typeAcquisitionParser o) {
+internal static ж<diagnostics.Message> UnknownOptionDiagnostic⁔(/*this*/ ref typeAcquisitionParser o) {
     return extraKeyDiagnostics("typeAcquisition");
 }
 
-internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref typeAcquisitionParser o) {
+internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic⁔(/*this*/ ref typeAcquisitionParser o) {
     return extraKeyDidYouMeanDiagnostics("typeAcquisition");
 }
 
-} partial class tsoptions_package {
-
 partial struct buildOptionsParser {
-    /*embed*/ public ж<github.com.microsoft.TypeScript.tsc.@internal.core_package.BuildOptions> BuildOptions;
+    /*embed*/ public ж<go.github.com.microsoft.TypeScript.tsc.@internal.core_package.BuildOptions> BuildOptions;
 }
 
-} partial class tsoptionsᴛbuildOptionsParser {
-
-internal static slice<ж<ast.Diagnostic>> ParseOption(this ref buildOptionsParser o, @string key, any value) {
+internal static slice<ж<ast.Diagnostic>> ParseOption⁔(/*this*/ ref buildOptionsParser o, @string key, any value) {
     return ParseBuildOptions(key, value, o.BuildOptions);
 }
 
-internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref buildOptionsParser o) {
+internal static ж<diagnostics.Message> UnknownOptionDiagnostic⁔(/*this*/ ref buildOptionsParser o) {
     return extraKeyDiagnostics("buildOptions");
 }
 
-internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref buildOptionsParser o) {
+internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic⁔(/*this*/ ref buildOptionsParser o) {
     return extraKeyDidYouMeanDiagnostics("buildOptions");
 }
-
-} partial class tsoptions_package {
 
 public static slice<ж<ast.Diagnostic>> ParseCompilerOptions(@string key, any value, ж<core.CompilerOptions> allOptions) {
     if (value == nil) {
@@ -893,7 +883,7 @@ internal static T floatOrInt32ToFlag<T>(any value)
     var (v, ok) = value._<T>(ᐧ); if (ok) {
         return v;
     }
-    return ConvertToType<T>(value._<float64>());
+    return builtin.ConvertToType<T>(value._<float64>());
 }
 
 public static slice<ж<ast.Diagnostic>> ParseWatchOptions(@string key, any value, ж<core.WatchOptions> ᏑallOptions) {
@@ -1026,11 +1016,17 @@ internal static ж<core.CompilerOptions> mergeCompilerOptions(ж<core.CompilerOp
                     var (compilerOptionsRaw, exists) = rawMap.Get(compilerOptionsˢ); if (exists) {
                         {
                             var (compilerOptionsMap, okΔ1) = compilerOptionsRaw._<ж<collections.OrderedMap<@string, any>>>(ᐧ); if (okΔ1) {
-                                foreach (var (key, value) in range<@string, any>(compilerOptionsMap.Entries().Invoke)) {
+                                // for key, value := range compilerOptionsMap.Entries()
+                                var seqᴛ1 = compilerOptionsMap.Entries();
+                                var rangeᴛ1 = new golib.RangeFuncState();
+                                seqᴛ1([GoFunc("mergeCompilerOptions-range1")] (@string key, any value) => {
+                                    rangeᴛ1.Enter();
                                     if (value == nil) {
-                                        explicitNullFields.Add(key);
+                                        ᏑexplicitNullFields.Value.Add(key);
                                     }
-                                }
+                                    return rangeᴛ1.Continue();
+                                });
+                                rangeᴛ1.Exit();
                             }
                         }
                     }
@@ -1062,19 +1058,24 @@ internal static ж<core.CompilerOptions> mergeCompilerOptions(ж<core.CompilerOp
     return targetOptions;
 }
 
-internal static ж<collections.OrderedMap<@string, any>> convertToOptionsWithAbsolutePaths(ж<collections.OrderedMap<@string, any>> ᏑoptionsBase, CommandLineOptionNameMap optionMap, @string cwd) {
-    ref var optionsBase = ref ᏑoptionsBase.DerefOrNull();
-
-    if (ᏑoptionsBase == nil) {
+internal static ж<collections.OrderedMap<@string, any>> convertToOptionsWithAbsolutePaths(ж<collections.OrderedMap<@string, any>> optionsBase, CommandLineOptionNameMap optionMap, @string cwd) {
+    if (optionsBase == nil) {
         return default;
     }
-    foreach (var (o, v) in range<@string, any>(ᏑoptionsBase.Entries().Invoke)) {
-        var (result, ok) = ConvertOptionToAbsolutePath(o, v, optionMap, cwd);
+    // for o, v := range optionsBase.Entries()
+    var seqᴛ1 = optionsBase.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    var optionMapʗ1 = optionMap;
+    seqᴛ1([GoFunc("convertToOptionsWithAbsolutePaths-range1")] (@string o, any v) => {
+        rangeᴛ1.Enter();
+        var (result, ok) = ConvertOptionToAbsolutePath(o, v, optionMapʗ1, cwd);
         if (ok) {
-            optionsBase.Set(o, result);
+            optionsBase.Value.Set(o, result);
         }
-    }
-    return ᏑoptionsBase;
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    return optionsBase;
 }
 
 public static (any, bool) ConvertOptionToAbsolutePath(@string o, any v, CommandLineOptionNameMap optionMap, @string cwd) {
@@ -1086,12 +1087,12 @@ public static (any, bool) ConvertOptionToAbsolutePath(@string o, any v, CommandL
         if (option.Elements().IsFilePath) {
             {
                 var (arr, ok) = v._<slice<@string>>(ᐧ); if (ok) {
-                    return (core.Map(arr, @string (@string item) => tspath.GetNormalizedAbsolutePath(item, cwd)), true);
+                    return (core.Map(arr, [GoFunc("ConvertOptionToAbsolutePath.func1")] @string (@string item) => tspath.GetNormalizedAbsolutePath(item, cwd)), true);
                 }
             }
             {
                 var (arr, ok) = v._<slice<any>>(ᐧ); if (ok) {
-                    return (core.Map(arr, any (any item) => {
+                    return (core.Map(arr, [GoFunc("ConvertOptionToAbsolutePath.func2")] any (any item) => {
                         var (s, isStr) = item._<@string>(ᐧ); if (isStr) {
                             return tspath.GetNormalizedAbsolutePath(s, cwd);
                         }

@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using strings = strings_package;
-using static core_package;
 
 partial class core_package {
 
@@ -18,20 +17,18 @@ public static Pattern TryParsePattern(@string pattern) {
     return new Pattern();
 }
 
-} partial class coreᴛPattern {
-
-public static bool IsValid(this ref Pattern p) {
+internal static bool IsValid⁔(/*this*/ ref Pattern p) {
     return p.StarIndex == -1 || p.StarIndex < len(p.Text);
 }
 
-public static bool Matches(this ref Pattern p, @string candidate) {
+internal static bool Matches⁔(/*this*/ ref Pattern p, @string candidate) {
     if (p.StarIndex == -1) {
         return p.Text == candidate;
     }
     return len(candidate) >= len(p.Text) - 1 && strings.HasPrefix(candidate, p.Text.slice(0, p.StarIndex)) && strings.HasSuffix(candidate, p.Text.slice(p.StarIndex + 1));
 }
 
-public static @string MatchedText(this ref Pattern p, @string candidate) {
+internal static @string MatchedText⁔(/*this*/ ref Pattern p, @string candidate) {
     if (!p.Matches(candidate)) {
         throw panic("candidate does not match pattern");
     }
@@ -41,12 +38,12 @@ public static @string MatchedText(this ref Pattern p, @string candidate) {
     return candidate.slice(p.StarIndex, len(candidate) - len(p.Text) + p.StarIndex + 1);
 }
 
-} partial class core_package {
-
 public static T FindBestPatternMatch<T>(slice<T> values, Func<T, Pattern> getPattern, @string candidate) {
-    T bestPattern = GoZero<T>();
+    T bestPattern = builtin.GoZero<T>();
     nint longestMatchPrefixLength = -1;
-    foreach (var (_, value) in range(values)) {
+    foreach (var (_, vᴛ1) in range(values)) {
+        var value = vᴛ1.ΔCopy();
+
         var pattern = getPattern(value);
         if ((pattern.StarIndex == -1 || pattern.StarIndex > longestMatchPrefixLength) && pattern.Matches(candidate)) {
             bestPattern = value;

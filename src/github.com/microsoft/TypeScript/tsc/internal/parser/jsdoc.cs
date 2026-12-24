@@ -8,41 +8,35 @@ using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics
 using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
-using static parser_package;
 
 partial class parser_package {
 
-[GoInit] internal static void init() {
+internal static void init() {
     ast.SetParseJSDocForNode(parseJSDocForNode);
 }
 
-internal static slice<ж<ast.Node>> parseJSDocForNode(ж<ast.SourceFile> ᏑsourceFile, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static slice<ж<ast.Node>> parseJSDocForNode(ж<ast.SourceFile> ᏑsourceFile, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var p = getParser();
-        defer(putParser, p, ref ᒐ);
-        p.initializeState(sourceFile.ParseOptions(), sourceFile.Text(), sourceFile.ScriptKind);
-        var ranges = GetJSDocCommentRanges(p.Ꮡfactory, default, Ꮡnode, sourceFile.Text());
-        if (len(ranges) == 0) {
-            return default;
-        }
-        var jsdoc = new slice<ж<ast.Node>>(0, len(ranges));
-        nint pos = node.Pos();
-        foreach (var (_, comment) in range(ranges)) {
-            var parsed = p.parseJSDocComment(Ꮡnode, comment.TextRange.Pos(), comment.TextRange.End(), pos); if (parsed != nil) {
-                parsed.Parent = Ꮡnode;
-                jsdoc = append(jsdoc, parsed);
-                pos = parsed.End();
-            }
-        }
-        return jsdoc;
+    var p = getParser();
+    defer(putParser, p, ref ᒐ);
+    p.initializeState(sourceFile.ParseOptions(), sourceFile.Text(), sourceFile.ScriptKind);
+    var ranges = GetJSDocCommentRanges(p.Ꮡfactory, default, Ꮡnode, sourceFile.Text());
+    if (len(ranges) == 0) {
+        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var jsdoc = new slice<ж<ast.Node>>(0, len(ranges));
+    nint pos = node.Pos();
+    foreach (var (_, comment) in range(ranges)) {
+        var parsed = p.parseJSDocComment(Ꮡnode, comment.TextRange.Pos(), comment.TextRange.End(), pos); if (parsed != nil) {
+            parsed.Parent = Ꮡnode;
+            jsdoc = append(jsdoc, parsed);
+            pos = parsed.End();
+        }
+    }
+    return jsdoc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 partial struct jsdocState /*num:int32*/;
 
@@ -57,9 +51,7 @@ internal static propertyLikeParse propertyLikeParseProperty => /* 1 << iota */ 1
 internal static propertyLikeParse propertyLikeParseParameter => 2;
 internal static propertyLikeParse propertyLikeParseCallbackParameter => 4;
 
-} partial class parserᴛParser {
-
-internal static slice<ж<ast.Node>> withJSDoc(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡnode, jsdocScannerInfo info) {
+internal static slice<ж<ast.Node>> withJSDoc⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡnode, jsdocScannerInfo info) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -107,7 +99,7 @@ internal static slice<ж<ast.Node>> withJSDoc(this ж<Parser> Ꮡp, ж<ast.Node>
     return default;
 }
 
-internal static ж<ast.Node> parseJSDocTypeExpression(this ж<Parser> Ꮡp, bool mayOmitBraces) {
+internal static ж<ast.Node> parseJSDocTypeExpression⁔(/*this*/ ж<Parser> Ꮡp, bool mayOmitBraces) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -128,19 +120,20 @@ internal static ж<ast.Node> parseJSDocTypeExpression(this ж<Parser> Ꮡp, bool
     return p.finishNode(p.factory.NewJSDocTypeExpression(t), pos);
 }
 
-internal static ж<ast.Node> parseJSDocNameReference(this ref Parser p) {
+internal static ж<ast.Node> parseJSDocNameReference⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     var hasBrace = p.parseOptional(ast.KindOpenBraceToken);
     var entityName = p.parseJSDocLinkName();
     if (hasBrace) {
         p.parseExpectedJSDoc(ast.KindCloseBraceToken);
     }
-    p.scanner.ResetPos(p.scanner.TokenFullStart());
+    var evalᴛ1 = p.scanner.TokenFullStart();
+    p.scanner.ResetPos(evalᴛ1);
     p.nextTokenJSDoc();
     return p.finishNode(p.factory.NewJSDocNameReference(entityName), pos);
 }
 
-internal static ж<ast.Node> parseJSDocComment(this ж<Parser> Ꮡp, ж<ast.Node> parent, nint start, nint end, nint fullStart) {
+internal static ж<ast.Node> parseJSDocComment⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> parent, nint start, nint end, nint fullStart) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (end == -1) {
@@ -184,7 +177,7 @@ internal static ж<ast.Node> parseJSDocComment(this ж<Parser> Ꮡp, ж<ast.Node
     return comment;
 }
 
-internal static ж<ast.Node> parseJSDocCommentWorker(this ж<Parser> Ꮡp, nint start, nint end, nint fullStart, nint indent) {
+internal static ж<ast.Node> parseJSDocCommentWorker⁔(/*this*/ ж<Parser> Ꮡp, nint start, nint end, nint fullStart, nint indent) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var tags = p.nodeSliceArena.NewSlice(1)[..0];
@@ -198,7 +191,7 @@ internal static ж<ast.Node> parseJSDocCommentWorker(this ж<Parser> Ꮡp, nint 
     nint commentsPos = -1;
     nint linkEnd = start;
     nint margin = -1;
-    void pushComment(@string text) {
+    [GoFunc("(*Parser).parseJSDocCommentWorker.func1")] void pushComment(@string text) {
         if (margin == -1) {
             margin = indent;
         }
@@ -249,7 +242,8 @@ loop:
             } while (false);
         }
         else if (exprᴛ1 == ast.KindNewLineTrivia) { matchᴛ1 = true;
-            comments = append(comments, p.scanner.TokenText());
+            var evalᴛ1 = p.scanner.TokenText();
+            comments = append(comments, evalᴛ1);
             state = jsdocStateBeginningOfLine;
             indent = 0;
         }
@@ -355,7 +349,10 @@ break_loop:;
     }
 
     if (len(comments) > 0) {
-        comments[len(comments) - 1] = strings.TrimRightFunc(comments[len(comments) - 1], unicode.IsSpace);
+        var evalᴛ2 = len(comments);
+        var evalᴛ3 = len(comments);
+        var evalᴛ4 = strings.TrimRightFunc(comments[evalᴛ3 - 1], unicode.IsSpace);
+        comments[evalᴛ2 - 1] = evalᴛ4;
         var jsdocText = p.finishNodeWithEnd(p.factory.NewJSDocText(p.stringSliceArena.Clone(comments)), linkEnd, commentsPos);
         commentParts = append(commentParts, jsdocText);
     }
@@ -374,8 +371,6 @@ break_loop:;
         tagsNodeList);
     return p.finishNodeWithEnd(jsdocComment, fullStart, end);
 }
-
-} partial class parser_package {
 
 internal static slice<@string> removeLeadingNewlines(slice<@string> comments) {
     nint i = 0;
@@ -403,9 +398,7 @@ internal static slice<@string> removeTrailingWhitespace(slice<@string> comments)
     return comments.slice(0, end);
 }
 
-} partial class parserᴛParser {
-
-internal static bool isNextNonwhitespaceTokenEndOfFile(this ref Parser p) {
+internal static bool isNextNonwhitespaceTokenEndOfFile⁔(/*this*/ ref Parser p) {
     for (;;) {
         p.nextTokenJSDoc();
         if (p.token == ast.KindEndOfFile) {
@@ -417,7 +410,7 @@ internal static bool isNextNonwhitespaceTokenEndOfFile(this ref Parser p) {
     }
 }
 
-internal static void skipWhitespace(this ж<Parser> Ꮡp) {
+internal static void skipWhitespace⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindWhitespaceTrivia || p.token == ast.KindNewLineTrivia) {
@@ -430,9 +423,8 @@ internal static void skipWhitespace(this ж<Parser> Ꮡp) {
     }
 }
 
-internal static @string skipWhitespaceOrAsterisk(this ж<Parser> Ꮡp) {
+internal static @string skipWhitespaceOrAsterisk⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
-    var indentsᴷ = new stackAppend<@string>();
 
     if (p.token == ast.KindWhitespaceTrivia || p.token == ast.KindNewLineTrivia) {
         if (Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.isNextNonwhitespaceTokenEndOfFile)))) {
@@ -444,7 +436,7 @@ internal static @string skipWhitespaceOrAsterisk(this ж<Parser> Ꮡp) {
     var seenLineBreak = false;
     var indents = new slice<@string>(0, 4);
     while ((precedingLineBreak && p.token == ast.KindAsteriskToken) || p.token == ast.KindWhitespaceTrivia || p.token == ast.KindNewLineTrivia) {
-        indents = append(indentsᴷ, indents, p.scanner.TokenText());
+        indents = append(indents, p.scanner.TokenText());
         if (p.token == ast.KindNewLineTrivia) {
             precedingLineBreak = true;
             seenLineBreak = true;
@@ -461,7 +453,7 @@ internal static @string skipWhitespaceOrAsterisk(this ж<Parser> Ꮡp) {
     }
 }
 
-internal static ж<ast.Node> parseTag(this ж<Parser> Ꮡp, slice<ж<ast.Node>> tags, nint margin) {
+internal static ж<ast.Node> parseTag⁔(/*this*/ ж<Parser> Ꮡp, slice<ж<ast.Node>> tags, nint margin) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token != ast.KindAtToken) {
@@ -485,28 +477,28 @@ internal static ж<ast.Node> parseTag(this ж<Parser> Ꮡp, slice<ж<ast.Node>> 
         break;
     }
     case {} when exprᴛ1 == "public"u8: {
-        tag = Ꮡp.parseSimpleTag(start, (ж<astꓸIdentifierNode> tagNameΔ7, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocPublicTag(tagNameΔ7, comments), tagName, margin, indentText);
+        tag = Ꮡp.parseSimpleTag(start, [GoFunc("(*Parser).parseTag.func1")] (ж<astꓸIdentifierNode> tagNameΔ7, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocPublicTag(tagNameΔ7, comments), tagName, margin, indentText);
         break;
     }
     case {} when exprᴛ1 == "private"u8: {
-        tag = Ꮡp.parseSimpleTag(start, (ж<astꓸIdentifierNode> tagNameΔ8, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocPrivateTag(tagNameΔ8, comments), tagName, margin, indentText);
+        tag = Ꮡp.parseSimpleTag(start, [GoFunc("(*Parser).parseTag.func2")] (ж<astꓸIdentifierNode> tagNameΔ8, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocPrivateTag(tagNameΔ8, comments), tagName, margin, indentText);
         break;
     }
     case {} when exprᴛ1 == "protected"u8: {
-        tag = Ꮡp.parseSimpleTag(start, (ж<astꓸIdentifierNode> tagNameΔ9, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocProtectedTag(tagNameΔ9, comments), tagName, margin, indentText);
+        tag = Ꮡp.parseSimpleTag(start, [GoFunc("(*Parser).parseTag.func3")] (ж<astꓸIdentifierNode> tagNameΔ9, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocProtectedTag(tagNameΔ9, comments), tagName, margin, indentText);
         break;
     }
     case {} when exprᴛ1 == "readonly"u8: {
-        tag = Ꮡp.parseSimpleTag(start, (ж<astꓸIdentifierNode> tagNameΔ10, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocReadonlyTag(tagNameΔ10, comments), tagName, margin, indentText);
+        tag = Ꮡp.parseSimpleTag(start, [GoFunc("(*Parser).parseTag.func4")] (ж<astꓸIdentifierNode> tagNameΔ10, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocReadonlyTag(tagNameΔ10, comments), tagName, margin, indentText);
         break;
     }
     case {} when exprᴛ1 == "override"u8: {
-        tag = Ꮡp.parseSimpleTag(start, (ж<astꓸIdentifierNode> tagNameΔ11, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocOverrideTag(tagNameΔ11, comments), tagName, margin, indentText);
+        tag = Ꮡp.parseSimpleTag(start, [GoFunc("(*Parser).parseTag.func5")] (ж<astꓸIdentifierNode> tagNameΔ11, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocOverrideTag(tagNameΔ11, comments), tagName, margin, indentText);
         break;
     }
     case {} when exprᴛ1 == "deprecated"u8: {
         p.hasDeprecatedTag = true;
-        tag = Ꮡp.parseSimpleTag(start, (ж<astꓸIdentifierNode> tagNameΔ12, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocDeprecatedTag(tagNameΔ12, comments), tagName, margin, indentText);
+        tag = Ꮡp.parseSimpleTag(start, [GoFunc("(*Parser).parseTag.func6")] (ж<astꓸIdentifierNode> tagNameΔ12, ж<ast.NodeList> comments) => Ꮡp.Value.factory.NewJSDocDeprecatedTag(tagNameΔ12, comments), tagName, margin, indentText);
         break;
     }
     case {} when exprᴛ1 == "this"u8: {
@@ -568,7 +560,7 @@ internal static ж<ast.Node> parseTag(this ж<Parser> Ꮡp, slice<ж<ast.Node>> 
     return tag;
 }
 
-internal static ж<ast.NodeList> parseTrailingTagComments(this ж<Parser> Ꮡp, nint pos, nint end, nint margin, @string indentText) {
+internal static ж<ast.NodeList> parseTrailingTagComments⁔(/*this*/ ж<Parser> Ꮡp, nint pos, nint end, nint margin, @string indentText) {
     if (len(indentText) == 0) {
         margin += end - pos;
     }
@@ -579,7 +571,7 @@ internal static ж<ast.NodeList> parseTrailingTagComments(this ж<Parser> Ꮡp, 
     return Ꮡp.parseTagComments(margin, ᏑinitialMargin);
 }
 
-internal static ж<ast.NodeList> parseTagComments(this ж<Parser> Ꮡp, nint indent, ж<@string> ᏑinitialMargin) {
+internal static ж<ast.NodeList> parseTagComments⁔(/*this*/ ж<Parser> Ꮡp, nint indent, ж<@string> ᏑinitialMargin) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var initialMargin = ref ᏑinitialMargin.DerefOrNull();
 
@@ -596,7 +588,7 @@ internal static ж<ast.NodeList> parseTagComments(this ж<Parser> Ꮡp, nint ind
         throw panic("indent must be a natural number");
     }
     nint margin = -1;
-    void pushComment(@string text) {
+    [GoFunc("(*Parser).parseTagComments.func1")] void pushComment(@string text) {
         if (margin == -1) {
             margin = indent;
         }
@@ -622,12 +614,14 @@ loop:
         var matchᴛ1 = false;
         if (tok == ast.KindNewLineTrivia) { matchᴛ1 = true;
             state = jsdocStateBeginningOfLine;
-            comments = append(comments, p.scanner.TokenText());
+            var evalᴛ1 = p.scanner.TokenText();
+            comments = append(comments, evalᴛ1);
             indent = 0;
         }
         else if (tok == ast.KindAtToken) { matchᴛ1 = true;
             if (!inFencedCodeBlock && p.scanner.CanFollowJSDocAt()) {
-                p.scanner.ResetPos(p.scanner.TokenEnd() - 1);
+                var evalᴛ2 = p.scanner.TokenEnd();
+                p.scanner.ResetPos(evalᴛ2 - 1);
                 goto break_loop;
             }
             if (inFencedCodeBlock) {
@@ -755,7 +749,7 @@ break_loop:;
     return default;
 }
 
-internal static ж<ast.Node> parseJSDocLink(this ж<Parser> Ꮡp, nint start) {
+internal static ж<ast.Node> parseJSDocLink⁔(/*this*/ ж<Parser> Ꮡp, nint start) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var state = p.mark();
@@ -790,7 +784,7 @@ internal static ж<ast.Node> parseJSDocLink(this ж<Parser> Ꮡp, nint start) {
     return p.finishNodeWithEnd(create, start, p.scanner.TokenEnd());
 }
 
-internal static ж<ast.Node> parseJSDocLinkName(this ref Parser p) {
+internal static ж<ast.Node> parseJSDocLinkName⁔(/*this*/ ref Parser p) {
     if (tokenIsIdentifierOrKeyword(p.token)) {
         nint pos = p.nodePos();
         var name = p.parseIdentifierName();
@@ -813,7 +807,7 @@ internal static ж<ast.Node> parseJSDocLinkName(this ref Parser p) {
     return default;
 }
 
-internal static (@string, bool) parseJSDocLinkPrefix(this ж<Parser> Ꮡp) {
+internal static (@string, bool) parseJSDocLinkPrefix⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.skipWhitespaceOrAsterisk();
@@ -826,21 +820,17 @@ internal static (@string, bool) parseJSDocLinkPrefix(this ж<Parser> Ꮡp) {
     return ("NONE", false);
 }
 
-} partial class parser_package {
-
 internal static bool isJSDocLinkTag(@string kind) {
     return kind == "link"u8 || kind == "linkcode"u8 || kind == "linkplain"u8;
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.Node> parseUnknownTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseUnknownTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.finishNode(p.factory.NewJSDocUnknownTag(tagName, Ꮡp.parseTrailingTagComments(start, p.nodePos(), indent, indentText)), start);
 }
 
-internal static ж<ast.Node> tryParseTypeExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> tryParseTypeExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.skipWhitespaceOrAsterisk();
@@ -851,7 +841,7 @@ internal static ж<ast.Node> tryParseTypeExpression(this ж<Parser> Ꮡp) {
     }
 }
 
-internal static (ж<astꓸEntityName> name, bool isBracketed) parseBracketNameInPropertyAndParamTag(this ж<Parser> Ꮡp, propertyLikeParse target) {
+internal static (ж<astꓸEntityName> name, bool isBracketed) parseBracketNameInPropertyAndParamTag⁔(/*this*/ ж<Parser> Ꮡp, propertyLikeParse target) {
     ж<astꓸEntityName> name = default;
     bool isBracketed = default;
     ref var p = ref Ꮡp.DerefOrNull();
@@ -877,8 +867,6 @@ internal static (ж<astꓸEntityName> name, bool isBracketed) parseBracketNameIn
     return (name, isBracketed);
 }
 
-} partial class parser_package {
-
 internal static bool isObjectOrObjectArrayTypeReference(ж<astꓸTypeNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -899,9 +887,7 @@ internal static bool isObjectOrObjectArrayTypeReference(ж<astꓸTypeNode> Ꮡno
 
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.Node> parseParameterOrPropertyTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, propertyLikeParse target, nint indent) {
+internal static ж<ast.Node> parseParameterOrPropertyTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, propertyLikeParse target, nint indent) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var typeExpression = Ꮡp.tryParseTypeExpression();
@@ -911,7 +897,7 @@ internal static ж<ast.Node> parseParameterOrPropertyTag(this ж<Parser> Ꮡp, n
     var (name, isBracketed) = Ꮡp.parseBracketNameInPropertyAndParamTag(target);
     @string indentText = Ꮡp.skipWhitespaceOrAsterisk();
 
-    if (isNameFirst && Ꮡp.lookAhead((ж<Parser> pΔ1) => {
+    if (isNameFirst && Ꮡp.lookAhead([GoFunc("(*Parser).parseParameterOrPropertyTag.func1")] (ж<Parser> pΔ1) => {
         var (_, ok) = pΔ1.parseJSDocLinkPrefix();
         return !ok;
     })) {
@@ -931,7 +917,7 @@ internal static ж<ast.Node> parseParameterOrPropertyTag(this ж<Parser> Ꮡp, n
     return p.finishNode(result, start);
 }
 
-internal static ж<ast.Node> parseNestedTypeLiteral(this ж<Parser> Ꮡp, ж<ast.Node> ᏑtypeExpression, ж<astꓸEntityName> name, propertyLikeParse target, nint indent) {
+internal static ж<ast.Node> parseNestedTypeLiteral⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> ᏑtypeExpression, ж<astꓸEntityName> name, propertyLikeParse target, nint indent) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var typeExpression = ref ᏑtypeExpression.DerefOrNull();
 
@@ -964,24 +950,30 @@ internal static ж<ast.Node> parseNestedTypeLiteral(this ж<Parser> Ꮡp, ж<ast
     return default;
 }
 
-internal static ж<ast.Node> parseReturnTag(this ж<Parser> Ꮡp, slice<ж<ast.Node>> previousTags, nint start, ж<astꓸIdentifierNode> ᏑtagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseReturnTag⁔(/*this*/ ж<Parser> Ꮡp, slice<ж<ast.Node>> previousTags, nint start, ж<astꓸIdentifierNode> ᏑtagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var tagName = ref ᏑtagName.DerefOrNull();
 
     if (core.Some<ж<ast.Node>>(previousTags, ast.IsJSDocReturnTag)) {
-        p.parseErrorAt(tagName.Pos(), p.scanner.TokenStart(), diagnostics.X_0_tag_already_specified, tagName.Text());
+        var evalᴛ1 = tagName.Pos();
+        var evalᴛ2 = p.scanner.TokenStart();
+        var evalᴛ3 = tagName.Text();
+        p.parseErrorAt(evalᴛ1, evalᴛ2, diagnostics.X_0_tag_already_specified, evalᴛ3);
     }
 
     var typeExpression = Ꮡp.tryParseTypeExpression();
     return p.finishNode(p.factory.NewJSDocReturnTag(ᏑtagName, typeExpression, Ꮡp.parseTrailingTagComments(start, p.nodePos(), indent, indentText)), start);
 }
 
-internal static ж<ast.Node> parseTypeTag(this ж<Parser> Ꮡp, slice<ж<ast.Node>> previousTags, nint start, ж<astꓸIdentifierNode> ᏑtagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseTypeTag⁔(/*this*/ ж<Parser> Ꮡp, slice<ж<ast.Node>> previousTags, nint start, ж<astꓸIdentifierNode> ᏑtagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var tagName = ref ᏑtagName.DerefOrNull();
 
     if (core.Some<ж<ast.Node>>(previousTags, ast.IsJSDocTypeTag)) {
-        p.parseErrorAt(tagName.Pos(), p.scanner.TokenStart(), diagnostics.X_0_tag_already_specified, tagName.Text());
+        var evalᴛ1 = tagName.Pos();
+        var evalᴛ2 = p.scanner.TokenStart();
+        var evalᴛ3 = tagName.Text();
+        p.parseErrorAt(evalᴛ1, evalᴛ2, diagnostics.X_0_tag_already_specified, evalᴛ3);
     }
 
     var typeExpression = Ꮡp.parseJSDocTypeExpression(true);
@@ -992,7 +984,7 @@ internal static ж<ast.Node> parseTypeTag(this ж<Parser> Ꮡp, slice<ж<ast.Nod
     return p.finishNode(p.factory.NewJSDocTypeTag(ᏑtagName, typeExpression, comments), start);
 }
 
-internal static ж<ast.Node> parseSeeTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseSeeTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var hasNameReference = p.isIdentifier() && !strings.HasPrefix(p.sourceText.slice(p.scanner.TokenEnd()), "://") || p.token == ast.KindOpenBraceToken && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsIdentifierOrKeyword)));
@@ -1004,21 +996,21 @@ internal static ж<ast.Node> parseSeeTag(this ж<Parser> Ꮡp, nint start, ж<as
     return p.finishNode(p.factory.NewJSDocSeeTag(tagName, nameExpression, comments), start);
 }
 
-internal static ж<ast.Node> parseImplementsTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
+internal static ж<ast.Node> parseImplementsTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var className = Ꮡp.parseExpressionWithTypeArgumentsForAugments();
     return p.finishNode(p.factory.NewJSDocImplementsTag(tagName, className, Ꮡp.parseTrailingTagComments(start, p.nodePos(), margin, indentText)), start);
 }
 
-internal static ж<ast.Node> parseAugmentsTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
+internal static ж<ast.Node> parseAugmentsTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var className = Ꮡp.parseExpressionWithTypeArgumentsForAugments();
     return p.finishNode(p.factory.NewJSDocAugmentsTag(tagName, className, Ꮡp.parseTrailingTagComments(start, p.nodePos(), margin, indentText)), start);
 }
 
-internal static ж<ast.Node> parseSatisfiesTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
+internal static ж<ast.Node> parseSatisfiesTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var typeExpression = Ꮡp.parseJSDocTypeExpression(false);
@@ -1026,7 +1018,7 @@ internal static ж<ast.Node> parseSatisfiesTag(this ж<Parser> Ꮡp, nint start,
     return p.finishNode(p.factory.NewJSDocSatisfiesTag(tagName, typeExpression, comments), start);
 }
 
-internal static ж<ast.Node> parseThrowsTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
+internal static ж<ast.Node> parseThrowsTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var typeExpression = Ꮡp.tryParseTypeExpression();
@@ -1034,7 +1026,7 @@ internal static ж<ast.Node> parseThrowsTag(this ж<Parser> Ꮡp, nint start, ж
     return p.finishNode(p.factory.NewJSDocThrowsTag(tagName, typeExpression, comment), start);
 }
 
-internal static ж<ast.Node> parseImportTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
+internal static ж<ast.Node> parseImportTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint afterImportTagPos = p.scanner.TokenFullStart();
@@ -1052,7 +1044,7 @@ internal static ж<ast.Node> parseImportTag(this ж<Parser> Ꮡp, nint start, ж
     return p.finishNode(p.factory.NewJSDocImportTag(tagName, importClause, moduleSpecifier, attributes, comments), start);
 }
 
-internal static ж<ast.Node> parseExpressionWithTypeArgumentsForAugments(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseExpressionWithTypeArgumentsForAugments⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var usedBrace = p.parseOptional(ast.KindOpenBraceToken);
@@ -1069,7 +1061,7 @@ internal static ж<ast.Node> parseExpressionWithTypeArgumentsForAugments(this ж
     return node;
 }
 
-internal static ж<ast.Node> parsePropertyAccessEntityNameExpression(this ref Parser p) {
+internal static ж<ast.Node> parsePropertyAccessEntityNameExpression⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     var node = p.parseJSDocIdentifierName(diagnostics.Identifier_expected);
     while (p.parseOptional(ast.KindDotToken)) {
@@ -1079,13 +1071,13 @@ internal static ж<ast.Node> parsePropertyAccessEntityNameExpression(this ref Pa
     return node;
 }
 
-internal static ж<ast.Node> parseSimpleTag(this ж<Parser> Ꮡp, nint start, Func<ж<astꓸIdentifierNode>, ж<ast.NodeList>, ж<ast.Node>> createTag, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
+internal static partial ж<ast.Node> parseSimpleTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, Func<ж<astꓸIdentifierNode>, ж<ast.NodeList>, ж<ast.Node>> createTag, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.finishNode(createTag(tagName, Ꮡp.parseTrailingTagComments(start, p.nodePos(), margin, indentText)), start);
 }
 
-internal static ж<ast.Node> parseThisTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
+internal static ж<ast.Node> parseThisTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var typeExpression = Ꮡp.parseJSDocTypeExpression(true);
@@ -1094,7 +1086,7 @@ internal static ж<ast.Node> parseThisTag(this ж<Parser> Ꮡp, nint start, ж<a
     return p.finishNode(result, start);
 }
 
-internal static ж<ast.Node> parseJSDocTypeNameWithNamespace(this ref Parser p, bool nested) {
+internal static ж<ast.Node> parseJSDocTypeNameWithNamespace⁔(/*this*/ ref Parser p, bool nested) {
     nint start = p.scanner.TokenStart();
     if (!tokenIsIdentifierOrKeyword(p.token)) {
         return default;
@@ -1119,7 +1111,7 @@ internal static ж<ast.Node> parseJSDocTypeNameWithNamespace(this ref Parser p, 
     return typeNameOrNamespaceName;
 }
 
-internal static ж<ast.Node> parseTypedefTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> ᏑtagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseTypedefTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> ᏑtagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var tagName = ref ᏑtagName.DerefOrNull();
 
@@ -1210,7 +1202,7 @@ internal static ж<ast.Node> parseTypedefTag(this ж<Parser> Ꮡp, nint start, �
     return typedefTag;
 }
 
-internal static ж<ast.NodeList> parseCallbackTagParameters(this ж<Parser> Ꮡp, nint indent) {
+internal static ж<ast.NodeList> parseCallbackTagParameters⁔(/*this*/ ж<Parser> Ꮡp, nint indent) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     ж<ast.Node> child = default;
@@ -1232,7 +1224,7 @@ internal static ж<ast.NodeList> parseCallbackTagParameters(this ж<Parser> Ꮡp
     return p.newNodeList(core.NewTextRange(pos, p.nodePos()), parameters);
 }
 
-internal static ж<ast.Node> parseJSDocSignature(this ж<Parser> Ꮡp, nint start, nint indent) {
+internal static ж<ast.Node> parseJSDocSignature⁔(/*this*/ ж<Parser> Ꮡp, nint start, nint indent) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var parameters = Ꮡp.parseCallbackTagParameters(indent);
@@ -1250,7 +1242,7 @@ internal static ж<ast.Node> parseJSDocSignature(this ж<Parser> Ꮡp, nint star
     return p.finishNode(p.factory.NewJSDocSignature(nil, parameters, returnTag), start);
 }
 
-internal static ж<ast.Node> parseCallbackTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseCallbackTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var fullName = p.parseJSDocTypeNameWithNamespace(false);
@@ -1272,7 +1264,7 @@ internal static ж<ast.Node> parseCallbackTag(this ж<Parser> Ꮡp, nint start, 
     return p.finishNodeWithEnd(p.factory.NewJSDocCallbackTag(tagName, typeExpression, fullName, comment), start, end);
 }
 
-internal static ж<ast.Node> parseOverloadTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseOverloadTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.skipWhitespace();
@@ -1290,8 +1282,6 @@ internal static ж<ast.Node> parseOverloadTag(this ж<Parser> Ꮡp, nint start, 
     return p.finishNodeWithEnd(p.factory.NewJSDocOverloadTag(tagName, typeExpression, comment), start, end);
 }
 
-} partial class parser_package {
-
 internal static bool textsEqual(ж<astꓸEntityName> Ꮡa, ж<astꓸEntityName> Ꮡb) {
     ref var a = ref Ꮡa.DerefOrNull();
     ref var b = ref Ꮡb.DerefOrNull();
@@ -1307,13 +1297,11 @@ internal static bool textsEqual(ж<astꓸEntityName> Ꮡa, ж<astꓸEntityName> 
     return a.Text() == b.Text();
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.Node> parseChildPropertyTag(this ж<Parser> Ꮡp, nint indent) {
+internal static ж<ast.Node> parseChildPropertyTag⁔(/*this*/ ж<Parser> Ꮡp, nint indent) {
     return Ꮡp.parseChildParameterOrPropertyTag(propertyLikeParseProperty, indent, nil);
 }
 
-internal static ж<ast.Node> parseChildParameterOrPropertyTag(this ж<Parser> Ꮡp, propertyLikeParse target, nint indent, ж<astꓸEntityName> name) {
+internal static ж<ast.Node> parseChildParameterOrPropertyTag⁔(/*this*/ ж<Parser> Ꮡp, propertyLikeParse target, nint indent, ж<astꓸEntityName> name) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var canParseTag = true;
@@ -1354,7 +1342,7 @@ internal static ж<ast.Node> parseChildParameterOrPropertyTag(this ж<Parser> �
     }
 }
 
-internal static ж<ast.Node> tryParseChildTag(this ж<Parser> Ꮡp, propertyLikeParse target, nint indent) {
+internal static ж<ast.Node> tryParseChildTag⁔(/*this*/ ж<Parser> Ꮡp, propertyLikeParse target, nint indent) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token != ast.KindAtToken) {
@@ -1398,7 +1386,7 @@ internal static ж<ast.Node> tryParseChildTag(this ж<Parser> Ꮡp, propertyLike
     return Ꮡp.parseParameterOrPropertyTag(start, tagName, target, indent);
 }
 
-internal static ж<ast.Node> parseTemplateTagTypeParameter(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTemplateTagTypeParameter⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint typeParameterPos = p.nodePos();
@@ -1426,7 +1414,7 @@ internal static ж<ast.Node> parseTemplateTagTypeParameter(this ж<Parser> Ꮡp)
     return p.finishNode(p.factory.NewTypeParameterDeclaration(modifiers, name, nil, nil, defaultType), typeParameterPos);
 }
 
-internal static ж<astꓸTypeParameterList> parseTemplateTagTypeParameters(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeParameterList> parseTemplateTagTypeParameters⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     ref var typeParameters = ref heap<astꓸTypeParameterList>(new astꓸTypeParameterList(), out var ᏑtypeParameters);
@@ -1441,7 +1429,7 @@ internal static ж<astꓸTypeParameterList> parseTemplateTagTypeParameters(this 
     return ᏑtypeParameters;
 }
 
-internal static ж<ast.Node> parseTemplateTag(this ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
+internal static ж<ast.Node> parseTemplateTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     ж<ast.Node> constraint = default;
@@ -1453,7 +1441,7 @@ internal static ж<ast.Node> parseTemplateTag(this ж<Parser> Ꮡp, nint start, 
     return p.finishNode(result, start);
 }
 
-internal static bool parseOptionalJsdoc(this ref Parser p, ast.Kind t) {
+internal static bool parseOptionalJsdoc⁔(/*this*/ ref Parser p, ast.Kind t) {
     if (p.token == t) {
         p.nextTokenJSDoc();
         return true;
@@ -1461,7 +1449,7 @@ internal static bool parseOptionalJsdoc(this ref Parser p, ast.Kind t) {
     return false;
 }
 
-internal static ж<astꓸEntityName> parseJSDocEntityName(this ref Parser p, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<astꓸEntityName> parseJSDocEntityName⁔(/*this*/ ref Parser p, ж<diagnostics.Message> diagnosticMessage) {
     ж<astꓸEntityName> entity = p.parseJSDocIdentifierName(diagnosticMessage);
     if (p.parseOptional(ast.KindOpenBracketToken)) {
         p.parseExpected(ast.KindCloseBracketToken);
@@ -1477,12 +1465,13 @@ internal static ж<astꓸEntityName> parseJSDocEntityName(this ref Parser p, ж<
     return entity;
 }
 
-internal static ж<astꓸIdentifierNode> parseJSDocIdentifierName(this ref Parser p, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<astꓸIdentifierNode> parseJSDocIdentifierName⁔(/*this*/ ref Parser p, ж<diagnostics.Message> diagnosticMessage) {
     if (!tokenIsIdentifierOrKeyword(p.token)) {
         if (diagnosticMessage != nil) {
             p.parseErrorAtCurrentToken(diagnosticMessage);
         } else if (isReservedWord(p.token)) {
-            p.parseErrorAtCurrentToken(diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, p.scanner.TokenText());
+            var evalᴛ1 = p.scanner.TokenText();
+            p.parseErrorAtCurrentToken(diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, evalᴛ1);
         }
         return p.finishNode(p.newIdentifier(""), p.nodePos());
     }
@@ -1493,4 +1482,4 @@ internal static ж<astꓸIdentifierNode> parseJSDocIdentifierName(this ref Parse
     return p.finishNodeWithEnd(p.newIdentifier(text), pos, end);
 }
 
-} // end parserᴛParser
+} // end parser_package

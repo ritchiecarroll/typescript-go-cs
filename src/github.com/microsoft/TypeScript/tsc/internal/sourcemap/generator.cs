@@ -11,7 +11,6 @@ using encoding;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using io = io_package;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static sourcemap_package;
 
 partial class sourcemap_package {
 
@@ -73,11 +72,9 @@ public static ж<Generator> NewGenerator(@string @file, @string sourceRoot, @str
     ));
 }
 
-} partial class sourcemapᴛGenerator {
+internal static slice<@string> Sources⁔(/*this*/ ref Generator gen) { return gen.rawSources; }
 
-public static slice<@string> Sources(this ref Generator gen) { return gen.rawSources; }
-
-public static SourceIndex AddSource(this ref Generator gen, @string fileName) {
+internal static SourceIndex AddSource⁔(/*this*/ ref Generator gen, @string fileName) {
     @string source = tspath.GetRelativePathToDirectoryOrUrl(
         gen.sourcesDirectoryPath,
         fileName,
@@ -98,7 +95,7 @@ public static SourceIndex AddSource(this ref Generator gen, @string fileName) {
     return sourceIndex;
 }
 
-public static error SetSourceContent(this ref Generator gen, SourceIndex sourceIndex, @string contentʗp) {
+internal static error SetSourceContent⁔(/*this*/ ref Generator gen, SourceIndex sourceIndex, @string contentʗp) {
     ref var content = ref heap(contentʗp, out var Ꮡcontent);
 
     if (sourceIndex < 0 || (nint)sourceIndex >= len(gen.sources)) {
@@ -111,7 +108,7 @@ public static error SetSourceContent(this ref Generator gen, SourceIndex sourceI
     return default;
 }
 
-public static NameIndex AddName(this ref Generator gen, @string name) {
+internal static NameIndex AddName⁔(/*this*/ ref Generator gen, @string name) {
     var (nameIndex, found) = gen.nameToNameIndexMap[name, ꟷ];
     if (!found) {
         nameIndex = (NameIndex)len(gen.names);
@@ -124,23 +121,23 @@ public static NameIndex AddName(this ref Generator gen, @string name) {
     return nameIndex;
 }
 
-internal static bool isNewGeneratedPosition(this ref Generator gen, nint generatedLine, core.UTF16Offset generatedCharacter) {
+internal static bool isNewGeneratedPosition⁔(/*this*/ ref Generator gen, nint generatedLine, core.UTF16Offset generatedCharacter) {
     return !gen.hasPending || gen.pendingGeneratedLine != generatedLine || gen.pendingGeneratedCharacter != generatedCharacter;
 }
 
-internal static bool isBacktrackingSourcePosition(this ref Generator gen, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter) {
+internal static bool isBacktrackingSourcePosition⁔(/*this*/ ref Generator gen, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter) {
     return sourceIndex != sourceIndexNotSet && sourceLine != notSet && sourceCharacter != notSetUTF16 && gen.pendingSourceIndex == sourceIndex && (gen.pendingSourceLine > sourceLine || gen.pendingSourceLine == sourceLine && gen.pendingSourceCharacter > sourceCharacter);
 }
 
-internal static bool shouldCommitMapping(this ref Generator gen) {
+internal static bool shouldCommitMapping⁔(/*this*/ ref Generator gen) {
     return gen.hasPending && (!gen.hasLast || gen.lastGeneratedLine != gen.pendingGeneratedLine || gen.lastGeneratedCharacter != gen.pendingGeneratedCharacter || gen.lastSourceIndex != gen.pendingSourceIndex || gen.lastSourceLine != gen.pendingSourceLine || gen.lastSourceCharacter != gen.pendingSourceCharacter || gen.lastNameIndex != gen.pendingNameIndex);
 }
 
-internal static void appendMappingCharCode(this ж<Generator> Ꮡgen, rune charCode) {
+internal static void appendMappingCharCode⁔(/*this*/ ж<Generator> Ꮡgen, rune charCode) {
     Ꮡgen.Ꮡmappings.WriteRune(charCode);
 }
 
-internal static void appendBase64VLQ(this ж<Generator> Ꮡgen, nint inValue) {
+internal static void appendBase64VLQ⁔(/*this*/ ж<Generator> Ꮡgen, nint inValue) {
     if (inValue < 0) {
         inValue = ((-inValue) << 1) + 1;
     } else {
@@ -160,7 +157,7 @@ internal static void appendBase64VLQ(this ж<Generator> Ꮡgen, nint inValue) {
     }
 }
 
-internal static void commitPendingMapping(this ж<Generator> Ꮡgen) {
+internal static void commitPendingMapping⁔(/*this*/ ж<Generator> Ꮡgen) {
     ref var gen = ref Ꮡgen.DerefOrNull();
 
     if (!gen.shouldCommitMapping()) {
@@ -207,7 +204,7 @@ internal static void commitPendingMapping(this ж<Generator> Ꮡgen) {
     gen.hasLast = true;
 }
 
-internal static void addMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter, NameIndex nameIndex) {
+internal static void addMapping⁔(/*this*/ ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter, NameIndex nameIndex) {
     ref var gen = ref Ꮡgen.DerefOrNull();
 
     if (gen.isNewGeneratedPosition(generatedLine, generatedCharacter) || gen.isBacktrackingSourcePosition(sourceIndex, sourceLine, sourceCharacter)) {
@@ -231,7 +228,7 @@ internal static void addMapping(this ж<Generator> Ꮡgen, nint generatedLine, c
     }
 }
 
-public static error AddGeneratedMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter) {
+internal static error AddGeneratedMapping⁔(/*this*/ ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter) {
     ref var gen = ref Ꮡgen.DerefOrNull();
 
     if (generatedLine < gen.pendingGeneratedLine) {
@@ -246,7 +243,7 @@ public static error AddGeneratedMapping(this ж<Generator> Ꮡgen, nint generate
     return default;
 }
 
-public static error AddSourceMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter) {
+internal static error AddSourceMapping⁔(/*this*/ ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter) {
     ref var gen = ref Ꮡgen.DerefOrNull();
 
     if (generatedLine < gen.pendingGeneratedLine) {
@@ -271,7 +268,7 @@ public static error AddSourceMapping(this ж<Generator> Ꮡgen, nint generatedLi
     return default;
 }
 
-public static error AddNamedSourceMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter, NameIndex nameIndex) {
+internal static error AddNamedSourceMapping⁔(/*this*/ ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter, NameIndex nameIndex) {
     ref var gen = ref Ꮡgen.DerefOrNull();
 
     if (generatedLine < gen.pendingGeneratedLine) {
@@ -299,7 +296,7 @@ public static error AddNamedSourceMapping(this ж<Generator> Ꮡgen, nint genera
     return default;
 }
 
-public static ж<RawSourceMap> RawSourceMap(this ж<Generator> Ꮡgen) {
+internal static ж<RawSourceMap> RawSourceMap⁔(/*this*/ ж<Generator> Ꮡgen) {
     ref var gen = ref Ꮡgen.DerefOrNull();
 
     Ꮡgen.commitPendingMapping();
@@ -311,18 +308,20 @@ public static ж<RawSourceMap> RawSourceMap(this ж<Generator> Ꮡgen) {
     if (names == nil) {
         names = [];
     }
+    var evalᴛ1 = gen.mappings.String();
+    var evalᴛ2 = slices.Clone<slice<ж<@string>>, ж<@string>>(gen.sourcesContent);
     return Ꮡ(new RawSourceMap(
         Version: 3,
         File: gen.@file,
         SourceRoot: gen.sourceRoot,
         Sources: sources,
         Names: names,
-        Mappings: gen.mappings.String(),
-        SourcesContent: slices.Clone<slice<ж<@string>>, ж<@string>>(gen.sourcesContent)
+        Mappings: evalᴛ1,
+        SourcesContent: evalᴛ2
     ));
 }
 
-internal static slice<byte> bytes(this ж<Generator> Ꮡgen) {
+internal static partial slice<byte> bytes⁔(/*this*/ ж<Generator> Ꮡgen) {
     var (buf, err) = json.Marshal(Ꮡgen.RawSourceMap().OrTypedNil());
     if (err != nil) {
         throw panic(err.Error());
@@ -330,11 +329,11 @@ internal static slice<byte> bytes(this ж<Generator> Ꮡgen) {
     return buf;
 }
 
-public static @string String(this ж<Generator> Ꮡgen) {
+internal static @string String⁔(/*this*/ ж<Generator> Ꮡgen) {
     return (@string)Ꮡgen.bytes();
 }
 
-public static @string Base64DataURL(this ж<Generator> Ꮡgen) {
+internal static partial @string Base64DataURL⁔(/*this*/ ж<Generator> Ꮡgen) {
     @string prefix = "data:application/json;base64,";
     var data = Ꮡgen.bytes();
     ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);
@@ -345,8 +344,6 @@ public static @string Base64DataURL(this ж<Generator> Ꮡgen) {
     encoder.Close();
     return sb.String();
 }
-
-} partial class sourcemap_package {
 
 internal static rune base64FormatEncode(nint value) {
     switch (ᐧ) {

@@ -5,7 +5,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tstransforms_package;
 
 partial class tstransforms_package {
 
@@ -28,13 +27,14 @@ public static ж<transformers.Transformer> NewImportElisionTransformer(ж<transf
     return tx.of(ImportElisionTransformer.ᏑTransformer).NewTransformer(tx.visit, emitContext);
 }
 
-} partial class tstransformsᴛImportElisionTransformer {
-
-internal static ж<ast.Node> visit(this ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsSourceFile(Ꮡnode) && tx.emitResolver != nil) {
-        tx.emitResolver.MarkLinkedReferencesRecursively(tx.Transformer.EmitContext().MostOriginal(Ꮡnode).AsSourceFile());
+        var evalᴛ1 = tx.Transformer.EmitContext();
+        var evalᴛ2 = evalᴛ1.MostOriginal(Ꮡnode);
+        var evalᴛ3 = evalᴛ2.AsSourceFile();
+        tx.emitResolver.MarkLinkedReferencesRecursively(evalᴛ3);
     }
 
     switch (node.Kind) {
@@ -57,7 +57,11 @@ internal static ж<ast.Node> visit(this ref ImportElisionTransformer tx, ж<ast.
             if (importClause == nil) {
                 return default;
             }
-            return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(n, n.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers(), importClause, (~n).ModuleSpecifier, tx.Transformer.Visitor().VisitNode((~n).Attributes));
+            var evalᴛ4 = tx.Transformer.Factory();
+            var evalᴛ5 = n.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers();
+            var evalᴛ6 = tx.Transformer.Visitor();
+            var evalᴛ7 = evalᴛ6.VisitNode((~n).Attributes);
+            return evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(n, evalᴛ5, importClause, (~n).ModuleSpecifier, evalᴛ7);
         }
         return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
     }
@@ -137,33 +141,33 @@ internal static ж<ast.Node> visit(this ref ImportElisionTransformer tx, ж<ast.
 
 }
 
-internal static bool shouldEmitAliasDeclaration(this ref ImportElisionTransformer tx, ж<ast.Node> node) {
+internal static bool shouldEmitAliasDeclaration⁔(/*this*/ ref ImportElisionTransformer tx, ж<ast.Node> node) {
     return ast.IsInJSFile(node) || tx.isReferencedAliasDeclaration(node);
 }
 
-internal static bool shouldEmitImportEqualsDeclaration(this ref ImportElisionTransformer tx, ж<ast.ImportEqualsDeclaration> node) {
+internal static bool shouldEmitImportEqualsDeclaration⁔(/*this*/ ref ImportElisionTransformer tx, ж<ast.ImportEqualsDeclaration> node) {
     return tx.shouldEmitAliasDeclaration(node.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) || (!ast.IsExternalModule(tx.currentSourceFile) && tx.isTopLevelValueImportEqualsWithEntityName(node.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
 }
 
-internal static bool isReferencedAliasDeclaration(this ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static partial bool isReferencedAliasDeclaration⁔(/*this*/ ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡnode = tx.Transformer.EmitContext().ParseNode(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
     return Ꮡnode == nil || tx.emitResolver.IsReferencedAliasDeclaration(Ꮡnode);
 }
 
-internal static bool isValueAliasDeclaration(this ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static partial bool isValueAliasDeclaration⁔(/*this*/ ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡnode = tx.Transformer.EmitContext().ParseNode(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
     return Ꮡnode == nil || tx.emitResolver.IsValueAliasDeclaration(Ꮡnode);
 }
 
-internal static bool isTopLevelValueImportEqualsWithEntityName(this ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static partial bool isTopLevelValueImportEqualsWithEntityName⁔(/*this*/ ref ImportElisionTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡnode = tx.Transformer.EmitContext().ParseNode(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
     return Ꮡnode != nil && tx.emitResolver.IsTopLevelValueImportEqualsWithEntityName(Ꮡnode);
 }
 
-} // end tstransformsᴛImportElisionTransformer
+} // end tstransforms_package

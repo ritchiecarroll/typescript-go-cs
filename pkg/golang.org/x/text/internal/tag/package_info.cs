@@ -14,6 +14,9 @@
 
 using go;
 using static go.golang.org.x.text.@internal.tag_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -41,6 +44,11 @@ using static go.golang.org.x.text.@internal.tag_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("golang.org/x/text")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -49,11 +57,14 @@ using static go.golang.org.x.text.@internal.tag_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/tag/tag.go", "tag.cs", "AA8igqyChpaCgpSqgoKUyIKCgpSClKS2lKSkqIKqgoKUooKClIKmgpSCppQ=", "28-30:1")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/tag/tag.go", "tag.cs", "AAwigqyChpaCgpSqgoKUqIKCgpSClKS2lKSkqIKqgoKUooKClIKmgpSCppQ=", "28-30:1")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.text.@internal;
 
+using static go.golang.org.x.text.@internal.tag_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("tag", ImportPath = "golang.org/x/text/internal/tag")]
 public static partial class tag_package
 {
@@ -85,5 +96,17 @@ public static partial class tag_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(tag_package.Index)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tagᴛIndex;
+[GoMethodHost(typeof(tag_package.Index)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tagᴛIndex;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class tagᴛIndex {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Elem(this Index s, nint x) => tag_package.Elem⁔(s, x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Index(this Index s, slice<byte> key) => tag_package.Index⁔(s, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Next(this Index s, slice<byte> key, nint x) => tag_package.Next⁔(s, key, x);
+}
+// </MethodForwarders>

@@ -9,7 +9,6 @@ using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package
 using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static moduletransforms_package;
 
 partial class moduletransforms_package {
 
@@ -44,9 +43,7 @@ internal static ж<externalModuleInfo> collectExternalModuleInfo(ж<ast.SourceFi
     return Ꮡc.collect();
 }
 
-} partial class moduletransformsᴛexternalModuleInfoCollector {
-
-internal static ж<externalModuleInfo> collect(this ж<externalModuleInfoCollector> Ꮡc) {
+internal static ж<externalModuleInfo> collect⁔(/*this*/ ж<externalModuleInfoCollector> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var hasImportStar = false;
@@ -159,7 +156,7 @@ internal static ж<externalModuleInfo> collect(this ж<externalModuleInfoCollect
     return c.output;
 }
 
-internal static bool addUniqueExport(this ж<externalModuleInfoCollector> Ꮡc, @string name) {
+internal static bool addUniqueExport⁔(/*this*/ ж<externalModuleInfoCollector> Ꮡc, @string name) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (!Ꮡc.ᏑuniqueExports.Has(name)) {
@@ -169,19 +166,20 @@ internal static bool addUniqueExport(this ж<externalModuleInfoCollector> Ꮡc, 
     return false;
 }
 
-internal static void addExportedBinding(this ref externalModuleInfoCollector c, ж<astꓸDeclaration> decl, ж<astꓸModuleExportName> name) {
-    c.output.ᏑexportedBindings.Add(c.emitContext.MostOriginal(decl), name);
+internal static void addExportedBinding⁔(/*this*/ ref externalModuleInfoCollector c, ж<astꓸDeclaration> decl, ж<astꓸModuleExportName> name) {
+    var evalᴛ1 = c.emitContext.MostOriginal(decl);
+    c.output.ᏑexportedBindings.Add(evalᴛ1, name);
 }
 
-internal static void addExternalImport(this ref externalModuleInfoCollector c, ж<ast.Node> node) {
+internal static void addExternalImport⁔(/*this*/ ref externalModuleInfoCollector c, ж<ast.Node> node) {
     c.output.externalImports = append(c.output.externalImports, node);
 }
 
-internal static void addExportedName(this ref externalModuleInfoCollector c, ж<astꓸModuleExportName> name) {
+internal static void addExportedName⁔(/*this*/ ref externalModuleInfoCollector c, ж<astꓸModuleExportName> name) {
     c.output.exportedNames = append(c.output.exportedNames, name);
 }
 
-internal static void addExportedNamesForExportDeclaration(this ж<externalModuleInfoCollector> Ꮡc, ж<ast.ExportDeclaration> Ꮡnode) {
+internal static void addExportedNamesForExportDeclaration⁔(/*this*/ ж<externalModuleInfoCollector> Ꮡc, ж<ast.ExportDeclaration> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -191,12 +189,16 @@ internal static void addExportedNamesForExportDeclaration(this ж<externalModule
             var name = specifier.PropertyNameOrName();
             if (name.Kind != ast.KindStringLiteral) {
                 if (node.ModuleSpecifier == nil) {
-                    c.output.ᏑexportSpecifiers.Add(name.Text(), specifier.AsExportSpecifier());
+                    var evalᴛ1 = name.Text();
+                    var evalᴛ2 = specifier.AsExportSpecifier();
+                    c.output.ᏑexportSpecifiers.Add(evalᴛ1, evalᴛ2);
                 }
 
-                var decl = c.resolver.GetReferencedImportDeclaration(c.emitContext.MostOriginal(name));
+                var evalᴛ3 = c.emitContext.MostOriginal(name);
+                var decl = c.resolver.GetReferencedImportDeclaration(evalᴛ3);
                 if (decl == nil) {
-                    decl = c.resolver.GetReferencedValueDeclaration(c.emitContext.MostOriginal(name));
+                    var evalᴛ4 = c.emitContext.MostOriginal(name);
+                    decl = c.resolver.GetReferencedValueDeclaration(evalᴛ4);
                 }
                 if (decl != nil) {
                     if (decl.Kind == ast.KindFunctionDeclaration) {
@@ -213,16 +215,19 @@ internal static void addExportedNamesForExportDeclaration(this ж<externalModule
     }
 }
 
-internal static void addExportedFunctionDeclaration(this ж<externalModuleInfoCollector> Ꮡc, ж<ast.FunctionDeclaration> Ꮡnode, ж<astꓸModuleExportName> Ꮡname, bool isDefault) {
+internal static void addExportedFunctionDeclaration⁔(/*this*/ ж<externalModuleInfoCollector> Ꮡc, ж<ast.FunctionDeclaration> Ꮡnode, ж<astꓸModuleExportName> Ꮡname, bool isDefault) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
-    c.output.ᏑexportedFunctions.Add(c.emitContext.MostOriginal(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+    var evalᴛ1 = Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ2 = c.emitContext.MostOriginal(evalᴛ1);
+    c.output.ᏑexportedFunctions.Add(evalᴛ2);
     if (isDefault) {
         if (!c.hasExportDefault) {
             if (Ꮡname == nil) {
-                Ꮡname = c.emitContext.Factory.NewGeneratedNameForNode(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()); name = ref Ꮡname.DerefOrNull();
+                var evalᴛ3 = Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+                Ꮡname = c.emitContext.Factory.NewGeneratedNameForNode(evalᴛ3); name = ref Ꮡname.DerefOrNull();
             }
             c.addExportedBinding(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), Ꮡname);
             c.hasExportDefault = true;
@@ -238,7 +243,7 @@ internal static void addExportedFunctionDeclaration(this ж<externalModuleInfoCo
     }
 }
 
-internal static void collectExportedVariableInfo(this ж<externalModuleInfoCollector> Ꮡc, ж<ast.Node> Ꮡdecl) {
+internal static void collectExportedVariableInfo⁔(/*this*/ ж<externalModuleInfoCollector> Ꮡc, ж<ast.Node> Ꮡdecl) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var decl = ref Ꮡdecl.DerefOrNull();
 
@@ -249,18 +254,20 @@ internal static void collectExportedVariableInfo(this ж<externalModuleInfoColle
                 Ꮡc.collectExportedVariableInfo(element);
             }
         }
-    } else if (!c.emitContext.HasAutoGenerateInfo(decl.Name())) {
-        @string text = decl.Name().Text();
-        if (Ꮡc.addUniqueExport(text)) {
-            c.addExportedName(decl.Name());
-            if (transformers.IsLocalName(c.emitContext, decl.Name())) {
-                c.addExportedBinding(Ꮡdecl, decl.Name());
+    } else {
+        var evalᴛ1 = decl.Name();
+        if (!c.emitContext.HasAutoGenerateInfo(evalᴛ1)) {
+            @string text = decl.Name().Text();
+            if (Ꮡc.addUniqueExport(text)) {
+                c.addExportedName(decl.Name());
+                var evalᴛ2 = decl.Name();
+                if (transformers.IsLocalName(c.emitContext, evalᴛ2)) {
+                    c.addExportedBinding(Ꮡdecl, decl.Name());
+                }
             }
         }
     }
 }
-
-} partial class moduletransforms_package {
 
 internal static readonly @string externalHelpersModuleNameText = "tslib"u8;
 
@@ -274,11 +281,13 @@ internal static ж<ast.Node> createExternalHelpersImportDeclarationIfNeeded(ж<p
         if (fileModuleKind == core.ModuleKindCommonJS || fileModuleKind == core.ModuleKindNone && moduleKind == core.ModuleKindCommonJS) {
             var externalHelpersModuleName = getOrCreateExternalHelpersModuleNameIfNeeded(ᏑemitContext, sourceFile, ref (ᏑcompilerOptions).DerefOrNull(), helpers, hasExportStarsToExportValues, hasImportStar || hasImportDefault, fileModuleKind);
             if (externalHelpersModuleName != nil) {
+                var evalᴛ1 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(externalHelpersModuleNameText, ast.TokenFlagsNone);
+                var evalᴛ2 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewExternalModuleReference(evalᴛ1);
                 var externalHelpersImportDeclaration = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportEqualsDeclaration(
                     nil,
                     false,
                     externalHelpersModuleName,
-                    emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewExternalModuleReference(emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(externalHelpersModuleNameText, ast.TokenFlagsNone)));
+                    evalᴛ2);
                 emitContext.AddEmitFlags(externalHelpersImportDeclaration, printer.EFCustomPrologue);
                 return externalHelpersImportDeclaration;
             }
@@ -293,21 +302,27 @@ internal static ж<ast.Node> createExternalHelpersImportDeclarationIfNeeded(ж<p
             if (len(helperNames) > 0) {
                 slices.SortFunc<slice<@string>, @string>(helperNames, stringutil.CompareStringsCaseSensitive);
 
-                var importSpecifiers = core.Map(helperNames, ж<astꓸImportSpecifierNode> (@string name) => {
+                var importSpecifiers = core.Map(helperNames, [GoFunc("createExternalHelpersImportDeclarationIfNeeded.func1")] ж<astꓸImportSpecifierNode> (@string name) => {
                     if (ᏑemitContext.Value.IsFileLevelUniqueName(sourceFile, name, default)) {
-                        return ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, nil, ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name));
+                        var evalᴛ3 = ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name);
+                        return ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, nil, evalᴛ3);
                     } else {
-                        return ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), ᏑemitContext.Value.Factory.NewUnscopedHelperName(name));
+                        var evalᴛ4 = ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name);
+                        var evalᴛ5 = ᏑemitContext.Value.Factory.NewUnscopedHelperName(name);
+                        return ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, evalᴛ4, evalᴛ5);
                     }
                 });
-                var namedBindings = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedImports(emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(importSpecifiers));
+                var evalᴛ6 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(importSpecifiers);
+                var namedBindings = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedImports(evalᴛ6);
                 var parseNode = emitContext.MostOriginal(sourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
                 emitContext.AddEmitFlags(parseNode, printer.EFExternalHelpers);
 
+                var evalᴛ7 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportClause(ast.KindUnknown, nil, namedBindings);
+                var evalᴛ8 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(externalHelpersModuleNameText, ast.TokenFlagsNone);
                 var externalHelpersImportDeclaration = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportDeclaration(
                     nil,
-                    emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportClause(ast.KindUnknown, nil, namedBindings),
-                    emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(externalHelpersModuleNameText, ast.TokenFlagsNone),
+                    evalᴛ7,
+                    evalᴛ8,
                     nil);
 
                 emitContext.AddEmitFlags(externalHelpersImportDeclaration, printer.EFCustomPrologue);
@@ -320,15 +335,13 @@ internal static ж<ast.Node> createExternalHelpersImportDeclarationIfNeeded(ж<p
 
 internal static slice<ж<printer.EmitHelper>> getImportedHelpers(ж<printer.EmitContext> ᏑemitContext, ж<ast.SourceFile> sourceFile) {
     ref var emitContext = ref ᏑemitContext.DerefOrNull();
-    var helpersᴷ = new stackAppend<ж<printer.EmitHelper>>(moves: true);
 
     slice<ж<printer.EmitHelper>> helpers = default;
     foreach (var (_, helper) in range(emitContext.GetEmitHelpers(sourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()))) {
         if (!helper.Scoped) {
-            helpers = append(helpersᴷ, helpers, helper);
+            helpers = append(helpers, helper);
         }
     }
-    helpers = move2heap(helpersᴷ, helpers);
     return helpers;
 }
 

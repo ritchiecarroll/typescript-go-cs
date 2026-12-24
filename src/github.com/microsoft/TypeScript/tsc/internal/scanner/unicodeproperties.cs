@@ -14,7 +14,8 @@ partial class scanner_package {
     ["scx"] = "Script_Extensions"
 }; }
 
-internal static ж<collections.Set<@string>> binaryUnicodeProperties = collections.NewSetFromItems(
+internal static ж<collections.Set<@string>> binaryUnicodeProperties;
+internal static void initᴛbinaryUnicodeProperties() { binaryUnicodeProperties = collections.NewSetFromItems(
     (@string)"ASCII", (@string)"ASCII_Hex_Digit", (@string)"AHex", (@string)"Alphabetic", (@string)"Alpha", (@string)"Any", (@string)"Assigned",
     (@string)"Bidi_Control", (@string)"Bidi_C", (@string)"Bidi_Mirrored", (@string)"Bidi_M",
     (@string)"Case_Ignorable", (@string)"CI", (@string)"Cased",
@@ -46,14 +47,16 @@ internal static ж<collections.Set<@string>> binaryUnicodeProperties = collectio
     (@string)"Uppercase", (@string)"Upper",
     (@string)"Variation_Selector", (@string)"VS",
     (@string)"White_Space", (@string)"space",
-    (@string)"XID_Continue", (@string)"XIDC", (@string)"XID_Start", (@string)"XIDS");
+    (@string)"XID_Continue", (@string)"XIDC", (@string)"XID_Start", (@string)"XIDS"); }
 
-internal static ж<collections.Set<@string>> binaryUnicodePropertiesOfStrings = collections.NewSetFromItems(
+internal static ж<collections.Set<@string>> binaryUnicodePropertiesOfStrings;
+internal static void initᴛbinaryUnicodePropertiesOfStrings() { binaryUnicodePropertiesOfStrings = collections.NewSetFromItems(
     (@string)"Basic_Emoji", (@string)"Emoji_Keycap_Sequence", (@string)"RGI_Emoji_Modifier_Sequence",
     (@string)"RGI_Emoji_Flag_Sequence", (@string)"RGI_Emoji_Tag_Sequence",
-    (@string)"RGI_Emoji_ZWJ_Sequence", (@string)"RGI_Emoji");
+    (@string)"RGI_Emoji_ZWJ_Sequence", (@string)"RGI_Emoji"); }
 
-internal static ж<collections.Set<@string>> scriptValues = collections.NewSetFromItems(
+internal static ж<collections.Set<@string>> scriptValues;
+internal static void initᴛscriptValues() { scriptValues = collections.NewSetFromItems(
     (@string)"Adlm", (@string)"Adlam", (@string)"Aghb", (@string)"Caucasian_Albanian", (@string)"Ahom", (@string)"Arab", (@string)"Arabic",
     (@string)"Armi", (@string)"Imperial_Aramaic", (@string)"Armn", (@string)"Armenian", (@string)"Avst", (@string)"Avestan",
     (@string)"Bali", (@string)"Balinese", (@string)"Bamu", (@string)"Bamum", (@string)"Bass", (@string)"Bassa_Vah", (@string)"Batk", (@string)"Batak",
@@ -127,9 +130,10 @@ internal static ж<collections.Set<@string>> scriptValues = collections.NewSetFr
     (@string)"Zanb", (@string)"Zanabazar_Square",
     (@string)"Zinh", (@string)"Inherited", (@string)"Qaai",
     (@string)"Zyyy", (@string)"Common",
-    (@string)"Zzzz", (@string)"Unknown");
+    (@string)"Zzzz", (@string)"Unknown"); }
 
-internal static map<@string, ж<collections.Set<@string>>> valuesOfNonBinaryUnicodeProperties = new map<@string, ж<collections.Set<@string>>>{
+internal static map<@string, ж<collections.Set<@string>>> valuesOfNonBinaryUnicodeProperties;
+internal static void initᴛvaluesOfNonBinaryUnicodeProperties() { valuesOfNonBinaryUnicodeProperties = new map<@string, ж<collections.Set<@string>>>{
     ["General_Category"] = collections.NewSetFromItems(
         (@string)"C", (@string)"Other", (@string)"Cc", (@string)"Control", (@string)"cntrl", (@string)"Cf", (@string)"Format", (@string)"Cn", (@string)"Unassigned",
         (@string)"Co", (@string)"Private_Use", (@string)"Cs", (@string)"Surrogate",
@@ -147,6 +151,6 @@ internal static map<@string, ж<collections.Set<@string>>> valuesOfNonBinaryUnic
         (@string)"Zs", (@string)"Space_Separator"),
     ["Script"] = scriptValues,
     ["Script_Extensions"] = scriptValues
-};
+}; }
 
 } // end scanner_package

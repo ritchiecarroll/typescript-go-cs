@@ -5,7 +5,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using nodebuilder = go.github.com.microsoft.TypeScript.tsc.@internal.nodebuilder_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
@@ -23,13 +22,11 @@ partial struct VerbosityContext {
     public bool Truncated;
 }
 
-} partial class checkerᴛNodeBuilder {
-
-public static ж<printer.EmitContext> EmitContext(this ref NodeBuilder b) {
+internal static ж<printer.EmitContext> EmitContext⁔(/*this*/ ref NodeBuilder b) {
     return b.impl.e;
 }
 
-internal static void enterContext(this ref NodeBuilder b, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static void enterContext⁔(/*this*/ ref NodeBuilder b, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var verbosityLevel = ref heap<nint>(-1, out var ᏑverbosityLevel);
     ref var maxTruncationLength = ref heap<nint>(0, out var ᏑmaxTruncationLength);
     if (b.verbosity != nil) {
@@ -37,6 +34,7 @@ internal static void enterContext(this ref NodeBuilder b, ж<ast.Node> enclosing
         maxTruncationLength = b.verbosity.MaxTruncationLength;
     }
     b.ctxStack = append(b.ctxStack, b.impl.ctx);
+    var evalᴛ1 = ast.GetSourceFileOfNode(enclosingDeclaration);
     b.impl.ctx = Ꮡ(new NodeBuilderContext(
         host: b.host,
         tracker: tracker,
@@ -45,7 +43,7 @@ internal static void enterContext(this ref NodeBuilder b, ж<ast.Node> enclosing
         maxExpansionDepth: verbosityLevel,
         maxTruncationLength: maxTruncationLength,
         enclosingDeclaration: enclosingDeclaration,
-        enclosingFile: ast.GetSourceFileOfNode(enclosingDeclaration),
+        enclosingFile: evalᴛ1,
         inferTypeParameters: new slice<ж<Type>>(0),
         symbolDepth: new map<CompositeSymbolIdentity, nint>(),
         trackedSymbols: new slice<ж<TrackedSymbolArgs>>(0),
@@ -57,7 +55,7 @@ internal static void enterContext(this ref NodeBuilder b, ж<ast.Node> enclosing
     b.impl.ctx.tracker = tracker;
 }
 
-internal static void propagateVerbosityOut(this ref NodeBuilder b) {
+internal static void propagateVerbosityOut⁔(/*this*/ ref NodeBuilder b) {
     if (b.verbosity != nil) {
         if (b.impl.ctx.canIncreaseExpansionDepth) {
             b.verbosity.CanIncreaseVerbosity = true;
@@ -68,7 +66,7 @@ internal static void propagateVerbosityOut(this ref NodeBuilder b) {
     }
 }
 
-internal static void popContext(this ref NodeBuilder b) {
+internal static void popContext⁔(/*this*/ ref NodeBuilder b) {
     nint stackSize = len(b.ctxStack);
     if (stackSize == 0) {
         b.impl.ctx = default;
@@ -78,56 +76,44 @@ internal static void popContext(this ref NodeBuilder b) {
     }
 }
 
-internal static ж<ast.Node> exitContext(this ж<NodeBuilder> Ꮡb, ж<ast.Node> result) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var b = ref Ꮡb.DerefOrNull();
+internal static ж<ast.Node> exitContext⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Node> result) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var b = ref Ꮡb.DerefOrNull();
 
-        b.propagateVerbosityOut();
-        b.exitContextCheck();
-        ᒐd1 = true;
-        if (b.impl.ctx.encounteredError) {
-            return default;
-        }
-        return result;
+    b.propagateVerbosityOut();
+    b.exitContextCheck();
+    /* defer b.popContext() */ ᒐd1 = true;
+    if (b.impl.ctx.encounteredError) {
+        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡb.DerefOrNull().popContext(); ᒐ.Run(); }
-}
+    return result;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡb.DerefOrNull().popContext(); ᒐ.Run(); } }
 
-internal static slice<ж<ast.Node>> exitContextSlice(this ж<NodeBuilder> Ꮡb, slice<ж<ast.Node>> result) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var b = ref Ꮡb.DerefOrNull();
+internal static slice<ж<ast.Node>> exitContextSlice⁔(/*this*/ ж<NodeBuilder> Ꮡb, slice<ж<ast.Node>> result) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var b = ref Ꮡb.DerefOrNull();
 
-        b.propagateVerbosityOut();
-        b.exitContextCheck();
-        ᒐd1 = true;
-        if (b.impl.ctx.encounteredError) {
-            return default;
-        }
-        return result;
+    b.propagateVerbosityOut();
+    b.exitContextCheck();
+    /* defer b.popContext() */ ᒐd1 = true;
+    if (b.impl.ctx.encounteredError) {
+        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡb.DerefOrNull().popContext(); ᒐ.Run(); }
-}
+    return result;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡb.DerefOrNull().popContext(); ᒐ.Run(); } }
 
-internal static void exitContextCheck(this ref NodeBuilder b) {
+internal static partial void exitContextCheck⁔(/*this*/ ref NodeBuilder b) {
     if (b.impl.ctx.truncating && (nodebuilder.Flags)(b.impl.ctx.flags & nodebuilder.FlagsNoTruncation) != 0) {
         b.impl.ctx.tracker.ReportTruncationError();
     }
 }
 
-public static ж<ast.Node> IndexInfoToIndexSignatureDeclaration(this ж<NodeBuilder> Ꮡb, ж<IndexInfo> info, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> IndexInfoToIndexSignatureDeclaration⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<IndexInfo> info, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.indexInfoToIndexSignatureDeclarationHelper(info, nil));
 }
 
-public static ж<ast.Node> SerializeReturnTypeForSignature(this ж<NodeBuilder> Ꮡb, ж<ast.Node> signatureDeclaration, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static partial ж<ast.Node> SerializeReturnTypeForSignature⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Node> signatureDeclaration, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
@@ -138,7 +124,7 @@ public static ж<ast.Node> SerializeReturnTypeForSignature(this ж<NodeBuilder> 
     return Ꮡb.exitContext(result);
 }
 
-public static slice<ж<ast.Node>> SerializeTypeParametersForSignature(this ж<NodeBuilder> Ꮡb, ж<ast.Node> signatureDeclaration, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static slice<ж<ast.Node>> SerializeTypeParametersForSignature⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Node> signatureDeclaration, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
@@ -147,28 +133,28 @@ public static slice<ж<ast.Node>> SerializeTypeParametersForSignature(this ж<No
     return Ꮡb.exitContextSlice(typeParams);
 }
 
-public static ж<ast.Node> SerializeTypeForDeclaration(this ж<NodeBuilder> Ꮡb, ж<ast.Node> declaration, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> SerializeTypeForDeclaration⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Node> declaration, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.serializeTypeForDeclaration(declaration, nil, symbol, true));
 }
 
-public static ж<ast.Node> SerializeTypeForExpression(this ж<NodeBuilder> Ꮡb, ж<ast.Node> expr, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> SerializeTypeForExpression⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Node> expr, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.serializeTypeForExpression(expr));
 }
 
-public static ж<ast.Node> SignatureToSignatureDeclaration(this ж<NodeBuilder> Ꮡb, ж<Signature> signature, ast.Kind kind, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> SignatureToSignatureDeclaration⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<Signature> signature, ast.Kind kind, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.signatureToSignatureDeclarationHelper(signature, kind, nil));
 }
 
-public static slice<ж<ast.Node>> ExpandSymbolForHover(this ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning) {
+internal static slice<ж<ast.Node>> ExpandSymbolForHover⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(nil, (nodebuilder.Flags)((nodebuilder.Flags)(nodebuilder.FlagsIgnoreErrors | nodebuilder.FlagsMultilineObjectLiterals) | nodebuilder.FlagsUseAliasDefinedOutsideCurrentScope), nodebuilder.InternalFlagsNone, default);
@@ -210,8 +196,6 @@ public static slice<ж<ast.Node>> ExpandSymbolForHover(this ж<NodeBuilder> Ꮡb
     return Ꮡb.exitContextSlice(result);
 }
 
-} partial class checker_package {
-
 internal static ж<ast.Node> simplifyClassDeclaration(ж<ast.NodeFactory> Ꮡf, ж<ast.Node> ᏑclassDecl, ref ast.Symbol symbol) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var classDecl = ref ᏑclassDecl.DerefOrNull();
@@ -252,72 +236,68 @@ internal static ж<ast.Node> simplifyModifiers(ж<ast.NodeFactory> Ꮡf, ж<ast.
     return ast.ReplaceModifiers(Ꮡf, newDecl, f.NewModifierList(ast.CreateModifiersFromModifierFlags(modifiers, Ꮡf.NewModifier)));
 }
 
-} partial class checkerᴛNodeBuilder {
-
-public static ж<ast.Node> SymbolToEntityName(this ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> SymbolToEntityName⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.symbolToName(symbol, meaning, false));
 }
 
-public static ж<ast.Node> SymbolToExpression(this ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> SymbolToExpression⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.symbolToExpression(symbol, meaning));
 }
 
-public static ж<ast.Node> SymbolToNode(this ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> SymbolToNode⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ast.SymbolFlags meaning, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.symbolToNode(symbol, meaning));
 }
 
-public static ж<ast.Node> SymbolToParameterDeclaration(this NodeBuilder bʗp, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> SymbolToParameterDeclaration⁔(/*this*/ NodeBuilder bʗp, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref heap(bʗp, out var Ꮡb);
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.symbolToParameterDeclaration(symbol, false));
 }
 
-public static slice<ж<ast.Node>> SymbolToTypeParameterDeclarations(this ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static slice<ж<ast.Node>> SymbolToTypeParameterDeclarations⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContextSlice(b.impl.symbolToTypeParameterDeclarations(symbol));
 }
 
-public static ж<ast.Node> TypeParameterToDeclaration(this ж<NodeBuilder> Ꮡb, ж<Type> parameter, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> TypeParameterToDeclaration⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<Type> parameter, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.typeParameterToDeclaration(parameter));
 }
 
-public static ж<ast.Node> TypePredicateToTypePredicateNode(this ж<NodeBuilder> Ꮡb, ж<TypePredicate> predicate, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> TypePredicateToTypePredicateNode⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<TypePredicate> predicate, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.typePredicateToTypePredicateNode(predicate));
 }
 
-public static ж<ast.Node> TypeToTypeNode(this ж<NodeBuilder> Ꮡb, ж<Type> typ, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> TypeToTypeNode⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<Type> typ, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.typeToTypeNode(typ));
 }
 
-public static ж<ast.Node> TryJSTypeNodeToTypeNode(this ж<NodeBuilder> Ꮡb, ж<ast.Node> node, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
+internal static ж<ast.Node> TryJSTypeNodeToTypeNode⁔(/*this*/ ж<NodeBuilder> Ꮡb, ж<ast.Node> node, ж<ast.Node> enclosingDeclaration, nodebuilder.Flags flags, nodebuilder.InternalFlags internalFlags, nodebuilder.SymbolTracker tracker) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     b.enterContext(enclosingDeclaration, flags, internalFlags, tracker);
     return Ꮡb.exitContext(b.impl.tryJSTypeNodeToTypeNode(node));
 }
-
-} partial class checker_package {
 
 public static ж<NodeBuilder> NewNodeBuilder(ж<Checker> ch, ж<printer.EmitContext> e) {
     return NewNodeBuilderEx(ch, e, default);
@@ -330,12 +310,10 @@ public static ж<NodeBuilder> NewNodeBuilderEx(ж<Checker> Ꮡch, ж<printer.Emi
     return Ꮡ(new NodeBuilder(impl: impl, ctxStack: new slice<ж<NodeBuilderContext>>(0, 1), host: ch.program));
 }
 
-} partial class checkerᴛChecker {
-
-internal static (ж<NodeBuilder>, Action) getNodeBuilder(this ж<Checker> Ꮡc) {
+internal static (ж<NodeBuilder>, Action) getNodeBuilder⁔(/*this*/ ж<Checker> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
-    var releaseNodes = () => {
+    var releaseNodes = [GoFunc("(*Checker).getNodeBuilder.func1")] () => {
         Ꮡc.Value.typeToStringNodebuilder.EmitContext().Factory.of(printer.NodeFactory.ᏑΔNodeFactory).ReleaseArenas();
     };
     if (c.typeToStringNodebuilder != nil) {
@@ -345,9 +323,9 @@ internal static (ж<NodeBuilder>, Action) getNodeBuilder(this ж<Checker> Ꮡc) 
     return (c.typeToStringNodebuilder, releaseNodes);
 }
 
-internal static ж<NodeBuilder> getNodeBuilderEx(this ж<Checker> Ꮡc, map<ж<astꓸIdentifierNode>, ж<ast.Symbol>> idToSymbol) {
+internal static ж<NodeBuilder> getNodeBuilderEx⁔(/*this*/ ж<Checker> Ꮡc, map<ж<astꓸIdentifierNode>, ж<ast.Symbol>> idToSymbol) {
     var b = NewNodeBuilderEx(Ꮡc, printer.NewEmitContext(), idToSymbol);
     return b;
 }
 
-} // end checkerᴛChecker
+} // end checker_package

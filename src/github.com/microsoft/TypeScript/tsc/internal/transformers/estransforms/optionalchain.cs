@@ -5,7 +5,6 @@ using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -13,9 +12,7 @@ partial struct optionalChainTransformer {
     /*embed*/ public go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package.Transformer Transformer;
 }
 
-} partial class estransformsᴛoptionalChainTransformer {
-
-internal static ж<ast.Node> visit(this ref optionalChainTransformer ch, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref optionalChainTransformer ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsOptionalChaining) == 0) {
@@ -40,7 +37,7 @@ internal static ж<ast.Node> visit(this ref optionalChainTransformer ch, ж<ast.
 
 }
 
-internal static ж<ast.Node> visitCallExpression(this ref optionalChainTransformer ch, ж<ast.CallExpression> Ꮡnode, bool captureThisArg) {
+internal static ж<ast.Node> visitCallExpression⁔(/*this*/ ref optionalChainTransformer ch, ж<ast.CallExpression> Ꮡnode, bool captureThisArg) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsOptionalChain) != 0) {
@@ -52,7 +49,10 @@ internal static ж<ast.Node> visitCallExpression(this ref optionalChainTransform
             var expression = ch.visitParenthesizedExpression(node.Expression.AsParenthesizedExpression(), true, false);
             var args = ch.Transformer.Visitor().VisitNodes(node.Arguments);
             if (ast.IsSyntheticReferenceExpression(expression)) {
-                var res = ch.Transformer.Factory().NewFunctionCallCall((~expression.AsSyntheticReferenceExpression()).Expression, expression.AsSyntheticReferenceExpression().ThisArg, args.Nodes);
+                var evalᴛ1 = ch.Transformer.Factory();
+                var evalᴛ2 = expression.AsSyntheticReferenceExpression();
+                var evalᴛ3 = expression.AsSyntheticReferenceExpression();
+                var res = evalᴛ1.NewFunctionCallCall((~evalᴛ2).Expression, evalᴛ3.ThisArg, args.Nodes);
                 res.Loc = node.Loc;
                 ch.Transformer.EmitContext().SetOriginal(res, Ꮡnode.of(ast.CallExpression.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
                 return res;
@@ -63,7 +63,7 @@ internal static ж<ast.Node> visitCallExpression(this ref optionalChainTransform
     return ch.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.CallExpression.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitParenthesizedExpression(this ref optionalChainTransformer ch, ж<ast.ParenthesizedExpression> Ꮡnode, bool captureThisArg, bool isDelete) {
+internal static ж<ast.Node> visitParenthesizedExpression⁔(/*this*/ ref optionalChainTransformer ch, ж<ast.ParenthesizedExpression> Ꮡnode, bool captureThisArg, bool isDelete) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = ch.visitNonOptionalExpression(node.Expression, captureThisArg, isDelete);
@@ -76,7 +76,7 @@ internal static ж<ast.Node> visitParenthesizedExpression(this ref optionalChain
     return ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParenthesizedExpression(Ꮡnode, expr);
 }
 
-internal static ж<astꓸExpression> visitPropertyOrElementAccessExpression(this ref optionalChainTransformer ch, ж<astꓸExpression> Ꮡnode, bool captureThisArg, bool isDelete) {
+internal static ж<astꓸExpression> visitPropertyOrElementAccessExpression⁔(/*this*/ ref optionalChainTransformer ch, ж<astꓸExpression> Ꮡnode, bool captureThisArg, bool isDelete) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsOptionalChain) != 0) {
@@ -112,7 +112,7 @@ internal static ж<astꓸExpression> visitPropertyOrElementAccessExpression(this
     return expression;
 }
 
-internal static ж<ast.Node> visitDeleteExpression(this ref optionalChainTransformer ch, ж<ast.DeleteExpression> Ꮡnode) {
+internal static ж<ast.Node> visitDeleteExpression⁔(/*this*/ ref optionalChainTransformer ch, ж<ast.DeleteExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var unwrapped = ast.SkipParentheses(node.Expression);
@@ -122,7 +122,7 @@ internal static ж<ast.Node> visitDeleteExpression(this ref optionalChainTransfo
     return ch.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.DeleteExpression.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<astꓸExpression> visitNonOptionalExpression(this ref optionalChainTransformer ch, ж<astꓸExpression> Ꮡnode, bool captureThisArg, bool isDelete) {
+internal static ж<astꓸExpression> visitNonOptionalExpression⁔(/*this*/ ref optionalChainTransformer ch, ж<astꓸExpression> Ꮡnode, bool captureThisArg, bool isDelete) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -140,8 +140,6 @@ internal static ж<astꓸExpression> visitNonOptionalExpression(this ref optiona
     }}
 
 }
-
-} partial class estransforms_package {
 
 partial struct flattenResult {
     internal ж<astꓸExpression> expression;
@@ -173,9 +171,7 @@ internal static bool isCallChain(ж<ast.Node> Ꮡnode) {
     return ast.IsCallExpression(Ꮡnode) && (ast.NodeFlags)(node.Flags & ast.NodeFlagsOptionalChain) != 0;
 }
 
-} partial class estransformsᴛoptionalChainTransformer {
-
-internal static ж<ast.Node> visitOptionalExpression(this ref optionalChainTransformer ch, ж<ast.Node> Ꮡnode, bool captureThisArg, bool isDelete) {
+internal static ж<ast.Node> visitOptionalExpression⁔(/*this*/ ref optionalChainTransformer ch, ж<ast.Node> Ꮡnode, bool captureThisArg, bool isDelete) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var r = flattenChain(Ꮡnode);
@@ -264,8 +260,6 @@ internal static ж<ast.Node> visitOptionalExpression(this ref optionalChainTrans
     ch.Transformer.EmitContext().SetOriginal(target, Ꮡnode.AsNode());
     return target;
 }
-
-} partial class estransforms_package {
 
 internal static ж<transformers.Transformer> newOptionalChainTransformer(ж<transformers.TransformOptions> Ꮡopts) {
     ref var opts = ref Ꮡopts.DerefOrNull();

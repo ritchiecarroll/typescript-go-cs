@@ -4,8 +4,6 @@
 
 namespace go.github.com.go_json_experiment;
 
-using static json_package;
-
 partial class json_package {
 
 partial struct supportFormatTag {
@@ -18,13 +16,9 @@ internal static ref supportFormatTag enableFormatTag => ref ((StaticBox<supportF
 internal static readonly ж<supportFormatTag> ᏑdisableFormatTag = new StaticBox<supportFormatTag>(new supportFormatTag(v: false));
 internal static ref supportFormatTag disableFormatTag => ref ((StaticBox<supportFormatTag>)ᏑdisableFormatTag).ValueSlot;
 
-} partial class jsonᴛsupportFormatTag {
-
-internal static bool ExperimentalSupportFormatTag(this ref supportFormatTag o) {
+internal static bool ExperimentalSupportFormatTag⁔(/*this*/ ref supportFormatTag o) {
     return o.v;
 }
-
-} partial class json_package {
 
 public static Options ExperimentalSupportFormatTag(bool v) {
     if (v) {

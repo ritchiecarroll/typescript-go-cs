@@ -6,17 +6,12 @@ namespace go.github.com.go_json_experiment.json.@internal;
 
 using @internal = go.github.com.go_json_experiment.json.internal_package;
 using go.github.com.go_json_experiment.json;
-using static jsonflags_package;
 
 partial class jsonflags_package {
 
 partial struct Bools /*num:uint64*/;
 
-} partial class jsonflagsᴛBools {
-
-public static void JSONOptions(this Bools _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} partial class jsonflags_package {
+internal static void JSONOptions⁔(/*this*/ Bools _Δp0, @internal.NotForPublicUse _Δp1) { }
 
 public static Bools AllFlags => /* AllCoderFlags | AllArshalV2Flags | AllArshalV1Flags */ unchecked((Bools)8796093022206);
 public static Bools AllCoderFlags => /* (maxCoderFlag - 1) - initFlag */ 262142;
@@ -117,33 +112,31 @@ partial struct Flags {
     public uint64 Presence, Values;
 }
 
-} partial class jsonflagsᴛFlags {
-
-public static void Join(this ref Flags dst, Flags src) {
+internal static void Join⁔(/*this*/ ref Flags dst, Flags src) {
     dst.Presence |= (uint64)(src.Presence);
     dst.Values &= (uint64)(~src.Presence);
     dst.Values |= (uint64)(src.Values);
 }
 
-public static void Set(this ref Flags fs, Bools f) {
+internal static void Set⁔(/*this*/ ref Flags fs, Bools f) {
     var id = (uint64)f & ~(uint64)1;
     fs.Presence |= (uint64)(id);
     fs.Values &= (uint64)(~id);
     fs.Values |= (uint64)((uint64)((Bools)(f & 1)) * id);
 }
 
-public static bool Get(this Flags fs, Bools f) {
+internal static bool Get⁔(/*this*/ Flags fs, Bools f) {
     return (fs.Values & (uint64)f) > 0;
 }
 
-public static bool Has(this Flags fs, Bools f) {
+internal static bool Has⁔(/*this*/ Flags fs, Bools f) {
     return (fs.Presence & (uint64)f) > 0;
 }
 
-public static void Clear(this ref Flags fs, Bools f) {
+internal static void Clear⁔(/*this*/ ref Flags fs, Bools f) {
     var mask = (uint64)(~f);
     fs.Presence &= (uint64)(mask);
     fs.Values &= (uint64)(mask);
 }
 
-} // end jsonflagsᴛFlags
+} // end jsonflags_package

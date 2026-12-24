@@ -11,8 +11,7 @@ using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸany = Span<any>;
-using static binder_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class binder_package {
 
@@ -76,12 +75,8 @@ partial struct ActiveLabel {
     internal bool referenced;
 }
 
-} partial class binderᴛActiveLabel {
-
-public static ж<ast.FlowNode> BreakTarget(this ref ActiveLabel label) { return label.breakTarget; }
-public static ж<ast.FlowNode> ContinueTarget(this ref ActiveLabel label) { return label.continueTarget; }
-
-} partial class binder_package {
+internal static ж<ast.FlowNode> BreakTarget⁔(/*this*/ ref ActiveLabel label) { return label.breakTarget; }
+internal static ж<ast.FlowNode> ContinueTarget⁔(/*this*/ ref ActiveLabel label) { return label.continueTarget; }
 
 public static void BindSourceFile(ж<ast.SourceFile> @file) {
     if (!@file.IsBound()) {
@@ -90,7 +85,7 @@ public static void BindSourceFile(ж<ast.SourceFile> @file) {
 }
 
 [GoLazy] partial class lazyᴛbinderPool { internal static readonly ж<sync.Pool> ᏑbinderPool = new StaticBox<sync.Pool>(new sync.Pool(
-    New: () => {
+    New: [GoFunc("init.func1")] () => {
         var b = Ꮡ(new Binder());
         var bʗ1 = b;
                 b.bindFunc = (ж<ast.Node> p1) => bʗ1.bind(p1);
@@ -113,25 +108,18 @@ internal static void putBinder(ж<Binder> Ꮡb) {
 internal static void bindSourceFile(ж<ast.SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
-    Ꮡfile.BindOnce(() => {
-        GoFrame ᒐ = default;
-        try {
-            var b = getBinder();
-            defer(putBinder, b, ref ᒐ);
-            b.@file = Ꮡfile;
-            b.unreachableFlow = b.newFlowNode(ast.FlowFlagsUnreachable);
-            b.bind(Ꮡfile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-            b.bindDeferredExpandoAssignments();
-            Ꮡfile.Value.SymbolCount = b.symbolCount;
-        }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-        finally { ᒐ.Run(); }
-    });
+    Ꮡfile.BindOnce([GoFunc("bindSourceFile.func1")] () => { GoFrame ᒐ = default; try {
+        var b = getBinder();
+        defer(putBinder, b, ref ᒐ);
+        b.@file = Ꮡfile;
+        b.unreachableFlow = b.newFlowNode(ast.FlowFlagsUnreachable);
+        b.bind(Ꮡfile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+        b.bindDeferredExpandoAssignments();
+        Ꮡfile.Value.SymbolCount = b.symbolCount;
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
 }
 
-} partial class binderᴛBinder {
-
-internal static ж<ast.Symbol> newSymbol(this ref Binder b, ast.SymbolFlags flags, @string name) {
+internal static ж<ast.Symbol> newSymbol⁔(/*this*/ ref Binder b, ast.SymbolFlags flags, @string name) {
     b.symbolCount++;
     var result = b.symbolArena.New();
     result.Flags = flags;
@@ -139,11 +127,11 @@ internal static ж<ast.Symbol> newSymbol(this ref Binder b, ast.SymbolFlags flag
     return result;
 }
 
-internal static ж<ast.Symbol> declareSymbol(this ref Binder b, ast.SymbolTable symbolTable, ж<ast.Symbol> parent, ж<ast.Node> node, ast.SymbolFlags includes, ast.SymbolFlags excludes) {
+internal static ж<ast.Symbol> declareSymbol⁔(/*this*/ ref Binder b, ast.SymbolTable symbolTable, ж<ast.Symbol> parent, ж<ast.Node> node, ast.SymbolFlags includes, ast.SymbolFlags excludes) {
     return b.declareSymbolEx(symbolTable, parent, node, includes, excludes, false, false);
 }
 
-internal static ж<ast.Symbol> declareSymbolEx(this ref Binder b, ast.SymbolTable symbolTable, ж<ast.Symbol> parent, ж<ast.Node> Ꮡnode, ast.SymbolFlags includes, ast.SymbolFlags excludes, bool isReplaceableByMethod, bool isComputedName) {
+internal static ж<ast.Symbol> declareSymbolEx⁔(/*this*/ ref Binder b, ast.SymbolTable symbolTable, ж<ast.Symbol> parent, ж<ast.Node> Ꮡnode, ast.SymbolFlags includes, ast.SymbolFlags excludes, bool isReplaceableByMethod, bool isComputedName) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     debug.Assert(isComputedName || !ast.HasDynamicName(Ꮡnode));
@@ -217,7 +205,10 @@ internal static ж<ast.Symbol> declareSymbolEx(this ref Binder b, ast.SymbolTabl
                     diag = b.createDiagnosticForNode(declarationName, message);
                 }
                 if (ast.IsTypeAliasDeclaration(Ꮡnode) && ast.NodeIsMissing(node.Type()) && ast.HasSyntacticModifier(Ꮡnode, ast.ModifierFlagsExport) && (ast.SymbolFlags)(symbol.Flags & ((ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsAlias | ast.SymbolFlagsType) | ast.SymbolFlagsNamespace))) != 0) {
-                    diag.AddRelatedInfo(b.createDiagnosticForNode(Ꮡnode, diagnostics.Did_you_mean_0, "export type { " + node.AsTypeAliasDeclaration().Name().Text() + " }"));
+                    var evalᴛ1 = node.AsTypeAliasDeclaration();
+                    var evalᴛ2 = evalᴛ1.Name();
+                    var evalᴛ3 = evalᴛ2.Text();
+                    diag.AddRelatedInfo(b.createDiagnosticForNode(Ꮡnode, diagnostics.Did_you_mean_0, "export type { " + evalᴛ3 + " }"));
                 }
                 foreach (var (index, declaration) in range(symbol.Declarations)) {
                     ж<ast.Node> decl = ast.GetNameOfDeclaration(declaration);
@@ -255,7 +246,7 @@ internal static ж<ast.Symbol> declareSymbolEx(this ref Binder b, ast.SymbolTabl
     return symbol;
 }
 
-internal static @string getDeclarationName(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static @string getDeclarationName⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsExportAssignment(Ꮡnode)) {
@@ -321,7 +312,7 @@ internal static @string getDeclarationName(this ref Binder b, ж<ast.Node> Ꮡno
     return ast.InternalSymbolNameMissing;
 }
 
-internal static @string getDisplayName(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static @string getDisplayName⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var nameNode = node.Name();
@@ -335,15 +326,11 @@ internal static @string getDisplayName(this ref Binder b, ж<ast.Node> Ꮡnode) 
     return "(Missing)";
 }
 
-} partial class binder_package {
-
 public static @string GetSymbolNameForPrivateIdentifier(ж<ast.Symbol> containingClassSymbol, @string description) {
     return ast.InternalSymbolNamePrefix + "#" + strconv.Itoa((nint)ast.GetSymbolId(containingClassSymbol)) + "@" + description;
 }
 
-} partial class binderᴛBinder {
-
-internal static ж<ast.Symbol> declareModuleMember(this ref Binder b, ж<ast.Node> Ꮡnode, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
+internal static ж<ast.Symbol> declareModuleMember⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var container = b.container;
@@ -370,21 +357,21 @@ internal static ж<ast.Symbol> declareModuleMember(this ref Binder b, ж<ast.Nod
     return b.declareSymbol(ast.GetLocals(container), nil, Ꮡnode, symbolFlags, symbolExcludes);
 }
 
-internal static ж<ast.Symbol> declareClassMember(this ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
+internal static ж<ast.Symbol> declareClassMember⁔(/*this*/ ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
     if (ast.IsStatic(node)) {
         return b.declareSymbol(ast.GetExports(b.container.Symbol()), b.container.Symbol(), node, symbolFlags, symbolExcludes);
     }
     return b.declareSymbol(ast.GetMembers(b.container.Symbol()), b.container.Symbol(), node, symbolFlags, symbolExcludes);
 }
 
-internal static ж<ast.Symbol> declareSourceFileMember(this ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
+internal static ж<ast.Symbol> declareSourceFileMember⁔(/*this*/ ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
     if (ast.IsExternalModule(b.@file)) {
         return b.declareModuleMember(node, symbolFlags, symbolExcludes);
     }
     return b.declareSymbol(ast.GetLocals(b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()), nil, node, symbolFlags, symbolExcludes);
 }
 
-internal static ж<ast.Symbol> declareSymbolAndAddToSymbolTable(this ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
+internal static ж<ast.Symbol> declareSymbolAndAddToSymbolTable⁔(/*this*/ ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
     switch (b.container.Kind) {
     case var ᴛ when ᴛ == ast.KindModuleDeclaration: {
         return b.declareModuleMember(node, symbolFlags, symbolExcludes);
@@ -408,32 +395,32 @@ internal static ж<ast.Symbol> declareSymbolAndAddToSymbolTable(this ref Binder 
     throw panic("Unhandled case in declareSymbolAndAddToSymbolTable");
 }
 
-internal static ж<ast.FlowNode> newFlowNode(this ref Binder b, ast.FlowFlags flags) {
+internal static ж<ast.FlowNode> newFlowNode⁔(/*this*/ ref Binder b, ast.FlowFlags flags) {
     var result = b.flowNodeArena.New();
     result.Flags = flags;
     return result;
 }
 
-internal static ж<ast.FlowNode> newFlowNodeEx(this ref Binder b, ast.FlowFlags flags, ж<ast.Node> node, ж<ast.FlowNode> antecedent) {
+internal static ж<ast.FlowNode> newFlowNodeEx⁔(/*this*/ ref Binder b, ast.FlowFlags flags, ж<ast.Node> node, ж<ast.FlowNode> antecedent) {
     var result = b.newFlowNode(flags);
     result.Node = node;
     result.Antecedent = antecedent;
     return result;
 }
 
-internal static ж<astꓸFlowLabel> createLoopLabel(this ref Binder b) {
+internal static ж<astꓸFlowLabel> createLoopLabel⁔(/*this*/ ref Binder b) {
     return b.newFlowNode(ast.FlowFlagsLoopLabel);
 }
 
-internal static ж<astꓸFlowLabel> createBranchLabel(this ref Binder b) {
+internal static ж<astꓸFlowLabel> createBranchLabel⁔(/*this*/ ref Binder b) {
     return b.newFlowNode(ast.FlowFlagsBranchLabel);
 }
 
-internal static ж<ast.FlowNode> createReduceLabel(this ref Binder b, ж<astꓸFlowLabel> target, ж<ast.FlowList> antecedents, ж<ast.FlowNode> antecedent) {
+internal static ж<ast.FlowNode> createReduceLabel⁔(/*this*/ ref Binder b, ж<astꓸFlowLabel> target, ж<ast.FlowList> antecedents, ж<ast.FlowNode> antecedent) {
     return b.newFlowNodeEx(ast.FlowFlagsReduceLabel, ast.NewFlowReduceLabelData(target, antecedents), antecedent);
 }
 
-internal static ж<ast.FlowNode> createFlowCondition(this ref Binder b, ast.FlowFlags flags, ж<ast.FlowNode> Ꮡantecedent, ж<ast.Node> Ꮡexpression) {
+internal static ж<ast.FlowNode> createFlowCondition⁔(/*this*/ ref Binder b, ast.FlowFlags flags, ж<ast.FlowNode> Ꮡantecedent, ж<ast.Node> Ꮡexpression) {
     ref var antecedent = ref Ꮡantecedent.DerefOrNull();
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
@@ -456,7 +443,7 @@ internal static ж<ast.FlowNode> createFlowCondition(this ref Binder b, ast.Flow
     return b.newFlowNodeEx(flags, Ꮡexpression, Ꮡantecedent);
 }
 
-internal static ж<ast.FlowNode> createFlowMutation(this ref Binder b, ast.FlowFlags flags, ж<ast.FlowNode> antecedent, ж<ast.Node> node) {
+internal static ж<ast.FlowNode> createFlowMutation⁔(/*this*/ ref Binder b, ast.FlowFlags flags, ж<ast.FlowNode> antecedent, ж<ast.Node> node) {
     setFlowNodeReferenced(ref (antecedent).DerefOrNull());
     b.hasFlowEffects = true;
     var result = b.newFlowNodeEx(flags, node, antecedent);
@@ -466,38 +453,37 @@ internal static ж<ast.FlowNode> createFlowMutation(this ref Binder b, ast.FlowF
     return result;
 }
 
-internal static ж<ast.FlowNode> createFlowSwitchClause(this ref Binder b, ж<ast.FlowNode> antecedent, ж<ast.Node> switchStatement, nint clauseStart, nint clauseEnd) {
+internal static ж<ast.FlowNode> createFlowSwitchClause⁔(/*this*/ ref Binder b, ж<ast.FlowNode> antecedent, ж<ast.Node> switchStatement, nint clauseStart, nint clauseEnd) {
     setFlowNodeReferenced(ref (antecedent).DerefOrNull());
     return b.newFlowNodeEx(ast.FlowFlagsSwitchClause, ast.NewFlowSwitchClauseData(switchStatement, clauseStart, clauseEnd), antecedent);
 }
 
-internal static ж<ast.FlowNode> createFlowCall(this ref Binder b, ж<ast.FlowNode> antecedent, ж<ast.Node> node) {
+internal static ж<ast.FlowNode> createFlowCall⁔(/*this*/ ref Binder b, ж<ast.FlowNode> antecedent, ж<ast.Node> node) {
     setFlowNodeReferenced(ref (antecedent).DerefOrNull());
     b.hasFlowEffects = true;
     return b.newFlowNodeEx(ast.FlowFlagsCall, node, antecedent);
 }
 
-internal static ж<ast.FlowList> newFlowList(this ref Binder b, ж<ast.FlowNode> head, ж<ast.FlowList> tail) {
+internal static ж<ast.FlowList> newFlowList⁔(/*this*/ ref Binder b, ж<ast.FlowNode> head, ж<ast.FlowList> tail) {
     var result = b.flowListArena.New();
     result.Flow = head;
     result.Next = tail;
     return result;
 }
 
-internal static ж<ast.FlowList> combineFlowLists(this ref Binder b, ж<ast.FlowList> Ꮡhead, ж<ast.FlowList> tail) {
+internal static ж<ast.FlowList> combineFlowLists⁔(/*this*/ ref Binder b, ж<ast.FlowList> Ꮡhead, ж<ast.FlowList> tail) {
     ref var head = ref Ꮡhead.DerefOrNull();
 
     if (Ꮡhead == nil) {
         return tail;
     }
-    return b.newFlowList(head.Flow, b.combineFlowLists(head.Next, tail));
+    var evalᴛ1 = b.combineFlowLists(head.Next, tail);
+    return b.newFlowList(head.Flow, evalᴛ1);
 }
 
-internal static slice<ж<ast.Node>> newSingleDeclaration(this ref Binder b, ж<ast.Node> declaration) {
+internal static slice<ж<ast.Node>> newSingleDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> declaration) {
     return b.singleDeclarationsArena.NewSlice1(declaration);
 }
-
-} partial class binder_package {
 
 internal static void setFlowNodeReferenced(ref ast.FlowNode flow) {
     if ((ast.FlowFlags)(flow.Flags & ast.FlowFlagsReferenced) == 0) {
@@ -507,9 +493,7 @@ internal static void setFlowNodeReferenced(ref ast.FlowNode flow) {
     }
 }
 
-} partial class binderᴛBinder {
-
-internal static void addAntecedent(this ref Binder b, ж<astꓸFlowLabel> Ꮡlabel, ж<ast.FlowNode> Ꮡantecedent) {
+internal static void addAntecedent⁔(/*this*/ ref Binder b, ж<astꓸFlowLabel> Ꮡlabel, ж<ast.FlowNode> Ꮡantecedent) {
     ref var label = ref Ꮡlabel.DerefOrNull();
     ref var antecedent = ref Ꮡantecedent.DerefOrNull();
 
@@ -531,7 +515,7 @@ internal static void addAntecedent(this ref Binder b, ж<astꓸFlowLabel> Ꮡlab
     setFlowNodeReferenced(ref (Ꮡantecedent).DerefOrNull());
 }
 
-internal static ж<ast.FlowNode> finishFlowLabel(this ref Binder b, ж<astꓸFlowLabel> Ꮡlabel) {
+internal static ж<ast.FlowNode> finishFlowLabel⁔(/*this*/ ref Binder b, ж<astꓸFlowLabel> Ꮡlabel) {
     ref var label = ref Ꮡlabel.DerefOrNull();
 
     if (label.Antecedents == nil) {
@@ -543,7 +527,7 @@ internal static ж<ast.FlowNode> finishFlowLabel(this ref Binder b, ж<astꓸFlo
     return Ꮡlabel;
 }
 
-internal static bool bind(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static bool bind⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -800,30 +784,32 @@ internal static bool bind(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     return false;
 }
 
-internal static void bindPropertyWorker(this ref Binder b, ж<ast.Node> node) {
+internal static void bindPropertyWorker⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     var isAutoAccessor = ast.IsAutoAccessorPropertyDeclaration(node);
     var includes = core.IfElse(isAutoAccessor, ast.SymbolFlagsAccessor, ast.SymbolFlagsProperty);
     var excludes = core.IfElse(isAutoAccessor, ast.SymbolFlagsAccessorExcludes, ast.SymbolFlagsPropertyExcludes);
     b.bindPropertyOrMethodOrAccessor(node, (ast.SymbolFlags)(includes | getOptionalSymbolFlagForNode(node)), excludes);
 }
 
-internal static void bindSourceFileIfExternalModule(this ref Binder b) {
+internal static void bindSourceFileIfExternalModule⁔(/*this*/ ref Binder b) {
     b.setExportContextFlag(b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     if (ast.IsExternalOrCommonJSModule(b.@file)) {
         b.bindSourceFileAsExternalModule();
     } else if (ast.IsJsonSourceFile(b.@file)) {
         b.bindSourceFileAsExternalModule();
         var originalSymbol = b.@file.Value.Symbol;
-        b.declareSymbol(ast.GetSymbolTable((~b.@file).Symbol.ᏑExports), (~b.@file).Symbol, b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.SymbolFlagsProperty, ast.SymbolFlagsAll);
+        var evalᴛ1 = ast.GetSymbolTable((~b.@file).Symbol.ᏑExports);
+        var evalᴛ2 = b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        b.declareSymbol(evalᴛ1, (~b.@file).Symbol, evalᴛ2, ast.SymbolFlagsProperty, ast.SymbolFlagsAll);
         b.@file.Value.Symbol = originalSymbol;
     }
 }
 
-internal static void bindSourceFileAsExternalModule(this ref Binder b) {
+internal static void bindSourceFileAsExternalModule⁔(/*this*/ ref Binder b) {
     b.bindAnonymousDeclaration(b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.SymbolFlagsValueModule, "\""u8 + tspath.RemoveFileExtension(b.@file.FileName()) + "\""u8);
 }
 
-internal static void bindModuleDeclaration(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindModuleDeclaration⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -842,7 +828,8 @@ internal static void bindModuleDeclaration(this ж<Binder> Ꮡb, ж<ast.Node> �
                 var attributes = node.AsModuleDeclaration().Value.Attributes;
                 var pattern = core.TryParsePattern(name.Text());
                 if (!pattern.IsValid()) {
-                    b.errorOnFirstToken(name, diagnostics.Pattern_0_can_have_at_most_one_Asterisk_character, name.Text());
+                    var evalᴛ1 = name.Text();
+                    b.errorOnFirstToken(name, diagnostics.Pattern_0_can_have_at_most_one_Asterisk_character, evalᴛ1);
                 } else if (pattern.StarIndex >= 0) {
                     b.@file.PatternAmbientModules = append(b.@file.PatternAmbientModules, Ꮡ(new ast.PatternAmbientModule(Pattern: pattern, Symbol: symbol)));
                 } else if (attributes != nil) {
@@ -865,14 +852,14 @@ internal static void bindModuleDeclaration(this ж<Binder> Ꮡb, ж<ast.Node> �
     }
 }
 
-internal static ast.ModuleInstanceState declareModuleSymbol(this ref Binder b, ж<ast.Node> node) {
+internal static ast.ModuleInstanceState declareModuleSymbol⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     var state = ast.GetModuleInstanceState(node);
     var instantiated = state != ast.ModuleInstanceStateNonInstantiated;
     b.declareSymbolAndAddToSymbolTable(node, core.IfElse(instantiated, ast.SymbolFlagsValueModule, ast.SymbolFlagsNamespaceModule), core.IfElse(instantiated, ast.SymbolFlagsValueModuleExcludes, ast.SymbolFlagsNamespaceModuleExcludes));
     return state;
 }
 
-internal static void bindNamespaceExportDeclaration(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindNamespaceExportDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Modifiers() != nil) {
@@ -898,7 +885,7 @@ internal static void bindNamespaceExportDeclaration(this ref Binder b, ж<ast.No
 
 }
 
-internal static void bindImportClause(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindImportClause⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.AsImportClause().Name() != nil) {
@@ -906,7 +893,7 @@ internal static void bindImportClause(this ref Binder b, ж<ast.Node> Ꮡnode) {
     }
 }
 
-internal static void bindExportDeclaration(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindExportDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsExportDeclaration();
@@ -919,7 +906,7 @@ internal static void bindExportDeclaration(this ref Binder b, ж<ast.Node> Ꮡno
     }
 }
 
-internal static void bindExportAssignment(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindExportAssignment⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var container = b.container;
@@ -934,15 +921,15 @@ internal static void bindExportAssignment(this ref Binder b, ж<ast.Node> Ꮡnod
     }
 }
 
-internal static void bindJsxAttributes(this ref Binder b, ж<ast.Node> node) {
+internal static void bindJsxAttributes⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     b.bindAnonymousDeclaration(node, ast.SymbolFlagsObjectLiteral, ast.InternalSymbolNameJSXAttributes);
 }
 
-internal static void bindJsxAttribute(this ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
+internal static void bindJsxAttribute⁔(/*this*/ ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
     b.declareSymbolAndAddToSymbolTable(node, symbolFlags, symbolExcludes);
 }
 
-internal static void setExportContextFlag(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void setExportContextFlag⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) != 0 && !b.hasExportDeclarations(Ꮡnode)) {
@@ -952,7 +939,7 @@ internal static void setExportContextFlag(this ref Binder b, ж<ast.Node> Ꮡnod
     }
 }
 
-internal static bool hasExportDeclarations(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static bool hasExportDeclarations⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     slice<ж<ast.Node>> statements = default;
@@ -969,10 +956,10 @@ internal static bool hasExportDeclarations(this ref Binder b, ж<ast.Node> Ꮡno
         break;
     }}
 
-    return core.Some(statements, (ж<ast.Node> s) => ast.IsExportDeclaration(s) || ast.IsExportAssignment(s));
+    return core.Some(statements, [GoFunc("(*Binder).hasExportDeclarations.func1")] (ж<ast.Node> s) => ast.IsExportDeclaration(s) || ast.IsExportAssignment(s));
 }
 
-internal static void bindFunctionExpression(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindFunctionExpression⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!b.@file.IsDeclarationFile && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && ast.IsAsyncFunction(Ꮡnode)) {
@@ -987,13 +974,13 @@ internal static void bindFunctionExpression(this ref Binder b, ж<ast.Node> Ꮡn
     b.bindAnonymousDeclaration(Ꮡnode, ast.SymbolFlagsFunction, bindingName);
 }
 
-internal static void bindCallExpression(this ref Binder b, ж<ast.Node> node) {
+internal static void bindCallExpression⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     if (b.@file.CommonJSModuleIndicator == nil && ast.IsRequireCall(node, false)) {
         b.setCommonJSModuleIndicator(node);
     }
 }
 
-internal static bool setCommonJSModuleIndicator(this ref Binder b, ж<ast.Node> node) {
+internal static bool setCommonJSModuleIndicator⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     if (b.@file.ExternalModuleIndicator != nil && b.@file.ExternalModuleIndicator != b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) {
         return false;
     }
@@ -1006,7 +993,7 @@ internal static bool setCommonJSModuleIndicator(this ref Binder b, ж<ast.Node> 
     return true;
 }
 
-internal static void bindClassLikeDeclaration(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindClassLikeDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var name = node.Name();
@@ -1028,13 +1015,14 @@ internal static void bindClassLikeDeclaration(this ref Binder b, ж<ast.Node> �
     var prototypeSymbol = b.newSymbol((ast.SymbolFlags)(ast.SymbolFlagsProperty | ast.SymbolFlagsPrototype), "prototype");
     var symbolExport = ast.GetExports(symbol)[prototypeSymbol.Name];
     if (symbolExport != nil) {
-        b.errorOnNode(symbolExport.Declarations[0], diagnostics.Duplicate_identifier_0, ast.SymbolName(prototypeSymbol));
+        var evalᴛ1 = ast.SymbolName(prototypeSymbol);
+        b.errorOnNode(symbolExport.Declarations[0], diagnostics.Duplicate_identifier_0, evalᴛ1);
     }
     ast.GetExports(symbol)[prototypeSymbol.Name] = prototypeSymbol;
     prototypeSymbol.Parent = symbol;
 }
 
-internal static void bindPropertyOrMethodOrAccessor(this ref Binder b, ж<ast.Node> Ꮡnode, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
+internal static void bindPropertyOrMethodOrAccessor⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!b.@file.IsDeclarationFile && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && ast.IsAsyncFunction(Ꮡnode)) {
@@ -1050,7 +1038,7 @@ internal static void bindPropertyOrMethodOrAccessor(this ref Binder b, ж<ast.No
     }
 }
 
-internal static void bindFunctionOrConstructorType(this ref Binder b, ж<ast.Node> node) {
+internal static void bindFunctionOrConstructorType⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     var symbol = b.newSymbol(ast.SymbolFlagsSignature, b.getDeclarationName(node));
     b.addDeclarationToSymbol(symbol, node, ast.SymbolFlagsSignature);
     var typeLiteralSymbol = b.newSymbol(ast.SymbolFlagsTypeLiteral, ast.InternalSymbolNameType);
@@ -1059,7 +1047,7 @@ internal static void bindFunctionOrConstructorType(this ref Binder b, ж<ast.Nod
     typeLiteralSymbol.Members[symbol.Name] = symbol;
 }
 
-internal static void addLateBoundAssignmentDeclarationToSymbol(this ref Binder b, ж<ast.Node> node, ж<ast.Symbol> symbol) {
+internal static void addLateBoundAssignmentDeclarationToSymbol⁔(/*this*/ ref Binder b, ж<ast.Node> node, ж<ast.Symbol> symbol) {
     var exports = ast.GetExports(symbol);
     var assignmentSymbol = exports[ast.InternalSymbolNameAssignmentDeclaration];
     if (assignmentSymbol == nil) {
@@ -1069,7 +1057,7 @@ internal static void addLateBoundAssignmentDeclarationToSymbol(this ref Binder b
     assignmentSymbol.Declarations = append(assignmentSymbol.Declarations, node);
 }
 
-internal static void bindModuleExportsAssignment(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindModuleExportsAssignment⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (b.setCommonJSModuleIndicator(Ꮡnode)) {
@@ -1080,7 +1068,7 @@ internal static void bindModuleExportsAssignment(this ref Binder b, ж<ast.Node>
     }
 }
 
-internal static void bindExpandoPropertyAssignment(this ref Binder b, ж<ast.Node> node) {
+internal static void bindExpandoPropertyAssignment⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     b.expandoAssignments = append(b.expandoAssignments, new ExpandoAssignmentInfo(
         node: node,
         container: b.container,
@@ -1088,7 +1076,7 @@ internal static void bindExpandoPropertyAssignment(this ref Binder b, ж<ast.Nod
     ));
 }
 
-internal static void bindDeferredExpandoAssignments(this ref Binder b) {
+internal static void bindDeferredExpandoAssignments⁔(/*this*/ ref Binder b) {
     foreach (var (_, info) in range(b.expandoAssignments)) {
         b.container = info.container;
         b.blockScopeContainer = info.blockScopeContainer;
@@ -1096,7 +1084,7 @@ internal static void bindDeferredExpandoAssignments(this ref Binder b) {
     }
 }
 
-internal static void bindCommonJSTypeExports(this ref Binder b, ж<ast.Symbol> ᏑmoduleSymbol) {
+internal static void bindCommonJSTypeExports⁔(/*this*/ ref Binder b, ж<ast.Symbol> ᏑmoduleSymbol) {
     ref var moduleSymbol = ref ᏑmoduleSymbol.DerefOrNull();
 
     var moduleExports = moduleSymbol.Exports;
@@ -1110,7 +1098,7 @@ internal static void bindCommonJSTypeExports(this ref Binder b, ж<ast.Symbol> �
     }
 }
 
-internal static void bindDeferredExpandoAssignment(this ref Binder b, ж<ast.Node> node) {
+internal static void bindDeferredExpandoAssignment⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     var parent = getParentOfPropertyAssignment(node);
     var symbol = b.lookupEntity(parent, b.blockScopeContainer);
     if (symbol == nil) {
@@ -1129,8 +1117,6 @@ internal static void bindDeferredExpandoAssignment(this ref Binder b, ж<ast.Nod
     }
 }
 
-} partial class binder_package {
-
 internal static ж<ast.Node> getParentOfPropertyAssignment(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1145,9 +1131,7 @@ internal static ж<ast.Node> getParentOfPropertyAssignment(ж<ast.Node> Ꮡnode)
     throw panic("Unhandled case in getParentOfPropertyAssignment");
 }
 
-} partial class binderᴛBinder {
-
-internal static void bindExportsOrObjectDefineProperty(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindExportsOrObjectDefineProperty⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (b.setCommonJSModuleIndicator(Ꮡnode)) {
@@ -1156,8 +1140,6 @@ internal static void bindExportsOrObjectDefineProperty(this ref Binder b, ж<ast
         b.declareSymbol(ast.GetExports(container.Symbol()), container.Symbol(), Ꮡnode, flags, ast.SymbolFlagsFunctionScopedVariableExcludes);
     }
 }
-
-} partial class binder_package {
 
 internal static ж<ast.Symbol> getInitializerSymbol(ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
@@ -1188,9 +1170,7 @@ internal static ж<ast.Symbol> getInitializerSymbol(ж<ast.Symbol> Ꮡsymbol) {
     return default;
 }
 
-} partial class binderᴛBinder {
-
-internal static void bindThisPropertyAssignment(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindThisPropertyAssignment⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!ast.IsInJSFile(Ꮡnode)) {
@@ -1212,7 +1192,7 @@ internal static void bindThisPropertyAssignment(this ref Binder b, ж<ast.Node> 
     }
 }
 
-internal static (ж<ast.Symbol> classSymbol, ast.SymbolTable symbolTable) getThisClassAndSymbolTable(this ref Binder b) {
+internal static (ж<ast.Symbol> classSymbol, ast.SymbolTable symbolTable) getThisClassAndSymbolTable⁔(/*this*/ ref Binder b) {
     ж<ast.Symbol> classSymbol = default;
     ast.SymbolTable symbolTable = default;
 
@@ -1236,7 +1216,7 @@ internal static (ж<ast.Symbol> classSymbol, ast.SymbolTable symbolTable) getThi
     return (classSymbol, symbolTable);
 }
 
-internal static void bindEnumDeclaration(this ref Binder b, ж<ast.Node> node) {
+internal static void bindEnumDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     if (ast.IsEnumConst(node)) {
         b.bindBlockScopedDeclaration(node, ast.SymbolFlagsConstEnum, ast.SymbolFlagsConstEnumExcludes);
     } else {
@@ -1244,7 +1224,7 @@ internal static void bindEnumDeclaration(this ref Binder b, ж<ast.Node> node) {
     }
 }
 
-internal static void bindVariableDeclarationOrBindingElement(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindVariableDeclarationOrBindingElement⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     b.checkStrictModeEvalOrArguments(Ꮡnode, node.Name());
@@ -1270,7 +1250,7 @@ internal static void bindVariableDeclarationOrBindingElement(this ref Binder b, 
     }
 }
 
-internal static void bindParameter(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindParameter⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsParameterDeclaration();
@@ -1290,7 +1270,7 @@ internal static void bindParameter(this ref Binder b, ж<ast.Node> Ꮡnode) {
     }
 }
 
-internal static void bindFunctionDeclaration(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindFunctionDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!b.@file.IsDeclarationFile && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && ast.IsAsyncFunction(Ꮡnode)) {
@@ -1300,8 +1280,8 @@ internal static void bindFunctionDeclaration(this ref Binder b, ж<ast.Node> Ꮡ
     b.bindBlockScopedDeclaration(Ꮡnode, ast.SymbolFlagsFunction, ast.SymbolFlagsFunctionExcludes);
 }
 
-internal static ж<ast.Node> getInferTypeContainer(this ref Binder b, ж<ast.Node> node) {
-    var extendsType = ast.FindAncestor(node, (ж<ast.Node> n) => {
+internal static ж<ast.Node> getInferTypeContainer⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
+    var extendsType = ast.FindAncestor(node, [GoFunc("(*Binder).getInferTypeContainer.func1")] (ж<ast.Node> n) => {
         var parent = n.Parent;
         return parent != nil && ast.IsConditionalTypeNode(parent) && parent.AsConditionalTypeNode().ExtendsType == n;
     });
@@ -1311,7 +1291,7 @@ internal static ж<ast.Node> getInferTypeContainer(this ref Binder b, ж<ast.Nod
     return default;
 }
 
-internal static void bindAnonymousDeclaration(this ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, @string name) {
+internal static void bindAnonymousDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, @string name) {
     var symbol = b.newSymbol(symbolFlags, name);
     if ((ast.SymbolFlags)(symbolFlags & ((ast.SymbolFlags)(ast.SymbolFlagsEnumMember | ast.SymbolFlagsClassMember))) != 0) {
         symbol.Parent = b.container.Symbol();
@@ -1319,7 +1299,7 @@ internal static void bindAnonymousDeclaration(this ref Binder b, ж<ast.Node> no
     b.addDeclarationToSymbol(symbol, node, symbolFlags);
 }
 
-internal static void bindBlockScopedDeclaration(this ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
+internal static void bindBlockScopedDeclaration⁔(/*this*/ ref Binder b, ж<ast.Node> node, ast.SymbolFlags symbolFlags, ast.SymbolFlags symbolExcludes) {
     var exprᴛ1 = b.blockScopeContainer.Kind;
     var matchᴛ1 = false;
     if (exprᴛ1 == ast.KindModuleDeclaration) { matchᴛ1 = true;
@@ -1340,7 +1320,7 @@ internal static void bindBlockScopedDeclaration(this ref Binder b, ж<ast.Node> 
 
 }
 
-internal static void bindTypeParameter(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindTypeParameter⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Parent.Kind == ast.KindInferType) {
@@ -1355,7 +1335,7 @@ internal static void bindTypeParameter(this ref Binder b, ж<ast.Node> Ꮡnode) 
     }
 }
 
-internal static ж<ast.Symbol> lookupEntity(this ref Binder b, ж<ast.Node> Ꮡnode, ж<ast.Node> container) {
+internal static ж<ast.Symbol> lookupEntity⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode, ж<ast.Node> container) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsIdentifier(Ꮡnode)) {
@@ -1371,13 +1351,14 @@ internal static ж<ast.Symbol> lookupEntity(this ref Binder b, ж<ast.Node> Ꮡn
     }
     var symbol = getInitializerSymbol(b.lookupEntity(node.Expression(), container)); if (symbol != nil && symbol.Exports != nil) {
         var name = ast.GetElementOrPropertyAccessName(Ꮡnode); if (name != nil) {
-            return symbol.Exports[name.Text()];
+            var evalᴛ1 = name.Text();
+            return symbol.Exports[evalᴛ1];
         }
     }
     return default;
 }
 
-internal static ж<ast.Symbol> lookupName(this ref Binder b, @string name, ж<ast.Node> Ꮡcontainer) {
+internal static ж<ast.Symbol> lookupName⁔(/*this*/ ref Binder b, @string name, ж<ast.Node> Ꮡcontainer) {
     ref var container = ref Ꮡcontainer.DerefOrNull();
 
     var localsContainer = container.LocalsContainerData(); if (localsContainer != nil) {
@@ -1391,7 +1372,7 @@ internal static ж<ast.Symbol> lookupName(this ref Binder b, @string name, ж<as
     return default;
 }
 
-internal static void checkContextualIdentifier(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkContextualIdentifier⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (len(b.@file.Diagnostics()) == 0 && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && (ast.NodeFlags)(node.Flags & ast.NodeFlagsJSDoc) == 0 && !ast.IsIdentifierName(Ꮡnode)) {
@@ -1403,27 +1384,31 @@ internal static void checkContextualIdentifier(this ref Binder b, ж<ast.Node> �
             b.errorOnNode(Ꮡnode, b.getStrictModeIdentifierMessage(Ꮡnode), scanner.DeclarationNameToString(Ꮡnode));
         } else if (originalKeywordKind == ast.KindAwaitKeyword) {
             if (ast.IsExternalModule(b.@file) && ast.IsInTopLevelContext(Ꮡnode)) {
-                b.errorOnNode(Ꮡnode, diagnostics.Identifier_expected_0_is_a_reserved_word_at_the_top_level_of_a_module, scanner.DeclarationNameToString(Ꮡnode));
+                var evalᴛ1 = scanner.DeclarationNameToString(Ꮡnode);
+                b.errorOnNode(Ꮡnode, diagnostics.Identifier_expected_0_is_a_reserved_word_at_the_top_level_of_a_module, evalᴛ1);
             } else if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsAwaitContext) != 0) {
-                b.errorOnNode(Ꮡnode, diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, scanner.DeclarationNameToString(Ꮡnode));
+                var evalᴛ2 = scanner.DeclarationNameToString(Ꮡnode);
+                b.errorOnNode(Ꮡnode, diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, evalᴛ2);
             }
         } else if (originalKeywordKind == ast.KindYieldKeyword && (ast.NodeFlags)(node.Flags & ast.NodeFlagsYieldContext) != 0) {
-            b.errorOnNode(Ꮡnode, diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, scanner.DeclarationNameToString(Ꮡnode));
+            var evalᴛ3 = scanner.DeclarationNameToString(Ꮡnode);
+            b.errorOnNode(Ꮡnode, diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, evalᴛ3);
         }
     }
 }
 
-internal static void checkPrivateIdentifier(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkPrivateIdentifier⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Text() == "#constructor"u8) {
         if (len(b.@file.Diagnostics()) == 0) {
-            b.errorOnNode(Ꮡnode, diagnostics.X_constructor_is_a_reserved_word, scanner.DeclarationNameToString(Ꮡnode));
+            var evalᴛ1 = scanner.DeclarationNameToString(Ꮡnode);
+            b.errorOnNode(Ꮡnode, diagnostics.X_constructor_is_a_reserved_word, evalᴛ1);
         }
     }
 }
 
-internal static ж<diagnostics.Message> getStrictModeIdentifierMessage(this ref Binder b, ж<ast.Node> node) {
+internal static ж<diagnostics.Message> getStrictModeIdentifierMessage⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     if (ast.GetContainingClass(node) != nil) {
         return diagnostics.Identifier_expected_0_is_a_reserved_word_in_strict_mode_Class_definitions_are_automatically_in_strict_mode;
     }
@@ -1432,8 +1417,6 @@ internal static ж<diagnostics.Message> getStrictModeIdentifierMessage(this ref 
     }
     return diagnostics.Identifier_expected_0_is_a_reserved_word_in_strict_mode;
 }
-
-} partial class binder_package {
 
 internal static bool isUseStrictPrologueDirective(ж<ast.SourceFile> sourceFile, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1456,9 +1439,7 @@ public static ж<ast.Node> FindUseStrictPrologue(ж<ast.SourceFile> sourceFile, 
     return default;
 }
 
-} partial class binderᴛBinder {
-
-internal static void checkStrictModeFunctionName(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkStrictModeFunctionName⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0) {
@@ -1466,7 +1447,7 @@ internal static void checkStrictModeFunctionName(this ref Binder b, ж<ast.Node>
     }
 }
 
-internal static ж<diagnostics.Message> getStrictModeBlockScopeFunctionDeclarationMessage(this ref Binder b, ж<ast.Node> node) {
+internal static ж<diagnostics.Message> getStrictModeBlockScopeFunctionDeclarationMessage⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     if (ast.GetContainingClass(node) != nil) {
         return diagnostics.Function_declarations_are_not_allowed_inside_blocks_in_strict_mode_when_targeting_ES5_Class_definitions_are_automatically_in_strict_mode;
     }
@@ -1476,7 +1457,7 @@ internal static ж<diagnostics.Message> getStrictModeBlockScopeFunctionDeclarati
     return diagnostics.Function_declarations_are_not_allowed_inside_blocks_in_strict_mode_when_targeting_ES5;
 }
 
-internal static void checkStrictModeBinaryExpression(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkStrictModeBinaryExpression⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = node.AsBinaryExpression();
@@ -1485,7 +1466,7 @@ internal static void checkStrictModeBinaryExpression(this ref Binder b, ж<ast.N
     }
 }
 
-internal static void checkStrictModeCatchClause(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkStrictModeCatchClause⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var clause = node.AsCatchClause();
@@ -1494,7 +1475,7 @@ internal static void checkStrictModeCatchClause(this ref Binder b, ж<ast.Node> 
     }
 }
 
-internal static void checkStrictModeDeleteExpression(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkStrictModeDeleteExpression⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = node.AsDeleteExpression();
@@ -1503,13 +1484,13 @@ internal static void checkStrictModeDeleteExpression(this ref Binder b, ж<ast.N
     }
 }
 
-internal static void checkStrictModePostfixUnaryExpression(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkStrictModePostfixUnaryExpression⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     b.checkStrictModeEvalOrArguments(Ꮡnode, node.AsPostfixUnaryExpression().Operand);
 }
 
-internal static void checkStrictModePrefixUnaryExpression(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkStrictModePrefixUnaryExpression⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = node.AsPrefixUnaryExpression();
@@ -1518,11 +1499,11 @@ internal static void checkStrictModePrefixUnaryExpression(this ref Binder b, ж<
     }
 }
 
-internal static void checkStrictModeWithStatement(this ref Binder b, ж<ast.Node> node) {
+internal static void checkStrictModeWithStatement⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     b.errorOnFirstToken(node, diagnostics.X_with_statements_are_not_allowed_in_strict_mode);
 }
 
-internal static void checkStrictModeLabeledStatement(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void checkStrictModeLabeledStatement⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var data = node.AsLabeledStatement();
@@ -1530,8 +1511,6 @@ internal static void checkStrictModeLabeledStatement(this ref Binder b, ж<ast.N
         b.errorOnFirstToken((~data).Label, diagnostics.A_label_is_not_allowed_here);
     }
 }
-
-} partial class binder_package {
 
 internal static bool isEvalOrArgumentsIdentifier(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1543,9 +1522,7 @@ internal static bool isEvalOrArgumentsIdentifier(ж<ast.Node> Ꮡnode) {
     return false;
 }
 
-} partial class binderᴛBinder {
-
-internal static void checkStrictModeEvalOrArguments(this ref Binder b, ж<ast.Node> contextNode, ж<ast.Node> Ꮡname) {
+internal static void checkStrictModeEvalOrArguments⁔(/*this*/ ref Binder b, ж<ast.Node> contextNode, ж<ast.Node> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != nil && isEvalOrArgumentsIdentifier(Ꮡname)) {
@@ -1553,7 +1530,7 @@ internal static void checkStrictModeEvalOrArguments(this ref Binder b, ж<ast.No
     }
 }
 
-internal static ж<diagnostics.Message> getStrictModeEvalOrArgumentsMessage(this ref Binder b, ж<ast.Node> node) {
+internal static ж<diagnostics.Message> getStrictModeEvalOrArgumentsMessage⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
     if (ast.GetContainingClass(node) != nil) {
         return diagnostics.Code_contained_in_a_class_is_evaluated_in_JavaScript_s_strict_mode_which_does_not_allow_this_use_of_0_For_more_information_see_https_Colon_Slash_Slashdeveloper_mozilla_org_Slashen_US_Slashdocs_SlashWeb_SlashJavaScript_SlashReference_SlashStrict_mode;
     }
@@ -1563,7 +1540,7 @@ internal static ж<diagnostics.Message> getStrictModeEvalOrArgumentsMessage(this
     return diagnostics.Invalid_use_of_0_in_strict_mode;
 }
 
-internal static void bindContainer(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode, ContainerFlags containerFlags) {
+internal static void bindContainer⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode, ContainerFlags containerFlags) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1682,7 +1659,7 @@ internal static void bindContainer(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode, C
     b.blockScopeContainer = savedBlockScopeContainer;
 }
 
-internal static void declareCommonJSVariable(this ref Binder b, @string name) {
+internal static void declareCommonJSVariable⁔(/*this*/ ref Binder b, @string name) {
     var locals = ast.GetLocals(b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     if (locals[name] == nil) {
         var symbol = b.newSymbol((ast.SymbolFlags)(ast.SymbolFlagsFunctionScopedVariable | ast.SymbolFlagsModuleExports), name);
@@ -1700,7 +1677,7 @@ internal static void declareCommonJSVariable(this ref Binder b, @string name) {
     }
 }
 
-internal static void bindChildren(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindChildren⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1858,19 +1835,19 @@ internal static void bindChildren(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     b.inAssignmentPattern = saveInAssignmentPattern;
 }
 
-internal static void bindEachChild(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindEachChild⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    node.ForEachChild(b.bindFunc);
+    node.ForEachChild((b.bindFunc is {} fnᴛ1 ? new ast.Visitor(fnᴛ1) : null));
 }
 
-internal static void bindEach(this ж<Binder> Ꮡb, slice<ж<ast.Node>> nodes) {
+internal static void bindEach⁔(/*this*/ ж<Binder> Ꮡb, slice<ж<ast.Node>> nodes) {
     foreach (var (_, node) in range(nodes)) {
         Ꮡb.bind(node);
     }
 }
 
-internal static void bindNodeList(this ж<Binder> Ꮡb, ж<ast.NodeList> ᏑnodeList) {
+internal static void bindNodeList⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.NodeList> ᏑnodeList) {
     ref var nodeList = ref ᏑnodeList.DerefOrNull();
 
     if (ᏑnodeList != nil) {
@@ -1878,7 +1855,7 @@ internal static void bindNodeList(this ж<Binder> Ꮡb, ж<ast.NodeList> Ꮡnode
     }
 }
 
-internal static void bindModifiers(this ж<Binder> Ꮡb, ж<ast.ModifierList> Ꮡmodifiers) {
+internal static void bindModifiers⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.ModifierList> Ꮡmodifiers) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != nil) {
@@ -1886,7 +1863,7 @@ internal static void bindModifiers(this ж<Binder> Ꮡb, ж<ast.ModifierList> �
     }
 }
 
-internal static void bindEachStatementFunctionsFirst(this ж<Binder> Ꮡb, ж<ast.NodeList> Ꮡstatements) {
+internal static void bindEachStatementFunctionsFirst⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.NodeList> Ꮡstatements) {
     ref var statements = ref Ꮡstatements.DerefOrNull();
 
     foreach (var (_, node) in range(statements.Nodes)) {
@@ -1901,7 +1878,7 @@ internal static void bindEachStatementFunctionsFirst(this ж<Binder> Ꮡb, ж<as
     }
 }
 
-internal static ж<astꓸFlowLabel> setContinueTarget(this ref Binder b, ж<ast.Node> Ꮡnode, ж<astꓸFlowLabel> target) {
+internal static ж<astꓸFlowLabel> setContinueTarget⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode, ж<astꓸFlowLabel> target) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var label = b.activeLabelList;
@@ -1913,7 +1890,7 @@ internal static ж<astꓸFlowLabel> setContinueTarget(this ref Binder b, ж<ast.
     return target;
 }
 
-internal static void doWithConditionalBranches(this ж<Binder> Ꮡb, Func<ж<Binder>, ж<ast.Node>, bool> action, ж<ast.Node> value, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
+internal static partial void doWithConditionalBranches⁔(/*this*/ ж<Binder> Ꮡb, Func<ж<Binder>, ж<ast.Node>, bool> action, ж<ast.Node> value, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     var savedTrueTarget = b.currentTrueTarget;
@@ -1925,17 +1902,17 @@ internal static void doWithConditionalBranches(this ж<Binder> Ꮡb, Func<ж<Bin
     b.currentFalseTarget = savedFalseTarget;
 }
 
-internal static void bindCondition(this ж<Binder> Ꮡb, ж<ast.Node> node, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
+internal static void bindCondition⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> node, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
     ref var b = ref Ꮡb.DerefOrNull();
 
-    Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binderᴛBinder.bind)), node, trueTarget, falseTarget);
+    Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binder_package.bind⁔)), node, trueTarget, falseTarget);
     if (node == nil || !isLogicalAssignmentExpression(node) && !ast.IsLogicalExpression(node) && !(ast.IsOptionalChain(node) && ast.IsOutermostOptionalChain(node))) {
         b.addAntecedent(trueTarget, b.createFlowCondition(ast.FlowFlagsTrueCondition, b.currentFlow, node));
         b.addAntecedent(falseTarget, b.createFlowCondition(ast.FlowFlagsFalseCondition, b.currentFlow, node));
     }
 }
 
-internal static void bindIterativeStatement(this ж<Binder> Ꮡb, ж<ast.Node> node, ж<astꓸFlowLabel> breakTarget, ж<astꓸFlowLabel> continueTarget) {
+internal static void bindIterativeStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> node, ж<astꓸFlowLabel> breakTarget, ж<astꓸFlowLabel> continueTarget) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     var saveBreakTarget = b.currentBreakTarget;
@@ -1947,15 +1924,11 @@ internal static void bindIterativeStatement(this ж<Binder> Ꮡb, ж<ast.Node> n
     b.currentContinueTarget = saveContinueTarget;
 }
 
-} partial class binder_package {
-
 internal static bool isLogicalAssignmentExpression(ж<ast.Node> node) {
     return ast.IsLogicalOrCoalescingAssignmentExpression(ast.SkipParentheses(node));
 }
 
-} partial class binderᴛBinder {
-
-internal static void bindAssignmentTargetFlow(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindAssignmentTargetFlow⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -1997,7 +1970,7 @@ internal static void bindAssignmentTargetFlow(this ref Binder b, ж<ast.Node> �
 
 }
 
-internal static void bindDestructuringTargetFlow(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindDestructuringTargetFlow⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsBinaryExpression(Ꮡnode) && node.AsBinaryExpression().OperatorToken.Kind == ast.KindEqualsToken) {
@@ -2007,7 +1980,7 @@ internal static void bindDestructuringTargetFlow(this ref Binder b, ж<ast.Node>
     }
 }
 
-internal static void bindWhileStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindWhileStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2024,7 +1997,7 @@ internal static void bindWhileStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡno
     b.currentFlow = b.finishFlowLabel(postWhileLabel);
 }
 
-internal static void bindDoStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindDoStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2041,7 +2014,7 @@ internal static void bindDoStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode)
     b.currentFlow = b.finishFlowLabel(postDoLabel);
 }
 
-internal static void bindForStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindForStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2069,7 +2042,7 @@ internal static void bindForStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode
     b.currentFlow = b.finishFlowLabel(postLoopLabel);
 }
 
-internal static void bindForInOrForOfStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindForInOrForOfStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2097,7 +2070,7 @@ internal static void bindForInOrForOfStatement(this ж<Binder> Ꮡb, ж<ast.Node
     b.currentFlow = b.finishFlowLabel(postLoopLabel);
 }
 
-internal static void bindIfStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindIfStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2115,7 +2088,7 @@ internal static void bindIfStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode)
     b.currentFlow = b.finishFlowLabel(postIfLabel);
 }
 
-internal static void bindReturnStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindReturnStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2128,7 +2101,7 @@ internal static void bindReturnStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡn
     b.hasFlowEffects = true;
 }
 
-internal static void bindThrowStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindThrowStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2137,21 +2110,21 @@ internal static void bindThrowStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡno
     b.hasFlowEffects = true;
 }
 
-internal static void bindBreakStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static partial void bindBreakStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡb.bindBreakOrContinueStatement(node.Label(), b.currentBreakTarget, ((Func<ж<ActiveLabel>, ж<ast.FlowNode>>)(binderᴛActiveLabel.BreakTarget)));
 }
 
-internal static void bindContinueStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static partial void bindContinueStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡb.bindBreakOrContinueStatement(node.Label(), b.currentContinueTarget, ((Func<ж<ActiveLabel>, ж<ast.FlowNode>>)(binderᴛActiveLabel.ContinueTarget)));
 }
 
-internal static void bindBreakOrContinueStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡlabel, ж<ast.FlowNode> currentTarget, Func<ж<ActiveLabel>, ж<ast.FlowNode>> getTarget) {
+internal static partial void bindBreakOrContinueStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡlabel, ж<ast.FlowNode> currentTarget, Func<ж<ActiveLabel>, ж<ast.FlowNode>> getTarget) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var label = ref Ꮡlabel.DerefOrNull();
 
@@ -2167,7 +2140,7 @@ internal static void bindBreakOrContinueStatement(this ж<Binder> Ꮡb, ж<ast.N
     }
 }
 
-internal static ж<ActiveLabel> findActiveLabel(this ref Binder b, @string name) {
+internal static ж<ActiveLabel> findActiveLabel⁔(/*this*/ ref Binder b, @string name) {
     for (var label = b.activeLabelList; label != nil; label = label.next) {
         if (label.name == name) {
             return label;
@@ -2176,7 +2149,7 @@ internal static ж<ActiveLabel> findActiveLabel(this ref Binder b, @string name)
     return default;
 }
 
-internal static void bindBreakOrContinueFlow(this ref Binder b, ж<astꓸFlowLabel> flowLabel) {
+internal static void bindBreakOrContinueFlow⁔(/*this*/ ref Binder b, ж<astꓸFlowLabel> flowLabel) {
     if (flowLabel != nil) {
         b.addAntecedent(flowLabel, b.currentFlow);
         b.currentFlow = b.unreachableFlow;
@@ -2184,7 +2157,7 @@ internal static void bindBreakOrContinueFlow(this ref Binder b, ж<astꓸFlowLab
     }
 }
 
-internal static void bindTryStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindTryStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2213,17 +2186,20 @@ internal static void bindTryStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode
     b.currentExceptionTarget = saveExceptionTarget;
     if (stmt.FinallyBlock != nil) {
         var finallyLabel = b.createBranchLabel();
-        finallyLabel.Antecedents = b.combineFlowLists(normalExitLabel.Antecedents, b.combineFlowLists(exceptionLabel.Antecedents, returnLabel.Antecedents));
+        var evalᴛ1 = b.combineFlowLists(exceptionLabel.Antecedents, returnLabel.Antecedents);
+        finallyLabel.Antecedents = b.combineFlowLists(normalExitLabel.Antecedents, evalᴛ1);
         b.currentFlow = finallyLabel;
         Ꮡb.bind(stmt.FinallyBlock);
         if ((ast.FlowFlags)(b.currentFlow.Flags & ast.FlowFlagsUnreachable) != 0) {
             b.currentFlow = b.unreachableFlow;
         } else {
             if (b.currentReturnTarget != nil && returnLabel.Antecedents != nil) {
-                b.addAntecedent(b.currentReturnTarget, b.createReduceLabel(finallyLabel, returnLabel.Antecedents, b.currentFlow));
+                var evalᴛ2 = b.createReduceLabel(finallyLabel, returnLabel.Antecedents, b.currentFlow);
+                b.addAntecedent(b.currentReturnTarget, evalᴛ2);
             }
             if (b.currentExceptionTarget != nil && exceptionLabel.Antecedents != nil) {
-                b.addAntecedent(b.currentExceptionTarget, b.createReduceLabel(finallyLabel, exceptionLabel.Antecedents, b.currentFlow));
+                var evalᴛ3 = b.createReduceLabel(finallyLabel, exceptionLabel.Antecedents, b.currentFlow);
+                b.addAntecedent(b.currentExceptionTarget, evalᴛ3);
             }
             if (normalExitLabel.Antecedents != nil) {
                 b.currentFlow = b.createReduceLabel(finallyLabel, normalExitLabel.Antecedents, b.currentFlow);
@@ -2236,7 +2212,7 @@ internal static void bindTryStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode
     }
 }
 
-internal static void bindSwitchStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindSwitchStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2249,7 +2225,7 @@ internal static void bindSwitchStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡn
     b.preSwitchCaseFlow = b.currentFlow;
     Ꮡb.bind(stmt.CaseBlock);
     b.addAntecedent(postSwitchLabel, b.currentFlow);
-    var hasDefault = core.Some(stmt.CaseBlock.AsCaseBlock().Clauses.Nodes, (ж<ast.Node> c) => c.Kind == ast.KindDefaultClause);
+    var hasDefault = core.Some(stmt.CaseBlock.AsCaseBlock().Clauses.Nodes, [GoFunc("(*Binder).bindSwitchStatement.func1")] (ж<ast.Node> c) => c.Kind == ast.KindDefaultClause);
     if (!hasDefault) {
         b.addAntecedent(postSwitchLabel, b.createFlowSwitchClause(b.preSwitchCaseFlow, Ꮡnode, 0, 0));
     }
@@ -2258,7 +2234,7 @@ internal static void bindSwitchStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡn
     b.currentFlow = b.finishFlowLabel(postSwitchLabel);
 }
 
-internal static void bindCaseBlock(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindCaseBlock⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2292,7 +2268,7 @@ internal static void bindCaseBlock(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     }
 }
 
-internal static void bindCaseOrDefaultClause(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindCaseOrDefaultClause⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2306,7 +2282,7 @@ internal static void bindCaseOrDefaultClause(this ж<Binder> Ꮡb, ж<ast.Node> 
     Ꮡb.bindEach((~clause).Statements.Nodes);
 }
 
-internal static void bindExpressionStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindExpressionStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2315,7 +2291,7 @@ internal static void bindExpressionStatement(this ж<Binder> Ꮡb, ж<ast.Node> 
     b.maybeBindExpressionFlowIfCall((~stmt).Expression);
 }
 
-internal static void maybeBindExpressionFlowIfCall(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void maybeBindExpressionFlowIfCall⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsCallExpression(Ꮡnode)) {
@@ -2325,15 +2301,16 @@ internal static void maybeBindExpressionFlowIfCall(this ref Binder b, ж<ast.Nod
     }
 }
 
-internal static void bindLabeledStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindLabeledStatement⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var stmt = node.AsLabeledStatement();
     var postStatementLabel = b.createBranchLabel();
+    var evalᴛ1 = (~stmt).Label.Text();
     b.activeLabelList = Ꮡ(new ActiveLabel(
         next: b.activeLabelList,
-        name: (~stmt).Label.Text(),
+        name: evalᴛ1,
         breakTarget: postStatementLabel,
         continueTarget: nil,
         referenced: false
@@ -2348,7 +2325,7 @@ internal static void bindLabeledStatement(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡ
     b.currentFlow = b.finishFlowLabel(postStatementLabel);
 }
 
-internal static void bindPrefixUnaryExpressionFlow(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindPrefixUnaryExpressionFlow⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = node.AsPrefixUnaryExpression();
@@ -2367,7 +2344,7 @@ internal static void bindPrefixUnaryExpressionFlow(this ref Binder b, ж<ast.Nod
     }
 }
 
-internal static void bindPostfixUnaryExpressionFlow(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindPostfixUnaryExpressionFlow⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = node.AsPostfixUnaryExpression();
@@ -2377,7 +2354,7 @@ internal static void bindPostfixUnaryExpressionFlow(this ref Binder b, ж<ast.No
     }
 }
 
-internal static void bindDestructuringAssignmentFlow(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindDestructuringAssignmentFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2400,7 +2377,7 @@ internal static void bindDestructuringAssignmentFlow(this ж<Binder> Ꮡb, ж<as
     b.bindAssignmentTargetFlow(expr.Left);
 }
 
-internal static void bindBinaryExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindBinaryExpressionFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2445,7 +2422,7 @@ internal static void bindBinaryExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node>
     }
 }
 
-internal static void bindLogicalLikeExpression(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
+internal static void bindLogicalLikeExpression⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2459,7 +2436,7 @@ internal static void bindLogicalLikeExpression(this ж<Binder> Ꮡb, ж<ast.Node
     b.currentFlow = b.finishFlowLabel(preRightLabel);
     Ꮡb.bind(expr.OperatorToken);
     if (ast.IsLogicalOrCoalescingAssignmentOperator(expr.OperatorToken.Kind)) {
-        Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binderᴛBinder.bind)), expr.Right, trueTarget, falseTarget);
+        Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binder_package.bind⁔)), expr.Right, trueTarget, falseTarget);
         b.bindAssignmentTargetFlow(expr.Left);
         b.addAntecedent(trueTarget, b.createFlowCondition(ast.FlowFlagsTrueCondition, b.currentFlow, Ꮡnode));
         b.addAntecedent(falseTarget, b.createFlowCondition(ast.FlowFlagsFalseCondition, b.currentFlow, Ꮡnode));
@@ -2468,7 +2445,7 @@ internal static void bindLogicalLikeExpression(this ж<Binder> Ꮡb, ж<ast.Node
     }
 }
 
-internal static void bindDeleteExpressionFlow(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindDeleteExpressionFlow⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = node.AsDeleteExpression();
@@ -2478,7 +2455,7 @@ internal static void bindDeleteExpressionFlow(this ref Binder b, ж<ast.Node> �
     }
 }
 
-internal static void bindConditionalExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindConditionalExpressionFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2506,7 +2483,7 @@ internal static void bindConditionalExpressionFlow(this ж<Binder> Ꮡb, ж<ast.
     b.hasFlowEffects = b.hasFlowEffects || saveHasFlowEffects;
 }
 
-internal static void bindVariableDeclarationFlow(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindVariableDeclarationFlow⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     b.bindEachChild(Ꮡnode);
@@ -2515,7 +2492,7 @@ internal static void bindVariableDeclarationFlow(this ref Binder b, ж<ast.Node>
     }
 }
 
-internal static void bindInitializedVariableFlow(this ref Binder b, ж<ast.Node> Ꮡnode) {
+internal static void bindInitializedVariableFlow⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     ж<ast.Node> name = default;
@@ -2538,7 +2515,7 @@ internal static void bindInitializedVariableFlow(this ref Binder b, ж<ast.Node>
     }
 }
 
-internal static void bindAccessExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node> node) {
+internal static void bindAccessExpressionFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> node) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     if (ast.IsOptionalChain(node)) {
@@ -2548,7 +2525,7 @@ internal static void bindAccessExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node>
     }
 }
 
-internal static void bindOptionalChainFlow(this ж<Binder> Ꮡb, ж<ast.Node> node) {
+internal static void bindOptionalChainFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> node) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     if (isTopLevelLogicalExpression(node)) {
@@ -2567,7 +2544,7 @@ internal static void bindOptionalChainFlow(this ж<Binder> Ꮡb, ж<ast.Node> no
     }
 }
 
-internal static void bindOptionalChain(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
+internal static void bindOptionalChain⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2579,24 +2556,24 @@ internal static void bindOptionalChain(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnod
     if (preChainLabel != nil) {
         b.currentFlow = b.finishFlowLabel(preChainLabel);
     }
-    Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binderᴛBinder.bindOptionalChainRest)), Ꮡnode, trueTarget, falseTarget);
+    Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binder_package.bindOptionalChainRest⁔)), Ꮡnode, trueTarget, falseTarget);
     if (ast.IsOutermostOptionalChain(Ꮡnode)) {
         b.addAntecedent(trueTarget, b.createFlowCondition(ast.FlowFlagsTrueCondition, b.currentFlow, Ꮡnode));
         b.addAntecedent(falseTarget, b.createFlowCondition(ast.FlowFlagsFalseCondition, b.currentFlow, Ꮡnode));
     }
 }
 
-internal static void bindOptionalExpression(this ж<Binder> Ꮡb, ж<ast.Node> node, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
+internal static void bindOptionalExpression⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> node, ж<astꓸFlowLabel> trueTarget, ж<astꓸFlowLabel> falseTarget) {
     ref var b = ref Ꮡb.DerefOrNull();
 
-    Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binderᴛBinder.bind)), node, trueTarget, falseTarget);
+    Ꮡb.doWithConditionalBranches(((Func<ж<Binder>, ж<ast.Node>, bool>)(binder_package.bind⁔)), node, trueTarget, falseTarget);
     if (!ast.IsOptionalChain(node) || ast.IsOutermostOptionalChain(node)) {
         b.addAntecedent(trueTarget, b.createFlowCondition(ast.FlowFlagsTrueCondition, b.currentFlow, node));
         b.addAntecedent(falseTarget, b.createFlowCondition(ast.FlowFlagsFalseCondition, b.currentFlow, node));
     }
 }
 
-internal static bool bindOptionalChainRest(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static bool bindOptionalChainRest⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -2620,7 +2597,7 @@ internal static bool bindOptionalChainRest(this ж<Binder> Ꮡb, ж<ast.Node> �
     return false;
 }
 
-internal static void bindCallExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindCallExpressionFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2648,7 +2625,7 @@ internal static void bindCallExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node> �
     }
 }
 
-internal static void bindNonNullExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node> node) {
+internal static void bindNonNullExpressionFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> node) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     if (ast.IsOptionalChain(node)) {
@@ -2658,7 +2635,7 @@ internal static void bindNonNullExpressionFlow(this ж<Binder> Ꮡb, ж<ast.Node
     }
 }
 
-internal static void bindBindingElementFlow(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindBindingElementFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var elem = node.AsBindingElement();
@@ -2668,7 +2645,7 @@ internal static void bindBindingElementFlow(this ж<Binder> Ꮡb, ж<ast.Node> �
     Ꮡb.bind(elem.Name());
 }
 
-internal static void bindParameterFlow(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void bindParameterFlow⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var param = node.AsParameterDeclaration();
@@ -2680,7 +2657,7 @@ internal static void bindParameterFlow(this ж<Binder> Ꮡb, ж<ast.Node> Ꮡnod
     Ꮡb.bind(param.Name());
 }
 
-internal static void bindInitializer(this ж<Binder> Ꮡb, ж<ast.Node> node) {
+internal static void bindInitializer⁔(/*this*/ ж<Binder> Ꮡb, ж<ast.Node> node) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     if (node == nil) {
@@ -2696,8 +2673,6 @@ internal static void bindInitializer(this ж<Binder> Ꮡb, ж<ast.Node> node) {
     b.addAntecedent(exitFlow, b.currentFlow);
     b.currentFlow = b.finishFlowLabel(exitFlow);
 }
-
-} partial class binder_package {
 
 internal static void setFlowNode(ж<ast.Node> Ꮡnode, ж<ast.FlowNode> flowNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2737,16 +2712,14 @@ internal static bool isGeneratorFunctionExpression(ж<ast.Node> Ꮡnode) {
     return ast.IsFunctionExpression(Ꮡnode) && node.AsFunctionExpression().AsteriskToken != nil;
 }
 
-} partial class binderᴛBinder {
-
-internal static void addToContainerChain(this ref Binder b, ж<ast.Node> next) {
+internal static void addToContainerChain⁔(/*this*/ ref Binder b, ж<ast.Node> next) {
     if (b.lastContainer != nil) {
         b.lastContainer.LocalsContainerData().NextContainer = next;
     }
     b.lastContainer = next;
 }
 
-internal static void addDeclarationToSymbol(this ref Binder b, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> Ꮡnode, ast.SymbolFlags symbolFlags) {
+internal static void addDeclarationToSymbol⁔(/*this*/ ref Binder b, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> Ꮡnode, ast.SymbolFlags symbolFlags) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2765,8 +2738,6 @@ internal static void addDeclarationToSymbol(this ref Binder b, ж<ast.Symbol> �
         SetValueDeclaration(Ꮡsymbol, Ꮡnode);
     }
 }
-
-} partial class binder_package {
 
 public static void SetValueDeclaration(ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> Ꮡnode) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
@@ -2970,33 +2941,32 @@ internal static bool isNarrowingTypeOfOperands(ж<ast.Node> Ꮡexpr1, ж<ast.Nod
     return ast.IsTypeOfExpression(Ꮡexpr1) && isNarrowableOperand(expr1.Expression()) && ast.IsStringLiteralLike(expr2);
 }
 
-} partial class binderᴛBinder {
-
-internal static void errorOnNode(this ref Binder b, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static void errorOnNode⁔(/*this*/ ref Binder b, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     b.addDiagnostic(b.createDiagnosticForNode(node, message, args.ꓸꓸꓸ));
 }
 
-internal static void errorOnFirstToken(this ref Binder b, ж<ast.Node> Ꮡnode, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static void errorOnFirstToken⁔(/*this*/ ref Binder b, ж<ast.Node> Ꮡnode, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var span = scanner.GetRangeOfTokenAtPosition(b.@file, node.Pos());
+    var evalᴛ1 = node.Pos();
+    var span = scanner.GetRangeOfTokenAtPosition(b.@file, evalᴛ1);
     b.addDiagnostic(ast.NewDiagnostic(b.@file, span, message, args.ꓸꓸꓸ));
 }
 
-internal static ж<ast.Diagnostic> createDiagnosticForNode(this ref Binder b, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static ж<ast.Diagnostic> createDiagnosticForNode⁔(/*this*/ ref Binder b, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
-    return ast.NewDiagnostic(b.@file, scanner.GetErrorRangeForNode(b.@file, node), message, args.ꓸꓸꓸ);
+    var evalᴛ1 = scanner.GetErrorRangeForNode(b.@file, node);
+    return ast.NewDiagnostic(b.@file, evalᴛ1, message, args.ꓸꓸꓸ);
 }
 
-internal static void addDiagnostic(this ref Binder b, ж<ast.Diagnostic> diagnostic) {
-    b.@file.SetBindDiagnostics(append(b.@file.BindDiagnostics(), diagnostic));
+internal static void addDiagnostic⁔(/*this*/ ref Binder b, ж<ast.Diagnostic> diagnostic) {
+    var evalᴛ1 = b.@file.BindDiagnostics();
+    b.@file.SetBindDiagnostics(append(evalᴛ1, diagnostic));
 }
-
-} partial class binder_package {
 
 internal static bool isSignedNumericLiteral(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();

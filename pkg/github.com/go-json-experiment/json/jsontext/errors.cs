@@ -11,7 +11,6 @@ using jsonflags = go.github.com.go_json_experiment.json.@internal.jsonflags_pack
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 using go.github.com.go_json_experiment.json.@internal;
-using static jsontext_package;
 
 partial class jsontext_package {
 
@@ -22,16 +21,13 @@ partial struct ioError {
     internal error err;
 }
 
-} partial class jsontextᴛioError {
-
-internal static @string Error(this ref ioError e) {
-    return errorPrefix + e.action + " error: "u8 + e.err.Error();
+internal static partial @string Error⁔(/*this*/ ref ioError e) {
+    var evalᴛ1 = e.err.Error();
+    return errorPrefix + e.action + " error: "u8 + evalᴛ1;
 }
-internal static error Unwrap(this ref ioError e) {
+internal static error Unwrap⁔(/*this*/ ref ioError e) {
     return e.err;
 }
-
-} partial class jsontext_package {
 
 partial struct numError {
     internal @string accessor;
@@ -39,16 +35,13 @@ partial struct numError {
     internal error err;
 }
 
-} partial class jsontextᴛnumError {
-
-internal static @string Error(this ref numError e) {
-    return "jsontext.Token("u8 + e.value + ")."u8 + e.accessor + " error: "u8 + e.err.Error();
+internal static partial @string Error⁔(/*this*/ ref numError e) {
+    var evalᴛ1 = e.err.Error();
+    return "jsontext.Token("u8 + e.value + ")."u8 + e.accessor + " error: "u8 + evalᴛ1;
 }
-internal static error Unwrap(this ref numError e) {
+internal static error Unwrap⁔(/*this*/ ref numError e) {
     return e.err;
 }
-
-} partial class jsontext_package {
 
 partial struct SyntacticError {
     /*embed*/ internal requireKeyedLiterals requireKeyedLiterals;
@@ -106,18 +99,14 @@ internal static error wrapSyntacticError(wrapSyntacticError_state state, error e
     return new SyntacticErrorжerror(Ꮡ(new SyntacticError(ByteOffset: offset, JSONPointer: ((Pointer)ptr), Err: err)));
 }
 
-} partial class jsontextᴛSyntacticError {
-
-public static @string Error(this ref SyntacticError e) {
-    var bᴷ = new stackAppend<byte>();
-
+internal static partial @string Error⁔(/*this*/ ref SyntacticError e) {
     Pointer pointer = e.JSONPointer;
     var offset = e.ByteOffset;
     var b = slice<byte>(errorPrefix);
     if (e.Err != nil) {
         b = append(b, e.Err.Error().ꓸꓸꓸ);
         if (AreEqual(e.Err, ErrDuplicateName)) {
-            b = strconv.AppendQuote(append(bᴷ, b, (byte)' '), pointer.LastToken());
+            b = strconv.AppendQuote(append(b, (byte)' '), pointer.LastToken());
             pointer = pointer.Parent();
             offset = 0;
         }
@@ -133,11 +122,9 @@ public static @string Error(this ref SyntacticError e) {
     return (@string)b;
 }
 
-public static error Unwrap(this ref SyntacticError e) {
+internal static error Unwrap⁔(/*this*/ ref SyntacticError e) {
     return e.Err;
 }
-
-} partial class jsontext_package {
 
 partial struct pointerSuffixError {
     /*embed*/ internal error error;
@@ -163,9 +150,7 @@ internal static error wrapWithArrayIndex(error err, int64 index) {
     return new pointerSuffixErrorжerror(serr);
 }
 
-} partial class jsontextᴛpointerSuffixError {
-
-internal static slice<byte> appendPointer(this ref pointerSuffixError e, slice<byte> pointer) {
+internal static slice<byte> appendPointer⁔(/*this*/ ref pointerSuffixError e, slice<byte> pointer) {
     var (bi, bo) = (e.reversePointer, pointer);
     while (len(bi) > 0) {
         nint i = bytes.LastIndexByte(bi, (byte)'/');
@@ -174,4 +159,4 @@ internal static slice<byte> appendPointer(this ref pointerSuffixError e, slice<b
     return bo;
 }
 
-} // end jsontextᴛpointerSuffixError
+} // end jsontext_package

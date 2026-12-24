@@ -7,8 +7,7 @@ using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸany = Span<any>;
-using static declarations_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class declarations_package {
 
@@ -22,52 +21,58 @@ partial struct SymbolTrackerImpl {
     internal Func<ж<ast.Node>, ж<ast.Diagnostic>> getIsolatedDeclarationError;
 }
 
-} partial class declarationsᴛSymbolTrackerImpl {
-
-public static void PopErrorFallbackNode(this ref SymbolTrackerImpl s) {
+internal static void PopErrorFallbackNode⁔(/*this*/ ref SymbolTrackerImpl s) {
     s.fallbackStack = s.fallbackStack.slice(0, len(s.fallbackStack) - 1);
 }
 
-public static void PushErrorFallbackNode(this ref SymbolTrackerImpl s, ж<ast.Node> node) {
+internal static void PushErrorFallbackNode⁔(/*this*/ ref SymbolTrackerImpl s, ж<ast.Node> node) {
     s.fallbackStack = append(s.fallbackStack, node);
 }
 
-public static void ReportCyclicStructureError(this ref SymbolTrackerImpl s) {
+internal static void ReportCyclicStructureError⁔(/*this*/ ref SymbolTrackerImpl s) {
     var location = s.errorLocation();
     if (location != nil) {
-        s.state.addDiagnostic(createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_references_a_type_with_a_cyclic_structure_which_cannot_be_trivially_serialized_A_type_annotation_is_necessary, s.errorDeclarationNameWithFallback()));
+        var evalᴛ1 = s.errorDeclarationNameWithFallback();
+        var evalᴛ2 = createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_references_a_type_with_a_cyclic_structure_which_cannot_be_trivially_serialized_A_type_annotation_is_necessary, evalᴛ1);
+        s.state.addDiagnostic(evalᴛ2);
     }
 }
 
-public static void ReportInaccessibleThisError(this ref SymbolTrackerImpl s) {
+internal static void ReportInaccessibleThisError⁔(/*this*/ ref SymbolTrackerImpl s) {
     var location = s.errorLocation();
     if (location != nil) {
-        s.state.addDiagnostic(createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_references_an_inaccessible_1_type_A_type_annotation_is_necessary, s.errorDeclarationNameWithFallback(), "this"));
+        var evalᴛ1 = s.errorDeclarationNameWithFallback();
+        var evalᴛ2 = createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_references_an_inaccessible_1_type_A_type_annotation_is_necessary, evalᴛ1, "this");
+        s.state.addDiagnostic(evalᴛ2);
     }
 }
 
-public static void ReportInaccessibleUniqueSymbolError(this ref SymbolTrackerImpl s) {
+internal static void ReportInaccessibleUniqueSymbolError⁔(/*this*/ ref SymbolTrackerImpl s) {
     var location = s.errorLocation();
     if (location != nil) {
-        s.state.addDiagnostic(createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_references_an_inaccessible_1_type_A_type_annotation_is_necessary, s.errorDeclarationNameWithFallback(), "unique symbol"));
+        var evalᴛ1 = s.errorDeclarationNameWithFallback();
+        var evalᴛ2 = createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_references_an_inaccessible_1_type_A_type_annotation_is_necessary, evalᴛ1, "unique symbol");
+        s.state.addDiagnostic(evalᴛ2);
     }
 }
 
-internal static bool isBoundExpando(this ref SymbolTrackerImpl s, ж<ast.Node> Ꮡnode) {
+internal static partial bool isBoundExpando⁔(/*this*/ ref SymbolTrackerImpl s, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!(ast.IsExpandoPropertyDeclaration(Ꮡnode) && ast.IsPropertyAccessExpression(node.AsBinaryExpression().Left))) {
         return false;
     }
-    var @ref = s.resolver.GetReferencedValueDeclarationUnsafe(ast.GetLeftmostExpression(node.AsBinaryExpression().Left, true));
+    var evalᴛ1 = node.AsBinaryExpression();
+    var evalᴛ2 = ast.GetLeftmostExpression(evalᴛ1.Left, true);
+    var @ref = s.resolver.GetReferencedValueDeclarationUnsafe(evalᴛ2);
     if (@ref == nil) {
         return false;
     }
     return s.resolver.IsExpandoFunctionDeclarationUnsafe(@ref);
 }
 
-internal static bool isChildOfBoundExpando(this ж<SymbolTrackerImpl> Ꮡs, ж<ast.Node> node) {
-    return ast.FindAncestorOrQuit(node, (ж<ast.Node> n) => {
+internal static bool isChildOfBoundExpando⁔(/*this*/ ж<SymbolTrackerImpl> Ꮡs, ж<ast.Node> node) {
+    return ast.FindAncestorOrQuit(node, [GoFunc("(*SymbolTrackerImpl).isChildOfBoundExpando.func1")] (ж<ast.Node> n) => {
         if (ast.IsSourceFile(n) || ast.IsBlock(n)) {
             return ast.FindAncestorQuit;
         }
@@ -75,7 +80,7 @@ internal static bool isChildOfBoundExpando(this ж<SymbolTrackerImpl> Ꮡs, ж<a
     }) != nil;
 }
 
-public static void ReportInferenceFallback(this ж<SymbolTrackerImpl> Ꮡs, ж<ast.Node> node) {
+internal static partial void ReportInferenceFallback⁔(/*this*/ ж<SymbolTrackerImpl> Ꮡs, ж<ast.Node> node) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (!s.state.isolatedDeclarations) {
@@ -88,34 +93,40 @@ public static void ReportInferenceFallback(this ж<SymbolTrackerImpl> Ꮡs, ж<a
         s.state.reportExpandoFunctionErrors(node);
     }
     if (!Ꮡs.isChildOfBoundExpando(node)) {
-        s.state.addDiagnostic(s.getIsolatedDeclarationError(node));
+        var evalᴛ1 = s.getIsolatedDeclarationError(node);
+        s.state.addDiagnostic(evalᴛ1);
     }
 }
 
-public static void ReportLikelyUnsafeImportRequiredError(this ref SymbolTrackerImpl s, @string specifier, @string symbolName) {
+internal static void ReportLikelyUnsafeImportRequiredError⁔(/*this*/ ref SymbolTrackerImpl s, @string specifier, @string symbolName) {
     var location = s.errorLocation();
     if (location != nil) {
         if (symbolName != ""u8) {
-            s.state.addDiagnostic(createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_cannot_be_named_without_a_reference_to_2_from_1_This_is_likely_not_portable_A_type_annotation_is_necessary, s.errorDeclarationNameWithFallback(), specifier, symbolName));
+            var evalᴛ1 = s.errorDeclarationNameWithFallback();
+            var evalᴛ2 = createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_cannot_be_named_without_a_reference_to_2_from_1_This_is_likely_not_portable_A_type_annotation_is_necessary, evalᴛ1, specifier, symbolName);
+            s.state.addDiagnostic(evalᴛ2);
         } else {
-            s.state.addDiagnostic(createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_cannot_be_named_without_a_reference_to_1_This_is_likely_not_portable_A_type_annotation_is_necessary, s.errorDeclarationNameWithFallback(), specifier));
+            var evalᴛ3 = s.errorDeclarationNameWithFallback();
+            var evalᴛ4 = createDiagnosticForNode(location, diagnostics.The_inferred_type_of_0_cannot_be_named_without_a_reference_to_1_This_is_likely_not_portable_A_type_annotation_is_necessary, evalᴛ3, specifier);
+            s.state.addDiagnostic(evalᴛ4);
         }
     }
 }
 
-public static void ReportNonSerializableProperty(this ref SymbolTrackerImpl s, @string propertyName) {
+internal static void ReportNonSerializableProperty⁔(/*this*/ ref SymbolTrackerImpl s, @string propertyName) {
     var location = s.errorLocation();
     if (location != nil) {
-        s.state.addDiagnostic(createDiagnosticForNode(location, diagnostics.The_type_of_this_node_cannot_be_serialized_because_its_property_0_cannot_be_serialized, propertyName));
+        var evalᴛ1 = createDiagnosticForNode(location, diagnostics.The_type_of_this_node_cannot_be_serialized_because_its_property_0_cannot_be_serialized, propertyName);
+        s.state.addDiagnostic(evalᴛ1);
     }
 }
 
-public static void ReportNonlocalAugmentation(this ref SymbolTrackerImpl s, ж<ast.SourceFile> containingFile, ж<ast.Symbol> ᏑparentSymbol, ж<ast.Symbol> ᏑaugmentingSymbol) {
+internal static void ReportNonlocalAugmentation⁔(/*this*/ ref SymbolTrackerImpl s, ж<ast.SourceFile> containingFile, ж<ast.Symbol> ᏑparentSymbol, ж<ast.Symbol> ᏑaugmentingSymbol) {
     ref var parentSymbol = ref ᏑparentSymbol.DerefOrNull();
     ref var augmentingSymbol = ref ᏑaugmentingSymbol.DerefOrNull();
 
-    var primaryDeclaration = core.Find(parentSymbol.Declarations, (ж<ast.Node> d) => ast.GetSourceFileOfNode(d) == containingFile);
-    var augmentingDeclarations = core.Filter(augmentingSymbol.Declarations, (ж<ast.Node> d) => ast.GetSourceFileOfNode(d) != containingFile);
+    var primaryDeclaration = core.Find(parentSymbol.Declarations, [GoFunc("(*SymbolTrackerImpl).ReportNonlocalAugmentation.func1")] (ж<ast.Node> d) => ast.GetSourceFileOfNode(d) == containingFile);
+    var augmentingDeclarations = core.Filter(augmentingSymbol.Declarations, [GoFunc("(*SymbolTrackerImpl).ReportNonlocalAugmentation.func2")] (ж<ast.Node> d) => ast.GetSourceFileOfNode(d) != containingFile);
     if (primaryDeclaration != nil && len(augmentingDeclarations) > 0) {
         foreach (var (_, augmentations) in range(augmentingDeclarations)) {
             var diag = createDiagnosticForNode(augmentations, diagnostics.Declaration_augments_declaration_in_another_file_This_cannot_be_serialized);
@@ -126,33 +137,35 @@ public static void ReportNonlocalAugmentation(this ref SymbolTrackerImpl s, ж<a
     }
 }
 
-public static void ReportPrivateInBaseOfClassExpression(this ref SymbolTrackerImpl s, @string propertyName) {
+internal static void ReportPrivateInBaseOfClassExpression⁔(/*this*/ ref SymbolTrackerImpl s, @string propertyName) {
     var location = s.errorLocation();
     if (location != nil) {
         var diag = createDiagnosticForNode(location, diagnostics.Property_0_of_exported_anonymous_class_type_may_not_be_private_or_protected, propertyName);
         if (ast.IsVariableDeclaration(location.Parent)) {
-            var related = createDiagnosticForNode(location, diagnostics.Add_a_type_annotation_to_the_variable_0, s.errorDeclarationNameWithFallback());
+            var evalᴛ1 = s.errorDeclarationNameWithFallback();
+            var related = createDiagnosticForNode(location, diagnostics.Add_a_type_annotation_to_the_variable_0, evalᴛ1);
             diag.AddRelatedInfo(related);
         }
         s.state.addDiagnostic(diag);
     }
 }
 
-public static void ReportTruncationError(this ref SymbolTrackerImpl s) {
+internal static void ReportTruncationError⁔(/*this*/ ref SymbolTrackerImpl s) {
     var location = s.errorLocation();
     if (location != nil) {
-        s.state.addDiagnostic(createDiagnosticForNode(location, diagnostics.The_inferred_type_of_this_node_exceeds_the_maximum_length_the_compiler_will_serialize_An_explicit_type_annotation_is_needed));
+        var evalᴛ1 = createDiagnosticForNode(location, diagnostics.The_inferred_type_of_this_node_exceeds_the_maximum_length_the_compiler_will_serialize_An_explicit_type_annotation_is_needed);
+        s.state.addDiagnostic(evalᴛ1);
     }
 }
 
-internal static ж<ast.Node> errorFallbackNode(this ref SymbolTrackerImpl s) {
+internal static ж<ast.Node> errorFallbackNode⁔(/*this*/ ref SymbolTrackerImpl s) {
     if (len(s.fallbackStack) >= 1) {
         return s.fallbackStack[len(s.fallbackStack) - 1];
     }
     return default;
 }
 
-internal static ж<ast.Node> errorLocation(this ref SymbolTrackerImpl s) {
+internal static ж<ast.Node> errorLocation⁔(/*this*/ ref SymbolTrackerImpl s) {
     var location = s.state.errorNameNode;
     if (location == nil) {
         location = s.errorFallbackNode();
@@ -160,7 +173,7 @@ internal static ж<ast.Node> errorLocation(this ref SymbolTrackerImpl s) {
     return location;
 }
 
-internal static @string errorDeclarationNameWithFallback(this ref SymbolTrackerImpl s) {
+internal static @string errorDeclarationNameWithFallback⁔(/*this*/ ref SymbolTrackerImpl s) {
     if (s.state.errorNameNode != nil) {
         return scanner.DeclarationNameToString(s.state.errorNameNode);
     }
@@ -176,7 +189,7 @@ internal static @string errorDeclarationNameWithFallback(this ref SymbolTrackerI
     return "(Missing)";
 }
 
-public static bool TrackSymbol(this ref SymbolTrackerImpl s, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
+internal static partial bool TrackSymbol⁔(/*this*/ ref SymbolTrackerImpl s, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if ((ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsTypeParameter) != 0) {
@@ -190,11 +203,12 @@ public static bool TrackSymbol(this ref SymbolTrackerImpl s, ж<ast.Symbol> Ꮡs
     return issuedDiagnostic;
 }
 
-internal static bool handleSymbolAccessibilityError(this ref SymbolTrackerImpl s, printer.SymbolAccessibilityResult symbolAccessibilityResult) {
+internal static bool handleSymbolAccessibilityError⁔(/*this*/ ref SymbolTrackerImpl s, printer.SymbolAccessibilityResult symbolAccessibilityResult) {
     if (symbolAccessibilityResult.Accessibility == printer.SymbolAccessibilityAccessible) {
         if (len(symbolAccessibilityResult.AliasesToMakeVisible) > 0) {
             foreach (var (_, @ref) in range(symbolAccessibilityResult.AliasesToMakeVisible)) {
-                s.state.lateMarkedStatements = core.AppendIfUnique(s.state.lateMarkedStatements, @ref);
+                var evalᴛ1 = core.AppendIfUnique(s.state.lateMarkedStatements, @ref);
+                s.state.lateMarkedStatements = evalᴛ1;
             }
         }
     } else if (symbolAccessibilityResult.Accessibility != printer.SymbolAccessibilityNotResolved) {
@@ -206,9 +220,12 @@ internal static bool handleSymbolAccessibilityError(this ref SymbolTrackerImpl s
                 diagNode = errorInfo.errorNode;
             }
             if (info.typeName != nil) {
-                s.state.addDiagnostic(createDiagnosticForNode(diagNode, info.diagnosticMessage, scanner.GetTextOfNode(info.typeName), symbolAccessibilityResult.ErrorSymbolName, symbolAccessibilityResult.ErrorModuleName));
+                var evalᴛ2 = scanner.GetTextOfNode(info.typeName);
+                var evalᴛ3 = createDiagnosticForNode(diagNode, info.diagnosticMessage, evalᴛ2, symbolAccessibilityResult.ErrorSymbolName, symbolAccessibilityResult.ErrorModuleName);
+                s.state.addDiagnostic(evalᴛ3);
             } else {
-                s.state.addDiagnostic(createDiagnosticForNode(diagNode, info.diagnosticMessage, symbolAccessibilityResult.ErrorSymbolName, symbolAccessibilityResult.ErrorModuleName));
+                var evalᴛ4 = createDiagnosticForNode(diagNode, info.diagnosticMessage, symbolAccessibilityResult.ErrorSymbolName, symbolAccessibilityResult.ErrorModuleName);
+                s.state.addDiagnostic(evalᴛ4);
             }
             return true;
         }
@@ -216,10 +233,8 @@ internal static bool handleSymbolAccessibilityError(this ref SymbolTrackerImpl s
     return false;
 }
 
-} partial class declarations_package {
-
 internal static ж<ast.Diagnostic> createDiagnosticForNode(ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp;
 
     return checker.NewDiagnosticForNode(node, message, args.ꓸꓸꓸ);
 }
@@ -236,13 +251,9 @@ partial struct SymbolTrackerSharedState {
     internal Action<ж<ast.Node>> reportExpandoFunctionErrors;
 }
 
-} partial class declarationsᴛSymbolTrackerSharedState {
-
-internal static void addDiagnostic(this ref SymbolTrackerSharedState s, ж<ast.Diagnostic> diag) {
+internal static void addDiagnostic⁔(/*this*/ ref SymbolTrackerSharedState s, ж<ast.Diagnostic> diag) {
     s.diagnostics = append(s.diagnostics, diag);
 }
-
-} partial class declarations_package {
 
 public static ж<SymbolTrackerImpl> NewSymbolTracker(DeclarationEmitHost host, printer.EmitResolver resolver, ж<SymbolTrackerSharedState> state) {
     var tracker = Ꮡ(new SymbolTrackerImpl(host: host, resolver: resolver, state: state, getIsolatedDeclarationError: createGetIsolatedDeclarationErrors(resolver)));

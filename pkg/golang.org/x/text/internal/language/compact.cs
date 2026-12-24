@@ -4,8 +4,6 @@
 
 namespace go.golang.org.x.text.@internal;
 
-using static language_package;
-
 partial class language_package {
 
 partial struct CompactCoreInfo /*num:uint32*/;
@@ -22,9 +20,7 @@ public static (CompactCoreInfo cci, bool ok) GetCompactCore(Tag t) {
     return (cci, true);
 }
 
-} partial class languageᴛCompactCoreInfo {
-
-public static Tag Tag(this CompactCoreInfo c) {
+internal static Tag Tag⁔(/*this*/ CompactCoreInfo c) {
     return new Tag(
         LangID: ((Language)(uint16)((c >> 20))),
         RegionID: ((Region)(uint16)((CompactCoreInfo)(c & 0x3ff))),
@@ -32,4 +28,4 @@ public static Tag Tag(this CompactCoreInfo c) {
     );
 }
 
-} // end languageᴛCompactCoreInfo
+} // end language_package

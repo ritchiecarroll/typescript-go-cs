@@ -16,10 +16,9 @@ using jsnum = go.github.com.microsoft.TypeScript.tsc.@internal.jsnum_package;
 using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.unicode;
-using ꓸꓸꓸany = Span<any>;
-using ꓸꓸꓸbool = Span<bool>;
-using ꓸꓸꓸstring = Span<@string>;
-using static scanner_package;
+using ꓸꓸꓸany = variadic<any>;
+using ꓸꓸꓸbool = variadic<bool>;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class scanner_package {
 
@@ -40,7 +39,7 @@ public static EscapeSequenceScanningFlags EscapeSequenceScanningFlagsAtomEscape 
 public static EscapeSequenceScanningFlags EscapeSequenceScanningFlagsReportInvalidEscapeErrors => /* EscapeSequenceScanningFlagsRegularExpression | EscapeSequenceScanningFlagsReportErrors */ 6;
 public static EscapeSequenceScanningFlags EscapeSequenceScanningFlagsAllowExtendedUnicodeEscape => /* EscapeSequenceScanningFlagsString | EscapeSequenceScanningFlagsAnyUnicodeMode */ 17;
 
-// type ErrorCallback is a methodless func type — rendered inline as its base delegate
+public delegate void ErrorCallback(ж<diagnostics.Message> diagnostic, nint start, nint length, params ꓸꓸꓸany argsʗp);
 
 [GoLazy] partial class lazyᴛtextToKeyword { internal static map<@string, ast.Kind> textToKeyword = new map<@string, ast.Kind>{
     ["abstract"] = ast.KindAbstractKeyword,
@@ -130,7 +129,7 @@ public static EscapeSequenceScanningFlags EscapeSequenceScanningFlagsAllowExtend
     ["of"] = ast.KindOfKeyword
 }; }
 
-internal static map<@string, ast.Kind> textToToken = func(map<@string, ast.Kind> () => {
+internal static map<@string, ast.Kind> textToToken = func([GoFunc("init.func1")] map<@string, ast.Kind> () => {
     var m = new map<@string, ast.Kind>{
         ["{"] = ast.KindOpenBraceToken,
         ["}"] = ast.KindCloseBraceToken,
@@ -214,7 +213,7 @@ partial struct Scanner {
     internal nint end;
     internal core.LanguageVariant languageVariant;
     internal core.ScriptTarget scriptTarget;
-    internal Actionꓸꓸꓸ<ж<diagnostics.Message>, nint, nint, any> onError;
+    internal ErrorCallback onError;
     internal bool skipTrivia;
     /*embed*/ public ScannerState ScannerState;
     internal map<@string, @string> numberCache;
@@ -231,9 +230,7 @@ public static ж<Scanner> NewScanner() {
     return Ꮡs;
 }
 
-} partial class scannerᴛScanner {
-
-public static void Reset(this ref Scanner s) {
+internal static void Reset⁔(/*this*/ ref Scanner s) {
     var numberCache = cleared<map<@string, @string>, @string, @string>(s.numberCache);
     var hexNumberCache = cleared<map<@string, @string>, @string, @string>(s.hexNumberCache);
     var hexDigitCache = cleared<map<@string, @string>, @string, @string>(s.hexDigitCache);
@@ -243,8 +240,6 @@ public static void Reset(this ref Scanner s) {
     s.hexDigitCache = hexDigitCache;
 }
 
-} partial class scanner_package {
-
 internal static M cleared<M, K, V>(M m)
     where M : /* ~map[K]V */ IMap<K, V>, ISupportMake<M>, new()
 {
@@ -252,57 +247,55 @@ internal static M cleared<M, K, V>(M m)
     return m;
 }
 
-} partial class scannerᴛScanner {
-
-public static @string Text(this ref Scanner s) {
+internal static @string Text⁔(/*this*/ ref Scanner s) {
     return s.text;
 }
 
-public static ast.Kind Token(this ref Scanner s) {
+internal static ast.Kind Token⁔(/*this*/ ref Scanner s) {
     return s.token;
 }
 
-public static ast.TokenFlags TokenFlags(this ref Scanner s) {
+internal static ast.TokenFlags TokenFlags⁔(/*this*/ ref Scanner s) {
     return s.tokenFlags;
 }
 
-public static nint TokenFullStart(this ref Scanner s) {
+internal static nint TokenFullStart⁔(/*this*/ ref Scanner s) {
     return s.fullStartPos;
 }
 
-public static nint TokenStart(this ref Scanner s) {
+internal static nint TokenStart⁔(/*this*/ ref Scanner s) {
     return s.tokenStart;
 }
 
-public static nint TokenEnd(this ref Scanner s) {
+internal static nint TokenEnd⁔(/*this*/ ref Scanner s) {
     return s.pos;
 }
 
-public static @string TokenText(this ref Scanner s) {
+internal static @string TokenText⁔(/*this*/ ref Scanner s) {
     return s.text.slice(s.tokenStart, s.pos);
 }
 
-public static @string TokenValue(this ref Scanner s) {
+internal static @string TokenValue⁔(/*this*/ ref Scanner s) {
     return s.tokenValue;
 }
 
-public static core.TextRange TokenRange(this ref Scanner s) {
+internal static core.TextRange TokenRange⁔(/*this*/ ref Scanner s) {
     return core.NewTextRange(s.tokenStart, s.pos);
 }
 
-public static slice<ast.CommentDirective> CommentDirectives(this ref Scanner s) {
+internal static slice<ast.CommentDirective> CommentDirectives⁔(/*this*/ ref Scanner s) {
     return s.commentDirectives;
 }
 
-public static ScannerState Mark(this ref Scanner s) {
+internal static ScannerState Mark⁔(/*this*/ ref Scanner s) {
     return s.ScannerState;
 }
 
-public static void Rewind(this ref Scanner s, ScannerState state) {
+internal static void Rewind⁔(/*this*/ ref Scanner s, ScannerState state) {
     s.ScannerState = state;
 }
 
-public static void ResetPos(this ref Scanner s, nint pos) {
+internal static void ResetPos⁔(/*this*/ ref Scanner s, nint pos) {
     if (pos < 0) {
         throw panic("Cannot reset token state to negative position");
     }
@@ -311,14 +304,14 @@ public static void ResetPos(this ref Scanner s, nint pos) {
     s.tokenStart = pos;
 }
 
-public static void ResetTokenState(this ref Scanner s, nint pos) {
+internal static void ResetTokenState⁔(/*this*/ ref Scanner s, nint pos) {
     s.ResetPos(pos);
     s.token = ast.KindUnknown;
     s.tokenValue = "";
     s.tokenFlags = ast.TokenFlagsNone;
 }
 
-public static void SetSkipJSDocLeadingAsterisks(this ref Scanner scanner, bool skip) {
+internal static void SetSkipJSDocLeadingAsterisks⁔(/*this*/ ref Scanner scanner, bool skip) {
     if (skip) {
         scanner.skipJSDocLeadingAsterisks += 1;
     } else {
@@ -326,39 +319,39 @@ public static void SetSkipJSDocLeadingAsterisks(this ref Scanner scanner, bool s
     }
 }
 
-public static void SetSkipTrivia(this ref Scanner scanner, bool skip) {
+internal static void SetSkipTrivia⁔(/*this*/ ref Scanner scanner, bool skip) {
     scanner.skipTrivia = skip;
 }
 
-public static bool HasUnicodeEscape(this ref Scanner s) {
+internal static bool HasUnicodeEscape⁔(/*this*/ ref Scanner s) {
     return (ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsUnicodeEscape) != 0;
 }
 
-public static bool HasExtendedUnicodeEscape(this ref Scanner s) {
+internal static bool HasExtendedUnicodeEscape⁔(/*this*/ ref Scanner s) {
     return (ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsExtendedUnicodeEscape) != 0;
 }
 
-public static bool HasPrecedingLineBreak(this ref Scanner s) {
+internal static bool HasPrecedingLineBreak⁔(/*this*/ ref Scanner s) {
     return (ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsPrecedingLineBreak) != 0;
 }
 
-public static bool HasPrecedingJSDocComment(this ref Scanner s) {
+internal static bool HasPrecedingJSDocComment⁔(/*this*/ ref Scanner s) {
     return (ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsPrecedingJSDocComment) != 0;
 }
 
-public static bool HasPrecedingJSDocLeadingAsterisks(this ref Scanner s) {
+internal static bool HasPrecedingJSDocLeadingAsterisks⁔(/*this*/ ref Scanner s) {
     return (ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsPrecedingJSDocLeadingAsterisks) != 0;
 }
 
-public static bool HasPrecedingJSDocWithDeprecatedTag(this ref Scanner s) {
+internal static bool HasPrecedingJSDocWithDeprecatedTag⁔(/*this*/ ref Scanner s) {
     return (ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsPrecedingJSDocWithDeprecated) != 0;
 }
 
-public static bool HasPrecedingJSDocWithSeeOrLink(this ref Scanner s) {
+internal static bool HasPrecedingJSDocWithSeeOrLink⁔(/*this*/ ref Scanner s) {
     return (ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsPrecedingJSDocWithSeeOrLink) != 0;
 }
 
-internal static void scanJSDocCommentForTags(this ref Scanner s, @string commentText) {
+internal static void scanJSDocCommentForTags⁔(/*this*/ ref Scanner s, @string commentText) {
     for (;;) {
         nint i = strings.IndexByte(commentText, (byte)'@');
         if (i < 0) {
@@ -376,8 +369,6 @@ internal static void scanJSDocCommentForTags(this ref Scanner s, @string comment
         }
     }
 }
-
-} partial class scanner_package {
 
 internal static bool hasJSDocTag(@string text, params ꓸꓸꓸstring tagsʗp) {
     var tags = tagsʗp.sslice();
@@ -397,60 +388,58 @@ internal static bool hasJSDocTag(@string text, params ꓸꓸꓸstring tagsʗp) {
     return false;
 }
 
-} partial class scannerᴛScanner {
-
-public static void SetText(this ref Scanner s, @string text) {
+internal static void SetText⁔(/*this*/ ref Scanner s, @string text) {
     s.text = text;
     s.end = len(text);
     s.ScannerState = new ScannerState();
 }
 
-public static void SetOnError(this ref Scanner s, Actionꓸꓸꓸ<ж<diagnostics.Message>, nint, nint, any> errorCallback) {
+internal static void SetOnError⁔(/*this*/ ref Scanner s, ErrorCallback errorCallback) {
     s.onError = errorCallback;
 }
 
-public static void SetLanguageVariant(this ref Scanner s, core.LanguageVariant languageVariant) {
+internal static void SetLanguageVariant⁔(/*this*/ ref Scanner s, core.LanguageVariant languageVariant) {
     s.languageVariant = languageVariant;
 }
 
-public static void SetScriptTarget(this ref Scanner s, core.ScriptTarget scriptTarget) {
+internal static void SetScriptTarget⁔(/*this*/ ref Scanner s, core.ScriptTarget scriptTarget) {
     s.scriptTarget = scriptTarget;
 }
 
-internal static core.ScriptTarget languageVersion(this ref Scanner s) {
+internal static core.ScriptTarget languageVersion⁔(/*this*/ ref Scanner s) {
     if (s.scriptTarget == core.ScriptTargetNone) {
         return core.ScriptTargetLatest;
     }
     return s.scriptTarget;
 }
 
-internal static void error(this ref Scanner s, ж<diagnostics.Message> diagnostic) {
+internal static partial void error⁔(/*this*/ ref Scanner s, ж<diagnostics.Message> diagnostic) {
     s.errorAt(diagnostic, s.pos, 0);
 }
 
-internal static void errorAt(this ref Scanner s, ж<diagnostics.Message> diagnostic, nint pos, nint length, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static partial void errorAt⁔(/*this*/ ref Scanner s, ж<diagnostics.Message> diagnostic, nint pos, nint length, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     if (s.onError != nil) {
         s.onError(diagnostic, pos, length, args.ꓸꓸꓸ);
     }
 }
 
-internal static rune @char(this ref Scanner s) {
+internal static rune char⁔(/*this*/ ref Scanner s) {
     if (s.pos < s.end) {
         return (rune)s.text[s.pos];
     }
     return -1;
 }
 
-internal static rune charAt(this ref Scanner s, nint offset) {
+internal static rune charAt⁔(/*this*/ ref Scanner s, nint offset) {
     if (s.pos + offset < s.end) {
         return (rune)s.text[s.pos + offset];
     }
     return -1;
 }
 
-internal static (rune, nint) charAndSize(this ref Scanner s) {
+internal static (rune, nint) charAndSize⁔(/*this*/ ref Scanner s) {
     if (s.pos < s.end) {
         var b = s.text[s.pos]; if (b < utf8.RuneSelf) {
             return ((rune)b, 1);
@@ -459,7 +448,7 @@ internal static (rune, nint) charAndSize(this ref Scanner s) {
     return utf8.DecodeRuneInString(s.text.slice(s.pos));
 }
 
-internal static void scanASCIIWhile(this ref Scanner s, Func<byte, bool> pred) {
+internal static void scanASCIIWhile⁔(/*this*/ ref Scanner s, Func<byte, bool> pred) {
     @string text = s.text.slice(s.pos, s.end);
     nint i = 0;
     while (i < len(text)) {
@@ -472,7 +461,7 @@ internal static void scanASCIIWhile(this ref Scanner s, Func<byte, bool> pred) {
     s.pos += i;
 }
 
-public static ast.Kind Scan(this ж<Scanner> Ꮡs) {
+internal static ast.Kind Scan⁔(/*this*/ ж<Scanner> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     s.fullStartPos = s.pos;
@@ -500,7 +489,7 @@ public static ast.Kind Scan(this ж<Scanner> Ꮡs) {
             s.tokenFlags |= (ast.TokenFlags)(ast.TokenFlagsPrecedingLineBreak);
             if (s.skipTrivia) {
                 s.pos++;
-                s.scanASCIIWhile((byte b) => b == ' ' || (b >= '\t' && b <= '\r'));
+                s.scanASCIIWhile([GoFunc("(*Scanner).Scan.func1")] (byte b) => b == ' ' || (b >= '\t' && b <= '\r'));
                 continue;
             }
             if (ch == '\r' && s.charAt(1) == '\n') {
@@ -635,7 +624,7 @@ public static ast.Kind Scan(this ж<Scanner> Ꮡs) {
                 s.pos += 2;
 
                 for (;;) {
-                    s.scanASCIIWhile((byte b) => b != '\n' && b != '\r');
+                    s.scanASCIIWhile([GoFunc("(*Scanner).Scan.func2")] (byte b) => b != '\n' && b != '\r');
                     var (ch1, size) = s.charAndSize();
                     if (size == 0 || stringutil.IsLineBreak(ch1)) {
                         break;
@@ -658,7 +647,7 @@ public static ast.Kind Scan(this ж<Scanner> Ꮡs) {
                 var commentClosed = false;
                 nint lastLineStart = s.tokenStart;
                 for (;;) {
-                    s.scanASCIIWhile((byte b) => b != '*' && b != '\n' && b != '\r');
+                    s.scanASCIIWhile([GoFunc("(*Scanner).Scan.func3")] (byte b) => b != '*' && b != '\n' && b != '\r');
                     var (ch1, size) = s.charAndSize();
                     if (size == 0) {
                         break;
@@ -994,7 +983,7 @@ continueᴛ1:;
     }
 }
 
-internal static void processCommentDirective(this ref Scanner s, nint start, nint end, bool multiline) {
+internal static void processCommentDirective⁔(/*this*/ ref Scanner s, nint start, nint end, bool multiline) {
     nint pos = start;
     if (multiline) {
         while (pos < end && (s.text[pos] == ' ' || s.text[pos] == '\t')) {
@@ -1030,10 +1019,11 @@ internal static void processCommentDirective(this ref Scanner s, nint start, nin
         return;
     }}
 
-    s.commentDirectives = append(s.commentDirectives, new ast.CommentDirective(Loc: core.NewTextRange(start, end), Kind: kind));
+    var evalᴛ1 = core.NewTextRange(start, end);
+    s.commentDirectives = append(s.commentDirectives, new ast.CommentDirective(Loc: evalᴛ1, Kind: kind));
 }
 
-public static ast.Kind ReScanLessThanToken(this ref Scanner s) {
+internal static ast.Kind ReScanLessThanToken⁔(/*this*/ ref Scanner s) {
     if (s.token == ast.KindLessThanLessThanToken) {
         s.pos = s.tokenStart + 1;
         s.token = ast.KindLessThanToken;
@@ -1041,14 +1031,14 @@ public static ast.Kind ReScanLessThanToken(this ref Scanner s) {
     return s.token;
 }
 
-public static ast.Kind ReScanGreaterThanToken(this ref Scanner s) {
+internal static ast.Kind ReScanGreaterThanToken⁔(/*this*/ ref Scanner s) {
     if (s.token == ast.KindGreaterThanToken) {
         s.reScanGreaterThanTokenInner();
     }
     return s.token;
 }
 
-internal static void reScanGreaterThanTokenInner(this ref Scanner s) {
+internal static void reScanGreaterThanTokenInner⁔(/*this*/ ref Scanner s) {
     s.pos = s.tokenStart + 1;
     if (s.@char() == '>') {
         if (s.charAt(1) == '>') {
@@ -1072,13 +1062,13 @@ internal static void reScanGreaterThanTokenInner(this ref Scanner s) {
     }
 }
 
-public static ast.Kind ReScanTemplateToken(this ref Scanner s, bool isTaggedTemplate) {
+internal static ast.Kind ReScanTemplateToken⁔(/*this*/ ref Scanner s, bool isTaggedTemplate) {
     s.pos = s.tokenStart;
     s.token = s.scanTemplateAndSetTokenValue(!isTaggedTemplate);
     return s.token;
 }
 
-public static ast.Kind ReScanAsteriskEqualsToken(this ref Scanner s) {
+internal static ast.Kind ReScanAsteriskEqualsToken⁔(/*this*/ ref Scanner s) {
     if (s.token != ast.KindAsteriskEqualsToken) {
         throw panic("'ReScanAsteriskEqualsToken' should only be called on a '*='");
     }
@@ -1087,7 +1077,7 @@ public static ast.Kind ReScanAsteriskEqualsToken(this ref Scanner s) {
     return s.token;
 }
 
-public static ast.Kind ReScanSlashToken(this ж<Scanner> Ꮡs, params ꓸꓸꓸbool reportErrorsʗp) {
+internal static ast.Kind ReScanSlashToken⁔(/*this*/ ж<Scanner> Ꮡs, params ꓸꓸꓸbool reportErrorsʗp) {
     var reportErrors = reportErrorsʗp.sslice();
     ref var s = ref Ꮡs.DerefOrNull();
 
@@ -1240,7 +1230,7 @@ break_loop:;
     return s.token;
 }
 
-public static ast.Kind ReScanJsxToken(this ж<Scanner> Ꮡs, bool allowMultilineJsxText) {
+internal static ast.Kind ReScanJsxToken⁔(/*this*/ ж<Scanner> Ꮡs, bool allowMultilineJsxText) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     s.pos = s.fullStartPos;
@@ -1249,7 +1239,7 @@ public static ast.Kind ReScanJsxToken(this ж<Scanner> Ꮡs, bool allowMultiline
     return s.token;
 }
 
-public static ast.Kind ReScanHashToken(this ref Scanner s) {
+internal static ast.Kind ReScanHashToken⁔(/*this*/ ref Scanner s) {
     if (s.token == ast.KindPrivateIdentifier) {
         s.pos = s.tokenStart + 1;
         s.token = ast.KindHashToken;
@@ -1257,7 +1247,7 @@ public static ast.Kind ReScanHashToken(this ref Scanner s) {
     return s.token;
 }
 
-public static ast.Kind ReScanQuestionToken(this ref Scanner s) {
+internal static ast.Kind ReScanQuestionToken⁔(/*this*/ ref Scanner s) {
     if (s.token != ast.KindQuestionQuestionToken) {
         throw panic("'reScanQuestionToken' should only be called on a '??'");
     }
@@ -1266,11 +1256,11 @@ public static ast.Kind ReScanQuestionToken(this ref Scanner s) {
     return s.token;
 }
 
-public static ast.Kind ScanJsxToken(this ж<Scanner> Ꮡs) {
+internal static ast.Kind ScanJsxToken⁔(/*this*/ ж<Scanner> Ꮡs) {
     return Ꮡs.ScanJsxTokenEx(true);
 }
 
-public static ast.Kind ScanJsxTokenEx(this ж<Scanner> Ꮡs, bool allowMultilineJsxText) {
+internal static ast.Kind ScanJsxTokenEx⁔(/*this*/ ж<Scanner> Ꮡs, bool allowMultilineJsxText) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     s.fullStartPos = s.pos;
@@ -1336,15 +1326,16 @@ public static ast.Kind ScanJsxTokenEx(this ж<Scanner> Ꮡs, bool allowMultiline
     return s.token;
 }
 
-public static ast.Kind ScanJsxIdentifier(this ref Scanner s) {
+internal static ast.Kind ScanJsxIdentifier⁔(/*this*/ ref Scanner s) {
     if (tokenIsIdentifierOrKeyword(s.token)) {
-        s.tokenValue += s.scanIdentifierParts(identifierVariantJSX);
+        var evalᴛ1 = s.scanIdentifierParts(identifierVariantJSX);
+        s.tokenValue += evalᴛ1;
         s.token = GetIdentifierToken(s.tokenValue);
     }
     return s.token;
 }
 
-public static ast.Kind ScanJsxAttributeValue(this ж<Scanner> Ꮡs) {
+internal static ast.Kind ScanJsxAttributeValue⁔(/*this*/ ж<Scanner> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     s.fullStartPos = s.pos;
@@ -1364,7 +1355,7 @@ public static ast.Kind ScanJsxAttributeValue(this ж<Scanner> Ꮡs) {
 
 }
 
-public static ast.Kind ReScanJsxAttributeValue(this ж<Scanner> Ꮡs) {
+internal static ast.Kind ReScanJsxAttributeValue⁔(/*this*/ ж<Scanner> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     s.pos = s.fullStartPos;
@@ -1372,7 +1363,7 @@ public static ast.Kind ReScanJsxAttributeValue(this ж<Scanner> Ꮡs) {
     return Ꮡs.ScanJsxAttributeValue();
 }
 
-public static ast.Kind ScanJSDocCommentTextToken(this ref Scanner s, bool inBackticks) {
+internal static ast.Kind ScanJSDocCommentTextToken⁔(/*this*/ ref Scanner s, bool inBackticks) {
     s.fullStartPos = s.pos;
     s.tokenFlags = ast.TokenFlagsNone;
     if (s.pos >= len(s.text)) {
@@ -1404,7 +1395,7 @@ public static ast.Kind ScanJSDocCommentTextToken(this ref Scanner s, bool inBack
     return s.token;
 }
 
-public static bool CanFollowJSDocAt(this ref Scanner s) {
+internal static bool CanFollowJSDocAt⁔(/*this*/ ref Scanner s) {
     if (s.pos >= len(s.text)) {
         return true;
     }
@@ -1412,7 +1403,7 @@ public static bool CanFollowJSDocAt(this ref Scanner s) {
     return IsIdentifierStart(ch) || stringutil.IsWhiteSpaceSingleLine(ch) || stringutil.IsLineBreak(ch);
 }
 
-public static ast.Kind ScanJSDocToken(this ref Scanner s) {
+internal static ast.Kind ScanJSDocToken⁔(/*this*/ ref Scanner s) {
     s.fullStartPos = s.pos;
     s.tokenFlags = ast.TokenFlagsNone;
     if (s.pos >= len(s.text)) {
@@ -1513,14 +1504,14 @@ public static ast.Kind ScanJSDocToken(this ref Scanner s) {
     return s.token;
 }
 
-internal static bool scanIdentifier(this ref Scanner s, nint prefixLength, identifierVariant variant) {
+internal static bool scanIdentifier⁔(/*this*/ ref Scanner s, nint prefixLength, identifierVariant variant) {
     nint start = s.pos;
     s.pos += prefixLength;
     nint identifierStart = s.pos;
     var ch = s.@char();
     if (variant != identifierVariantJSX && (stringutil.IsASCIILetter(ch) || ch == '_' || ch == '$')) {
         s.pos++;
-        s.scanASCIIWhile((byte b) => (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '_' || b == '$');
+        s.scanASCIIWhile([GoFunc("(*Scanner).scanIdentifier.func1")] (byte b) => (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '_' || b == '$');
         ch = s.@char();
         if (ch < utf8.RuneSelf && ch != '\\') {
             s.tokenValue = s.text.slice(start, s.pos);
@@ -1543,7 +1534,8 @@ internal static bool scanIdentifier(this ref Scanner s, nint prefixLength, ident
         }
         s.tokenValue = s.text.slice(start, s.pos);
         if (ch == '\\') {
-            s.tokenValue += s.scanIdentifierParts(variant);
+            var evalᴛ1 = s.scanIdentifierParts(variant);
+            s.tokenValue += evalᴛ1;
         }
         return true;
     }
@@ -1556,7 +1548,7 @@ internal static bool scanIdentifier(this ref Scanner s, nint prefixLength, ident
     return false;
 }
 
-internal static @string scanIdentifierParts(this ref Scanner s, identifierVariant variant) {
+internal static @string scanIdentifierParts⁔(/*this*/ ref Scanner s, identifierVariant variant) {
     ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);
     nint start = s.pos;
     var languageVariant = core.LanguageVariantStandard;
@@ -1572,7 +1564,7 @@ internal static @string scanIdentifierParts(this ref Scanner s, identifierVarian
         if (ch == '\\') {
             nint escapeStart = s.pos;
             {
-                var (escaped, ok) = s.scanIdentifierEscape((rune chΔ1) => IsIdentifierPartEx(chΔ1, languageVariant), variant == identifierVariantRegExpGroupName); if (ok) {
+                var (escaped, ok) = s.scanIdentifierEscape([GoFunc("(*Scanner).scanIdentifierParts.func1")] (rune chΔ1) => IsIdentifierPartEx(chΔ1, languageVariant), variant == identifierVariantRegExpGroupName); if (ok) {
                     Ꮡsb.WriteString(s.text.slice(start, escapeStart));
                     Ꮡsb.WriteRune(escaped);
                     start = s.pos;
@@ -1586,7 +1578,7 @@ internal static @string scanIdentifierParts(this ref Scanner s, identifierVarian
     return sb.String();
 }
 
-internal static (rune, bool) scanIdentifierEscape(this ref Scanner s, Func<rune, bool> isValid, bool allowSurrogatePairEscape) {
+internal static partial (rune, bool) scanIdentifierEscape⁔(/*this*/ ref Scanner s, Func<rune, bool> isValid, bool allowSurrogatePairEscape) {
     var escaped = s.peekUnicodeEscape();
     if (escaped >= 0 && isValid(escaped)) {
         return (s.scanUnicodeEscape(true), true);
@@ -1606,7 +1598,7 @@ internal static (rune, bool) scanIdentifierEscape(this ref Scanner s, Func<rune,
     return (0, false);
 }
 
-internal static @string scanString(this ref Scanner s, bool jsxAttributeString) {
+internal static @string scanString⁔(/*this*/ ref Scanner s, bool jsxAttributeString) {
     var quote = s.@char();
     if (quote == '\'') {
         s.tokenFlags |= (ast.TokenFlags)(ast.TokenFlagsSingleQuote);
@@ -1656,19 +1648,17 @@ internal static @string scanString(this ref Scanner s, bool jsxAttributeString) 
     return sb.String();
 }
 
-internal static ast.Kind scanTemplateAndSetTokenValue(this ref Scanner s, bool shouldEmitInvalidEscapeError) {
-    var partsᴷ = new stackAppend<@string>();
-
+internal static ast.Kind scanTemplateAndSetTokenValue⁔(/*this*/ ref Scanner s, bool shouldEmitInvalidEscapeError) {
     var startedWithBacktick = s.@char() == '`';
     s.pos++;
     nint start = s.pos;
     var parts = new slice<@string>(0, 4);
     ast.Kind token = default;
     for (;;) {
-        s.scanASCIIWhile((byte b) => b != '`' && b != '$' && b != '\\' && b != '\r');
+        s.scanASCIIWhile([GoFunc("(*Scanner).scanTemplateAndSetTokenValue.func1")] (byte b) => b != '`' && b != '$' && b != '\\' && b != '\r');
         var ch = s.@char();
         if (ch < 0 || ch == '`') {
-            parts = append(partsᴷ, parts, s.text.slice(start, s.pos));
+            parts = append(parts, s.text.slice(start, s.pos));
             if (ch == '`') {
                 s.pos++;
             } else {
@@ -1706,7 +1696,7 @@ internal static ast.Kind scanTemplateAndSetTokenValue(this ref Scanner s, bool s
     return token;
 }
 
-internal static @string scanEscapeSequence(this ref Scanner s, EscapeSequenceScanningFlags flags) {
+internal static @string scanEscapeSequence⁔(/*this*/ ref Scanner s, EscapeSequenceScanningFlags flags) {
     nint start = s.pos;
     s.pos++;
     var ch = s.@char();
@@ -1737,9 +1727,11 @@ internal static @string scanEscapeSequence(this ref Scanner s, EscapeSequenceSca
         if ((EscapeSequenceScanningFlags)(flags & EscapeSequenceScanningFlagsReportInvalidEscapeErrors) != 0) {
             var (code, _) = strconv.ParseInt(s.text.slice(start + 1, s.pos), 8, 32);
             if ((EscapeSequenceScanningFlags)(flags & EscapeSequenceScanningFlagsRegularExpression) != 0 && (EscapeSequenceScanningFlags)(flags & EscapeSequenceScanningFlagsAtomEscape) == 0 && ch != '0') {
-                s.errorAt(diagnostics.Octal_escape_sequences_and_backreferences_are_not_allowed_in_a_character_class_If_this_was_intended_as_an_escape_sequence_use_the_syntax_0_instead, start, s.pos - start, fmt.Sprintf("\\x%02x"u8, code));
+                var evalᴛ1 = fmt.Sprintf("\\x%02x"u8, code);
+                s.errorAt(diagnostics.Octal_escape_sequences_and_backreferences_are_not_allowed_in_a_character_class_If_this_was_intended_as_an_escape_sequence_use_the_syntax_0_instead, start, s.pos - start, evalᴛ1);
             } else {
-                s.errorAt(diagnostics.Octal_escape_sequences_are_not_allowed_Use_the_syntax_0, start, s.pos - start, fmt.Sprintf("\\x%02x"u8, code));
+                var evalᴛ2 = fmt.Sprintf("\\x%02x"u8, code);
+                s.errorAt(diagnostics.Octal_escape_sequences_are_not_allowed_Use_the_syntax_0, start, s.pos - start, evalᴛ2);
             }
             return (@string)(rune)code;
         }
@@ -1862,7 +1854,7 @@ internal static @string scanEscapeSequence(this ref Scanner s, EscapeSequenceSca
 
 }
 
-internal static rune scanUnicodeEscape(this ref Scanner s, bool shouldEmitInvalidEscapeError) {
+internal static rune scanUnicodeEscape⁔(/*this*/ ref Scanner s, bool shouldEmitInvalidEscapeError) {
     s.pos += 2;
     nint start = s.pos;
     var extended = s.@char() == '{';
@@ -1912,7 +1904,7 @@ internal static rune scanUnicodeEscape(this ref Scanner s, bool shouldEmitInvali
     return (rune)hexValue;
 }
 
-internal static (rune, bool) scanLowSurrogateEscape(this ref Scanner s, rune high) {
+internal static (rune, bool) scanLowSurrogateEscape⁔(/*this*/ ref Scanner s, rune high) {
     if (s.@char() != '\\' || s.charAt(1) != 'u') {
         return (0, false);
     }
@@ -1927,7 +1919,7 @@ internal static (rune, bool) scanLowSurrogateEscape(this ref Scanner s, rune hig
     return (0, false);
 }
 
-internal static rune peekUnicodeEscape(this ref Scanner s) {
+internal static rune peekUnicodeEscape⁔(/*this*/ ref Scanner s) {
     if (s.charAt(1) == 'u') {
         nint savePos = s.pos;
         var saveTokenFlags = s.tokenFlags;
@@ -1939,7 +1931,7 @@ internal static rune peekUnicodeEscape(this ref Scanner s) {
     return -1;
 }
 
-internal static ast.Kind scanNumber(this ref Scanner s) {
+internal static ast.Kind scanNumber⁔(/*this*/ ref Scanner s) {
     nint start = s.pos;
     @string fixedPart = default;
     if (s.@char() == '0') {
@@ -2039,14 +2031,14 @@ internal static ast.Kind scanNumber(this ref Scanner s) {
     return result;
 }
 
-internal static @string scanNumberFragment(this ref Scanner s) {
+internal static @string scanNumberFragment⁔(/*this*/ ref Scanner s) {
     nint start = s.pos;
     var allowSeparator = false;
     var isPreviousTokenSeparator = false;
     ref var result = ref heap(new strings.Builder(), out var Ꮡresult);
     for (;;) {
         nint before = s.pos;
-        s.scanASCIIWhile((byte b) => b >= '0' && b <= '9');
+        s.scanASCIIWhile([GoFunc("(*Scanner).scanNumberFragment.func1")] (byte b) => b >= '0' && b <= '9');
         if (s.pos > before) {
             allowSeparator = true;
             isPreviousTokenSeparator = false;
@@ -2083,7 +2075,7 @@ internal static @string scanNumberFragment(this ref Scanner s) {
     return result.String();
 }
 
-internal static (@string, bool) scanDigits(this ref Scanner s) {
+internal static (@string, bool) scanDigits⁔(/*this*/ ref Scanner s) {
     nint start = s.pos;
     var isOctal = true;
     while (stringutil.IsDigit(s.@char())) {
@@ -2095,7 +2087,7 @@ internal static (@string, bool) scanDigits(this ref Scanner s) {
     return (s.text.slice(start, s.pos), isOctal);
 }
 
-internal static @string scanHexDigits(this ref Scanner s, nint minCount, bool scanAsManyAsPossible, bool canHaveSeparators) {
+internal static @string scanHexDigits⁔(/*this*/ ref Scanner s, nint minCount, bool scanAsManyAsPossible, bool canHaveSeparators) {
     nint digitCount = 0;
     nint start = s.pos;
     var allowSeparator = false;
@@ -2144,7 +2136,7 @@ internal static @string scanHexDigits(this ref Scanner s, nint minCount, bool sc
     }
 }
 
-internal static @string scanBinaryOrOctalDigits(this ref Scanner s, int32 @base) {
+internal static @string scanBinaryOrOctalDigits⁔(/*this*/ ref Scanner s, int32 @base) {
     ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);
     var allowSeparator = false;
     var isPreviousTokenSeparator = false;
@@ -2175,7 +2167,7 @@ internal static @string scanBinaryOrOctalDigits(this ref Scanner s, int32 @base)
     return sb.String();
 }
 
-internal static ast.Kind scanBigIntSuffix(this ref Scanner s) {
+internal static ast.Kind scanBigIntSuffix⁔(/*this*/ ref Scanner s) {
     if (s.@char() == 'n') {
         s.tokenValue += "n"u8;
         if ((ast.TokenFlags)(s.tokenFlags & ast.TokenFlagsBinaryOrOctalSpecifier) != 0) {
@@ -2200,14 +2192,12 @@ internal static ast.Kind scanBigIntSuffix(this ref Scanner s) {
     return ast.KindNumericLiteral;
 }
 
-internal static void scanInvalidCharacter(this ref Scanner s) {
+internal static void scanInvalidCharacter⁔(/*this*/ ref Scanner s) {
     var (_, size) = s.charAndSize();
     s.errorAt(diagnostics.Invalid_character, s.pos, size);
     s.pos += size;
     s.token = ast.KindUnknown;
 }
-
-} partial class scanner_package {
 
 public static ast.Kind GetIdentifierToken(@string str) {
     if (len(str) >= 2 && len(str) <= 12 && str[0] >= 'a' && str[0] <= 'z') {
@@ -2247,7 +2237,7 @@ public static bool IsIdentifierPartEx(rune ch, core.LanguageVariant languageVari
     return isWordCharacter(ch) || ch == '$' || ch >= utf8.RuneSelf && stringutil.IsUnicodeIdentifierPart(ch) || languageVariant == core.LanguageVariantJSX && ch == '-';
 }
 
-internal static array<@string> tokenToText = func(array<@string> () => {
+internal static array<@string> tokenToText = func([GoFunc("init.func2")] [return: GoSigDims("func()([351])")] array<@string> () => {
     array<@string> result = new(351); /* ast.KindCount */
     foreach (var (text, kind) in textToToken) {
         result[kind] = text;
@@ -2682,7 +2672,7 @@ public static nint ComputeLineOfPosition(slice<core.TextPos> lineStarts, nint po
     return low - 1;
 }
 
-public static slice<core.TextPos> GetECMALineStarts(ast.SourceFileLike sourceFile) {
+public static partial slice<core.TextPos> GetECMALineStarts(ast.SourceFileLike sourceFile) {
     return sourceFile.ECMALineMap();
 }
 
@@ -2691,7 +2681,7 @@ public static nint GetECMALineOfPosition(ast.SourceFileLike sourceFile, nint pos
     return ComputeLineOfPosition(lineMap, pos);
 }
 
-public static (nint line, core.UTF16Offset character) GetECMALineAndUTF16CharacterOfPosition(ast.SourceFileLike sourceFile, nint pos) {
+public static partial (nint line, core.UTF16Offset character) GetECMALineAndUTF16CharacterOfPosition(ast.SourceFileLike sourceFile, nint pos) {
     nint line = default;
     core.UTF16Offset character = default;
 
@@ -2724,7 +2714,7 @@ public static nint GetECMAEndLinePosition(ж<ast.SourceFile> ᏑsourceFile, nint
     }
 }
 
-public static nint GetECMAPositionOfLineAndUTF16Character(ast.SourceFileLike sourceFile, nint line, core.UTF16Offset character) {
+public static partial nint GetECMAPositionOfLineAndUTF16Character(ast.SourceFileLike sourceFile, nint line, core.UTF16Offset character) {
     var lineStarts = GetECMALineStarts(sourceFile);
     return ComputePositionOfLineAndUTF16Character(lineStarts, line, character, sourceFile.Text(), false);
 }
@@ -2804,7 +2794,7 @@ public static iter.Seq<ast.CommentRange> GetTrailingCommentRanges(ж<ast.NodeFac
 }
 
 internal static iter.Seq<ast.CommentRange> iterateCommentRanges(ж<ast.NodeFactory> f, @string text, nint pos, bool trailing) {
-    return (Func<ast.CommentRange, bool> yield) => {
+    return [GoFunc("iterateCommentRanges.func1")] (Func<ast.CommentRange, bool> yield) => {
         nint pendingPos = default;
         nint pendingEnd = default;
         ast.Kind pendingKind = default;

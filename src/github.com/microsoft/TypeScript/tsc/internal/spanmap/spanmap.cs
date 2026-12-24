@@ -8,7 +8,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using json = go.github.com.microsoft.TypeScript.tsc.@internal.json_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static spanmap_package;
 
 partial class spanmap_package {
 
@@ -52,21 +51,17 @@ public static Fidelity FidelityAtom => 1;
 public static Fidelity FidelityApproximate => 2;
 public static Fidelity FidelityNone => 3;
 
-} partial class spanmapᴛFidelity {
-
-public static bool IsExact(this Fidelity f) {
+internal static bool IsExact⁔(/*this*/ Fidelity f) {
     return f == FidelityExact;
 }
 
-public static bool IsSingleSegment(this Fidelity f) {
+internal static bool IsSingleSegment⁔(/*this*/ Fidelity f) {
     return f == FidelityExact || f == FidelityAtom;
 }
 
-public static bool IsNone(this Fidelity f) {
+internal static bool IsNone⁔(/*this*/ Fidelity f) {
     return f == FidelityNone;
 }
-
-} partial class spanmap_package {
 
 partial struct Segment {
     public core.TextPos VirtualStart;
@@ -107,9 +102,7 @@ partial struct MappingError {
     public core.TextPos OriginalPos;
 }
 
-} partial class spanmapᴛMappingError {
-
-public static @string Error(this ref MappingError p) {
+internal static @string Error⁔(/*this*/ ref MappingError p) {
     switch (p.Kind) {
     case var ᴛ when ᴛ == MappingErrorKindOverlap: {
         return fmt.Sprintf("content mapper position mappings overlap or are out of order near virtual offset %d"u8, p.VirtualPos);
@@ -132,9 +125,7 @@ public static @string Error(this ref MappingError p) {
 
 }
 
-} partial class spanmapᴛSpanMap {
-
-public static ж<MappingError> Validate(this ж<SpanMap> Ꮡm, @string @virtual, @string original) {
+internal static ж<MappingError> Validate⁔(/*this*/ ж<SpanMap> Ꮡm, @string @virtual, @string original) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -167,17 +158,13 @@ public static ж<MappingError> Validate(this ж<SpanMap> Ꮡm, @string @virtual,
     return default;
 }
 
-} partial class spanmap_package {
-
 public static ж<SpanMap> New(slice<Segment> segments) {
     var sorted = slices.Clone<slice<Segment>, Segment>(segments);
-    slices.SortFunc(sorted, (Segment a, Segment b) => (nint)(a.VirtualStart - b.VirtualStart));
+    slices.SortFunc(sorted, [GoFunc("New.func1")] (Segment a, Segment b) => (nint)(a.VirtualStart - b.VirtualStart));
     return Ꮡ(new SpanMap(segments: sorted));
 }
 
-} partial class spanmapᴛSpanMap {
-
-public static slice<Segment> Segments(this ж<SpanMap> Ꮡm) {
+internal static slice<Segment> Segments⁔(/*this*/ ж<SpanMap> Ꮡm) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -186,7 +173,7 @@ public static slice<Segment> Segments(this ж<SpanMap> Ꮡm) {
     return slices.Clone<slice<Segment>, Segment>(m.segments);
 }
 
-public static (core.TextRange, Fidelity) VirtualToOriginalSpan(this ж<SpanMap> Ꮡm, core.TextRange r) {
+internal static (core.TextRange, Fidelity) VirtualToOriginalSpan⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextRange r) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -222,7 +209,7 @@ public static (core.TextRange, Fidelity) VirtualToOriginalSpan(this ж<SpanMap> 
     return (core.NewTextRange((nint)origStart, (nint)origEnd), FidelityApproximate);
 }
 
-public static (core.TextRange, Fidelity) VirtualToOriginalSpanForFeature(this ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) {
+internal static (core.TextRange, Fidelity) VirtualToOriginalSpanForFeature⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     var (mapped, fidelity) = Ꮡm.VirtualToOriginalSpan(r);
@@ -232,7 +219,7 @@ public static (core.TextRange, Fidelity) VirtualToOriginalSpanForFeature(this ж
     return (mapped, FidelityNone);
 }
 
-internal static bool virtualSpanSupportsFeature(this ref SpanMap m, core.TextRange r, Feature feature) {
+internal static bool virtualSpanSupportsFeature⁔(/*this*/ ref SpanMap m, core.TextRange r, Feature feature) {
     var start = (core.TextPos)(int32)r.Pos();
     var end = max((core.TextPos)(int32)r.End(), start);
     if (start == end) {
@@ -255,7 +242,7 @@ internal static bool virtualSpanSupportsFeature(this ref SpanMap m, core.TextRan
     return coveredThrough >= end;
 }
 
-public static (core.TextPos, Fidelity) VirtualToOriginalPosition(this ж<SpanMap> Ꮡm, core.TextPos pos) {
+internal static (core.TextPos, Fidelity) VirtualToOriginalPosition⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextPos pos) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -272,7 +259,7 @@ public static (core.TextPos, Fidelity) VirtualToOriginalPosition(this ж<SpanMap
     return (seg.OriginalStart, FidelityAtom);
 }
 
-public static (core.TextPos, bool) VirtualToOriginalPositionExact(this ж<SpanMap> Ꮡm, core.TextPos pos) {
+internal static (core.TextPos, bool) VirtualToOriginalPositionExact⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextPos pos) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     var (mapped, fidelity) = Ꮡm.VirtualToOriginalPosition(pos);
@@ -292,7 +279,7 @@ public static (core.TextPos, bool) VirtualToOriginalPositionExact(this ж<SpanMa
     return (mapped, true);
 }
 
-public static (core.TextPos, Fidelity) VirtualToOriginalPositionForFeature(this ж<SpanMap> Ꮡm, core.TextPos pos, Feature feature) {
+internal static (core.TextPos, Fidelity) VirtualToOriginalPositionForFeature⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextPos pos, Feature feature) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     var (mapped, fidelity) = Ꮡm.VirtualToOriginalPosition(pos);
@@ -306,7 +293,7 @@ public static (core.TextPos, Fidelity) VirtualToOriginalPositionForFeature(this 
     return (mapped, fidelity);
 }
 
-public static (Segment, bool) AliasForVirtualSpan(this ж<SpanMap> Ꮡm, core.TextRange r) {
+internal static (Segment, bool) AliasForVirtualSpan⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextRange r) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -320,8 +307,8 @@ public static (Segment, bool) AliasForVirtualSpan(this ж<SpanMap> Ꮡm, core.Te
     return (segment, segment.Kind == KindAlias && r.Pos() == (nint)segment.VirtualStart && r.End() == (nint)segment.VirtualEnd);
 }
 
-internal static (nint, bool) segmentIndexAt(this ref SpanMap m, core.TextPos pos) {
-    var (idx, found) = slices.BinarySearchFunc(m.segments, pos, (Segment s, core.TextPos p) => (nint)(s.VirtualStart - p));
+internal static (nint, bool) segmentIndexAt⁔(/*this*/ ref SpanMap m, core.TextPos pos) {
+    var (idx, found) = slices.BinarySearchFunc(m.segments, pos, [GoFunc("(*SpanMap).segmentIndexAt.func1")] (Segment s, core.TextPos p) => (nint)(s.VirtualStart - p));
     if (found) {
         return (idx, true);
     }
@@ -332,14 +319,14 @@ internal static (nint, bool) segmentIndexAt(this ref SpanMap m, core.TextPos pos
     return (prev, false);
 }
 
-internal static core.TextPos insertionPoint(this ref SpanMap m, nint prev) {
+internal static core.TextPos insertionPoint⁔(/*this*/ ref SpanMap m, nint prev) {
     if (prev < 0) {
         return 0;
     }
     return m.segments[prev].OriginalEnd;
 }
 
-internal static core.TextPos mapLow(this ref SpanMap m, core.TextPos pos, nint idx, bool @in) {
+internal static core.TextPos mapLow⁔(/*this*/ ref SpanMap m, core.TextPos pos, nint idx, bool @in) {
     if (!@in) {
         return m.insertionPoint(idx);
     }
@@ -350,7 +337,7 @@ internal static core.TextPos mapLow(this ref SpanMap m, core.TextPos pos, nint i
     return seg.OriginalStart;
 }
 
-internal static core.TextPos mapHigh(this ref SpanMap m, core.TextPos pos, nint idx, bool @in) {
+internal static core.TextPos mapHigh⁔(/*this*/ ref SpanMap m, core.TextPos pos, nint idx, bool @in) {
     if (!@in) {
         return m.insertionPoint(idx);
     }
@@ -361,7 +348,7 @@ internal static core.TextPos mapHigh(this ref SpanMap m, core.TextPos pos, nint 
     return seg.OriginalEnd;
 }
 
-public static slice<MappedPosition> OriginalToVirtualPositions(this ж<SpanMap> Ꮡm, core.TextPos pos, Feature feature) {
+internal static slice<MappedPosition> OriginalToVirtualPositions⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextPos pos, Feature feature) {
     if (Ꮡm == nil) {
         return [new(Position: pos, Fidelity: FidelityExact)];
     }
@@ -389,20 +376,18 @@ public static slice<MappedPosition> OriginalToVirtualPositions(this ж<SpanMap> 
             }
         }
     }
-    slices.SortFunc(results, (MappedPosition a, MappedPosition b) => (nint)(a.Position - b.Position));
+    slices.SortFunc(results, [GoFunc("(*SpanMap).OriginalToVirtualPositions.func1")] (MappedPosition a, MappedPosition b) => (nint)(a.Position - b.Position));
     return results;
 }
 
-public static slice<MappedSpan> OriginalToVirtualSpans(this ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) {
-    var containingᴷ = new stackAppend<Segment>();
-
+internal static slice<MappedSpan> OriginalToVirtualSpans⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) {
     if (Ꮡm == nil) {
         return [new(Span: r, Fidelity: FidelityExact)];
     }
     var start = (core.TextPos)(int32)r.Pos();
     var end = max((core.TextPos)(int32)r.End(), start);
     if (start == end) {
-        return core.Map(Ꮡm.OriginalToVirtualPositions(start, feature), MappedSpan (MappedPosition position) => new MappedSpan(
+        return core.Map(Ꮡm.OriginalToVirtualPositions(start, feature), [GoFunc("(*SpanMap).OriginalToVirtualSpans.func1")] MappedSpan (MappedPosition position) => new MappedSpan(
                 Span: core.NewTextRange((nint)position.Position, (nint)position.Position),
                 Fidelity: position.Fidelity
             ));
@@ -417,13 +402,13 @@ public static slice<MappedSpan> OriginalToVirtualSpans(this ж<SpanMap> Ꮡm, co
     slice<Segment> containing = default;
     foreach (var (_, segment) in range(startSegments)) {
         if (end <= segment.OriginalEnd) {
-            containing = append(containingᴷ, containing, segment);
+            containing = append(containing, segment);
         }
     }
     if (len(containing) > 0) {
         var resultsΔ1 = originalToVirtualSpansInSegments(containing, start, end, feature);
         if (len(resultsΔ1) > 0) {
-            slices.SortFunc(resultsΔ1, (MappedSpan a, MappedSpan b) => a.Span.Pos() - b.Span.Pos());
+            slices.SortFunc(resultsΔ1, [GoFunc("(*SpanMap).OriginalToVirtualSpans.func2")] (MappedSpan a, MappedSpan b) => a.Span.Pos() - b.Span.Pos());
             return resultsΔ1;
         }
     }
@@ -448,7 +433,7 @@ public static slice<MappedSpan> OriginalToVirtualSpans(this ж<SpanMap> Ꮡm, co
     return results;
 }
 
-public static slice<MappedSpan> OriginalToVirtualIntersectingSpans(this ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) {
+internal static slice<MappedSpan> OriginalToVirtualIntersectingSpans⁔(/*this*/ ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -483,8 +468,6 @@ public static slice<MappedSpan> OriginalToVirtualIntersectingSpans(this ж<SpanM
     }
     return results;
 }
-
-} partial class spanmap_package {
 
 internal static slice<core.TextPos> originalStartProjections(slice<Segment> segments, core.TextPos start, Feature feature) {
     var results = new slice<core.TextPos>(0, len(segments));
@@ -543,14 +526,12 @@ partial struct originalIndex {
     internal slice<core.TextPos> maxEnds;
 }
 
-} partial class spanmapᴛSpanMap {
-
-internal static ж<originalIndex> origIndex(this ж<SpanMap> Ꮡm) {
+internal static ж<originalIndex> origIndex⁔(/*this*/ ж<SpanMap> Ꮡm) {
     ref var m = ref Ꮡm.DerefOrNull();
 
-    Ꮡm.ᏑorigOnce.Do(() => {
+    Ꮡm.ᏑorigOnce.Do([GoFunc("(*SpanMap).origIndex.func1")] () => {
         var segments = slices.Clone<slice<Segment>, Segment>(Ꮡm.Value.segments);
-        slices.SortFunc(segments, (Segment a, Segment b) => {
+        slices.SortFunc(segments, [GoFunc("(*SpanMap).origIndex.func1.1")] (Segment a, Segment b) => {
             {
                 nint c = (nint)(a.OriginalStart - b.OriginalStart); if (c != 0) {
                     return c;
@@ -579,25 +560,23 @@ internal static ж<originalIndex> origIndex(this ж<SpanMap> Ꮡm) {
     return m.originalIndex;
 }
 
-} partial class spanmapᴛoriginalIndex {
-
-internal static (slice<Segment>, bool) segmentsAtOriginalPosition(this ж<originalIndex> Ꮡi, core.TextPos pos) {
+internal static (slice<Segment>, bool) segmentsAtOriginalPosition⁔(/*this*/ ж<originalIndex> Ꮡi, core.TextPos pos) {
     ref var i = ref Ꮡi.DerefOrNull();
 
-    nint start = sort.Search(len(i.segments), (nint index) => Ꮡi.Value.segments[index].OriginalStart >= pos);
+    nint start = sort.Search(len(i.segments), [GoFunc("(*originalIndex).segmentsAtOriginalPosition.func1")] (nint index) => Ꮡi.Value.segments[index].OriginalStart >= pos);
     var results = i.segmentsEndingAfterPosition(start, pos);
-    nint end = sort.Search(len(i.segments), (nint index) => Ꮡi.Value.segments[index].OriginalStart > pos);
+    nint end = sort.Search(len(i.segments), [GoFunc("(*originalIndex).segmentsAtOriginalPosition.func2")] (nint index) => Ꮡi.Value.segments[index].OriginalStart > pos);
     results = appendꓸꓸꓸ(results, i.segments.slice(start, end));
     return (results, len(results) > 0);
 }
 
-internal static slice<Segment> segmentsEndingAfterPosition(this ref originalIndex i, nint limit, core.TextPos pos) {
+internal static slice<Segment> segmentsEndingAfterPosition⁔(/*this*/ ref originalIndex i, nint limit, core.TextPos pos) {
     ref var results = ref heap<slice<Segment>>(out var Ꮡresults);
     i.collectSegmentsEndingAtOrAfter(1, 0, i.leafCount, limit, pos, false, Ꮡresults);
     return results;
 }
 
-internal static void collectSegmentsEndingAtOrAfter(this ref originalIndex i, nint node, nint start, nint end, nint limit, core.TextPos pos, bool includeEnd, ж<slice<Segment>> Ꮡresults) {
+internal static void collectSegmentsEndingAtOrAfter⁔(/*this*/ ref originalIndex i, nint node, nint start, nint end, nint limit, core.TextPos pos, bool includeEnd, ж<slice<Segment>> Ꮡresults) {
     ref var results = ref Ꮡresults.DerefOrNull();
 
     if (start >= limit || i.maxEnds[node] < pos || !includeEnd && i.maxEnds[node] == pos) {
@@ -612,20 +591,15 @@ internal static void collectSegmentsEndingAtOrAfter(this ref originalIndex i, ni
     i.collectSegmentsEndingAtOrAfter(2 * node + 1, middle, end, limit, pos, includeEnd, Ꮡresults);
 }
 
-} partial class spanmap_package {
-
 partial struct segmentGroupAtOriginalPosition {
     internal slice<Segment> segments;
     internal bool atEnd;
 }
 
-} partial class spanmapᴛoriginalIndex {
-
-internal static slice<segmentGroupAtOriginalPosition> segmentGroupsAtOriginalPosition(this ж<originalIndex> Ꮡi, core.TextPos pos) {
+internal static slice<segmentGroupAtOriginalPosition> segmentGroupsAtOriginalPosition⁔(/*this*/ ж<originalIndex> Ꮡi, core.TextPos pos) {
     ref var i = ref Ꮡi.DerefOrNull();
-    var groupsᴷ = new stackAppend<segmentGroupAtOriginalPosition>(moves: true);
 
-    nint limit = sort.Search(len(i.segments), (nint index) => Ꮡi.Value.segments[index].OriginalStart > pos);
+    nint limit = sort.Search(len(i.segments), [GoFunc("(*originalIndex).segmentGroupsAtOriginalPosition.func1")] (nint index) => Ꮡi.Value.segments[index].OriginalStart > pos);
     ref var segments = ref heap<slice<Segment>>(out var Ꮡsegments);
     i.collectSegmentsEndingAtOrAfter(1, 0, i.leafCount, limit, pos, true, Ꮡsegments);
     slice<segmentGroupAtOriginalPosition> groups = default;
@@ -636,18 +610,15 @@ internal static slice<segmentGroupAtOriginalPosition> segmentGroupsAtOriginalPos
         }
         var segment = segments[start];
         if (pos <= segment.OriginalEnd) {
-            groups = append(groupsᴷ, groups, new segmentGroupAtOriginalPosition(
+            groups = append(groups, new segmentGroupAtOriginalPosition(
                 segments: segments.slice(start, end),
                 atEnd: pos == segment.OriginalEnd && pos != segment.OriginalStart
             ));
         }
         start = end;
     }
-    groups = move2heap(groupsᴷ, groups);
     return groups;
 }
-
-} partial class spanmap_package {
 
 internal static bool supportsFeature(Segment segment, Feature feature) {
     return (Feature)(segment.Features & feature) != 0;
@@ -682,9 +653,7 @@ public static (ж<SpanMap>, error) Unmarshal(slice<byte> data) {
     return (New(segments), default);
 }
 
-} partial class spanmapᴛSpanMap {
-
-public static (slice<byte>, error) Marshal(this ref SpanMap m) {
+internal static (slice<byte>, error) Marshal⁔(/*this*/ ref SpanMap m) {
     var tuples = new slice<slice<int32>>(len(m.segments));
     foreach (var (i, s) in range(m.segments)) {
         tuples[i] = [
@@ -701,4 +670,4 @@ public static (slice<byte>, error) Marshal(this ref SpanMap m) {
     return json.Marshal(tuples);
 }
 
-} // end spanmapᴛSpanMap
+} // end spanmap_package

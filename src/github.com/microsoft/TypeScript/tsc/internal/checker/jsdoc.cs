@@ -4,16 +4,12 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
 using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
-} partial class checkerᴛChecker {
-
-internal static void checkUnmatchedJSDocParameters(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static void checkUnmatchedJSDocParameters⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
-    var jsdocParametersᴷ = new stackAppend<ж<ast.Node>>(moves: true);
 
     slice<ж<ast.Node>> jsdocParameters = default;
     foreach (var (_, tag) in range(getAllJSDocTags(Ꮡnode))) {
@@ -22,7 +18,7 @@ internal static void checkUnmatchedJSDocParameters(this ж<Checker> Ꮡc, ж<ast
             if (ast.IsIdentifier(name) && len(name.Text()) == 0) {
                 continue;
             }
-            jsdocParameters = append(jsdocParametersᴷ, jsdocParameters, tag);
+            jsdocParameters = append(jsdocParameters, tag);
         }
     }
 
@@ -59,10 +55,12 @@ internal static void checkUnmatchedJSDocParameters(this ж<Checker> Ꮡc, ж<ast
             if (c.isArrayType(Ꮡc.getTypeFromTypeNode((~lastJSDocParam).TypeExpression.Type()))) {
                 return;
             }
-            Ꮡc.error(lastJSDocParam.Name(), diagnostics.JSDoc_param_tag_has_name_0_but_there_is_no_parameter_with_that_name_It_would_match_arguments_if_it_had_an_array_type, lastJSDocParam.Name().Text());
+            var evalᴛ1 = lastJSDocParam.Name();
+            var evalᴛ2 = lastJSDocParam.Name();
+            var evalᴛ3 = evalᴛ2.Text();
+            Ꮡc.error(evalᴛ1, diagnostics.JSDoc_param_tag_has_name_0_but_there_is_no_parameter_with_that_name_It_would_match_arguments_if_it_had_an_array_type, evalᴛ3);
         }
     } else {
-        jsdocParameters = move2heap(jsdocParametersᴷ, jsdocParameters);
         foreach (var (index, tag) in range(jsdocParameters)) {
             var name = tag.AsJSDocParameterOrPropertyTag().Name();
             var isNameFirst = tag.AsJSDocParameterOrPropertyTag().IsNameFirst;
@@ -73,24 +71,26 @@ internal static void checkUnmatchedJSDocParameters(this ж<Checker> Ꮡc, ж<ast
 
             if (ast.IsQualifiedName(name)) {
                 if (isJs) {
+                    var evalᴛ4 = entityNameToString(name);
+                    var evalᴛ5 = name.AsQualifiedName();
+                    var evalᴛ6 = entityNameToString(evalᴛ5.Left);
                     Ꮡc.error(
                         name, diagnostics.Qualified_name_0_is_not_allowed_without_a_leading_param_object_1,
-                        entityNameToString(name),
-                        entityNameToString(name.AsQualifiedName().Left));
+                        evalᴛ4,
+                        evalᴛ6);
                 }
             } else {
                 if (!isNameFirst) {
+                    var evalᴛ7 = name.Text();
                     Ꮡc.errorOrSuggestion(
                         isJs, name,
                         diagnostics.JSDoc_param_tag_has_name_0_but_there_is_no_parameter_with_that_name,
-                        name.Text());
+                        evalᴛ7);
                 }
             }
         }
     }
 }
-
-} partial class checker_package {
 
 internal static slice<ж<ast.Node>> getAllJSDocTags(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();

@@ -8,8 +8,7 @@ using fmt = fmt_package;
 using sort = sort_package;
 using language = go.golang.org.x.text.@internal.language_package;
 using go.golang.org.x.text.@internal;
-using ꓸꓸꓸany = Span<any>;
-using static language_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class language_package {
 
@@ -25,9 +24,7 @@ public static Coverage Supported = new allSubtags();
 partial struct allSubtags {
 }
 
-} partial class languageᴛallSubtags {
-
-internal static slice<Region> Regions(this allSubtags s) {
+internal static slice<Region> Regions⁔(/*this*/ allSubtags s) {
     var reg = new slice<Region>(language.NumRegions);
     foreach (var i in range(len(reg))) {
         reg[i] = new Region((language.Region)(uint16)(i + 1));
@@ -35,7 +32,7 @@ internal static slice<Region> Regions(this allSubtags s) {
     return reg;
 }
 
-internal static slice<Script> Scripts(this allSubtags s) {
+internal static slice<Script> Scripts⁔(/*this*/ allSubtags s) {
     var scr = new slice<Script>(language.NumScripts);
     foreach (var i in range(len(scr))) {
         scr[i] = new Script((language.Script)(uint16)(i + 1));
@@ -43,7 +40,7 @@ internal static slice<Script> Scripts(this allSubtags s) {
     return scr;
 }
 
-internal static slice<Base> BaseLanguages(this allSubtags s) {
+internal static slice<Base> BaseLanguages⁔(/*this*/ allSubtags s) {
     var bs = language.BaseLanguages();
     var @base = new slice<Base>(len(bs));
     foreach (var (i, b) in range(bs)) {
@@ -52,11 +49,9 @@ internal static slice<Base> BaseLanguages(this allSubtags s) {
     return @base;
 }
 
-internal static slice<Tag> Tags(this allSubtags s) {
+internal static slice<Tag> Tags⁔(/*this*/ allSubtags s) {
     return default;
 }
-
-} partial class language_package {
 
 partial struct coverage {
     internal Func<slice<Tag>> tags;
@@ -65,36 +60,28 @@ partial struct coverage {
     internal Func<slice<Region>> regions;
 }
 
-} partial class languageᴛcoverage {
-
-internal static slice<Tag> Tags(this ref coverage s) {
+internal static partial slice<Tag> Tags⁔(/*this*/ ref coverage s) {
     if (s.tags == nil) {
         return default;
     }
     return s.tags();
 }
 
-} partial class language_package {
-
 partial struct bases /*[]Base*/;
 
-} partial class languageᴛbases {
-
-internal static nint Len(this bases b) {
+internal static nint Len⁔(/*this*/ bases b) {
     return len(b);
 }
 
-internal static void Swap(this bases b, nint i, nint j) {
+internal static void Swap⁔(/*this*/ bases b, nint i, nint j) {
     (b[i], b[j]) = (b[j], b[i]);
 }
 
-internal static bool Less(this bases b, nint i, nint j) {
+internal static bool Less⁔(/*this*/ bases b, nint i, nint j) {
     return b[i].langID < b[j].langID;
 }
 
-} partial class languageᴛcoverage {
-
-internal static slice<Base> BaseLanguages(this ref coverage s) {
+internal static slice<Base> BaseLanguages⁔(/*this*/ ref coverage s) {
     if (s.bases == nil) {
         var tags = s.Tags();
         if (len(tags) == 0) {
@@ -120,21 +107,19 @@ internal static slice<Base> BaseLanguages(this ref coverage s) {
     return s.bases();
 }
 
-internal static slice<Script> Scripts(this ref coverage s) {
+internal static partial slice<Script> Scripts⁔(/*this*/ ref coverage s) {
     if (s.scripts == nil) {
         return default;
     }
     return s.scripts();
 }
 
-internal static slice<Region> Regions(this ref coverage s) {
+internal static partial slice<Region> Regions⁔(/*this*/ ref coverage s) {
     if (s.regions == nil) {
         return default;
     }
     return s.regions();
 }
-
-} partial class language_package {
 
 public static Coverage NewCoverage(params ꓸꓸꓸany listʗp) {
     var list = listʗp.sslice();
@@ -142,40 +127,40 @@ public static Coverage NewCoverage(params ꓸꓸꓸany listʗp) {
     var s = Ꮡ(new coverage());
     foreach (var (_, x) in range(list)) {
         switch (x.type()) {
-        case {} Δv when Δv._<Func<slice<Base>>>(out var v): {
+        case {} Δv when Δv._ᶠ<Func<slice<Base>>>(out var v): {
             s.bases = v;
             break;
         }
-        case {} Δv when Δv._<Func<slice<Script>>>(out var v): {
+        case {} Δv when Δv._ᶠ<Func<slice<Script>>>(out var v): {
             s.scripts = v;
             break;
         }
-        case {} Δv when Δv._<Func<slice<Region>>>(out var v): {
+        case {} Δv when Δv._ᶠ<Func<slice<Region>>>(out var v): {
             s.regions = v;
             break;
         }
-        case {} Δv when Δv._<Func<slice<Tag>>>(out var v): {
+        case {} Δv when Δv._ᶠ<Func<slice<Tag>>>(out var v): {
             s.tags = v;
             break;
         }
         case slice<Base> v: {
             var vʗ1 = v;
-            s.bases = () => vʗ1;
+            s.bases = [GoFunc("NewCoverage.func1")] () => vʗ1;
             break;
         }
         case slice<Script> v: {
             var vʗ2 = v;
-            s.scripts = () => vʗ2;
+            s.scripts = [GoFunc("NewCoverage.func2")] () => vʗ2;
             break;
         }
         case slice<Region> v: {
             var vʗ3 = v;
-            s.regions = () => vʗ3;
+            s.regions = [GoFunc("NewCoverage.func3")] () => vʗ3;
             break;
         }
         case slice<Tag> v: {
             var vʗ4 = v;
-            s.tags = () => vʗ4;
+            s.tags = [GoFunc("NewCoverage.func4")] () => vʗ4;
             break;
         }
         default: {

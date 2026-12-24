@@ -6,7 +6,6 @@ namespace go.golang.org.x.text;
 
 using compact = go.golang.org.x.text.@internal.language.compact_package;
 using go.golang.org.x.text.@internal.language;
-using static language_package;
 
 partial class language_package {
 
@@ -18,17 +17,13 @@ public static Tag MustParse(@string s) {
     return t;
 }
 
-} partial class languageᴛCanonType {
-
-public static Tag MustParse(this CanonType c, @string s) {
+internal static Tag MustParse⁔(/*this*/ CanonType c, @string s) {
     var (t, err) = c.Parse(s);
     if (err != nil) {
         throw panic(err);
     }
     return t;
 }
-
-} partial class language_package {
 
 public static Base MustParseBase(@string s) {
     var (b, err) = ParseBase(s);

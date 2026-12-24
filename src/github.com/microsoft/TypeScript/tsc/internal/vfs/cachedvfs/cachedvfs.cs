@@ -7,7 +7,6 @@ using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 using fs = io.fs_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using sync;
-using static cachedvfs_package;
 
 partial class cachedvfs_package {
 
@@ -29,19 +28,17 @@ public static ж<FS> From(vfs.FS fs) {
     return fsys;
 }
 
-} partial class cachedvfsᴛFS {
-
-public static void DisableAndClearCache(this ж<FS> Ꮡfsys) {
+internal static void DisableAndClearCache⁔(/*this*/ ж<FS> Ꮡfsys) {
     if (Ꮡfsys.Ꮡenabled.CompareAndSwap(true, false)) {
         Ꮡfsys.ClearCache();
     }
 }
 
-public static void Enable(this ж<FS> Ꮡfsys) {
+internal static void Enable⁔(/*this*/ ж<FS> Ꮡfsys) {
     Ꮡfsys.Ꮡenabled.Store(true);
 }
 
-public static void ClearCache(this ж<FS> Ꮡfsys) {
+internal static void ClearCache⁔(/*this*/ ж<FS> Ꮡfsys) {
     Ꮡfsys.ᏑdirectoryExistsCache.Clear();
     Ꮡfsys.ᏑfileExistsCache.Clear();
     Ꮡfsys.ᏑgetAccessibleEntriesCache.Clear();
@@ -49,7 +46,7 @@ public static void ClearCache(this ж<FS> Ꮡfsys) {
     Ꮡfsys.ᏑstatCache.Clear();
 }
 
-public static bool DirectoryExists(this ж<FS> Ꮡfsys, @string path) {
+internal static partial bool DirectoryExists⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
     if (Ꮡfsys.Ꮡenabled.Load()) {
@@ -67,7 +64,7 @@ public static bool DirectoryExists(this ж<FS> Ꮡfsys, @string path) {
     return ret;
 }
 
-public static bool FileExists(this ж<FS> Ꮡfsys, @string path) {
+internal static partial bool FileExists⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
     if (Ꮡfsys.Ꮡenabled.Load()) {
@@ -85,7 +82,7 @@ public static bool FileExists(this ж<FS> Ꮡfsys, @string path) {
     return ret;
 }
 
-public static vfs.Entries GetAccessibleEntries(this ж<FS> Ꮡfsys, @string path) {
+internal static partial vfs.Entries GetAccessibleEntries⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
     if (Ꮡfsys.Ꮡenabled.Load()) {
@@ -103,11 +100,11 @@ public static vfs.Entries GetAccessibleEntries(this ж<FS> Ꮡfsys, @string path
     return ret;
 }
 
-public static (@string contents, bool ok) ReadFile(this ref FS fsys, @string path) {
+internal static partial (@string contents, bool ok) ReadFile⁔(/*this*/ ref FS fsys, @string path) {
     return fsys.fs.ReadFile(path);
 }
 
-public static @string Realpath(this ж<FS> Ꮡfsys, @string path) {
+internal static partial @string Realpath⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
     if (Ꮡfsys.Ꮡenabled.Load()) {
@@ -125,15 +122,15 @@ public static @string Realpath(this ж<FS> Ꮡfsys, @string path) {
     return ret;
 }
 
-public static error Remove(this ref FS fsys, @string path) {
+internal static partial error Remove⁔(/*this*/ ref FS fsys, @string path) {
     return fsys.fs.Remove(path);
 }
 
-public static error Chtimes(this ref FS fsys, @string path, time.Time aTime, time.Time mTime) {
+internal static partial error Chtimes⁔(/*this*/ ref FS fsys, @string path, time.Time aTime, time.Time mTime) {
     return fsys.fs.Chtimes(path, aTime, mTime);
 }
 
-public static fs.FileInfo Stat(this ж<FS> Ꮡfsys, @string path) {
+internal static partial fs.FileInfo Stat⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
     if (Ꮡfsys.Ꮡenabled.Load()) {
@@ -151,16 +148,16 @@ public static fs.FileInfo Stat(this ж<FS> Ꮡfsys, @string path) {
     return ret;
 }
 
-public static bool UseCaseSensitiveFileNames(this ref FS fsys) {
+internal static partial bool UseCaseSensitiveFileNames⁔(/*this*/ ref FS fsys) {
     return fsys.fs.UseCaseSensitiveFileNames();
 }
 
-public static error WriteFile(this ref FS fsys, @string path, @string data) {
+internal static partial error WriteFile⁔(/*this*/ ref FS fsys, @string path, @string data) {
     return fsys.fs.WriteFile(path, data);
 }
 
-public static error AppendFile(this ref FS fsys, @string path, @string data) {
+internal static partial error AppendFile⁔(/*this*/ ref FS fsys, @string path, @string data) {
     return fsys.fs.AppendFile(path, data);
 }
 
-} // end cachedvfsᴛFS
+} // end cachedvfs_package

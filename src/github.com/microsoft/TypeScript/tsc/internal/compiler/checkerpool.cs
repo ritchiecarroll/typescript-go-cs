@@ -12,7 +12,6 @@ using tracing = go.github.com.microsoft.TypeScript.tsc.@internal.tracing_package
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using module = go.github.com.microsoft.TypeScript.tsc.@internal.module_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
-using static compiler_package;
 
 partial class compiler_package {
 
@@ -141,7 +140,7 @@ internal static slice<nint> getCheckerAssociationOrder(slice<nint> fileWeights, 
     var fileOrderʗ1 = fileOrder;
     var fileWeightsʗ1 = fileWeights;
     var isDeclarationFileʗ1 = isDeclarationFile;
-    sort.Slice(fileOrder, (nint i, nint j) => {
+    sort.Slice(fileOrder, [GoFunc("getCheckerAssociationOrder.func1")] (nint i, nint j) => {
         nint left = fileOrderʗ1[i];
         nint right = fileOrderʗ1[j];
         if (isDeclarationFileʗ1[left] != isDeclarationFileʗ1[right]) {
@@ -207,9 +206,7 @@ internal static ж<checkerPool> newCheckerPoolWithTracing(ж<Program> Ꮡprogram
     return pool;
 }
 
-} partial class compilerᴛcheckerPool {
-
-internal static (ж<checker.Checker>, Action) GetChecker(this ж<checkerPool> Ꮡp, context.Context ctx, ж<ast.SourceFile> @file) {
+internal static (ж<checker.Checker>, Action) GetChecker⁔(/*this*/ ж<checkerPool> Ꮡp, context.Context ctx, ж<ast.SourceFile> @file) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (@file != nil) {
@@ -218,43 +215,43 @@ internal static (ж<checker.Checker>, Action) GetChecker(this ж<checkerPool> �
     Ꮡp.createCheckers();
     var c = p.checkers[0];
     p.locks[0].Lock();
-    return (c, sync.OnceFunc(() => {
+    return (c, sync.OnceFunc([GoFunc("(*checkerPool).GetChecker.func1")] () => {
         Ꮡp.Value.locks[0].Unlock();
     }));
 }
 
-internal static (ж<checker.Checker>, Action) getCheckerForFileNonExclusive(this ж<checkerPool> Ꮡp, ж<ast.SourceFile> @file) {
+internal static (ж<checker.Checker>, Action) getCheckerForFileNonExclusive⁔(/*this*/ ж<checkerPool> Ꮡp, ж<ast.SourceFile> @file) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.createCheckers();
     return (p.fileAssociations[@file], noop);
 }
 
-internal static (ж<checker.Checker>, Action) getCheckerForFileExclusive(this ж<checkerPool> Ꮡp, context.Context ctx, ж<ast.SourceFile> @file) {
+internal static (ж<checker.Checker>, Action) getCheckerForFileExclusive⁔(/*this*/ ж<checkerPool> Ꮡp, context.Context ctx, ж<ast.SourceFile> @file) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.createCheckers();
     var c = p.fileAssociations[@file];
     nint idx = slices.Index(p.checkers, c);
     p.locks[idx].Lock();
-    return (c, sync.OnceFunc(() => {
+    return (c, sync.OnceFunc([GoFunc("(*checkerPool).getCheckerForFileExclusive.func1")] () => {
         Ꮡp.Value.locks[idx].Unlock();
     }));
 }
 
-internal static (ж<checker.Checker>, Action) getCheckerNonExclusive(this ж<checkerPool> Ꮡp) {
+internal static (ж<checker.Checker>, Action) getCheckerNonExclusive⁔(/*this*/ ж<checkerPool> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.createCheckers();
     return (p.checkers[0], noop);
 }
 
-internal static void createCheckers(this ж<checkerPool> Ꮡp) {
-    Ꮡp.ᏑcreateCheckersOnce.Do(() => {
+internal static void createCheckers⁔(/*this*/ ж<checkerPool> Ꮡp) {
+    Ꮡp.ᏑcreateCheckersOnce.Do([GoFunc("(*checkerPool).createCheckers.func1")] () => {
         nint checkerCount = len(Ꮡp.Value.checkers);
         var wg = core.NewWorkGroup(Ꮡp.Value.program.SingleThreaded());
         foreach (var i in range(checkerCount)) {
-            wg.Queue(() => {
+            wg.Queue([GoFunc("(*checkerPool).createCheckers.func1.1")] () => {
                 ж<checker.Tracer> tracer = default;
                 if (Ꮡp.Value.tracing != nil) {
                     tracer = checker.NewTracer(Ꮡp.Value.tracing, i);
@@ -273,7 +270,8 @@ internal static void createCheckers(this ж<checkerPool> Ꮡp) {
             nint totalBaseWeight = 0;
             nint declarationBaseWeight = 0;
             foreach (var (i, @file) in range(Ꮡp.Value.program.files)) {
-                nint baseWeight = getCheckerAssociationBaseWeight(@file.NodeCount, len(@file.Text()));
+                var evalᴛ1 = @file.Text();
+                nint baseWeight = getCheckerAssociationBaseWeight(@file.NodeCount, len(evalᴛ1));
                 totalBaseWeight += baseWeight;
                 if (@file.IsDeclarationFile) {
                     declarationBaseWeight += baseWeight;
@@ -302,14 +300,15 @@ internal static void createCheckers(this ж<checkerPool> Ꮡp) {
     });
 }
 
-internal static slice<slice<nint>> getImportAdjacency(this ref checkerPool p) {
+internal static slice<slice<nint>> getImportAdjacency⁔(/*this*/ ref checkerPool p) {
     var fileIndices = new map<ж<ast.SourceFile>, nint>(len(p.program.files));
     foreach (var (i, @file) in range(p.program.files)) {
         fileIndices[@file] = i;
     }
     var adjacentFiles = new slice<slice<nint>>(len(p.program.files));
     foreach (var (fileIndex, @file) in range(p.program.files)) {
-        var resolvedModules = p.program.resolvedModules[@file.Path()];
+        var evalᴛ1 = @file.Path();
+        var resolvedModules = p.program.resolvedModules[evalᴛ1];
         foreach (var (_, resolved) in resolvedModules) {
             if (resolved == nil || !resolved.IsResolved()) {
                 continue;
@@ -326,40 +325,35 @@ internal static slice<slice<nint>> getImportAdjacency(this ref checkerPool p) {
     return adjacentFiles;
 }
 
-internal static void forEachCheckerParallel(this ж<checkerPool> Ꮡp, Action<nint, ж<checker.Checker>> cb) {
+internal static void forEachCheckerParallel⁔(/*this*/ ж<checkerPool> Ꮡp, Action<nint, ж<checker.Checker>> cb) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.createCheckers();
     var wg = core.NewWorkGroup(p.program.SingleThreaded());
     foreach (var (idx, checkerΔ1) in range(p.checkers)) {
         var checkerʗ1 = checkerΔ1;
-        wg.Queue(() => {
-            GoFrame ᒐ = default;
-            try {
-                Ꮡp.Value.locks[idx].Lock();
-                defer(Ꮡp.Value.locks[idx].Unlock, ref ᒐ);
-                cb(idx, checkerʗ1);
-            }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
-        });
+        wg.Queue([GoFunc("(*checkerPool).forEachCheckerParallel.func1")] () => { GoFrame ᒐ = default; try {
+            Ꮡp.Value.locks[idx].Lock();
+            defer(Ꮡp.Value.locks[idx].Unlock, ref ᒐ);
+            cb(idx, checkerʗ1);
+        } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
     }
     wg.RunAndWait();
 }
 
-internal static slice<ж<ast.Diagnostic>> GetGlobalDiagnostics(this ж<checkerPool> Ꮡp) {
+internal static slice<ж<ast.Diagnostic>> GetGlobalDiagnostics⁔(/*this*/ ж<checkerPool> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.createCheckers();
     var globalDiagnostics = new slice<slice<ж<ast.Diagnostic>>>(len(p.checkers));
     var globalDiagnosticsʗ1 = globalDiagnostics;
-    Ꮡp.forEachCheckerParallel((nint idx, ж<checker.Checker> checkerΔ1) => {
+    Ꮡp.forEachCheckerParallel([GoFunc("(*checkerPool).GetGlobalDiagnostics.func1")] (nint idx, ж<checker.Checker> checkerΔ1) => {
         globalDiagnosticsʗ1[idx] = checkerΔ1.GetGlobalDiagnostics();
     });
     return SortAndDeduplicateDiagnostics(slices.Concat<slice<ж<ast.Diagnostic>>, ж<ast.Diagnostic>>(globalDiagnostics.ꓸꓸꓸ));
 }
 
-internal static void forEachCheckerGroupDo(this ж<checkerPool> Ꮡp, context.Context ctx, slice<ж<ast.SourceFile>> files, bool singleThreaded, Action<ж<checker.Checker>, nint, ж<ast.SourceFile>> cb) {
+internal static void forEachCheckerGroupDo⁔(/*this*/ ж<checkerPool> Ꮡp, context.Context ctx, slice<ж<ast.SourceFile>> files, bool singleThreaded, Action<ж<checker.Checker>, nint, ж<ast.SourceFile>> cb) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.createCheckers();
@@ -368,25 +362,18 @@ internal static void forEachCheckerGroupDo(this ж<checkerPool> Ꮡp, context.Co
     var wg = core.NewWorkGroup(singleThreaded);
     foreach (var checkerIdx in range(checkerCount)) {
         var filesʗ1 = files;
-        wg.Queue(() => {
-            GoFrame ᒐ = default;
-            try {
-                Ꮡp.Value.locks[checkerIdx].Lock();
-                defer(Ꮡp.Value.locks[checkerIdx].Unlock, ref ᒐ);
-                foreach (var (i, @file) in range(filesʗ1)) {
-                    var checkerΔ1 = Ꮡp.Value.checkers[checkerIdx]; if (checkerΔ1 == Ꮡp.Value.fileAssociations[@file]) {
-                        cb(checkerΔ1, i, @file);
-                    }
+        wg.Queue([GoFunc("(*checkerPool).forEachCheckerGroupDo.func1")] () => { GoFrame ᒐ = default; try {
+            Ꮡp.Value.locks[checkerIdx].Lock();
+            defer(Ꮡp.Value.locks[checkerIdx].Unlock, ref ᒐ);
+            foreach (var (i, @file) in range(filesʗ1)) {
+                var checkerΔ1 = Ꮡp.Value.checkers[checkerIdx]; if (checkerΔ1 == Ꮡp.Value.fileAssociations[@file]) {
+                    cb(checkerΔ1, i, @file);
                 }
             }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
-        });
+        } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
     }
     wg.RunAndWait();
 }
-
-} partial class compiler_package {
 
 internal static void noop() { }
 

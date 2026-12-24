@@ -18,10 +18,14 @@ global using astꓸParameterDeclarationNode = go.github.com.microsoft.TypeScript
 global using astꓸParameterList = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.NodeList;
 global using astꓸTokenNode = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Node;
 global using astꓸTypeList = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.NodeList;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.pseudochecker_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -63,6 +67,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.pseudochecker_pack
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(PseudoObjectElement))]
@@ -96,12 +105,16 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.pseudochecker_pack
 
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/pseudochecker/checker.go", "checker.cs", "AAkmgg==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/pseudochecker/lookup.go", "lookup.cs", "AA0WopSqpILIgqaCpqKUpKSkpKSkpJbIyKSCyKKCgpSCgoKCgrqoooKCmKaigoKUgoKEgpSCgoSUuqaigoKUgoKEgpSCgrqmooKCgpSCgoKCgpSUlKaCgoKUgpSmooKWgpSCgpSCgpTGgsiigoSCgqaClKaigoKCgqaCgpKCgpSClIKUpqaCgoKCgoKUgqamqKKUpqiCxqSkpKSCxqSkpoKUpKSkpKSkpKaigpaClIKClIKC3gAKFP6CgtioopaIgt4ABxKGgoLerKKClIKCgoKUgoKUgoKUgoKUgoKCuKaigpSCloKClK6igpSCgqbIgpikqqSuxqKCgpSCgpSClIKmgoKUpqKClIKCggAGEKKClIKUgoKUxqKmooKUlqikpKSkpKTKooKUgoKUhIKUgpSmooKClAACEIKCgqamioKWxqKCgpaCgpSUgoKCpqKCgpSCgoKIgpSUgoKClIKUgpacpqKClIKUgoKCgoKIlN7GgoSClIKUgpQ=", "226-238:1;486-489:1;716-728:1", "", "373=Name/1/1/2,FunctionLikeData/1/1/4,NewPseudoTypeDirect/1/1/4;379=Name/1/1/2,AsMethodDeclaration/1/1/4,cloneTypeParameters/1/1/4,ParameterList/1/1/5,cloneParameters/1/1/5,createReturnFromSignature/1/1/6;390=Name/1/1/2,AsPropertyAssignment/1/2/3,AsPropertyAssignment/2/2/3,Initializer/1/1/4,typeFromExpression/1/1/4;414=AsParameterDeclaration/1/1/1;416=typeFromAccessor/1/1/4;422=AsSetAccessorDeclaration/1/1/4,cloneParameters/1/1/4;743=Name/1/1/2,typeFromParameterWorker/1/1/4")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/pseudochecker/type.go", "type.cs", "ACRigoKCggAMFv6CgoKCgoKCggAGEoLGAAocgqaCxgAIFILGAAomgsaCAAkSgsaCAAsUggAKGIIACRCCAAkSguqCAA0UlIKUpKSkABEigoKCgoKCAAoWggAJEIIAChKC/IIAChKC/IIAChKC/IIACRKC6oIACRKCyoLKguqC")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/pseudochecker/lookup.go", "lookup.cs", "AAoWopSqpILIgqaCpqKUpKSkpKSkpJbIyKSCyKKCgpSCgoKCgrqoooKCmKaigoKUgoKEgpSCgoSUuqaigoKUgoKEgpSCgrqmooKCgpSCgoKCgpS0lKaCgoKUgpSmooKWgpSCgpSCgpSmgqiigoSCgqaClKaigoKCgqaCgpKCgpSClIKUpqaCgoKCgoKUgqamqKKUpqiCxqSkxMSCxqSkpoKUpKSkpKSkpKaigpaClIKClIKC3gAKFP6CgtioopaIgt4ABxKGgoLerKKClIKCgoKUgoKUgoKUgoKUgoKCuKaigpSCloKClK6igpSCgqaogpikqqSupqKCgpSCgpSClIKmgoKUpqKClIKCggAGEKKClIKUgoKUpqKmooKUlqikpKSkpKTKooKUgoKUhIKUgpSmooKClAACEIKCgqamioKWpqKCgpaCgpSUgoKCpqKCgpSCgoKIgpSUgoKCtIKUgpacpqKClIKUgoKCgoKIlP6mgoSClIKUgpQ=", "226-238:1;486-489:1;716-728:1", "", "372=Name/1/1/2,FunctionLikeData/1/1/4,NewPseudoTypeDirect/1/1/4;378=Name/1/1/2,AsMethodDeclaration/1/1/4,cloneTypeParameters/1/1/4,ParameterList/1/1/5,cloneParameters/1/1/5,createReturnFromSignature/1/1/6;389=Name/1/1/2,AsPropertyAssignment/1/2/3,AsPropertyAssignment/2/2/3,Initializer/1/1/4,typeFromExpression/1/1/4;413=AsParameterDeclaration/1/1/1;415=typeFromAccessor/1/1/4;421=AsSetAccessorDeclaration/1/1/4,cloneParameters/1/1/4;736=Name/1/1/2,typeFromParameterWorker/1/1/4")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/pseudochecker/type.go", "type.cs", "ACNigoKCggAKFt6CgoKCgoKCggAGEoKmAAgcgqaCpgAGFIKmAAgmgqaCAAcSgqaCAAkUggAKGIIABxCCAAcSgsqCAAkUlIKUpKSkAA8igoKCgoKCAAoWggAHEIIACBKC3IIACBKC3IIACBKC3IIABxKCyoIABxKCyoLKgsqC")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.pseudochecker_package;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("pseudochecker", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/pseudochecker")]
 public static partial class pseudochecker_package
 {
@@ -124,7 +137,7 @@ public static partial class pseudochecker_package
     public partial struct PseudoSetAccessor {}
     public partial struct PseudoType {}
     public partial struct PseudoTypeBase {}
-    public partial struct PseudoTypeDefault {}
+    [GoBoxViews] public partial struct PseudoTypeDefault {}
     public partial struct PseudoTypeDirect {}
     public partial struct PseudoTypeInferred {}
     public partial struct PseudoTypeKind {}
@@ -136,6 +149,13 @@ public static partial class pseudochecker_package
     public partial struct PseudoTypeTuple {}
     public partial struct PseudoTypeUnion {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -158,8 +178,65 @@ public static partial class pseudochecker_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(pseudochecker_package.PseudoChecker)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoChecker;
-[GoMethodHost(typeof(pseudochecker_package.PseudoObjectElement)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoObjectElement;
-[GoMethodHost(typeof(pseudochecker_package.PseudoType)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoType;
-[GoMethodHost(typeof(pseudochecker_package.PseudoTypeDefault)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoTypeDefault;
+[GoMethodHost(typeof(pseudochecker_package.PseudoChecker)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoChecker;
+[GoMethodHost(typeof(pseudochecker_package.PseudoObjectElement)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoObjectElement;
+[GoMethodHost(typeof(pseudochecker_package.PseudoType)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoType;
+[GoMethodHost(typeof(pseudochecker_package.PseudoTypeDefault)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class pseudocheckerᴛPseudoTypeDefault;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class pseudocheckerᴛPseudoChecker {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoType> GetReturnTypeOfSignature(this ref PseudoChecker ch, ж<ast.Node> ᏑsignatureNode) => pseudochecker_package.GetReturnTypeOfSignature⁔(ref ch, ᏑsignatureNode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoType> GetTypeOfAccessor(this ref PseudoChecker ch, ж<ast.Node> Ꮡaccessor) => pseudochecker_package.GetTypeOfAccessor⁔(ref ch, Ꮡaccessor);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoType> GetTypeOfExpression(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.GetTypeOfExpression⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoType> GetTypeOfDeclaration(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.GetTypeOfDeclaration⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromPropertyAssignment(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.typeFromPropertyAssignment⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromExpandoProperty(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.typeFromExpandoProperty⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromProperty(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.typeFromProperty⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromVariable(this ref PseudoChecker ch, ж<ast.VariableDeclaration> Ꮡdeclaration) => pseudochecker_package.typeFromVariable⁔(ref ch, Ꮡdeclaration);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromAccessor(this ref PseudoChecker ch, ж<ast.Node> Ꮡaccessor) => pseudochecker_package.typeFromAccessor⁔(ref ch, Ꮡaccessor);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getTypeAnnotationFromAllAccessorDeclarations(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode, ast.AllAccessorDeclarations accessors) => pseudochecker_package.getTypeAnnotationFromAllAccessorDeclarations⁔(ref ch, Ꮡnode, accessors);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getTypeAnnotationFromAccessor(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.getTypeAnnotationFromAccessor⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> createReturnFromSignature(this ref PseudoChecker ch, ж<ast.Node> Ꮡfn) => pseudochecker_package.createReturnFromSignature⁔(ref ch, Ꮡfn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromSingleReturnExpression(this ref PseudoChecker ch, ж<ast.Node> Ꮡfn) => pseudochecker_package.typeFromSingleReturnExpression⁔(ref ch, Ꮡfn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromExpression(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.typeFromExpression⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromObjectLiteral(this ref PseudoChecker ch, ж<ast.ObjectLiteralExpression> Ꮡnode) => pseudochecker_package.typeFromObjectLiteral⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoObjectElement> getAccessorMember(this ref PseudoChecker ch, ж<ast.Node> Ꮡaccessor, ж<ast.Node> Ꮡname) => pseudochecker_package.getAccessorMember⁔(ref ch, Ꮡaccessor, Ꮡname);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Node>> canGetTypeFromObjectLiteral(this ref PseudoChecker ch, ж<ast.ObjectLiteralExpression> Ꮡnode) => pseudochecker_package.canGetTypeFromObjectLiteral⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromArrayLiteral(this ref PseudoChecker ch, ж<ast.ArrayLiteralExpression> Ꮡnode) => pseudochecker_package.typeFromArrayLiteral⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Node>> canGetTypeFromArrayLiteral(this ref PseudoChecker ch, ж<ast.ArrayLiteralExpression> Ꮡnode) => pseudochecker_package.canGetTypeFromArrayLiteral⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromPrimitiveLiteralPrefix(this ref PseudoChecker ch, ж<ast.PrefixUnaryExpression> Ꮡnode) => pseudochecker_package.typeFromPrimitiveLiteralPrefix⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromTypeAssertion(this ref PseudoChecker ch, ж<ast.Node> Ꮡexpression, ж<ast.Node> ᏑtypeNode) => pseudochecker_package.typeFromTypeAssertion⁔(ref ch, Ꮡexpression, ᏑtypeNode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromFunctionLikeExpression(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) => pseudochecker_package.typeFromFunctionLikeExpression⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.TypeParameterDeclaration>> cloneTypeParameters(this ref PseudoChecker ch, ж<ast.NodeList> Ꮡnodes) => pseudochecker_package.cloneTypeParameters⁔(ref ch, Ꮡnodes);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromParameter(this ref PseudoChecker ch, ж<ast.ParameterDeclaration> Ꮡnode) => pseudochecker_package.typeFromParameter⁔(ref ch, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<PseudoType> typeFromParameterWorker(this ref PseudoChecker ch, ж<ast.ParameterDeclaration> Ꮡnode, nint selfIdx, nint lastRequired) => pseudochecker_package.typeFromParameterWorker⁔(ref ch, Ꮡnode, selfIdx, lastRequired);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<PseudoParameter>> cloneParameters(this ref PseudoChecker ch, ж<ast.NodeList> Ꮡnodes) => pseudochecker_package.cloneParameters⁔(ref ch, Ꮡnodes);
+}
+partial class pseudocheckerᴛPseudoObjectElement {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoObjectElement> AsPseudoObjectElement(this ж<PseudoObjectElement> Ꮡe) => pseudochecker_package.AsPseudoObjectElement⁔(Ꮡe);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ast.Node> Signature(this ref PseudoObjectElement e) => pseudochecker_package.Signature⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoObjectMethod> AsPseudoObjectMethod(this ref PseudoObjectElement e) => pseudochecker_package.AsPseudoObjectMethod⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoPropertyAssignment> AsPseudoPropertyAssignment(this ref PseudoObjectElement e) => pseudochecker_package.AsPseudoPropertyAssignment⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoSetAccessor> AsPseudoSetAccessor(this ref PseudoObjectElement e) => pseudochecker_package.AsPseudoSetAccessor⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoGetAccessor> AsPseudoGetAccessor(this ref PseudoObjectElement e) => pseudochecker_package.AsPseudoGetAccessor⁔(ref e);
+}
+partial class pseudocheckerᴛPseudoType {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeDirect> AsPseudoTypeDirect(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeDirect⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeInferred> AsPseudoTypeInferred(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeInferred⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeNoResult> AsPseudoTypeNoResult(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeNoResult⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeMaybeConstLocation> AsPseudoTypeMaybeConstLocation(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeMaybeConstLocation⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeUnion> AsPseudoTypeUnion(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeUnion⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeSingleCallSignature> AsPseudoTypeSingleCallSignature(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeSingleCallSignature⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeTuple> AsPseudoTypeTuple(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeTuple⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeObjectLiteral> AsPseudoTypeObjectLiteral(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeObjectLiteral⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoTypeLiteral> AsPseudoTypeLiteral(this ref PseudoType t) => pseudochecker_package.AsPseudoTypeLiteral⁔(ref t);
+}
+partial class pseudocheckerᴛPseudoTypeDefault {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<PseudoType> AsPseudoType(this ж<PseudoTypeDefault> Ꮡb) => pseudochecker_package.AsPseudoType⁔(Ꮡb);
+}
+// </MethodForwarders>

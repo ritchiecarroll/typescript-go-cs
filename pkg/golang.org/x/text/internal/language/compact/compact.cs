@@ -8,7 +8,6 @@ using sort = sort_package;
 using strings = strings_package;
 using language = go.golang.org.x.text.@internal.language_package;
 using go.golang.org.x.text.@internal;
-using static compact_package;
 
 partial class compact_package {
 
@@ -21,35 +20,32 @@ internal static (ID id, bool ok) getCoreIndex(language.Tag t) {
     if (!ok) {
         return (0, false);
     }
-    nint i = sort.Search(len(coreTags), (nint iΔ1) => cci <= coreTags[iΔ1]);
+    nint i = sort.Search(len(coreTags), [GoFunc("getCoreIndex.func1")] (nint iΔ1) => cci <= coreTags[iΔ1]);
     if (i == len(coreTags) || coreTags[i] != cci) {
         return (0, false);
     }
     return ((ID)(uint16)i, true);
 }
 
-} partial class compactᴛID {
-
-public static ID Parent(this ID id) {
+internal static ID Parent⁔(/*this*/ ID id) {
     return parents[id];
 }
 
-public static language.Tag Tag(this ID id) {
+internal static language.Tag Tag⁔(/*this*/ ID id) {
     if ((nint)id >= len(coreTags)) {
         return specialTags[(nint)id - len(coreTags)];
     }
     return coreTags[id].Tag();
 }
 
-} partial class compact_package {
-
 internal static slice<language.Tag> specialTags;
 
-[GoInit] internal static void init() {
+internal static void init() {
     var tags = strings.Split(specialTagsStr, " ");
     specialTags = new slice<language.Tag>(len(tags));
     foreach (var (i, t) in range(tags)) {
-        specialTags[i] = language.MustParse(t);
+        var evalᴛ1 = language.MustParse(t);
+        specialTags[i] = evalᴛ1;
     }
 }
 

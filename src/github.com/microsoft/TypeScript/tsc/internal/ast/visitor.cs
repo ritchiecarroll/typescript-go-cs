@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using slices = slices_package;
-using static ast_package;
 
 partial class ast_package {
 
@@ -32,13 +31,11 @@ public static ж<NodeVisitor> NewNodeVisitor(Func<ж<Node>, ж<Node>> visit, ж<
     return Ꮡ(new NodeVisitor(Visit: visit, Factory: Ꮡfactory, Hooks: hooks));
 }
 
-} partial class astᴛNodeVisitor {
-
-public static ж<SourceFile> VisitSourceFile(this ref NodeVisitor v, ж<SourceFile> node) {
-    return v.VisitNode(node.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode()).AsSourceFile();
+internal static ж<SourceFile> VisitSourceFile⁔(/*this*/ ref NodeVisitor v, ж<SourceFile> node) {
+    return v.VisitNode(node.of(SourceFile.ᏑNodeDefault).AsNode()).AsSourceFile();
 }
 
-public static ж<Node> VisitNode(this ref NodeVisitor v, ж<Node> node) {
+internal static partial ж<Node> VisitNode⁔(/*this*/ ref NodeVisitor v, ж<Node> node) {
     if (node == nil || v.Visit == nil) {
         return node;
     }
@@ -61,7 +58,7 @@ public static ж<Node> VisitNode(this ref NodeVisitor v, ж<Node> node) {
     return node;
 }
 
-public static ж<Statement> VisitEmbeddedStatement(this ref NodeVisitor v, ж<Statement> node) {
+internal static partial ж<Statement> VisitEmbeddedStatement⁔(/*this*/ ref NodeVisitor v, ж<Statement> node) {
     if (node == nil || v.Visit == nil) {
         return node;
     }
@@ -73,7 +70,7 @@ public static ж<Statement> VisitEmbeddedStatement(this ref NodeVisitor v, ж<St
     return v.liftToBlock(visited);
 }
 
-public static ж<NodeList> VisitNodes(this ref NodeVisitor v, ж<NodeList> Ꮡnodes) {
+internal static ж<NodeList> VisitNodes⁔(/*this*/ ref NodeVisitor v, ж<NodeList> Ꮡnodes) {
     ref var nodes = ref Ꮡnodes.DerefOrNull();
 
     if (Ꮡnodes == nil || v.Visit == nil) {
@@ -89,7 +86,7 @@ public static ж<NodeList> VisitNodes(this ref NodeVisitor v, ж<NodeList> Ꮡno
     return Ꮡnodes;
 }
 
-public static ж<ModifierList> VisitModifiers(this ref NodeVisitor v, ж<ModifierList> Ꮡnodes) {
+internal static ж<ModifierList> VisitModifiers⁔(/*this*/ ref NodeVisitor v, ж<ModifierList> Ꮡnodes) {
     ref var nodes = ref Ꮡnodes.DerefOrNull();
 
     if (Ꮡnodes == nil || v.Visit == nil) {
@@ -105,7 +102,7 @@ public static ж<ModifierList> VisitModifiers(this ref NodeVisitor v, ж<Modifie
     return Ꮡnodes;
 }
 
-public static (slice<ж<Node>> result, bool changed) VisitSlice(this ref NodeVisitor v, slice<ж<Node>> nodes) {
+internal static (slice<ж<Node>> result, bool changed) VisitSlice⁔(/*this*/ ref NodeVisitor v, slice<ж<Node>> nodes) {
     if (nodes == nil || v.Visit == nil) {
         return (nodes, false);
     }
@@ -156,7 +153,7 @@ public static (slice<ж<Node>> result, bool changed) VisitSlice(this ref NodeVis
     return (nodes, false);
 }
 
-public static ж<Node> VisitEachChild(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) {
+internal static partial ж<Node> VisitEachChild⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) {
     ref var v = ref Ꮡv.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -167,7 +164,7 @@ public static ж<Node> VisitEachChild(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnod
     return node.VisitEachChild(Ꮡv);
 }
 
-internal static ж<Node> visitNode(this ж<NodeVisitor> Ꮡv, ж<Node> node) {
+internal static partial ж<Node> visitNode⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<Node> node) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitNode != nil) {
@@ -176,7 +173,7 @@ internal static ж<Node> visitNode(this ж<NodeVisitor> Ꮡv, ж<Node> node) {
     return v.VisitNode(node);
 }
 
-internal static ж<Node> visitEmbeddedStatement(this ж<NodeVisitor> Ꮡv, ж<Node> node) {
+internal static partial ж<Node> visitEmbeddedStatement⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<Node> node) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitEmbeddedStatement != nil) {
@@ -188,7 +185,7 @@ internal static ж<Node> visitEmbeddedStatement(this ж<NodeVisitor> Ꮡv, ж<No
     return v.VisitEmbeddedStatement(node);
 }
 
-internal static ж<Statement> visitIterationBody(this ж<NodeVisitor> Ꮡv, ж<Statement> node) {
+internal static partial ж<Statement> visitIterationBody⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<Statement> node) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitIterationBody != nil) {
@@ -197,7 +194,7 @@ internal static ж<Statement> visitIterationBody(this ж<NodeVisitor> Ꮡv, ж<S
     return Ꮡv.visitEmbeddedStatement(node);
 }
 
-internal static ж<BlockOrExpression> visitFunctionBody(this ж<NodeVisitor> Ꮡv, ж<BlockOrExpression> node) {
+internal static partial ж<BlockOrExpression> visitFunctionBody⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<BlockOrExpression> node) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitFunctionBody != nil) {
@@ -206,7 +203,7 @@ internal static ж<BlockOrExpression> visitFunctionBody(this ж<NodeVisitor> Ꮡ
     return Ꮡv.visitNode(node);
 }
 
-internal static ж<Node> visitToken(this ж<NodeVisitor> Ꮡv, ж<Node> node) {
+internal static partial ж<Node> visitToken⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<Node> node) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitToken != nil) {
@@ -215,7 +212,7 @@ internal static ж<Node> visitToken(this ж<NodeVisitor> Ꮡv, ж<Node> node) {
     return v.VisitNode(node);
 }
 
-internal static ж<NodeList> visitNodes(this ж<NodeVisitor> Ꮡv, ж<NodeList> nodes) {
+internal static partial ж<NodeList> visitNodes⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<NodeList> nodes) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitNodes != nil) {
@@ -224,7 +221,7 @@ internal static ж<NodeList> visitNodes(this ж<NodeVisitor> Ꮡv, ж<NodeList> 
     return v.VisitNodes(nodes);
 }
 
-internal static ж<ModifierList> visitModifiers(this ж<NodeVisitor> Ꮡv, ж<ModifierList> nodes) {
+internal static partial ж<ModifierList> visitModifiers⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<ModifierList> nodes) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitModifiers != nil) {
@@ -233,7 +230,7 @@ internal static ж<ModifierList> visitModifiers(this ж<NodeVisitor> Ꮡv, ж<Mo
     return v.VisitModifiers(nodes);
 }
 
-internal static ж<ParameterList> visitParameters(this ж<NodeVisitor> Ꮡv, ж<ParameterList> nodes) {
+internal static partial ж<ParameterList> visitParameters⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<ParameterList> nodes) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitParameters != nil) {
@@ -242,7 +239,7 @@ internal static ж<ParameterList> visitParameters(this ж<NodeVisitor> Ꮡv, ж<
     return Ꮡv.visitNodes(nodes);
 }
 
-internal static ж<StatementList> visitTopLevelStatements(this ж<NodeVisitor> Ꮡv, ж<StatementList> nodes) {
+internal static partial ж<StatementList> visitTopLevelStatements⁔(/*this*/ ж<NodeVisitor> Ꮡv, ж<StatementList> nodes) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (v.Hooks.VisitTopLevelStatements != nil) {
@@ -251,7 +248,7 @@ internal static ж<StatementList> visitTopLevelStatements(this ж<NodeVisitor> �
     return Ꮡv.visitNodes(nodes);
 }
 
-internal static ж<Statement> liftToBlock(this ref NodeVisitor v, ж<Statement> Ꮡnode) {
+internal static ж<Statement> liftToBlock⁔(/*this*/ ref NodeVisitor v, ж<Statement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     slice<ж<Node>> nodes = default;
@@ -265,7 +262,8 @@ internal static ж<Statement> liftToBlock(this ref NodeVisitor v, ж<Statement> 
     if (len(nodes) == 1) {
         Ꮡnode = nodes[0]; node = ref Ꮡnode.DerefOrNull();
     } else {
-        Ꮡnode = v.Factory.NewBlock(v.Factory.NewNodeList(nodes), true); node = ref Ꮡnode.DerefOrNull();
+        var evalᴛ1 = v.Factory.NewNodeList(nodes);
+        Ꮡnode = v.Factory.NewBlock(evalᴛ1, true); node = ref Ꮡnode.DerefOrNull();
     }
     if (node.Kind == KindSyntaxList) {
         throw panic("The result of visiting and lifting a Node may not be SyntaxList");
@@ -273,4 +271,4 @@ internal static ж<Statement> liftToBlock(this ref NodeVisitor v, ж<Statement> 
     return Ꮡnode;
 }
 
-} // end astᴛNodeVisitor
+} // end ast_package

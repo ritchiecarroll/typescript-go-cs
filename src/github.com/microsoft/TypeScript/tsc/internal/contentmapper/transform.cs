@@ -16,7 +16,7 @@ partial struct SourceFiles {
     public slice<ж<ast.SourceFile>> Supplemental;
 }
 
-public static (SourceFiles, error) TransformAndParse(ast.SourceFileParseOptions parseOptions, @string content, ж<Mapper> mapper, Project project) {
+public static partial (SourceFiles, error) TransformAndParse(ast.SourceFileParseOptions parseOptions, @string content, ж<Mapper> mapper, Project project) {
     var (transformIdentity, err) = project.Identity(mapper);
     if (err != nil) {
         return (new SourceFiles(), new TransformErrorжerror(NewTransformError(TransformErrorKindProject, err)));

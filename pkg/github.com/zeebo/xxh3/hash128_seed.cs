@@ -225,10 +225,10 @@ internal static u128 /*acc*/ hashAny128Seed(str s, uint64 seed) {
             initSecret(secret, seed);
         }
 
-        var accs = new u64[]{
+        var accs = array<u64>([
             prime32_3, prime64_1, prime64_2, prime64_3,
             prime64_4, prime32_2, prime64_5, prime32_1
-        }.array();
+        ]);
 
         if (hasAVX512 && l >= avx512Switch) {
             accumAVX512(ref accs, p, secret, (u64)l);
@@ -244,17 +244,33 @@ internal static u128 /*acc*/ hashAny128Seed(str s, uint64 seed) {
 
         UntypedInt hi_off = /* 117 - 11 */ 106;
 
-        acc.Lo += mulFold64((u64)(accs[0] ^ readU64(secret, 11)), (u64)(accs[1] ^ readU64(secret, 19)));
-        acc.Hi += mulFold64((u64)(accs[0] ^ readU64(secret, 11 + hi_off)), (u64)(accs[1] ^ readU64(secret, 19 + hi_off)));
+        var evalᴛ1 = readU64(secret, 11);
+        var evalᴛ2 = readU64(secret, 19);
+        acc.Lo += mulFold64((u64)(accs[0] ^ evalᴛ1), (u64)(accs[1] ^ evalᴛ2));
+        var evalᴛ3 = readU64(secret, 11 + hi_off);
+        var evalᴛ4 = readU64(secret, 19 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[0] ^ evalᴛ3), (u64)(accs[1] ^ evalᴛ4));
 
-        acc.Lo += mulFold64((u64)(accs[2] ^ readU64(secret, 27)), (u64)(accs[3] ^ readU64(secret, 35)));
-        acc.Hi += mulFold64((u64)(accs[2] ^ readU64(secret, 27 + hi_off)), (u64)(accs[3] ^ readU64(secret, 35 + hi_off)));
+        var evalᴛ5 = readU64(secret, 27);
+        var evalᴛ6 = readU64(secret, 35);
+        acc.Lo += mulFold64((u64)(accs[2] ^ evalᴛ5), (u64)(accs[3] ^ evalᴛ6));
+        var evalᴛ7 = readU64(secret, 27 + hi_off);
+        var evalᴛ8 = readU64(secret, 35 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[2] ^ evalᴛ7), (u64)(accs[3] ^ evalᴛ8));
 
-        acc.Lo += mulFold64((u64)(accs[4] ^ readU64(secret, 43)), (u64)(accs[5] ^ readU64(secret, 51)));
-        acc.Hi += mulFold64((u64)(accs[4] ^ readU64(secret, 43 + hi_off)), (u64)(accs[5] ^ readU64(secret, 51 + hi_off)));
+        var evalᴛ9 = readU64(secret, 43);
+        var evalᴛ10 = readU64(secret, 51);
+        acc.Lo += mulFold64((u64)(accs[4] ^ evalᴛ9), (u64)(accs[5] ^ evalᴛ10));
+        var evalᴛ11 = readU64(secret, 43 + hi_off);
+        var evalᴛ12 = readU64(secret, 51 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[4] ^ evalᴛ11), (u64)(accs[5] ^ evalᴛ12));
 
-        acc.Lo += mulFold64((u64)(accs[6] ^ readU64(secret, 59)), (u64)(accs[7] ^ readU64(secret, 67)));
-        acc.Hi += mulFold64((u64)(accs[6] ^ readU64(secret, 59 + hi_off)), (u64)(accs[7] ^ readU64(secret, 67 + hi_off)));
+        var evalᴛ13 = readU64(secret, 59);
+        var evalᴛ14 = readU64(secret, 67);
+        acc.Lo += mulFold64((u64)(accs[6] ^ evalᴛ13), (u64)(accs[7] ^ evalᴛ14));
+        var evalᴛ15 = readU64(secret, 59 + hi_off);
+        var evalᴛ16 = readU64(secret, 67 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[6] ^ evalᴛ15), (u64)(accs[7] ^ evalᴛ16));
 
         acc.Lo = xxh3Avalanche(acc.Lo);
         acc.Hi = xxh3Avalanche(acc.Hi);

@@ -9,7 +9,7 @@
   "bytes": 15880,
   "lines": 320,
   "sha256": "137a39c5686c3a3682732ea18075cc52c3c3d8854bd9215b45e3844cdc548c81",
-  "seconds": 1.6,
+  "seconds": 0.9,
   "stderr_tail": ""
  },
  "cs": {
@@ -17,7 +17,7 @@
   "bytes": 15880,
   "lines": 320,
   "sha256": "137a39c5686c3a3682732ea18075cc52c3c3d8854bd9215b45e3844cdc548c81",
-  "seconds": 14.3,
+  "seconds": 20.6,
   "stderr_tail": ""
  },
  "match": true

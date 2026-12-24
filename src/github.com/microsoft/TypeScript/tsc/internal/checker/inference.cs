@@ -5,7 +5,6 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using jsnum = go.github.com.microsoft.TypeScript.tsc.@internal.jsnum_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
@@ -30,9 +29,7 @@ partial struct InferenceState {
     internal ж<InferenceState> next;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<InferenceState> getInferenceState(this ref Checker c) {
+internal static ж<InferenceState> getInferenceState⁔(/*this*/ ref Checker c) {
     var n = c.freeinferenceState;
     if (n == nil) {
         n = Ꮡ(new InferenceState());
@@ -41,7 +38,7 @@ internal static ж<InferenceState> getInferenceState(this ref Checker c) {
     return n;
 }
 
-internal static void putInferenceState(this ref Checker c, ж<InferenceState> Ꮡn) {
+internal static void putInferenceState⁔(/*this*/ ref Checker c, ж<InferenceState> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     clear(n.visited);
@@ -55,7 +52,7 @@ internal static void putInferenceState(this ref Checker c, ж<InferenceState> �
     c.freeinferenceState = Ꮡn;
 }
 
-internal static void inferTypes(this ж<Checker> Ꮡc, slice<ж<InferenceInfo>> inferences, ж<Type> ᏑoriginalSource, ж<Type> ᏑoriginalTarget, InferencePriority priority, bool contravariant) {
+internal static void inferTypes⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<InferenceInfo>> inferences, ж<Type> ᏑoriginalSource, ж<Type> ᏑoriginalTarget, InferencePriority priority, bool contravariant) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var originalSource = ref ᏑoriginalSource.DerefOrNull();
     ref var originalTarget = ref ᏑoriginalTarget.DerefOrNull();
@@ -71,7 +68,7 @@ internal static void inferTypes(this ж<Checker> Ꮡc, slice<ж<InferenceInfo>> 
     c.putInferenceState(n);
 }
 
-internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static void inferFromTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var n = ref Ꮡn.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
@@ -111,7 +108,7 @@ internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> �
         } else {
             sourceTypes = [Ꮡsource];
         }
-        var (tempSources, tempTargets) = Ꮡc.inferFromMatchingTypes(Ꮡn, sourceTypes, target.Types(), ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checkerᴛChecker.isTypeOrBaseIdenticalTo)), false);
+        var (tempSources, tempTargets) = Ꮡc.inferFromMatchingTypes(Ꮡn, sourceTypes, target.Types(), ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checker_package.isTypeOrBaseIdenticalTo⁔)), false);
         var (sources, targets) = Ꮡc.inferFromMatchingTypes(Ꮡn, tempSources, tempTargets, ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checkerᴛChecker.isTypeCloselyMatchedBy)), true);
         if (len(targets) == 0) {
             return;
@@ -130,7 +127,7 @@ internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> �
             } else {
                 sourceTypes = [Ꮡsource];
             }
-            var (sources, targets) = Ꮡc.inferFromMatchingTypes(Ꮡn, sourceTypes, target.Types(), ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checkerᴛChecker.isTypeIdenticalTo)), false);
+            var (sources, targets) = Ꮡc.inferFromMatchingTypes(Ꮡn, sourceTypes, target.Types(), ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checker_package.isTypeIdenticalTo⁔)), false);
             if (len(sources) == 0 || len(targets) == 0) {
                 return;
             }
@@ -202,7 +199,9 @@ internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> �
         break;
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsIndex) != 0 && (TypeFlags)(target.flags & TypeFlagsIndex) != 0: {
-        Ꮡc.inferFromContravariantTypes(Ꮡn, source.AsIndexType().target, target.AsIndexType().target);
+        var evalᴛ1 = source.AsIndexType();
+        var evalᴛ2 = target.AsIndexType();
+        Ꮡc.inferFromContravariantTypes(Ꮡn, evalᴛ1.target, evalᴛ2.target);
         break;
     }
     case {} when (isLiteralType(Ꮡsource) || (TypeFlags)(source.flags & TypeFlagsString) != 0) && (TypeFlags)(target.flags & TypeFlagsIndex) != 0: {
@@ -211,13 +210,19 @@ internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> �
         break;
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsIndexedAccess) != 0 && (TypeFlags)(target.flags & TypeFlagsIndexedAccess) != 0: {
-        Ꮡc.inferFromTypes(Ꮡn, source.AsIndexedAccessType().objectType, target.AsIndexedAccessType().objectType);
-        Ꮡc.inferFromTypes(Ꮡn, source.AsIndexedAccessType().indexType, target.AsIndexedAccessType().indexType);
+        var evalᴛ3 = source.AsIndexedAccessType();
+        var evalᴛ4 = target.AsIndexedAccessType();
+        Ꮡc.inferFromTypes(Ꮡn, evalᴛ3.objectType, evalᴛ4.objectType);
+        var evalᴛ5 = source.AsIndexedAccessType();
+        var evalᴛ6 = target.AsIndexedAccessType();
+        Ꮡc.inferFromTypes(Ꮡn, evalᴛ5.indexType, evalᴛ6.indexType);
         break;
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsStringMapping) != 0 && (TypeFlags)(target.flags & TypeFlagsStringMapping) != 0: {
         if (source.symbol == target.symbol) {
-            Ꮡc.inferFromTypes(Ꮡn, source.AsStringMappingType().target, target.AsStringMappingType().target);
+            var evalᴛ7 = source.AsStringMappingType();
+            var evalᴛ8 = target.AsStringMappingType();
+            Ꮡc.inferFromTypes(Ꮡn, evalᴛ7.target, evalᴛ8.target);
         }
         break;
     }
@@ -227,7 +232,7 @@ internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> �
         break;
     }
     case {} when (TypeFlags)(target.flags & TypeFlagsConditional) != 0: {
-        Ꮡc.invokeOnce(Ꮡn, Ꮡsource, Ꮡtarget, ((Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>>)(checkerᴛChecker.inferToConditionalType)));
+        Ꮡc.invokeOnce(Ꮡn, Ꮡsource, Ꮡtarget, ((Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>>)(checker_package.inferToConditionalType⁔)));
         break;
     }
     case {} when (TypeFlags)(target.flags & TypeFlagsUnionOrIntersection) != 0: {
@@ -247,7 +252,7 @@ internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> �
     default: {
         Ꮡsource = Ꮡc.getReducedType(Ꮡsource); source = ref Ꮡsource.DerefOrNull();
         if (Ꮡc.isGenericMappedType(Ꮡsource) && Ꮡc.isGenericMappedType(Ꮡtarget)) {
-            Ꮡc.invokeOnce(Ꮡn, Ꮡsource, Ꮡtarget, ((Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>>)(checkerᴛChecker.inferFromGenericMappedTypes)));
+            Ꮡc.invokeOnce(Ꮡn, Ꮡsource, Ꮡtarget, ((Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>>)(checker_package.inferFromGenericMappedTypes⁔)));
         }
         if (!((InferencePriority)(n.priority & InferencePriorityNoConstraints) != 0 && (TypeFlags)(source.flags & ((TypeFlags)(TypeFlagsIntersection | TypeFlagsInstantiable))) != 0)) {
             var apparentSource = Ꮡc.getApparentType(Ꮡsource);
@@ -258,14 +263,14 @@ internal static void inferFromTypes(this ж<Checker> Ꮡc, ж<InferenceState> �
             Ꮡsource = apparentSource; source = ref Ꮡsource.DerefOrNull();
         }
         if ((TypeFlags)(source.flags & ((TypeFlags)(TypeFlagsObject | TypeFlagsIntersection))) != 0) {
-            Ꮡc.invokeOnce(Ꮡn, Ꮡsource, Ꮡtarget, ((Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>>)(checkerᴛChecker.inferFromObjectTypes)));
+            Ꮡc.invokeOnce(Ꮡn, Ꮡsource, Ꮡtarget, ((Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>>)(checker_package.inferFromObjectTypes⁔)));
         }
         break;
     }}
 
 }
 
-internal static void inferFromTypeArguments(this ж<Checker> Ꮡc, ж<InferenceState> n, slice<ж<Type>> sourceTypes, slice<ж<Type>> targetTypes, slice<VarianceFlags> variances) {
+internal static void inferFromTypeArguments⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, slice<ж<Type>> sourceTypes, slice<ж<Type>> targetTypes, slice<VarianceFlags> variances) {
     foreach (var i in range(min(len(sourceTypes), len(targetTypes)))) {
         if (i < len(variances) && (VarianceFlags)(variances[i] & VarianceFlagsVarianceMask) == VarianceFlagsContravariant) {
             Ꮡc.inferFromContravariantTypes(n, sourceTypes[i], targetTypes[i]);
@@ -275,7 +280,7 @@ internal static void inferFromTypeArguments(this ж<Checker> Ꮡc, ж<InferenceS
     }
 }
 
-internal static void inferWithPriority(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target, InferencePriority newPriority) {
+internal static void inferWithPriority⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target, InferencePriority newPriority) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     var savePriority = n.priority;
@@ -284,7 +289,7 @@ internal static void inferWithPriority(this ж<Checker> Ꮡc, ж<InferenceState>
     n.priority = savePriority;
 }
 
-internal static void inferFromContravariantTypesWithPriority(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target, InferencePriority newPriority) {
+internal static void inferFromContravariantTypesWithPriority⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target, InferencePriority newPriority) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     var savePriority = n.priority;
@@ -293,7 +298,7 @@ internal static void inferFromContravariantTypesWithPriority(this ж<Checker> �
     n.priority = savePriority;
 }
 
-internal static void inferFromContravariantTypes(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target) {
+internal static void inferFromContravariantTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n.contravariant = !n.contravariant;
@@ -301,7 +306,7 @@ internal static void inferFromContravariantTypes(this ж<Checker> Ꮡc, ж<Infer
     n.contravariant = !n.contravariant;
 }
 
-internal static void inferFromContravariantTypesIfStrictFunctionTypes(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target) {
+internal static void inferFromContravariantTypesIfStrictFunctionTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var n = ref Ꮡn.DerefOrNull();
 
@@ -312,7 +317,7 @@ internal static void inferFromContravariantTypesIfStrictFunctionTypes(this ж<Ch
     }
 }
 
-internal static void invokeOnce(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>> action) {
+internal static partial void invokeOnce⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, Action<ж<Checker>, ж<InferenceState>, ж<Type>, ж<Type>> action) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var n = ref Ꮡn.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
@@ -350,7 +355,7 @@ internal static void invokeOnce(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, 
     n.inferencePriority = min(n.inferencePriority, saveInferencePriority);
 }
 
-internal static (slice<ж<Type>>, slice<ж<Type>>) inferFromMatchingTypes(this ж<Checker> Ꮡc, ж<InferenceState> n, slice<ж<Type>> sources, slice<ж<Type>> targets, Func<ж<Checker>, ж<Type>, ж<Type>, bool> matches, bool sort) {
+internal static (slice<ж<Type>>, slice<ж<Type>>) inferFromMatchingTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, slice<ж<Type>> sources, slice<ж<Type>> targets, Func<ж<Checker>, ж<Type>, ж<Type>, bool> matches, bool sort) {
     slice<ж<Type>> matchedSources = default;
     slice<ж<Type>> matchedTargets = default;
     foreach (var (_, t) in range(targets)) {
@@ -376,16 +381,14 @@ internal static (slice<ж<Type>>, slice<ж<Type>>) inferFromMatchingTypes(this �
     }
     if (len(matchedSources) != 0) {
         var matchedSourcesʗ1 = matchedSources;
-        sources = core.Filter(sources, (ж<Type> t) => !slices.Contains(matchedSourcesʗ1, t));
+        sources = core.Filter(sources, [GoFunc("(*Checker).inferFromMatchingTypes.func1")] (ж<Type> t) => !slices.Contains(matchedSourcesʗ1, t));
     }
     if (len(matchedTargets) != 0) {
         var matchedTargetsʗ1 = matchedTargets;
-        targets = core.Filter(targets, (ж<Type> t) => !slices.Contains(matchedTargetsʗ1, t));
+        targets = core.Filter(targets, [GoFunc("(*Checker).inferFromMatchingTypes.func2")] (ж<Type> t) => !slices.Contains(matchedTargetsʗ1, t));
     }
     return (sources, targets);
 }
-
-} partial class checker_package {
 
 internal static nint compareTypesAndDepth(ж<Type> t1, ж<Type> t2) {
     nint d1 = getTypeDepth(t1, 3);
@@ -423,12 +426,9 @@ internal static nint getTypeListDepth(slice<ж<Type>> types, nint maxDepth) {
     return depth;
 }
 
-} partial class checkerᴛChecker {
-
-internal static void inferToMultipleTypes(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, slice<ж<Type>> targets, TypeFlags targetFlags) {
+internal static void inferToMultipleTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, slice<ж<Type>> targets, TypeFlags targetFlags) {
     ref var n = ref Ꮡn.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
-    var unmatchedᴷ = new stackAppend<ж<Type>>();
 
     nint typeVariableCount = 0;
     if ((TypeFlags)(targetFlags & TypeFlagsUnion) != 0) {
@@ -469,7 +469,7 @@ internal static void inferToMultipleTypes(this ж<Checker> Ꮡc, ж<InferenceSta
             slice<ж<Type>> unmatched = default;
             foreach (var (i, s) in range(sources)) {
                 if (!matched[i]) {
-                    unmatched = append(unmatchedᴷ, unmatched, s);
+                    unmatched = append(unmatched, s);
                 }
             }
             if (len(unmatched) != 0) {
@@ -495,15 +495,13 @@ internal static void inferToMultipleTypes(this ж<Checker> Ꮡc, ж<InferenceSta
     }
 }
 
-} partial class checker_package {
-
 internal static ж<Type> getSingleTypeVariableFromIntersectionTypes(ж<InferenceState> n, slice<ж<Type>> types) {
     ж<Type> typeVariable = default;
     foreach (var (_, t) in range(types)) {
         if ((TypeFlags)(t.flags & TypeFlagsIntersection) == 0) {
             return default;
         }
-        var v = core.Find(t.Types(), (ж<Type> tΔ1) => getInferenceInfoForType(ref (n).DerefOrNull(), tΔ1) != nil);
+        var v = core.Find(t.Types(), [GoFunc("getSingleTypeVariableFromIntersectionTypes.func1")] (ж<Type> tΔ1) => getInferenceInfoForType(ref (n).DerefOrNull(), tΔ1) != nil);
         if (v == nil || typeVariable != nil && v != typeVariable) {
             return default;
         }
@@ -512,9 +510,7 @@ internal static ж<Type> getSingleTypeVariableFromIntersectionTypes(ж<Inference
     return typeVariable;
 }
 
-} partial class checkerᴛChecker {
-
-internal static void inferToMultipleTypesWithPriority(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, slice<ж<Type>> targets, TypeFlags targetFlags, InferencePriority newPriority) {
+internal static void inferToMultipleTypesWithPriority⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> source, slice<ж<Type>> targets, TypeFlags targetFlags, InferencePriority newPriority) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     var savePriority = n.priority;
@@ -523,7 +519,7 @@ internal static void inferToMultipleTypesWithPriority(this ж<Checker> Ꮡc, ж<
     n.priority = savePriority;
 }
 
-internal static void inferToConditionalType(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static void inferToConditionalType⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var n = ref Ꮡn.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -535,17 +531,18 @@ internal static void inferToConditionalType(this ж<Checker> Ꮡc, ж<InferenceS
         Ꮡc.inferFromTypes(Ꮡn, getNonDistributedTypeParameter(Ꮡc.getFalseTypeFromConditionalType(Ꮡsource)), Ꮡc.getFalseTypeFromConditionalType(Ꮡtarget));
     } else {
         var targetTypes = slice<ж<Type>>([Ꮡc.getTrueTypeFromConditionalType(Ꮡtarget), Ꮡc.getFalseTypeFromConditionalType(Ꮡtarget)]);
-        Ꮡc.inferToMultipleTypesWithPriority(Ꮡn, Ꮡsource, targetTypes, target.flags, core.IfElse(n.contravariant, InferencePriorityContravariantConditional, (InferencePriority)0));
+        var evalᴛ1 = core.IfElse(n.contravariant, InferencePriorityContravariantConditional, (InferencePriority)0);
+        Ꮡc.inferToMultipleTypesWithPriority(Ꮡn, Ꮡsource, targetTypes, target.flags, evalᴛ1);
     }
 }
 
-internal static void inferToTemplateLiteralType(this ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<TemplateLiteralType> Ꮡtarget) {
+internal static void inferToTemplateLiteralType⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<TemplateLiteralType> Ꮡtarget) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     var matches = Ꮡc.inferTypesFromTemplateLiteralType(source, Ꮡtarget, c.compareTypesAssignable);
     var types = target.types;
-    if (len(matches) != 0 || core.Every(target.texts, (@string s) => s == ""u8)) {
+    if (len(matches) != 0 || core.Every(target.texts, [GoFunc("(*Checker).inferToTemplateLiteralType.func1")] (@string s) => s == ""u8)) {
         foreach (var (i, targetΔ1) in range(types)) {
             ref var sourceΔ1 = ref heap<ж<Type>>(out var ᏑsourceΔ1);
             if (len(matches) != 0) {
@@ -570,7 +567,7 @@ internal static void inferToTemplateLiteralType(this ж<Checker> Ꮡc, ж<Infere
                                     if ((TypeFlags)(allTypeFlags & TypeFlagsBigIntLike) != 0 && !isValidBigIntString(str, true)) {
                                         allTypeFlags &= unchecked((TypeFlags)~(TypeFlags)(TypeFlagsBigIntLike));
                                     }
-                                    ж<Type> choose(ж<Type> left, ж<Type> right) {
+                                    [GoFunc("(*Checker).inferToTemplateLiteralType.func2")] ж<Type> choose(ж<Type> left, ж<Type> right) {
                                         switch (ᐧ) {
                                         case {} when (TypeFlags)(right.flags & allTypeFlags) == 0: {
                                             return left;
@@ -688,7 +685,7 @@ internal static void inferToTemplateLiteralType(this ж<Checker> Ꮡc, ж<Infere
     }
 }
 
-internal static void inferFromGenericMappedTypes(this ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<Type> target) {
+internal static void inferFromGenericMappedTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<Type> target) {
     Ꮡc.inferFromTypes(n, Ꮡc.getConstraintTypeFromMappedType(source), Ꮡc.getConstraintTypeFromMappedType(target));
     Ꮡc.inferFromTypes(n, Ꮡc.getTemplateTypeFromMappedType(source), Ꮡc.getTemplateTypeFromMappedType(target));
     var sourceNameType = Ꮡc.getNameTypeFromMappedType(source);
@@ -698,7 +695,7 @@ internal static void inferFromGenericMappedTypes(this ж<Checker> Ꮡc, ж<Infer
     }
 }
 
-internal static void inferFromObjectTypes(this ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static void inferFromObjectTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -734,7 +731,9 @@ internal static void inferFromObjectTypes(this ж<Checker> Ꮡc, ж<InferenceSta
             nint startLength = 0;
             nint endLength = 0;
             if (isTupleType(Ꮡsource)) {
-                startLength = min(source.TargetTupleType().fixedLength, target.TargetTupleType().fixedLength);
+                var evalᴛ1 = source.TargetTupleType();
+                var evalᴛ2 = target.TargetTupleType();
+                startLength = min(evalᴛ1.fixedLength, evalᴛ2.fixedLength);
                 if ((ElementFlags)(target.TargetTupleType().combinedFlags & ElementFlagsVariable) != 0) {
                     endLength = min(getEndElementCount(ref (source.TargetTupleType()).DerefOrNull(), ElementFlagsFixed), getEndElementCount(ref (target.TargetTupleType()).DerefOrNull(), ElementFlagsFixed));
                 }
@@ -815,7 +814,7 @@ internal static void inferFromObjectTypes(this ж<Checker> Ꮡc, ж<InferenceSta
     Ꮡc.inferFromIndexTypes(n, Ꮡsource, Ꮡtarget);
 }
 
-internal static void inferFromProperties(this ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<Type> target) {
+internal static void inferFromProperties⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<Type> target) {
     var properties = Ꮡc.getPropertiesOfObjectType(target);
     foreach (var (_, targetProp) in range(properties)) {
         var sourceProp = Ꮡc.getPropertyOfType(source, targetProp.Name);
@@ -825,7 +824,7 @@ internal static void inferFromProperties(this ж<Checker> Ꮡc, ж<InferenceStat
     }
 }
 
-internal static void inferFromSignatures(this ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<Type> target, SignatureKind kind) {
+internal static void inferFromSignatures⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> source, ж<Type> target, SignatureKind kind) {
     var sourceSignatures = Ꮡc.getSignaturesOfType(source, kind);
     nint sourceLen = len(sourceSignatures);
     if (sourceLen > 0) {
@@ -838,7 +837,7 @@ internal static void inferFromSignatures(this ж<Checker> Ꮡc, ж<InferenceStat
     }
 }
 
-internal static void inferFromSignature(this ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget) {
+internal static void inferFromSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> Ꮡn, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget) {
     ref var n = ref Ꮡn.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -850,17 +849,17 @@ internal static void inferFromSignature(this ж<Checker> Ꮡc, ж<InferenceState
             kind = target.declaration.Kind;
         }
         n.bivariant = n.bivariant || kind == ast.KindMethodDeclaration || kind == ast.KindMethodSignature || kind == ast.KindConstructor;
-        Ꮡc.applyToParameterTypes(Ꮡsource, Ꮡtarget, (ж<Type> s, ж<Type> t) => {
+        Ꮡc.applyToParameterTypes(Ꮡsource, Ꮡtarget, [GoFunc("(*Checker).inferFromSignature.func1")] (ж<Type> s, ж<Type> t) => {
             Ꮡc.inferFromContravariantTypesIfStrictFunctionTypes(Ꮡn, s, t);
         });
         n.bivariant = saveBivariant;
     }
-    Ꮡc.applyToReturnTypes(Ꮡsource, Ꮡtarget, (ж<Type> s, ж<Type> t) => {
+    Ꮡc.applyToReturnTypes(Ꮡsource, Ꮡtarget, [GoFunc("(*Checker).inferFromSignature.func2")] (ж<Type> s, ж<Type> t) => {
         Ꮡc.inferFromTypes(Ꮡn, s, t);
     });
 }
 
-internal static void applyToParameterTypes(this ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, Action<ж<Type>, ж<Type>> callback) {
+internal static void applyToParameterTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, Action<ж<Type>, ж<Type>> callback) {
     nint sourceCount = Ꮡc.getParameterCount(source);
     nint targetCount = Ꮡc.getParameterCount(target);
     var sourceRestType = Ꮡc.getEffectiveRestType(source);
@@ -888,7 +887,7 @@ internal static void applyToParameterTypes(this ж<Checker> Ꮡc, ж<Signature> 
     }
 }
 
-internal static void applyToReturnTypes(this ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, Action<ж<Type>, ж<Type>> callback) {
+internal static partial void applyToReturnTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, Action<ж<Type>, ж<Type>> callback) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var targetTypePredicate = Ꮡc.getTypePredicateOfSignature(target);
@@ -905,10 +904,9 @@ internal static void applyToReturnTypes(this ж<Checker> Ꮡc, ж<Signature> sou
     }
 }
 
-internal static void inferFromIndexTypes(this ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static void inferFromIndexTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
-    var propTypesᴷ = new stackAppend<ж<Type>>();
 
     var priority = InferencePriorityNone;
     if ((ObjectFlags)((ObjectFlags)(source.objectFlags & target.objectFlags) & ObjectFlagsMapped) != 0) {
@@ -924,7 +922,7 @@ internal static void inferFromIndexTypes(this ж<Checker> Ꮡc, ж<InferenceStat
                     if ((ast.SymbolFlags)(prop.Flags & ast.SymbolFlagsOptional) != 0) {
                         propType = Ꮡc.removeMissingOrUndefinedType(propType);
                     }
-                    propTypes = append(propTypesᴷ, propTypes, propType);
+                    propTypes = append(propTypes, propType);
                 }
             }
             foreach (var (_, info) in range(Ꮡc.getIndexInfosOfType(Ꮡsource))) {
@@ -945,7 +943,7 @@ internal static void inferFromIndexTypes(this ж<Checker> Ꮡc, ж<InferenceStat
     }
 }
 
-internal static bool inferToMappedType(this ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Type> ᏑconstraintType) {
+internal static bool inferToMappedType⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceState> n, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Type> ᏑconstraintType) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -963,7 +961,8 @@ internal static bool inferToMappedType(this ж<Checker> Ꮡc, ж<InferenceState>
         if (inference != nil && !inference.isFixed && !Ꮡc.isFromInferenceBlockedSource(Ꮡsource)) {
             var inferredType = Ꮡc.inferTypeForHomomorphicMappedType(Ꮡsource, Ꮡtarget, ᏑconstraintType);
             if (inferredType != nil) {
-                Ꮡc.inferWithPriority(n, inferredType, inference.typeParameter, core.IfElse((ObjectFlags)(source.objectFlags & ObjectFlagsNonInferrableType) != 0, InferencePriorityPartialHomomorphicMappedType, InferencePriorityHomomorphicMappedType));
+                var evalᴛ1 = core.IfElse((ObjectFlags)(source.objectFlags & ObjectFlagsNonInferrableType) != 0, InferencePriorityPartialHomomorphicMappedType, InferencePriorityHomomorphicMappedType);
+                Ꮡc.inferWithPriority(n, inferredType, inference.typeParameter, evalᴛ1);
             }
         }
         return true;
@@ -975,7 +974,7 @@ internal static bool inferToMappedType(this ж<Checker> Ꮡc, ж<InferenceState>
             return true;
         }
         var propTypes = core.Map<ж<ast.Symbol>, ж<Type>>(Ꮡc.getPropertiesOfType(Ꮡsource), Ꮡc.getTypeOfSymbol);
-        var indexTypes = core.Map(Ꮡc.getIndexInfosOfType(Ꮡsource), ж<Type> (ж<IndexInfo> info) => {
+        var indexTypes = core.Map(Ꮡc.getIndexInfosOfType(Ꮡsource), [GoFunc("(*Checker).inferToMappedType.func1")] ж<Type> (ж<IndexInfo> info) => {
             if (info != Ꮡc.Value.enumNumberIndexInfo) {
                 return info.valueType;
             }
@@ -987,7 +986,7 @@ internal static bool inferToMappedType(this ж<Checker> Ꮡc, ж<InferenceState>
     return false;
 }
 
-internal static ж<Type> inferTypeForHomomorphicMappedType(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Type> Ꮡconstraint) {
+internal static ж<Type> inferTypeForHomomorphicMappedType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Type> Ꮡconstraint) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -1002,7 +1001,7 @@ internal static ж<Type> inferTypeForHomomorphicMappedType(this ж<Checker> Ꮡc
     return t;
 }
 
-internal static ж<Type> createReverseMappedType(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> target, ж<Type> constraint) {
+internal static ж<Type> createReverseMappedType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> target, ж<Type> constraint) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
 
@@ -1017,13 +1016,13 @@ internal static ж<Type> createReverseMappedType(this ж<Checker> Ꮡc, ж<Type>
         return Ꮡc.createArrayTypeEx(elementType, c.isReadonlyArrayType(Ꮡsource));
     }
     if (isTupleType(Ꮡsource)) {
-        var elementTypes = core.Map(Ꮡc.getElementTypes(Ꮡsource), ж<Type> (ж<Type> t) => Ꮡc.inferReverseMappedType(t, target, constraint));
-        if (!core.Every(elementTypes, (ж<Type> t) => t != nil)) {
+        var elementTypes = core.Map(Ꮡc.getElementTypes(Ꮡsource), [GoFunc("(*Checker).createReverseMappedType.func1")] ж<Type> (ж<Type> t) => Ꮡc.inferReverseMappedType(t, target, constraint));
+        if (!core.Every(elementTypes, [GoFunc("(*Checker).createReverseMappedType.func2")] (ж<Type> t) => t != nil)) {
             return default;
         }
         var elementInfos = source.TargetTupleType().elementInfos;
         if ((MappedTypeModifiers)(getMappedTypeModifiers(target) & MappedTypeModifiersIncludeOptional) != 0) {
-            elementInfos = core.SameMap(elementInfos, TupleElementInfo (TupleElementInfo info) => {
+            elementInfos = core.SameMap(elementInfos, [GoFunc("(*Checker).createReverseMappedType.func3")] TupleElementInfo (TupleElementInfo info) => {
                 if ((ElementFlags)(info.flags & ElementFlagsOptional) != 0) {
                     return new TupleElementInfo(flags: ElementFlagsRequired, labeledDeclaration: info.labeledDeclaration);
                 }
@@ -1039,13 +1038,13 @@ internal static ж<Type> createReverseMappedType(this ж<Checker> Ꮡc, ж<Type>
     return reversed;
 }
 
-internal static bool isPartiallyInferableType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static bool isPartiallyInferableType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
-    return (ObjectFlags)(t.objectFlags & ObjectFlagsNonInferrableType) == 0 || isObjectLiteralType(ref (Ꮡt).DerefOrNull()) && core.Some(Ꮡc.getPropertiesOfType(Ꮡt), (ж<ast.Symbol> prop) => Ꮡc.isPartiallyInferableType(Ꮡc.getTypeOfSymbol(prop))) || isTupleType(Ꮡt) && core.Some<ж<Type>>(Ꮡc.getElementTypes(Ꮡt), Ꮡc.isPartiallyInferableType);
+    return (ObjectFlags)(t.objectFlags & ObjectFlagsNonInferrableType) == 0 || isObjectLiteralType(ref (Ꮡt).DerefOrNull()) && core.Some(Ꮡc.getPropertiesOfType(Ꮡt), [GoFunc("(*Checker).isPartiallyInferableType.func1")] (ж<ast.Symbol> prop) => Ꮡc.isPartiallyInferableType(Ꮡc.getTypeOfSymbol(prop))) || isTupleType(Ꮡt) && core.Some<ж<Type>>(Ꮡc.getElementTypes(Ꮡt), Ꮡc.isPartiallyInferableType);
 }
 
-internal static ж<Type> inferReverseMappedType(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Type> Ꮡconstraint) {
+internal static ж<Type> inferReverseMappedType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Type> Ꮡconstraint) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -1075,19 +1074,21 @@ internal static ж<Type> inferReverseMappedType(this ж<Checker> Ꮡc, ж<Type> 
     return t;
 }
 
-internal static ж<Type> inferReverseMappedTypeWorker(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget, ж<Type> Ꮡconstraint) {
+internal static ж<Type> inferReverseMappedTypeWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget, ж<Type> Ꮡconstraint) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
     ref var constraint = ref Ꮡconstraint.DerefOrNull();
 
-    var typeParameter = Ꮡc.getIndexedAccessType(constraint.AsIndexType().target, Ꮡc.getTypeParameterFromMappedType(Ꮡtarget));
+    var evalᴛ1 = constraint.AsIndexType();
+    var evalᴛ2 = Ꮡc.getTypeParameterFromMappedType(Ꮡtarget);
+    var typeParameter = Ꮡc.getIndexedAccessType(evalᴛ1.target, evalᴛ2);
     var templateType = Ꮡc.getTemplateTypeFromMappedType(Ꮡtarget);
     var inference = newInferenceInfo(typeParameter);
     Ꮡc.inferTypes([inference], source, templateType, InferencePriorityNone, false);
     return Ꮡc.getWidenedType(core.OrElse(Ꮡc.getTypeFromInference(inference), c.unknownType));
 }
 
-internal static void resolveReverseMappedTypeMembers(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static void resolveReverseMappedTypeMembers⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -1098,7 +1099,9 @@ internal static void resolveReverseMappedTypeMembers(this ж<Checker> Ꮡc, ж<T
     var optionalMask = core.IfElse((MappedTypeModifiers)(modifiers & MappedTypeModifiersIncludeOptional) != 0, (ast.SymbolFlags)0, ast.SymbolFlagsOptional);
     slice<ж<IndexInfo>> indexInfos = default;
     if (indexInfo != nil) {
-        indexInfos = slice<ж<IndexInfo>>([c.newIndexInfo(c.stringType, core.OrElse(Ꮡc.inferReverseMappedType(indexInfo.valueType, r.mappedType, r.constraintType), c.unknownType), readonlyMask && indexInfo.isReadonly, nil, default)]);
+        var evalᴛ1 = Ꮡc.inferReverseMappedType(indexInfo.valueType, r.mappedType, r.constraintType);
+        var evalᴛ2 = core.OrElse(evalᴛ1, c.unknownType);
+        indexInfos = slice<ж<IndexInfo>>([c.newIndexInfo(c.stringType, evalᴛ2, readonlyMask && indexInfo.isReadonly, nil, default)]);
     }
     var members = new ast.SymbolTable(0);
     var limitedConstraint = Ꮡc.getLimitedConstraint(Ꮡt);
@@ -1130,7 +1133,7 @@ internal static void resolveReverseMappedTypeMembers(this ж<Checker> Ꮡc, ж<T
     Ꮡc.setStructuredTypeMembers(Ꮡt, members, default, default, indexInfos);
 }
 
-internal static ж<Type> getTypeOfReverseMappedSymbol(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
+internal static ж<Type> getTypeOfReverseMappedSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var links = c.valueSymbolLinks.Get(symbol);
@@ -1141,7 +1144,7 @@ internal static ж<Type> getTypeOfReverseMappedSymbol(this ж<Checker> Ꮡc, ж<
     return links.resolvedType;
 }
 
-internal static ж<Type> getLimitedConstraint(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static ж<Type> getLimitedConstraint⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -1158,27 +1161,29 @@ internal static ж<Type> getLimitedConstraint(this ж<Checker> Ꮡc, ж<Type> �
     }
     var constraintType = t.AsReverseMappedType().constraintType;
     var constraintTypeʗ1 = constraintType;
-    var limitedConstraint = Ꮡc.getIntersectionType(core.Filter(origin.Types(), (ж<Type> tΔ1) => tΔ1 != constraintTypeʗ1));
+    var limitedConstraint = Ꮡc.getIntersectionType(core.Filter(origin.Types(), [GoFunc("(*Checker).getLimitedConstraint.func1")] (ж<Type> tΔ1) => tΔ1 != constraintTypeʗ1));
     if (limitedConstraint != c.neverType) {
         return limitedConstraint;
     }
     return default;
 }
 
-internal static ж<Type> replaceIndexedAccess(this ж<Checker> Ꮡc, ж<Type> instantiable, ж<Type> Ꮡt, ж<Type> replacement) {
+internal static partial ж<Type> replaceIndexedAccess⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> instantiable, ж<Type> Ꮡt, ж<Type> replacement) {
     ref var t = ref Ꮡt.DerefOrNull();
 
-    return Ꮡc.instantiateType(instantiable, newTypeMapper(slice<ж<Type>>([t.AsIndexedAccessType().indexType, t.AsIndexedAccessType().objectType]), slice<ж<Type>>([Ꮡc.getNumberLiteralType(0D), Ꮡc.createTupleType([replacement])])));
+    var evalᴛ1 = t.AsIndexedAccessType();
+    var evalᴛ2 = t.AsIndexedAccessType();
+    var evalᴛ3 = Ꮡc.getNumberLiteralType(0D);
+    var evalᴛ4 = Ꮡc.createTupleType([replacement]);
+    return Ꮡc.instantiateType(instantiable, newTypeMapper(slice<ж<Type>>([evalᴛ1.indexType, evalᴛ2.objectType]), slice<ж<Type>>([evalᴛ3, evalᴛ4])));
 }
 
-internal static bool typesDefinitelyUnrelated(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static bool typesDefinitelyUnrelated⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     if (isTupleType(source) && isTupleType(target)) {
         return tupleTypesDefinitelyUnrelated(source, target);
     }
     return Ꮡc.getUnmatchedProperty(source, target, false, true) != nil && Ꮡc.getUnmatchedProperty(target, source, false, false) != nil;
 }
-
-} partial class checker_package {
 
 internal static bool tupleTypesDefinitelyUnrelated(ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
@@ -1189,9 +1194,7 @@ internal static bool tupleTypesDefinitelyUnrelated(ж<Type> Ꮡsource, ж<Type> 
     return (ElementFlags)(t.combinedFlags & ElementFlagsVariadic) == 0 && t.minLength > s.minLength || (ElementFlags)(t.combinedFlags & ElementFlagsVariable) == 0 && ((ElementFlags)(s.combinedFlags & ElementFlagsVariable) != 0 || t.fixedLength < s.fixedLength);
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isTupleTypeStructureMatching(this ref Checker c, ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
+internal static bool isTupleTypeStructureMatching⁔(/*this*/ ref Checker c, ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     ref var t1 = ref Ꮡt1.DerefOrNull();
     ref var t2 = ref Ꮡt2.DerefOrNull();
 
@@ -1206,7 +1209,7 @@ internal static bool isTupleTypeStructureMatching(this ref Checker c, ж<Type> �
     return true;
 }
 
-internal static bool isTypeOrBaseIdenticalTo(this ж<Checker> Ꮡc, ж<Type> Ꮡs, ж<Type> Ꮡt) {
+internal static bool isTypeOrBaseIdenticalTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡs, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var s = ref Ꮡs.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
@@ -1217,14 +1220,14 @@ internal static bool isTypeOrBaseIdenticalTo(this ж<Checker> Ꮡc, ж<Type> Ꮡ
     return Ꮡc.isTypeIdenticalTo(Ꮡs, Ꮡt) || (TypeFlags)(t.flags & TypeFlagsString) != 0 && (TypeFlags)(s.flags & TypeFlagsStringLiteral) != 0 || (TypeFlags)(t.flags & TypeFlagsNumber) != 0 && (TypeFlags)(s.flags & TypeFlagsNumberLiteral) != 0;
 }
 
-internal static bool isTypeCloselyMatchedBy(this ref Checker c, ж<Type> Ꮡs, ж<Type> Ꮡt) {
+internal static bool isTypeCloselyMatchedBy⁔(/*this*/ ref Checker c, ж<Type> Ꮡs, ж<Type> Ꮡt) {
     ref var s = ref Ꮡs.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
     return (TypeFlags)(s.flags & TypeFlagsObject) != 0 && (TypeFlags)(t.flags & TypeFlagsObject) != 0 && s.symbol != nil && s.symbol == t.symbol || s.alias != nil && t.alias != nil && len(s.alias.typeArguments) != 0 && s.alias.symbol == t.alias.symbol;
 }
 
-internal static ж<Type> createEmptyObjectTypeFromStringLiteral(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static ж<Type> createEmptyObjectTypeFromStringLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -1249,7 +1252,7 @@ internal static ж<Type> createEmptyObjectTypeFromStringLiteral(this ж<Checker>
     return Ꮡc.newAnonymousType(nil, members, default, default, indexInfos);
 }
 
-internal static ж<InferenceContext> newInferenceContext(this ж<Checker> Ꮡc, slice<ж<Type>> typeParameters, ж<Signature> signature, InferenceFlags flags, Func<ж<Type>, ж<Type>, bool, Ternary> compareTypes) {
+internal static ж<InferenceContext> newInferenceContext⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> typeParameters, ж<Signature> signature, InferenceFlags flags, TypeComparer compareTypes) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (compareTypes == nil) {
@@ -1258,7 +1261,7 @@ internal static ж<InferenceContext> newInferenceContext(this ж<Checker> Ꮡc, 
     return Ꮡc.newInferenceContextWorker(core.Map<ж<Type>, ж<InferenceInfo>>(typeParameters, newInferenceInfo), signature, flags, compareTypes);
 }
 
-internal static ж<InferenceContext> cloneInferenceContext(this ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn, InferenceFlags extraFlags) {
+internal static ж<InferenceContext> cloneInferenceContext⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn, InferenceFlags extraFlags) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     if (Ꮡn == nil) {
@@ -1267,7 +1270,7 @@ internal static ж<InferenceContext> cloneInferenceContext(this ж<Checker> Ꮡc
     return Ꮡc.newInferenceContextWorker(core.Map<ж<InferenceInfo>, ж<InferenceInfo>>(n.inferences, cloneInferenceInfo), n.signature, (InferenceFlags)(n.flags | extraFlags), n.compareTypes);
 }
 
-internal static ж<InferenceContext> cloneInferredPartOfContext(this ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn) {
+internal static ж<InferenceContext> cloneInferredPartOfContext⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     var inferences = core.Filter<ж<InferenceInfo>>(n.inferences, hasInferenceCandidates);
@@ -1277,7 +1280,7 @@ internal static ж<InferenceContext> cloneInferredPartOfContext(this ж<Checker>
     return Ꮡc.newInferenceContextWorker(core.Map<ж<InferenceInfo>, ж<InferenceInfo>>(inferences, cloneInferenceInfo), n.signature, n.flags, n.compareTypes);
 }
 
-internal static ж<InferenceContext> newInferenceContextWorker(this ж<Checker> Ꮡc, slice<ж<InferenceInfo>> inferences, ж<Signature> signature, InferenceFlags flags, Func<ж<Type>, ж<Type>, bool, Ternary> compareTypes) {
+internal static ж<InferenceContext> newInferenceContextWorker⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<InferenceInfo>> inferences, ж<Signature> signature, InferenceFlags flags, TypeComparer compareTypes) {
     var n = Ꮡ(new InferenceContext(
         inferences: inferences,
         signature: signature,
@@ -1289,13 +1292,13 @@ internal static ж<InferenceContext> newInferenceContextWorker(this ж<Checker> 
     return n;
 }
 
-internal static void addIntraExpressionInferenceSite(this ref Checker c, ж<InferenceContext> Ꮡn, ж<ast.Node> node, ж<Type> t) {
+internal static void addIntraExpressionInferenceSite⁔(/*this*/ ref Checker c, ж<InferenceContext> Ꮡn, ж<ast.Node> node, ж<Type> t) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n.intraExpressionInferenceSites = append(n.intraExpressionInferenceSites, new IntraExpressionInferenceSite(node: node, t: t));
 }
 
-internal static void inferFromIntraExpressionSites(this ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn) {
+internal static void inferFromIntraExpressionSites⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     foreach (var (_, site) in range(n.intraExpressionInferenceSites)) {
@@ -1312,7 +1315,7 @@ internal static void inferFromIntraExpressionSites(this ж<Checker> Ꮡc, ж<Inf
     n.intraExpressionInferenceSites = default;
 }
 
-internal static ж<Type> getInferredType(this ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn, nint index) {
+internal static ж<Type> getInferredType⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn, nint index) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var n = ref Ꮡn.DerefOrNull();
 
@@ -1337,9 +1340,9 @@ internal static ж<Type> getInferredType(this ж<Checker> Ꮡc, ж<InferenceCont
 
                 var inferenceʗ1 = inference;
                 var inferredCovariantTypeʗ2 = inferredCovariantType;
-                var preferCovariantType = inferredCovariantType != nil && (inferredContravariantType == nil || (TypeFlags)(inferredCovariantType.flags & ((TypeFlags)(TypeFlagsNever | TypeFlagsAny))) == 0 && core.Some(inference.contraCandidates, (ж<Type> t) => Ꮡc.isTypeAssignableTo(inferredCovariantTypeʗ1, t)) && core.Every(n.inferences, (ж<InferenceInfo> other) => {
+                var preferCovariantType = inferredCovariantType != nil && (inferredContravariantType == nil || (TypeFlags)(inferredCovariantType.flags & ((TypeFlags)(TypeFlagsNever | TypeFlagsAny))) == 0 && core.Some(inference.contraCandidates, [GoFunc("(*Checker).getInferredType.func1")] (ж<Type> t) => Ꮡc.isTypeAssignableTo(inferredCovariantTypeʗ1, t)) && core.Every(n.inferences, [GoFunc("(*Checker).getInferredType.func2")] (ж<InferenceInfo> other) => {
                     var inferredCovariantTypeʗ3 = inferredCovariantTypeʗ2;
-                    return other != inferenceʗ1 && Ꮡc.getConstraintOfTypeParameter(other.typeParameter) != inferenceʗ1.typeParameter || core.Every(other.candidates, (ж<Type> t) => Ꮡc.isTypeAssignableTo(t, inferredCovariantTypeʗ3));
+                    return other != inferenceʗ1 && Ꮡc.getConstraintOfTypeParameter(other.typeParameter) != inferenceʗ1.typeParameter || core.Every(other.candidates, [GoFunc("(*Checker).getInferredType.func2.1")] (ж<Type> t) => Ꮡc.isTypeAssignableTo(t, inferredCovariantTypeʗ3));
                 }));
                 if (preferCovariantType) {
                     inferredType = inferredCovariantType;
@@ -1372,7 +1375,7 @@ internal static ж<Type> getInferredType(this ж<Checker> Ꮡc, ж<InferenceCont
                     ж<Type> filteredByConstraint = default;
                     if (inference.priority == InferencePriorityReturnType) {
                         var constraintWithThisʗ1 = constraintWithThis;
-                        filteredByConstraint = Ꮡc.mapType(inferredType, (ж<Type> t) => core.IfElse(Ꮡn.Value.compareTypes(t, constraintWithThisʗ1, false) != TernaryFalse, t, Ꮡc.Value.neverType));
+                        filteredByConstraint = Ꮡc.mapType(inferredType, [GoFunc("(*Checker).getInferredType.func3")] (ж<Type> t) => core.IfElse(Ꮡn.Value.compareTypes(t, constraintWithThisʗ1, false) != TernaryFalse, t, Ꮡc.Value.neverType));
                     }
                     inferredType = core.IfElse(filteredByConstraint != nil && (TypeFlags)(filteredByConstraint.flags & TypeFlagsNever) == 0, filteredByConstraint, (ж<Type>)(nil));
                 }
@@ -1387,7 +1390,7 @@ internal static ж<Type> getInferredType(this ж<Checker> Ꮡc, ж<InferenceCont
     return inference.inferredType;
 }
 
-internal static slice<ж<Type>> getInferredTypes(this ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn) {
+internal static slice<ж<Type>> getInferredTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     var result = new slice<ж<Type>>(len(n.inferences));
@@ -1397,7 +1400,7 @@ internal static slice<ж<Type>> getInferredTypes(this ж<Checker> Ꮡc, ж<Infer
     return result;
 }
 
-internal static ж<TypeMapper> getMapperFromContext(this ref Checker c, ж<InferenceContext> Ꮡn) {
+internal static ж<TypeMapper> getMapperFromContext⁔(/*this*/ ref Checker c, ж<InferenceContext> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     if (Ꮡn == nil) {
@@ -1406,7 +1409,7 @@ internal static ж<TypeMapper> getMapperFromContext(this ref Checker c, ж<Infer
     return n.mapper;
 }
 
-internal static ж<TypeMapper> createOuterReturnMapper(this ж<Checker> Ꮡc, ж<InferenceContext> Ꮡcontext) {
+internal static ж<TypeMapper> createOuterReturnMapper⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceContext> Ꮡcontext) {
     ref var context = ref Ꮡcontext.DerefOrNull();
 
     if (context.outerReturnMapper == nil) {
@@ -1419,7 +1422,7 @@ internal static ж<TypeMapper> createOuterReturnMapper(this ж<Checker> Ꮡc, ж
     return context.outerReturnMapper;
 }
 
-internal static ж<Type> getCovariantInference(this ж<Checker> Ꮡc, ж<InferenceInfo> Ꮡinference, ж<Signature> signature) {
+internal static ж<Type> getCovariantInference⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceInfo> Ꮡinference, ж<Signature> signature) {
     ref var inference = ref Ꮡinference.DerefOrNull();
 
     var candidates = Ꮡc.unionObjectAndArrayLiteralCandidates(inference.candidates);
@@ -1449,7 +1452,7 @@ internal static ж<Type> getCovariantInference(this ж<Checker> Ꮡc, ж<Inferen
     return Ꮡc.getWidenedType(unwidenedType);
 }
 
-internal static ж<Type> getContravariantInference(this ж<Checker> Ꮡc, ж<InferenceInfo> Ꮡinference) {
+internal static ж<Type> getContravariantInference⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceInfo> Ꮡinference) {
     ref var inference = ref Ꮡinference.DerefOrNull();
 
     if ((InferencePriority)(inference.priority & InferencePriorityPriorityImpliesCombination) != 0) {
@@ -1458,19 +1461,19 @@ internal static ж<Type> getContravariantInference(this ж<Checker> Ꮡc, ж<Inf
     return Ꮡc.getCommonSubtype(inference.contraCandidates);
 }
 
-internal static slice<ж<Type>> unionObjectAndArrayLiteralCandidates(this ж<Checker> Ꮡc, slice<ж<Type>> candidates) {
+internal static slice<ж<Type>> unionObjectAndArrayLiteralCandidates⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> candidates) {
     if (len(candidates) > 1) {
         var objectLiterals = core.Filter<ж<Type>>(candidates, isObjectOrArrayLiteralType);
         if (len(objectLiterals) != 0) {
             var literalsType = Ꮡc.getUnionTypeEx(objectLiterals, UnionReductionSubtype, nil, nil);
-            var nonLiteralTypes = core.Filter(candidates, (ж<Type> t) => !isObjectOrArrayLiteralType(t));
+            var nonLiteralTypes = core.Filter(candidates, [GoFunc("(*Checker).unionObjectAndArrayLiteralCandidates.func1")] (ж<Type> t) => !isObjectOrArrayLiteralType(t));
             return core.Concatenate(nonLiteralTypes, slice<ж<Type>>([literalsType]));
         }
     }
     return candidates;
 }
 
-internal static bool hasPrimitiveConstraint(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static bool hasPrimitiveConstraint⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var constraint = Ꮡc.getConstraintOfTypeParameter(t);
@@ -1483,13 +1486,13 @@ internal static bool hasPrimitiveConstraint(this ж<Checker> Ꮡc, ж<Type> t) {
     return false;
 }
 
-internal static bool isTypeParameterAtTopLevel(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> tp, nint depth) {
+internal static bool isTypeParameterAtTopLevel⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> tp, nint depth) {
     ref var t = ref Ꮡt.DerefOrNull();
 
-    return Ꮡt == tp || (TypeFlags)(t.flags & TypeFlagsUnionOrIntersection) != 0 && core.Some(t.Types(), (ж<Type> tΔ1) => Ꮡc.isTypeParameterAtTopLevel(tΔ1, tp, depth)) || depth < 3 && (TypeFlags)(t.flags & TypeFlagsConditional) != 0 && (Ꮡc.isTypeParameterAtTopLevel(Ꮡc.getTrueTypeFromConditionalType(Ꮡt), tp, depth + 1) || Ꮡc.isTypeParameterAtTopLevel(Ꮡc.getFalseTypeFromConditionalType(Ꮡt), tp, depth + 1));
+    return Ꮡt == tp || (TypeFlags)(t.flags & TypeFlagsUnionOrIntersection) != 0 && core.Some(t.Types(), [GoFunc("(*Checker).isTypeParameterAtTopLevel.func1")] (ж<Type> tΔ1) => Ꮡc.isTypeParameterAtTopLevel(tΔ1, tp, depth)) || depth < 3 && (TypeFlags)(t.flags & TypeFlagsConditional) != 0 && (Ꮡc.isTypeParameterAtTopLevel(Ꮡc.getTrueTypeFromConditionalType(Ꮡt), tp, depth + 1) || Ꮡc.isTypeParameterAtTopLevel(Ꮡc.getFalseTypeFromConditionalType(Ꮡt), tp, depth + 1));
 }
 
-internal static bool isTypeParameterAtTopLevelInReturnType(this ж<Checker> Ꮡc, ж<Signature> signature, ж<Type> typeParameter) {
+internal static bool isTypeParameterAtTopLevelInReturnType⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> signature, ж<Type> typeParameter) {
     var typePredicate = Ꮡc.getTypePredicateOfSignature(signature);
     if (typePredicate != nil) {
         return typePredicate.t != nil && Ꮡc.isTypeParameterAtTopLevel(typePredicate.t, typeParameter, 0);
@@ -1497,7 +1500,7 @@ internal static bool isTypeParameterAtTopLevelInReturnType(this ж<Checker> Ꮡc
     return Ꮡc.isTypeParameterAtTopLevel(Ꮡc.getReturnTypeOfSignature(signature), typeParameter, 0);
 }
 
-internal static ж<Type> getTypeFromInference(this ж<Checker> Ꮡc, ж<InferenceInfo> Ꮡinference) {
+internal static ж<Type> getTypeFromInference⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceInfo> Ꮡinference) {
     ref var inference = ref Ꮡinference.DerefOrNull();
 
     switch (ᐧ) {
@@ -1510,8 +1513,6 @@ internal static ж<Type> getTypeFromInference(this ж<Checker> Ꮡc, ж<Inferenc
 
     return default;
 }
-
-} partial class checker_package {
 
 internal static ж<InferenceInfo> getInferenceInfoForType(ref InferenceState n, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
@@ -1527,9 +1528,7 @@ internal static ж<InferenceInfo> getInferenceInfoForType(ref InferenceState n, 
     return default;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> getCommonSupertype(this ж<Checker> Ꮡc, slice<ж<Type>> types) {
+internal static ж<Type> getCommonSupertype⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (len(types) == 1) {
@@ -1537,7 +1536,7 @@ internal static ж<Type> getCommonSupertype(this ж<Checker> Ꮡc, slice<ж<Type
     }
     var primaryTypes = types;
     if (c.strictNullChecks) {
-        primaryTypes = core.SameMap(types, ж<Type> (ж<Type> t) => Ꮡc.filterType(t, (ж<Type> u) => (TypeFlags)(u.flags & TypeFlagsNullable) == 0));
+        primaryTypes = core.SameMap(types, [GoFunc("(*Checker).getCommonSupertype.func1")] ж<Type> (ж<Type> t) => Ꮡc.filterType(t, [GoFunc("(*Checker).getCommonSupertype.func1.1")] (ж<Type> u) => (TypeFlags)(u.flags & TypeFlagsNullable) == 0));
     }
     ж<Type> supertype = default;
     if (Ꮡc.literalTypesWithSameBaseType(primaryTypes)) {
@@ -1551,16 +1550,16 @@ internal static ж<Type> getCommonSupertype(this ж<Checker> Ꮡc, slice<ж<Type
     return Ꮡc.getNullableType(supertype, (TypeFlags)(c.getCombinedTypeFlags(types) & TypeFlagsNullable));
 }
 
-internal static ж<Type> getSingleCommonSupertype(this ж<Checker> Ꮡc, slice<ж<Type>> types) {
-    var candidate = Ꮡc.findLeftmostType(types, ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checkerᴛChecker.isTypeStrictSubtypeOf)));
+internal static ж<Type> getSingleCommonSupertype⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types) {
+    var candidate = Ꮡc.findLeftmostType(types, ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checker_package.isTypeStrictSubtypeOf⁔)));
     var candidateʗ1 = candidate;
-    if (core.Every(types, (ж<Type> t) => t == candidateʗ1 || Ꮡc.isTypeStrictSubtypeOf(t, candidateʗ1))) {
+    if (core.Every(types, [GoFunc("(*Checker).getSingleCommonSupertype.func1")] (ж<Type> t) => t == candidateʗ1 || Ꮡc.isTypeStrictSubtypeOf(t, candidateʗ1))) {
         return candidate;
     }
-    return Ꮡc.findLeftmostType(types, ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checkerᴛChecker.isTypeSubtypeOf)));
+    return Ꮡc.findLeftmostType(types, ((Func<ж<Checker>, ж<Type>, ж<Type>, bool>)(checker_package.isTypeSubtypeOf⁔)));
 }
 
-internal static ж<Type> findLeftmostType(this ж<Checker> Ꮡc, slice<ж<Type>> types, Func<ж<Checker>, ж<Type>, ж<Type>, bool> f) {
+internal static ж<Type> findLeftmostType⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types, Func<ж<Checker>, ж<Type>, ж<Type>, bool> f) {
     ж<Type> candidate = default;
     foreach (var (_, t) in range(types)) {
         if (candidate == nil || f(Ꮡc, candidate, t)) {
@@ -1570,7 +1569,7 @@ internal static ж<Type> findLeftmostType(this ж<Checker> Ꮡc, slice<ж<Type>>
     return candidate;
 }
 
-internal static ж<Type> getCommonSubtype(this ж<Checker> Ꮡc, slice<ж<Type>> types) {
+internal static ж<Type> getCommonSubtype⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types) {
     ж<Type> subtype = default;
     foreach (var (_, t) in range(types)) {
         if (subtype == nil || Ꮡc.isTypeSubtypeOf(t, subtype)) {
@@ -1580,7 +1579,7 @@ internal static ж<Type> getCommonSubtype(this ж<Checker> Ꮡc, slice<ж<Type>>
     return subtype;
 }
 
-internal static TypeFlags getCombinedTypeFlags(this ref Checker c, slice<ж<Type>> types) {
+internal static TypeFlags getCombinedTypeFlags⁔(/*this*/ ref Checker c, slice<ж<Type>> types) {
     var flags = TypeFlagsNone;
     foreach (var (_, t) in range(types)) {
         if ((TypeFlags)(t.flags & TypeFlagsUnion) != 0) {
@@ -1592,7 +1591,7 @@ internal static TypeFlags getCombinedTypeFlags(this ref Checker c, slice<ж<Type
     return flags;
 }
 
-internal static bool literalTypesWithSameBaseType(this ж<Checker> Ꮡc, slice<ж<Type>> types) {
+internal static bool literalTypesWithSameBaseType⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types) {
     ж<Type> commonBaseType = default;
     foreach (var (_, t) in range(types)) {
         if ((TypeFlags)(t.flags & TypeFlagsNever) == 0) {
@@ -1608,17 +1607,15 @@ internal static bool literalTypesWithSameBaseType(this ж<Checker> Ꮡc, slice<�
     return true;
 }
 
-internal static bool isFromInferenceBlockedSource(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static bool isFromInferenceBlockedSource⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     return t.symbol != nil && core.Some<ж<ast.Node>>(t.symbol.Declarations, Ꮡc.isSkipDirectInferenceNode);
 }
 
-internal static bool isSkipDirectInferenceNode(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static bool isSkipDirectInferenceNode⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     return Ꮡc.ᏑskipDirectInferenceNodes.Has(node);
 }
-
-} partial class checker_package {
 
 internal static ж<InferenceInfo> newInferenceInfo(ж<Type> typeParameter) {
     return Ꮡ(new InferenceInfo(typeParameter: typeParameter, priority: InferencePriorityMaxValue, topLevel: true, impliedArity: -1));
@@ -1627,10 +1624,12 @@ internal static ж<InferenceInfo> newInferenceInfo(ж<Type> typeParameter) {
 internal static ж<InferenceInfo> cloneInferenceInfo(ж<InferenceInfo> Ꮡinfo) {
     ref var info = ref Ꮡinfo.DerefOrNull();
 
+    var evalᴛ1 = slices.Clone<slice<ж<Type>>, ж<Type>>(info.candidates);
+    var evalᴛ2 = slices.Clone<slice<ж<Type>>, ж<Type>>(info.contraCandidates);
     return Ꮡ(new InferenceInfo(
         typeParameter: info.typeParameter,
-        candidates: slices.Clone<slice<ж<Type>>, ж<Type>>(info.candidates),
-        contraCandidates: slices.Clone<slice<ж<Type>>, ж<Type>>(info.contraCandidates),
+        candidates: evalᴛ1,
+        contraCandidates: evalᴛ2,
         inferredType: info.inferredType,
         priority: info.priority,
         topLevel: info.topLevel,
@@ -1679,9 +1678,7 @@ internal static bool hasOverlappingInferences(slice<ж<InferenceInfo>> a, slice<
     return false;
 }
 
-} partial class checkerᴛChecker {
-
-internal static void mergeInferences(this ref Checker c, slice<ж<InferenceInfo>> target, slice<ж<InferenceInfo>> source) {
+internal static void mergeInferences⁔(/*this*/ ref Checker c, slice<ж<InferenceInfo>> target, slice<ж<InferenceInfo>> source) {
     foreach (var i in range(len(target))) {
         if (!hasInferenceCandidates(target[i]) && hasInferenceCandidates(source[i])) {
             target[i] = source[i];
@@ -1689,4 +1686,4 @@ internal static void mergeInferences(this ref Checker c, slice<ж<InferenceInfo>
     }
 }
 
-} // end checkerᴛChecker
+} // end checker_package

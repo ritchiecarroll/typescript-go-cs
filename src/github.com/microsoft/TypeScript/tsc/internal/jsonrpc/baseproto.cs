@@ -6,7 +6,6 @@ using errors = errors_package;
 using fmt = fmt_package;
 using io = io_package;
 using strconv = strconv_package;
-using static jsonrpc_package;
 
 partial class jsonrpc_package {
 
@@ -24,9 +23,7 @@ public static ж<Reader> NewReader(io.Reader r) {
     ));
 }
 
-} partial class jsonrpcᴛReader {
-
-public static (slice<byte>, error) Read(this ref Reader r) {
+internal static (slice<byte>, error) Read⁔(/*this*/ ref Reader r) {
     int64 contentLength = default;
 
     for (;;) {
@@ -72,8 +69,6 @@ public static (slice<byte>, error) Read(this ref Reader r) {
     return (data, default);
 }
 
-} partial class jsonrpc_package {
-
 partial struct Writer {
     internal ж<bufio.Writer> w;
 }
@@ -84,9 +79,7 @@ public static ж<Writer> NewWriter(io.Writer w) {
     ));
 }
 
-} partial class jsonrpcᴛWriter {
-
-public static error Write(this ref Writer w, slice<byte> data) {
+internal static error Write⁔(/*this*/ ref Writer w, slice<byte> data) {
     {
         var (_, err) = fmt.Fprintf(new bufio_WriterжWriter(w.w), "Content-Length: %d\r\n\r\n"u8, len(data)); if (err != nil) {
             return err;
@@ -100,4 +93,4 @@ public static error Write(this ref Writer w, slice<byte> data) {
     return w.w.Flush();
 }
 
-} // end jsonrpcᴛWriter
+} // end jsonrpc_package

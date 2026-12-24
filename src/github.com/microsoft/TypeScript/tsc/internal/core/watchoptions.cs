@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using time = time_package;
-using static core_package;
 
 partial class core_package {
 
@@ -41,9 +40,7 @@ public static PollingKind PollingKindPriorityInterval => 2;
 public static PollingKind PollingKindDynamicPriority => 3;
 public static PollingKind PollingKindFixedChunkSize => 4;
 
-} partial class coreᴛWatchOptions {
-
-public static time.Duration WatchInterval(this ж<WatchOptions> Ꮡw) {
+internal static time.Duration WatchInterval⁔(/*this*/ ж<WatchOptions> Ꮡw) {
     ref var w = ref Ꮡw.DerefOrNull();
 
     var watchInterval = 2000 * time.Millisecond;
@@ -53,4 +50,4 @@ public static time.Duration WatchInterval(this ж<WatchOptions> Ꮡw) {
     return watchInterval;
 }
 
-} // end coreᴛWatchOptions
+} // end core_package

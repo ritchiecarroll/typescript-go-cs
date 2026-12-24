@@ -6,7 +6,6 @@ using jsonrpc = go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
-using static ipc_package;
 
 partial class ipc_package {
 
@@ -24,9 +23,7 @@ public static ж<JSONRPCProtocol> NewJSONRPCProtocol(io.ReadWriter rw) {
     ));
 }
 
-} partial class ipcᴛJSONRPCProtocol {
-
-public static (ж<Message>, error) ReadMessage(this ref JSONRPCProtocol p) {
+internal static (ж<Message>, error) ReadMessage⁔(/*this*/ ref JSONRPCProtocol p) {
     var (data, err) = p.reader.Read();
     if (err != nil) {
         return (default, err);
@@ -40,7 +37,7 @@ public static (ж<Message>, error) ReadMessage(this ref JSONRPCProtocol p) {
     return (Ꮡmsg, default);
 }
 
-public static error WriteRequest(this ref JSONRPCProtocol p, ж<jsonrpc.ID> id, @string method, any @params) {
+internal static error WriteRequest⁔(/*this*/ ref JSONRPCProtocol p, ж<jsonrpc.ID> id, @string method, any @params) {
     var msg = new jsonrpc.RequestMessage(
         ID: id,
         Method: method,
@@ -53,7 +50,7 @@ public static error WriteRequest(this ref JSONRPCProtocol p, ж<jsonrpc.ID> id, 
     return p.writer.Write(data);
 }
 
-public static error WriteNotification(this ref JSONRPCProtocol p, @string method, any @params) {
+internal static error WriteNotification⁔(/*this*/ ref JSONRPCProtocol p, @string method, any @params) {
     var msg = new jsonrpc.RequestMessage(
         Method: method,
         Params: @params
@@ -65,7 +62,7 @@ public static error WriteNotification(this ref JSONRPCProtocol p, @string method
     return p.writer.Write(data);
 }
 
-public static error WriteResponse(this ref JSONRPCProtocol p, ж<jsonrpc.ID> id, any result) {
+internal static error WriteResponse⁔(/*this*/ ref JSONRPCProtocol p, ж<jsonrpc.ID> id, any result) {
     if (result == nil) {
         result = (jsontext.Value)slice<byte>((@string)"null"u8);
     }
@@ -80,7 +77,7 @@ public static error WriteResponse(this ref JSONRPCProtocol p, ж<jsonrpc.ID> id,
     return p.writer.Write(data);
 }
 
-public static error WriteError(this ref JSONRPCProtocol p, ж<jsonrpc.ID> id, ж<jsonrpc.ResponseError> respErr) {
+internal static error WriteError⁔(/*this*/ ref JSONRPCProtocol p, ж<jsonrpc.ID> id, ж<jsonrpc.ResponseError> respErr) {
     var msg = new jsonrpc.ResponseMessage(
         ID: id,
         Error: respErr
@@ -92,4 +89,4 @@ public static error WriteError(this ref JSONRPCProtocol p, ж<jsonrpc.ID> id, ж
     return p.writer.Write(data);
 }
 
-} // end ipcᴛJSONRPCProtocol
+} // end ipc_package

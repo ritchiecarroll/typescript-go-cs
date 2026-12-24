@@ -43,6 +43,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.tracing_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(Tracing))]
@@ -57,11 +62,14 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.tracing_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tracing/tracing.go", "tracing.cs", "AF7SAQAkXoIACxiWloKCgoKCgpiClJTOgoKClMaCgtiCroKCgpSClIKUqtKCpoKagqaCgoKCogACIKKCtoKCgoKkgoKCgoKUooKCgpSCgoKivIKkgoKygoKCgpSCgoKUgoKCoraigoKmgqaCgoKUlIKCgqaiggAQIoKCpoKmgoKCysaCgpSmgoKUxoKCgoKClJTK0oKUgtyC3NjYgoK4gpaEgoKCloKUgqiagoKClIKmABEY0oKCoqSmgoKUgqaElJSClIKmgriUADFmgoKUzoKSgoKUqIKogoKCqIKogIK4gIK4gIK4gqiClIKogoKUgpSClJSClLqClIKogpSAgqSCqIKUgpSCqIKUgqiCqIKClIKogqbGgoKUgoKCpqaigpSCgqaCgpQ=", "269-269:1;276-276:2;285-295:3;302-302:4;306-322:5;467-469:1", "", "133=CombinePaths/1/1/3,Now/1/1/10;583=Id/1/1/1,FormatFlags/1/1/2;745=FileName/1/1/1,ToPath/1/1/1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tracing/tracing.go", "tracing.cs", "AFzSAQAkXoIACxiWloKCgoKCgpiSlJSugoKClKaCgriCroKCgpSClJKUqqKCpoKagqaCgoKCggABIKKCtoKCgoKkgoKCgoKUgoKCgpSCgoKCrIKkgoKSgoKCgpSCgoKUgoKCgqaigoKmgqaCgoKUlIKCgqaiggAOIoKCpoKmgoKCyqaCgpSmgoKUpoKCgoKClJSqooKUktyC3KiogoK4gpaEgoKClpKUgqiagoKClIKmAAoYooKCgpSmgoKUgqaElJSClIKmgriUAC5mgoKUzoKSgoKUqIKogoKCqIKogIK4gIK4gIK4gqiClIKogoKUgpSClJSClLqClIKogpSAgqSCqIKUgpSCqIKUgqiCqIKClIKogqamgoKUgoKCpqaigpSCgqaCgpQ=", "269-269:1;276-276:2;285-295:3;302-302:4;306-322:5;467-469:1", "", "131=CombinePaths/1/1/3,Now/1/1/10;530=Id/1/1/1,FormatFlags/1/1/2;690=FileName/1/1/1,ToPath/1/1/1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.tracing_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("tracing", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/tracing")]
 public static partial class tracing_package
 {
@@ -82,7 +90,7 @@ public static partial class tracing_package
     public partial struct Location {}
     public partial struct Phase {}
     public partial struct TraceRecord {}
-    public partial struct Tracing {}
+    [GoBoxViews] public partial struct Tracing {}
     public partial struct TypeDescriptor {}
     // </TypeAccessibility>
 
@@ -122,3 +130,30 @@ public static partial class tracing_package
 [GoMethodHost(typeof(tracing_package.traceThreadKey)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tracingᴛtraceThreadKey;
 [GoMethodHost(typeof(tracing_package.typeTracer)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tracingᴛtypeTracer;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class tracingᴛTracing {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static float64 timestamp(this ref Tracing tr) => tracing_package.timestamp⁔(ref tr);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void writeEvent(this ж<Tracing> Ꮡtr, traceEvent @event) => tracing_package.writeEvent⁔(Ꮡtr, @event);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void maybeFlushLocked(this ref Tracing tr) => tracing_package.maybeFlushLocked⁔(ref tr);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static void Instant(this ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args) => tracing_package.Instant⁔(Ꮡtr, phase, name, args);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static Action Push(this ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args, bool separateBeginAndEnd) => tracing_package.Push⁔(Ꮡtr, phase, name, args, separateBeginAndEnd);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static nint threadIDLocked(this ж<Tracing> Ꮡtr, map<@string, any> args) => tracing_package.threadIDLocked⁔(Ꮡtr, args);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void writeThreadNameEventLocked(this ж<Tracing> Ꮡtr, nint tid, @string name) => tracing_package.writeThreadNameEventLocked⁔(Ꮡtr, tid, name);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static Tracer NewTypeTracer(this ж<Tracing> Ꮡtr, nint checkerIndex) => tracing_package.NewTypeTracer⁔(Ꮡtr, checkerIndex);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static error StopTracing(this ж<Tracing> Ꮡtr) => tracing_package.StopTracing⁔(Ꮡtr);
+}
+partial class tracingᴛtraceThreadKey {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static nint defaultThreadID(this traceThreadKey key) => tracing_package.defaultThreadID⁔(key);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static @string displayName(this traceThreadKey key) => tracing_package.displayName⁔(key);
+}
+partial class tracingᴛtypeTracer {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void RecordType(this ж<typeTracer> Ꮡt, TracedType typ) => tracing_package.RecordType⁔(Ꮡt, typ);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static error DumpTypes(this ж<typeTracer> Ꮡt) => tracing_package.DumpTypes⁔(Ꮡt);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static TypeDescriptor buildTypeDescriptor(this ref typeTracer t, TracedType typ, map<any, nint> recursionIdentityMap) => tracing_package.buildTypeDescriptor⁔(ref t, typ, recursionIdentityMap);
+}
+// </MethodForwarders>

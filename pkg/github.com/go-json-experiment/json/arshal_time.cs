@@ -22,12 +22,13 @@ using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
 using go.math;
-using static json_package;
 
 partial class json_package {
 
-internal static reflect.Type timeDurationType = reflect.TypeFor<time.Duration>();
-internal static reflect.Type timeTimeType = reflect.TypeFor<time.Time>();
+internal static reflect.Type timeDurationType;
+internal static void initᴛtimeDurationType() { timeDurationType = reflect.TypeFor<time.Duration>(); }
+internal static reflect.Type timeTimeType;
+internal static void initᴛtimeTimeType() { timeTimeType = reflect.TypeFor<time.Time>(); }
 
 internal static ж<arshaler> makeTimeArshaler(ж<arshaler> Ꮡfncs, reflect.Type t) {
     ref var fncs = ref Ꮡfncs.DerefOrNull();
@@ -37,7 +38,7 @@ internal static ж<arshaler> makeTimeArshaler(ж<arshaler> Ꮡfncs, reflect.Type
         fncs.nonDefault = true;
         var marshalNano = fncs.marshal;
         var marshalNanoʗ1 = marshalNano;
-        fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+        fncs.marshal = [GoFunc("makeTimeArshaler.func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
             var xe = export.Encoder(enc);
             ref var m = ref heap(new durationArshaler(), out var Ꮡm);
             if (mo.Flags.Has(jsonflags.FormatTag)) {
@@ -71,7 +72,7 @@ internal static ж<arshaler> makeTimeArshaler(ж<arshaler> Ꮡfncs, reflect.Type
         };
         var unmarshalNano = fncs.unmarshal;
         var unmarshalNanoʗ1 = unmarshalNano;
-        fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+        fncs.unmarshal = [GoFunc("makeTimeArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
             var xd = export.Decoder(dec);
             durationArshaler u = default;
             if (uo.Flags.Has(jsonflags.FormatTag)) {
@@ -134,7 +135,7 @@ internal static ж<arshaler> makeTimeArshaler(ж<arshaler> Ꮡfncs, reflect.Type
     }
     case var ᴛ when AreEqual(ᴛ, timeTimeType): {
         fncs.nonDefault = true;
-        fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+        fncs.marshal = [GoFunc("makeTimeArshaler.func3")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
             var xe = export.Encoder(enc);
             ref var m = ref heap(new timeArshaler(), out var Ꮡm);
             if (mo.Flags.Has(jsonflags.FormatTag)) {
@@ -151,7 +152,9 @@ internal static ж<arshaler> makeTimeArshaler(ж<arshaler> Ꮡfncs, reflect.Type
             {
                 var errΔ1 = xe.AppendRaw(k, !m.hasCustomFormat(), Ꮡm.appendMarshal); if (errΔ1 != nil) {
                     if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                        return @internal.NewMarshalerError(va.Value.Addr().Interface(), errΔ1, "MarshalJSON");
+                        var evalᴛ1 = va.Value.Addr();
+                        var evalᴛ2 = evalᴛ1.Interface();
+                        return @internal.NewMarshalerError(evalᴛ2, errΔ1, "MarshalJSON");
                     }
                     if (!isSyntacticError(errΔ1) && !export.IsIOError(errΔ1)) {
                         errΔ1 = newMarshalErrorBefore(enc, t, errΔ1);
@@ -161,7 +164,7 @@ internal static ж<arshaler> makeTimeArshaler(ж<arshaler> Ꮡfncs, reflect.Type
             }
             return default;
         };
-        fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+        fncs.unmarshal = [GoFunc("makeTimeArshaler.func4")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
             error err = default;
             var xd = export.Decoder(dec);
             timeArshaler u = default;
@@ -232,9 +235,7 @@ partial struct durationArshaler {
     internal uint64 @base;
 }
 
-} partial class jsonᴛdurationArshaler {
-
-internal static bool /*ok*/ initFormat(this ref durationArshaler a, @string format) {
+internal static bool /*ok*/ initFormat⁔(/*this*/ ref durationArshaler a, @string format) {
     switch (ᐧ) {
     case {} when format == "units"u8: {
         a.@base = 0;
@@ -267,11 +268,11 @@ internal static bool /*ok*/ initFormat(this ref durationArshaler a, @string form
     return true;
 }
 
-internal static bool isNumeric(this ref durationArshaler a) {
+internal static bool isNumeric⁔(/*this*/ ref durationArshaler a) {
     return a.@base != 0 && a.@base != 8601;
 }
 
-internal static (slice<byte>, error) appendMarshal(this ref durationArshaler a, slice<byte> b) {
+internal static (slice<byte>, error) appendMarshal⁔(/*this*/ ref durationArshaler a, slice<byte> b) {
     switch (a.@base) {
     case 0: {
         return (append(b, a.td.String().ꓸꓸꓸ), default);
@@ -285,7 +286,7 @@ internal static (slice<byte>, error) appendMarshal(this ref durationArshaler a, 
 
 }
 
-internal static error /*err*/ unmarshal(this ref durationArshaler a, slice<byte> b) {
+internal static error /*err*/ unmarshal⁔(/*this*/ ref durationArshaler a, slice<byte> b) {
     error err = default;
 
     switch (a.@base) {
@@ -305,8 +306,6 @@ internal static error /*err*/ unmarshal(this ref durationArshaler a, slice<byte>
     return err;
 }
 
-} partial class json_package {
-
 partial struct timeArshaler {
     internal time.Time tt;
     internal uint64 @base;
@@ -314,9 +313,7 @@ partial struct timeArshaler {
     internal bool looseRFC3339;
 }
 
-} partial class jsonᴛtimeArshaler {
-
-internal static bool initFormat(this ref timeArshaler a, @string format) {
+internal static bool initFormat⁔(/*this*/ ref timeArshaler a, @string format) {
     if (len(format) == 0) {
         return false;
     }
@@ -427,15 +424,15 @@ internal static bool initFormat(this ref timeArshaler a, @string format) {
     return true;
 }
 
-internal static bool isNumeric(this ref timeArshaler a) {
+internal static bool isNumeric⁔(/*this*/ ref timeArshaler a) {
     return (nint)a.@base > 0;
 }
 
-internal static bool hasCustomFormat(this ref timeArshaler a) {
+internal static bool hasCustomFormat⁔(/*this*/ ref timeArshaler a) {
     return a.@base == math.MaxUint;
 }
 
-internal static (slice<byte>, error) appendMarshal(this ref timeArshaler a, slice<byte> b) {
+internal static (slice<byte>, error) appendMarshal⁔(/*this*/ ref timeArshaler a, slice<byte> b) {
     switch (a.@base) {
     case 0: {
         @string format = cmp.Or(a.format, time.RFC3339Nano);
@@ -465,7 +462,7 @@ internal static (slice<byte>, error) appendMarshal(this ref timeArshaler a, slic
 
 }
 
-internal static error /*err*/ unmarshal(this ref timeArshaler a, slice<byte> b) {
+internal static error /*err*/ unmarshal⁔(/*this*/ ref timeArshaler a, slice<byte> b) {
     error err = default;
 
     switch (a.@base) {
@@ -473,7 +470,7 @@ internal static error /*err*/ unmarshal(this ref timeArshaler a, slice<byte> b) 
         var errΔ2 = a.tt.UnmarshalText(b); if (errΔ2 != nil) {
             return errΔ2;
         }
-        error newParseError(@string layout, @string value, @string layoutElem, @string valueElem, @string message) => new time.ParseErrorжerror(Ꮡ(new time.ParseError(Layout: layout, Value: value, LayoutElem: layoutElem, ValueElem: valueElem, Message: message)));
+        [GoFunc("(*timeArshaler).unmarshal.func1")] error newParseError(@string layout, @string value, @string layoutElem, @string valueElem, @string message) => new time.ParseErrorжerror(Ꮡ(new time.ParseError(Layout: layout, Value: value, LayoutElem: layoutElem, ValueElem: valueElem, Message: message)));
         switch (ᐧ) {
         case {} when a.looseRFC3339: {
             return default;
@@ -508,8 +505,6 @@ internal static error /*err*/ unmarshal(this ref timeArshaler a, slice<byte> b) 
     }}
 
 }
-
-} partial class json_package {
 
 internal static slice<byte> appendDurationBase10(slice<byte> b, time.Duration d, uint64 pow10) {
     (b, var n) = mayAppendDurationSign(b, d);
@@ -565,15 +560,10 @@ internal static UntypedFloat daysPerYear => 365.2425;
 internal static error errInaccurateDateUnits = errors.New("inaccurate year, month, week, or day units");
 
 internal static (time.Duration, error) parseDurationISO8601(slice<byte> b) {
-    bool invalid = default;
-    bool overflow = default;
-    bool inaccurate = default;
-    bool sawFrac = default;
-    uint64 sumNanos = default;
-    uint64 n = default;
-    uint64 co = default;
+    bool invalid = default, overflow = default, inaccurate = default, sawFrac = default;
+    uint64 sumNanos = default, n = default, co = default;
 
-    (slice<byte> prefix, slice<byte> suffix, bool ok) cutBytes(slice<byte> bΔ1, byte c0, byte c1) {
+    [GoFunc("parseDurationISO8601.func1")] (slice<byte> prefix, slice<byte> suffix, bool ok) cutBytes(slice<byte> bΔ1, byte c0, byte c1) {
         foreach (var (i, c) in range(bΔ1)) {
             if (c == c0 || c == c1) {
                 return (bΔ1.slice(0, i), bΔ1.slice(i + 1), true);
@@ -583,7 +573,7 @@ internal static (time.Duration, error) parseDurationISO8601(slice<byte> b) {
     }
 
     var cutBytesʗ1 = cutBytes;
-    slice<byte> mayParseUnit(slice<byte> bΔ2, byte desHi, byte desLo, time.Duration unit) {
+    [GoFunc("parseDurationISO8601.func2")] slice<byte> mayParseUnit(slice<byte> bΔ2, byte desHi, byte desLo, time.Duration unit) {
         var (number, suffixΔ2, ok) = cutBytesʗ1(bΔ2, desHi, desLo);
         if (!ok || sawFrac) {
             return bΔ2;
@@ -696,8 +686,7 @@ internal static (time.Time, error) parseTimeUnix(slice<byte> b, uint64 pow10) {
     var (wholeBytes, fracBytes) = bytesCutByte(suffix, (byte)'.', true);
     var (whole, okWhole) = jsonwire.ParseUint(wholeBytes);
     var (frac, okFrac) = parseFracBase10(fracBytes, 1000000000 / pow10);
-    int64 sec = default;
-    int64 nsec = default;
+    int64 sec = default, nsec = default;
     switch (ᐧ) {
     case {} when pow10 is 1: {
         sec = (int64)whole;

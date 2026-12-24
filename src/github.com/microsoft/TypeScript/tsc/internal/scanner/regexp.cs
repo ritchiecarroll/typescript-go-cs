@@ -14,8 +14,7 @@ using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_p
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.unicode;
 using iter = iter_package;
-using ꓸꓸꓸany = Span<any>;
-using static scanner_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class scanner_package {
 
@@ -50,15 +49,13 @@ internal static regularExpressionFlags regularExpressionFlagsModifiers => /* reg
     [regularExpressionFlagsUnicodeSets] = core.ScriptTargetES2024
 }; }
 
-} partial class scannerᴛScanner {
-
-internal static void checkRegularExpressionFlagAvailability(this ref Scanner s, regularExpressionFlags flag, nint pos, nint size) {
+internal static void checkRegularExpressionFlagAvailability⁔(/*this*/ ref Scanner s, regularExpressionFlags flag, nint pos, nint size) {
     var (availableFrom, ok) = regExpFlagToFirstAvailableLanguageVersion[flag, ꟷ]; if (ok && s.languageVersion() < availableFrom) {
-        s.errorAt(diagnostics.This_regular_expression_flag_is_only_available_when_targeting_0_or_later, pos, size, strings.ToLower(availableFrom.String()));
+        var evalᴛ1 = availableFrom.String();
+        var evalᴛ2 = strings.ToLower(evalᴛ1);
+        s.errorAt(diagnostics.This_regular_expression_flag_is_only_available_when_targeting_0_or_later, pos, size, evalᴛ2);
     }
 }
-
-} partial class scanner_package {
 
 partial struct classSetExpressionType /*num:nint*/;
 
@@ -97,39 +94,36 @@ partial struct regExpParser {
     internal rune pendingLowSurrogate;
 }
 
-} partial class scannerᴛregExpParser {
-
-internal static nint pos(this ref regExpParser p) {
+internal static nint pos⁔(/*this*/ ref regExpParser p) {
     return p.scanner.pos;
 }
 
-internal static void setPos(this ref regExpParser p, nint v) {
+internal static void setPos⁔(/*this*/ ref regExpParser p, nint v) {
     p.scanner.pos = v;
 }
 
-internal static void incPos(this ref regExpParser p, nint n) {
+internal static void incPos⁔(/*this*/ ref regExpParser p, nint n) {
     p.scanner.pos += n;
 }
 
-internal static rune @char(this ref regExpParser p) {
+internal static rune char⁔(/*this*/ ref regExpParser p) {
     return p.scanner.@char();
 }
 
-internal static rune charAt(this ref regExpParser p, nint pos) {
-    return p.scanner.charAt(pos - p.pos());
+internal static rune charAt⁔(/*this*/ ref regExpParser p, nint pos) {
+    var evalᴛ1 = p.pos();
+    return p.scanner.charAt(pos - evalᴛ1);
 }
 
-internal static void error(this ref regExpParser p, ж<diagnostics.Message> msg, nint pos, nint length, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static partial void error⁔(/*this*/ ref regExpParser p, ж<diagnostics.Message> msg, nint pos, nint length, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     p.scanner.errorAt(msg, pos, length, args.ꓸꓸꓸ);
 }
 
-internal static @string text(this ref regExpParser p) {
+internal static @string text⁔(/*this*/ ref regExpParser p) {
     return p.scanner.text;
 }
-
-} partial class scanner_package {
 
 internal static nint compareDecimalStrings(@string a, @string b) {
     a = strings.TrimLeft(a, "0");
@@ -149,9 +143,7 @@ internal static nint compareDecimalStrings(@string a, @string b) {
     return strings.Compare(a, b);
 }
 
-} partial class scannerᴛregExpParser {
-
-internal static void scanDisjunction(this ref regExpParser p, bool isInGroup) {
+internal static void scanDisjunction⁔(/*this*/ ref regExpParser p, bool isInGroup) {
     ref var disjunctionNames = ref heap(new collections.Set<@string>(), out var ᏑdisjunctionNames);
     for (;;) {
         p.namedCapturingGroups = append(p.namedCapturingGroups, new map<@string, bool>());
@@ -174,7 +166,7 @@ internal static void scanDisjunction(this ref regExpParser p, bool isInGroup) {
     }
 }
 
-internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
+internal static void scanAlternative⁔(/*this*/ ref regExpParser p, bool isInGroup) {
     var isPreviousTermQuantifiable = false;
     while (p.pos() < p.end) {
         nint start = p.pos();
@@ -222,7 +214,8 @@ internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
                         p.scanGroupName(false);
                         p.scanExpectedChar('>');
                         if (p.scanner.languageVersion() < core.ScriptTargetES2018) {
-                            p.error(diagnostics.Named_capturing_groups_are_only_available_when_targeting_ES2018_or_later, groupNameStart, p.pos() - groupNameStart);
+                            var evalᴛ1 = p.pos();
+                            p.error(diagnostics.Named_capturing_groups_are_only_available_when_targeting_ES2018_or_later, groupNameStart, evalᴛ1 - groupNameStart);
                         }
                         p.numberOfCapturingGroups++;
                         isPreviousTermQuantifiable = true;
@@ -238,11 +231,15 @@ internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
                         p.incPos(1);
                         p.scanPatternModifiers(setFlags);
                         if (p.pos() == flagsStart + 1) {
-                            p.error(diagnostics.Subpattern_flags_must_be_present_when_there_is_a_minus_sign, flagsStart, p.pos() - flagsStart);
+                            var evalᴛ2 = p.pos();
+                            p.error(diagnostics.Subpattern_flags_must_be_present_when_there_is_a_minus_sign, flagsStart, evalᴛ2 - flagsStart);
                         }
                     }
                     if (p.pos() != flagsStart && p.scanner.languageVersion() < core.ScriptTargetES2025) {
-                        p.error(diagnostics.Regular_expression_pattern_modifiers_are_only_available_when_targeting_0_or_later, flagsStart, p.pos() - flagsStart, strings.ToLower(core.ScriptTargetES2025.String()));
+                        var evalᴛ3 = p.pos();
+                        var evalᴛ4 = core.ScriptTargetES2025.String();
+                        var evalᴛ5 = strings.ToLower(evalᴛ4);
+                        p.error(diagnostics.Regular_expression_pattern_modifiers_are_only_available_when_targeting_0_or_later, flagsStart, evalᴛ3 - flagsStart, evalᴛ5);
                     }
                     p.scanExpectedChar(':');
                     isPreviousTermQuantifiable = true;
@@ -279,7 +276,8 @@ internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
                     }
                 } else if (maxStr != ""u8) {
                     if (compareDecimalStrings(minStr, maxStr) > 0 && (p.anyUnicodeModeOrNonAnnexB || p.@char() == '}')) {
-                        p.error(diagnostics.Numbers_out_of_order_in_quantifier, digitsStart, p.pos() - digitsStart);
+                        var evalᴛ6 = p.pos();
+                        p.error(diagnostics.Numbers_out_of_order_in_quantifier, digitsStart, evalᴛ6 - digitsStart);
                     }
                 }
             } else if (minStr == ""u8) {
@@ -291,7 +289,8 @@ internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
             }
             if (p.@char() != '}') {
                 if (p.anyUnicodeModeOrNonAnnexB) {
-                    p.error(diagnostics.X_0_expected, p.pos(), 0, (@string)"}");
+                    var evalᴛ7 = p.pos();
+                    p.error(diagnostics.X_0_expected, evalᴛ7, 0, (@string)"}");
                     p.incPos(-1);
                 } else {
                     isPreviousTermQuantifiable = true;
@@ -306,7 +305,8 @@ internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
                 p.incPos(1);
             }
             if (!isPreviousTermQuantifiable) {
-                p.error(diagnostics.There_is_nothing_available_for_repetition, start, p.pos() - start);
+                var evalᴛ8 = p.pos();
+                p.error(diagnostics.There_is_nothing_available_for_repetition, start, evalᴛ8 - start);
             }
             isPreviousTermQuantifiable = false;
         }
@@ -333,7 +333,8 @@ internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
         }
         if (fallthrough || !matchᴛ1 && (ch is ']' or '}')) { matchᴛ1 = true;
             if (p.anyUnicodeModeOrNonAnnexB || ch == ')') {
-                p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, p.pos(), 1, (@string)ch);
+                var evalᴛ9 = p.pos();
+                p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, evalᴛ9, 1, (@string)ch);
             }
             p.incPos(1);
             isPreviousTermQuantifiable = true;
@@ -349,7 +350,7 @@ internal static void scanAlternative(this ref regExpParser p, bool isInGroup) {
     }
 }
 
-internal static regularExpressionFlags scanPatternModifiers(this ref regExpParser p, regularExpressionFlags currFlags) {
+internal static regularExpressionFlags scanPatternModifiers⁔(/*this*/ ref regExpParser p, regularExpressionFlags currFlags) {
     while (p.pos() < p.end) {
         var (ch, size) = utf8.DecodeRuneInString(p.text().slice(p.pos()));
         if (ch == utf8.RuneError || !IsIdentifierPart(ch)) {
@@ -357,11 +358,14 @@ internal static regularExpressionFlags scanPatternModifiers(this ref regExpParse
         }
         var (flag, ok) = charCodeToRegExpFlag[ch, ꟷ];
         if (!ok) {
-            p.error(diagnostics.Unknown_regular_expression_flag, p.pos(), size);
+            var evalᴛ1 = p.pos();
+            p.error(diagnostics.Unknown_regular_expression_flag, evalᴛ1, size);
         } else if ((regularExpressionFlags)(currFlags & flag) != 0) {
-            p.error(diagnostics.Duplicate_regular_expression_flag, p.pos(), size);
+            var evalᴛ2 = p.pos();
+            p.error(diagnostics.Duplicate_regular_expression_flag, evalᴛ2, size);
         } else if ((regularExpressionFlags)(flag & regularExpressionFlagsModifiers) == 0) {
-            p.error(diagnostics.This_regular_expression_flag_cannot_be_toggled_within_a_subpattern, p.pos(), size);
+            var evalᴛ3 = p.pos();
+            p.error(diagnostics.This_regular_expression_flag_cannot_be_toggled_within_a_subpattern, evalᴛ3, size);
         } else {
             currFlags |= (regularExpressionFlags)(flag);
         }
@@ -370,7 +374,7 @@ internal static regularExpressionFlags scanPatternModifiers(this ref regExpParse
     return currFlags;
 }
 
-internal static void scanAtomEscape(this ref regExpParser p) {
+internal static void scanAtomEscape⁔(/*this*/ ref regExpParser p) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '\\');
     var exprᴛ1 = p.@char();
     var matchᴛ1 = false;
@@ -381,13 +385,15 @@ internal static void scanAtomEscape(this ref regExpParser p) {
             p.scanGroupName(true);
             p.scanExpectedChar('>');
         } else if (p.anyUnicodeModeOrNonAnnexB || p.namedCaptureGroups) {
-            p.error(diagnostics.X_k_must_be_followed_by_a_capturing_group_name_enclosed_in_angle_brackets, p.pos() - 2, 2);
+            var evalᴛ1 = p.pos();
+            p.error(diagnostics.X_k_must_be_followed_by_a_capturing_group_name_enclosed_in_angle_brackets, evalᴛ1 - 2, 2);
         }
     }
     else if (exprᴛ1 is 'q') { matchᴛ1 = true;
         if (p.unicodeSetsMode) {
             p.incPos(1);
-            p.error(diagnostics.X_q_is_only_available_inside_character_class, p.pos() - 2, 2);
+            var evalᴛ2 = p.pos();
+            p.error(diagnostics.X_q_is_only_available_inside_character_class, evalᴛ2 - 2, 2);
             return;
         }
         fallthrough = true;
@@ -400,7 +406,7 @@ internal static void scanAtomEscape(this ref regExpParser p) {
 
 }
 
-internal static bool scanDecimalEscape(this ref regExpParser p) {
+internal static bool scanDecimalEscape⁔(/*this*/ ref regExpParser p) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '\\');
     var ch = p.@char();
     if (ch >= '1' && ch <= '9') {
@@ -410,18 +416,20 @@ internal static bool scanDecimalEscape(this ref regExpParser p) {
         if (err != nil) {
             val = math.MaxInt;
         }
-        p.decimalEscapes = append(p.decimalEscapes, new decimalEscapeValue(pos: start, end: p.pos(), value: val));
+        var evalᴛ1 = p.pos();
+        p.decimalEscapes = append(p.decimalEscapes, new decimalEscapeValue(pos: start, end: evalᴛ1, value: val));
         return true;
     }
     return false;
 }
 
-internal static @string scanCharacterEscape(this ref regExpParser p, bool atomEscape) {
+internal static @string scanCharacterEscape⁔(/*this*/ ref regExpParser p, bool atomEscape) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '\\');
     var ch = p.@char();
     switch (ch) {
     case var ᴛ when ᴛ == -1: {
-        p.error(diagnostics.Undetermined_character_escape, p.pos() - 1, 1);
+        var evalᴛ1 = p.pos();
+        p.error(diagnostics.Undetermined_character_escape, evalᴛ1 - 1, 1);
         return "\\";
     }
     case 'c': {
@@ -432,7 +440,8 @@ internal static @string scanCharacterEscape(this ref regExpParser p, bool atomEs
             return (@string)(ch & 0x1f);
         }
         if (p.anyUnicodeModeOrNonAnnexB) {
-            p.error(diagnostics.X_c_must_be_followed_by_an_ASCII_letter, p.pos() - 2, 2);
+            var evalᴛ2 = p.pos();
+            p.error(diagnostics.X_c_must_be_followed_by_an_ASCII_letter, evalᴛ2 - 2, 2);
         } else if (atomEscape) {
             p.incPos(-1);
             return "\\";
@@ -460,18 +469,25 @@ internal static @string scanCharacterEscape(this ref regExpParser p, bool atomEs
 
 }
 
-internal static void scanGroupName(this ref regExpParser p, bool isReference) {
+internal static void scanGroupName⁔(/*this*/ ref regExpParser p, bool isReference) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '<');
-    p.scanner.tokenStart = p.pos();
+    var evalᴛ1 = p.pos();
+    p.scanner.tokenStart = evalᴛ1;
     if (!p.scanner.scanIdentifier(0, identifierVariantRegExpGroupName)) {
-        p.error(diagnostics.Expected_a_capturing_group_name, p.pos(), 0);
+        var evalᴛ2 = p.pos();
+        p.error(diagnostics.Expected_a_capturing_group_name, evalᴛ2, 0);
     } else if (isReference) {
-        p.groupNameReferences = append(p.groupNameReferences, new groupNameReference(pos: p.scanner.tokenStart, end: p.pos(), name: p.scanner.tokenValue));
+        var evalᴛ3 = p.pos();
+        p.groupNameReferences = append(p.groupNameReferences, new groupNameReference(pos: p.scanner.tokenStart, end: evalᴛ3, name: p.scanner.tokenValue));
     } else if (p.namedCapturingGroupsContains(p.scanner.tokenValue)) {
-        p.error(diagnostics.Named_capturing_groups_with_the_same_name_must_be_mutually_exclusive_to_each_other, p.scanner.tokenStart, p.pos() - p.scanner.tokenStart);
+        var evalᴛ4 = p.pos();
+        p.error(diagnostics.Named_capturing_groups_with_the_same_name_must_be_mutually_exclusive_to_each_other, p.scanner.tokenStart, evalᴛ4 - p.scanner.tokenStart);
     } else {
         if (p.groupSpecifiers[p.scanner.tokenValue] && p.scanner.languageVersion() >= core.ScriptTargetES2018 && p.scanner.languageVersion() < core.ScriptTargetES2025) {
-            p.error(diagnostics.Duplicate_named_capturing_groups_are_only_available_when_targeting_0_or_later, p.scanner.tokenStart, p.pos() - p.scanner.tokenStart, strings.ToLower(core.ScriptTargetES2025.String()));
+            var evalᴛ5 = p.pos();
+            var evalᴛ6 = core.ScriptTargetES2025.String();
+            var evalᴛ7 = strings.ToLower(evalᴛ6);
+            p.error(diagnostics.Duplicate_named_capturing_groups_are_only_available_when_targeting_0_or_later, p.scanner.tokenStart, evalᴛ5 - p.scanner.tokenStart, evalᴛ7);
         }
         if (len(p.namedCapturingGroups) > 0) {
             p.namedCapturingGroups[len(p.namedCapturingGroups) - 1].Set(p.scanner.tokenValue, true);
@@ -480,7 +496,7 @@ internal static void scanGroupName(this ref regExpParser p, bool isReference) {
     }
 }
 
-internal static bool namedCapturingGroupsContains(this ref regExpParser p, @string name) {
+internal static bool namedCapturingGroupsContains⁔(/*this*/ ref regExpParser p, @string name) {
     foreach (var (_, group) in range(p.namedCapturingGroups)) {
         if (group[name]) {
             return true;
@@ -489,11 +505,11 @@ internal static bool namedCapturingGroupsContains(this ref regExpParser p, @stri
     return false;
 }
 
-internal static bool isClassContentExit(this ref regExpParser p, rune ch) {
+internal static bool isClassContentExit⁔(/*this*/ ref regExpParser p, rune ch) {
     return ch == ']' || p.pos() >= p.end;
 }
 
-internal static void scanClassRanges(this ref regExpParser p) {
+internal static void scanClassRanges⁔(/*this*/ ref regExpParser p) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '[');
     p.pendingLowSurrogate = 0;
     if (p.@char() == '^') {
@@ -513,12 +529,14 @@ internal static void scanClassRanges(this ref regExpParser p) {
                 return;
             }
             if (minCharacter == ""u8 && p.anyUnicodeModeOrNonAnnexB) {
-                p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, minStart, p.pos() - 1 - minStart);
+                var evalᴛ1 = p.pos();
+                p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, minStart, evalᴛ1 - 1 - minStart);
             }
             nint maxStart = p.pos();
             @string maxCharacter = p.scanClassAtom();
             if (maxCharacter == ""u8 && p.anyUnicodeModeOrNonAnnexB) {
-                p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, maxStart, p.pos() - maxStart);
+                var evalᴛ2 = p.pos();
+                p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, maxStart, evalᴛ2 - maxStart);
                 continue;
             }
             if (minCharacter == ""u8) {
@@ -527,13 +545,14 @@ internal static void scanClassRanges(this ref regExpParser p) {
             var (minCharacterValue, minSize) = stringutil.DecodeJSStringRune(minCharacter);
             var (maxCharacterValue, maxSize) = stringutil.DecodeJSStringRune(maxCharacter);
             if (len(minCharacter) == minSize && len(maxCharacter) == maxSize && minCharacterValue > maxCharacterValue) {
-                p.error(diagnostics.Range_out_of_order_in_character_class, minStart, p.pos() - minStart);
+                var evalᴛ3 = p.pos();
+                p.error(diagnostics.Range_out_of_order_in_character_class, minStart, evalᴛ3 - minStart);
             }
         }
     }
 }
 
-internal static void scanClassSetExpression(this ref regExpParser p) {
+internal static void scanClassSetExpression⁔(/*this*/ ref regExpParser p) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '[');
     var isCharacterComplement = false;
     if (p.@char() == '^') {
@@ -553,7 +572,8 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
     }
     switch (ᐧ) {
     case {} when twoChars == "--"u8 || twoChars == "&&"u8: {
-        p.error(diagnostics.Expected_a_class_set_operand, p.pos(), 0);
+        var evalᴛ1 = p.pos();
+        p.error(diagnostics.Expected_a_class_set_operand, evalᴛ1, 0);
         p.mayContainStrings = false;
         break;
     }
@@ -566,7 +586,8 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
     case '-': {
         if (p.pos() + 1 < p.end && p.charAt(p.pos() + 1) == '-') {
             if (isCharacterComplement && p.mayContainStrings) {
-                p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, p.pos() - start);
+                var evalᴛ2 = p.pos();
+                p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, evalᴛ2 - start);
             }
             expressionMayContainStrings = p.mayContainStrings;
             p.scanClassSetSubExpression(classSetExpressionTypeClassSubtraction);
@@ -579,7 +600,8 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
         if (p.pos() + 1 < p.end && p.charAt(p.pos() + 1) == '&') {
             p.scanClassSetSubExpression(classSetExpressionTypeClassIntersection);
             if (isCharacterComplement && p.mayContainStrings) {
-                p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, p.pos() - start);
+                var evalᴛ3 = p.pos();
+                p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, evalᴛ3 - start);
             }
             expressionMayContainStrings = p.mayContainStrings;
             p.mayContainStrings = !isCharacterComplement && expressionMayContainStrings;
@@ -589,7 +611,8 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
     }
     default: {
         if (isCharacterComplement && p.mayContainStrings) {
-            p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, p.pos() - start);
+            var evalᴛ4 = p.pos();
+            p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, evalᴛ4 - start);
         }
         expressionMayContainStrings = p.mayContainStrings;
         break;
@@ -607,27 +630,32 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
             }
             if (ch == '-') {
                 p.incPos(1);
-                p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, p.pos() - 2, 2);
+                var evalᴛ5 = p.pos();
+                p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, evalᴛ5 - 2, 2);
                 start = p.pos() - 2;
                 operand = p.text().slice(start, p.pos());
                 continue;
             } else {
                 if (operand == ""u8) {
-                    p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, start, p.pos() - 1 - start);
+                    var evalᴛ6 = p.pos();
+                    p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, start, evalᴛ6 - 1 - start);
                 }
                 nint secondStart = p.pos();
                 @string secondOperand = p.scanClassSetOperand();
                 if (isCharacterComplement && p.mayContainStrings) {
-                    p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, secondStart, p.pos() - secondStart);
+                    var evalᴛ7 = p.pos();
+                    p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, secondStart, evalᴛ7 - secondStart);
                 }
                 expressionMayContainStrings = expressionMayContainStrings || p.mayContainStrings;
                 if (secondOperand == ""u8) {
-                    p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, secondStart, p.pos() - secondStart);
+                    var evalᴛ8 = p.pos();
+                    p.error(diagnostics.A_character_class_range_must_not_be_bounded_by_another_character_class, secondStart, evalᴛ8 - secondStart);
                 } else if (operand != ""u8) {
                     var (minCharacterValue, minSize) = stringutil.DecodeJSStringRune(operand);
                     var (maxCharacterValue, maxSize) = stringutil.DecodeJSStringRune(secondOperand);
                     if (len(operand) == minSize && len(secondOperand) == maxSize && minCharacterValue > maxCharacterValue) {
-                        p.error(diagnostics.Range_out_of_order_in_character_class, start, p.pos() - start);
+                        var evalᴛ9 = p.pos();
+                        p.error(diagnostics.Range_out_of_order_in_character_class, start, evalᴛ9 - start);
                     }
                 }
             }
@@ -637,9 +665,11 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
             if (p.pos() + 1 < p.end && p.charAt(p.pos() + 1) == '&') {
                 start = p.pos();
                 p.incPos(2);
-                p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, p.pos() - 2, 2);
+                var evalᴛ10 = p.pos();
+                p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, evalᴛ10 - 2, 2);
                 if (p.@char() == '&') {
-                    p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, p.pos(), 1, (@string)ch);
+                    var evalᴛ11 = p.pos();
+                    p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, evalᴛ11, 1, (@string)ch);
                     p.incPos(1);
                 }
                 operand = p.text().slice(start, p.pos());
@@ -658,7 +688,8 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
         }
         switch (ᐧ) {
         case {} when twoChars == "--"u8 || twoChars == "&&"u8: {
-            p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, p.pos(), 2);
+            var evalᴛ12 = p.pos();
+            p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, evalᴛ12, 2);
             p.incPos(2);
             operand = p.text().slice(start, p.pos());
             break;
@@ -666,7 +697,8 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
         default: {
             operand = p.scanClassSetOperand();
             if (isCharacterComplement && p.mayContainStrings) {
-                p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, p.pos() - start);
+                var evalᴛ13 = p.pos();
+                p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, start, evalᴛ13 - start);
             }
             expressionMayContainStrings = expressionMayContainStrings || p.mayContainStrings;
             break;
@@ -676,7 +708,7 @@ internal static void scanClassSetExpression(this ref regExpParser p) {
     p.mayContainStrings = !isCharacterComplement && expressionMayContainStrings;
 }
 
-internal static void scanClassSetSubExpression(this ref regExpParser p, classSetExpressionType expressionType) {
+internal static void scanClassSetSubExpression⁔(/*this*/ ref regExpParser p, classSetExpressionType expressionType) {
     var expressionMayContainStrings = p.mayContainStrings;
     while (p.pos() < p.end) {
         var ch = p.@char();
@@ -689,10 +721,12 @@ internal static void scanClassSetSubExpression(this ref regExpParser p, classSet
             if (p.@char() == '-') {
                 p.incPos(1);
                 if (expressionType != classSetExpressionTypeClassSubtraction) {
-                    p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, p.pos() - 2, 2);
+                    var evalᴛ1 = p.pos();
+                    p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, evalᴛ1 - 2, 2);
                 }
             } else {
-                p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, p.pos() - 1, 1);
+                var evalᴛ2 = p.pos();
+                p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, evalᴛ2 - 1, 1);
             }
             break;
         }
@@ -701,25 +735,30 @@ internal static void scanClassSetSubExpression(this ref regExpParser p, classSet
             if (p.@char() == '&') {
                 p.incPos(1);
                 if (expressionType != classSetExpressionTypeClassIntersection) {
-                    p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, p.pos() - 2, 2);
+                    var evalᴛ3 = p.pos();
+                    p.error(diagnostics.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, evalᴛ3 - 2, 2);
                 }
                 if (p.@char() == '&') {
-                    p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, p.pos(), 1, (@string)ch);
+                    var evalᴛ4 = p.pos();
+                    p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, evalᴛ4, 1, (@string)ch);
                     p.incPos(1);
                 }
             } else {
-                p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, p.pos() - 1, 1, (@string)ch);
+                var evalᴛ5 = p.pos();
+                p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, evalᴛ5 - 1, 1, (@string)ch);
             }
             break;
         }
         default: {
             switch (expressionType) {
             case var ᴛ when ᴛ == classSetExpressionTypeClassSubtraction: {
-                p.error(diagnostics.X_0_expected, p.pos(), 0, (@string)"--");
+                var evalᴛ6 = p.pos();
+                p.error(diagnostics.X_0_expected, evalᴛ6, 0, (@string)"--");
                 break;
             }
             case var ᴛ when ᴛ == classSetExpressionTypeClassIntersection: {
-                p.error(diagnostics.X_0_expected, p.pos(), 0, (@string)"&&");
+                var evalᴛ7 = p.pos();
+                p.error(diagnostics.X_0_expected, evalᴛ7, 0, (@string)"&&");
                 break;
             }}
 
@@ -728,7 +767,8 @@ internal static void scanClassSetSubExpression(this ref regExpParser p, classSet
 
         ch = p.@char();
         if (p.isClassContentExit(ch)) {
-            p.error(diagnostics.Expected_a_class_set_operand, p.pos(), 0);
+            var evalᴛ8 = p.pos();
+            p.error(diagnostics.Expected_a_class_set_operand, evalᴛ8, 0);
             break;
         }
         p.scanClassSetOperand();
@@ -739,7 +779,7 @@ internal static void scanClassSetSubExpression(this ref regExpParser p, classSet
     p.mayContainStrings = expressionMayContainStrings;
 }
 
-internal static @string scanClassSetOperand(this ref regExpParser p) {
+internal static @string scanClassSetOperand⁔(/*this*/ ref regExpParser p) {
     p.mayContainStrings = false;
     var exprᴛ1 = p.@char();
     var matchᴛ1 = false;
@@ -761,7 +801,8 @@ internal static @string scanClassSetOperand(this ref regExpParser p) {
                 p.scanExpectedChar('}');
                 return "";
             } else {
-                p.error(diagnostics.X_q_must_be_followed_by_string_alternatives_enclosed_in_braces, p.pos() - 2, 2);
+                var evalᴛ1 = p.pos();
+                p.error(diagnostics.X_q_must_be_followed_by_string_alternatives_enclosed_in_braces, evalᴛ1 - 2, 2);
                 return "q";
             }
         }
@@ -775,7 +816,7 @@ internal static @string scanClassSetOperand(this ref regExpParser p) {
 
 }
 
-internal static void scanClassStringDisjunctionContents(this ref regExpParser p) {
+internal static void scanClassStringDisjunctionContents⁔(/*this*/ ref regExpParser p) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '{');
     nint characterCount = 0;
     while (p.pos() < p.end) {
@@ -804,7 +845,7 @@ internal static void scanClassStringDisjunctionContents(this ref regExpParser p)
     }
 }
 
-internal static @string scanClassSetCharacter(this ref regExpParser p) {
+internal static @string scanClassSetCharacter⁔(/*this*/ ref regExpParser p) {
     var ch = p.@char();
     if (ch == '\\') {
         p.incPos(1);
@@ -825,7 +866,8 @@ internal static @string scanClassSetCharacter(this ref regExpParser p) {
     } else if (p.pos() + 1 < p.end && ch == p.charAt(p.pos() + 1)) {
         switch (ch) {
         case '&' or '!' or '#' or '%' or '*' or '+' or ',' or '.' or ':' or ';' or '<' or '=' or '>' or '?' or '@' or '`' or '~': {
-            p.error(diagnostics.A_character_class_must_not_contain_a_reserved_double_punctuator_Did_you_mean_to_escape_it_with_backslash, p.pos(), 2);
+            var evalᴛ1 = p.pos();
+            p.error(diagnostics.A_character_class_must_not_contain_a_reserved_double_punctuator_Did_you_mean_to_escape_it_with_backslash, evalᴛ1, 2);
             p.incPos(2);
             return p.text().slice(p.pos() - 2, p.pos());
         }}
@@ -833,7 +875,8 @@ internal static @string scanClassSetCharacter(this ref regExpParser p) {
     }
     switch (ch) {
     case '/' or '(' or ')' or '[' or ']' or '{' or '}' or '-' or '|': {
-        p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, p.pos(), 1, (@string)ch);
+        var evalᴛ2 = p.pos();
+        p.error(diagnostics.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, evalᴛ2, 1, (@string)ch);
         p.incPos(1);
         return (@string)ch;
     }}
@@ -841,7 +884,7 @@ internal static @string scanClassSetCharacter(this ref regExpParser p) {
     return p.scanSourceCharacter();
 }
 
-internal static @string scanClassAtom(this ref regExpParser p) {
+internal static @string scanClassAtom⁔(/*this*/ ref regExpParser p) {
     if (p.@char() == '\\') {
         p.incPos(1);
         var ch = p.@char();
@@ -866,7 +909,7 @@ internal static @string scanClassAtom(this ref regExpParser p) {
     }
 }
 
-internal static bool scanCharacterClassEscape(this ref regExpParser p) {
+internal static bool scanCharacterClassEscape⁔(/*this*/ ref regExpParser p) {
     debug.Assert(p.pos() > 0 && p.text()[p.pos() - 1] == '\\');
     var isCharacterComplement = false;
     nint start = p.pos() - 1;
@@ -889,54 +932,67 @@ internal static bool scanCharacterClassEscape(this ref regExpParser p) {
             if (p.@char() == '=') {
                 @string propertyName = nonBinaryUnicodeProperties[propertyNameOrValue];
                 if (p.pos() == propertyNameOrValueStart) {
-                    p.error(diagnostics.Expected_a_Unicode_property_name, p.pos(), 0);
+                    var evalᴛ1 = p.pos();
+                    p.error(diagnostics.Expected_a_Unicode_property_name, evalᴛ1, 0);
                 } else if (propertyName == ""u8) {
-                    p.error(diagnostics.Unknown_Unicode_property_name, propertyNameOrValueStart, p.pos() - propertyNameOrValueStart);
+                    var evalᴛ2 = p.pos();
+                    p.error(diagnostics.Unknown_Unicode_property_name, propertyNameOrValueStart, evalᴛ2 - propertyNameOrValueStart);
                     @string suggestion = p.getSpellingSuggestionForUnicodePropertyName(propertyNameOrValue);
                     if (suggestion != ""u8) {
-                        p.error(diagnostics.Did_you_mean_0, propertyNameOrValueStart, p.pos() - propertyNameOrValueStart, suggestion);
+                        var evalᴛ3 = p.pos();
+                        p.error(diagnostics.Did_you_mean_0, propertyNameOrValueStart, evalᴛ3 - propertyNameOrValueStart, suggestion);
                     }
                 }
                 p.incPos(1);
                 nint propertyValueStart = p.pos();
                 @string propertyValue = p.scanWordCharacters();
                 if (p.pos() == propertyValueStart) {
-                    p.error(diagnostics.Expected_a_Unicode_property_value, p.pos(), 0);
+                    var evalᴛ4 = p.pos();
+                    p.error(diagnostics.Expected_a_Unicode_property_value, evalᴛ4, 0);
                 } else if (propertyName != ""u8) {
                     var values = valuesOfNonBinaryUnicodeProperties[propertyName];
                     if (values != nil && !values.Has(propertyValue)) {
-                        p.error(diagnostics.Unknown_Unicode_property_value, propertyValueStart, p.pos() - propertyValueStart);
+                        var evalᴛ5 = p.pos();
+                        p.error(diagnostics.Unknown_Unicode_property_value, propertyValueStart, evalᴛ5 - propertyValueStart);
                         @string suggestion = p.getSpellingSuggestionForUnicodePropertyValue(propertyName, propertyValue);
                         if (suggestion != ""u8) {
-                            p.error(diagnostics.Did_you_mean_0, propertyValueStart, p.pos() - propertyValueStart, suggestion);
+                            var evalᴛ6 = p.pos();
+                            p.error(diagnostics.Did_you_mean_0, propertyValueStart, evalᴛ6 - propertyValueStart, suggestion);
                         }
                     }
                 }
             } else {
                 if (p.pos() == propertyNameOrValueStart) {
-                    p.error(diagnostics.Expected_a_Unicode_property_name_or_value, p.pos(), 0);
+                    var evalᴛ7 = p.pos();
+                    p.error(diagnostics.Expected_a_Unicode_property_name_or_value, evalᴛ7, 0);
                 } else if (binaryUnicodePropertiesOfStrings.Has(propertyNameOrValue)) {
                     if (!p.unicodeSetsMode) {
-                        p.error(diagnostics.Any_Unicode_property_that_would_possibly_match_more_than_a_single_character_is_only_available_when_the_Unicode_Sets_v_flag_is_set, propertyNameOrValueStart, p.pos() - propertyNameOrValueStart);
+                        var evalᴛ8 = p.pos();
+                        p.error(diagnostics.Any_Unicode_property_that_would_possibly_match_more_than_a_single_character_is_only_available_when_the_Unicode_Sets_v_flag_is_set, propertyNameOrValueStart, evalᴛ8 - propertyNameOrValueStart);
                     } else if (isCharacterComplement) {
-                        p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, propertyNameOrValueStart, p.pos() - propertyNameOrValueStart);
+                        var evalᴛ9 = p.pos();
+                        p.error(diagnostics.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class, propertyNameOrValueStart, evalᴛ9 - propertyNameOrValueStart);
                     } else {
                         p.mayContainStrings = true;
                     }
                 } else if (!valuesOfNonBinaryUnicodeProperties["General_Category"].Has(propertyNameOrValue) && !binaryUnicodeProperties.Has(propertyNameOrValue)) {
-                    p.error(diagnostics.Unknown_Unicode_property_name_or_value, propertyNameOrValueStart, p.pos() - propertyNameOrValueStart);
+                    var evalᴛ10 = p.pos();
+                    p.error(diagnostics.Unknown_Unicode_property_name_or_value, propertyNameOrValueStart, evalᴛ10 - propertyNameOrValueStart);
                     @string suggestion = p.getSpellingSuggestionForUnicodePropertyNameOrValue(propertyNameOrValue);
                     if (suggestion != ""u8) {
-                        p.error(diagnostics.Did_you_mean_0, propertyNameOrValueStart, p.pos() - propertyNameOrValueStart, suggestion);
+                        var evalᴛ11 = p.pos();
+                        p.error(diagnostics.Did_you_mean_0, propertyNameOrValueStart, evalᴛ11 - propertyNameOrValueStart, suggestion);
                     }
                 }
             }
             p.scanExpectedChar('}');
             if (!p.anyUnicodeMode) {
-                p.error(diagnostics.Unicode_property_value_expressions_are_only_available_when_the_Unicode_u_flag_or_the_Unicode_Sets_v_flag_is_set, start, p.pos() - start);
+                var evalᴛ12 = p.pos();
+                p.error(diagnostics.Unicode_property_value_expressions_are_only_available_when_the_Unicode_u_flag_or_the_Unicode_Sets_v_flag_is_set, start, evalᴛ12 - start);
             }
         } else if (p.anyUnicodeModeOrNonAnnexB) {
-            p.error(diagnostics.X_0_must_be_followed_by_a_Unicode_property_value_expression_enclosed_in_braces, p.pos() - 2, 2, (@string)ch);
+            var evalᴛ13 = p.pos();
+            p.error(diagnostics.X_0_must_be_followed_by_a_Unicode_property_value_expression_enclosed_in_braces, evalᴛ13 - 2, 2, (@string)ch);
         } else {
             p.incPos(-1);
             return false;
@@ -947,11 +1003,11 @@ internal static bool scanCharacterClassEscape(this ref regExpParser p) {
     return false;
 }
 
-internal static @string getSpellingSuggestionForUnicodePropertyName(this ref regExpParser p, @string name) {
+internal static @string getSpellingSuggestionForUnicodePropertyName⁔(/*this*/ ref regExpParser p, @string name) {
     return core.GetSpellingSuggestionForStrings(name, maps.Keys<map<@string, @string>, @string, @string>(nonBinaryUnicodeProperties));
 }
 
-internal static @string getSpellingSuggestionForUnicodePropertyValue(this ref regExpParser p, @string propertyName, @string value) {
+internal static @string getSpellingSuggestionForUnicodePropertyValue⁔(/*this*/ ref regExpParser p, @string propertyName, @string value) {
     var values = valuesOfNonBinaryUnicodeProperties[propertyName];
     if (values == nil) {
         return "";
@@ -959,14 +1015,14 @@ internal static @string getSpellingSuggestionForUnicodePropertyValue(this ref re
     return core.GetSpellingSuggestionForStrings(value, maps.Keys<map<@string, EmptyStruct>, @string, EmptyStruct>(values.Keys()));
 }
 
-internal static @string getSpellingSuggestionForUnicodePropertyNameOrValue(this ref regExpParser p, @string name) {
+internal static @string getSpellingSuggestionForUnicodePropertyNameOrValue⁔(/*this*/ ref regExpParser p, @string name) {
     return core.GetSpellingSuggestionForStrings(name, core.ConcatenateSeq<@string>(
         maps.Keys<map<@string, EmptyStruct>, @string, EmptyStruct>(valuesOfNonBinaryUnicodeProperties["General_Category"].Keys()),
         maps.Keys<map<@string, EmptyStruct>, @string, EmptyStruct>(binaryUnicodeProperties.Keys()),
         maps.Keys<map<@string, EmptyStruct>, @string, EmptyStruct>(binaryUnicodePropertiesOfStrings.Keys())));
 }
 
-internal static @string scanWordCharacters(this ref regExpParser p) {
+internal static @string scanWordCharacters⁔(/*this*/ ref regExpParser p) {
     nint start = p.pos();
     while (p.pos() < p.end) {
         var ch = p.@char();
@@ -978,7 +1034,7 @@ internal static @string scanWordCharacters(this ref regExpParser p) {
     return p.text().slice(start, p.pos());
 }
 
-internal static @string scanSourceCharacter(this ref regExpParser p) {
+internal static @string scanSourceCharacter⁔(/*this*/ ref regExpParser p) {
     if (p.pos() >= p.end) {
         return "";
     }
@@ -1015,23 +1071,26 @@ internal static @string scanSourceCharacter(this ref regExpParser p) {
     return (@string)ch;
 }
 
-internal static void scanExpectedChar(this ref regExpParser p, rune ch) {
+internal static void scanExpectedChar⁔(/*this*/ ref regExpParser p, rune ch) {
     if (p.@char() == ch) {
         p.incPos(1);
     } else {
-        p.error(diagnostics.X_0_expected, p.pos(), 0, (@string)ch);
+        var evalᴛ1 = p.pos();
+        p.error(diagnostics.X_0_expected, evalᴛ1, 0, (@string)ch);
     }
 }
 
-internal static void scanDigits(this ref regExpParser p) {
+internal static void scanDigits⁔(/*this*/ ref regExpParser p) {
     nint start = p.pos();
     while (p.pos() < p.end && stringutil.IsDigit(p.@char())) {
         p.incPos(1);
     }
-    p.scanner.tokenValue = p.text().slice(start, p.pos());
+    var evalᴛ1 = p.text();
+    var evalᴛ2 = p.pos();
+    p.scanner.tokenValue = evalᴛ1.slice(start, evalᴛ2);
 }
 
-internal static void run(this ref regExpParser p) {
+internal static void run⁔(/*this*/ ref regExpParser p) {
     p.anyUnicodeModeOrNonAnnexB = p.anyUnicodeMode || !p.annexB;
 
     p.scanDisjunction(false);
@@ -1058,4 +1117,4 @@ internal static void run(this ref regExpParser p) {
     }
 }
 
-} // end scannerᴛregExpParser
+} // end scanner_package

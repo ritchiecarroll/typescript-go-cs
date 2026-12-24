@@ -7,7 +7,6 @@ namespace go.golang.org.x.sync;
 using context = context_package;
 using fmt = fmt_package;
 using sync = sync_package;
-using static errgroup_package;
 
 partial class errgroup_package {
 
@@ -22,9 +21,7 @@ partial struct Group {
     internal error err;
 }
 
-} partial class errgroupᴛGroup {
-
-internal static void done(this ж<Group> Ꮡg) {
+internal static void done⁔(/*this*/ ж<Group> Ꮡg) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     if (g.sem != nil) {
@@ -33,16 +30,12 @@ internal static void done(this ж<Group> Ꮡg) {
     Ꮡg.Ꮡwg.Done();
 }
 
-} partial class errgroup_package {
-
 public static (ж<Group>, context.Context) WithContext(context.Context ctx) {
     (ctx, var cancel) = context.WithCancelCause(ctx);
-    return (Ꮡ(new Group(cancel: cancel)), ctx);
+    return (Ꮡ(new Group(cancel: (cancel is {} fnᴛ1 ? new Action<error>(fnᴛ1) : null))), ctx);
 }
 
-} partial class errgroupᴛGroup {
-
-public static error Wait(this ж<Group> Ꮡg) {
+internal static partial error Wait⁔(/*this*/ ж<Group> Ꮡg) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     Ꮡg.Ꮡwg.Wait();
@@ -52,7 +45,7 @@ public static error Wait(this ж<Group> Ꮡg) {
     return g.err;
 }
 
-public static partial void Go(this ж<Group> Ꮡg, Func<error> f) {
+internal static partial void Go⁔(/*this*/ ж<Group> Ꮡg, Func<error> f) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     if (g.sem != nil) {
@@ -60,34 +53,29 @@ public static partial void Go(this ж<Group> Ꮡg, Func<error> f) {
     }
 
     Ꮡg.Ꮡwg.Add(1);
-    goǃ(() => {
-        GoFrame ᒐ = default;
-        try {
-            defer(Ꮡg.done, ref ᒐ);
+    goǃ([GoFunc("(*Group).Go.func1")] () => { GoFrame ᒐ = default; try {
+        defer(Ꮡg.done, ref ᒐ);
 
-            {
-                var err = f(); if (err != nil) {
-                    var errʗ1 = err;
-                    Ꮡg.ᏑerrOnce.Do(() => {
-                        Ꮡg.Value.err = errʗ1;
-                        if (Ꮡg.Value.cancel != nil) {
-                            Ꮡg.Value.cancel(Ꮡg.Value.err);
-                        }
-                    });
-                }
+        {
+            var err = f(); if (err != nil) {
+                var errʗ1 = err;
+                Ꮡg.ᏑerrOnce.Do([GoFunc("(*Group).Go.func1.1")] () => {
+                    Ꮡg.Value.err = errʗ1;
+                    if (Ꮡg.Value.cancel != nil) {
+                        Ꮡg.Value.cancel(Ꮡg.Value.err);
+                    }
+                });
             }
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-        finally { ᒐ.Run(); }
-    });
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
 }
 
-public static partial bool TryGo(this ж<Group> Ꮡg, Func<error> f) {
+internal static partial bool TryGo⁔(/*this*/ ж<Group> Ꮡg, Func<error> f) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     if (g.sem != nil) {
         var selᴛ1 = g.sem.ᐸꟷ(new token(), ꓸꓸꓸ);
-        switch (trySelect(selᴛ1)) {
+        switch (builtin.trySelect(selᴛ1)) {
         case 0: {
             break;
         }
@@ -97,30 +85,25 @@ public static partial bool TryGo(this ж<Group> Ꮡg, Func<error> f) {
     }
 
     Ꮡg.Ꮡwg.Add(1);
-    goǃ(() => {
-        GoFrame ᒐ = default;
-        try {
-            defer(Ꮡg.done, ref ᒐ);
+    goǃ([GoFunc("(*Group).TryGo.func1")] () => { GoFrame ᒐ = default; try {
+        defer(Ꮡg.done, ref ᒐ);
 
-            {
-                var err = f(); if (err != nil) {
-                    var errʗ1 = err;
-                    Ꮡg.ᏑerrOnce.Do(() => {
-                        Ꮡg.Value.err = errʗ1;
-                        if (Ꮡg.Value.cancel != nil) {
-                            Ꮡg.Value.cancel(Ꮡg.Value.err);
-                        }
-                    });
-                }
+        {
+            var err = f(); if (err != nil) {
+                var errʗ1 = err;
+                Ꮡg.ᏑerrOnce.Do([GoFunc("(*Group).TryGo.func1.1")] () => {
+                    Ꮡg.Value.err = errʗ1;
+                    if (Ꮡg.Value.cancel != nil) {
+                        Ꮡg.Value.cancel(Ꮡg.Value.err);
+                    }
+                });
             }
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-        finally { ᒐ.Run(); }
-    });
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
     return true;
 }
 
-public static void SetLimit(this ref Group g, nint n) {
+internal static void SetLimit⁔(/*this*/ ref Group g, nint n) {
     if (n < 0) {
         g.sem = default;
         return;
@@ -131,4 +114,4 @@ public static void SetLimit(this ref Group g, nint n) {
     g.sem = new channel<token>(n);
 }
 
-} // end errgroupᴛGroup
+} // end errgroup_package

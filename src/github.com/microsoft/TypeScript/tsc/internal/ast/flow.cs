@@ -2,8 +2,6 @@ global using FlowLabel = go.github.com.microsoft.TypeScript.tsc.@internal.ast_pa
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
-using static ast_package;
-
 partial class ast_package {
 
 partial struct FlowFlags /*num:uint32*/;
@@ -51,13 +49,9 @@ public static ж<Node> NewFlowSwitchClauseData(ж<Node> switchStatement, nint cl
     return newNode(KindUnknown, new FlowSwitchClauseDataжnodeData(node), new NodeFactoryHooks());
 }
 
-} partial class astᴛFlowSwitchClauseData {
-
-public static bool IsEmpty(this ref FlowSwitchClauseData node) {
+internal static bool IsEmpty⁔(/*this*/ ref FlowSwitchClauseData node) {
     return node.ClauseStart == node.ClauseEnd;
 }
-
-} partial class ast_package {
 
 partial struct FlowReduceLabelData {
     /*embed*/ public NodeBase NodeBase;

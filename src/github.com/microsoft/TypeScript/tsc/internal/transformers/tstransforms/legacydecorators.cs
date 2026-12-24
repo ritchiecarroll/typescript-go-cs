@@ -7,7 +7,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tstransforms_package;
 
 partial class tstransforms_package {
 
@@ -26,9 +25,7 @@ public static ж<transformers.Transformer> NewLegacyDecoratorsTransformer(ж<tra
     return tx.of(LegacyDecoratorsTransformer.ᏑTransformer).NewTransformer(tx.visit, opt.Context);
 }
 
-} partial class tstransformsᴛLegacyDecoratorsTransformer {
-
-internal static ж<ast.Node> visit(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -85,26 +82,28 @@ internal static ж<ast.Node> visit(this ж<LegacyDecoratorsTransformer> Ꮡtx, �
 
 }
 
-internal static ж<ast.Node> visitIdentifier(this ref LegacyDecoratorsTransformer tx, ж<ast.Identifier> node) {
+internal static ж<ast.Node> visitIdentifier⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.Identifier> node) {
     foreach (var (_, d) in range(tx.enclosingClasses)) {
-        var (_, ok) = tx.classAliases[d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ꟷ]; if (ok && tx.referenceResolver.GetReferencedValueDeclaration(tx.Transformer.EmitContext().MostOriginal(node.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) == tx.Transformer.EmitContext().MostOriginal(d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-            return tx.classAliases[d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()];
+        var evalᴛ1 = d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var (_, ok) = tx.classAliases[evalᴛ1, ꟷ]; if (ok && tx.referenceResolver.GetReferencedValueDeclaration(tx.Transformer.EmitContext().MostOriginal(node.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) == tx.Transformer.EmitContext().MostOriginal(d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
+            var evalᴛ2 = d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            return tx.classAliases[evalᴛ2];
         }
     }
     return node.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-internal static ж<ast.Node> visitPropertyAccessExpression(this ref LegacyDecoratorsTransformer tx, ж<ast.PropertyAccessExpression> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyAccessExpression⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.PropertyAccessExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expression = tx.Transformer.Visitor().VisitNode(node.Expression);
     if (expression != node.Expression) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyAccessExpression(Ꮡnode, expression, node.QuestionDotToken, node.Name(), node.Flags);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = node.Name();
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyAccessExpression(Ꮡnode, expression, node.QuestionDotToken, evalᴛ2, node.Flags);
     }
     return Ꮡnode.of(ast.PropertyAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
-
-} partial class tstransforms_package {
 
 internal static ж<ast.NodeList> elideNodes(ж<printer.NodeFactory> f, ж<ast.NodeList> Ꮡnodes) {
     ref var nodes = ref Ꮡnodes.DerefOrNull();
@@ -134,9 +133,7 @@ internal static ж<ast.ModifierList> elideModifiers(ж<printer.NodeFactory> f, �
     return replacement;
 }
 
-} partial class tstransformsᴛLegacyDecoratorsTransformer {
-
-internal static ж<ast.Node> finishClassElement(this ref LegacyDecoratorsTransformer tx, ж<ast.Node> updated, ж<ast.Node> Ꮡoriginal) {
+internal static ж<ast.Node> finishClassElement⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.Node> updated, ж<ast.Node> Ꮡoriginal) {
     ref var original = ref Ꮡoriginal.DerefOrNull();
 
     if (updated != Ꮡoriginal) {
@@ -146,17 +143,26 @@ internal static ж<ast.Node> finishClassElement(this ref LegacyDecoratorsTransfo
     return updated;
 }
 
-internal static ж<ast.Node> visitParamerDeclaration(this ref LegacyDecoratorsTransformer tx, ж<ast.ParameterDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitParamerDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ParameterDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = Ꮡnode.of(ast.ParameterDeclaration.ᏑModifiersBase).Modifiers();
+    var evalᴛ4 = elideModifiers(evalᴛ2, evalᴛ3);
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = node.Name();
+    var evalᴛ7 = evalᴛ5.VisitNode(evalᴛ6);
+    var evalᴛ8 = tx.Transformer.Visitor();
+    var evalᴛ9 = evalᴛ8.VisitNode(node.Initializer);
+    var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
         Ꮡnode,
-        elideModifiers(tx.Transformer.Factory(), Ꮡnode.of(ast.ParameterDeclaration.ᏑModifiersBase).Modifiers()),
+        evalᴛ4,
         node.DotDotDotToken,
-        tx.Transformer.Visitor().VisitNode(node.Name()),
+        evalᴛ7,
         nil,
         nil,
-        tx.Transformer.Visitor().VisitNode(node.Initializer));
+        evalᴛ9);
     if (updated != Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) {
         tx.Transformer.EmitContext().SetCommentRange(updated, node.Loc);
         var newLoc = transformers.MoveRangePastModifiers(Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -167,7 +173,7 @@ internal static ж<ast.Node> visitParamerDeclaration(this ref LegacyDecoratorsTr
     return updated;
 }
 
-internal static ж<ast.Node> visitPropertyNameOfClassElement(this ref LegacyDecoratorsTransformer tx, ж<ast.Node> Ꮡmember) {
+internal static ж<ast.Node> visitPropertyNameOfClassElement⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.Node> Ꮡmember) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var name = member.Name();
@@ -183,7 +189,7 @@ internal static ж<ast.Node> visitPropertyNameOfClassElement(this ref LegacyDeco
     return tx.Transformer.Visitor().VisitNode(name);
 }
 
-internal static ж<ast.Node> visitPropertyDeclaration(this ref LegacyDecoratorsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (((ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient)) != 0) {
@@ -204,7 +210,7 @@ internal static ж<ast.Node> visitPropertyDeclaration(this ref LegacyDecoratorsT
         Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitGetAccessorDeclaration(this ref LegacyDecoratorsTransformer tx, ж<ast.GetAccessorDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.GetAccessorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.finishClassElement(
@@ -220,7 +226,7 @@ internal static ж<ast.Node> visitGetAccessorDeclaration(this ref LegacyDecorato
         Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitSetAccessorDeclaration(this ref LegacyDecoratorsTransformer tx, ж<ast.SetAccessorDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.SetAccessorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.finishClassElement(
@@ -236,25 +242,35 @@ internal static ж<ast.Node> visitSetAccessorDeclaration(this ref LegacyDecorato
         Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitMethodDeclaration(this ref LegacyDecoratorsTransformer tx, ж<ast.MethodDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.MethodDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = Ꮡnode.of(ast.MethodDeclaration.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ4 = evalᴛ2.VisitModifiers(evalᴛ3);
+    var evalᴛ5 = Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = tx.visitPropertyNameOfClassElement(evalᴛ5);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNodes(node.Parameters);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNode(node.Body);
     return tx.finishClassElement(
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
+        evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
             Ꮡnode,
-            tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.MethodDeclaration.ᏑNamedMemberBase).Modifiers()),
+            evalᴛ4,
             node.AsteriskToken,
-            tx.visitPropertyNameOfClassElement(Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+            evalᴛ6,
             nil,
             nil,
-            tx.Transformer.Visitor().VisitNodes(node.Parameters),
+            evalᴛ8,
             nil,
             nil,
-            tx.Transformer.Visitor().VisitNode(node.Body)),
+            evalᴛ10),
         Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitConstructorDeclaration(this ref LegacyDecoratorsTransformer tx, ж<ast.ConstructorDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitConstructorDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ConstructorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
@@ -267,7 +283,7 @@ internal static ж<ast.Node> visitConstructorDeclaration(this ref LegacyDecorato
         tx.Transformer.Visitor().VisitNode(node.Body));
 }
 
-internal static ж<ast.Node> visitClassExpression(this ref LegacyDecoratorsTransformer tx, ж<ast.ClassExpression> Ꮡnode) {
+internal static ж<ast.Node> visitClassExpression⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ClassExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
@@ -279,7 +295,7 @@ internal static ж<ast.Node> visitClassExpression(this ref LegacyDecoratorsTrans
         tx.Transformer.Visitor().VisitNodes(node.Members));
 }
 
-internal static ж<ast.Node> visitClassDeclaration(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decorated = ast.ClassOrConstructorParameterIsDecorated(true, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -293,7 +309,7 @@ internal static ж<ast.Node> visitClassDeclaration(this ж<LegacyDecoratorsTrans
     return Ꮡtx.transformClassDeclarationWithoutClassDecorators(Ꮡnode, node.Name());
 }
 
-internal static ж<ast.Node> transformClassDeclarationWithoutClassDecorators(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode, ж<astꓸDeclarationName> Ꮡname) {
+internal static ж<ast.Node> transformClassDeclarationWithoutClassDecorators⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode, ж<astꓸDeclarationName> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -320,140 +336,134 @@ internal static ж<ast.Node> transformClassDeclarationWithoutClassDecorators(thi
     return Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(appendꓸꓸꓸ(slice<ж<ast.Node>>([updated]), decorationStatements));
 }
 
-internal static void popEnclosingClass(this ref LegacyDecoratorsTransformer tx) {
+internal static void popEnclosingClass⁔(/*this*/ ref LegacyDecoratorsTransformer tx) {
     tx.enclosingClasses = tx.enclosingClasses.slice(0, len(tx.enclosingClasses) - 1);
 }
 
-internal static void pushEnclosingClass(this ref LegacyDecoratorsTransformer tx, ж<ast.ClassDeclaration> cls) {
+internal static void pushEnclosingClass⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ClassDeclaration> cls) {
     tx.enclosingClasses = append(tx.enclosingClasses, cls);
 }
 
-internal static ж<ast.Node> transformClassDeclarationWithClassDecorators(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode, ж<astꓸDeclarationName> name) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> transformClassDeclarationWithClassDecorators⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode, ж<astꓸDeclarationName> name) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var isExport = ast.HasSyntacticModifier(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsExport);
-        var isDefault = ast.HasSyntacticModifier(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsDefault);
-        ж<ast.ModifierList> modifiers = default;
-        if (Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers() != nil && len(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Nodes) > 0) {
-            var modifierNodes = core.Filter<ж<ast.Node>>(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Nodes, isNotExportOrDefaultOrDecorator);
-            if (len(modifierNodes) != len(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Nodes)) {
-                modifiers = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(modifierNodes);
-                modifiers.Loc = Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Loc;
-            } else {
-                modifiers = Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
-            }
+    var isExport = ast.HasSyntacticModifier(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsExport);
+    var isDefault = ast.HasSyntacticModifier(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsDefault);
+    ж<ast.ModifierList> modifiers = default;
+    if (Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers() != nil && len(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Nodes) > 0) {
+        var modifierNodes = core.Filter<ж<ast.Node>>(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Nodes, isNotExportOrDefaultOrDecorator);
+        if (len(modifierNodes) != len(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Nodes)) {
+            modifiers = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(modifierNodes);
+            modifiers.Loc = Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers().Loc;
+        } else {
+            modifiers = Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
         }
-
-        var location = transformers.MoveRangePastModifiers(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        var classAlias = Ꮡtx.getClassAliasIfNeeded(Ꮡnode);
-        if (classAlias != nil) {
-            tx.pushEnclosingClass(Ꮡnode);
-            ᒐd1 = true;
-        }
-
-        var declName = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().GetLocalNameEx(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), new printer.AssignedNameOptions(AllowComments: false, AllowSourceMaps: true));
-
-        var heritageClauses = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses);
-        var members = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members);
-
-        (members, var decorationStatements) = Ꮡtx.transformDecoratorsOfClassElements(Ꮡnode, members);
-
-        var assignClassAliasInStaticBlock = tx.languageVersion >= core.ScriptTargetES2022 && classAlias != nil && members != nil && len(members.Nodes) > 0 && core.Some<ж<ast.Node>>(members.Nodes, isClassStaticBlockDeclarationOrStaticProperty);
-        if (assignClassAliasInStaticBlock) {
-            var memberList = slice<ж<ast.Node>>([]);
-            memberList = append(memberList, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewClassStaticBlockDeclaration(nil, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(
-                Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
-                    Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewAssignmentExpression(classAlias, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindThisKeyword)))
-                ])),
-                false)));
-            memberList = appendꓸꓸꓸ(memberList, members.Nodes);
-            var newList = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(memberList);
-            newList.Loc = members.Loc;
-            members = newList;
-        }
-
-        var exprName = name;
-        if (name != nil && transformers.IsGeneratedIdentifier(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext(), name)) {
-            exprName = default;
-        }
-        var classExpression = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewClassExpression(
-            modifiers,
-            exprName,
-            nil,
-            heritageClauses,
-            members);
-
-        Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(classExpression, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        classExpression.Loc = location;
-
-        var varInitializer = classExpression;
-        if (classAlias != nil && !assignClassAliasInStaticBlock) {
-            varInitializer = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewAssignmentExpression(classAlias, classExpression);
-        }
-        var varDecl = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
-            declName,
-            nil,
-            nil,
-            varInitializer);
-        Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(varDecl, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-
-        var varDeclList = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), ast.NodeFlagsLet);
-        var varStatement = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, varDeclList);
-        Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(varStatement, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        varStatement.Loc = location;
-        Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetCommentRange(varStatement, node.Loc);
-
-        var statements = slice<ж<ast.Node>>([varStatement]);
-        statements = appendꓸꓸꓸ(statements, decorationStatements);
-        statements = append(statements, Ꮡtx.getConstructorDecorationStatement(Ꮡnode));
-
-        if (isExport) {
-            ж<ast.Node> exportStatement = default;
-            if (isDefault) {
-                exportStatement = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewExportDefault(declName);
-            } else {
-                exportStatement = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewExternalModuleExport(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().GetDeclarationName(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-            }
-            statements = append(statements, exportStatement);
-        }
-
-        if (len(statements) == 1) {
-            return statements[0];
-        }
-        return Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(statements);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡtx.DerefOrNull().popEnclosingClass(); ᒐ.Run(); }
-}
 
-internal static bool hasInternalStaticReference(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
+    var location = transformers.MoveRangePastModifiers(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    var classAlias = Ꮡtx.getClassAliasIfNeeded(Ꮡnode);
+    if (classAlias != nil) {
+        tx.pushEnclosingClass(Ꮡnode);
+        /* defer tx.popEnclosingClass() */ ᒐd1 = true;
+    }
+
+    var declName = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().GetLocalNameEx(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), new printer.AssignedNameOptions(AllowComments: false, AllowSourceMaps: true));
+
+    var heritageClauses = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses);
+    var members = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members);
+
+    (members, var decorationStatements) = Ꮡtx.transformDecoratorsOfClassElements(Ꮡnode, members);
+
+    var assignClassAliasInStaticBlock = tx.languageVersion >= core.ScriptTargetES2022 && classAlias != nil && members != nil && len(members.Nodes) > 0 && core.Some<ж<ast.Node>>(members.Nodes, isClassStaticBlockDeclarationOrStaticProperty);
+    if (assignClassAliasInStaticBlock) {
+        var memberList = slice<ж<ast.Node>>([]);
+        memberList = append(memberList, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewClassStaticBlockDeclaration(nil, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(
+            Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
+                Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewAssignmentExpression(classAlias, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindThisKeyword)))
+            ])),
+            false)));
+        memberList = appendꓸꓸꓸ(memberList, members.Nodes);
+        var newList = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(memberList);
+        newList.Loc = members.Loc;
+        members = newList;
+    }
+
+    var exprName = name;
+    if (name != nil && transformers.IsGeneratedIdentifier(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext(), name)) {
+        exprName = default;
+    }
+    var classExpression = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewClassExpression(
+        modifiers,
+        exprName,
+        nil,
+        heritageClauses,
+        members);
+
+    Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(classExpression, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    classExpression.Loc = location;
+
+    var varInitializer = classExpression;
+    if (classAlias != nil && !assignClassAliasInStaticBlock) {
+        varInitializer = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewAssignmentExpression(classAlias, classExpression);
+    }
+    var varDecl = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
+        declName,
+        nil,
+        nil,
+        varInitializer);
+    Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(varDecl, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+
+    var varDeclList = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), ast.NodeFlagsLet);
+    var varStatement = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, varDeclList);
+    Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(varStatement, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    varStatement.Loc = location;
+    Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetCommentRange(varStatement, node.Loc);
+
+    var statements = slice<ж<ast.Node>>([varStatement]);
+    statements = appendꓸꓸꓸ(statements, decorationStatements);
+    statements = append(statements, Ꮡtx.getConstructorDecorationStatement(Ꮡnode));
+
+    if (isExport) {
+        ж<ast.Node> exportStatement = default;
+        if (isDefault) {
+            exportStatement = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewExportDefault(declName);
+        } else {
+            exportStatement = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewExternalModuleExport(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().GetDeclarationName(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        }
+        statements = append(statements, exportStatement);
+    }
+
+    if (len(statements) == 1) {
+        return statements[0];
+    }
+    return Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(statements);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡtx.DerefOrNull().popEnclosingClass(); ᒐ.Run(); } }
+
+internal static bool hasInternalStaticReference⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var classNode = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().MostOriginal(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     ref var isOrContainsStaticSelfReference = ref heap<Func<ж<ast.Node>, bool>>(out var ᏑisOrContainsStaticSelfReference);
     var classNodeʗ1 = classNode;
-    isOrContainsStaticSelfReference = (ж<ast.Node> n) => {
+    isOrContainsStaticSelfReference = [GoFunc("(*LegacyDecoratorsTransformer).hasInternalStaticReference.func1")] (ж<ast.Node> n) => {
         if (ast.IsIdentifier(n) && Ꮡtx.Value.referenceResolver.GetReferencedValueDeclaration(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().MostOriginal(n)) == classNodeʗ1) {
             return true;
         }
         if (ast.IsPropertyAccessExpression(n)) {
             return ᏑisOrContainsStaticSelfReference.ValueSlot(n.Expression());
         }
-        return n.ForEachChild(ᏑisOrContainsStaticSelfReference.ValueSlot);
+        return n.ForEachChild((ᏑisOrContainsStaticSelfReference.ValueSlot is {} fnᴛ1 ? new ast.Visitor(fnᴛ1) : null));
     };
     foreach (var (_, member) in range(node.Members.Nodes)) {
-        if (member.ForEachChild(isOrContainsStaticSelfReference)) {
+        if (member.ForEachChild((isOrContainsStaticSelfReference is {} fnᴛ2 ? new ast.Visitor(fnᴛ2) : null))) {
             return true;
         }
     }
     return false;
 }
 
-internal static ж<ast.Node> getClassAliasIfNeeded(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
+internal static ж<ast.Node> getClassAliasIfNeeded⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -467,12 +477,13 @@ internal static ж<ast.Node> getClassAliasIfNeeded(this ж<LegacyDecoratorsTrans
 
     var classAlias = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewUniqueName(nameText);
     Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().AddVariableDeclaration(classAlias);
-    tx.classAliases[Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()] = classAlias;
+    var evalᴛ1 = Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    tx.classAliases[evalᴛ1] = classAlias;
 
     return classAlias;
 }
 
-internal static ж<ast.Node> getConstructorDecorationStatement(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node) {
+internal static ж<ast.Node> getConstructorDecorationStatement⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node) {
     var expression = Ꮡtx.generateConstructorDecorationExpression(node);
     if (expression != nil) {
         var result = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(expression);
@@ -482,7 +493,7 @@ internal static ж<ast.Node> getConstructorDecorationStatement(this ж<LegacyDec
     return default;
 }
 
-internal static ж<ast.Node> generateConstructorDecorationExpression(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node) {
+internal static ж<ast.Node> generateConstructorDecorationExpression⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     var allDecorators = getAllDecoratorsOfClass(node, true);
@@ -500,7 +511,8 @@ internal static ж<ast.Node> generateConstructorDecorationExpression(this ж<Leg
 
     ж<ast.Node> classAlias = default;
     if (tx.classAliases != nil) {
-        (classAlias, _) = tx.classAliases[node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ꟷ];
+        var evalᴛ1 = node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        (classAlias, _) = tx.classAliases[evalᴛ1, ꟷ];
     }
 
     var localName = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().GetDeclarationNameEx(node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), new printer.NameOptions(AllowComments: false, AllowSourceMaps: true));
@@ -514,8 +526,6 @@ internal static ж<ast.Node> generateConstructorDecorationExpression(this ж<Leg
     Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetSourceMapRange(expression, transformers.MoveRangePastModifiers(node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
     return expression;
 }
-
-} partial class tstransforms_package {
 
 internal static bool isClassStaticBlockDeclarationOrStaticProperty(ж<ast.Node> node) {
     return ast.IsClassStaticBlockDeclaration(node) || (ast.IsPropertyDeclaration(node) && ast.HasStaticModifier(node));
@@ -685,9 +695,7 @@ internal static slice<slice<ж<ast.Node>>> getDecoratorsOfParameters(ж<ast.Node
     return decorators;
 }
 
-} partial class tstransformsᴛLegacyDecoratorsTransformer {
-
-internal static (ж<ast.NodeList>, slice<ж<ast.Node>>) transformDecoratorsOfClassElements(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, ж<ast.NodeList> Ꮡmembers) {
+internal static (ж<ast.NodeList>, slice<ж<ast.Node>>) transformDecoratorsOfClassElements⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, ж<ast.NodeList> Ꮡmembers) {
     ref var members = ref Ꮡmembers.DerefOrNull();
 
     slice<ж<ast.Node>> decorationStatements = default;
@@ -708,19 +716,14 @@ internal static (ж<ast.NodeList>, slice<ж<ast.Node>>) transformDecoratorsOfCla
     return (Ꮡmembers, decorationStatements);
 }
 
-internal static slice<ж<ast.Node>> getClassElementDecorationStatements(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, bool isStatic) {
-    var statementsᴷ = new stackAppend<ж<ast.Node>>(moves: true);
-
+internal static slice<ж<ast.Node>> getClassElementDecorationStatements⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, bool isStatic) {
     var exprs = Ꮡtx.generateClassElementDecorationExpressions(node, isStatic);
     slice<ж<ast.Node>> statements = default;
     foreach (var (_, e) in range(exprs)) {
-        statements = append(statementsᴷ, statements, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(e));
+        statements = append(statements, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(e));
     }
-    statements = move2heap(statementsᴷ, statements);
     return statements;
 }
-
-} partial class tstransforms_package {
 
 internal static bool isDecoratedClassElement(ж<ast.Node> member, bool isStaticElement, ж<ast.ClassDeclaration> parent) {
     return isStaticElement == ast.IsStatic(member) && ast.NodeOrChildIsDecorated(true, member, parent.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), nil);
@@ -728,7 +731,6 @@ internal static bool isDecoratedClassElement(ж<ast.Node> member, bool isStaticE
 
 internal static slice<ж<ast.Node>> getDecoratedClassElements(ж<ast.ClassDeclaration> Ꮡnode, bool isStatic) {
     ref var node = ref Ꮡnode.DerefOrNull();
-    var membersᴷ = new stackAppend<ж<ast.Node>>(moves: true);
 
     if (node.Members == nil || len(node.Members.Nodes) == 0) {
         return default;
@@ -736,31 +738,25 @@ internal static slice<ж<ast.Node>> getDecoratedClassElements(ж<ast.ClassDeclar
     slice<ж<ast.Node>> members = default;
     foreach (var (_, member) in range(node.Members.Nodes)) {
         if (isDecoratedClassElement(member, isStatic, Ꮡnode)) {
-            members = append(membersᴷ, members, member);
+            members = append(members, member);
         }
     }
-    members = move2heap(membersᴷ, members);
     return members;
 }
 
-} partial class tstransformsᴛLegacyDecoratorsTransformer {
-
-internal static slice<ж<ast.Node>> generateClassElementDecorationExpressions(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, bool isStatic) {
-    var expressionsᴷ = new stackAppend<ж<ast.Node>>(moves: true);
-
+internal static slice<ж<ast.Node>> generateClassElementDecorationExpressions⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, bool isStatic) {
     var members = getDecoratedClassElements(node, isStatic);
     slice<ж<ast.Node>> expressions = default;
     foreach (var (_, member) in range(members)) {
         var expr = Ꮡtx.generateClassElementDecorationExpression(node, member);
         if (expr != nil) {
-            expressions = append(expressionsᴷ, expressions, expr);
+            expressions = append(expressions, expr);
         }
     }
-    expressions = move2heap(expressionsᴷ, expressions);
     return expressions;
 }
 
-internal static ж<ast.Node> generateClassElementDecorationExpression(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, ж<ast.Node> Ꮡmember) {
+internal static ж<ast.Node> generateClassElementDecorationExpression⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node, ж<ast.Node> Ꮡmember) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var member = ref Ꮡmember.DerefOrNull();
 
@@ -790,13 +786,13 @@ internal static ж<ast.Node> generateClassElementDecorationExpression(this ж<Le
     return helper;
 }
 
-internal static bool isSyntheticMetadataDecorator(this ref LegacyDecoratorsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool isSyntheticMetadataDecorator⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.EmitContext().IsCallToHelper(node.Expression(), "__metadata");
 }
 
-internal static slice<ж<ast.Node>> transformAllDecoratorsOfDeclaration(this ж<LegacyDecoratorsTransformer> Ꮡtx, ж<allDecorators> ᏑallDecorators) {
+internal static slice<ж<ast.Node>> transformAllDecoratorsOfDeclaration⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<allDecorators> ᏑallDecorators) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var allDecorators = ref ᏑallDecorators.DerefOrNull();
 
@@ -815,9 +811,7 @@ internal static slice<ж<ast.Node>> transformAllDecoratorsOfDeclaration(this ж<
     return decoratorExpressions;
 }
 
-internal static slice<ж<ast.Node>> transformDecoratorsOfParameters(this ref LegacyDecoratorsTransformer tx, slice<slice<ж<ast.Node>>> parameters) {
-    var resultsᴷ = new stackAppend<ж<ast.Node>>(moves: true);
-
+internal static slice<ж<ast.Node>> transformDecoratorsOfParameters⁔(/*this*/ ref LegacyDecoratorsTransformer tx, slice<slice<ж<ast.Node>>> parameters) {
     slice<ж<ast.Node>> results = default;
     foreach (var (i, decorators) in range(parameters)) {
         if (len(decorators) > 0) {
@@ -827,33 +821,29 @@ internal static slice<ж<ast.Node>> transformDecoratorsOfParameters(this ref Leg
                     i,
                     decorator.Expression().Loc);
                 tx.Transformer.EmitContext().SetEmitFlags(helper, printer.EFNoComments);
-                results = append(resultsᴷ, results, helper);
+                results = append(results, helper);
             }
         }
     }
-    results = move2heap(resultsᴷ, results);
     return results;
 }
 
-internal static slice<ж<ast.Node>> transformDecorators(this ref LegacyDecoratorsTransformer tx, slice<ж<ast.Node>> decorators) {
-    var resultsᴷ = new stackAppend<ж<ast.Node>>(moves: true);
-
+internal static slice<ж<ast.Node>> transformDecorators⁔(/*this*/ ref LegacyDecoratorsTransformer tx, slice<ж<ast.Node>> decorators) {
     slice<ж<ast.Node>> results = default;
     foreach (var (_, d) in range(decorators)) {
-        results = append(resultsᴷ, results, tx.Transformer.Visitor().VisitNode(d.Expression()));
+        results = append(results, tx.Transformer.Visitor().VisitNode(d.Expression()));
     }
-    results = move2heap(resultsᴷ, results);
     return results;
 }
 
-internal static ж<ast.Node> getClassMemberPrefix(this ref LegacyDecoratorsTransformer tx, ж<ast.ClassDeclaration> node, ж<ast.Node> member) {
+internal static ж<ast.Node> getClassMemberPrefix⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ClassDeclaration> node, ж<ast.Node> member) {
     if (ast.IsStatic(member)) {
         return tx.Transformer.Factory().GetDeclarationName(node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     }
     return tx.getClassPrototype(node);
 }
 
-internal static ж<ast.Node> getClassPrototype(this ref LegacyDecoratorsTransformer tx, ж<ast.ClassDeclaration> node) {
+internal static ж<ast.Node> getClassPrototype⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ClassDeclaration> node) {
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
         tx.Transformer.Factory().GetDeclarationName(node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
         nil,
@@ -861,7 +851,7 @@ internal static ж<ast.Node> getClassPrototype(this ref LegacyDecoratorsTransfor
         ast.NodeFlagsNone);
 }
 
-internal static ж<ast.Node> getExpressionForPropertyName(this ref LegacyDecoratorsTransformer tx, ж<ast.Node> Ꮡmember, bool generateNameForComputedPropertyName) {
+internal static ж<ast.Node> getExpressionForPropertyName⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.Node> Ꮡmember, bool generateNameForComputedPropertyName) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var name = member.Name();
@@ -879,4 +869,4 @@ internal static ж<ast.Node> getExpressionForPropertyName(this ref LegacyDecorat
     }
 }
 
-} // end tstransformsᴛLegacyDecoratorsTransformer
+} // end tstransforms_package

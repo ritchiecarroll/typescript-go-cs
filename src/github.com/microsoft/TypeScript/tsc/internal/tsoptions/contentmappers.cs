@@ -12,8 +12,8 @@ using Δvfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 
 partial class tsoptions_package {
 
-internal static (contentmapper.Manifest, @string, ж<ast.Diagnostic>) resolveContentMapperManifest(ParseConfigHost host, @string containingFile, @string packageName) {
-    var resolver = module.NewResolver(new ParseConfigHostᴠResolutionHost(host), Ꮡ(new core.CompilerOptions(ModuleResolution: core.ModuleResolutionKindBundler)), "", "", default);
+internal static partial (contentmapper.Manifest, @string, ж<ast.Diagnostic>) resolveContentMapperManifest(ParseConfigHost host, @string containingFile, @string packageName) {
+    var resolver = module.NewResolver(ParseConfigHostᴠResolutionHost.ᐧFrom(host), Ꮡ(new core.CompilerOptions(ModuleResolution: core.ModuleResolutionKindBundler)), "", "", default);
     var resolved = resolver.ResolvePackageDirectory(packageName, containingFile, core.ResolutionModeNone, default);
     if (resolved == nil || resolved.ResolvedFileName == ""u8) {
         return (new contentmapper.Manifest(), "", ast.NewCompilerDiagnostic(diagnostics.The_content_mapper_package_0_could_not_be_resolved, packageName));

@@ -9,7 +9,6 @@ using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 using System.Runtime.CompilerServices;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using path;
-using time = time_package;
 
 partial class bundled_package {
 
@@ -23,7 +22,7 @@ public static @string LibPath() {
     return libPath();
 }
 
-internal static Func<@string> bundledSourceDir = sync.OnceValue([MethodImpl(MethodImplOptions.NoInlining)] @string () => {
+internal static Func<@string> bundledSourceDir = sync.OnceValue([MethodImpl(MethodImplOptions.NoInlining), GoFunc("init.func1")] @string () => {
     var (_, filename, _, ok) = runtime.Caller(0);
     if (!ok) {
         throw panic("bundled: could not get current filename");
@@ -31,14 +30,14 @@ internal static Func<@string> bundledSourceDir = sync.OnceValue([MethodImpl(Meth
     return filepath.Dir(filepath.FromSlash(filename));
 });
 
-internal static Func<@string> testingLibPath = sync.OnceValue(@string () => {
+internal static Func<@string> testingLibPath = sync.OnceValue([GoFunc("init.func2")] @string () => {
     if (!testing.Testing()) {
         throw panic("bundled: TestingLibPath should only be called during tests");
     }
     return tspath.NormalizeSlashes(filepath.Join(bundledSourceDir(), "libs"));
 });
 
-public static @string TestingLibPath() {
+public static partial @string TestingLibPath() {
     return testingLibPath();
 }
 

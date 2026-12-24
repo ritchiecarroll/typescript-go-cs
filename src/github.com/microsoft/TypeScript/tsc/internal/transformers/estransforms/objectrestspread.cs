@@ -5,7 +5,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -17,96 +16,90 @@ partial struct objectRestSpreadTransformer {
     internal map<ж<ast.Node>, EmptyStruct> parametersWithPrecedingObjectRestOrSpread;
 }
 
-} partial class estransformsᴛobjectRestSpreadTransformer {
+internal static ж<ast.Node> visit⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-internal static ж<ast.Node> visit(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsESObjectRestOrSpread) == 0 && ch.parametersWithPrecedingObjectRestOrSpread == nil) {
-            return Ꮡnode;
-        }
-        var expressionResultIsUnused = ch.expressionResultIsUnused;
-        ch.expressionResultIsUnused = false;
-        defer(() => {
-            Ꮡch.Value.expressionResultIsUnused = expressionResultIsUnused;
-        }, ref ᒐ);
-        switch (node.Kind) {
-        case var ᴛ when ᴛ == ast.KindSourceFile: {
-            return ch.visitSourceFile(node.AsSourceFile());
-        }
-        case var ᴛ when ᴛ == ast.KindObjectLiteralExpression: {
-            return ch.visitObjectLiteralExpression(node.AsObjectLiteralExpression());
-        }
-        case var ᴛ when ᴛ == ast.KindBinaryExpression: {
-            return Ꮡch.visitBinaryExpression(node.AsBinaryExpression(), expressionResultIsUnused);
-        }
-        case var ᴛ when ᴛ == ast.KindExpressionStatement: {
-            ch.expressionResultIsUnused = true;
-            return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
-        }
-        case var ᴛ when ᴛ == ast.KindParenthesizedExpression: {
-            ch.expressionResultIsUnused = expressionResultIsUnused;
-            return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
-        }
-        case var ᴛ when ᴛ == ast.KindForOfStatement: {
-            return ch.visitForOftatement(node.AsForInOrOfStatement());
-        }
-        case var ᴛ when ᴛ == ast.KindVariableStatement: {
-            return ch.visitVariableStatement(node.AsVariableStatement());
-        }
-        case var ᴛ when ᴛ == ast.KindVariableDeclaration: {
-            return Ꮡch.visitVariableDeclaration(node.AsVariableDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindCatchClause: {
-            return Ꮡch.visitCatchClause(node.AsCatchClause());
-        }
-        case var ᴛ when ᴛ == ast.KindParameter: {
-            return ch.visitParameter(node.AsParameterDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindConstructor: {
-            return Ꮡch.visitContructorDeclaration(node.AsConstructorDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindGetAccessor: {
-            return Ꮡch.visitGetAccessorDeclaration(node.AsGetAccessorDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindSetAccessor: {
-            return Ꮡch.visitSetAccessorDeclaration(node.AsSetAccessorDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindMethodDeclaration: {
-            return Ꮡch.visitMethodDeclaration(node.AsMethodDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindFunctionDeclaration: {
-            return Ꮡch.visitFunctionDeclaration(node.AsFunctionDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindArrowFunction: {
-            return Ꮡch.visitArrowFunction(node.AsArrowFunction());
-        }
-        case var ᴛ when ᴛ == ast.KindFunctionExpression: {
-            return Ꮡch.visitFunctionExpression(node.AsFunctionExpression());
-        }
-        default: {
-            return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
-        }}
-
+    if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsESObjectRestOrSpread) == 0 && ch.parametersWithPrecedingObjectRestOrSpread == nil) {
+        return Ꮡnode;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var expressionResultIsUnused = ch.expressionResultIsUnused;
+    ch.expressionResultIsUnused = false;
+    defer([GoFunc("(*objectRestSpreadTransformer).visit.func1")] () => {
+        Ꮡch.Value.expressionResultIsUnused = expressionResultIsUnused;
+    }, ref ᒐ);
+    switch (node.Kind) {
+    case var ᴛ when ᴛ == ast.KindSourceFile: {
+        return ch.visitSourceFile(node.AsSourceFile());
+    }
+    case var ᴛ when ᴛ == ast.KindObjectLiteralExpression: {
+        return ch.visitObjectLiteralExpression(node.AsObjectLiteralExpression());
+    }
+    case var ᴛ when ᴛ == ast.KindBinaryExpression: {
+        return Ꮡch.visitBinaryExpression(node.AsBinaryExpression(), expressionResultIsUnused);
+    }
+    case var ᴛ when ᴛ == ast.KindExpressionStatement: {
+        ch.expressionResultIsUnused = true;
+        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
+    }
+    case var ᴛ when ᴛ == ast.KindParenthesizedExpression: {
+        ch.expressionResultIsUnused = expressionResultIsUnused;
+        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
+    }
+    case var ᴛ when ᴛ == ast.KindForOfStatement: {
+        return ch.visitForOftatement(node.AsForInOrOfStatement());
+    }
+    case var ᴛ when ᴛ == ast.KindVariableStatement: {
+        return ch.visitVariableStatement(node.AsVariableStatement());
+    }
+    case var ᴛ when ᴛ == ast.KindVariableDeclaration: {
+        return Ꮡch.visitVariableDeclaration(node.AsVariableDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindCatchClause: {
+        return Ꮡch.visitCatchClause(node.AsCatchClause());
+    }
+    case var ᴛ when ᴛ == ast.KindParameter: {
+        return ch.visitParameter(node.AsParameterDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindConstructor: {
+        return Ꮡch.visitContructorDeclaration(node.AsConstructorDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindGetAccessor: {
+        return Ꮡch.visitGetAccessorDeclaration(node.AsGetAccessorDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindSetAccessor: {
+        return Ꮡch.visitSetAccessorDeclaration(node.AsSetAccessorDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindMethodDeclaration: {
+        return Ꮡch.visitMethodDeclaration(node.AsMethodDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindFunctionDeclaration: {
+        return Ꮡch.visitFunctionDeclaration(node.AsFunctionDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindArrowFunction: {
+        return Ꮡch.visitArrowFunction(node.AsArrowFunction());
+    }
+    case var ᴛ when ᴛ == ast.KindFunctionExpression: {
+        return Ꮡch.visitFunctionExpression(node.AsFunctionExpression());
+    }
+    default: {
+        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
+    }}
 
-internal static ж<ast.Node> visitSourceFile(this ref objectRestSpreadTransformer ch, ж<ast.SourceFile> node) {
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.SourceFile> node) {
     var visited = ch.Transformer.Visitor().VisitEachChild(node.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     ch.Transformer.EmitContext().AddEmitHelper(visited.AsNode(), ch.Transformer.EmitContext().ReadEmitHelpers().ꓸꓸꓸ);
     return visited;
 }
 
-internal static ж<ast.Node> visitParameter(this ref objectRestSpreadTransformer ch, ж<ast.ParameterDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitParameter⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.ParameterDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ch.parametersWithPrecedingObjectRestOrSpread != nil) {
-        var (_, ok) = ch.parametersWithPrecedingObjectRestOrSpread[Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ꟷ]; if (ok) {
+        var evalᴛ1 = Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var (_, ok) = ch.parametersWithPrecedingObjectRestOrSpread[evalᴛ1, ꟷ]; if (ok) {
             var name = node.Name();
             if (ast.IsBindingPattern(name)) {
                 name = ch.Transformer.Factory().NewGeneratedNameForNode(Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -122,19 +115,25 @@ internal static ж<ast.Node> visitParameter(this ref objectRestSpreadTransformer
         }
     }
     if ((ast.SubtreeFacts)(Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread) != 0) {
-        return ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
+        var evalᴛ2 = ch.Transformer.Factory();
+        var evalᴛ3 = ch.Transformer.Factory();
+        var evalᴛ4 = Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ5 = evalᴛ3.NewGeneratedNameForNode(evalᴛ4);
+        var evalᴛ6 = ch.Transformer.Visitor();
+        var evalᴛ7 = evalᴛ6.VisitNode(node.Initializer);
+        return evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
             Ꮡnode,
             nil,
             node.DotDotDotToken,
-            ch.Transformer.Factory().NewGeneratedNameForNode(Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+            evalᴛ5,
             nil,
             nil,
-            ch.Transformer.Visitor().VisitNode(node.Initializer));
+            evalᴛ7);
     }
     return ch.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static map<ж<ast.Node>, EmptyStruct> collectParametersWithPrecedingObjectRestOrSpread(this ref objectRestSpreadTransformer ch, ж<ast.Node> Ꮡnode) {
+internal static map<ж<ast.Node>, EmptyStruct> collectParametersWithPrecedingObjectRestOrSpread⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     map<ж<ast.Node>, EmptyStruct> result = default;
@@ -148,182 +147,175 @@ internal static map<ж<ast.Node>, EmptyStruct> collectParametersWithPrecedingObj
     return result;
 }
 
-} partial class estransforms_package {
-
 partial struct oldParamScope /*map[ж<ast.Node>, EmptyStruct]*/;
 
-} partial class estransformsᴛobjectRestSpreadTransformer {
-
-internal static oldParamScope enterParameterListContext(this ref objectRestSpreadTransformer ch, ж<ast.Node> node) {
+internal static oldParamScope enterParameterListContext⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.Node> node) {
     var old = ch.parametersWithPrecedingObjectRestOrSpread;
     ch.parametersWithPrecedingObjectRestOrSpread = ch.collectParametersWithPrecedingObjectRestOrSpread(node);
     return (oldParamScope)old;
 }
 
-internal static void exitParameterListContext(this ref objectRestSpreadTransformer ch, oldParamScope scope) {
+internal static void exitParameterListContext⁔(/*this*/ ref objectRestSpreadTransformer ch, oldParamScope scope) {
     ch.parametersWithPrecedingObjectRestOrSpread = (map<ж<ast.Node>, EmptyStruct>)scope;
 }
 
-internal static ж<ast.Node> visitContructorDeclaration(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.ConstructorDeclaration> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        var old = ch.enterParameterListContext(Ꮡnode.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
-            Ꮡnode,
-            Ꮡnode.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers(),
-            nil,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
-            nil,
-            nil,
-            Ꮡch.transformFunctionBody(Ꮡnode.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> visitGetAccessorDeclaration(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.GetAccessorDeclaration> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        var old = ch.enterParameterListContext(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
-            Ꮡnode,
-            Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-            nil,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
-            nil,
-            nil,
-            Ꮡch.transformFunctionBody(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> visitSetAccessorDeclaration(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.SetAccessorDeclaration> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        var old = ch.enterParameterListContext(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
-            Ꮡnode,
-            Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-            nil,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
-            nil,
-            nil,
-            Ꮡch.transformFunctionBody(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> visitMethodDeclaration(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.MethodDeclaration> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        var old = ch.enterParameterListContext(Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
-            Ꮡnode,
-            Ꮡnode.of(ast.MethodDeclaration.ᏑNamedMemberBase).Modifiers(),
-            node.AsteriskToken,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-            node.PostfixToken,
-            nil,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
-            nil,
-            nil,
-            Ꮡch.transformFunctionBody(Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> visitFunctionDeclaration(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.FunctionDeclaration> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        var old = ch.enterParameterListContext(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
-            Ꮡnode,
-            Ꮡnode.of(ast.FunctionDeclaration.ᏑModifiersBase).Modifiers(),
-            node.AsteriskToken,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-            nil,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
-            nil,
-            nil,
-            Ꮡch.transformFunctionBody(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> visitArrowFunction(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.ArrowFunction> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        var old = ch.enterParameterListContext(Ꮡnode.of(ast.ArrowFunction.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateArrowFunction(
-            Ꮡnode,
-            Ꮡnode.of(ast.ArrowFunction.ᏑModifiersBase).Modifiers(),
-            nil,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
-            nil,
-            nil,
-            node.EqualsGreaterThanToken,
-            Ꮡch.transformFunctionBody(Ꮡnode.of(ast.ArrowFunction.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> visitFunctionExpression(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.FunctionExpression> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ch = ref Ꮡch.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        var old = ch.enterParameterListContext(Ꮡnode.of(ast.FunctionExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionExpression(
-            Ꮡnode,
-            Ꮡnode.of(ast.FunctionExpression.ᏑModifiersBase).Modifiers(),
-            node.AsteriskToken,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-            nil,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
-            nil,
-            nil,
-            Ꮡch.transformFunctionBody(Ꮡnode.of(ast.FunctionExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> transformFunctionBody(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitContructorDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.ConstructorDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
-    var suffixᴷ = new stackAppend<ж<ast.Node>>();
+
+    var old = ch.enterParameterListContext(Ꮡnode.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
+    return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
+        Ꮡnode,
+        Ꮡnode.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers(),
+        nil,
+        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
+        nil,
+        nil,
+        Ꮡch.transformFunctionBody(Ꮡnode.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.GetAccessorDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
+
+    var old = ch.enterParameterListContext(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
+    return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
+        Ꮡnode,
+        Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
+        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
+        nil,
+        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
+        nil,
+        nil,
+        Ꮡch.transformFunctionBody(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.SetAccessorDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
+
+    var old = ch.enterParameterListContext(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
+    return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
+        Ꮡnode,
+        Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
+        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
+        nil,
+        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
+        nil,
+        nil,
+        Ꮡch.transformFunctionBody(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.MethodDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
+
+    var old = ch.enterParameterListContext(Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
+    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.MethodDeclaration.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.Parameters);
+    var evalᴛ8 = Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ9 = Ꮡch.transformFunctionBody(evalᴛ8);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
+        Ꮡnode,
+        evalᴛ2,
+        node.AsteriskToken,
+        evalᴛ5,
+        node.PostfixToken,
+        nil,
+        evalᴛ7,
+        nil,
+        nil,
+        evalᴛ9);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitFunctionDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.FunctionDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
+
+    var old = ch.enterParameterListContext(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
+    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.FunctionDeclaration.ᏑModifiersBase).Modifiers();
+    var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.Parameters);
+    var evalᴛ8 = Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ9 = Ꮡch.transformFunctionBody(evalᴛ8);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
+        Ꮡnode,
+        evalᴛ2,
+        node.AsteriskToken,
+        evalᴛ5,
+        nil,
+        evalᴛ7,
+        nil,
+        nil,
+        evalᴛ9);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitArrowFunction⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.ArrowFunction> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
+
+    var old = ch.enterParameterListContext(Ꮡnode.of(ast.ArrowFunction.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
+    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.ArrowFunction.ᏑModifiersBase).Modifiers();
+    var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = evalᴛ3.VisitNodes(node.Parameters);
+    var evalᴛ5 = Ꮡnode.of(ast.ArrowFunction.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = Ꮡch.transformFunctionBody(evalᴛ5);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateArrowFunction(
+        Ꮡnode,
+        evalᴛ2,
+        nil,
+        evalᴛ4,
+        nil,
+        nil,
+        node.EqualsGreaterThanToken,
+        evalᴛ6);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitFunctionExpression⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.FunctionExpression> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var ch = ref Ꮡch.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
+
+    var old = ch.enterParameterListContext(Ꮡnode.of(ast.FunctionExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
+    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.FunctionExpression.ᏑModifiersBase).Modifiers();
+    var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.Parameters);
+    var evalᴛ8 = Ꮡnode.of(ast.FunctionExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ9 = Ꮡch.transformFunctionBody(evalᴛ8);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionExpression(
+        Ꮡnode,
+        evalᴛ2,
+        node.AsteriskToken,
+        evalᴛ5,
+        nil,
+        evalᴛ7,
+        nil,
+        nil,
+        evalᴛ9);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> transformFunctionBody⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.Node> Ꮡnode) {
+    ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).EmitContext().StartVariableEnvironment();
     var body = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Body());
@@ -359,7 +351,7 @@ internal static ж<ast.Node> transformFunctionBody(this ж<objectRestSpreadTrans
         var list = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
         list.Loc = body.Loc;
         body = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(list, true);
-        suffix = append(suffixᴷ, suffix, ret);
+        suffix = append(suffix, ret);
     }
 
     var newStatementList = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(appendꓸꓸꓸ(appendꓸꓸꓸ(appendꓸꓸꓸ(prefix, extras), newStatements), suffix));
@@ -367,7 +359,7 @@ internal static ж<ast.Node> transformFunctionBody(this ж<objectRestSpreadTrans
     return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(body.AsBlock(), newStatementList, body.AsBlock().MultiLine);
 }
 
-internal static slice<ж<ast.Node>> collectObjectRestAssignments(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.Node> Ꮡnode) {
+internal static slice<ж<ast.Node>> collectObjectRestAssignments⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var containsPrecedingObjectRestOrSpread = false;
@@ -386,7 +378,9 @@ internal static slice<ж<ast.Node>> collectObjectRestAssignments(this ж<objectR
                         if (declarations.Kind == ast.KindSyntaxList) {
                             decls = declarations.AsSyntaxList().Value.Children;
                         }
-                        declarationList.AsVariableDeclarationList().Declarations.Nodes = appendꓸꓸꓸ(declarationList.AsVariableDeclarationList().Declarations.Nodes, decls);
+                        var evalᴛ1 = declarationList.AsVariableDeclarationList();
+                        var evalᴛ2 = declarationList.AsVariableDeclarationList();
+                        evalᴛ1.Declarations.Nodes = appendꓸꓸꓸ(evalᴛ2.Declarations.Nodes, decls);
                         var statement = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, declarationList);
                         Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).EmitContext().AddEmitFlags(statement, printer.EFCustomPrologue);
                         results = append(results, statement);
@@ -433,7 +427,9 @@ internal static slice<ж<ast.Node>> collectObjectRestAssignments(this ж<objectR
                 if (declarations.Kind == ast.KindSyntaxList) {
                     decls = declarations.AsSyntaxList().Value.Children;
                 }
-                declarationList.AsVariableDeclarationList().Declarations.Nodes = appendꓸꓸꓸ(declarationList.AsVariableDeclarationList().Declarations.Nodes, decls);
+                var evalᴛ3 = declarationList.AsVariableDeclarationList();
+                var evalᴛ4 = declarationList.AsVariableDeclarationList();
+                evalᴛ3.Declarations.Nodes = appendꓸꓸꓸ(evalᴛ4.Declarations.Nodes, decls);
                 var statement = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, declarationList);
                 Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).EmitContext().AddEmitFlags(statement, printer.EFCustomPrologue);
                 results = append(results, statement);
@@ -444,7 +440,7 @@ internal static slice<ж<ast.Node>> collectObjectRestAssignments(this ж<objectR
     return results;
 }
 
-internal static ж<ast.Node> visitCatchClause(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.CatchClause> Ꮡnode) {
+internal static ж<ast.Node> visitCatchClause⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.CatchClause> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.VariableDeclaration != nil && ast.IsBindingPattern(node.VariableDeclaration.Name()) && (ast.SubtreeFacts)(node.VariableDeclaration.Name().SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread) != 0) {
@@ -478,7 +474,7 @@ internal static ж<ast.Node> visitCatchClause(this ж<objectRestSpreadTransforme
     return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.CatchClause.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitVariableStatement(this ref objectRestSpreadTransformer ch, ж<ast.VariableStatement> node) {
+internal static ж<ast.Node> visitVariableStatement⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.VariableStatement> node) {
     if (ast.HasSyntacticModifier(node.of(ast.VariableStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsExport)) {
         var oldInExportedVariableStatement = ch.inExportedVariableStatement;
         ch.inExportedVariableStatement = true;
@@ -489,7 +485,7 @@ internal static ж<ast.Node> visitVariableStatement(this ref objectRestSpreadTra
     return ch.Transformer.Visitor().VisitEachChild(node.of(ast.VariableStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitVariableDeclaration(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.VariableDeclaration> node) {
+internal static ж<ast.Node> visitVariableDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.VariableDeclaration> node) {
     ref var ch = ref Ꮡch.DerefOrNull();
 
     if (ch.inExportedVariableStatement) {
@@ -501,7 +497,7 @@ internal static ж<ast.Node> visitVariableDeclaration(this ж<objectRestSpreadTr
     return Ꮡch.visitVariableDeclarationWorker(node, false);
 }
 
-internal static ж<ast.Node> visitVariableDeclarationWorker(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.VariableDeclaration> Ꮡnode, bool exported) {
+internal static partial ж<ast.Node> visitVariableDeclarationWorker⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.VariableDeclaration> Ꮡnode, bool exported) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsBindingPattern(node.Name()) && (ast.SubtreeFacts)(Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread) != 0) {
@@ -513,7 +509,7 @@ internal static ж<ast.Node> visitVariableDeclarationWorker(this ж<objectRestSp
     return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitForOftatement(this ref objectRestSpreadTransformer ch, ж<ast.ForInOrOfStatement> Ꮡnode) {
+internal static ж<ast.Node> visitForOftatement⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.ForInOrOfStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.SubtreeFacts)(node.Initializer.SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread) != 0 || (ast.IsAssignmentPattern(node.Initializer) && ast.ContainsObjectRestOrSpread(node.Initializer))) {
@@ -566,7 +562,7 @@ internal static ж<ast.Node> visitForOftatement(this ref objectRestSpreadTransfo
     return ch.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ForInOrOfStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitBinaryExpression(this ж<objectRestSpreadTransformer> Ꮡch, ж<ast.BinaryExpression> Ꮡnode, bool expressionResultIsUnused) {
+internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.BinaryExpression> Ꮡnode, bool expressionResultIsUnused) {
     ref var ch = ref Ꮡch.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -586,7 +582,7 @@ internal static ж<ast.Node> visitBinaryExpression(this ж<objectRestSpreadTrans
     return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitObjectLiteralExpression(this ref objectRestSpreadTransformer ch, ж<ast.ObjectLiteralExpression> Ꮡnode) {
+internal static ж<ast.Node> visitObjectLiteralExpression⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.ObjectLiteralExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (((ast.SubtreeFacts)(Ꮡnode.of(ast.ObjectLiteralExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread)) == 0) {
@@ -610,7 +606,7 @@ internal static ж<ast.Node> visitObjectLiteralExpression(this ref objectRestSpr
     return ch.Transformer.Factory().NewAssignHelper(objects, ch.compilerOptions.GetEmitScriptTarget());
 }
 
-internal static slice<ж<ast.Node>> chunkObjectLiteralElements(this ref objectRestSpreadTransformer ch, ж<ast.NodeList> Ꮡlist) {
+internal static slice<ж<ast.Node>> chunkObjectLiteralElements⁔(/*this*/ ref objectRestSpreadTransformer ch, ж<ast.NodeList> Ꮡlist) {
     ref var list = ref Ꮡlist.DerefOrNull();
 
     if (Ꮡlist == nil || len(list.Nodes) == 0) {
@@ -642,8 +638,6 @@ internal static slice<ж<ast.Node>> chunkObjectLiteralElements(this ref objectRe
     }
     return objects;
 }
-
-} partial class estransforms_package {
 
 internal static ж<transformers.Transformer> newObjectRestSpreadTransformer(ж<transformers.TransformOptions> Ꮡopts) {
     ref var opts = ref Ꮡopts.DerefOrNull();

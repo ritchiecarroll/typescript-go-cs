@@ -4,8 +4,7 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸany = Span<any>;
-using static binder_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class binder_package {
 
@@ -25,13 +24,11 @@ partial struct NameResolver {
     public Action<ж<ast.Node>, ж<ast.Symbol>, ast.SymbolFlags, ж<ast.Node>, ж<ast.Node>, bool> OnSuccessfullyResolvedSymbol;
 }
 
-} partial class binderᴛNameResolver {
-
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 internal static readonly @string verbatimModuleSyntaxˢ = "verbatimModuleSyntax"u8;
 internal static readonly @string isolatedModulesˢ = "isolatedModules"u8;
 
-public static ж<ast.Symbol> Resolve(this ж<NameResolver> Ꮡr, ж<ast.Node> Ꮡlocation, @string name, ast.SymbolFlags meaning, ж<diagnostics.Message> nameNotFoundMessage, bool isUse, bool excludeGlobals) {
+internal static ж<ast.Symbol> Resolve⁔(/*this*/ ж<NameResolver> Ꮡr, ж<ast.Node> Ꮡlocation, @string name, ast.SymbolFlags meaning, ж<diagnostics.Message> nameNotFoundMessage, bool isUse, bool excludeGlobals) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var location = ref Ꮡlocation.DerefOrNull();
 
@@ -304,7 +301,7 @@ break_loop:;
     return result;
 }
 
-internal static bool useOuterVariableScopeInParameter(this ж<NameResolver> Ꮡr, ж<ast.Symbol> Ꮡresult, ж<ast.Node> Ꮡlocation, ж<ast.Node> lastLocation) {
+internal static partial bool useOuterVariableScopeInParameter⁔(/*this*/ ж<NameResolver> Ꮡr, ж<ast.Symbol> Ꮡresult, ж<ast.Node> Ꮡlocation, ж<ast.Node> lastLocation) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var result = ref Ꮡresult.DerefOrNull();
     ref var location = ref Ꮡlocation.DerefOrNull();
@@ -329,14 +326,14 @@ internal static bool useOuterVariableScopeInParameter(this ж<NameResolver> Ꮡr
     return false;
 }
 
-internal static bool requiresScopeChange(this ж<NameResolver> Ꮡr, ж<ast.Node> Ꮡnode) {
+internal static bool requiresScopeChange⁔(/*this*/ ж<NameResolver> Ꮡr, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var d = node.AsParameterDeclaration();
     return Ꮡr.requiresScopeChangeWorker(d.Name()) || (~d).Initializer != nil && Ꮡr.requiresScopeChangeWorker((~d).Initializer);
 }
 
-internal static bool requiresScopeChangeWorker(this ж<NameResolver> Ꮡr, ж<ast.Node> Ꮡnode) {
+internal static bool requiresScopeChangeWorker⁔(/*this*/ ж<NameResolver> Ꮡr, ж<ast.Node> Ꮡnode) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -363,20 +360,20 @@ internal static bool requiresScopeChangeWorker(this ж<NameResolver> Ꮡr, ж<as
         if (ast.IsTypeNode(Ꮡnode)) {
             return false;
         }
-        return node.ForEachChild(new Func<ж<ast.Node>, bool>(Ꮡr.requiresScopeChangeWorker));
+        return node.ForEachChild(new ast.Visitor(Ꮡr.requiresScopeChangeWorker));
     }}
 
 }
 
-internal static void error(this ref NameResolver r, ж<ast.Node> location, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static partial void error⁔(/*this*/ ref NameResolver r, ж<ast.Node> location, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     if (r.Error != nil) {
         r.Error(location, message, args.ꓸꓸꓸ);
     }
 }
 
-internal static ж<ast.Symbol> getSymbolOfDeclaration(this ref NameResolver r, ж<ast.Node> Ꮡnode) {
+internal static partial ж<ast.Symbol> getSymbolOfDeclaration⁔(/*this*/ ref NameResolver r, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (r.GetSymbolOfDeclaration != nil) {
@@ -386,7 +383,7 @@ internal static ж<ast.Symbol> getSymbolOfDeclaration(this ref NameResolver r, �
     return node.Symbol();
 }
 
-internal static ж<ast.Symbol> lookup(this ref NameResolver r, ast.SymbolTable symbols, @string name, ast.SymbolFlags meaning) {
+internal static partial ж<ast.Symbol> lookup⁔(/*this*/ ref NameResolver r, ast.SymbolTable symbols, @string name, ast.SymbolFlags meaning) {
     if (r.Lookup != nil) {
         return r.Lookup(symbols, name, meaning);
     }
@@ -401,14 +398,12 @@ internal static ж<ast.Symbol> lookup(this ref NameResolver r, ast.SymbolTable s
     return default;
 }
 
-internal static ж<ast.Symbol> argumentsSymbol(this ref NameResolver r) {
+internal static ж<ast.Symbol> argumentsSymbol⁔(/*this*/ ref NameResolver r) {
     if (r.ArgumentsSymbol == nil) {
         r.ArgumentsSymbol = Ꮡ(new ast.Symbol(Name: "arguments", Flags: (ast.SymbolFlags)(ast.SymbolFlagsProperty | ast.SymbolFlagsTransient)));
     }
     return r.ArgumentsSymbol;
 }
-
-} partial class binder_package {
 
 public static ж<ast.Symbol> GetLocalSymbolForExportDefault(ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();

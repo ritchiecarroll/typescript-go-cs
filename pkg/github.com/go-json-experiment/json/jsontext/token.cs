@@ -11,7 +11,6 @@ using strconv = strconv_package;
 using jsonflags = go.github.com.go_json_experiment.json.@internal.jsonflags_package;
 using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 using go.github.com.go_json_experiment.json.@internal;
-using static jsontext_package;
 
 partial class jsontext_package {
 
@@ -107,9 +106,7 @@ public static Token Uint(uint64 n) {
     return new Token(str: "u", num: (uint64)n);
 }
 
-} partial class jsontextᴛToken {
-
-public static Token Clone(this Token t) {
+internal static Token Clone⁔(/*this*/ Token t) {
     var raw = t.raw; if (raw != nil) {
         if (t.raw.prevStart == 0) {
             switch (t.raw) {
@@ -146,7 +143,7 @@ public static Token Clone(this Token t) {
     return t;
 }
 
-public static bool Bool(this Token t) {
+internal static bool Bool⁔(/*this*/ Token t) {
     switch (t.raw) {
     case var ᴛ when ᴛ == True.raw: {
         return true;
@@ -161,7 +158,7 @@ public static bool Bool(this Token t) {
 
 }
 
-internal static (slice<byte>, error) appendString(this Token t, slice<byte> dst, ж<jsonflags.Flags> flags) {
+internal static (slice<byte>, error) appendString⁔(/*this*/ Token t, slice<byte> dst, ж<jsonflags.Flags> flags) {
     var raw = t.raw; if (raw != nil) {
         var buf = raw.previousBuffer();
         if (((Kind)buf[0]) == (rune)'"') {
@@ -178,14 +175,14 @@ internal static (slice<byte>, error) appendString(this Token t, slice<byte> dst,
     throw panic("invalid JSON token kind: " + t.Kind().String());
 }
 
-public static @string String(this Token t) {
+internal static @string String⁔(/*this*/ Token t) {
     var (s, b) = t.@string();
     if (len(b) > 0) {
         return (@string)b;
     }
     return s;
 }
-internal static (@string, slice<byte>) @string(this Token t) {
+internal static (@string, slice<byte>) string⁔(/*this*/ Token t) {
     var raw = t.raw; if (raw != nil) {
         if ((uint64)raw.previousOffsetStart() != t.num) {
             throw panic(invalidTokenPanic);
@@ -219,7 +216,7 @@ internal static (@string, slice<byte>) @string(this Token t) {
     return ("<invalid jsontext.Token>", default);
 }
 
-internal static (slice<byte>, error) appendNumber(this Token t, slice<byte> dst, ж<jsonflags.Flags> flags) {
+internal static (slice<byte>, error) appendNumber⁔(/*this*/ Token t, slice<byte> dst, ж<jsonflags.Flags> flags) {
     var raw = t.raw; if (raw != nil) {
         var buf = raw.previousBuffer();
         if (((Kind)buf[0]).normalize() == (rune)'0') {
@@ -246,17 +243,17 @@ internal static (slice<byte>, error) appendNumber(this Token t, slice<byte> dst,
     throw panic("invalid JSON token kind: " + t.Kind().String());
 }
 
-public static (float32, error) Float32(this Token t) {
+internal static (float32, error) Float32⁔(/*this*/ Token t) {
     var (f, err) = t.@float(32);
     return ((float32)f, err);
 }
 
-public static (float64, error) Float(this Token t) {
+internal static (float64, error) Float⁔(/*this*/ Token t) {
     var (f, err) = t.@float(64);
     return ((float64)f, err);
 }
 
-internal static (float64, error) @float(this Token t, nint bits) {
+internal static (float64, error) float⁔(/*this*/ Token t, nint bits) {
     var raw = t.raw; if (raw != nil) {
         if ((uint64)raw.previousOffsetStart() != t.num) {
             throw panic(invalidTokenPanic);
@@ -308,7 +305,7 @@ internal static (float64, error) @float(this Token t, nint bits) {
     throw panic("invalid JSON token kind: " + t.Kind().String());
 }
 
-public static (int64, error) Int(this Token t) {
+internal static (int64, error) Int⁔(/*this*/ Token t) {
     var raw = t.raw; if (raw != nil) {
         if ((uint64)raw.previousOffsetStart() != t.num) {
             throw panic(invalidTokenPanic);
@@ -375,8 +372,6 @@ public static (int64, error) Int(this Token t) {
     throw panic("invalid JSON token kind: " + t.Kind().String());
 }
 
-} partial class jsontext_package {
-
 internal static int64 f64toi64(float64 f64) {
     switch (ᐧ) {
     case {} when math.IsNaN(f64): {
@@ -394,9 +389,7 @@ internal static int64 f64toi64(float64 f64) {
 
 }
 
-} partial class jsontextᴛToken {
-
-public static (uint64, error) Uint(this Token t) {
+internal static (uint64, error) Uint⁔(/*this*/ Token t) {
     var raw = t.raw; if (raw != nil) {
         if ((uint64)raw.previousOffsetStart() != t.num) {
             throw panic(invalidTokenPanic);
@@ -451,8 +444,6 @@ public static (uint64, error) Uint(this Token t) {
     throw panic("invalid JSON token kind: " + t.Kind().String());
 }
 
-} partial class jsontext_package {
-
 internal static uint64 f64tou64(float64 f64) {
     switch (ᐧ) {
     case {} when math.IsNaN(f64): {
@@ -470,9 +461,7 @@ internal static uint64 f64tou64(float64 f64) {
 
 }
 
-} partial class jsontextᴛToken {
-
-public static Kind Kind(this Token t) {
+internal static Kind Kind⁔(/*this*/ Token t) {
     switch (ᐧ) {
     case {} when t.raw != nil: {
         var raw = t.raw;
@@ -493,8 +482,6 @@ public static Kind Kind(this Token t) {
 
 }
 
-} partial class jsontext_package {
-
 partial struct Kind /*num:byte*/;
 
 public static Kind KindInvalid => 0;
@@ -510,9 +497,7 @@ public static Kind KindEndArray => /* ']' */ 93;
 
 internal static Kind invalidKind => 0;
 
-} partial class jsontextᴛKind {
-
-public static @string String(this Kind k) {
+internal static @string String⁔(/*this*/ Kind k) {
     switch (k) {
     case var ᴛ when ᴛ == (Kind)(0): {
         return "invalid";
@@ -550,8 +535,6 @@ public static @string String(this Kind k) {
 
 }
 
-} partial class jsontext_package {
-
 [GoLazy] partial class lazyᴛnormKind { internal static array<Kind> normKind = new array<Kind>(256){
     ['n'] = (rune)'n',
     ['f'] = (rune)'f',
@@ -574,10 +557,8 @@ public static @string String(this Kind k) {
     ['9'] = (rune)'0'
 }; }
 
-} partial class jsontextᴛKind {
-
-internal static Kind normalize(this Kind k) {
+internal static Kind normalize⁔(/*this*/ Kind k) {
     return normKind[k];
 }
 
-} // end jsontextᴛKind
+} // end jsontext_package

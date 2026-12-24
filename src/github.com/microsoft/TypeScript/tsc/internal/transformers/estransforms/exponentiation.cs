@@ -4,7 +4,6 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -12,9 +11,7 @@ partial struct exponentiationTransformer {
     /*embed*/ public go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package.Transformer Transformer;
 }
 
-} partial class estransformsᴛexponentiationTransformer {
-
-internal static ж<ast.Node> visit(this ref exponentiationTransformer ch, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref exponentiationTransformer ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsExponentiationOperator) == 0) {
@@ -30,7 +27,7 @@ internal static ж<ast.Node> visit(this ref exponentiationTransformer ch, ж<ast
 
 }
 
-internal static ж<ast.Node> visitBinaryExpression(this ref exponentiationTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
+internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ref exponentiationTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.OperatorToken.Kind) {
@@ -44,7 +41,7 @@ internal static ж<ast.Node> visitBinaryExpression(this ref exponentiationTransf
     return ch.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitExponentiationAssignmentExpression(this ref exponentiationTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
+internal static ж<ast.Node> visitExponentiationAssignmentExpression⁔(/*this*/ ref exponentiationTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     ж<ast.Node> target = default;
@@ -88,7 +85,7 @@ internal static ж<ast.Node> visitExponentiationAssignmentExpression(this ref ex
     return result;
 }
 
-internal static ж<ast.Node> visitExponentiationExpression(this ref exponentiationTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
+internal static ж<ast.Node> visitExponentiationExpression⁔(/*this*/ ref exponentiationTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var left = ch.Transformer.Visitor().VisitNode(node.Left);
@@ -97,8 +94,6 @@ internal static ж<ast.Node> visitExponentiationExpression(this ref exponentiati
     result.Loc = node.Loc;
     return result;
 }
-
-} partial class estransforms_package {
 
 internal static ж<transformers.Transformer> newExponentiationTransformer(ж<transformers.TransformOptions> Ꮡopts) {
     ref var opts = ref Ꮡopts.DerefOrNull();

@@ -6,7 +6,6 @@ using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tstransforms_package;
 
 partial class tstransforms_package {
 
@@ -29,55 +28,36 @@ internal static ж<metadataSerializer> newMetadataSerializer(printer.EmitResolve
     return Ꮡ(new metadataSerializer(resolver: resolver, languageVersion: languageVersion, f: f, ec: ec, strictNullChecks: strictNullChecks));
 }
 
-} partial class tstransformsᴛmetadataSerializer {
-
-internal static void setContext(this ref metadataSerializer s, metadataSerializerContext ctx) {
+internal static void setContext⁔(/*this*/ ref metadataSerializer s, metadataSerializerContext ctx) {
     s.c = ctx;
 }
 
-internal static ж<ast.Node> SerializeTypeOfNode(this ж<metadataSerializer> Ꮡs, metadataSerializerContext ctx, ж<ast.Node> node, ж<ast.Node> container) {
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref Ꮡs.DerefOrNull();
+internal static ж<ast.Node> SerializeTypeOfNode⁔(/*this*/ ж<metadataSerializer> Ꮡs, metadataSerializerContext ctx, ж<ast.Node> node, ж<ast.Node> container) { GoFrame ᒐ = default; try {
+    ref var s = ref Ꮡs.DerefOrNull();
 
-        ref var oldCtx = ref heap<metadataSerializerContext>(s.c, out var ᏑoldCtx);
-        s.c = ctx;
-        defer(Ꮡs.setContext, oldCtx, ref ᒐ);
-        return Ꮡs.serializeTypeOfNode(node, container);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    ref var oldCtx = ref heap<metadataSerializerContext>(s.c, out var ᏑoldCtx);
+    s.c = ctx;
+    defer(Ꮡs.setContext, oldCtx, ref ᒐ);
+    return Ꮡs.serializeTypeOfNode(node, container);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> SerializeParameterTypesOfNode(this ж<metadataSerializer> Ꮡs, metadataSerializerContext ctx, ж<ast.Node> node, ж<ast.Node> container) {
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref Ꮡs.DerefOrNull();
+internal static ж<ast.Node> SerializeParameterTypesOfNode⁔(/*this*/ ж<metadataSerializer> Ꮡs, metadataSerializerContext ctx, ж<ast.Node> node, ж<ast.Node> container) { GoFrame ᒐ = default; try {
+    ref var s = ref Ꮡs.DerefOrNull();
 
-        ref var oldCtx = ref heap<metadataSerializerContext>(s.c, out var ᏑoldCtx);
-        s.c = ctx;
-        defer(Ꮡs.setContext, oldCtx, ref ᒐ);
-        return Ꮡs.serializeParameterTypesOfNode(node, container);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    ref var oldCtx = ref heap<metadataSerializerContext>(s.c, out var ᏑoldCtx);
+    s.c = ctx;
+    defer(Ꮡs.setContext, oldCtx, ref ᒐ);
+    return Ꮡs.serializeParameterTypesOfNode(node, container);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> SerializeReturnTypeOfNode(this ж<metadataSerializer> Ꮡs, metadataSerializerContext ctx, ж<ast.Node> node) {
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref Ꮡs.DerefOrNull();
+internal static ж<ast.Node> SerializeReturnTypeOfNode⁔(/*this*/ ж<metadataSerializer> Ꮡs, metadataSerializerContext ctx, ж<ast.Node> node) { GoFrame ᒐ = default; try {
+    ref var s = ref Ꮡs.DerefOrNull();
 
-        ref var oldCtx = ref heap<metadataSerializerContext>(s.c, out var ᏑoldCtx);
-        s.c = ctx;
-        defer(Ꮡs.setContext, oldCtx, ref ᒐ);
-        return Ꮡs.serializeReturnTypeOfNode(node);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-} partial class tstransforms_package {
+    ref var oldCtx = ref heap<metadataSerializerContext>(s.c, out var ᏑoldCtx);
+    s.c = ctx;
+    defer(Ꮡs.setContext, oldCtx, ref ᒐ);
+    return Ꮡs.serializeReturnTypeOfNode(node);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static ж<ast.Node> GetSetAccessorValueParameter(ж<ast.SetAccessorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -112,9 +92,7 @@ internal static ж<ast.Node> getAccessorTypeNode(ж<ast.Node> node, ж<ast.Node>
     return default;
 }
 
-} partial class tstransformsᴛmetadataSerializer {
-
-internal static ж<ast.Node> serializeTypeOfNode(this ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode, ж<ast.Node> container) {
+internal static ж<ast.Node> serializeTypeOfNode⁔(/*this*/ ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode, ж<ast.Node> container) {
     ref var s = ref Ꮡs.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -134,7 +112,7 @@ internal static ж<ast.Node> serializeTypeOfNode(this ж<metadataSerializer> Ꮡ
 
 }
 
-internal static ж<ast.Node> serializeParameterTypesOfNode(this ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode, ж<ast.Node> container) {
+internal static ж<ast.Node> serializeParameterTypesOfNode⁔(/*this*/ ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode, ж<ast.Node> container) {
     ref var s = ref Ꮡs.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -146,7 +124,8 @@ internal static ж<ast.Node> serializeParameterTypesOfNode(this ж<metadataSeria
     }
 
     if (valueDeclaration == nil) {
-        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), false);
+        var evalᴛ1 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ1, false);
     }
 
     slice<ж<ast.Node>> expressions = default;
@@ -161,10 +140,9 @@ internal static ж<ast.Node> serializeParameterTypesOfNode(this ж<metadataSeria
             expressions = append(expressions, Ꮡs.serializeTypeOfNode(parameter, container));
         }
     }
-    return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(expressions), false);
+    var evalᴛ2 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(expressions);
+    return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ2, false);
 }
-
-} partial class tstransforms_package {
 
 internal static ж<ast.NodeList> getParametersOfDecoratedDeclaration(ж<ast.Node> Ꮡnode, ж<ast.Node> Ꮡcontainer) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -179,9 +157,7 @@ internal static ж<ast.NodeList> getParametersOfDecoratedDeclaration(ж<ast.Node
     return node.ParameterList();
 }
 
-} partial class tstransformsᴛmetadataSerializer {
-
-internal static ж<ast.Node> serializeReturnTypeOfNode(this ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> serializeReturnTypeOfNode⁔(/*this*/ ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode) {
     ref var s = ref Ꮡs.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -193,101 +169,98 @@ internal static ж<ast.Node> serializeReturnTypeOfNode(this ж<metadataSerialize
     return s.f.NewVoidZeroExpression();
 }
 
-internal static ж<ast.Node> serializeTypeNode(this ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref Ꮡs.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> serializeTypeNode⁔(/*this*/ ж<metadataSerializer> Ꮡs, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var s = ref Ꮡs.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        if (Ꮡnode == nil) {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
-        }
-
-        Ꮡnode = ast.SkipTypeParentheses(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
-
-        switch (node.Kind) {
-        case var ᴛ when ᴛ == ast.KindVoidKeyword || ᴛ == ast.KindUndefinedKeyword || ᴛ == ast.KindNeverKeyword: {
-            return s.f.NewVoidZeroExpression();
-        }
-        case var ᴛ when ᴛ == ast.KindFunctionType || ᴛ == ast.KindConstructorType: {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Function");
-        }
-        case var ᴛ when ᴛ == ast.KindArrayType || ᴛ == ast.KindTupleType: {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Array");
-        }
-        case var ᴛ when ᴛ == ast.KindTypePredicate: {
-            if (node.AsTypePredicateNode().AssertsModifier != nil) {
-                return s.f.NewVoidZeroExpression();
-            }
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Boolean");
-        }
-        case var ᴛ when ᴛ == ast.KindBooleanKeyword: {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Boolean");
-        }
-        case var ᴛ when ᴛ == ast.KindTemplateLiteralType || ᴛ == ast.KindStringKeyword: {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("String");
-        }
-        case var ᴛ when ᴛ == ast.KindObjectKeyword: {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
-        }
-        case var ᴛ when ᴛ == ast.KindLiteralType: {
-            return s.serializeLiteralOfLiteralTypeNode(node.AsLiteralTypeNode().Literal);
-        }
-        case var ᴛ when ᴛ == ast.KindNumberKeyword: {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Number");
-        }
-        case var ᴛ when ᴛ == ast.KindBigIntKeyword: {
-            return s.serializeBigIntConstructor();
-        }
-        case var ᴛ when ᴛ == ast.KindSymbolKeyword: {
-            return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Symbol");
-        }
-        case var ᴛ when ᴛ == ast.KindTypeReference: {
-            return s.serializeTypeReferenceNode(node.AsTypeReferenceNode());
-        }
-        case var ᴛ when ᴛ == ast.KindIntersectionType: {
-            return Ꮡs.serializeUnionOrIntersectionConstituents(node.AsIntersectionTypeNode().Types.Nodes, true);
-        }
-        case var ᴛ when ᴛ == ast.KindUnionType: {
-            return Ꮡs.serializeUnionOrIntersectionConstituents(node.AsUnionTypeNode().Types.Nodes, false);
-        }
-        case var ᴛ when ᴛ == ast.KindConditionalType: {
-            var oldState = s.c.serializingConditionalTypeBranch;
-            s.c.serializingConditionalTypeBranch = true;
-            defer(() => {
-                Ꮡs.Value.c.serializingConditionalTypeBranch = oldState;
-            }, ref ᒐ);
-            return Ꮡs.serializeUnionOrIntersectionConstituents(slice<ж<ast.Node>>([node.AsConditionalTypeNode().TrueType, node.AsConditionalTypeNode().FalseType]), false);
-        }
-        case var ᴛ when ᴛ == ast.KindTypeOperator: {
-            if (node.AsTypeOperatorNode().Operator == ast.KindReadonlyKeyword) {
-                return Ꮡs.serializeTypeNode(node.Type());
-            }
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindTypeQuery || ᴛ == ast.KindIndexedAccessType || ᴛ == ast.KindMappedType || ᴛ == ast.KindTypeLiteral || ᴛ == ast.KindAnyKeyword || ᴛ == ast.KindUnknownKeyword || ᴛ == ast.KindThisType || ᴛ == ast.KindImportType: {
-            break;
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindJSDocAllType || ᴛ == ast.KindJSDocVariadicType: {
-            break;
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindJSDocNullableType || ᴛ == ast.KindJSDocNonNullableType || ᴛ == ast.KindJSDocOptionalType: {
-            return Ꮡs.serializeTypeNode(node.Type());
-        }
-        default: {
-            debug.FailBadSyntaxKind(new ast.NodeжFailBadSyntaxKind_node(Ꮡnode));
-            return default;
-        }}
-
+    if (Ꮡnode == nil) {
         return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static ж<ast.Node> serializeUnionOrIntersectionConstituents(this ж<metadataSerializer> Ꮡs, slice<ж<ast.Node>> types, bool isIntersection) {
+    Ꮡnode = ast.SkipTypeParentheses(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
+
+    switch (node.Kind) {
+    case var ᴛ when ᴛ == ast.KindVoidKeyword || ᴛ == ast.KindUndefinedKeyword || ᴛ == ast.KindNeverKeyword: {
+        return s.f.NewVoidZeroExpression();
+    }
+    case var ᴛ when ᴛ == ast.KindFunctionType || ᴛ == ast.KindConstructorType: {
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Function");
+    }
+    case var ᴛ when ᴛ == ast.KindArrayType || ᴛ == ast.KindTupleType: {
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Array");
+    }
+    case var ᴛ when ᴛ == ast.KindTypePredicate: {
+        if (node.AsTypePredicateNode().AssertsModifier != nil) {
+            return s.f.NewVoidZeroExpression();
+        }
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Boolean");
+    }
+    case var ᴛ when ᴛ == ast.KindBooleanKeyword: {
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Boolean");
+    }
+    case var ᴛ when ᴛ == ast.KindTemplateLiteralType || ᴛ == ast.KindStringKeyword: {
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("String");
+    }
+    case var ᴛ when ᴛ == ast.KindObjectKeyword: {
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
+    }
+    case var ᴛ when ᴛ == ast.KindLiteralType: {
+        return s.serializeLiteralOfLiteralTypeNode(node.AsLiteralTypeNode().Literal);
+    }
+    case var ᴛ when ᴛ == ast.KindNumberKeyword: {
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Number");
+    }
+    case var ᴛ when ᴛ == ast.KindBigIntKeyword: {
+        return s.serializeBigIntConstructor();
+    }
+    case var ᴛ when ᴛ == ast.KindSymbolKeyword: {
+        return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Symbol");
+    }
+    case var ᴛ when ᴛ == ast.KindTypeReference: {
+        return s.serializeTypeReferenceNode(node.AsTypeReferenceNode());
+    }
+    case var ᴛ when ᴛ == ast.KindIntersectionType: {
+        return Ꮡs.serializeUnionOrIntersectionConstituents(node.AsIntersectionTypeNode().Types.Nodes, true);
+    }
+    case var ᴛ when ᴛ == ast.KindUnionType: {
+        return Ꮡs.serializeUnionOrIntersectionConstituents(node.AsUnionTypeNode().Types.Nodes, false);
+    }
+    case var ᴛ when ᴛ == ast.KindConditionalType: {
+        var oldState = s.c.serializingConditionalTypeBranch;
+        s.c.serializingConditionalTypeBranch = true;
+        defer([GoFunc("(*metadataSerializer).serializeTypeNode.func1")] () => {
+            Ꮡs.Value.c.serializingConditionalTypeBranch = oldState;
+        }, ref ᒐ);
+        var evalᴛ1 = node.AsConditionalTypeNode();
+        var evalᴛ2 = node.AsConditionalTypeNode();
+        return Ꮡs.serializeUnionOrIntersectionConstituents(slice<ж<ast.Node>>([evalᴛ1.TrueType, evalᴛ2.FalseType]), false);
+    }
+    case var ᴛ when ᴛ == ast.KindTypeOperator: {
+        if (node.AsTypeOperatorNode().Operator == ast.KindReadonlyKeyword) {
+            return Ꮡs.serializeTypeNode(node.Type());
+        }
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindTypeQuery || ᴛ == ast.KindIndexedAccessType || ᴛ == ast.KindMappedType || ᴛ == ast.KindTypeLiteral || ᴛ == ast.KindAnyKeyword || ᴛ == ast.KindUnknownKeyword || ᴛ == ast.KindThisType || ᴛ == ast.KindImportType: {
+        break;
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindJSDocAllType || ᴛ == ast.KindJSDocVariadicType: {
+        break;
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindJSDocNullableType || ᴛ == ast.KindJSDocNonNullableType || ᴛ == ast.KindJSDocOptionalType: {
+        return Ꮡs.serializeTypeNode(node.Type());
+    }
+    default: {
+        debug.FailBadSyntaxKind(new ast.NodeжFailBadSyntaxKind_node(Ꮡnode));
+        return default;
+    }}
+
+    return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> serializeUnionOrIntersectionConstituents⁔(/*this*/ ж<metadataSerializer> Ꮡs, slice<ж<ast.Node>> types, bool isIntersection) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     ж<ast.Node> serializedType = default;
@@ -337,7 +310,7 @@ internal static ж<ast.Node> serializeUnionOrIntersectionConstituents(this ж<me
     return s.f.NewVoidZeroExpression();
 }
 
-internal static ж<ast.Node> serializeLiteralOfLiteralTypeNode(this ref metadataSerializer s, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> serializeLiteralOfLiteralTypeNode⁔(/*this*/ ref metadataSerializer s, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -377,14 +350,16 @@ internal static ж<ast.Node> serializeLiteralOfLiteralTypeNode(this ref metadata
     return default;
 }
 
-internal static ж<ast.Node> serializeTypeReferenceNode(this ref metadataSerializer s, ж<ast.TypeReferenceNode> Ꮡnode) {
+internal static ж<ast.Node> serializeTypeReferenceNode⁔(/*this*/ ref metadataSerializer s, ж<ast.TypeReferenceNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var serialScope = s.c.currentNameScope;
     if (serialScope == nil) {
         serialScope = s.c.currentLexicalScope;
     }
-    var kind = s.resolver.GetTypeReferenceSerializationKind(s.ec.ParseNode(node.TypeName), s.ec.ParseNode(serialScope));
+    var evalᴛ1 = s.ec.ParseNode(node.TypeName);
+    var evalᴛ2 = s.ec.ParseNode(serialScope);
+    var kind = s.resolver.GetTypeReferenceSerializationKind(evalᴛ1, evalᴛ2);
     switch (kind) {
     case var ᴛ when ᴛ == printer.TypeReferenceSerializationKindUnknown: {
         if (s.c.serializingConditionalTypeBranch) {
@@ -394,12 +369,17 @@ internal static ж<ast.Node> serializeTypeReferenceNode(this ref metadataSeriali
         var serialized = s.serializeEntityNameAsExpressionFallback(node.TypeName);
         var temp = s.f.NewTempVariable();
         s.ec.AddVariableDeclaration(temp);
+        var evalᴛ3 = s.f.NewAssignmentExpression(temp, serialized);
+        var evalᴛ4 = s.f.NewTypeCheck(evalᴛ3, "function");
+        var evalᴛ5 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken);
+        var evalᴛ6 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken);
+        var evalᴛ7 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
         return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
-            s.f.NewTypeCheck(s.f.NewAssignmentExpression(temp, serialized), "function"),
-            s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken),
+            evalᴛ4,
+            evalᴛ5,
             temp,
-            s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken),
-            s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object"));
+            evalᴛ6,
+            evalᴛ7);
     }
     case var ᴛ when ᴛ == printer.TypeReferenceSerializationKindTypeWithConstructSignatureAndValue: {
         return s.serializeEntityNameAsExpression(node.TypeName);
@@ -441,19 +421,25 @@ internal static ж<ast.Node> serializeTypeReferenceNode(this ref metadataSeriali
 
 }
 
-internal static ж<ast.Node> serializeBigIntConstructor(this ref metadataSerializer s) {
+internal static ж<ast.Node> serializeBigIntConstructor⁔(/*this*/ ref metadataSerializer s) {
     if (s.languageVersion >= core.ScriptTargetES2020) {
         return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("BigInt");
     }
+    var evalᴛ1 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("BigInt");
+    var evalᴛ2 = s.f.NewTypeCheck(evalᴛ1, "function");
+    var evalᴛ3 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken);
+    var evalᴛ4 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("BigInt");
+    var evalᴛ5 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken);
+    var evalᴛ6 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
     return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
-        s.f.NewTypeCheck(s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("BigInt"), "function"),
-        s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken),
-        s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("BigInt"),
-        s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken),
-        s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object"));
+        evalᴛ2,
+        evalᴛ3,
+        evalᴛ4,
+        evalᴛ5,
+        evalᴛ6);
 }
 
-internal static ж<ast.Node> serializeEntityNameAsExpression(this ref metadataSerializer s, ж<astꓸEntityName> Ꮡnode) {
+internal static ж<ast.Node> serializeEntityNameAsExpression⁔(/*this*/ ref metadataSerializer s, ж<astꓸEntityName> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -471,13 +457,14 @@ internal static ж<ast.Node> serializeEntityNameAsExpression(this ref metadataSe
     return default;
 }
 
-internal static ж<ast.Node> serializeQualifiedNameAsExpression(this ref metadataSerializer s, ж<ast.QualifiedName> Ꮡnode) {
+internal static ж<ast.Node> serializeQualifiedNameAsExpression⁔(/*this*/ ref metadataSerializer s, ж<ast.QualifiedName> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(s.serializeEntityNameAsExpression(node.Left), nil, node.Right, ast.NodeFlagsNone);
+    var evalᴛ1 = s.serializeEntityNameAsExpression(node.Left);
+    return s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(evalᴛ1, nil, node.Right, ast.NodeFlagsNone);
 }
 
-internal static ж<ast.Node> serializeEntityNameAsExpressionFallback(this ref metadataSerializer s, ж<astꓸEntityName> Ꮡnode) {
+internal static ж<ast.Node> serializeEntityNameAsExpressionFallback⁔(/*this*/ ref metadataSerializer s, ж<astꓸEntityName> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindIdentifier) {
@@ -490,20 +477,31 @@ internal static ж<ast.Node> serializeEntityNameAsExpressionFallback(this ref me
     var left = s.serializeEntityNameAsExpressionFallback(node.AsQualifiedName().Left);
     var temp = s.f.NewTempVariable();
     s.ec.AddVariableDeclaration(temp);
+    var evalᴛ1 = left.AsBinaryExpression();
+    var evalᴛ2 = left.AsBinaryExpression();
+    var evalᴛ3 = s.f.NewAssignmentExpression(temp, evalᴛ2.Right);
+    var evalᴛ4 = s.f.NewVoidZeroExpression();
+    var evalᴛ5 = s.f.NewStrictInequalityExpression(evalᴛ3, evalᴛ4);
+    var evalᴛ6 = s.f.NewLogicalANDExpression(
+        evalᴛ1.Left,
+        evalᴛ5);
+    var evalᴛ7 = node.AsQualifiedName();
+    var evalᴛ8 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(temp, nil, evalᴛ7.Right, ast.NodeFlagsNone);
     return s.f.NewLogicalANDExpression(
-        s.f.NewLogicalANDExpression(
-            left.AsBinaryExpression().Left,
-            s.f.NewStrictInequalityExpression(s.f.NewAssignmentExpression(temp, left.AsBinaryExpression().Right), s.f.NewVoidZeroExpression())),
-        s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(temp, nil, node.AsQualifiedName().Right, ast.NodeFlagsNone));
+        evalᴛ6,
+        evalᴛ8);
 }
 
-internal static ж<ast.Node> createCheckedValue(this ref metadataSerializer s, ж<ast.Node> left, ж<ast.Node> right) {
+internal static ж<ast.Node> createCheckedValue⁔(/*this*/ ref metadataSerializer s, ж<ast.Node> left, ж<ast.Node> right) {
+    var evalᴛ1 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewTypeOfExpression(left);
+    var evalᴛ2 = s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral("undefined", ast.TokenFlagsNone);
+    var evalᴛ3 = s.f.NewStrictInequalityExpression(evalᴛ1, evalᴛ2);
     return s.f.NewLogicalANDExpression(
-        s.f.NewStrictInequalityExpression(s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewTypeOfExpression(left), s.f.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral("undefined", ast.TokenFlagsNone)),
+        evalᴛ3,
         right);
 }
 
-internal static bool equateSerializedTypeNodes(this ref metadataSerializer s, ж<ast.Node> Ꮡleft, ж<ast.Node> Ꮡright) {
+internal static bool equateSerializedTypeNodes⁔(/*this*/ ref metadataSerializer s, ж<ast.Node> Ꮡleft, ж<ast.Node> Ꮡright) {
     ref var left = ref Ꮡleft.DerefOrNull();
     ref var right = ref Ꮡright.DerefOrNull();
 
@@ -537,4 +535,4 @@ internal static bool equateSerializedTypeNodes(this ref metadataSerializer s, ж
     return false;
 }
 
-} // end tstransformsᴛmetadataSerializer
+} // end tstransforms_package

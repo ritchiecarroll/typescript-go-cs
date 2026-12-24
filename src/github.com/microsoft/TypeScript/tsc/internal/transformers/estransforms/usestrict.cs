@@ -5,7 +5,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -25,9 +24,7 @@ partial struct useStrictTransformer {
     internal Func<ast.HasFileName, core.ModuleKind> getEmitModuleFormatOfFile;
 }
 
-} partial class estransformsᴛuseStrictTransformer {
-
-internal static ж<ast.Node> visit(this ref useStrictTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static partial ж<ast.Node> visit⁔(/*this*/ ref useStrictTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind != ast.KindSourceFile) {
@@ -36,7 +33,7 @@ internal static ж<ast.Node> visit(this ref useStrictTransformer tx, ж<ast.Node
     return tx.visitSourceFile(node.AsSourceFile());
 }
 
-internal static ж<ast.Node> visitSourceFile(this ref useStrictTransformer tx, ж<ast.SourceFile> Ꮡnode) {
+internal static partial ж<ast.Node> visitSourceFile⁔(/*this*/ ref useStrictTransformer tx, ж<ast.SourceFile> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.ScriptKind == core.ScriptKindJSON) {
@@ -57,4 +54,4 @@ internal static ж<ast.Node> visitSourceFile(this ref useStrictTransformer tx, �
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSourceFile(Ꮡnode, statementList, node.EndOfFileToken).AsSourceFile().of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-} // end estransformsᴛuseStrictTransformer
+} // end estransforms_package

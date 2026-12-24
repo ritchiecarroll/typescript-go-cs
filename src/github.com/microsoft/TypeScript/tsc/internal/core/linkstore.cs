@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using slices = slices_package;
-using static core_package;
 
 partial class core_package {
 
@@ -10,9 +9,9 @@ partial struct LinkStore<K, V> {
     internal Arena<V> arena;
 }
 
-} partial class coreᴛLinkStore {
+internal static ж<V> Get⁔<K, V>(/*this*/ ref LinkStore<K, V> s, K key) {
+    key = key.ΔCopy();
 
-public static ж<V> Get<K, V>(this ref LinkStore<K, V> s, K key) {
     var value = s.entries[key];
     if (value != nil) {
         return value;
@@ -25,16 +24,14 @@ public static ж<V> Get<K, V>(this ref LinkStore<K, V> s, K key) {
     return value;
 }
 
-public static bool Has<K, V>(this ref LinkStore<K, V> s, K key) {
+internal static bool Has⁔<K, V>(/*this*/ ref LinkStore<K, V> s, K key) {
     var (_, ok) = s.entries[key, ꟷ];
     return ok;
 }
 
-public static ж<V> TryGet<K, V>(this ref LinkStore<K, V> s, K key) {
+internal static ж<V> TryGet⁔<K, V>(/*this*/ ref LinkStore<K, V> s, K key) {
     return s.entries[key];
 }
-
-} partial class core_package {
 
 internal static UntypedInt pageShift => 8;
 internal static UntypedInt pageSize => /* 1 << pageShift */ 256;
@@ -46,14 +43,12 @@ partial struct PagedLinkStore<V> {
     internal /*[256]*/ slice<ж<array<V>>> pageList;
 }
 
-} partial class coreᴛPagedLinkStore {
-
-public static ж<V> Get<V>(this ref PagedLinkStore<V> s, uint64 key) {
-    ж<array<V>> page = default;
+internal static ж<V> Get⁔<V>(/*this*/ ref PagedLinkStore<V> s, uint64 key) {
+    ж<array<V>> page = ж<array<V>>.NilBoxOfDims(256L);
     var pageIndex = key >> (int)(pageShift);
     if (pageIndex < maxPageCount) {
         if ((nint)pageIndex >= len(s.pageList)) {
-            s.pageList = slices.Grow<slice<ж<array<V>>>, ж<array<V>>>(s.pageList, (nint)pageIndex - len(s.pageList) + 1).slice(0, (nint)(pageIndex + 1));
+            s.pageList = GoReflect.WithElemDims(slices.Grow<slice<ж<array<V>>>, ж<array<V>>>(s.pageList, (nint)pageIndex - len(s.pageList) + 1).slice(0, (nint)(pageIndex + 1)), 256);
         }
         page = s.pageList[pageIndex];
         if (page == nil) {
@@ -65,7 +60,7 @@ public static ж<V> Get<V>(this ref PagedLinkStore<V> s, uint64 key) {
         if (page == nil) {
             page = Ꮡ(new array<V>(256));
             if (s.pageMap == nil) {
-                s.pageMap = new map<uint64, ж<array<V>>>();
+                s.pageMap = GoReflect.WithMapElemDims(new map<uint64, ж<array<V>>>(), 256);
             }
             s.pageMap[pageIndex] = page;
         }
@@ -73,12 +68,12 @@ public static ж<V> Get<V>(this ref PagedLinkStore<V> s, uint64 key) {
     return page.at<V>((ulong)((key & (uint64)pageMask)));
 }
 
-public static bool Has<V>(this ref PagedLinkStore<V> s, uint64 key) {
+internal static bool Has⁔<V>(/*this*/ ref PagedLinkStore<V> s, uint64 key) {
     return s.TryGet(key) != nil;
 }
 
-public static ж<V> TryGet<V>(this ref PagedLinkStore<V> s, uint64 key) {
-    ж<array<V>> page = default;
+internal static ж<V> TryGet⁔<V>(/*this*/ ref PagedLinkStore<V> s, uint64 key) {
+    ж<array<V>> page = ж<array<V>>.NilBoxOfDims(256L);
     var pageIndex = key >> (int)(pageShift);
     if (pageIndex < maxPageCount) {
         if ((nint)pageIndex < len(s.pageList)) {
@@ -93,4 +88,4 @@ public static ж<V> TryGet<V>(this ref PagedLinkStore<V> s, uint64 key) {
     return default;
 }
 
-} // end coreᴛPagedLinkStore
+} // end core_package

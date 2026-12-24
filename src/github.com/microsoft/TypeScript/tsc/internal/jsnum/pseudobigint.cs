@@ -5,7 +5,6 @@ using fmt = fmt_package;
 using big = go.math.big_package;
 using strings = strings_package;
 using go.math;
-using static jsnum_package;
 
 partial class jsnum_package {
 
@@ -19,9 +18,7 @@ public static PseudoBigInt NewPseudoBigInt(@string value, bool negative) {
     return new PseudoBigInt(Negative: negative && len(value) != 0, Base10Value: value);
 }
 
-} partial class jsnumᴛPseudoBigInt {
-
-public static @string String(this PseudoBigInt value) {
+internal static @string String⁔(/*this*/ PseudoBigInt value) {
     if (len(value.Base10Value) == 0) {
         return "0";
     }
@@ -31,7 +28,7 @@ public static @string String(this PseudoBigInt value) {
     return value.Base10Value;
 }
 
-public static nint Sign(this PseudoBigInt value) {
+internal static nint Sign⁔(/*this*/ PseudoBigInt value) {
     if (len(value.Base10Value) == 0) {
         return 0;
     }
@@ -41,7 +38,7 @@ public static nint Sign(this PseudoBigInt value) {
     return 1;
 }
 
-public static nint Compare(this PseudoBigInt value, PseudoBigInt other) {
+internal static nint Compare⁔(/*this*/ PseudoBigInt value, PseudoBigInt other) {
     nint cΔ1 = cmp.Compare(value.Sign(), other.Sign()); if (cΔ1 != 0) {
         return cΔ1;
     }
@@ -54,8 +51,6 @@ public static nint Compare(this PseudoBigInt value, PseudoBigInt other) {
     }
     return c;
 }
-
-} partial class jsnum_package {
 
 public static PseudoBigInt ParseValidBigInt(@string text) {
     (text, var negative) = strings.CutPrefix(text, "-");

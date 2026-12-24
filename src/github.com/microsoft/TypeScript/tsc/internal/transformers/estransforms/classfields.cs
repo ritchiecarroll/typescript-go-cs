@@ -10,9 +10,9 @@ using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
+using System.Runtime.CompilerServices;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸжastꓸExpression = Span<ж<astꓸExpression>>;
-using static estransforms_package;
+using ꓸꓸꓸжastꓸExpression = variadic<ж<astꓸExpression>>;
 
 partial class estransforms_package {
 
@@ -106,10 +106,11 @@ internal static ж<transformers.Transformer> newClassFieldsTransformer(ж<transf
         return default;
     }
 
+    var evalᴛ1 = opts.CompilerOptions.ExperimentalDecorators.IsTrue();
     var tx = Ꮡ(new classFieldsTransformer(
         compilerOptions: opts.CompilerOptions,
         resolver: opts.Resolver,
-        legacyDecorators: opts.CompilerOptions.ExperimentalDecorators.IsTrue()
+        legacyDecorators: evalᴛ1
     ));
 
     tx.shouldTransformInitializersUsingSet = !useDefineForClassFields;
@@ -142,13 +143,11 @@ internal static ж<transformers.Transformer> newClassFieldsTransformer(ж<transf
     return result;
 }
 
-} partial class estransformsᴛclassFieldsTransformer {
-
-internal static bool requiresBlockScopedVar(this ref classFieldsTransformer tx) {
+internal static bool requiresBlockScopedVar⁔(/*this*/ ref classFieldsTransformer tx) {
     return tx.inIterationStatement && tx.currentClassContainer != nil && ast.IsClassExpression(tx.currentClassContainer);
 }
 
-internal static bool classExpressionNeedsBlockScopedTemp(this ref classFieldsTransformer tx) {
+internal static bool classExpressionNeedsBlockScopedTemp⁔(/*this*/ ref classFieldsTransformer tx) {
     if (!tx.requiresBlockScopedVar()) {
         return false;
     }
@@ -160,7 +159,7 @@ internal static bool classExpressionNeedsBlockScopedTemp(this ref classFieldsTra
     return false;
 }
 
-internal static ж<ast.Node> visitSourceFile(this ж<classFieldsTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -178,7 +177,7 @@ internal static ж<ast.Node> visitSourceFile(this ж<classFieldsTransformer> Ꮡ
     return visited;
 }
 
-internal static ж<ast.Node> visitModifier(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitModifier⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindAccessorKeyword) {
@@ -193,7 +192,7 @@ internal static ж<ast.Node> visitModifier(this ref classFieldsTransformer tx, �
     return default;
 }
 
-internal static ж<ast.Node> /*grandparentNode*/ pushNode(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> /*grandparentNode*/ pushNode⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     ж<ast.Node> grandparentNode = default;
 
     grandparentNode = tx.parentNode;
@@ -202,12 +201,12 @@ internal static ж<ast.Node> /*grandparentNode*/ pushNode(this ref classFieldsTr
     return grandparentNode;
 }
 
-internal static void popNode(this ref classFieldsTransformer tx, ж<ast.Node> grandparentNode) {
+internal static void popNode⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> grandparentNode) {
     tx.currentNode = tx.parentNode;
     tx.parentNode = grandparentNode;
 }
 
-internal static ж<ast.Node> visitForSubstitution(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitForSubstitution⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -220,106 +219,101 @@ internal static ж<ast.Node> visitForSubstitution(this ж<classFieldsTransformer
     return tx.substitutionVisitor.VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visit(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> visit⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(Ꮡnode);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    var grandparentNode = tx.pushNode(Ꮡnode);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
 
-        if ((ast.SubtreeFacts)(node.SubtreeFacts() & ((ast.SubtreeFacts)(ast.SubtreeContainsClassFields | ast.SubtreeContainsLexicalThisOrSuper))) == 0) {
-            if (tx.currentClassContainer != nil && len(tx.classAliases) > 0) {
-                return Ꮡtx.visitForSubstitution(Ꮡnode);
-            }
-            return Ꮡnode;
+    if ((ast.SubtreeFacts)(node.SubtreeFacts() & ((ast.SubtreeFacts)(ast.SubtreeContainsClassFields | ast.SubtreeContainsLexicalThisOrSuper))) == 0) {
+        if (tx.currentClassContainer != nil && len(tx.classAliases) > 0) {
+            return Ꮡtx.visitForSubstitution(Ꮡnode);
         }
-
-        switch (node.Kind) {
-        case var ᴛ when ᴛ == ast.KindSourceFile: {
-            return Ꮡtx.visitSourceFile(node.AsSourceFile());
-        }
-        case var ᴛ when ᴛ == ast.KindClassDeclaration: {
-            return Ꮡtx.visitClassDeclaration(node.AsClassDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindClassExpression: {
-            return Ꮡtx.visitClassExpression(node.AsClassExpression());
-        }
-        case var ᴛ when ᴛ == ast.KindClassStaticBlockDeclaration || ᴛ == ast.KindPropertyDeclaration: {
-            throw panic("Use `classElementVisitor` instead.");
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindPropertyAssignment: {
-            return tx.visitPropertyAssignment(node.AsPropertyAssignment());
-        }
-        case var ᴛ when ᴛ == ast.KindVariableStatement: {
-            return tx.visitVariableStatement(node.AsVariableStatement());
-        }
-        case var ᴛ when ᴛ == ast.KindVariableDeclaration: {
-            return tx.visitVariableDeclaration(node.AsVariableDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindParameter: {
-            return tx.visitParameterDeclaration(node.AsParameterDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindBindingElement: {
-            return tx.visitBindingElement(node.AsBindingElement());
-        }
-        case var ᴛ when ᴛ == ast.KindExportAssignment: {
-            return tx.visitExportAssignment(node.AsExportAssignment());
-        }
-        case var ᴛ when ᴛ == ast.KindPrivateIdentifier: {
-            return tx.visitPrivateIdentifier(Ꮡnode);
-        }
-        case var ᴛ when ᴛ == ast.KindPropertyAccessExpression: {
-            return tx.visitPropertyAccessExpression(node.AsPropertyAccessExpression());
-        }
-        case var ᴛ when ᴛ == ast.KindElementAccessExpression: {
-            return tx.visitElementAccessExpression(node.AsElementAccessExpression());
-        }
-        case var ᴛ when ᴛ == ast.KindPrefixUnaryExpression || ᴛ == ast.KindPostfixUnaryExpression: {
-            return tx.visitPreOrPostfixUnaryExpression(Ꮡnode, false);
-        }
-        case var ᴛ when ᴛ == ast.KindBinaryExpression: {
-            return tx.visitBinaryExpression(node.AsBinaryExpression(), false);
-        }
-        case var ᴛ when ᴛ == ast.KindParenthesizedExpression: {
-            return tx.visitParenthesizedExpression(node.AsParenthesizedExpression(), false);
-        }
-        case var ᴛ when ᴛ == ast.KindCallExpression: {
-            return tx.visitCallExpression(node.AsCallExpression());
-        }
-        case var ᴛ when ᴛ == ast.KindExpressionStatement: {
-            return tx.visitExpressionStatement(node.AsExpressionStatement());
-        }
-        case var ᴛ when ᴛ == ast.KindTaggedTemplateExpression: {
-            return tx.visitTaggedTemplateExpression(node.AsTaggedTemplateExpression());
-        }
-        case var ᴛ when ᴛ == ast.KindForStatement: {
-            return tx.visitForStatement(node.AsForStatement());
-        }
-        case var ᴛ when ᴛ == ast.KindForInStatement || ᴛ == ast.KindForOfStatement || ᴛ == ast.KindDoStatement || ᴛ == ast.KindWhileStatement: {
-            return Ꮡtx.setInIterationStatementAnd(true, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitEachChildOfNode)), Ꮡnode);
-        }
-        case var ᴛ when ᴛ == ast.KindThisKeyword: {
-            return tx.visitThisExpression(Ꮡnode);
-        }
-        case var ᴛ when ᴛ == ast.KindFunctionDeclaration || ᴛ == ast.KindFunctionExpression: {
-            return Ꮡtx.setInIterationStatementAnd(false, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitFunctionExpressionOrDeclaration)), Ꮡnode);
-        }
-        case var ᴛ when ᴛ == ast.KindConstructor || ᴛ == ast.KindMethodDeclaration || ᴛ == ast.KindGetAccessor || ᴛ == ast.KindSetAccessor: {
-            return Ꮡtx.setInIterationStatementAnd(false, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.setClassElementAndVisitEachChild)), Ꮡnode);
-        }
-        default: {
-            return Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
-        }}
-
+        return Ꮡnode;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static ж<ast.Node> visitDiscardedValue(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    switch (node.Kind) {
+    case var ᴛ when ᴛ == ast.KindSourceFile: {
+        return Ꮡtx.visitSourceFile(node.AsSourceFile());
+    }
+    case var ᴛ when ᴛ == ast.KindClassDeclaration: {
+        return Ꮡtx.visitClassDeclaration(node.AsClassDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindClassExpression: {
+        return Ꮡtx.visitClassExpression(node.AsClassExpression());
+    }
+    case var ᴛ when ᴛ == ast.KindClassStaticBlockDeclaration || ᴛ == ast.KindPropertyDeclaration: {
+        throw panic("Use `classElementVisitor` instead.");
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindPropertyAssignment: {
+        return tx.visitPropertyAssignment(node.AsPropertyAssignment());
+    }
+    case var ᴛ when ᴛ == ast.KindVariableStatement: {
+        return tx.visitVariableStatement(node.AsVariableStatement());
+    }
+    case var ᴛ when ᴛ == ast.KindVariableDeclaration: {
+        return tx.visitVariableDeclaration(node.AsVariableDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindParameter: {
+        return tx.visitParameterDeclaration(node.AsParameterDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindBindingElement: {
+        return tx.visitBindingElement(node.AsBindingElement());
+    }
+    case var ᴛ when ᴛ == ast.KindExportAssignment: {
+        return tx.visitExportAssignment(node.AsExportAssignment());
+    }
+    case var ᴛ when ᴛ == ast.KindPrivateIdentifier: {
+        return tx.visitPrivateIdentifier(Ꮡnode);
+    }
+    case var ᴛ when ᴛ == ast.KindPropertyAccessExpression: {
+        return tx.visitPropertyAccessExpression(node.AsPropertyAccessExpression());
+    }
+    case var ᴛ when ᴛ == ast.KindElementAccessExpression: {
+        return tx.visitElementAccessExpression(node.AsElementAccessExpression());
+    }
+    case var ᴛ when ᴛ == ast.KindPrefixUnaryExpression || ᴛ == ast.KindPostfixUnaryExpression: {
+        return tx.visitPreOrPostfixUnaryExpression(Ꮡnode, false);
+    }
+    case var ᴛ when ᴛ == ast.KindBinaryExpression: {
+        return tx.visitBinaryExpression(node.AsBinaryExpression(), false);
+    }
+    case var ᴛ when ᴛ == ast.KindParenthesizedExpression: {
+        return tx.visitParenthesizedExpression(node.AsParenthesizedExpression(), false);
+    }
+    case var ᴛ when ᴛ == ast.KindCallExpression: {
+        return tx.visitCallExpression(node.AsCallExpression());
+    }
+    case var ᴛ when ᴛ == ast.KindExpressionStatement: {
+        return tx.visitExpressionStatement(node.AsExpressionStatement());
+    }
+    case var ᴛ when ᴛ == ast.KindTaggedTemplateExpression: {
+        return tx.visitTaggedTemplateExpression(node.AsTaggedTemplateExpression());
+    }
+    case var ᴛ when ᴛ == ast.KindForStatement: {
+        return tx.visitForStatement(node.AsForStatement());
+    }
+    case var ᴛ when ᴛ == ast.KindForInStatement || ᴛ == ast.KindForOfStatement || ᴛ == ast.KindDoStatement || ᴛ == ast.KindWhileStatement: {
+        return Ꮡtx.setInIterationStatementAnd(true, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitEachChildOfNode)), Ꮡnode);
+    }
+    case var ᴛ when ᴛ == ast.KindThisKeyword: {
+        return tx.visitThisExpression(Ꮡnode);
+    }
+    case var ᴛ when ᴛ == ast.KindFunctionDeclaration || ᴛ == ast.KindFunctionExpression: {
+        return Ꮡtx.setInIterationStatementAnd(false, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransforms_package.visitFunctionExpressionOrDeclaration⁔)), Ꮡnode);
+    }
+    case var ᴛ when ᴛ == ast.KindConstructor || ᴛ == ast.KindMethodDeclaration || ᴛ == ast.KindGetAccessor || ᴛ == ast.KindSetAccessor: {
+        return Ꮡtx.setInIterationStatementAnd(false, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransforms_package.setClassElementAndVisitEachChild⁔)), Ꮡnode);
+    }
+    default: {
+        return Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
+    }}
+
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitDiscardedValue⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -339,7 +333,7 @@ internal static ж<ast.Node> visitDiscardedValue(this ж<classFieldsTransformer>
 
 }
 
-internal static ж<ast.Node> visitHeritageClause(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitHeritageClause⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -356,7 +350,7 @@ internal static ж<ast.Node> visitHeritageClause(this ж<classFieldsTransformer>
 
 }
 
-internal static ж<ast.Node> visitAssignmentTarget(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentTarget⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -370,7 +364,7 @@ internal static ж<ast.Node> visitAssignmentTarget(this ж<classFieldsTransforme
 
 }
 
-internal static ж<ast.Node> visitDestructuringAssignmentTarget(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitDestructuringAssignmentTarget⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsObjectLiteralExpression(Ꮡnode) || ast.IsArrayLiteralExpression(Ꮡnode)) {
@@ -405,19 +399,19 @@ internal static ж<ast.Node> visitDestructuringAssignmentTarget(this ref classFi
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitClassElement(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitClassElement⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == ast.KindConstructor: {
-        return Ꮡtx.setCurrentClassElementAnd(Ꮡnode, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitConstructorDeclaration)), Ꮡnode);
+        return Ꮡtx.setCurrentClassElementAnd(Ꮡnode, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransforms_package.visitConstructorDeclaration⁔)), Ꮡnode);
     }
     case var ᴛ when ᴛ == ast.KindGetAccessor || ᴛ == ast.KindSetAccessor || ᴛ == ast.KindMethodDeclaration: {
         return Ꮡtx.setCurrentClassElementAnd(Ꮡnode, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitMethodOrAccessorDeclaration)), Ꮡnode);
     }
     case var ᴛ when ᴛ == ast.KindPropertyDeclaration: {
-        return Ꮡtx.setCurrentClassElementAnd(Ꮡnode, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitPropertyDeclaration)), Ꮡnode);
+        return Ꮡtx.setCurrentClassElementAnd(Ꮡnode, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransforms_package.visitPropertyDeclaration⁔)), Ꮡnode);
     }
     case var ᴛ when ᴛ == ast.KindClassStaticBlockDeclaration: {
         return Ꮡtx.setCurrentClassElementAnd(Ꮡnode, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitClassStaticBlockDeclaration)), Ꮡnode);
@@ -437,7 +431,7 @@ internal static ж<ast.Node> visitClassElement(this ж<classFieldsTransformer> �
 
 }
 
-internal static ж<astꓸPropertyName> visitPropertyName(this ref classFieldsTransformer tx, ж<astꓸPropertyName> Ꮡname) {
+internal static partial ж<astꓸPropertyName> visitPropertyName⁔(/*this*/ ref classFieldsTransformer tx, ж<astꓸPropertyName> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (ast.IsComputedPropertyName(Ꮡname)) {
@@ -446,7 +440,7 @@ internal static ж<astꓸPropertyName> visitPropertyName(this ref classFieldsTra
     return tx.Transformer.Visitor().VisitNode(Ꮡname);
 }
 
-internal static ж<ast.Node> visitAccessorFieldResult(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAccessorFieldResult⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -463,11 +457,14 @@ internal static ж<ast.Node> visitAccessorFieldResult(this ж<classFieldsTransfo
 
 }
 
-internal static ж<ast.Node> visitIdentifier(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Identifier> Ꮡnode) {
+internal static partial ж<ast.Node> visitIdentifier⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Identifier> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var declaration = tx.resolver.GetReferencedValueDeclaration(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+    var evalᴛ1 = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext();
+    var evalᴛ2 = Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = evalᴛ1.MostOriginal(evalᴛ2);
+    var declaration = tx.resolver.GetReferencedValueDeclaration(evalᴛ3);
     if (declaration != nil) {
         var (alias, ok) = tx.classAliases[declaration, ꟷ]; if (ok && Ꮡtx.ᏑenclosingClassDeclarations.Has(declaration)) {
             var clone = alias.Clone(new printer.NodeFactoryжNodeFactoryCoercible(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory()));
@@ -479,7 +476,7 @@ internal static ж<ast.Node> visitIdentifier(this ж<classFieldsTransformer> Ꮡ
     return Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-internal static ж<ast.Node> visitPrivateIdentifier(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitPrivateIdentifier⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     if (!tx.shouldTransformPrivateElementsOrClassStaticBlocks) {
         return node;
     }
@@ -491,7 +488,7 @@ internal static ж<ast.Node> visitPrivateIdentifier(this ref classFieldsTransfor
     return result;
 }
 
-internal static ж<ast.Node> transformPrivateIdentifierInInExpression(this ref classFieldsTransformer tx, ж<ast.BinaryExpression> Ꮡnode) {
+internal static ж<ast.Node> transformPrivateIdentifierInInExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.BinaryExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var info = tx.accessPrivateIdentifier(node.Left);
@@ -504,7 +501,7 @@ internal static ж<ast.Node> transformPrivateIdentifierInInExpression(this ref c
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitPropertyAssignment(this ref classFieldsTransformer tx, ж<ast.PropertyAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyAssignment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode.of(ast.PropertyAssignment.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.isAnonymousClassNeedingAssignedName)) {
@@ -513,7 +510,7 @@ internal static ж<ast.Node> visitPropertyAssignment(this ref classFieldsTransfo
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.PropertyAssignment.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitVariableStatement(this ref classFieldsTransformer tx, ж<ast.VariableStatement> node) {
+internal static ж<ast.Node> visitVariableStatement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.VariableStatement> node) {
     var savedPendingStatements = tx.pendingStatements;
     tx.pendingStatements = default;
 
@@ -531,7 +528,7 @@ internal static ж<ast.Node> visitVariableStatement(this ref classFieldsTransfor
     return visitedNode;
 }
 
-internal static ж<ast.Node> visitVariableDeclaration(this ref classFieldsTransformer tx, ж<ast.VariableDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitVariableDeclaration⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.VariableDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.isAnonymousClassNeedingAssignedName)) {
@@ -540,7 +537,7 @@ internal static ж<ast.Node> visitVariableDeclaration(this ref classFieldsTransf
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitParameterDeclaration(this ref classFieldsTransformer tx, ж<ast.ParameterDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitParameterDeclaration⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ParameterDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.isAnonymousClassNeedingAssignedName)) {
@@ -549,7 +546,7 @@ internal static ж<ast.Node> visitParameterDeclaration(this ref classFieldsTrans
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitBindingElement(this ref classFieldsTransformer tx, ж<ast.BindingElement> Ꮡnode) {
+internal static ж<ast.Node> visitBindingElement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.BindingElement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.isAnonymousClassNeedingAssignedName)) {
@@ -558,7 +555,7 @@ internal static ж<ast.Node> visitBindingElement(this ref classFieldsTransformer
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitExportAssignment(this ref classFieldsTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitExportAssignment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode.of(ast.ExportAssignment.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.isAnonymousClassNeedingAssignedName)) {
@@ -571,12 +568,13 @@ internal static ж<ast.Node> visitExportAssignment(this ref classFieldsTransform
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ExportAssignment.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<astꓸExpression> injectPendingExpressions(this ref classFieldsTransformer tx, ж<astꓸExpression> Ꮡexpression) {
+internal static ж<astꓸExpression> injectPendingExpressions⁔(/*this*/ ref classFieldsTransformer tx, ж<astꓸExpression> Ꮡexpression) {
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
     if (len(tx.pendingExpressions) > 0) {
         if (ast.IsParenthesizedExpression(Ꮡexpression)) {
-            tx.pendingExpressions = append(tx.pendingExpressions, expression.Expression());
+            var evalᴛ1 = expression.Expression();
+            tx.pendingExpressions = append(tx.pendingExpressions, evalᴛ1);
             Ꮡexpression = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParenthesizedExpression(
                 expression.AsParenthesizedExpression(),
                 tx.Transformer.Factory().InlineExpressions(tx.pendingExpressions)); expression = ref Ꮡexpression.DerefOrNull();
@@ -589,7 +587,7 @@ internal static ж<astꓸExpression> injectPendingExpressions(this ref classFiel
     return Ꮡexpression;
 }
 
-internal static ж<ast.Node> visitComputedPropertyName(this ref classFieldsTransformer tx, ж<ast.ComputedPropertyName> Ꮡnode) {
+internal static ж<ast.Node> visitComputedPropertyName⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ComputedPropertyName> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var savedLexicalEnvironment = tx.lexicalEnvironment;
@@ -604,7 +602,7 @@ internal static ж<ast.Node> visitComputedPropertyName(this ref classFieldsTrans
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateComputedPropertyName(Ꮡnode, tx.injectPendingExpressions(expression));
 }
 
-internal static ж<ast.Node> visitConstructorDeclaration(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static partial ж<ast.Node> visitConstructorDeclaration⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -614,22 +612,22 @@ internal static ж<ast.Node> visitConstructorDeclaration(this ж<classFieldsTran
     return Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static bool shouldTransformClassElementToWeakMap(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static bool shouldTransformClassElementToWeakMap⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     if (tx.shouldTransformPrivateElementsOrClassStaticBlocks) {
         return true;
     }
     return tx.shouldAlwaysTransformPrivateStaticElements(node);
 }
 
-internal static bool shouldAlwaysTransformPrivateStaticElements(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static bool shouldAlwaysTransformPrivateStaticElements⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     return ast.HasStaticModifier(node) && (printer.EmitFlags)(tx.Transformer.EmitContext().EmitFlags(node) & printer.EFTransformPrivateStaticElements) != 0;
 }
 
-internal static bool nodeHasTransformPrivateStaticElementsFlag(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static bool nodeHasTransformPrivateStaticElementsFlag⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     return (printer.EmitFlags)(tx.Transformer.EmitContext().EmitFlags(node) & printer.EFTransformPrivateStaticElements) != 0;
 }
 
-internal static ж<ast.Node> visitMethodOrAccessorDeclaration(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitMethodOrAccessorDeclaration⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     debug.Assert(!ast.HasDecorators(Ꮡnode));
@@ -662,13 +660,13 @@ internal static ж<ast.Node> visitMethodOrAccessorDeclaration(this ref classFiel
     return default;
 }
 
-internal static ж<ast.ModifierList> extractNonStaticNonAccessorModifiers(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.ModifierList> extractNonStaticNonAccessorModifiers⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return transformers.ExtractModifiers(tx.Transformer.EmitContext(), node.Modifiers(), ~((ast.ModifierFlags)((ast.ModifierFlags)(ast.ModifierFlagsStatic | ast.ModifierFlagsAccessor))));
 }
 
-internal static ж<ast.Node> setCurrentClassElementAnd(this ж<classFieldsTransformer> Ꮡtx, ж<astꓸClassElement> classElement, Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>> visitor, ж<ast.Node> node) {
+internal static partial ж<ast.Node> setCurrentClassElementAnd⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<astꓸClassElement> classElement, Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>> visitor, ж<ast.Node> node) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     if (classElement != tx.currentClassElement) {
@@ -681,11 +679,11 @@ internal static ж<ast.Node> setCurrentClassElementAnd(this ж<classFieldsTransf
     return visitor(Ꮡtx, node);
 }
 
-internal static ж<ast.Node> visitEachChildOfNode(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static partial ж<ast.Node> visitEachChildOfNode⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     return tx.Transformer.Visitor().VisitEachChild(node);
 }
 
-internal static ж<ast.Node> setInIterationStatementAnd(this ж<classFieldsTransformer> Ꮡtx, bool inIteration, Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>> visitor, ж<ast.Node> node) {
+internal static partial ж<ast.Node> setInIterationStatementAnd⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, bool inIteration, Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>> visitor, ж<ast.Node> node) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     if (tx.inIterationStatement != inIteration) {
@@ -698,11 +696,11 @@ internal static ж<ast.Node> setInIterationStatementAnd(this ж<classFieldsTrans
     return visitor(Ꮡtx, node);
 }
 
-internal static ж<ast.Node> clearClassElementAndVisitEachChild(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node) {
+internal static partial ж<ast.Node> clearClassElementAndVisitEachChild⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node) {
     return Ꮡtx.setCurrentClassElementAnd(nil, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitEachChildOfNode)), node);
 }
 
-internal static ж<ast.Node> visitFunctionExpressionOrDeclaration(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitFunctionExpressionOrDeclaration⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     if (tx.currentClassElement != nil) {
@@ -718,11 +716,11 @@ internal static ж<ast.Node> visitFunctionExpressionOrDeclaration(this ж<classF
     return Ꮡtx.setCurrentClassElementAnd(nil, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitEachChildOfNode)), node);
 }
 
-internal static ж<ast.Node> setClassElementAndVisitEachChild(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node) {
+internal static partial ж<ast.Node> setClassElementAndVisitEachChild⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node) {
     return Ꮡtx.setCurrentClassElementAnd(node, ((Func<ж<classFieldsTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitEachChildOfNode)), node);
 }
 
-internal static ж<astꓸIdentifierNode> getHoistedFunctionName(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<astꓸIdentifierNode> getHoistedFunctionName⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     debug.Assert(node.Name() != nil && ast.IsPrivateIdentifier(node.Name()));
@@ -742,7 +740,7 @@ internal static ж<astꓸIdentifierNode> getHoistedFunctionName(this ref classFi
     return default;
 }
 
-internal static ж<astꓸExpression> tryGetClassThis(this ref classFieldsTransformer tx) {
+internal static ж<astꓸExpression> tryGetClassThis⁔(/*this*/ ref classFieldsTransformer tx) {
     var classThis = tx.tryGetClassThisNoContainer(); if (classThis != nil) {
         return classThis;
     }
@@ -752,7 +750,7 @@ internal static ж<astꓸExpression> tryGetClassThis(this ref classFieldsTransfo
     return default;
 }
 
-internal static ж<astꓸExpression> tryGetClassThisNoContainer(this ref classFieldsTransformer tx) {
+internal static ж<astꓸExpression> tryGetClassThisNoContainer⁔(/*this*/ ref classFieldsTransformer tx) {
     var lex = tx.getClassLexicalEnvironment();
     if (lex.classThis != nil) {
         return lex.classThis;
@@ -763,7 +761,7 @@ internal static ж<astꓸExpression> tryGetClassThisNoContainer(this ref classFi
     return default;
 }
 
-internal static ж<ast.Node> transformAutoAccessor(this ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode) {
+internal static ж<ast.Node> transformAutoAccessor⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var commentRange = tx.Transformer.EmitContext().CommentRange(Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -789,7 +787,8 @@ internal static ж<ast.Node> transformAutoAccessor(this ref classFieldsTransform
         }
     }
 
-    var modifiers = tx.modifierVisitor.VisitModifiers(Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers());
+    var evalᴛ1 = Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers();
+    var modifiers = tx.modifierVisitor.VisitModifiers(evalᴛ1);
     var backingField = createAccessorPropertyBackingField(tx.Transformer.Factory(), Ꮡnode, modifiers, node.Initializer);
     tx.Transformer.EmitContext().SetOriginal(backingField, Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     tx.Transformer.EmitContext().AddEmitFlags(backingField, printer.EFNoComments);
@@ -812,7 +811,9 @@ internal static ж<ast.Node> transformAutoAccessor(this ref classFieldsTransform
 
     ж<ast.ModifierList> setterModifiers = default;
     if (modifiers != nil) {
-        setterModifiers = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(ast.CreateModifiersFromModifierFlags(modifiers.ModifierFlags, tx.Transformer.Factory().NewModifier));
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = tx.Transformer.Factory();
+        setterModifiers = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(ast.CreateModifiersFromModifierFlags(modifiers.ModifierFlags, evalᴛ3.NewModifier));
     }
     var setter = tx.createAccessorPropertySetRedirector(Ꮡnode, setterModifiers, setterName, receiver);
     tx.Transformer.EmitContext().SetOriginal(setter, Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -823,7 +824,7 @@ internal static ж<ast.Node> transformAutoAccessor(this ref classFieldsTransform
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(visited);
 }
 
-internal static ж<ast.Node> transformPrivateFieldInitializer(this ж<classFieldsTransformer> Ꮡtx, ж<ast.PropertyDeclaration> Ꮡnode) {
+internal static ж<ast.Node> transformPrivateFieldInitializer⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.PropertyDeclaration> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -861,25 +862,33 @@ internal static ж<ast.Node> transformPrivateFieldInitializer(this ж<classField
         Ꮡnode = transformNamedEvaluation(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext(), Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false, "").AsPropertyDeclaration(); node = ref Ꮡnode.DerefOrNull();
     }
 
-    return Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
+    var evalᴛ1 = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers();
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
         Ꮡnode,
-        tx.modifierVisitor.VisitModifiers(Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers()),
+        tx.modifierVisitor.VisitModifiers(evalᴛ2),
         tx.visitPropertyName(node.Name()),
         nil,
         nil,
         Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Visitor().VisitNode(node.Initializer));
 }
 
-internal static ж<ast.Node> transformPublicFieldInitializer(this ж<classFieldsTransformer> Ꮡtx, ж<ast.PropertyDeclaration> Ꮡnode) {
+internal static ж<ast.Node> transformPublicFieldInitializer⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.PropertyDeclaration> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.shouldTransformInitializers && !ast.IsAutoAccessorPropertyDeclaration(Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
         var expr = tx.getPropertyNameExpressionIfNeeded(node.Name(), node.Initializer != nil || tx.compilerOptions.GetUseDefineForClassFields());
         if (expr != nil) {
-            foreach (var e in range<ж<astꓸExpression>>(flattenCommaList(expr).Invoke)) {
-                tx.addPendingExpressions(e);
-            }
+            // for e := range flattenCommaList(expr)
+            var seqᴛ1 = flattenCommaList(expr);
+            var rangeᴛ1 = new golib.RangeFuncState();
+            seqᴛ1([GoFunc("(*classFieldsTransformer).transformPublicFieldInitializer-range1")] (ж<astꓸExpression> e) => {
+                rangeᴛ1.Enter();
+                Ꮡtx.Value.addPendingExpressions(e);
+                return rangeᴛ1.Continue();
+            });
+            rangeᴛ1.Exit();
         }
 
         if (ast.IsStatic(Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && !tx.shouldTransformPrivateElementsOrClassStaticBlocks) {
@@ -900,16 +909,18 @@ internal static ж<ast.Node> transformPublicFieldInitializer(this ж<classFields
         return default;
     }
 
-    return Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
+    var evalᴛ1 = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers();
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
         Ꮡnode,
-        tx.modifierVisitor.VisitModifiers(Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers()),
+        tx.modifierVisitor.VisitModifiers(evalᴛ2),
         tx.visitPropertyName(node.Name()),
         nil,
         nil,
         Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Visitor().VisitNode(node.Initializer));
 }
 
-internal static ж<ast.Node> transformFieldInitializer(this ж<classFieldsTransformer> Ꮡtx, ж<ast.PropertyDeclaration> node) {
+internal static ж<ast.Node> transformFieldInitializer⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.PropertyDeclaration> node) {
     debug.Assert(!ast.HasDecorators(node.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()), "Decorators should already have been transformed and elided.");
     if (ast.IsPrivateIdentifierClassElementDeclaration(node.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
         return Ꮡtx.transformPrivateFieldInitializer(node);
@@ -917,14 +928,14 @@ internal static ж<ast.Node> transformFieldInitializer(this ж<classFieldsTransf
     return Ꮡtx.transformPublicFieldInitializer(node);
 }
 
-internal static bool shouldTransformAutoAccessorsInCurrentClass(this ref classFieldsTransformer tx) {
+internal static bool shouldTransformAutoAccessorsInCurrentClass⁔(/*this*/ ref classFieldsTransformer tx) {
     if (tx.shouldTransformAutoAccessors) {
         return true;
     }
     return tx.lexicalEnvironment != nil && tx.lexicalEnvironment.data != nil && (classFacts)(tx.lexicalEnvironment.data.facts & classFactsWillHoistInitializersToConstructor) != 0;
 }
 
-internal static ж<ast.Node> visitPropertyDeclaration(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyDeclaration⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -935,14 +946,14 @@ internal static ж<ast.Node> visitPropertyDeclaration(this ж<classFieldsTransfo
     return Ꮡtx.transformFieldInitializer(propDecl);
 }
 
-internal static ж<astꓸExpression> createPrivateIdentifierAccess(this ref classFieldsTransformer tx, ж<privateIdentifierInfo> info, ж<astꓸExpression> Ꮡreceiver) {
+internal static ж<astꓸExpression> createPrivateIdentifierAccess⁔(/*this*/ ref classFieldsTransformer tx, ж<privateIdentifierInfo> info, ж<astꓸExpression> Ꮡreceiver) {
     ref var receiver = ref Ꮡreceiver.DerefOrNull();
 
     Ꮡreceiver = tx.Transformer.Visitor().VisitNode(Ꮡreceiver); receiver = ref Ꮡreceiver.DerefOrNull();
     return tx.createPrivateIdentifierAccessHelper(info, Ꮡreceiver);
 }
 
-internal static ж<astꓸExpression> createPrivateIdentifierAccessHelper(this ref classFieldsTransformer tx, ж<privateIdentifierInfo> Ꮡinfo, ж<astꓸExpression> Ꮡreceiver) {
+internal static ж<astꓸExpression> createPrivateIdentifierAccessHelper⁔(/*this*/ ref classFieldsTransformer tx, ж<privateIdentifierInfo> Ꮡinfo, ж<astꓸExpression> Ꮡreceiver) {
     ref var info = ref Ꮡinfo.DerefOrNull();
     ref var receiver = ref Ꮡreceiver.DerefOrNull();
 
@@ -984,7 +995,7 @@ internal static ж<astꓸExpression> createPrivateIdentifierAccessHelper(this re
     return default;
 }
 
-internal static ж<ast.Node> visitPropertyAccessExpression(this ref classFieldsTransformer tx, ж<ast.PropertyAccessExpression> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyAccessExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyAccessExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsPrivateIdentifier(node.Name())) {
@@ -1002,9 +1013,13 @@ internal static ж<ast.Node> visitPropertyAccessExpression(this ref classFieldsT
             return tx.visitInvalidSuperProperty(Ꮡnode.of(ast.PropertyAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         }
         if (data.classConstructor != nil && data.superClassReference != nil) {
-            var superProperty = tx.Transformer.Factory().NewReflectGetCall(
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Factory();
+            var evalᴛ3 = node.Name();
+            var evalᴛ4 = evalᴛ2.NewStringLiteralFromNode(evalᴛ3);
+            var superProperty = evalᴛ1.NewReflectGetCall(
                 data.superClassReference,
-                tx.Transformer.Factory().NewStringLiteralFromNode(node.Name()),
+                evalᴛ4,
                 data.classConstructor);
             tx.Transformer.EmitContext().SetOriginal(superProperty, node.Expression);
             superProperty.Loc = node.Expression.Loc;
@@ -1017,17 +1032,19 @@ internal static ж<ast.Node> visitPropertyAccessExpression(this ref classFieldsT
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.PropertyAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitPropertyAccessExpressionForSubstitution(this ref classFieldsTransformer tx, ж<ast.PropertyAccessExpression> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyAccessExpressionForSubstitution⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyAccessExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expression = tx.Transformer.Visitor().VisitNode(node.Expression);
     if (expression != node.Expression) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyAccessExpression(Ꮡnode, expression, node.QuestionDotToken, node.Name(), node.Flags);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = node.Name();
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyAccessExpression(Ꮡnode, expression, node.QuestionDotToken, evalᴛ2, node.Flags);
     }
     return Ꮡnode.of(ast.PropertyAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-internal static ж<ast.Node> visitElementAccessExpression(this ref classFieldsTransformer tx, ж<ast.ElementAccessExpression> Ꮡnode) {
+internal static ж<ast.Node> visitElementAccessExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ElementAccessExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.shouldTransformSuperInStaticInitializers && tx.currentClassElement != nil && ast.IsSuperProperty(Ꮡnode.of(ast.ElementAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && isStaticPropertyDeclarationOrClassStaticBlock(tx.currentClassElement) && tx.lexicalEnvironment != nil && tx.lexicalEnvironment.data != nil) {
@@ -1036,9 +1053,12 @@ internal static ж<ast.Node> visitElementAccessExpression(this ref classFieldsTr
             return tx.visitInvalidSuperProperty(Ꮡnode.of(ast.ElementAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         }
         if (data.classConstructor != nil && data.superClassReference != nil) {
-            var superProperty = tx.Transformer.Factory().NewReflectGetCall(
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Visitor();
+            var evalᴛ3 = evalᴛ2.VisitNode(node.ArgumentExpression);
+            var superProperty = evalᴛ1.NewReflectGetCall(
                 data.superClassReference,
-                tx.Transformer.Visitor().VisitNode(node.ArgumentExpression),
+                evalᴛ3,
                 data.classConstructor);
             tx.Transformer.EmitContext().SetOriginal(superProperty, node.Expression);
             superProperty.Loc = node.Expression.Loc;
@@ -1048,7 +1068,7 @@ internal static ж<ast.Node> visitElementAccessExpression(this ref classFieldsTr
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ElementAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitPreOrPostfixUnaryExpression(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
+internal static ж<ast.Node> visitPreOrPostfixUnaryExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     ast.Kind @operator = default;
@@ -1142,7 +1162,7 @@ internal static ж<ast.Node> visitPreOrPostfixUnaryExpression(this ref classFiel
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitForStatement(this ref classFieldsTransformer tx, ж<ast.ForStatement> Ꮡnode) {
+internal static ж<ast.Node> visitForStatement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ForStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var initializer = tx.discardedValueVisitor.VisitNode(node.Initializer);
@@ -1150,12 +1170,14 @@ internal static ж<ast.Node> visitForStatement(this ref classFieldsTransformer t
     var incrementor = tx.discardedValueVisitor.VisitNode(node.Incrementor);
     var saved = tx.inIterationStatement;
     tx.inIterationStatement = true;
-    var body = tx.Transformer.EmitContext().VisitIterationBody(node.Statement, tx.Transformer.Visitor());
+    var evalᴛ1 = tx.Transformer.EmitContext();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var body = evalᴛ1.VisitIterationBody(node.Statement, evalᴛ2);
     tx.inIterationStatement = saved;
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForStatement(Ꮡnode, initializer, condition, incrementor, body);
 }
 
-internal static ж<ast.Node> visitExpressionStatement(this ref classFieldsTransformer tx, ж<ast.ExpressionStatement> Ꮡnode) {
+internal static ж<ast.Node> visitExpressionStatement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ExpressionStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsPrivateIdentifier(node.Expression) && tx.shouldTransformPrivateElementsOrClassStaticBlocks) {
@@ -1166,7 +1188,7 @@ internal static ж<ast.Node> visitExpressionStatement(this ref classFieldsTransf
         tx.discardedValueVisitor.VisitNode(node.Expression));
 }
 
-internal static (ж<astꓸExpression> readExpression, ж<astꓸExpression> initializeExpression) createCopiableReceiverExpr(this ref classFieldsTransformer tx, ж<astꓸExpression> Ꮡreceiver) {
+internal static (ж<astꓸExpression> readExpression, ж<astꓸExpression> initializeExpression) createCopiableReceiverExpr⁔(/*this*/ ref classFieldsTransformer tx, ж<astꓸExpression> Ꮡreceiver) {
     ж<astꓸExpression> readExpression = default;
     ж<astꓸExpression> initializeExpression = default;
     ref var receiver = ref Ꮡreceiver.DerefOrNull();
@@ -1184,7 +1206,7 @@ internal static (ж<astꓸExpression> readExpression, ж<astꓸExpression> initi
     return (readExpression, initializeExpression);
 }
 
-internal static ж<ast.Node> visitCallExpression(this ref classFieldsTransformer tx, ж<ast.CallExpression> Ꮡnode) {
+internal static ж<ast.Node> visitCallExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.CallExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsPropertyAccessExpression(node.Expression) && ast.IsPrivateIdentifier(node.Expression.AsPropertyAccessExpression().Name()) && tx.accessPrivateIdentifier(node.Expression.AsPropertyAccessExpression().Name()) != nil) {
@@ -1196,9 +1218,13 @@ internal static ж<ast.Node> visitCallExpression(this ref classFieldsTransformer
         allArgs = append(allArgs, visitedThisArg);
         allArgs = appendꓸꓸꓸ(allArgs, visitedArgs.Nodes);
         if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsOptionalChain) != 0) {
-            return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCallExpression(
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Factory();
+            var evalᴛ3 = tx.Transformer.Factory();
+            var evalᴛ4 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("call");
+            return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCallExpression(
                 Ꮡnode,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(visitedTarget, node.QuestionDotToken, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("call"), ast.NodeFlagsOptionalChain),
+                evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(visitedTarget, node.QuestionDotToken, evalᴛ4, ast.NodeFlagsOptionalChain),
                 nil,
                 nil,
                 tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(allArgs),
@@ -1214,10 +1240,15 @@ internal static ж<ast.Node> visitCallExpression(this ref classFieldsTransformer
     }
 
     if (tx.shouldTransformSuperInStaticInitializers && tx.currentClassElement != nil && ast.IsSuperProperty(node.Expression) && isStaticPropertyDeclarationOrClassStaticBlock(tx.currentClassElement) && tx.lexicalEnvironment != nil && tx.lexicalEnvironment.data != nil && tx.lexicalEnvironment.data.classConstructor != nil) {
-        var invocation = tx.Transformer.Factory().NewFunctionCallCall(
-            tx.Transformer.Visitor().VisitNode(node.Expression),
+        var evalᴛ5 = tx.Transformer.Factory();
+        var evalᴛ6 = tx.Transformer.Visitor();
+        var evalᴛ7 = evalᴛ6.VisitNode(node.Expression);
+        var evalᴛ8 = tx.Transformer.Visitor();
+        var evalᴛ9 = evalᴛ8.VisitNodes(node.Arguments);
+        var invocation = evalᴛ5.NewFunctionCallCall(
+            evalᴛ7,
             tx.lexicalEnvironment.data.classConstructor,
-            tx.Transformer.Visitor().VisitNodes(node.Arguments).Nodes);
+            evalᴛ9.Nodes);
         tx.Transformer.EmitContext().SetOriginal(invocation, Ꮡnode.of(ast.CallExpression.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         invocation.Loc = node.Loc;
         return invocation;
@@ -1226,7 +1257,7 @@ internal static ж<ast.Node> visitCallExpression(this ref classFieldsTransformer
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.CallExpression.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitTaggedTemplateExpression(this ref classFieldsTransformer tx, ж<ast.TaggedTemplateExpression> Ꮡnode) {
+internal static ж<ast.Node> visitTaggedTemplateExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.TaggedTemplateExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsPropertyAccessExpression(node.Tag) && ast.IsPrivateIdentifier(node.Tag.AsPropertyAccessExpression().Name()) && tx.accessPrivateIdentifier(node.Tag.AsPropertyAccessExpression().Name()) != nil) {
@@ -1265,7 +1296,7 @@ internal static ж<ast.Node> visitTaggedTemplateExpression(this ref classFieldsT
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.TaggedTemplateExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<astꓸExpression> transformClassStaticBlockDeclaration(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<astꓸExpression> transformClassStaticBlockDeclaration⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.shouldTransformPrivateElementsOrClassStaticBlocks) {
@@ -1292,7 +1323,11 @@ internal static ж<astꓸExpression> transformClassStaticBlockDeclaration(this r
         var arrowFunction = ast.SkipParentheses(iife.Expression());
         tx.Transformer.EmitContext().SetOriginal(arrowFunction, Ꮡnode);
         tx.Transformer.EmitContext().AddEmitFlags(arrowFunction, printer.EFNoLexicalArguments);
-        (~arrowFunction.AsArrowFunction()).Body.AsBlock().Value.Statements.Loc = (~node.AsClassStaticBlockDeclaration()).Body.AsBlock().Value.Statements.Loc;
+        var evalᴛ1 = arrowFunction.AsArrowFunction();
+        var evalᴛ2 = (~evalᴛ1).Body.AsBlock();
+        var evalᴛ3 = node.AsClassStaticBlockDeclaration();
+        var evalᴛ4 = (~evalᴛ3).Body.AsBlock();
+        evalᴛ2.Value.Statements.Loc = evalᴛ4.Value.Statements.Loc;
         tx.Transformer.EmitContext().SetOriginal(iife, Ꮡnode);
         tx.Transformer.EmitContext().AssignSourceMapRange(iife, Ꮡnode);
         tx.Transformer.EmitContext().AddEmitFlags(arrowFunction, printer.EFNoLexicalThis);
@@ -1301,7 +1336,7 @@ internal static ж<astꓸExpression> transformClassStaticBlockDeclaration(this r
     return default;
 }
 
-internal static slice<ж<astꓸStatement>> setCurrentClassElementAndVisitStatements(this ref classFieldsTransformer tx, ж<ast.Node> classElement, slice<ж<astꓸStatement>> statements) {
+internal static slice<ж<astꓸStatement>> setCurrentClassElementAndVisitStatements⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> classElement, slice<ж<astꓸStatement>> statements) {
     var savedCurrentClassElement = tx.currentClassElement;
     tx.currentClassElement = classElement;
     var (result, _) = tx.Transformer.Visitor().VisitSlice(statements);
@@ -1309,34 +1344,38 @@ internal static slice<ж<astꓸStatement>> setCurrentClassElementAndVisitStateme
     return result;
 }
 
-internal static bool isAnonymousClassNeedingAssignedNameWorker(this ж<classFieldsTransformer> Ꮡtx, ж<anonymousFunctionDefinition> Ꮡnode) {
+internal static bool isAnonymousClassNeedingAssignedNameWorker⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<anonymousFunctionDefinition> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsClassExpression(Ꮡnode) && node.Name() == nil) {
         var staticPropertiesOrClassStaticBlocks = tx.getStaticPropertiesAndClassStaticBlock(Ꮡnode);
-        if (core.Some(staticPropertiesOrClassStaticBlocks, (ж<ast.Node> n) => isClassNamedEvaluationHelperBlock(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext(), n))) {
+        if (core.Some(staticPropertiesOrClassStaticBlocks, [GoFunc("(*classFieldsTransformer).isAnonymousClassNeedingAssignedNameWorker.func1")] (ж<ast.Node> n) => isClassNamedEvaluationHelperBlock(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext(), n))) {
             return false;
         }
-        var hasTransformableStatics = (tx.shouldTransformPrivateElementsOrClassStaticBlocks || tx.nodeHasTransformPrivateStaticElementsFlag(Ꮡnode)) && core.Some(staticPropertiesOrClassStaticBlocks, (ж<ast.Node> n) => ast.IsClassStaticBlockDeclaration(n) || ast.IsPrivateIdentifierClassElementDeclaration(n) || Ꮡtx.Value.shouldTransformInitializers && ast.IsInitializedProperty(n));
+        var hasTransformableStatics = (tx.shouldTransformPrivateElementsOrClassStaticBlocks || tx.nodeHasTransformPrivateStaticElementsFlag(Ꮡnode)) && core.Some(staticPropertiesOrClassStaticBlocks, [GoFunc("(*classFieldsTransformer).isAnonymousClassNeedingAssignedNameWorker.func2")] (ж<ast.Node> n) => ast.IsClassStaticBlockDeclaration(n) || ast.IsPrivateIdentifierClassElementDeclaration(n) || Ꮡtx.Value.shouldTransformInitializers && ast.IsInitializedProperty(n));
         return hasTransformableStatics;
     }
     return false;
 }
 
-internal static ж<ast.Node> visitBinaryExpression(this ref classFieldsTransformer tx, ж<ast.BinaryExpression> Ꮡnode, bool discarded) {
+internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.BinaryExpression> Ꮡnode, bool discarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsDestructuringAssignment(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
         var savedPendingExpressions = tx.pendingExpressions;
         tx.pendingExpressions = default;
-        var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBinaryExpression(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.assignmentTargetVisitor.VisitNode(node.Left);
+        var evalᴛ3 = tx.Transformer.Visitor();
+        var evalᴛ4 = evalᴛ3.VisitNode(node.Right);
+        var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBinaryExpression(
             Ꮡnode,
             nil,
-            tx.assignmentTargetVisitor.VisitNode(node.Left),
+            evalᴛ2,
             nil,
             node.OperatorToken,
-            tx.Transformer.Visitor().VisitNode(node.Right));
+            evalᴛ4);
         ж<astꓸExpression> result = default;
         if (len(tx.pendingExpressions) > 0) {
             var exprs = append(tx.pendingExpressions, updated);
@@ -1366,13 +1405,17 @@ internal static ж<ast.Node> visitBinaryExpression(this ref classFieldsTransform
         } else if (tx.shouldTransformSuperInStaticInitializers && tx.currentClassElement != nil && ast.IsSuperProperty(node.Left) && isStaticPropertyDeclarationOrClassStaticBlock(tx.currentClassElement) && tx.lexicalEnvironment != nil && tx.lexicalEnvironment.data != nil) {
             var data = tx.lexicalEnvironment.data;
             if ((classFacts)(data.facts & classFactsClassWasDecorated) != 0) {
-                return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBinaryExpression(
+                var evalᴛ5 = tx.Transformer.Factory();
+                var evalᴛ6 = tx.visitInvalidSuperProperty(node.Left);
+                var evalᴛ7 = tx.Transformer.Visitor();
+                var evalᴛ8 = evalᴛ7.VisitNode(node.Right);
+                return evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBinaryExpression(
                     Ꮡnode,
                     nil,
-                    tx.visitInvalidSuperProperty(node.Left),
+                    evalᴛ6,
                     nil,
                     node.OperatorToken,
-                    tx.Transformer.Visitor().VisitNode(node.Right));
+                    evalᴛ8);
             }
             if (data.classConstructor != nil && data.superClassReference != nil) {
                 ж<astꓸExpression> setterName = default;
@@ -1440,7 +1483,7 @@ internal static ж<ast.Node> visitBinaryExpression(this ref classFieldsTransform
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitParenthesizedExpression(this ref classFieldsTransformer tx, ж<ast.ParenthesizedExpression> Ꮡnode, bool discarded) {
+internal static ж<ast.Node> visitParenthesizedExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ParenthesizedExpression> Ꮡnode, bool discarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (discarded) {
@@ -1451,7 +1494,7 @@ internal static ж<ast.Node> visitParenthesizedExpression(this ref classFieldsTr
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParenthesizedExpression(Ꮡnode, expression);
 }
 
-internal static ж<astꓸExpression> createPrivateIdentifierAssignment(this ref classFieldsTransformer tx, ж<privateIdentifierInfo> Ꮡinfo, ж<astꓸExpression> Ꮡreceiver, ж<astꓸExpression> Ꮡright, ast.Kind @operator) {
+internal static ж<astꓸExpression> createPrivateIdentifierAssignment⁔(/*this*/ ref classFieldsTransformer tx, ж<privateIdentifierInfo> Ꮡinfo, ж<astꓸExpression> Ꮡreceiver, ж<astꓸExpression> Ꮡright, ast.Kind @operator) {
     ref var info = ref Ꮡinfo.DerefOrNull();
     ref var receiver = ref Ꮡreceiver.DerefOrNull();
     ref var right = ref Ꮡright.DerefOrNull();
@@ -1515,13 +1558,13 @@ internal static ж<astꓸExpression> createPrivateIdentifierAssignment(this ref 
     return default;
 }
 
-internal static slice<ж<ast.Node>> getPrivateInstanceMethodsAndAccessors(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static slice<ж<ast.Node>> getPrivateInstanceMethodsAndAccessors⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return core.Filter<ж<ast.Node>>(node.Members(), isNonStaticMethodOrAccessorWithPrivateName);
 }
 
-internal static bool memberContainsConstructorReference(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡmember, ж<ast.Node> classDecl) {
+internal static bool memberContainsConstructorReference⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡmember, ж<ast.Node> classDecl) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var classOriginal = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(classDecl);
@@ -1529,7 +1572,7 @@ internal static bool memberContainsConstructorReference(this ж<classFieldsTrans
     ref var check = ref heap<Func<ж<ast.Node>, bool>>(out var Ꮡcheck);
     var classNameʗ1 = className;
     var classOriginalʗ1 = classOriginal;
-    check = (ж<ast.Node> n) => {
+    check = [GoFunc("(*classFieldsTransformer).memberContainsConstructorReference.func1")] (ж<ast.Node> n) => {
         if (ast.IsIdentifier(n) && n != classNameʗ1) {
             var decl = Ꮡtx.Value.resolver.GetReferencedValueDeclaration(n);
             if (decl == classOriginalʗ1) {
@@ -1539,7 +1582,7 @@ internal static bool memberContainsConstructorReference(this ж<classFieldsTrans
         if (ast.IsPropertyAccessExpression(n)) {
             return Ꮡcheck.ValueSlot(n.Expression());
         }
-        return n.ForEachChild(Ꮡcheck.ValueSlot);
+        return n.ForEachChild((Ꮡcheck.ValueSlot is {} fnᴛ1 ? new ast.Visitor(fnᴛ1) : null));
     };
     if (ast.IsClassStaticBlockDeclaration(Ꮡmember)) {
         var body = member.AsClassStaticBlockDeclaration().Value.Body;
@@ -1561,7 +1604,7 @@ internal static bool memberContainsConstructorReference(this ж<classFieldsTrans
     return false;
 }
 
-internal static bool classContainsConstructorReference(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static bool classContainsConstructorReference⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     foreach (var (_, member) in range(node.Members())) {
@@ -1572,7 +1615,7 @@ internal static bool classContainsConstructorReference(this ж<classFieldsTransf
     return false;
 }
 
-internal static classFacts getClassFacts(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static classFacts getClassFacts⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1637,7 +1680,7 @@ internal static classFacts getClassFacts(this ж<classFieldsTransformer> Ꮡtx, 
     return facts;
 }
 
-internal static ж<ast.Node> visitExpressionWithTypeArgumentsInHeritageClause(this ref classFieldsTransformer tx, ж<ast.ExpressionWithTypeArguments> Ꮡnode) {
+internal static ж<ast.Node> visitExpressionWithTypeArgumentsInHeritageClause⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.ExpressionWithTypeArguments> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     classFacts facts = classFactsNone;
@@ -1655,10 +1698,11 @@ internal static ж<ast.Node> visitExpressionWithTypeArgumentsInHeritageClause(th
             tx.Transformer.Factory().NewAssignmentExpression(temp, tx.Transformer.Visitor().VisitNode(node.Expression)),
             nil);
     }
-    return tx.heritageClauseVisitor.VisitEachChild(Ꮡnode.of(ast.ExpressionWithTypeArguments.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    var evalᴛ1 = Ꮡnode.of(ast.ExpressionWithTypeArguments.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    return tx.heritageClauseVisitor.VisitEachChild(evalᴛ1);
 }
 
-internal static ж<ast.Node> visitInNewClassLexicalEnvironment(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node, Func<ж<classFieldsTransformer>, ж<ast.Node>, classFacts, ж<ast.Node>> visitor) {
+internal static partial ж<ast.Node> visitInNewClassLexicalEnvironment⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> node, Func<ж<classFieldsTransformer>, ж<ast.Node>, classFacts, ж<ast.Node>> visitor) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     var savedCurrentClassContainer = tx.currentClassContainer;
@@ -1711,14 +1755,13 @@ internal static ж<ast.Node> visitInNewClassLexicalEnvironment(this ж<classFiel
     return result;
 }
 
-internal static ж<ast.Node> visitClassDeclaration(this ж<classFieldsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node) {
-    return Ꮡtx.visitInNewClassLexicalEnvironment(node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ((Func<ж<classFieldsTransformer>, ж<ast.Node>, classFacts, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitClassDeclarationInNewClassLexicalEnvironment)));
+internal static partial ж<ast.Node> visitClassDeclaration⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.ClassDeclaration> node) {
+    return Ꮡtx.visitInNewClassLexicalEnvironment(node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ((Func<ж<classFieldsTransformer>, ж<ast.Node>, classFacts, ж<ast.Node>>)(estransforms_package.visitClassDeclarationInNewClassLexicalEnvironment⁔)));
 }
 
-internal static ж<ast.Node> visitClassDeclarationInNewClassLexicalEnvironment(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode, classFacts facts) {
+internal static ж<ast.Node> visitClassDeclarationInNewClassLexicalEnvironment⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode, classFacts facts) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
-    var statementsᴷ = new stackAppend<ж<ast.Node>>();
 
     var classDecl = node.AsClassDeclaration();
     ж<astꓸExpression> pendingClassReferenceAssignment = default;
@@ -1749,10 +1792,13 @@ internal static ж<ast.Node> visitClassDeclarationInNewClassLexicalEnvironment(t
 
     var alias = tx.getClassLexicalEnvironment().classConstructor;
     if (isClassWithConstructorReference && alias != nil) {
-        tx.classAliases[Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(Ꮡnode)] = alias;
+        var evalᴛ1 = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext();
+        var evalᴛ2 = evalᴛ1.MostOriginal(Ꮡnode);
+        tx.classAliases[evalᴛ2] = alias;
     }
 
-    var modifiers = tx.modifierVisitor.VisitModifiers(classDecl.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers());
+    var evalᴛ3 = classDecl.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
+    var modifiers = tx.modifierVisitor.VisitModifiers(evalᴛ3);
     var heritageClauses = tx.heritageClauseVisitor.VisitNodes(classDecl.HeritageClauses);
     var (members, membersPrologue) = Ꮡtx.transformClassMembers(Ꮡnode);
 
@@ -1763,7 +1809,7 @@ internal static ж<ast.Node> visitClassDeclarationInNewClassLexicalEnvironment(t
     }
 
     if (len(tx.pendingExpressions) > 0) {
-        statements = append(statementsᴷ, statements, Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().InlineExpressions(tx.pendingExpressions)));
+        statements = append(statements, Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().InlineExpressions(tx.pendingExpressions)));
     }
 
     var name = classDecl.Name();
@@ -1804,14 +1850,13 @@ internal static ж<ast.Node> visitClassDeclarationInNewClassLexicalEnvironment(t
     return Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(result);
 }
 
-internal static ж<ast.Node> visitClassExpression(this ж<classFieldsTransformer> Ꮡtx, ж<ast.ClassExpression> node) {
-    return Ꮡtx.visitInNewClassLexicalEnvironment(node.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ((Func<ж<classFieldsTransformer>, ж<ast.Node>, classFacts, ж<ast.Node>>)(estransformsᴛclassFieldsTransformer.visitClassExpressionInNewClassLexicalEnvironment)));
+internal static partial ж<ast.Node> visitClassExpression⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.ClassExpression> node) {
+    return Ꮡtx.visitInNewClassLexicalEnvironment(node.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ((Func<ж<classFieldsTransformer>, ж<ast.Node>, classFacts, ж<ast.Node>>)(estransforms_package.visitClassExpressionInNewClassLexicalEnvironment⁔)));
 }
 
-internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode, classFacts facts) {
+internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode, classFacts facts) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
-    var expressionsᴷ = new stackAppend<ж<astꓸExpression>>();
 
     var classExpr = node.AsClassExpression();
 
@@ -1847,9 +1892,9 @@ internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment(th
     var deferTempDeclaration = false;
     if (!isDecoratedClassDeclaration) {
         isClassWithConstructorReference = Ꮡtx.classContainsConstructorReference(Ꮡnode);
-        hasTransformableStatics = (tx.shouldTransformPrivateElementsOrClassStaticBlocks || tx.nodeHasTransformPrivateStaticElementsFlag(Ꮡnode)) && core.Some(staticPropertiesOrClassStaticBlocks, (ж<ast.Node> n) => ast.IsClassStaticBlockDeclaration(n) || ast.IsPrivateIdentifierClassElementDeclaration(n) || (Ꮡtx.Value.shouldTransformInitializers && ast.IsInitializedProperty(n)));
+        hasTransformableStatics = (tx.shouldTransformPrivateElementsOrClassStaticBlocks || tx.nodeHasTransformPrivateStaticElementsFlag(Ꮡnode)) && core.Some(staticPropertiesOrClassStaticBlocks, [GoFunc("(*classFieldsTransformer).visitClassExpressionInNewClassLexicalEnvironment.func1")] (ж<ast.Node> n) => ast.IsClassStaticBlockDeclaration(n) || ast.IsPrivateIdentifierClassElementDeclaration(n) || (Ꮡtx.Value.shouldTransformInitializers && ast.IsInitializedProperty(n)));
 
-        var willHavePrivatePendingExpressions = tx.shouldTransformPrivateElementsOrClassStaticBlocks && core.Some(node.Members(), (ж<ast.Node> n) => ast.IsPrivateIdentifierClassElementDeclaration(n) && !ast.HasStaticModifier(n) && Ꮡtx.Value.shouldTransformClassElementToWeakMap(n));
+        var willHavePrivatePendingExpressions = tx.shouldTransformPrivateElementsOrClassStaticBlocks && core.Some(node.Members(), [GoFunc("(*classFieldsTransformer).visitClassExpressionInNewClassLexicalEnvironment.func2")] (ж<ast.Node> n) => ast.IsPrivateIdentifierClassElementDeclaration(n) && !ast.HasStaticModifier(n) && Ꮡtx.Value.shouldTransformClassElementToWeakMap(n));
         var willNeedTempWrapper = hasTransformableStatics || willHavePrivatePendingExpressions;
 
         if (isClassWithConstructorReference && willNeedTempWrapper && tx.getClassLexicalEnvironment().classConstructor == nil) {
@@ -1860,11 +1905,14 @@ internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment(th
             tx.getClassLexicalEnvironment().classConstructor = temp.Clone(new printer.NodeFactoryжNodeFactoryCoercible(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory()));
         }
         var alias = tx.getClassLexicalEnvironment().classConstructor; if (isClassWithConstructorReference && willNeedTempWrapper && alias != nil) {
-            tx.classAliases[Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(Ꮡnode)] = alias;
+            var evalᴛ1 = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext();
+            var evalᴛ2 = evalᴛ1.MostOriginal(Ꮡnode);
+            tx.classAliases[evalᴛ2] = alias;
         }
     }
 
-    var modifiers = tx.modifierVisitor.VisitModifiers(classExpr.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers());
+    var evalᴛ3 = classExpr.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
+    var modifiers = tx.modifierVisitor.VisitModifiers(evalᴛ3);
     var heritageClauses = tx.heritageClauseVisitor.VisitNodes(classExpr.HeritageClauses);
     var (members, membersPrologue) = Ꮡtx.transformClassMembers(Ꮡnode);
 
@@ -1886,7 +1934,7 @@ internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment(th
 
     slice<ж<astꓸExpression>> expressions = default;
     if (membersPrologue != nil) {
-        expressions = append(expressionsᴷ, expressions, membersPrologue);
+        expressions = append(expressions, membersPrologue);
     }
 
     if (!isDecoratedClassDeclaration) {
@@ -1902,7 +1950,10 @@ internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment(th
                 }
                 tx.getClassLexicalEnvironment().classConstructor = temp.Clone(new printer.NodeFactoryжNodeFactoryCoercible(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory()));
                 if (isClassWithConstructorReference) {
-                    tx.classAliases[Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(Ꮡnode)] = tx.getClassLexicalEnvironment().classConstructor;
+                    var evalᴛ4 = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext();
+                    var evalᴛ5 = evalᴛ4.MostOriginal(Ꮡnode);
+                    var evalᴛ6 = tx.getClassLexicalEnvironment();
+                    tx.classAliases[evalᴛ5] = evalᴛ6.classConstructor;
                 }
             }
 
@@ -1918,7 +1969,9 @@ internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment(th
     } else {
         if (len(tx.pendingExpressions) > 0) {
             foreach (var (_, expr) in range(tx.pendingExpressions)) {
-                tx.pendingStatements = append(tx.pendingStatements, Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(expr));
+                var evalᴛ7 = Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory();
+                var evalᴛ8 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(expr);
+                tx.pendingStatements = append(tx.pendingStatements, evalᴛ8);
             }
         }
 
@@ -1948,14 +2001,14 @@ internal static ж<ast.Node> visitClassExpressionInNewClassLexicalEnvironment(th
     return Ꮡtx.of(classFieldsTransformer.ᏑTransformer).Factory().InlineExpressions(expressions);
 }
 
-internal static ж<ast.Node> visitClassStaticBlockDeclaration(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitClassStaticBlockDeclaration⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     if (!tx.shouldTransformPrivateElementsOrClassStaticBlocks) {
         return tx.Transformer.Visitor().VisitEachChild(node);
     }
     return default;
 }
 
-internal static ж<ast.Node> visitThisExpression(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitThisExpression⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     if (tx.insideComputedPropertyName && tx.shouldTransformThisInStaticInitializers && tx.lexicalEnvironment != nil && tx.lexicalEnvironment.data != nil) {
         if ((classFacts)(tx.lexicalEnvironment.data.facts & classFactsClassWasDecorated) == 0 || tx.legacyDecorators) {
             var classThis = tx.tryGetClassThisNoContainer(); if (classThis != nil) {
@@ -1974,7 +2027,7 @@ internal static ж<ast.Node> visitThisExpression(this ref classFieldsTransformer
     return node;
 }
 
-internal static (ж<ast.NodeList> members, ж<astꓸExpression> prologue) transformClassMembers(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static (ж<ast.NodeList> members, ж<astꓸExpression> prologue) transformClassMembers⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ж<ast.NodeList> members = default;
     ж<astꓸExpression> prologue = default;
     ref var tx = ref Ꮡtx.DerefOrNull();
@@ -2021,7 +2074,8 @@ internal static (ж<ast.NodeList> members, ж<astꓸExpression> prologue) transf
         }
     }
 
-    members = tx.classElementVisitor.VisitNodes(node.MemberList());
+    var evalᴛ1 = node.MemberList();
+    members = tx.classElementVisitor.VisitNodes(evalᴛ1);
 
     ж<ast.Node> syntheticConstructor = default;
     if (!core.Some<ж<ast.Node>>(members.Nodes, ast.IsConstructorDeclaration)) {
@@ -2055,8 +2109,8 @@ internal static (ж<ast.NodeList> members, ж<astꓸExpression> prologue) transf
     if (syntheticConstructor != nil || syntheticStaticBlock != nil) {
         var membersArray = new slice<ж<ast.Node>>(0, len(members.Nodes) + 2);
 
-        nint classThisIdx = slices.IndexFunc(members.Nodes, (ж<ast.Node> n) => isClassThisAssignmentBlock(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext(), n));
-        nint namedEvalIdx = slices.IndexFunc(members.Nodes, (ж<ast.Node> n) => isClassNamedEvaluationHelperBlock(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext(), n));
+        nint classThisIdx = slices.IndexFunc(members.Nodes, [GoFunc("(*classFieldsTransformer).transformClassMembers.func1")] (ж<ast.Node> n) => isClassThisAssignmentBlock(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext(), n));
+        nint namedEvalIdx = slices.IndexFunc(members.Nodes, [GoFunc("(*classFieldsTransformer).transformClassMembers.func2")] (ж<ast.Node> n) => isClassNamedEvaluationHelperBlock(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext(), n));
 
         if (classThisIdx >= 0) {
             membersArray = append(membersArray, members.Nodes[classThisIdx]);
@@ -2083,7 +2137,7 @@ internal static (ж<ast.NodeList> members, ж<astꓸExpression> prologue) transf
     return (members, prologue);
 }
 
-internal static void createBrandCheckWeakSetForPrivateMethods(this ref classFieldsTransformer tx) {
+internal static void createBrandCheckWeakSetForPrivateMethods⁔(/*this*/ ref classFieldsTransformer tx) {
     var env = tx.getPrivateIdentifierEnvironment();
     var weakSetName = env.data.weakSetName;
     debug.Assert(weakSetName != nil, "weakSetName should be set in private identifier environment");
@@ -2097,7 +2151,7 @@ internal static void createBrandCheckWeakSetForPrivateMethods(this ref classFiel
                 tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default))));
 }
 
-internal static ж<ast.Node> transformConstructor(this ж<classFieldsTransformer> Ꮡtx, ж<ast.ConstructorDeclaration> Ꮡconstructor, ж<ast.Node> Ꮡcontainer) {
+internal static ж<ast.Node> transformConstructor⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.ConstructorDeclaration> Ꮡconstructor, ж<ast.Node> Ꮡcontainer) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var constructor = ref Ꮡconstructor.DerefOrNull();
     ref var container = ref Ꮡcontainer.DerefOrNull();
@@ -2152,9 +2206,7 @@ internal static ж<ast.Node> transformConstructor(this ж<classFieldsTransformer
     return result;
 }
 
-internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this ref classFieldsTransformer tx, slice<ж<astꓸStatement>> statementsOut, slice<ж<astꓸStatement>> statementsIn, nint statementOffset, slice<nint> superPath, nint superPathDepth, slice<ж<astꓸStatement>> initializerStatements, ж<ast.ConstructorDeclaration> constructor) {
-    var statementsOutᴷ = new stackAppend<ж<astꓸStatement>>(moves: true);
-
+internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker⁔(/*this*/ ref classFieldsTransformer tx, slice<ж<astꓸStatement>> statementsOut, slice<ж<astꓸStatement>> statementsIn, nint statementOffset, slice<nint> superPath, nint superPathDepth, slice<ж<astꓸStatement>> initializerStatements, ж<ast.ConstructorDeclaration> constructor) {
     nint superStatementIndex = superPath[superPathDepth];
     var superStatement = statementsIn[superStatementIndex];
 
@@ -2183,7 +2235,7 @@ internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this r
             tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(tryBlock, tryStatementList, tryBlock.MultiLine),
             catchClause,
             finallyBlock);
-        statementsOut = append(statementsOutᴷ, statementsOut, updated);
+        statementsOut = append(statementsOut, updated);
     } else {
         var (visitedΔ1, _) = tx.Transformer.Visitor().VisitSlice(statementsIn.slice(superStatementIndex, superStatementIndex + 1));
         statementsOut = appendꓸꓸꓸ(statementsOut, visitedΔ1);
@@ -2203,11 +2255,10 @@ internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this r
 
     var (visited2, _) = tx.Transformer.Visitor().VisitSlice(statementsIn.slice(statementOffset));
     statementsOut = appendꓸꓸꓸ(statementsOut, visited2);
-    statementsOut = move2heap(statementsOutᴷ, statementsOut);
     return statementsOut;
 }
 
-internal static ж<ast.Node> transformConstructorBody(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡcontainer, ж<ast.ConstructorDeclaration> Ꮡconstructor, bool isDerivedClass) {
+internal static ж<ast.Node> transformConstructorBody⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡcontainer, ж<ast.ConstructorDeclaration> Ꮡconstructor, bool isDerivedClass) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var container = ref Ꮡcontainer.DerefOrNull();
     ref var constructor = ref Ꮡconstructor.DerefOrNull();
@@ -2215,7 +2266,7 @@ internal static ж<ast.Node> transformConstructorBody(this ж<classFieldsTransfo
     var instanceProperties = tx.getProperties(Ꮡcontainer, false, false);
     var properties = instanceProperties;
     if (!tx.compilerOptions.GetUseDefineForClassFields()) {
-        properties = core.Filter(properties, (ж<ast.Node> prop) => prop.Initializer() != nil || ast.IsPrivateIdentifier(prop.Name()) || ast.HasAccessorModifier(prop));
+        properties = core.Filter(properties, [GoFunc("(*classFieldsTransformer).transformConstructorBody.func1")] (ж<ast.Node> prop) => prop.Initializer() != nil || ast.IsPrivateIdentifier(prop.Name()) || ast.HasAccessorModifier(prop));
     }
 
     var privateMethodsAndAccessors = tx.getPrivateInstanceMethodsAndAccessors(Ꮡcontainer);
@@ -2236,8 +2287,8 @@ internal static ж<ast.Node> transformConstructorBody(this ж<classFieldsTransfo
     initializerStatements = tx.addInstanceMethodStatements(initializerStatements, privateMethodsAndAccessors, receiver);
 
     if (Ꮡconstructor != nil) {
-        var parameterProperties = core.Filter(instanceProperties, (ж<ast.Node> prop) => ast.IsParameterPropertyDeclaration(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(prop), Ꮡconstructor.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-        var nonParameterProperties = core.Filter(properties, (ж<ast.Node> prop) => !ast.IsParameterPropertyDeclaration(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(prop), Ꮡconstructor.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        var parameterProperties = core.Filter(instanceProperties, [GoFunc("(*classFieldsTransformer).transformConstructorBody.func2")] (ж<ast.Node> prop) => ast.IsParameterPropertyDeclaration(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(prop), Ꮡconstructor.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        var nonParameterProperties = core.Filter(properties, [GoFunc("(*classFieldsTransformer).transformConstructorBody.func3")] (ж<ast.Node> prop) => !ast.IsParameterPropertyDeclaration(Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().MostOriginal(prop), Ꮡconstructor.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
         initializerStatements = Ꮡtx.addPropertyOrClassStaticBlockStatements(initializerStatements, parameterProperties, receiver);
         initializerStatements = Ꮡtx.addPropertyOrClassStaticBlockStatements(initializerStatements, nonParameterProperties, receiver);
     } else {
@@ -2316,9 +2367,8 @@ internal static ж<ast.Node> transformConstructorBody(this ж<classFieldsTransfo
     return block;
 }
 
-internal static slice<ж<ast.Node>> addPropertyOrClassStaticBlockStatements(this ж<classFieldsTransformer> Ꮡtx, slice<ж<ast.Node>> statements, slice<ж<ast.Node>> properties, ж<astꓸExpression> receiver) {
+internal static slice<ж<ast.Node>> addPropertyOrClassStaticBlockStatements⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, slice<ж<ast.Node>> statements, slice<ж<ast.Node>> properties, ж<astꓸExpression> receiver) {
     ref var tx = ref Ꮡtx.DerefOrNull();
-    var statementsᴷ = new stackAppend<ж<ast.Node>>(moves: true);
 
     foreach (var (_, property) in range(properties)) {
         if (ast.IsStatic(property) && !tx.shouldTransformPrivateElementsOrClassStaticBlocks) {
@@ -2326,14 +2376,13 @@ internal static slice<ж<ast.Node>> addPropertyOrClassStaticBlockStatements(this
         }
         var statement = Ꮡtx.transformPropertyOrClassStaticBlock(property, receiver);
         if (statement != nil) {
-            statements = append(statementsᴷ, statements, statement);
+            statements = append(statements, statement);
         }
     }
-    statements = move2heap(statementsᴷ, statements);
     return statements;
 }
 
-internal static ж<ast.Node> transformPropertyOrClassStaticBlock(this ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡproperty, ж<astꓸExpression> receiver) {
+internal static ж<ast.Node> transformPropertyOrClassStaticBlock⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, ж<ast.Node> Ꮡproperty, ж<astꓸExpression> receiver) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var property = ref Ꮡproperty.DerefOrNull();
 
@@ -2370,9 +2419,8 @@ internal static ж<ast.Node> transformPropertyOrClassStaticBlock(this ж<classFi
     return statement;
 }
 
-internal static slice<ж<astꓸExpression>> generateInitializedPropertyExpressionsOrClassStaticBlock(this ж<classFieldsTransformer> Ꮡtx, slice<ж<ast.Node>> propertiesOrClassStaticBlocks, ж<astꓸExpression> receiver) {
+internal static slice<ж<astꓸExpression>> generateInitializedPropertyExpressionsOrClassStaticBlock⁔(/*this*/ ж<classFieldsTransformer> Ꮡtx, slice<ж<ast.Node>> propertiesOrClassStaticBlocks, ж<astꓸExpression> receiver) {
     ref var tx = ref Ꮡtx.DerefOrNull();
-    var expressionsᴷ = new stackAppend<ж<astꓸExpression>>(moves: true);
 
     slice<ж<astꓸExpression>> expressions = default;
     foreach (var (_, property) in range(propertiesOrClassStaticBlocks)) {
@@ -2387,13 +2435,12 @@ internal static slice<ж<astꓸExpression>> generateInitializedPropertyExpressio
         }
         Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().SetOriginalEx(expression, property, true);
         Ꮡtx.of(classFieldsTransformer.ᏑTransformer).EmitContext().AssignCommentAndSourceMapRanges(expression, property);
-        expressions = append(expressionsᴷ, expressions, expression);
+        expressions = append(expressions, expression);
     }
-    expressions = move2heap(expressionsᴷ, expressions);
     return expressions;
 }
 
-internal static ж<astꓸExpression> transformProperty(this ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡproperty, ж<astꓸExpression> receiver) {
+internal static ж<astꓸExpression> transformProperty⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡproperty, ж<astꓸExpression> receiver) {
     ref var property = ref Ꮡproperty.DerefOrNull();
 
     var savedCurrentClassElement = tx.currentClassElement;
@@ -2409,7 +2456,7 @@ internal static ж<astꓸExpression> transformProperty(this ref classFieldsTrans
     return transformed;
 }
 
-internal static ж<astꓸExpression> transformPropertyWorker(this ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡproperty, ж<astꓸExpression> receiver) {
+internal static ж<astꓸExpression> transformPropertyWorker⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡproperty, ж<astꓸExpression> receiver) {
     ref var property = ref Ꮡproperty.DerefOrNull();
 
     var emitAssignment = !tx.compilerOptions.GetUseDefineForClassFields();
@@ -2442,10 +2489,13 @@ internal static ж<astꓸExpression> transformPropertyWorker(this ref classField
                         tx.Transformer.Visitor().VisitNode(property.Initializer),
                         info.brandCheckIdentifier);
                 }
+                var evalᴛ1 = tx.Transformer.Factory();
+                var evalᴛ2 = tx.Transformer.Visitor();
+                var evalᴛ3 = evalᴛ2.VisitNode(property.Initializer);
                 return createPrivateStaticFieldInitializer(
-                    tx.Transformer.Factory(),
+                    evalᴛ1,
                     info.variableName,
-                    tx.Transformer.Visitor().VisitNode(property.Initializer));
+                    evalᴛ3);
             }
             return default;
         } else {
@@ -2503,7 +2553,7 @@ internal static ж<astꓸExpression> transformPropertyWorker(this ref classField
     return tx.Transformer.Factory().NewObjectDefinePropertyCall(receiver, name, descriptor);
 }
 
-internal static slice<ж<astꓸStatement>> addInstanceMethodStatements(this ref classFieldsTransformer tx, slice<ж<astꓸStatement>> statements, slice<ж<ast.Node>> methods, ж<astꓸExpression> receiver) {
+internal static slice<ж<astꓸStatement>> addInstanceMethodStatements⁔(/*this*/ ref classFieldsTransformer tx, slice<ж<astꓸStatement>> statements, slice<ж<ast.Node>> methods, ж<astꓸExpression> receiver) {
     if (!tx.shouldTransformPrivateElementsOrClassStaticBlocks || len(methods) == 0) {
         return statements;
     }
@@ -2518,7 +2568,7 @@ internal static slice<ж<astꓸStatement>> addInstanceMethodStatements(this ref 
             createPrivateInstanceMethodInitializer(tx.Transformer.Factory(), receiver, weakSetName)));
 }
 
-internal static ж<ast.Node> visitInvalidSuperProperty(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitInvalidSuperProperty⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsPropertyAccessExpression(Ꮡnode)) {
@@ -2537,7 +2587,7 @@ internal static ж<ast.Node> visitInvalidSuperProperty(this ref classFieldsTrans
         node.Flags);
 }
 
-internal static ж<astꓸExpression> getPropertyNameExpressionIfNeeded(this ref classFieldsTransformer tx, ж<astꓸPropertyName> Ꮡname, bool shouldHoist) {
+internal static ж<astꓸExpression> getPropertyNameExpressionIfNeeded⁔(/*this*/ ref classFieldsTransformer tx, ж<astꓸPropertyName> Ꮡname, bool shouldHoist) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (!ast.IsComputedPropertyName(Ꮡname)) {
@@ -2571,15 +2621,15 @@ internal static ж<astꓸExpression> getPropertyNameExpressionIfNeeded(this ref 
     return expression;
 }
 
-internal static void startClassLexicalEnvironment(this ref classFieldsTransformer tx) {
+internal static void startClassLexicalEnvironment⁔(/*this*/ ref classFieldsTransformer tx) {
     tx.lexicalEnvironment = Ꮡ(new classLexicalEnv(previous: tx.lexicalEnvironment));
 }
 
-internal static void endClassLexicalEnvironment(this ref classFieldsTransformer tx) {
+internal static void endClassLexicalEnvironment⁔(/*this*/ ref classFieldsTransformer tx) {
     tx.lexicalEnvironment = tx.lexicalEnvironment.previous;
 }
 
-internal static ж<classLexicalEnvironment> getClassLexicalEnvironment(this ref classFieldsTransformer tx) {
+internal static ж<classLexicalEnvironment> getClassLexicalEnvironment⁔(/*this*/ ref classFieldsTransformer tx) {
     debug.Assert(tx.lexicalEnvironment != nil);
     if (tx.lexicalEnvironment.data == nil) {
         tx.lexicalEnvironment.data = Ꮡ(new classLexicalEnvironment());
@@ -2587,7 +2637,7 @@ internal static ж<classLexicalEnvironment> getClassLexicalEnvironment(this ref 
     return tx.lexicalEnvironment.data;
 }
 
-internal static ж<privateEnvironment> getPrivateIdentifierEnvironment(this ref classFieldsTransformer tx) {
+internal static ж<privateEnvironment> getPrivateIdentifierEnvironment⁔(/*this*/ ref classFieldsTransformer tx) {
     debug.Assert(tx.lexicalEnvironment != nil);
     if (tx.lexicalEnvironment.privateEnv == nil) {
         tx.lexicalEnvironment.privateEnv = Ꮡ(new privateEnvironment(
@@ -2597,13 +2647,13 @@ internal static ж<privateEnvironment> getPrivateIdentifierEnvironment(this ref 
     return tx.lexicalEnvironment.privateEnv;
 }
 
-internal static void addPendingExpressions(this ref classFieldsTransformer tx, params ꓸꓸꓸжastꓸExpression exprsʗp) {
+internal static void addPendingExpressions⁔(/*this*/ ref classFieldsTransformer tx, params ꓸꓸꓸжastꓸExpression exprsʗp) {
     var exprs = exprsʗp.sslice();
 
     tx.pendingExpressions = appendꓸꓸꓸ(tx.pendingExpressions, exprs);
 }
 
-internal static void addPrivateIdentifierPropertyDeclarationToEnvironment(this ref classFieldsTransformer tx, ж<ast.Node> node, ж<ast.Node> name) {
+internal static void addPrivateIdentifierPropertyDeclarationToEnvironment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node, ж<ast.Node> name) {
     var lex = tx.getClassLexicalEnvironment();
     var env = tx.getPrivateIdentifierEnvironment();
     var isStatic = ast.HasStaticModifier(node);
@@ -2641,7 +2691,7 @@ internal static void addPrivateIdentifierPropertyDeclarationToEnvironment(this r
     }
 }
 
-internal static void addPrivateIdentifierMethodToEnvironment(this ref classFieldsTransformer tx, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid) {
+internal static void addPrivateIdentifierMethodToEnvironment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid) {
     ref var lex = ref Ꮡlex.DerefOrNull();
     ref var env = ref Ꮡenv.DerefOrNull();
 
@@ -2665,7 +2715,7 @@ internal static void addPrivateIdentifierMethodToEnvironment(this ref classField
     )));
 }
 
-internal static void addPrivateIdentifierGetAccessorToEnvironment(this ref classFieldsTransformer tx, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid, ж<privateIdentifierInfo> ᏑpreviousInfo) {
+internal static void addPrivateIdentifierGetAccessorToEnvironment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid, ж<privateIdentifierInfo> ᏑpreviousInfo) {
     ref var lex = ref Ꮡlex.DerefOrNull();
     ref var env = ref Ꮡenv.DerefOrNull();
     ref var previousInfo = ref ᏑpreviousInfo.DerefOrNull();
@@ -2696,7 +2746,7 @@ internal static void addPrivateIdentifierGetAccessorToEnvironment(this ref class
     }
 }
 
-internal static void addPrivateIdentifierSetAccessorToEnvironment(this ref classFieldsTransformer tx, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid, ж<privateIdentifierInfo> ᏑpreviousInfo) {
+internal static void addPrivateIdentifierSetAccessorToEnvironment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid, ж<privateIdentifierInfo> ᏑpreviousInfo) {
     ref var lex = ref Ꮡlex.DerefOrNull();
     ref var env = ref Ꮡenv.DerefOrNull();
     ref var previousInfo = ref ᏑpreviousInfo.DerefOrNull();
@@ -2727,7 +2777,7 @@ internal static void addPrivateIdentifierSetAccessorToEnvironment(this ref class
     }
 }
 
-internal static void addPrivateIdentifierAutoAccessorToEnvironment(this ref classFieldsTransformer tx, ж<ast.Node> node, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid) {
+internal static void addPrivateIdentifierAutoAccessorToEnvironment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node, ж<ast.Node> name, ж<classLexicalEnvironment> Ꮡlex, ж<privateEnvironment> Ꮡenv, bool isStatic, bool isValid) {
     ref var lex = ref Ꮡlex.DerefOrNull();
     ref var env = ref Ꮡenv.DerefOrNull();
 
@@ -2755,7 +2805,7 @@ internal static void addPrivateIdentifierAutoAccessorToEnvironment(this ref clas
     )));
 }
 
-internal static void addPrivateIdentifierToEnvironment(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static void addPrivateIdentifierToEnvironment⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var lex = tx.getClassLexicalEnvironment();
@@ -2778,7 +2828,7 @@ internal static void addPrivateIdentifierToEnvironment(this ref classFieldsTrans
     }
 }
 
-internal static void setPrivateIdentifier(this ref classFieldsTransformer tx, ж<privateEnvironment> Ꮡenv, ж<ast.Node> Ꮡname, ж<privateIdentifierInfo> info) {
+internal static void setPrivateIdentifier⁔(/*this*/ ref classFieldsTransformer tx, ж<privateEnvironment> Ꮡenv, ж<ast.Node> Ꮡname, ж<privateIdentifierInfo> info) {
     ref var env = ref Ꮡenv.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2786,25 +2836,31 @@ internal static void setPrivateIdentifier(this ref classFieldsTransformer tx, ж
         if (env.generatedIdentifiers == nil) {
             env.generatedIdentifiers = new map<ж<ast.Node>, ж<privateIdentifierInfo>>();
         }
-        env.generatedIdentifiers[tx.Transformer.EmitContext().GetNodeForGeneratedName(Ꮡname)] = info;
+        var evalᴛ1 = tx.Transformer.EmitContext();
+        var evalᴛ2 = evalᴛ1.GetNodeForGeneratedName(Ꮡname);
+        env.generatedIdentifiers[evalᴛ2] = info;
     } else {
-        env.members[name.Text()] = info;
+        var evalᴛ3 = name.Text();
+        env.members[evalᴛ3] = info;
     }
 }
 
-internal static (ж<privateIdentifierInfo>, bool) getPrivateIdentifier(this ref classFieldsTransformer tx, ж<privateEnvironment> Ꮡenv, ж<ast.Node> Ꮡname) {
+internal static (ж<privateIdentifierInfo>, bool) getPrivateIdentifier⁔(/*this*/ ref classFieldsTransformer tx, ж<privateEnvironment> Ꮡenv, ж<ast.Node> Ꮡname) {
     ref var env = ref Ꮡenv.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (tx.Transformer.EmitContext().HasAutoGenerateInfo(Ꮡname)) {
-        var (infoΔ1, okΔ1) = env.generatedIdentifiers[tx.Transformer.EmitContext().GetNodeForGeneratedName(Ꮡname), ꟷ];
+        var evalᴛ1 = tx.Transformer.EmitContext();
+        var evalᴛ2 = evalᴛ1.GetNodeForGeneratedName(Ꮡname);
+        var (infoΔ1, okΔ1) = env.generatedIdentifiers[evalᴛ2, ꟷ];
         return (infoΔ1, okΔ1);
     }
-    var (info, ok) = env.members[name.Text(), ꟷ];
+    var evalᴛ3 = name.Text();
+    var (info, ok) = env.members[evalᴛ3, ꟷ];
     return (info, ok);
 }
 
-internal static ж<astꓸIdentifierNode> createHoistedVariableForClass(this ref classFieldsTransformer tx, @string nameText, ж<ast.Node> node, @string suffix) {
+internal static ж<astꓸIdentifierNode> createHoistedVariableForClass⁔(/*this*/ ref classFieldsTransformer tx, @string nameText, ж<ast.Node> node, @string suffix) {
     var env = tx.getPrivateIdentifierEnvironment();
     ж<astꓸIdentifierNode> identifier = default;
     if (env.data.className != nil) {
@@ -2827,7 +2883,7 @@ internal static ж<astꓸIdentifierNode> createHoistedVariableForClass(this ref 
     return identifier;
 }
 
-internal static ж<astꓸIdentifierNode> createHoistedVariableForClassFromNode(this ref classFieldsTransformer tx, ж<ast.Node> name, @string suffix) {
+internal static ж<astꓸIdentifierNode> createHoistedVariableForClassFromNode⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> name, @string suffix) {
     var env = tx.getPrivateIdentifierEnvironment();
     @string prefix = default;
     if (env.data.className != nil) {
@@ -2848,7 +2904,7 @@ internal static ж<astꓸIdentifierNode> createHoistedVariableForClassFromNode(t
     return identifier;
 }
 
-internal static ж<astꓸIdentifierNode> createHoistedVariableForPrivateName(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡname, @string suffix) {
+internal static ж<astꓸIdentifierNode> createHoistedVariableForPrivateName⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡname, @string suffix) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (tx.Transformer.EmitContext().HasAutoGenerateInfo(Ꮡname)) {
@@ -2861,7 +2917,7 @@ internal static ж<astꓸIdentifierNode> createHoistedVariableForPrivateName(thi
     return tx.createHoistedVariableForClass(text, Ꮡname, suffix);
 }
 
-internal static ж<privateIdentifierInfo> accessPrivateIdentifier(this ref classFieldsTransformer tx, ж<ast.Node> name) {
+internal static ж<privateIdentifierInfo> accessPrivateIdentifier⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> name) {
     for (var env = tx.lexicalEnvironment; env != nil; env = env.previous) {
         if (env.privateEnv != nil) {
             var (info, ok) = tx.getPrivateIdentifier(env.privateEnv, name); if (ok) {
@@ -2875,7 +2931,7 @@ internal static ж<privateIdentifierInfo> accessPrivateIdentifier(this ref class
     return default;
 }
 
-internal static ж<ast.Node> wrapPrivateIdentifierForDestructuringTarget(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> wrapPrivateIdentifierForDestructuringTarget⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var prop = node.AsPropertyAccessExpression();
@@ -2891,15 +2947,19 @@ internal static ж<ast.Node> wrapPrivateIdentifierForDestructuringTarget(this re
             Flags: printer.GeneratedIdentifierFlagsReservedInNestedScopes
         ));
         tx.Transformer.EmitContext().AddVariableDeclaration(receiver);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Visitor();
+        var evalᴛ3 = evalᴛ2.VisitNode((~prop).Expression);
+        var evalᴛ4 = evalᴛ1.NewAssignmentExpression(receiver, evalᴛ3);
         tx.pendingExpressions = append(
             tx.pendingExpressions,
-            tx.Transformer.Factory().NewAssignmentExpression(receiver, tx.Transformer.Visitor().VisitNode((~prop).Expression)));
+            evalᴛ4);
     }
     var assignExpr = tx.createPrivateIdentifierAssignment(info, receiver, parameter, ast.KindEqualsToken);
     return tx.Transformer.Factory().NewAssignmentTargetWrapper(parameter, assignExpr);
 }
 
-internal static ж<ast.Node> visitAssignmentElement(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentElement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode, tx.isAnonymousClassNeedingAssignedName)) {
@@ -2919,7 +2979,7 @@ internal static ж<ast.Node> visitAssignmentElement(this ref classFieldsTransfor
     return tx.visitDestructuringAssignmentTarget(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitAssignmentRestElement(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentRestElement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var spread = node.AsSpreadElement();
@@ -2930,7 +2990,7 @@ internal static ж<ast.Node> visitAssignmentRestElement(this ref classFieldsTran
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitArrayAssignmentElement(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitArrayAssignmentElement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsArrayBindingOrAssignmentElement(Ꮡnode)) {
@@ -2944,7 +3004,7 @@ internal static ж<ast.Node> visitArrayAssignmentElement(this ref classFieldsTra
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitAssignmentProperty(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentProperty⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var prop = node.AsPropertyAssignment();
@@ -2961,7 +3021,7 @@ internal static ж<ast.Node> visitAssignmentProperty(this ref classFieldsTransfo
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitShorthandAssignmentProperty(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitShorthandAssignmentProperty⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode, tx.isAnonymousClassNeedingAssignedName)) {
@@ -2970,7 +3030,7 @@ internal static ж<ast.Node> visitShorthandAssignmentProperty(this ref classFiel
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitAssignmentRestProperty(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentRestProperty⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var spread = node.AsSpreadAssignment();
@@ -2981,7 +3041,7 @@ internal static ж<ast.Node> visitAssignmentRestProperty(this ref classFieldsTra
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitObjectAssignmentElement(this ref classFieldsTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitObjectAssignmentElement⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> node) {
     debug.Assert(node != nil && ast.IsObjectBindingOrAssignmentElement(node));
     if (ast.IsSpreadAssignment(node)) {
         return tx.visitAssignmentRestProperty(node);
@@ -2995,22 +3055,26 @@ internal static ж<ast.Node> visitObjectAssignmentElement(this ref classFieldsTr
     return tx.Transformer.Visitor().VisitEachChild(node);
 }
 
-internal static ж<ast.Node> visitAssignmentPattern(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentPattern⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsArrayLiteralExpression(Ꮡnode)) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateArrayLiteralExpression(
-            node.AsArrayLiteralExpression(),
-            tx.arrayAssignmentElementVisitor.VisitNodes((~node.AsArrayLiteralExpression()).Elements),
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = node.AsArrayLiteralExpression();
+        var evalᴛ3 = node.AsArrayLiteralExpression();
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateArrayLiteralExpression(
+            evalᴛ2,
+            tx.arrayAssignmentElementVisitor.VisitNodes((~evalᴛ3).Elements),
             node.AsArrayLiteralExpression().MultiLine);
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateObjectLiteralExpression(
-        node.AsObjectLiteralExpression(),
-        tx.objectAssignmentElementVisitor.VisitNodes((~node.AsObjectLiteralExpression()).Properties),
+    var evalᴛ4 = tx.Transformer.Factory();
+    var evalᴛ5 = node.AsObjectLiteralExpression();
+    var evalᴛ6 = node.AsObjectLiteralExpression();
+    return evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateObjectLiteralExpression(
+        evalᴛ5,
+        tx.objectAssignmentElementVisitor.VisitNodes((~evalᴛ6).Properties),
         node.AsObjectLiteralExpression().MultiLine);
 }
-
-} partial class estransforms_package {
 
 internal static ж<astꓸExpression> createPrivateStaticFieldInitializer(ж<printer.NodeFactory> Ꮡfactory, ж<astꓸIdentifierNode> variableName, ж<astꓸExpression> Ꮡinitializer) {
     ref var factory = ref Ꮡfactory.DerefOrNull();
@@ -3044,51 +3108,39 @@ internal static ж<astꓸExpression> createPrivateInstanceMethodInitializer(ж<p
     return factory.NewMethodCall(weakSetName, Ꮡfactory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("add"), [receiver]);
 }
 
-} partial class estransformsᴛclassFieldsTransformer {
-
-internal static bool isReservedPrivateName(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool isReservedPrivateName⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return !(ast.IsPrivateIdentifier(Ꮡnode) && tx.Transformer.EmitContext().HasAutoGenerateInfo(Ꮡnode)) && node.Text() == "#constructor"u8;
 }
 
-} partial class estransforms_package {
-
 internal static bool isStaticPropertyDeclarationOrClassStaticBlock(ж<ast.Node> node) {
     return ast.IsClassStaticBlockDeclaration(node) || (ast.IsPropertyDeclaration(node) && ast.HasStaticModifier(node));
 }
 
-} partial class estransformsᴛclassFieldsTransformer {
-
-internal static slice<ж<ast.Node>> getProperties(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode, bool requireInitializer, bool isStatic) {
+internal static slice<ж<ast.Node>> getProperties⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode, bool requireInitializer, bool isStatic) {
     ref var node = ref Ꮡnode.DerefOrNull();
-    var resultᴷ = new stackAppend<ж<ast.Node>>(moves: true);
 
     slice<ж<ast.Node>> result = default;
     foreach (var (_, member) in range(node.Members())) {
         if (ast.IsPropertyDeclaration(member) && (!requireInitializer || member.Initializer() != nil) && ast.HasStaticModifier(member) == isStatic) {
-            result = append(resultᴷ, result, member);
+            result = append(result, member);
         }
     }
-    result = move2heap(resultᴷ, result);
     return result;
 }
 
-internal static slice<ж<ast.Node>> getStaticPropertiesAndClassStaticBlock(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static slice<ж<ast.Node>> getStaticPropertiesAndClassStaticBlock⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
-    var resultᴷ = new stackAppend<ж<ast.Node>>(moves: true);
 
     slice<ж<ast.Node>> result = default;
     foreach (var (_, member) in range(node.Members())) {
         if (ast.IsClassStaticBlockDeclaration(member) || (ast.IsPropertyDeclaration(member) && ast.HasStaticModifier(member))) {
-            result = append(resultᴷ, result, member);
+            result = append(result, member);
         }
     }
-    result = move2heap(resultᴷ, result);
     return result;
 }
-
-} partial class estransforms_package {
 
 internal static bool classHasClassThisAssignment(ж<printer.EmitContext> emitContext, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3128,9 +3180,7 @@ internal static ж<astꓸExpression> createMemberAccessForPropertyName(ж<printe
     return expression;
 }
 
-} partial class estransformsᴛclassFieldsTransformer {
-
-internal static (ж<astꓸExpression> thisArg, ж<astꓸExpression> target) createCallBinding(this ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static (ж<astꓸExpression> thisArg, ж<astꓸExpression> target) createCallBinding⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.Node> Ꮡnode) {
     ж<astꓸExpression> thisArg = default;
     ж<astꓸExpression> target = default;
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3158,8 +3208,6 @@ internal static (ж<astꓸExpression> thisArg, ж<astꓸExpression> target) crea
     return (thisArg, target);
 }
 
-} partial class estransforms_package {
-
 internal static bool shouldBeCapturedInTempVariable(ж<ast.Node> node) {
     var target = ast.SkipParentheses(node);
     switch (target.Kind) {
@@ -3172,9 +3220,7 @@ internal static bool shouldBeCapturedInTempVariable(ж<ast.Node> node) {
 
 }
 
-} partial class estransformsᴛclassFieldsTransformer {
-
-internal static ж<ast.Node> createAccessorPropertyGetRedirector(this ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode, ж<ast.ModifierList> modifiers, ж<astꓸPropertyName> name, ж<astꓸExpression> receiver) {
+internal static ж<ast.Node> createAccessorPropertyGetRedirector⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode, ж<ast.ModifierList> modifiers, ж<astꓸPropertyName> name, ж<astꓸExpression> receiver) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var backingFieldName = tx.Transformer.Factory().NewGeneratedPrivateNameForNodeEx(node.Name(), new printer.AutoGenerateOptions(Suffix: "_accessor_storage"));
@@ -3195,7 +3241,7 @@ internal static ж<ast.Node> createAccessorPropertyGetRedirector(this ref classF
         body);
 }
 
-internal static ж<ast.Node> createAccessorPropertySetRedirector(this ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode, ж<ast.ModifierList> modifiers, ж<astꓸPropertyName> name, ж<astꓸExpression> receiver) {
+internal static ж<ast.Node> createAccessorPropertySetRedirector⁔(/*this*/ ref classFieldsTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode, ж<ast.ModifierList> modifiers, ж<astꓸPropertyName> name, ж<astꓸExpression> receiver) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var backingFieldName = tx.Transformer.Factory().NewGeneratedPrivateNameForNodeEx(node.Name(), new printer.AutoGenerateOptions(Suffix: "_accessor_storage"));
@@ -3225,15 +3271,13 @@ internal static ж<ast.Node> createAccessorPropertySetRedirector(this ref classF
         body);
 }
 
-} partial class estransforms_package {
-
 internal static iter.Seq<ж<astꓸExpression>> flattenCommaList(ж<astꓸExpression> node) {
-    return (Func<ж<astꓸExpression>, bool> yield) => {
+    return [MethodImpl(MethodImplOptions.NoInlining), GoFunc("flattenCommaList.func1")] (Func<ж<astꓸExpression>, bool> yield) => {
         flattenCommaListWorker(node, yield);
     };
 }
 
-internal static bool flattenCommaListWorker(ж<astꓸExpression> Ꮡnode, Func<ж<astꓸExpression>, bool> yield) {
+internal static partial bool flattenCommaListWorker(ж<astꓸExpression> Ꮡnode, Func<ж<astꓸExpression>, bool> yield) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsParenthesizedExpression(Ꮡnode) && ast.NodeIsSynthesized(Ꮡnode)) {

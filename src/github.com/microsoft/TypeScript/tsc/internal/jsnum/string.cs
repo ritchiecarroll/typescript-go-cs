@@ -13,13 +13,10 @@ using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.math;
 using go.unicode;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static jsnum_package;
 
 partial class jsnum_package {
 
-} partial class jsnumᴛNumber {
-
-public static @string String(this Number n) {
+internal static @string String⁔(/*this*/ Number n) {
     switch (ᐧ) {
     case {} when n.IsNaN(): {
         return "NaN";
@@ -40,8 +37,6 @@ public static @string String(this Number n) {
     var (b, _) = json.Marshal((float64)n);
     return (@string)b;
 }
-
-} partial class jsnum_package {
 
 public static Number FromString(@string s) {
     s = strings.TrimFunc(s, isStrWhiteSpace);
@@ -162,13 +157,9 @@ internal static (Number, bool) tryParseInt(@string s) {
 }
 
 internal static float64 parseFloatString(@string s) {
-    bool hasDot = default;
-    bool hasExp = default;
+    bool hasDot = default, hasExp = default;
 
-    @string a = default;
-    @string b = default;
-    @string c = default;
-    @string rest = default;
+    @string a = default, b = default, c = default, rest = default;
 
     (a, rest, hasDot) = strings.Cut(s, ".");
     if (hasDot) {

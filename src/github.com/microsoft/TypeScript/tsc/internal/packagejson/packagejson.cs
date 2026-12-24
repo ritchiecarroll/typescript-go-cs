@@ -2,10 +2,8 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
 using json = go.github.com.microsoft.TypeScript.tsc.@internal.json_package;
-using @internal = go.github.com.go_json_experiment.json.internal_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static packagejson_package;
 
 partial class packagejson_package {
 
@@ -32,9 +30,7 @@ partial struct DependencyFields {
     public Expected<map<@string, @string>> OptionalDependencies; /*`json:"optionalDependencies"`*/
 }
 
-} partial class packagejsonᴛDependencyFields {
-
-public static bool HasDependency(this ref DependencyFields df, @string name) {
+internal static bool HasDependency⁔(/*this*/ ref DependencyFields df, @string name) {
     {
         var (deps, ok) = df.Dependencies.GetValue(); if (ok) {
             var (_, okΔ1) = deps[name, ꟷ]; if (okΔ1) {
@@ -66,7 +62,7 @@ public static bool HasDependency(this ref DependencyFields df, @string name) {
     return false;
 }
 
-public static void RangeDependencies(this ref DependencyFields df, Func<@string, @string, @string, bool> f) {
+internal static void RangeDependencies⁔(/*this*/ ref DependencyFields df, Func<@string, @string, @string, bool> f) {
     {
         var (deps, ok) = df.Dependencies.GetValue(); if (ok) {
             foreach (var (name, version) in deps) {
@@ -105,7 +101,7 @@ public static void RangeDependencies(this ref DependencyFields df, Func<@string,
     }
 }
 
-public static ж<collections.Set<@string>> GetRuntimeDependencyNames(this ref DependencyFields df) {
+internal static ж<collections.Set<@string>> GetRuntimeDependencyNames⁔(/*this*/ ref DependencyFields df) {
     nint count = default;
     var (deps, _) = df.Dependencies.GetValue();
     count += len(deps);
@@ -125,8 +121,6 @@ public static ж<collections.Set<@string>> GetRuntimeDependencyNames(this ref De
     }
     return names;
 }
-
-} partial class packagejson_package {
 
 partial struct Fields {
     /*embed*/ public HeaderFields HeaderFields;

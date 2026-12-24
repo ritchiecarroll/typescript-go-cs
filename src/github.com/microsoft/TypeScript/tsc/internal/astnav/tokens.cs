@@ -23,7 +23,7 @@ internal static ast.Kind scanNavigationToken(ж<scanner.Scanner> Ꮡs, ж<ast.No
 }
 
 public static ж<ast.Node> GetTouchingPropertyName(ж<ast.SourceFile> sourceFile, nint position) {
-    return getTokenAtPosition(sourceFile, position, false, (ж<ast.Node> node) => ast.IsPropertyNameLiteral(node) || ast.IsKeywordKind(node.Kind) || ast.IsPrivateIdentifier(node));
+    return getTokenAtPosition(sourceFile, position, false, [GoFunc("GetTouchingPropertyName.func1")] (ж<ast.Node> node) => ast.IsPropertyNameLiteral(node) || ast.IsKeywordKind(node.Kind) || ast.IsPrivateIdentifier(node));
 }
 
 public static ж<ast.Node> GetTouchingToken(ж<ast.SourceFile> sourceFile, nint position) {
@@ -41,7 +41,7 @@ internal static ж<ast.Node> getTokenAtPosition(ж<ast.SourceFile> sourceFile, n
     nint left = 0;
     ref var nodeAfterLeft = ref heap<ж<ast.Node>>(out var ᏑnodeAfterLeft);
 
-    ж<ast.Node> getIncludedPrecedingToken(ж<ast.Node> subtree) {
+    [GoFunc("getTokenAtPosition.func1")] ж<ast.Node> getIncludedPrecedingToken(ж<ast.Node> subtree) {
         var child = FindPrecedingTokenEx(sourceFile, position, subtree, false);
         if (child != nil && child.End() == position && includePrecedingTokenAtEndPosition(child)) {
             return child;
@@ -50,7 +50,7 @@ internal static ж<ast.Node> getTokenAtPosition(ж<ast.SourceFile> sourceFile, n
     }
 
     var getIncludedPrecedingTokenʗ1 = getIncludedPrecedingToken;
-    nint testNode(ж<ast.Node> node) {
+    [GoFunc("getTokenAtPosition.func2")] nint testNode(ж<ast.Node> node) {
         if (node.Kind != ast.KindEndOfFile && node.End() == position && includePrecedingTokenAtEndPosition != nil && (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) == 0) {
             if (ᏑprevSubtree.ValueSlot != nil && getIncludedPrecedingTokenʗ1(ᏑprevSubtree.ValueSlot) != nil) {
                 return 0;
@@ -69,7 +69,7 @@ internal static ж<ast.Node> getTokenAtPosition(ж<ast.SourceFile> sourceFile, n
     }
 
     var testNodeʗ1 = testNode;
-    var visitNode = (ж<ast.Node> node, ж<ast.NodeVisitor> _) => {
+    var visitNode = [GoFunc("getTokenAtPosition.func3")] (ж<ast.Node> node, ж<ast.NodeVisitor> _) => {
         if (node == nil || (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0) {
             return default;
         }
@@ -96,7 +96,7 @@ internal static ж<ast.Node> getTokenAtPosition(ж<ast.SourceFile> sourceFile, n
     };
 
     var testNodeʗ2 = testNode;
-    var visitNodeList = (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _) => {
+    var visitNodeList = [GoFunc("getTokenAtPosition.func4")] (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _) => {
         if (nodeList == nil || len(nodeList.Nodes) == 0) {
             return nodeList;
         }
@@ -124,7 +124,7 @@ internal static ж<ast.Node> getTokenAtPosition(ж<ast.SourceFile> sourceFile, n
             } else if (nodeList.Pos() <= position) {
                 ref var nodes = ref heap<slice<ж<ast.Node>>>(nodeList.Nodes, out var Ꮡnodes);
                 var testNodeʗ3 = testNodeʗ2;
-                var (index, match) = core.BinarySearchUniqueFunc(Ꮡnodes.ValueSlot, (nint middle, ж<ast.Node> node) => {
+                var (index, match) = core.BinarySearchUniqueFunc(Ꮡnodes.ValueSlot, [GoFunc("getTokenAtPosition.func4.1")] (nint middle, ж<ast.Node> node) => {
                     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0) {
                         return 0;
                     }
@@ -142,9 +142,9 @@ internal static ж<ast.Node> getTokenAtPosition(ж<ast.SourceFile> sourceFile, n
                     return cmp;
                 });
                 if (match && (ast.NodeFlags)(Ꮡnodes.ValueSlot[index].Flags & ast.NodeFlagsReparsed) != 0) {
-                    Ꮡnodes.ValueSlot = core.Filter(Ꮡnodes.ValueSlot, (ж<ast.Node> node) => (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) == 0);
+                    Ꮡnodes.ValueSlot = core.Filter(Ꮡnodes.ValueSlot, [GoFunc("getTokenAtPosition.func4.2")] (ж<ast.Node> node) => (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) == 0);
                     var testNodeʗ4 = testNodeʗ2;
-                    (index, match) = core.BinarySearchUniqueFunc(Ꮡnodes.ValueSlot, (nint middle, ж<ast.Node> node) => {
+                    (index, match) = core.BinarySearchUniqueFunc(Ꮡnodes.ValueSlot, [GoFunc("getTokenAtPosition.func4.3")] (nint middle, ж<ast.Node> node) => {
                         nint cmp = testNodeʗ4(node);
                         if (cmp < 0) {
                             left = node.End();
@@ -231,13 +231,13 @@ internal static nint getPosition(ж<ast.Node> Ꮡnode, ж<ast.SourceFile> source
 internal static ж<ast.Node> findRightmostNode(ж<ast.Node> node) {
     ref var next = ref heap<ж<ast.Node>>(out var Ꮡnext);
     var current = node;
-    var visitNode = (ж<ast.Node> nodeΔ1, ж<ast.NodeVisitor> _) => {
+    var visitNode = [GoFunc("findRightmostNode.func1")] (ж<ast.Node> nodeΔ1, ж<ast.NodeVisitor> _) => {
         if (nodeΔ1 != nil) {
             Ꮡnext.ValueSlot = nodeΔ1;
         }
         return nodeΔ1;
     };
-    var visitNodes = (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> visitorΔ1) => {
+    var visitNodes = [GoFunc("findRightmostNode.func2")] (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> visitorΔ1) => {
         if (nodeList != nil) {
             var rightmost = ast.FindLastVisibleNode(nodeList.Nodes); if (rightmost != nil) {
                 Ꮡnext.ValueSlot = rightmost;
@@ -281,14 +281,14 @@ public static ж<ast.Node> FindPrecedingToken(ж<ast.SourceFile> sourceFile, nin
 
 public static ж<ast.Node> FindPrecedingTokenEx(ж<ast.SourceFile> sourceFile, nint position, ж<ast.Node> startNode, bool excludeJSDoc) {
     ref var find = ref heap<Func<ж<ast.Node>, ж<ast.Node>>>(out var Ꮡfind);
-    find = (ж<ast.Node> n) => {
+    find = [GoFunc("FindPrecedingTokenEx.func1")] (ж<ast.Node> n) => {
         if (ast.IsNonWhitespaceToken(n) && n.Kind != ast.KindEndOfFile) {
             return n;
         }
 
         ref var foundChild = ref heap<ж<ast.Node>>(out var ᏑfoundChild);
         ref var prevChild = ref heap<ж<ast.Node>>(out var ᏑprevChild);
-        var visitNode = (ж<ast.Node> nodeΔ1, ж<ast.NodeVisitor> _) => {
+        var visitNode = [GoFunc("FindPrecedingTokenEx.func1.1")] (ж<ast.Node> nodeΔ1, ж<ast.NodeVisitor> _) => {
             if (nodeΔ1 == nil || (ast.NodeFlags)(nodeΔ1.Flags & ast.NodeFlagsReparsed) != 0) {
                 return nodeΔ1;
             }
@@ -302,14 +302,14 @@ public static ж<ast.Node> FindPrecedingTokenEx(ж<ast.SourceFile> sourceFile, n
             }
             return nodeΔ1;
         };
-        var visitNodes = (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _) => {
+        var visitNodes = [GoFunc("FindPrecedingTokenEx.func1.2")] (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _) => {
             if (ᏑfoundChild.ValueSlot != nil) {
                 return nodeList;
             }
             if (nodeList != nil && len(nodeList.Nodes) > 0) {
                 var nodes = nodeList.Nodes;
                 var nodesʗ1 = nodes;
-                var (index, match) = core.BinarySearchUniqueFunc(nodes, (nint middle, ж<ast.Node> _) => {
+                var (index, match) = core.BinarySearchUniqueFunc(nodes, [GoFunc("FindPrecedingTokenEx.func1.2.1")] (nint middle, ж<ast.Node> _) => {
                     if ((ast.NodeFlags)(nodesʗ1[middle].Flags & ast.NodeFlagsReparsed) != 0) {
                         return comparisonLessThan;
                     }
@@ -411,8 +411,7 @@ internal static ж<ast.Node> findRightmostValidToken(nint endPos, ж<ast.SourceF
         position = containingNode.End();
     }
     ref var find = ref heap<Func<ж<ast.Node>, nint, ж<ast.Node>>>(out var Ꮡfind);
-    find = (ж<ast.Node> n, nint endPosΔ1) => {
-        var tokensᴷ = new stackAppend<ж<ast.Node>>();
+    find = [GoFunc("findRightmostValidToken.func1")] (ж<ast.Node> n, nint endPosΔ1) => {
         if (n == nil) {
             return default;
         }
@@ -423,9 +422,9 @@ internal static ж<ast.Node> findRightmostValidToken(nint endPos, ж<ast.SourceF
         ref var rightmostValidNode = ref heap<ж<ast.Node>>(out var ᏑrightmostValidNode);
         ref var rightmostVisitedNodes = ref heap<slice<ж<ast.Node>>>(new slice<ж<ast.Node>>(0, 1), out var ᏑrightmostVisitedNodes);
         var hasChildren = false;
-        bool shouldVisitNode(ж<ast.Node> node) => !((ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0 || node.End() > endPosΔ1 || GetStartOfNode(node, sourceFile, !excludeJSDoc) >= position);
+        [GoFunc("findRightmostValidToken.func1.1")] bool shouldVisitNode(ж<ast.Node> node) => !((ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0 || node.End() > endPosΔ1 || GetStartOfNode(node, sourceFile, !excludeJSDoc) >= position);
         var shouldVisitNodeʗ1 = shouldVisitNode;
-        var visitNode = (ж<ast.Node> node, ж<ast.NodeVisitor> _Δp1) => {
+        var visitNode = [GoFunc("findRightmostValidToken.func1.2")] (ж<ast.Node> node, ж<ast.NodeVisitor> _Δp1) => {
             if (node == nil || (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0) {
                 return node;
             }
@@ -441,10 +440,10 @@ internal static ж<ast.Node> findRightmostValidToken(nint endPos, ж<ast.SourceF
             return node;
         };
         var shouldVisitNodeʗ2 = shouldVisitNode;
-        var visitNodes = (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _Δp1) => {
+        var visitNodes = [GoFunc("findRightmostValidToken.func1.3")] (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _Δp1) => {
             if (nodeList != nil && len(nodeList.Nodes) > 0) {
                 hasChildren = true;
-                var (index, _) = core.BinarySearchUniqueFunc(nodeList.Nodes, (nint middle, ж<ast.Node> node) => {
+                var (index, _) = core.BinarySearchUniqueFunc(nodeList.Nodes, [GoFunc("findRightmostValidToken.func1.3.1")] (nint middle, ж<ast.Node> node) => {
                     if (node.End() > endPosΔ1) {
                         return comparisonGreaterThan;
                     }
@@ -492,7 +491,7 @@ internal static ж<ast.Node> findRightmostValidToken(nint endPos, ж<ast.SourceF
                     nint tokenEnd = scannerΔ1.TokenEnd();
                     startPos = tokenEnd;
                     var flags = scannerΔ1.TokenFlags();
-                    tokens = append(tokensᴷ, tokens, sourceFile.GetOrCreateToken(token, tokenFullStart, tokenEnd, n, flags));
+                    tokens = append(tokens, sourceFile.GetOrCreateToken(token, tokenFullStart, tokenEnd, n, flags));
                     scannerΔ1.Scan();
                 }
                 startPos = visitedNode.End();
@@ -538,21 +537,21 @@ internal static ж<ast.Node> findRightmostValidToken(nint endPos, ж<ast.SourceF
 
 public static ж<ast.Node> FindNextToken(ж<ast.Node> previousToken, ж<ast.Node> parent, ж<ast.SourceFile> @file) {
     ref var find = ref heap<Func<ж<ast.Node>, ж<ast.Node>>>(out var Ꮡfind);
-    find = (ж<ast.Node> n) => {
+    find = [GoFunc("FindNextToken.func1")] (ж<ast.Node> n) => {
         if (ast.IsTokenKind(n.Kind) && n.Pos() == previousToken.Value.End()) {
             return n;
         }
         ref var foundNode = ref heap<ж<ast.Node>>(out var ᏑfoundNode);
-        var visitNode = (ж<ast.Node> node, ж<ast.NodeVisitor> _) => {
+        var visitNode = [GoFunc("FindNextToken.func1.1")] (ж<ast.Node> node, ж<ast.NodeVisitor> _) => {
             if (node != nil && (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) == 0 && node.Pos() <= previousToken.Value.End() && node.End() > previousToken.Value.End()) {
                 ᏑfoundNode.ValueSlot = node;
             }
             return node;
         };
-        var visitNodes = (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _) => {
+        var visitNodes = [GoFunc("FindNextToken.func1.2")] (ж<ast.NodeList> nodeList, ж<ast.NodeVisitor> _) => {
             if (nodeList != nil && len(nodeList.Nodes) > 0 && ᏑfoundNode.ValueSlot == nil) {
                 var nodes = nodeList.Nodes;
-                var (index, match) = core.BinarySearchUniqueFunc(nodes, (nint _, ж<ast.Node> node) => {
+                var (index, match) = core.BinarySearchUniqueFunc(nodes, [GoFunc("FindNextToken.func1.2.1")] (nint _, ж<ast.Node> node) => {
                     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0) {
                         return comparisonLessThan;
                     }
@@ -596,7 +595,7 @@ internal static ж<ast.NodeVisitor> getNodeVisitor(Func<ж<ast.Node>, ж<ast.Nod
     Func<ж<ast.Node>, ж<ast.NodeVisitor>, ж<ast.Node>> wrappedVisitNode = default;
     Func<ж<ast.NodeList>, ж<ast.NodeVisitor>, ж<ast.NodeList>> wrappedVisitNodes = default;
     if (visitNode != nil) {
-        wrappedVisitNode = (ж<ast.Node> n, ж<ast.NodeVisitor> v) => {
+        wrappedVisitNode = [GoFunc("getNodeVisitor.func1")] (ж<ast.Node> n, ж<ast.NodeVisitor> v) => {
             if (ast.IsJSDocSingleCommentNodeComment(n)) {
                 return n;
             }
@@ -605,7 +604,7 @@ internal static ж<ast.NodeVisitor> getNodeVisitor(Func<ж<ast.Node>, ж<ast.Nod
     }
 
     if (visitNodes != nil) {
-        wrappedVisitNodes = (ж<ast.NodeList> n, ж<ast.NodeVisitor> v) => {
+        wrappedVisitNodes = [GoFunc("getNodeVisitor.func2")] (ж<ast.NodeList> n, ж<ast.NodeVisitor> v) => {
             if (ast.IsJSDocSingleCommentNodeList(n)) {
                 return n;
             }
@@ -618,7 +617,7 @@ internal static ж<ast.NodeVisitor> getNodeVisitor(Func<ж<ast.Node>, ж<ast.Nod
         VisitNode: wrappedVisitNode,
         VisitToken: wrappedVisitNode,
         VisitNodes: wrappedVisitNodes,
-        VisitModifiers: (ж<ast.ModifierList> modifiers, ж<ast.NodeVisitor> visitor) => {
+        VisitModifiers: [GoFunc("getNodeVisitor.func3")] (ж<ast.ModifierList> modifiers, ж<ast.NodeVisitor> visitor) => {
             if (modifiers != nil) {
                 wrappedVisitNodesʗ1(modifiers.ᏑNodeList, visitor);
             }
@@ -641,7 +640,7 @@ public static ж<ast.Node> FindChildOfKind(ж<ast.Node> ᏑcontainingNode, ast.K
 
     ref var foundChild = ref heap<ж<ast.Node>>(out var ᏑfoundChild);
     var scanʗ1 = scan;
-    var visitNode = (ж<ast.Node> node) => {
+    var visitNode = [GoFunc("FindChildOfKind.func1")] (ж<ast.Node> node) => {
         if (node == nil || (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0) {
             return false;
         }
@@ -669,7 +668,7 @@ public static ж<ast.Node> FindChildOfKind(ж<ast.Node> ᏑcontainingNode, ast.K
         return false;
     };
 
-    ast.ForEachChildAndJSDoc(ᏑcontainingNode, sourceFile, visitNode);
+    ast.ForEachChildAndJSDoc(ᏑcontainingNode, sourceFile, (visitNode is {} fnᴛ1 ? new ast.Visitor(fnᴛ1) : null));
 
     if (foundChild != nil) {
         return foundChild;

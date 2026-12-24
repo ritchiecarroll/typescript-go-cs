@@ -22,10 +22,8 @@ using vfsmatch = go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfsmatch_p
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 using iter = iter_package;
-using time = time_package;
-using ꓸꓸꓸany = Span<any>;
-using ꓸꓸꓸstring = Span<@string>;
-using static tsoptions_package;
+using ꓸꓸꓸany = variadic<any>;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class tsoptions_package {
 
@@ -102,9 +100,7 @@ partial struct configFileSpecs {
     internal bool isDefaultIncludeSpec;
 }
 
-} partial class tsoptionsᴛconfigFileSpecs {
-
-internal static bool matchesExclude(this ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) {
+internal static bool matchesExclude⁔(/*this*/ ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) {
     if (len(c.validatedExcludeSpecs) == 0) {
         return false;
     }
@@ -123,7 +119,7 @@ internal static bool matchesExclude(this ref configFileSpecs c, @string fileName
     return false;
 }
 
-internal static @string getMatchedIncludeSpec(this ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) {
+internal static @string getMatchedIncludeSpec⁔(/*this*/ ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) {
     if (len(c.validatedIncludeSpecs) == 0) {
         return "";
     }
@@ -136,7 +132,7 @@ internal static @string getMatchedIncludeSpec(this ref configFileSpecs c, @strin
     return "";
 }
 
-internal static @string getMatchedFileSpec(this ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) {
+internal static @string getMatchedFileSpec⁔(/*this*/ ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) {
     if (len(c.validatedFilesSpec) == 0) {
         return "";
     }
@@ -149,8 +145,6 @@ internal static @string getMatchedFileSpec(this ref configFileSpecs c, @string f
     return "";
 }
 
-} partial class tsoptions_package {
-
 partial interface ExtendedConfigCache {
     ж<ExtendedConfigCacheEntry> GetExtendedConfig(@string fileName, tspath.Path path, slice<tspath.Path> resolutionStack, ParseConfigHost host);
 }
@@ -161,16 +155,12 @@ partial struct ExtendedConfigCacheEntry {
     internal slice<ж<ast.Diagnostic>> errors;
 }
 
-} partial class tsoptionsᴛExtendedConfigCacheEntry {
-
-public static slice<@string> ExtendedFileNames(this ref ExtendedConfigCacheEntry e) {
+internal static slice<@string> ExtendedFileNames⁔(/*this*/ ref ExtendedConfigCacheEntry e) {
     if (e.extendedResult != nil) {
         return e.extendedResult.ExtendedSourceFiles;
     }
     return default;
 }
-
-} partial class tsoptions_package {
 
 partial struct parsedTsconfig {
     internal any raw;
@@ -180,8 +170,6 @@ partial struct parsedTsconfig {
 }
 
 internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseOwnConfigOfJsonSourceFile(ж<ast.SourceFile> sourceFile, ParseConfigHost host, @string basePath, @string configFileName) {
-    var errorsᴷ = new stackAppend<ж<ast.Diagnostic>>(moves: true);
-
     var compilerOptions = getDefaultCompilerOptions(configFileName);
     var typeAcquisition = getDefaultTypeAcquisition(configFileName);
     ref var extendedConfigPath = ref heap<any>(out var ᏑextendedConfigPath);
@@ -189,7 +177,7 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseOwnConfigOf
     slice<ж<ast.Diagnostic>> errors = default;
     var compilerOptionsʗ1 = compilerOptions;
     var typeAcquisitionʗ1 = typeAcquisition;
-    var onPropertySet = (@string keyText, any value, ж<ast.PropertyAssignment> propertyAssignment, ж<CommandLineOption> parentOption, ж<CommandLineOption> option) => {
+    var onPropertySet = [GoFunc("parseOwnConfigOfJsonSourceFile.func1")] (@string keyText, any value, ж<ast.PropertyAssignment> propertyAssignment, ж<CommandLineOption> parentOption, ж<CommandLineOption> option) => {
         slice<ж<ast.Diagnostic>> propertySetErrors = default;
         if (option != nil && option != extendsOptionDeclaration) {
             (value, propertySetErrors) = convertJsonOption(option, value, basePath, propertyAssignment, (~propertyAssignment).Initializer, sourceFile);
@@ -246,8 +234,9 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseOwnConfigOf
                 if (keyText == "excludes"u8) {
                     propertySetErrors = append(propertySetErrors, CreateDiagnosticForNodeInSourceFile(sourceFile, propertyAssignment.Name(), diagnostics.Unknown_option_excludes_Did_you_mean_exclude));
                 }
-                if (core.Find(optionsForCompiler, (ж<CommandLineOption> optionΔ1) => optionΔ1.Name == keyText) != nil) {
-                    ᏑrootCompilerOptions.ValueSlot = append(ᏑrootCompilerOptions.ValueSlot, propertyAssignment.Name());
+                if (core.Find(optionsForCompiler, [GoFunc("parseOwnConfigOfJsonSourceFile.func1.1")] (ж<CommandLineOption> optionΔ1) => optionΔ1.Name == keyText) != nil) {
+                    var evalᴛ1 = propertyAssignment.Name();
+                    ᏑrootCompilerOptions.ValueSlot = append(ᏑrootCompilerOptions.ValueSlot, evalᴛ1);
                 }
             }
         }
@@ -262,13 +251,13 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseOwnConfigOf
         )));
     errors = appendꓸꓸꓸ(errors, err);
     var (jsonObject, ok) = json._<ж<collections.OrderedMap<@string, any>>>(ᐧ); if (len(rootCompilerOptions) != 0 && ok && !jsonObject.Has(compilerOptionsˢ)) {
-        errors = append(errorsᴷ, errors, CreateDiagnosticForNodeInSourceFile(
+        var evalᴛ2 = ast.GetTextOfPropertyName(rootCompilerOptions[0]);
+        errors = append(errors, CreateDiagnosticForNodeInSourceFile(
             sourceFile,
             rootCompilerOptions[0],
             diagnostics.X_0_should_be_set_inside_the_compilerOptions_object_of_the_config_json_file,
-            ast.GetTextOfPropertyName(rootCompilerOptions[0])));
+            evalᴛ2));
     }
-    errors = move2heap(errorsᴷ, errors);
     return (Ꮡ(new parsedTsconfig(
         raw: json,
         options: compilerOptions,
@@ -331,9 +320,10 @@ internal static (any, slice<ж<ast.Diagnostic>>) convertConfigFileToObject(ж<as
     return convertToJson(ᏑsourceFile, rootExpression, true, jsonConversionNotifier);
 }
 
-internal static reflect.Type orderedMapType = reflect.TypeFor<ж<collections.OrderedMap<@string, any>>>();
+internal static reflect.Type orderedMapType;
+internal static void initᴛorderedMapType() { orderedMapType = reflect.TypeFor<ж<collections.OrderedMap<@string, any>>>(); }
 
-internal static bool isCompilerOptionsValue(ж<CommandLineOption> Ꮡoption, any value) {
+internal static partial bool isCompilerOptionsValue(ж<CommandLineOption> Ꮡoption, any value) {
     ref var option = ref Ꮡoption.DerefOrNull();
 
     if (Ꮡoption != nil) {
@@ -404,7 +394,7 @@ internal static (slice<any>, slice<ж<ast.Diagnostic>>) convertJsonOptionOfListT
     ref var errors = ref heap<slice<ж<ast.Diagnostic>>>(out var Ꮡerrors);
     {
         var (valuesΔ1, ok) = values._<slice<any>>(ᐧ); if (ok) {
-            var mappedValues = core.MapIndex(valuesΔ1, any (any v, nint index) => {
+            var mappedValues = core.MapIndex(valuesΔ1, [GoFunc("convertJsonOptionOfListType.func1")] any (any v, nint index) => {
                 if (valueExpression != nil) {
                     Ꮡexpression.ValueSlot = valueExpression.Value.Elements()[index];
                 }
@@ -414,7 +404,7 @@ internal static (slice<any>, slice<ж<ast.Diagnostic>>) convertJsonOptionOfListT
             });
             var filteredValues = mappedValues;
             if (!option.listPreserveFalsyValues) {
-                filteredValues = core.Filter(mappedValues, (any v) => (v != nil && !AreEqual(v, false) && !AreEqual(v, (nint)0) && !AreEqual(v, (@string)(""))));
+                filteredValues = core.Filter(mappedValues, [GoFunc("convertJsonOptionOfListType.func2")] (any v) => (v != nil && !AreEqual(v, false) && !AreEqual(v, (nint)0) && !AreEqual(v, (@string)(""))));
             }
             return (filteredValues, errors);
         }
@@ -469,8 +459,8 @@ internal static (any, slice<ж<ast.Diagnostic>>) convertJsonOption(ж<CommandLin
         }
         case {} when exprᴛ1 == CommandLineOptionTypeListOrElement: {
             if (reflect.TypeOf(value).Kind() == reflect.Slice) {
-                var (ᴛ1, ᴛ2) = convertJsonOptionOfListType(Ꮡopt, value, basePath, ᏑpropertyAssignment, valueExpression, sourceFile);
-                return (ᴛ1, ᴛ2);
+                var (ᴛ3, ᴛ4) = convertJsonOptionOfListType(Ꮡopt, value, basePath, ᏑpropertyAssignment, valueExpression, sourceFile);
+                return (ᴛ3, ᴛ4);
             } else {
                 return convertJsonOption(opt.Elements(), value, basePath, ᏑpropertyAssignment, valueExpression, sourceFile);
             }
@@ -490,7 +480,8 @@ internal static (any, slice<ж<ast.Diagnostic>>) convertJsonOption(ж<CommandLin
             return (normalizeNonListOptionValue(ref (Ꮡopt).DerefOrNull(), basePath, validatedValue), errors);
         }
     } else {
-        return (default, slice<ж<ast.Diagnostic>>([CreateDiagnosticForNodeInSourceFileOrCompilerDiagnostic(sourceFile, valueExpression, diagnostics.Compiler_option_0_requires_a_value_of_type_1, opt.Name, getCompilerOptionValueTypeString(Ꮡopt))]));
+        var evalᴛ1 = getCompilerOptionValueTypeString(Ꮡopt);
+        return (default, slice<ж<ast.Diagnostic>>([CreateDiagnosticForNodeInSourceFileOrCompilerDiagnostic(sourceFile, valueExpression, diagnostics.Compiler_option_0_requires_a_value_of_type_1, opt.Name, evalᴛ1)]));
     }
 }
 
@@ -537,7 +528,7 @@ internal static (slice<@string>, slice<ж<ast.Diagnostic>>) getExtendsConfigPath
     return (extendedConfigPathArray, errors);
 }
 
-internal static (@string, slice<ж<ast.Diagnostic>>) getExtendsConfigPath(@string extendedConfig, ParseConfigHost host, @string basePath, ж<astꓸExpression> valueExpression, ж<ast.SourceFile> sourceFile) {
+internal static partial (@string, slice<ж<ast.Diagnostic>>) getExtendsConfigPath(@string extendedConfig, ParseConfigHost host, @string basePath, ж<astꓸExpression> valueExpression, ж<ast.SourceFile> sourceFile) {
     extendedConfig = tspath.NormalizeSlashes(extendedConfig);
     slice<ж<ast.Diagnostic>> errors = default;
     ж<ast.SourceFile> errorFile = default;
@@ -575,9 +566,7 @@ partial struct tsConfigOptions {
 
 partial struct CommandLineOptionNameMap /*map[@string, ж<CommandLineOption>]*/;
 
-} partial class tsoptionsᴛCommandLineOptionNameMap {
-
-public static ж<CommandLineOption> Get(this CommandLineOptionNameMap m, @string name) {
+internal static ж<CommandLineOption> Get⁔(/*this*/ CommandLineOptionNameMap m, @string name) {
     var (opt, ok) = m[name, ꟷ];
     if (!ok) {
         (opt, _) = m[strings.ToLower(name), ꟷ];
@@ -585,15 +574,13 @@ public static ж<CommandLineOption> Get(this CommandLineOptionNameMap m, @string
     return opt;
 }
 
-public static ж<CommandLineOption> GetSpellingSuggestion(this CommandLineOptionNameMap m, @string name) {
+internal static ж<CommandLineOption> GetSpellingSuggestion⁔(/*this*/ CommandLineOptionNameMap m, @string name) {
     return core.GetSpellingSuggestion(
         name,
         maps.Values<CommandLineOptionNameMap, @string, ж<CommandLineOption>>(m),
-        (ж<CommandLineOption> option) => option.Name,
-        (ж<CommandLineOption> a, ж<CommandLineOption> b) => strings.Compare(a.Name, b.Name));
+        [GoFunc("CommandLineOptionNameMap.GetSpellingSuggestion.func1")] (ж<CommandLineOption> option) => option.Name,
+        [GoFunc("CommandLineOptionNameMap.GetSpellingSuggestion.func2")] (ж<CommandLineOption> a, ж<CommandLineOption> b) => strings.Compare(a.Name, b.Name));
 }
-
-} partial class tsoptions_package {
 
 internal static CommandLineOptionNameMap commandLineOptionsToMap(slice<ж<CommandLineOption>> compilerOptions) {
     var result = new map<@string, ж<CommandLineOption>>(len(compilerOptions) * 2);
@@ -611,40 +598,62 @@ internal static void initᴛCommandLineCompilerOptionsMap() { CommandLineCompile
 internal static O convertMapToOptions<O>(ж<collections.OrderedMap<@string, any>> compilerOptions, O result)
     where O : optionParser
 {
-    foreach (var (key, value) in range<@string, any>(compilerOptions.Entries().Invoke)) {
+    result = result.ΔCopy();
+
+    // for key, value := range compilerOptions.Entries()
+    var seqᴛ1 = compilerOptions.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    seqᴛ1([GoFunc("convertMapToOptions[...]-range1")] (@string key, any value) => {
+        rangeᴛ1.Enter();
         result.ParseOption(key, value);
-    }
-    return result;
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    return result.ΔCopy();
 }
 
 internal static (O, slice<ж<ast.Diagnostic>>) convertOptionsFromJson<O>(CommandLineOptionNameMap optionsNameMap, any jsonOptions, @string basePath, O result)
     where O : optionParser
 {
+    result = result.ΔCopy();
+
     if (jsonOptions == nil) {
-        return (result, default);
+        return (result.ΔCopy(), default);
     }
     var (jsonMap, ok) = jsonOptions._<ж<collections.OrderedMap<@string, any>>>(ᐧ);
     if (!ok) {
-        return (result, default);
+        return (result.ΔCopy(), default);
     }
-    slice<ж<ast.Diagnostic>> errors = default;
-    foreach (var (key, value) in range<@string, any>(jsonMap.Entries().Invoke)) {
-        var opt = optionsNameMap.Get(key);
+    ref var errors = ref heap<slice<ж<ast.Diagnostic>>>(out var Ꮡerrors);
+    // for key, value := range jsonMap.Entries()
+    var seqᴛ1 = jsonMap.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    var optionsNameMapʗ1 = optionsNameMap;
+    seqᴛ1([GoFunc("convertOptionsFromJson[...]-range1")] (@string key, any value) => {
+        rangeᴛ1.Enter();
+        var opt = optionsNameMapʗ1.Get(key);
         if (opt != nil && opt.Name != key) {
-            errors = append(errors, CreateDiagnosticForNodeInSourceFileOrCompilerDiagnostic(nil, nil, result.UnknownDidYouMeanDiagnostic(), key, opt.Name));
-            continue;
+            var evalᴛ1 = result.UnknownDidYouMeanDiagnostic();
+            var evalᴛ2 = CreateDiagnosticForNodeInSourceFileOrCompilerDiagnostic(nil, nil, evalᴛ1, key, opt.Name);
+            Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ2);
+            return rangeᴛ1.Continue();
         }
         if (opt == nil) {
-            errors = append(errors, createUnknownOptionError(key, result.UnknownOptionDiagnostic(), "", nil, nil, nil, result.UnknownDidYouMeanDiagnostic(), optionsNameMap));
-            continue;
+            var evalᴛ3 = result.UnknownOptionDiagnostic();
+            var evalᴛ4 = result.UnknownDidYouMeanDiagnostic();
+            var evalᴛ5 = createUnknownOptionError(key, evalᴛ3, "", nil, nil, nil, evalᴛ4, optionsNameMapʗ1);
+            Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ5);
+            return rangeᴛ1.Continue();
         }
 
         var (convertJson, err) = convertJsonOption(opt, value, basePath, nil, nil, nil);
-        errors = appendꓸꓸꓸ(errors, err);
+        Ꮡerrors.ValueSlot = appendꓸꓸꓸ(Ꮡerrors.ValueSlot, err);
         var compilerOptionsErr = result.ParseOption(key, convertJson);
-        errors = appendꓸꓸꓸ(errors, compilerOptionsErr);
-    }
-    return (result, errors);
+        Ꮡerrors.ValueSlot = appendꓸꓸꓸ(Ꮡerrors.ValueSlot, compilerOptionsErr);
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    return (result.ΔCopy(), errors);
 }
 
 internal static (any, slice<ж<ast.Diagnostic>>) convertArrayLiteralExpressionToJson(ж<ast.SourceFile> sourceFile, slice<ж<astꓸExpression>> elements, ж<CommandLineOption> elementOption, bool returnValue) {
@@ -694,11 +703,7 @@ partial struct resolverHost {
     /*embed*/ public ParseConfigHost ParseConfigHost;
 }
 
-} partial class tsoptionsᴛresolverHost {
-
-internal static void Trace(this ref resolverHost r, @string msg) { }
-
-} partial class tsoptions_package {
+internal static void Trace⁔(/*this*/ ref resolverHost r, @string msg) { }
 
 public static ж<ParsedCommandLine> ParseJsonSourceFileConfigFileContent(ж<TsConfigSourceFile> sourceFile, ParseConfigHost host, @string basePath, ж<core.CompilerOptions> existingOptions, ж<collections.OrderedMap<@string, any>> existingOptionsRaw, @string configFileName, slice<tspath.Path> resolutionStack, ExtendedConfigCache extendedConfigCache) {
     var result = parseJsonConfigFileContentWorker(nil, sourceFile, host, basePath, existingOptions, existingOptionsRaw, configFileName, resolutionStack, extendedConfigCache);
@@ -802,8 +807,8 @@ internal static (any, slice<ж<ast.Diagnostic>>) convertPropertyValueToJson(ж<a
     }
     case var ᴛ when ᴛ == ast.KindObjectLiteralExpression: {
         var objectLiteralExpression = valueExpression.AsObjectLiteralExpression();
-        var (ᴛ1, ᴛ2) = convertObjectLiteralExpressionToJson(sourceFile, returnValue, ref (objectLiteralExpression).DerefOrNull(), Ꮡoption, jsonConversionNotifier);
-        return (ᴛ1.OrTypedNil(), ᴛ2);
+        var (ᴛ5, ᴛ6) = convertObjectLiteralExpressionToJson(sourceFile, returnValue, ref (objectLiteralExpression).DerefOrNull(), Ꮡoption, jsonConversionNotifier);
+        return (ᴛ5.OrTypedNil(), ᴛ6);
     }
     case var ᴛ when ᴛ == ast.KindArrayLiteralExpression: {
         var (result, errorsΔ2) = convertArrayLiteralExpressionToJson(
@@ -816,7 +821,8 @@ internal static (any, slice<ж<ast.Diagnostic>>) convertPropertyValueToJson(ж<a
 
     slice<ж<ast.Diagnostic>> errors = default;
     if (Ꮡoption != nil) {
-        errors = slice<ж<ast.Diagnostic>>([ast.NewDiagnostic(sourceFile, valueExpression.Loc, diagnostics.Compiler_option_0_requires_a_value_of_type_1, option.Name, getCompilerOptionValueTypeString(Ꮡoption))]);
+        var evalᴛ1 = getCompilerOptionValueTypeString(Ꮡoption);
+        errors = slice<ж<ast.Diagnostic>>([ast.NewDiagnostic(sourceFile, valueExpression.Loc, diagnostics.Compiler_option_0_requires_a_value_of_type_1, option.Name, evalᴛ1)]);
     } else {
         errors = slice<ж<ast.Diagnostic>>([ast.NewDiagnostic(sourceFile, valueExpression.Loc, diagnostics.Property_value_can_only_be_string_literal_numeric_literal_true_false_null_object_literal_or_array_literal)]);
     }
@@ -836,9 +842,15 @@ public static ж<ParsedCommandLine> ParseJsonConfigFileContent(any json, ParseCo
 internal static any normalizeJsonValue(any value) {
     switch (value.type()) {
     case ж<collections.OrderedMap<@string, any>> valueΔ1: {
-        foreach (var (key, child) in range<@string, any>(valueΔ1.Entries().Invoke)) {
+        // for key, child := range value.Entries()
+        var seqᴛ1 = valueΔ1.Entries();
+        var rangeᴛ1 = new golib.RangeFuncState();
+        seqᴛ1([GoFunc("normalizeJsonValue-range1")] (@string key, any child) => {
+            rangeᴛ1.Enter();
             valueΔ1.Set(key, normalizeJsonValue(child));
-        }
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
         return valueΔ1.OrTypedNil();
     }
     case map<@string, any> valueΔ1: {
@@ -999,7 +1011,7 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) getExtendedConfi
     return (cacheEntry.extendedConfig, errors);
 }
 
-public static ж<ExtendedConfigCacheEntry> ParseExtendedConfig(@string fileName, tspath.Path path, slice<tspath.Path> resolutionStack, ParseConfigHost host, ExtendedConfigCache extendedConfigCache) {
+public static partial ж<ExtendedConfigCacheEntry> ParseExtendedConfig(@string fileName, tspath.Path path, slice<tspath.Path> resolutionStack, ParseConfigHost host, ExtendedConfigCache extendedConfigCache) {
     var (extendedResult, readErrors) = readJsonConfigFile(fileName, path, host.FS().ReadFile);
     var entry = Ꮡ(new ExtendedConfigCacheEntry(
         extendedResult: extendedResult
@@ -1025,11 +1037,14 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseConfig(ж<c
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
     basePath = tspath.NormalizeSlashes(basePath);
-    tspath.Path resolvedPath = tspath.ToPath(configFileName, basePath, host.FS().UseCaseSensitiveFileNames());
+    var evalᴛ1 = host.FS();
+    var evalᴛ2 = evalᴛ1.UseCaseSensitiveFileNames();
+    tspath.Path resolvedPath = tspath.ToPath(configFileName, basePath, evalᴛ2);
     ref var errors = ref heap<slice<ж<ast.Diagnostic>>>(out var Ꮡerrors);
     if (slices.Contains(resolutionStack, resolvedPath)) {
         ж<parsedTsconfig> result = default;
-        errors = append(errors, ast.NewCompilerDiagnostic(diagnostics.Circularity_detected_while_resolving_configuration_Colon_0));
+        var evalᴛ3 = ast.NewCompilerDiagnostic(diagnostics.Circularity_detected_while_resolving_configuration_Colon_0);
+        errors = append(errors, evalᴛ3);
         if (json.Size() == 0) {
             result = Ꮡ(new parsedTsconfig(raw: json.OrTypedNil()));
         } else {
@@ -1053,7 +1068,7 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseConfig(ж<c
     }
 
     var ownConfigʗ1 = ownConfig;
-    void applyExtendedConfig(ж<extendsResult> result, @string extendedConfigPath) {
+    [GoFunc("parseConfig.func1")] void applyExtendedConfig(ж<extendsResult> result, @string extendedConfigPath) {
         var (extendedConfig, extendedErrors) = getExtendedConfig(ᏑsourceFile, extendedConfigPath, host, resolutionStack, extendedConfigCache, result);
         Ꮡerrors.ValueSlot = appendꓸꓸꓸ(Ꮡerrors.ValueSlot, extendedErrors);
         if (extendedConfig != nil && extendedConfig.options != nil) {
@@ -1061,7 +1076,7 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseConfig(ж<c
             @string relativeDifference = "";
             var extendsRawʗ1 = extendsRaw;
             var ownConfigʗ2 = ownConfigʗ1;
-            void setPropertyValue(@string propertyName) {
+            [GoFunc("parseConfig.func1.1")] void setPropertyValue(@string propertyName) {
                 {
                     var (rawMap, ok) = ownConfigʗ2.raw._<ж<collections.OrderedMap<@string, any>>>(ᐧ); if (ok && rawMap.Has(propertyName)) {
                         return;
@@ -1072,7 +1087,7 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseConfig(ж<c
                         var (rawMap, ok) = extendsRawʗ1._<ж<collections.OrderedMap<@string, any>>>(ᐧ); if (ok && rawMap.Has(propertyName)) {
                             {
                                 var (Δslice, _) = rawMap.GetOrZero(propertyName)._<slice<any>>(ᐧ); if (Δslice != nil) {
-                                    var value = core.Map(Δslice, any (any path) => {
+                                    var value = core.Map(Δslice, [GoFunc("parseConfig.func1.1.1")] any (any path) => {
                                         var (pathStr, isString) = path._<@string>(ᐧ);
                                         if (!isString) {
                                             return path;
@@ -1155,7 +1170,8 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) parseConfig(ж<c
                 sourceFile.ExtendedSourceFiles = core.InsertSorted<@string>(sourceFile.ExtendedSourceFiles, extendedSourceFile, cmp.Compare<@string>);
             }
         }
-        ownConfig.options = mergeCompilerOptions(result.options, ownConfig.options, ownConfig.raw);
+        var evalᴛ4 = mergeCompilerOptions(result.options, ownConfig.options, ownConfig.raw);
+        ownConfig.options = evalᴛ4;
     }
     return (ownConfig, errors);
 }
@@ -1174,8 +1190,6 @@ internal static bool isStringValue(any value) {
 
 internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collections.OrderedMap<@string, any>> json, ж<TsConfigSourceFile> ᏑsourceFile, ParseConfigHost host, @string basePath, ж<core.CompilerOptions> existingOptions, ж<collections.OrderedMap<@string, any>> existingOptionsRaw, @string configFileName, slice<tspath.Path> resolutionStack, ExtendedConfigCache extendedConfigCache) {
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
-    var contentMapperIndicesᴷ = new stackAppend<nint>();
-    var contentMapperExtensionsᴷ = new stackAppend<@string>();
 
     debug.Assert((json == nil && ᏑsourceFile != nil) || (json != nil && ᏑsourceFile == nil));
 
@@ -1192,28 +1206,31 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
     handleOptionConfigDirTemplateSubstitution(parsedConfig.options, basePathForFileNames);
     var rawConfig = parseJsonToStringKey(parsedConfig.raw);
     if (configFileName != ""u8 && parsedConfig.options != nil) {
-        parsedConfig.options.ConfigFilePath = tspath.NormalizeSlashes(configFileName);
+        var evalᴛ1 = tspath.NormalizeSlashes(configFileName);
+        parsedConfig.options.ConfigFilePath = evalᴛ1;
     }
     var rawConfigʗ1 = rawConfig;
-    propOfRaw getPropFromRaw(@string prop, Func<any, bool> validateElement, @string elementTypeName) {
+    [GoFunc("parseJsonConfigFileContentWorker.func1")] propOfRaw getPropFromRaw(@string prop, Func<any, bool> validateElement, @string elementTypeName) {
         var (value, exists) = rawConfigʗ1.Get(prop);
         if (exists && value != nil) {
             if (reflect.TypeOf(value).Kind() == reflect.Slice) {
                 var result = rawConfigʗ1.GetOrZero(prop);
                 var (_, ok) = result._<slice<any>>(ᐧ); if (ok) {
                     if (ᏑsourceFile == nil && !core.Every(result._<slice<any>>(), validateElement)) {
-                        Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, ast.NewCompilerDiagnostic(diagnostics.Compiler_option_0_requires_a_value_of_type_1, prop, elementTypeName));
+                        var evalᴛ2 = ast.NewCompilerDiagnostic(diagnostics.Compiler_option_0_requires_a_value_of_type_1, prop, elementTypeName);
+                        Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ2);
                     }
                 }
                 return new propOfRaw(sliceValue: result._<slice<any>>());
             } else if (ᏑsourceFile == nil) {
-                Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, ast.NewCompilerDiagnostic(diagnostics.Compiler_option_0_requires_a_value_of_type_1, prop, "Array"));
+                var evalᴛ3 = ast.NewCompilerDiagnostic(diagnostics.Compiler_option_0_requires_a_value_of_type_1, prop, "Array");
+                Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ3);
                 return new propOfRaw(sliceValue: default, wrongValue: "not-array");
             }
         }
         return new propOfRaw(sliceValue: default, wrongValue: "no-prop");
     }
-    var referencesOfRaw = getPropFromRaw("references", (any element) => AreEqual(reflect.TypeOf(element), orderedMapType), "object");
+    var referencesOfRaw = getPropFromRaw("references", [GoFunc("parseJsonConfigFileContentWorker.func2")] (any element) => AreEqual(reflect.TypeOf(element), orderedMapType), "object");
     var fileSpecs = getPropFromRaw("files", isStringValue, "string");
     if (fileSpecs.sliceValue != nil || fileSpecs.wrongValue == ""u8) {
         var hasZeroOrNoReferences = false;
@@ -1230,10 +1247,12 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
                     fileName = "tsconfig.json";
                 }
                 var diagnosticMessage = diagnostics.The_files_list_in_config_file_0_is_empty;
-                var nodeValue = ForEachTsConfigPropArray(sourceFile.SourceFile, "files", ж<ast.Node> (ж<ast.PropertyAssignment> property) => (~property).Initializer);
-                errors = append(errors, CreateDiagnosticForNodeInSourceFile(sourceFile.SourceFile, nodeValue, diagnosticMessage, fileName));
+                var nodeValue = ForEachTsConfigPropArray(sourceFile.SourceFile, "files", [GoFunc("parseJsonConfigFileContentWorker.func3")] ж<ast.Node> (ж<ast.PropertyAssignment> property) => (~property).Initializer);
+                var evalᴛ4 = CreateDiagnosticForNodeInSourceFile(sourceFile.SourceFile, nodeValue, diagnosticMessage, fileName);
+                errors = append(errors, evalᴛ4);
             } else {
-                errors = append(errors, ast.NewCompilerDiagnostic(diagnostics.The_files_list_in_config_file_0_is_empty, configFileName));
+                var evalᴛ5 = ast.NewCompilerDiagnostic(diagnostics.The_files_list_in_config_file_0_is_empty, configFileName);
+                errors = append(errors, evalᴛ5);
             }
         }
     }
@@ -1312,15 +1331,17 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
     }
     slice<ж<contentmapper.Mapper>> contentMappers = default;
     slice<nint> contentMapperIndices = default;
-    var contentMappersOfRaw = getPropFromRaw("contentMappers", (any element) => AreEqual(reflect.TypeOf(element), orderedMapType), "object");
+    var contentMappersOfRaw = getPropFromRaw("contentMappers", [GoFunc("parseJsonConfigFileContentWorker.func4")] (any element) => AreEqual(reflect.TypeOf(element), orderedMapType), "object");
     foreach (var (i, element) in range(contentMappersOfRaw.sliceValue)) {
         var (mapper, mapperErrors) = parseContentMapper(element);
         foreach (var (_, mapperError) in range(mapperErrors)) {
-            errors = append(errors, setContentMapperDiagnosticLocation(mapperError, contentMapperSourceFile, getContentMapperSyntax(contentMapperSourceFile, i, "")));
+            var evalᴛ6 = getContentMapperSyntax(contentMapperSourceFile, i, "");
+            var evalᴛ7 = setContentMapperDiagnosticLocation(mapperError, contentMapperSourceFile, evalᴛ6);
+            errors = append(errors, evalᴛ7);
         }
         if (mapper != nil) {
             contentMappers = append(contentMappers, mapper);
-            contentMapperIndices = append(contentMapperIndicesᴷ, contentMapperIndices, i);
+            contentMapperIndices = append(contentMapperIndices, i);
         }
     }
     nint totalContentMapperExtensions = 0;
@@ -1330,7 +1351,7 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
     var seenContentMapperExtensions = new map<@string, EmptyStruct>(totalContentMapperExtensions);
     var contentMapperExtensions = new slice<@string>(0, totalContentMapperExtensions);
     var nativeExtensions = core.Flatten(tspath.AllSupportedExtensionsWithJson);
-    @string canonicalExtension(@string extension) => tspath.GetCanonicalFileName(extension, host.FS().UseCaseSensitiveFileNames());
+    [GoFunc("parseJsonConfigFileContentWorker.func5")] @string canonicalExtension(@string extension) => tspath.GetCanonicalFileName(extension, host.FS().UseCaseSensitiveFileNames());
     foreach (var (j, mapper) in range(contentMappers)) {
         var validExtensions = new slice<@string>(0, len(mapper.Definition.Extensions));
         foreach (var (_, ext) in range(mapper.Definition.Extensions)) {
@@ -1338,20 +1359,25 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
             @string canonicalExt = canonicalExtension(ext);
             switch (ᐧ) {
             case {} when !strings.HasPrefix(ext, "."): {
-                errors = append(errors, setContentMapperDiagnosticLocation(ast.NewCompilerDiagnostic(diagnostics.Content_mapper_file_extension_0_must_begin_with_a, ext), contentMapperSourceFile, extNode));
+                var evalᴛ8 = ast.NewCompilerDiagnostic(diagnostics.Content_mapper_file_extension_0_must_begin_with_a, ext);
+                var evalᴛ9 = setContentMapperDiagnosticLocation(evalᴛ8, contentMapperSourceFile, extNode);
+                errors = append(errors, evalᴛ9);
                 break;
             }
-            case {} when slices.ContainsFunc(nativeExtensions, 
-            (@string nativeExtension) => strings.EqualFold(nativeExtension, ext)): {
-                errors = append(errors, setContentMapperDiagnosticLocation(ast.NewCompilerDiagnostic(diagnostics.Content_mapper_file_extension_0_is_a_built_in_extension_and_cannot_be_registered_by_a_content_mapper, ext), contentMapperSourceFile, extNode));
+            case {} when slices.ContainsFunc(nativeExtensions, [GoFunc("parseJsonConfigFileContentWorker.func6")] (@string nativeExtension) => strings.EqualFold(nativeExtension, ext)): {
+                var evalᴛ10 = ast.NewCompilerDiagnostic(diagnostics.Content_mapper_file_extension_0_is_a_built_in_extension_and_cannot_be_registered_by_a_content_mapper, ext);
+                var evalᴛ11 = setContentMapperDiagnosticLocation(evalᴛ10, contentMapperSourceFile, extNode);
+                errors = append(errors, evalᴛ11);
                 break;
             }
             default: {
                 var (_, seen) = seenContentMapperExtensions[canonicalExt, ꟷ]; if (seen) {
-                    errors = append(errors, setContentMapperDiagnosticLocation(ast.NewCompilerDiagnostic(diagnostics.Content_mapper_file_extension_0_is_registered_by_more_than_one_content_mapper, ext), contentMapperSourceFile, extNode));
+                    var evalᴛ12 = ast.NewCompilerDiagnostic(diagnostics.Content_mapper_file_extension_0_is_registered_by_more_than_one_content_mapper, ext);
+                    var evalᴛ13 = setContentMapperDiagnosticLocation(evalᴛ12, contentMapperSourceFile, extNode);
+                    errors = append(errors, evalᴛ13);
                 } else {
                     seenContentMapperExtensions[canonicalExt] = new EmptyStruct();
-                    contentMapperExtensions = append(contentMapperExtensionsᴷ, contentMapperExtensions, ext);
+                    contentMapperExtensions = append(contentMapperExtensions, ext);
                     validExtensions = append(validExtensions, ext);
                 }
                 break;
@@ -1361,7 +1387,10 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
         mapper.Definition.Extensions = validExtensions;
     }
     if (len(contentMappers) > 0 && !(parsedConfig.options != nil && parsedConfig.options.RunExternalCode.IsTrue())) {
-        errors = append(errors, setContentMapperDiagnosticLocation(ast.NewCompilerDiagnostic(diagnostics.Content_mappers_require_the_runExternalCode_command_line_flag_to_be_enabled), contentMapperSourceFile, getContentMappersKeySyntax(contentMapperSourceFile)));
+        var evalᴛ14 = ast.NewCompilerDiagnostic(diagnostics.Content_mappers_require_the_runExternalCode_command_line_flag_to_be_enabled);
+        var evalᴛ15 = getContentMappersKeySyntax(contentMapperSourceFile);
+        var evalᴛ16 = setContentMapperDiagnosticLocation(evalᴛ14, contentMapperSourceFile, evalᴛ15);
+        errors = append(errors, evalᴛ16);
         contentMappers = default;
         contentMapperExtensions = default;
     } else if (len(contentMappers) > 0) {
@@ -1374,23 +1403,26 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
             var (manifest, packageDirectory, diagnostic) = resolveContentMapperManifest(host, containingFile, mapper.Package);
             mapper.PackageDirectory = packageDirectory;
             if (diagnostic != nil) {
-                errors = append(errors, setContentMapperDiagnosticLocation(diagnostic, contentMapperSourceFile, getContentMapperSyntax(contentMapperSourceFile, contentMapperIndices[j], "package")));
+                var evalᴛ17 = getContentMapperSyntax(contentMapperSourceFile, contentMapperIndices[j], "package");
+                var evalᴛ18 = setContentMapperDiagnosticLocation(diagnostic, contentMapperSourceFile, evalᴛ17);
+                errors = append(errors, evalᴛ18);
                 continue;
             }
             mapper.Manifest = manifest;
             resolvedContentMappers = append(resolvedContentMappers, mapper);
         }
         contentMappers = resolvedContentMappers;
-        contentMapperExtensions = core.FlatMap(contentMappers, slice<@string> (ж<contentmapper.Mapper> mapper) => mapper.Definition.Extensions);
+        contentMapperExtensions = core.FlatMap(contentMappers, [GoFunc("parseJsonConfigFileContentWorker.func7")] slice<@string> (ж<contentmapper.Mapper> mapper) => mapper.Definition.Extensions);
     }
 
     var contentMapperExtensionsʗ1 = contentMapperExtensions;
     var parsedConfigʗ1 = parsedConfig;
     var rawConfigʗ2 = rawConfig;
     var resolutionStackʗ1 = resolutionStack;
-    (slice<@string>, nint) getFileNames(@string basePathΔ1) {
+    [GoFunc("parseJsonConfigFileContentWorker.func8")] (slice<@string>, nint) getFileNames(@string basePathΔ1) {
         var parsedConfigOptions = parsedConfigʗ1.options;
-        var (fileNamesΔ1, literalFileNamesLenΔ1) = getFileNamesFromConfigSpecs(ᏑconfigFileSpecs.Value, basePathΔ1, parsedConfigOptions, host.FS(), contentMapperExtensionsʗ1);
+        var evalᴛ19 = host.FS();
+        var (fileNamesΔ1, literalFileNamesLenΔ1) = getFileNamesFromConfigSpecs(ᏑconfigFileSpecs.Value, basePathΔ1, parsedConfigOptions, evalᴛ19, contentMapperExtensionsʗ1);
         if (shouldReportNoInputFiles(fileNamesΔ1, canJsonReportNoInputFiles(rawConfigʗ2), resolutionStackʗ1)) {
             var includeSpecsΔ1 = ᏑconfigFileSpecs.Value.includeSpecs;
             var excludeSpecsΔ1 = ᏑconfigFileSpecs.Value.excludeSpecs;
@@ -1400,18 +1432,20 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
             if (excludeSpecsΔ1 == nil) {
                 excludeSpecsΔ1 = slice<@string>([]);
             }
-            var (ᴛ1, ᴛ2) = core.StringifyJson(includeSpecsΔ1, "", "");
-
-            var (ᴛ3, ᴛ4) = core.StringifyJson(excludeSpecsΔ1, "", "");
-            Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, ast.NewCompilerDiagnostic(diagnostics.No_inputs_were_found_in_config_file_0_Specified_include_paths_were_1_and_exclude_paths_were_2, configFileName, core.Must(ᴛ1, ᴛ2), core.Must(ᴛ3, ᴛ4)));
+            var (ᴛ7, ᴛ8) = core.StringifyJson(includeSpecsΔ1, "", "");
+            var evalᴛ20 = core.Must(ᴛ7, ᴛ8);
+            var (ᴛ9, ᴛ10) = core.StringifyJson(excludeSpecsΔ1, "", "");
+            var evalᴛ21 = core.Must(ᴛ9, ᴛ10);
+            var evalᴛ22 = ast.NewCompilerDiagnostic(diagnostics.No_inputs_were_found_in_config_file_0_Specified_include_paths_were_1_and_exclude_paths_were_2, configFileName, evalᴛ20, evalᴛ21);
+            Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ22);
         }
         return (fileNamesΔ1, literalFileNamesLenΔ1);
     }
 
     var getPropFromRawʗ1 = getPropFromRaw;
-    slice<ж<core.ProjectReference>> getProjectReferences(@string basePathΔ2) {
+    [GoFunc("parseJsonConfigFileContentWorker.func9")] slice<ж<core.ProjectReference>> getProjectReferences(@string basePathΔ2) {
         slice<ж<core.ProjectReference>> projectReferences = default;
-        var newReferencesOfRaw = getPropFromRawʗ1("references", (any element) => AreEqual(reflect.TypeOf(element), orderedMapType), "object");
+        var newReferencesOfRaw = getPropFromRawʗ1("references", [GoFunc("parseJsonConfigFileContentWorker.func9.1")] (any element) => AreEqual(reflect.TypeOf(element), orderedMapType), "object");
         if (newReferencesOfRaw.sliceValue != nil) {
             projectReferences = [];
             foreach (var (index, reference) in range(newReferencesOfRaw.sliceValue)) {
@@ -1420,15 +1454,18 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
                     continue;
                 }
                 if (!@ref.hasPath || !@ref.pathValid) {
-                    Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, createDiagnosticAtProjectReferenceProperty(ᏑsourceFile, index, "path", diagnostics.Compiler_option_0_requires_a_value_of_type_1, "reference.path", "string"));
+                    var evalᴛ23 = createDiagnosticAtProjectReferenceProperty(ᏑsourceFile, index, "path", diagnostics.Compiler_option_0_requires_a_value_of_type_1, "reference.path", "string");
+                    Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ23);
                     continue;
                 }
                 if (@ref.reference.Path == ""u8) {
-                    Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, createDiagnosticAtProjectReferenceProperty(ᏑsourceFile, index, "path", diagnostics.Compiler_option_0_cannot_be_given_an_empty_string, "reference.path"));
+                    var evalᴛ24 = createDiagnosticAtProjectReferenceProperty(ᏑsourceFile, index, "path", diagnostics.Compiler_option_0_cannot_be_given_an_empty_string, "reference.path");
+                    Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ24);
                     continue;
                 }
                 if (@ref.hasCircular && !@ref.circularValid) {
-                    Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, createDiagnosticAtProjectReferenceProperty(ᏑsourceFile, index, "circular", diagnostics.Compiler_option_0_requires_a_value_of_type_1, "reference.circular", "boolean"));
+                    var evalᴛ25 = createDiagnosticAtProjectReferenceProperty(ᏑsourceFile, index, "circular", diagnostics.Compiler_option_0_requires_a_value_of_type_1, "reference.circular", "boolean");
+                    Ꮡerrors.ValueSlot = append(Ꮡerrors.ValueSlot, evalᴛ25);
                 }
                 projectReferences = append(projectReferences, Ꮡ(new core.ProjectReference(
                     Path: tspath.GetNormalizedAbsolutePath(@ref.reference.Path, basePathΔ2),
@@ -1449,12 +1486,15 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
             compileOnSave = Ꮡvalue;
         }
     }
+    var evalᴛ26 = getProjectReferences(basePathForFileNames);
+    var evalᴛ27 = host.FS();
+    var evalᴛ28 = evalᴛ27.UseCaseSensitiveFileNames();
     return Ꮡ(new ParsedCommandLine(
         ParsedConfig: Ꮡ(new ParsedOptions(
             CompilerOptions: parsedConfig.options,
             TypeAcquisition: parsedConfig.typeAcquisition,
             FileNames: fileNames,
-            ProjectReferences: getProjectReferences(basePathForFileNames),
+            ProjectReferences: evalᴛ26,
             ContentMappers: contentMappers
         )),
         ConfigFile: ᏑsourceFile,
@@ -1463,7 +1503,7 @@ internal static ж<ParsedCommandLine> parseJsonConfigFileContentWorker(ж<collec
         CompileOnSave: compileOnSave,
 
         comparePathsOptions: new tspath.ComparePathsOptions(
-            UseCaseSensitiveFileNames: host.FS().UseCaseSensitiveFileNames(),
+            UseCaseSensitiveFileNames: evalᴛ28,
             CurrentDirectory: basePathForFileNames
         ),
         literalFileNamesLen: literalFileNamesLen
@@ -1483,10 +1523,7 @@ internal static bool shouldReportNoInputFiles(slice<@string> fileNames, bool can
 }
 
 internal static (slice<@string>, slice<ж<ast.Diagnostic>>) validateSpecs(any specs, bool disallowTrailingRecursion, ж<ast.SourceFile> jsonSourceFile, @string specKey) {
-    var errorsᴷ = new stackAppend<ж<ast.Diagnostic>>(moves: true);
-    var finalSpecsᴷ = new stackAppend<@string>(moves: true);
-
-    ж<ast.Diagnostic> createDiagnostic(ж<diagnostics.Message> message, @string spec) {
+    [GoFunc("validateSpecs.func1")] ж<ast.Diagnostic> createDiagnostic(ж<diagnostics.Message> message, @string spec) {
         var element = GetTsConfigPropArrayElementValue(jsonSourceFile, specKey, spec);
         ж<ast.Node> node = default;
         if (element != nil) {
@@ -1503,13 +1540,11 @@ internal static (slice<@string>, slice<ж<ast.Diagnostic>>) validateSpecs(any sp
         }
         var diag = specToDiagnostic(spec, disallowTrailingRecursion);
         if (diag != nil) {
-            errors = append(errorsᴷ, errors, createDiagnostic(diag, spec));
+            errors = append(errors, createDiagnostic(diag, spec));
         } else {
-            finalSpecs = append(finalSpecsᴷ, finalSpecs, spec);
+            finalSpecs = append(finalSpecs, spec);
         }
     }
-    errors = move2heap(errorsᴷ, errors);
-    finalSpecs = move2heap(finalSpecsᴷ, finalSpecs);
     return (finalSpecs, errors);
 }
 
@@ -1550,7 +1585,7 @@ internal static bool invalidDotDotAfterRecursiveWildcard(@string s) {
 public static ж<ast.StringLiteral> GetTsConfigPropArrayElementValue(ж<ast.SourceFile> tsConfigSourceFile, @string propKey, @string elementValue) {
     var callback = GetCallbackForFindingPropertyAssignmentByValue(elementValue);
     var callbackʗ1 = callback;
-    return ForEachTsConfigPropArray(tsConfigSourceFile, propKey, ж<ast.StringLiteral> (ж<ast.PropertyAssignment> property) => {
+    return ForEachTsConfigPropArray(tsConfigSourceFile, propKey, [GoFunc("GetTsConfigPropArrayElementValue.func1")] ж<ast.StringLiteral> (ж<ast.PropertyAssignment> property) => {
         var value = callbackʗ1(property); if (value != nil) {
             return value.AsStringLiteral();
         }
@@ -1570,7 +1605,7 @@ public static ж<ast.Diagnostic> CreateDiagnosticAtReferenceSyntax(ж<ParsedComm
     ref var config = ref Ꮡconfig.DerefOrNull();
 
     var argsʗ1 = args;
-    return ForEachTsConfigPropArray(config.ConfigFile.SourceFile, "references", ж<ast.Diagnostic> (ж<ast.PropertyAssignment> property) => {
+    return ForEachTsConfigPropArray(config.ConfigFile.SourceFile, "references", [GoFunc("CreateDiagnosticAtReferenceSyntax.func1")] ж<ast.Diagnostic> (ж<ast.PropertyAssignment> property) => {
         if (ast.IsArrayLiteralExpression((~property).Initializer)) {
             var value = (~property).Initializer.Elements();
             if (len(value) > index) {
@@ -1582,17 +1617,17 @@ public static ж<ast.Diagnostic> CreateDiagnosticAtReferenceSyntax(ж<ParsedComm
 }
 
 internal static ж<ast.Diagnostic> createDiagnosticAtProjectReferenceProperty(ж<TsConfigSourceFile> ᏑsourceFile, nint index, @string propertyName, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp;
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
     ж<ast.Node> node = default;
     if (ᏑsourceFile != nil) {
-        node = ForEachTsConfigPropArray(sourceFile.SourceFile, "references", ж<ast.Node> (ж<ast.PropertyAssignment> property) => {
+        node = ForEachTsConfigPropArray(sourceFile.SourceFile, "references", [GoFunc("createDiagnosticAtProjectReferenceProperty.func1")] ж<ast.Node> (ж<ast.PropertyAssignment> property) => {
             if (ast.IsArrayLiteralExpression((~property).Initializer)) {
                 var elements = (~property).Initializer.Elements();
                 if (len(elements) > index && ast.IsObjectLiteralExpression(elements[index])) {
                     {
-                        var propertyNode = ForEachPropertyAssignment(elements[index].AsObjectLiteralExpression(), propertyName, ж<ast.Node> (ж<ast.PropertyAssignment> propertyΔ1) => (~propertyΔ1).Initializer); if (propertyNode != nil) {
+                        var propertyNode = ForEachPropertyAssignment(elements[index].AsObjectLiteralExpression(), propertyName, [GoFunc("createDiagnosticAtProjectReferenceProperty.func1.1")] ж<ast.Node> (ж<ast.PropertyAssignment> propertyΔ1) => (~propertyΔ1).Initializer); if (propertyNode != nil) {
                             return propertyNode;
                         }
                     }
@@ -1606,9 +1641,9 @@ internal static ж<ast.Diagnostic> createDiagnosticAtProjectReferenceProperty(ж
 }
 
 public static Func<ж<ast.PropertyAssignment>, ж<ast.Node>> GetCallbackForFindingPropertyAssignmentByValue(@string value) {
-    return (ж<ast.PropertyAssignment> property) => {
+    return [GoFunc("GetCallbackForFindingPropertyAssignmentByValue.func1")] (ж<ast.PropertyAssignment> property) => {
         if (ast.IsArrayLiteralExpression((~property).Initializer)) {
-            return core.Find((~property).Initializer.Elements(), (ж<ast.Node> element) => ast.IsStringLiteral(element) && element.Text() == value);
+            return core.Find((~property).Initializer.Elements(), [GoFunc("GetCallbackForFindingPropertyAssignmentByValue.func1.1")] (ж<ast.Node> element) => ast.IsStringLiteral(element) && element.Text() == value);
         }
         return default;
     };
@@ -1622,7 +1657,7 @@ internal static ж<ast.Node> getContentMapperSyntax(ж<ast.SourceFile> sourceFil
     if (sourceFile == nil) {
         return default;
     }
-    return ForEachTsConfigPropArray(sourceFile, "contentMappers", ж<ast.Node> (ж<ast.PropertyAssignment> property) => {
+    return ForEachTsConfigPropArray(sourceFile, "contentMappers", [GoFunc("getContentMapperSyntax.func1")] ж<ast.Node> (ж<ast.PropertyAssignment> property) => {
         if (!ast.IsArrayLiteralExpression((~property).Initializer)) {
             return (~property).Initializer;
         }
@@ -1633,7 +1668,7 @@ internal static ж<ast.Node> getContentMapperSyntax(ж<ast.SourceFile> sourceFil
         var element = elements[index];
         if (subKey != ""u8 && ast.IsObjectLiteralExpression(element)) {
             {
-                var node = ForEachPropertyAssignment(element.AsObjectLiteralExpression(), subKey, ж<ast.Node> (ж<ast.PropertyAssignment> propertyΔ1) => (~propertyΔ1).Initializer); if (node != nil) {
+                var node = ForEachPropertyAssignment(element.AsObjectLiteralExpression(), subKey, [GoFunc("getContentMapperSyntax.func1.1")] ж<ast.Node> (ж<ast.PropertyAssignment> propertyΔ1) => (~propertyΔ1).Initializer); if (node != nil) {
                     return node;
                 }
             }
@@ -1665,7 +1700,7 @@ public static (ж<ast.SourceFile>, core.TextRange) GetContentMapperOptionDiagnos
             break;
         }
         case {} when !segment.IsIndex && ast.IsObjectLiteralExpression(node): {
-            next = ForEachPropertyAssignment(node.AsObjectLiteralExpression(), segment.Property, ж<ast.Node> (ж<ast.PropertyAssignment> property) => (~property).Initializer);
+            next = ForEachPropertyAssignment(node.AsObjectLiteralExpression(), segment.Property, [GoFunc("GetContentMapperOptionDiagnosticLocation.func1")] ж<ast.Node> (ж<ast.PropertyAssignment> property) => (~property).Initializer);
             break;
         }}
 
@@ -1685,14 +1720,14 @@ internal static ж<ast.Node> getContentMappersKeySyntax(ж<ast.SourceFile> sourc
     if (sourceFile == nil) {
         return default;
     }
-    return ForEachTsConfigPropArray(sourceFile, "contentMappers", ж<ast.Node> (ж<ast.PropertyAssignment> property) => property.Name());
+    return ForEachTsConfigPropArray(sourceFile, "contentMappers", [GoFunc("getContentMappersKeySyntax.func1")] ж<ast.Node> (ж<ast.PropertyAssignment> property) => property.Name());
 }
 
 internal static ж<ast.Node> getContentMapperExtensionSyntax(ж<ast.SourceFile> sourceFile, nint index, @string ext) {
     var node = getContentMapperSyntax(sourceFile, index, "extensions");
     if (node != nil && ast.IsArrayLiteralExpression(node)) {
         {
-            var element = core.Find(node.Elements(), (ж<ast.Node> elementΔ1) => ast.IsStringLiteral(elementΔ1) && elementΔ1.Text() == ext); if (element != nil) {
+            var element = core.Find(node.Elements(), [GoFunc("getContentMapperExtensionSyntax.func1")] (ж<ast.Node> elementΔ1) => ast.IsStringLiteral(elementΔ1) && elementΔ1.Text() == ext); if (element != nil) {
                 return element;
             }
         }
@@ -1770,16 +1805,22 @@ internal static void handleOptionConfigDirTemplateSubstitution(ж<core.CompilerO
         return;
     }
 
-    ж<collections.OrderedMap<@string, slice<@string>>> paths = default;
-    foreach (var (k, v) in range<@string, slice<@string>>(compilerOptions.Paths.Entries().Invoke)) {
+    ref var paths = ref heap<ж<collections.OrderedMap<@string, slice<@string>>>>(out var Ꮡpaths);
+    // for k, v := range compilerOptions.Paths.Entries()
+    var seqᴛ1 = compilerOptions.Paths.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    seqᴛ1([GoFunc("handleOptionConfigDirTemplateSubstitution-range1")] (@string k, slice<@string> v) => {
+        rangeᴛ1.Enter();
         var substitution = getSubstitutedStringArrayWithConfigDirTemplate(v, basePath); if (substitution != nil) {
-            if (paths == nil) {
-                paths = compilerOptions.Paths.Clone();
-                compilerOptions.Paths = paths;
+            if (Ꮡpaths.ValueSlot == nil) {
+                Ꮡpaths.ValueSlot = ᏑcompilerOptions.Value.Paths.Clone();
+                ᏑcompilerOptions.Value.Paths = Ꮡpaths.ValueSlot;
             }
-            paths.Set(k, substitution);
+            Ꮡpaths.ValueSlot.Set(k, substitution);
         }
-    }
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
 
     var rootDirs = getSubstitutedStringArrayWithConfigDirTemplate(compilerOptions.RootDirs, basePath); if (rootDirs != nil) {
         compilerOptions.RootDirs = rootDirs;
@@ -1861,7 +1902,7 @@ internal static void removeWildcardFilesWithLowerPriorityExtension(@string @file
 
 internal static (slice<@string>, nint) getFileNamesFromConfigSpecs(configFileSpecs configFileSpecs, @string basePath, ж<core.CompilerOptions> options, Δvfs.FS host, slice<@string> extraExtensions) {
     basePath = tspath.NormalizePath(basePath);
-    var keyMappper = @string (@string value) => tspath.GetCanonicalFileName(value, host.UseCaseSensitiveFileNames());
+    var keyMappper = [GoFunc("getFileNamesFromConfigSpecs.func1")] @string (@string value) => tspath.GetCanonicalFileName(value, host.UseCaseSensitiveFileNames());
     ref var literalFileMap = ref heap(new collections.OrderedMap<@string, @string>(), out var ᏑliteralFileMap);
     ref var wildcardFileMap = ref heap(new collections.OrderedMap<@string, @string>(), out var ᏑwildcardFileMap);
     ref var wildCardJsonFileMap = ref heap(new collections.OrderedMap<@string, @string>(), out var ᏑwildCardJsonFileMap);
@@ -1881,7 +1922,7 @@ internal static (slice<@string>, nint) getFileNamesFromConfigSpecs(configFileSpe
         foreach (var (_, @file) in range(filesΔ1)) {
             if (tspath.FileExtensionIs(@file, tspath.ExtensionJson)) {
                 if (jsonOnlyIncludeMatchers == nil) {
-                    var includes = core.Filter(validatedIncludeSpecs, (@string include) => strings.HasSuffix(include, tspath.ExtensionJson));
+                    var includes = core.Filter(validatedIncludeSpecs, [GoFunc("getFileNamesFromConfigSpecs.func2")] (@string include) => strings.HasSuffix(include, tspath.ExtensionJson));
                     jsonOnlyIncludeMatchers = vfsmatch.NewSpecMatcher(includes, basePath, vfsmatch.UsageFiles, host.UseCaseSensitiveFileNames());
                 }
                 nint includeIndex = -1;
@@ -1897,7 +1938,7 @@ internal static (slice<@string>, nint) getFileNamesFromConfigSpecs(configFileSpe
                 continue;
             }
             var keyMappperʗ1 = keyMappper;
-            if (hasFileWithHigherPriorityExtension(@file, supportedExtensions, (@string fileName) => {
+            if (hasFileWithHigherPriorityExtension(@file, supportedExtensions, [GoFunc("getFileNamesFromConfigSpecs.func3")] (@string fileName) => {
                 @string canonicalFileName = keyMappperʗ1(fileName);
                 return ᏑliteralFileMap.Value.Has(canonicalFileName) || ᏑwildcardFileMap.Value.Has(canonicalFileName);
             })) {
@@ -1910,22 +1951,40 @@ internal static (slice<@string>, nint) getFileNamesFromConfigSpecs(configFileSpe
             }
         }
     }
-    var files = new slice<@string>(0, ᏑliteralFileMap.Size() + ᏑwildcardFileMap.Size() + ᏑwildCardJsonFileMap.Size());
-    foreach (var @file in range<@string>(ᏑliteralFileMap.Values().Invoke)) {
-        files = append(files, @file);
-    }
-    foreach (var @file in range<@string>(ᏑwildcardFileMap.Values().Invoke)) {
-        files = append(files, @file);
-    }
-    foreach (var @file in range<@string>(ᏑwildCardJsonFileMap.Values().Invoke)) {
-        files = append(files, @file);
-    }
-    return (files, ᏑliteralFileMap.Size());
+    ref var files = ref heap<slice<@string>>(new slice<@string>(0, ᏑliteralFileMap.Size() + ᏑwildcardFileMap.Size() + ᏑwildCardJsonFileMap.Size()), out var Ꮡfiles);
+    // for file := range literalFileMap.Values()
+    var seqᴛ1 = ᏑliteralFileMap.Values();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    seqᴛ1([GoFunc("getFileNamesFromConfigSpecs-range1")] (@string @file) => {
+        rangeᴛ1.Enter();
+        Ꮡfiles.ValueSlot = append(Ꮡfiles.ValueSlot, @file);
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    // for file := range wildcardFileMap.Values()
+    var seqᴛ2 = ᏑwildcardFileMap.Values();
+    var rangeᴛ2 = new golib.RangeFuncState();
+    seqᴛ2([GoFunc("getFileNamesFromConfigSpecs-range2")] (@string @file) => {
+        rangeᴛ2.Enter();
+        Ꮡfiles.ValueSlot = append(Ꮡfiles.ValueSlot, @file);
+        return rangeᴛ2.Continue();
+    });
+    rangeᴛ2.Exit();
+    // for file := range wildCardJsonFileMap.Values()
+    var seqᴛ3 = ᏑwildCardJsonFileMap.Values();
+    var rangeᴛ3 = new golib.RangeFuncState();
+    seqᴛ3([GoFunc("getFileNamesFromConfigSpecs-range3")] (@string @file) => {
+        rangeᴛ3.Enter();
+        Ꮡfiles.ValueSlot = append(Ꮡfiles.ValueSlot, @file);
+        return rangeᴛ3.Continue();
+    });
+    rangeᴛ3.Exit();
+    var evalᴛ1 = ᏑliteralFileMap.Size();
+    return (files, evalᴛ1);
 }
 
 public static slice<slice<@string>> GetSupportedExtensions(ж<core.CompilerOptions> ᏑcompilerOptions, slice<@string> extraExtensions) {
     ref var compilerOptions = ref ᏑcompilerOptions.DerefOrNull();
-    var resultᴷ = new stackAppend<slice<@string>>();
 
     var needJSExtensions = compilerOptions.GetAllowJS();
     slice<slice<@string>> builtins = default;
@@ -1941,7 +2000,7 @@ public static slice<slice<@string>> GetSupportedExtensions(ж<core.CompilerOptio
     slice<slice<@string>> result = default;
     foreach (var (_, ext) in range(extraExtensions)) {
         if (!slices.Contains(flatBuiltins, ext)) {
-            result = append(resultᴷ, result, slice<@string>([ext]));
+            result = append(result, slice<@string>([ext]));
         }
     }
     if (len(result) == 0) {
@@ -1965,12 +2024,12 @@ public static slice<slice<@string>> GetSupportedExtensionsWithJsonIfResolveJsonM
     return slices.Concat<slice<slice<@string>>, slice<@string>>(supportedExtensions, slice<slice<@string>>([[tspath.ExtensionJson]]));
 }
 
-public static (ж<ParsedCommandLine>, slice<ж<ast.Diagnostic>>) GetParsedCommandLineOfConfigFile(@string configFileName, ж<core.CompilerOptions> options, ж<collections.OrderedMap<@string, any>> optionsRaw, ParseConfigHost sys, ExtendedConfigCache extendedConfigCache) {
+public static partial (ж<ParsedCommandLine>, slice<ж<ast.Diagnostic>>) GetParsedCommandLineOfConfigFile(@string configFileName, ж<core.CompilerOptions> options, ж<collections.OrderedMap<@string, any>> optionsRaw, ParseConfigHost sys, ExtendedConfigCache extendedConfigCache) {
     configFileName = tspath.GetNormalizedAbsolutePath(configFileName, sys.GetCurrentDirectory());
     return GetParsedCommandLineOfConfigFilePath(configFileName, tspath.ToPath(configFileName, sys.GetCurrentDirectory(), sys.FS().UseCaseSensitiveFileNames()), options, optionsRaw, sys, extendedConfigCache);
 }
 
-public static (ж<ParsedCommandLine>, slice<ж<ast.Diagnostic>>) GetParsedCommandLineOfConfigFilePath(@string configFileName, tspath.Path path, ж<core.CompilerOptions> options, ж<collections.OrderedMap<@string, any>> optionsRaw, ParseConfigHost sys, ExtendedConfigCache extendedConfigCache) {
+public static partial (ж<ParsedCommandLine>, slice<ж<ast.Diagnostic>>) GetParsedCommandLineOfConfigFilePath(@string configFileName, tspath.Path path, ж<core.CompilerOptions> options, ж<collections.OrderedMap<@string, any>> optionsRaw, ParseConfigHost sys, ExtendedConfigCache extendedConfigCache) {
     var errors = slice<ж<ast.Diagnostic>>([]);
     (var configFileText, errors) = tryReadFile(configFileName, sys.FS().ReadFile, errors);
     if (len(errors) > 0) {

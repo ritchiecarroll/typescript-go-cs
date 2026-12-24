@@ -18,34 +18,27 @@ using Δvfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 using vfsmatch = go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfsmatch_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
-using time = time_package;
-using static tsoptions_package;
 
 partial class tsoptions_package {
 
 internal static readonly @string fileGlobPattern = "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json}"u8;
 internal static readonly @string recursiveFileGlobPattern = "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json}"u8;
 
-} partial class tsoptionsᴛParsedCommandLine {
-
-internal static (@string fileGlob, @string recursiveFileGlob) fileGlobPatterns(this ж<ParsedCommandLine> Ꮡp) {
+internal static (@string fileGlob, @string recursiveFileGlob) fileGlobPatterns⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     @string fileGlob = default;
-    var extensionsᴷ = new stackAppend<@string>();
 
     var mapperExtensions = Ꮡp.ContentMapperExtensions();
     if (len(mapperExtensions) == 0) {
         return (fileGlobPattern, recursiveFileGlobPattern);
     }
     var extensions = new slice<@string>(0, 9 + len(mapperExtensions));
-    extensions = append(extensionsᴷ, extensions, (@string)"js", (@string)"jsx", (@string)"mjs", (@string)"cjs", (@string)"ts", (@string)"tsx", (@string)"mts", (@string)"cts", (@string)"json");
+    extensions = append(extensions, (@string)"js", (@string)"jsx", (@string)"mjs", (@string)"cjs", (@string)"ts", (@string)"tsx", (@string)"mts", (@string)"cts", (@string)"json");
     foreach (var (_, extension) in range(mapperExtensions)) {
         extensions = append(extensions, strings.TrimPrefix(extension, "."));
     }
     fileGlob = "*.{"u8 + strings.Join(extensions, ",") + "}"u8;
     return (fileGlob, "**/" + fileGlob);
 }
-
-} partial class tsoptions_package {
 
 partial struct ParsedCommandLine {
     public ж<ParsedOptions> ParsedConfig; /*`json:"parsedConfig"`*/
@@ -83,9 +76,7 @@ public static ж<ParsedCommandLine> NewParsedCommandLine(ж<core.CompilerOptions
     ));
 }
 
-} partial class tsoptionsᴛParsedCommandLine {
-
-public static ж<ParsedCommandLine> WithFileNames(this ref ParsedCommandLine p, slice<@string> fileNames) {
+internal static ж<ParsedCommandLine> WithFileNames⁔(/*this*/ ref ParsedCommandLine p, slice<@string> fileNames) {
     ref var parsedConfig = ref heap<ParsedOptions>(p.ParsedConfig.Value, out var ᏑparsedConfig);
     parsedConfig.FileNames = fileNames;
     return Ꮡ(new ParsedCommandLine(
@@ -101,8 +92,6 @@ public static ж<ParsedCommandLine> WithFileNames(this ref ParsedCommandLine p, 
     ));
 }
 
-} partial class tsoptions_package {
-
 partial struct SourceOutputAndProjectReference {
     public @string Source;
     public @string OutputDts;
@@ -112,9 +101,7 @@ partial struct SourceOutputAndProjectReference {
 internal static module.ResolvedProjectReference _ᴛ1ʗ = new ParsedCommandLineжResolvedProjectReference(((ж<ParsedCommandLine>)nil));
 internal static outputpaths.OutputPathsHost _ᴛ2ʗ = new ParsedCommandLineжOutputPathsHost(((ж<ParsedCommandLine>)nil));
 
-} partial class tsoptionsᴛParsedCommandLine {
-
-public static @string ConfigName(this ж<ParsedCommandLine> Ꮡp) {
+internal static @string ConfigName⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp == nil || p.ConfigFile == nil) {
@@ -123,25 +110,26 @@ public static @string ConfigName(this ж<ParsedCommandLine> Ꮡp) {
     return p.ConfigFile.SourceFile.FileName();
 }
 
-public static map<tspath.Path, ж<SourceOutputAndProjectReference>> SourceToProjectReference(this ref ParsedCommandLine p) {
+internal static map<tspath.Path, ж<SourceOutputAndProjectReference>> SourceToProjectReference⁔(/*this*/ ref ParsedCommandLine p) {
     return p.sourceToProjectReference;
 }
 
-public static map<tspath.Path, ж<SourceOutputAndProjectReference>> OutputDtsToProjectReference(this ref ParsedCommandLine p) {
+internal static map<tspath.Path, ж<SourceOutputAndProjectReference>> OutputDtsToProjectReference⁔(/*this*/ ref ParsedCommandLine p) {
     return p.outputDtsToProjectReference;
 }
 
-public static void ParseInputOutputNames(this ж<ParsedCommandLine> Ꮡp) {
-    Ꮡp.ᏑsourceAndOutputMapsOnce.Do(() => {
+internal static void ParseInputOutputNames⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
+    Ꮡp.ᏑsourceAndOutputMapsOnce.Do([GoFunc("(*ParsedCommandLine).ParseInputOutputNames.func1")] () => {
         var sourceToOutput = new map<tspath.Path, ж<SourceOutputAndProjectReference>>{};
         var outputDtsToSource = new map<tspath.Path, ж<SourceOutputAndProjectReference>>{};
 
-        foreach (var (iᴛ1, vᴛ1) in range<@string, @string>(Ꮡp.getOutputDeclarationAndSourceFileNames().Invoke)) {
-            ref var outputDts = ref heap(new @string(), out var ᏑoutputDts);
-            outputDts = iᴛ1;
-            ref var source = ref heap(new @string(), out var Ꮡsource);
-            source = vᴛ1;
-
+        // for outputDts, source := range p.getOutputDeclarationAndSourceFileNames()
+        var seqᴛ1 = Ꮡp.getOutputDeclarationAndSourceFileNames();
+        var rangeᴛ1 = new golib.RangeFuncState();
+        var outputDtsToSourceʗ1 = outputDtsToSource;
+        var sourceToOutputʗ1 = sourceToOutput;
+        seqᴛ1([GoFunc("(*ParsedCommandLine).ParseInputOutputNames.func1-range1")] (@string outputDts, @string source) => {
+            rangeᴛ1.Enter();
             tspath.Path path = tspath.ToPath(source, Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames());
             var projectReference = Ꮡ(new SourceOutputAndProjectReference(
                 Source: source,
@@ -149,37 +137,42 @@ public static void ParseInputOutputNames(this ж<ParsedCommandLine> Ꮡp) {
                 Resolved: Ꮡp
             ));
             if (outputDts != ""u8) {
-                outputDtsToSource[tspath.ToPath(outputDts, Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames())] = projectReference;
+                outputDtsToSourceʗ1[tspath.ToPath(outputDts, Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames())] = projectReference;
             }
-            sourceToOutput[path] = projectReference;
-        }
+            sourceToOutputʗ1[path] = projectReference;
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
         Ꮡp.Value.outputDtsToProjectReference = outputDtsToSource;
         Ꮡp.Value.sourceToProjectReference = sourceToOutput;
     });
 }
 
-public static @string CommonSourceDirectory(this ж<ParsedCommandLine> Ꮡp) {
+internal static @string CommonSourceDirectory⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    Ꮡp.ᏑcommonSourceDirectoryOnce.Do(() => {
-        var files = () => core.Filter(Ꮡp.Value.ParsedConfig.FileNames, (@string @file) => !(Ꮡp.Value.ParsedConfig.CompilerOptions.NoEmitForJsFiles.IsTrue() && tspath.HasJSFileExtension(@file)) && !tspath.IsDeclarationFileName(@file));
+    Ꮡp.ᏑcommonSourceDirectoryOnce.Do([GoFunc("(*ParsedCommandLine).CommonSourceDirectory.func1")] () => {
+        var files = [GoFunc("(*ParsedCommandLine).CommonSourceDirectory.func1.1")] () => core.Filter(Ꮡp.Value.ParsedConfig.FileNames, [GoFunc("(*ParsedCommandLine).CommonSourceDirectory.func1.1.1")] (@string @file) => !(Ꮡp.Value.ParsedConfig.CompilerOptions.NoEmitForJsFiles.IsTrue() && tspath.HasJSFileExtension(@file)) && !tspath.IsDeclarationFileName(@file));
 
+        var evalᴛ1 = Ꮡp.Value.GetCurrentDirectory();
+        var evalᴛ2 = Ꮡp.Value.UseCaseSensitiveFileNames();
         Ꮡp.Value.commonSourceDirectory = outputpaths.GetCommonSourceDirectory(
             Ꮡp.Value.ParsedConfig.CompilerOptions,
             files,
-            Ꮡp.Value.GetCurrentDirectory(),
-            Ꮡp.Value.UseCaseSensitiveFileNames(),
+            evalᴛ1,
+            evalᴛ2,
             Ꮡp.checkSourceFilesBelongToPath);
     });
     return p.commonSourceDirectory;
 }
 
-internal static bool checkSourceFilesBelongToPath(this ref ParsedCommandLine p, slice<@string> sourceFiles, @string rootDirectory) {
+internal static bool checkSourceFilesBelongToPath⁔(/*this*/ ref ParsedCommandLine p, slice<@string> sourceFiles, @string rootDirectory) {
     var allFilesBelongToPath = true;
     foreach (var (_, @file) in range(sourceFiles)) {
         @string absoluteSourceFilePath = tspath.GetCanonicalFileName(tspath.GetNormalizedAbsolutePath(@file, p.GetCurrentDirectory()), p.UseCaseSensitiveFileNames());
         if (!tspath.ContainsPath(rootDirectory, @file, p.comparePathsOptions)) {
-            p.Errors = append(p.Errors, ast.NewCompilerDiagnostic(diagnostics.File_0_is_not_under_rootDir_1_rootDir_is_expected_to_contain_all_source_files, absoluteSourceFilePath, rootDirectory));
+            var evalᴛ1 = ast.NewCompilerDiagnostic(diagnostics.File_0_is_not_under_rootDir_1_rootDir_is_expected_to_contain_all_source_files, absoluteSourceFilePath, rootDirectory);
+            p.Errors = append(p.Errors, evalᴛ1);
             allFilesBelongToPath = false;
         }
     }
@@ -187,16 +180,16 @@ internal static bool checkSourceFilesBelongToPath(this ref ParsedCommandLine p, 
     return allFilesBelongToPath;
 }
 
-public static @string GetCurrentDirectory(this ref ParsedCommandLine p) {
+internal static @string GetCurrentDirectory⁔(/*this*/ ref ParsedCommandLine p) {
     return p.comparePathsOptions.CurrentDirectory;
 }
 
-public static bool UseCaseSensitiveFileNames(this ref ParsedCommandLine p) {
+internal static bool UseCaseSensitiveFileNames⁔(/*this*/ ref ParsedCommandLine p) {
     return p.comparePathsOptions.UseCaseSensitiveFileNames;
 }
 
-internal static iter.Seq2<@string, @string> getOutputDeclarationAndSourceFileNames(this ж<ParsedCommandLine> Ꮡp) {
-    return (Func<@string, @string, bool> yield) => {
+internal static iter.Seq2<@string, @string> getOutputDeclarationAndSourceFileNames⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
+    return [GoFunc("(*ParsedCommandLine).getOutputDeclarationAndSourceFileNames.func1")] (Func<@string, @string, bool> yield) => {
         foreach (var (_, fileName) in range(Ꮡp.Value.ParsedConfig.FileNames)) {
             @string outputDts = default;
             if (!tspath.IsDeclarationFileName(fileName) && !tspath.FileExtensionIs(fileName, tspath.ExtensionJson)) {
@@ -209,8 +202,8 @@ internal static iter.Seq2<@string, @string> getOutputDeclarationAndSourceFileNam
     };
 }
 
-public static iter.Seq<@string> GetOutputFileNames(this ж<ParsedCommandLine> Ꮡp) {
-    return (Func<@string, bool> yield) => {
+internal static iter.Seq<@string> GetOutputFileNames⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
+    return [GoFunc("(*ParsedCommandLine).GetOutputFileNames.func1")] (Func<@string, bool> yield) => {
         foreach (var (_, fileName) in range(Ꮡp.Value.ParsedConfig.FileNames)) {
             if (tspath.IsDeclarationFileName(fileName)) {
                 continue;
@@ -251,20 +244,20 @@ public static iter.Seq<@string> GetOutputFileNames(this ж<ParsedCommandLine> �
     };
 }
 
-public static @string GetBuildInfoFileName(this ж<ParsedCommandLine> Ꮡp) {
+internal static @string GetBuildInfoFileName⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return outputpaths.GetBuildInfoFileName(Ꮡp.CompilerOptions(), p.comparePathsOptions);
 }
 
-public static map<@string, bool> WildcardDirectories(this ж<ParsedCommandLine> Ꮡp) {
+internal static map<@string, bool> WildcardDirectories⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp == nil) {
         return default;
     }
 
-    Ꮡp.ᏑwildcardDirectoriesOnce.Do(() => {
+    Ꮡp.ᏑwildcardDirectoriesOnce.Do([GoFunc("(*ParsedCommandLine).WildcardDirectories.func1")] () => {
         if (Ꮡp.Value.wildcardDirectories == nil) {
             Ꮡp.Value.wildcardDirectories = getWildcardDirectories(
                 Ꮡp.Value.ConfigFile.configFileSpecs.validatedIncludeSpecs,
@@ -276,7 +269,7 @@ public static map<@string, bool> WildcardDirectories(this ж<ParsedCommandLine> 
     return p.wildcardDirectories;
 }
 
-public static slice<ж<glob.Glob>> WildcardDirectoryGlobs(this ж<ParsedCommandLine> Ꮡp) {
+internal static slice<ж<glob.Glob>> WildcardDirectoryGlobs⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var wildcardDirectories = Ꮡp.WildcardDirectories();
@@ -285,7 +278,7 @@ public static slice<ж<glob.Glob>> WildcardDirectoryGlobs(this ж<ParsedCommandL
     }
 
     var wildcardDirectoriesʗ1 = wildcardDirectories;
-    Ꮡp.ᏑincludeGlobsOnce.Do(() => {
+    Ꮡp.ᏑincludeGlobsOnce.Do([GoFunc("(*ParsedCommandLine).WildcardDirectoryGlobs.func1")] () => {
         if (Ꮡp.Value.includeGlobs == nil) {
             var (fileGlob, recursiveFileGlob) = Ꮡp.fileGlobPatterns();
             var globs = new slice<ж<glob.Glob>>(0, len(wildcardDirectoriesʗ1));
@@ -301,7 +294,7 @@ public static slice<ж<glob.Glob>> WildcardDirectoryGlobs(this ж<ParsedCommandL
     return p.includeGlobs;
 }
 
-public static slice<@string> LiteralFileNames(this ж<ParsedCommandLine> Ꮡp) {
+internal static slice<@string> LiteralFileNames⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp != nil && p.ConfigFile != nil) {
@@ -310,15 +303,15 @@ public static slice<@string> LiteralFileNames(this ж<ParsedCommandLine> Ꮡp) {
     return default;
 }
 
-public static void SetParsedOptions(this ref ParsedCommandLine p, ж<ParsedOptions> o) {
+internal static void SetParsedOptions⁔(/*this*/ ref ParsedCommandLine p, ж<ParsedOptions> o) {
     p.ParsedConfig = o;
 }
 
-public static void SetCompilerOptions(this ref ParsedCommandLine p, ж<core.CompilerOptions> o) {
+internal static void SetCompilerOptions⁔(/*this*/ ref ParsedCommandLine p, ж<core.CompilerOptions> o) {
     p.ParsedConfig.CompilerOptions = o;
 }
 
-public static ж<core.CompilerOptions> CompilerOptions(this ж<ParsedCommandLine> Ꮡp) {
+internal static ж<core.CompilerOptions> CompilerOptions⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp == nil) {
@@ -327,22 +320,22 @@ public static ж<core.CompilerOptions> CompilerOptions(this ж<ParsedCommandLine
     return p.ParsedConfig.CompilerOptions;
 }
 
-public static void SetTypeAcquisition(this ref ParsedCommandLine p, ж<core.TypeAcquisition> o) {
+internal static void SetTypeAcquisition⁔(/*this*/ ref ParsedCommandLine p, ж<core.TypeAcquisition> o) {
     p.ParsedConfig.TypeAcquisition = o;
 }
 
-public static ж<core.TypeAcquisition> TypeAcquisition(this ref ParsedCommandLine p) {
+internal static ж<core.TypeAcquisition> TypeAcquisition⁔(/*this*/ ref ParsedCommandLine p) {
     return p.ParsedConfig.TypeAcquisition;
 }
 
-public static slice<@string> FileNames(this ref ParsedCommandLine p) {
+internal static slice<@string> FileNames⁔(/*this*/ ref ParsedCommandLine p) {
     return p.ParsedConfig.FileNames;
 }
 
-public static map<tspath.Path, @string> FileNamesByPath(this ж<ParsedCommandLine> Ꮡp) {
+internal static map<tspath.Path, @string> FileNamesByPath⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    Ꮡp.ᏑfileNamesByPathOnce.Do(() => {
+    Ꮡp.ᏑfileNamesByPathOnce.Do([GoFunc("(*ParsedCommandLine).FileNamesByPath.func1")] () => {
         Ꮡp.Value.fileNamesByPath = new map<tspath.Path, @string>(len(Ꮡp.Value.ParsedConfig.FileNames));
         foreach (var (_, fileName) in range(Ꮡp.Value.ParsedConfig.FileNames)) {
             tspath.Path path = tspath.ToPath(fileName, Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames());
@@ -352,11 +345,11 @@ public static map<tspath.Path, @string> FileNamesByPath(this ж<ParsedCommandLin
     return p.fileNamesByPath;
 }
 
-public static slice<ж<core.ProjectReference>> ProjectReferences(this ref ParsedCommandLine p) {
+internal static slice<ж<core.ProjectReference>> ProjectReferences⁔(/*this*/ ref ParsedCommandLine p) {
     return p.ParsedConfig.ProjectReferences;
 }
 
-public static slice<ж<contentmapper.Mapper>> ContentMappers(this ж<ParsedCommandLine> Ꮡp) {
+internal static slice<ж<contentmapper.Mapper>> ContentMappers⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp == nil || p.ParsedConfig == nil) {
@@ -365,33 +358,33 @@ public static slice<ж<contentmapper.Mapper>> ContentMappers(this ж<ParsedComma
     return p.ParsedConfig.ContentMappers;
 }
 
-public static slice<@string> ContentMapperExtensions(this ж<ParsedCommandLine> Ꮡp) {
-    return core.FlatMap(Ꮡp.ContentMappers(), slice<@string> (ж<contentmapper.Mapper> m) => m.Definition.Extensions);
+internal static slice<@string> ContentMapperExtensions⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
+    return core.FlatMap(Ꮡp.ContentMappers(), [GoFunc("(*ParsedCommandLine).ContentMapperExtensions.func1")] slice<@string> (ж<contentmapper.Mapper> m) => m.Definition.Extensions);
 }
 
-public static ж<contentmapper.Mapper> GetContentMapperForFileName(this ж<ParsedCommandLine> Ꮡp, @string fileName) {
+internal static ж<contentmapper.Mapper> GetContentMapperForFileName⁔(/*this*/ ж<ParsedCommandLine> Ꮡp, @string fileName) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var ignoreCase = !p.UseCaseSensitiveFileNames();
     @string extension = tspath.GetLongestExtensionFromPath(fileName, Ꮡp.ContentMapperExtensions(), ignoreCase);
     foreach (var (_, mapper) in range(Ꮡp.ContentMappers())) {
-        if (slices.ContainsFunc(mapper.Definition.Extensions, (@string mapperExtension) => extension == mapperExtension || ignoreCase && strings.EqualFold(extension, mapperExtension))) {
+        if (slices.ContainsFunc(mapper.Definition.Extensions, [GoFunc("(*ParsedCommandLine).GetContentMapperForFileName.func1")] (@string mapperExtension) => extension == mapperExtension || ignoreCase && strings.EqualFold(extension, mapperExtension))) {
             return mapper;
         }
     }
     return default;
 }
 
-public static slice<@string> ResolvedProjectReferencePaths(this ж<ParsedCommandLine> Ꮡp) {
+internal static slice<@string> ResolvedProjectReferencePaths⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    Ꮡp.ᏑresolvedProjectReferencePathsOnce.Do(() => {
+    Ꮡp.ᏑresolvedProjectReferencePathsOnce.Do([GoFunc("(*ParsedCommandLine).ResolvedProjectReferencePaths.func1")] () => {
         Ꮡp.Value.resolvedProjectReferencePaths = core.Map<ж<core.ProjectReference>, @string>(Ꮡp.Value.ParsedConfig.ProjectReferences, core.ResolveProjectReferencePath);
     });
     return p.resolvedProjectReferencePaths;
 }
 
-public static slice<@string> ExtendedSourceFiles(this ж<ParsedCommandLine> Ꮡp) {
+internal static slice<@string> ExtendedSourceFiles⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp == nil || p.ConfigFile == nil) {
@@ -400,14 +393,14 @@ public static slice<@string> ExtendedSourceFiles(this ж<ParsedCommandLine> Ꮡp
     return p.ConfigFile.ExtendedSourceFiles;
 }
 
-public static slice<ж<ast.Diagnostic>> GetConfigFileParsingDiagnostics(this ref ParsedCommandLine p) {
+internal static slice<ж<ast.Diagnostic>> GetConfigFileParsingDiagnostics⁔(/*this*/ ref ParsedCommandLine p) {
     if (p.ConfigFile != nil) {
         return slices.Concat<slice<ж<ast.Diagnostic>>, ж<ast.Diagnostic>>(p.ConfigFile.SourceFile.Diagnostics(), p.Errors);
     }
     return p.Errors;
 }
 
-public static bool PossiblyMatchesFileName(this ж<ParsedCommandLine> Ꮡp, @string fileName) {
+internal static bool PossiblyMatchesFileName⁔(/*this*/ ж<ParsedCommandLine> Ꮡp, @string fileName) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     tspath.Path path = tspath.ToPath(fileName, p.GetCurrentDirectory(), p.UseCaseSensitiveFileNames());
@@ -439,7 +432,7 @@ public static bool PossiblyMatchesFileName(this ж<ParsedCommandLine> Ꮡp, @str
     return false;
 }
 
-public static bool PossiblyMatchesDirectoryName(this ж<ParsedCommandLine> Ꮡp, tspath.Path directoryPath) {
+internal static bool PossiblyMatchesDirectoryName⁔(/*this*/ ж<ParsedCommandLine> Ꮡp, tspath.Path directoryPath) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     foreach (var (wildcardDir, recursive) in Ꮡp.WildcardDirectories()) {
@@ -457,11 +450,11 @@ public static bool PossiblyMatchesDirectoryName(this ж<ParsedCommandLine> Ꮡp,
     return false;
 }
 
-public static @string GetMatchedFileSpec(this ref ParsedCommandLine p, @string fileName) {
+internal static @string GetMatchedFileSpec⁔(/*this*/ ref ParsedCommandLine p, @string fileName) {
     return p.ConfigFile.configFileSpecs.getMatchedFileSpec(fileName, p.comparePathsOptions);
 }
 
-public static (@string, bool) GetMatchedIncludeSpec(this ref ParsedCommandLine p, @string fileName) {
+internal static (@string, bool) GetMatchedIncludeSpec⁔(/*this*/ ref ParsedCommandLine p, @string fileName) {
     if (len(p.ConfigFile.configFileSpecs.validatedIncludeSpecs) == 0) {
         return ("", false);
     }
@@ -473,16 +466,19 @@ public static (@string, bool) GetMatchedIncludeSpec(this ref ParsedCommandLine p
     return (p.ConfigFile.configFileSpecs.getMatchedIncludeSpec(fileName, p.comparePathsOptions), false);
 }
 
-public static ж<ParsedCommandLine> ReloadFileNamesOfParsedCommandLine(this ж<ParsedCommandLine> Ꮡp, Δvfs.FS fs) {
+internal static ж<ParsedCommandLine> ReloadFileNamesOfParsedCommandLine⁔(/*this*/ ж<ParsedCommandLine> Ꮡp, Δvfs.FS fs) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     ref var parsedConfig = ref heap<ParsedOptions>(p.ParsedConfig.Value, out var ᏑparsedConfig);
+    var evalᴛ1 = p.GetCurrentDirectory();
+    var evalᴛ2 = Ꮡp.CompilerOptions();
+    var evalᴛ3 = Ꮡp.ContentMapperExtensions();
     var (fileNames, literalFileNamesLen) = getFileNamesFromConfigSpecs(
         p.ConfigFile.configFileSpecs.Value,
-        p.GetCurrentDirectory(),
-        Ꮡp.CompilerOptions(),
+        evalᴛ1,
+        evalᴛ2,
         fs,
-        Ꮡp.ContentMapperExtensions());
+        evalᴛ3);
     parsedConfig.FileNames = fileNames;
     ref var parsedCommandLine = ref heap<ParsedCommandLine>(new ParsedCommandLine(
         ParsedConfig: ᏑparsedConfig,
@@ -498,13 +494,13 @@ public static ж<ParsedCommandLine> ReloadFileNamesOfParsedCommandLine(this ж<P
     return ᏑparsedCommandLine;
 }
 
-public static locale.Locale Locale(this ж<ParsedCommandLine> Ꮡp) {
+internal static locale.Locale Locale⁔(/*this*/ ж<ParsedCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    Ꮡp.ᏑlocaleOnce.Do(() => {
+    Ꮡp.ᏑlocaleOnce.Do([GoFunc("(*ParsedCommandLine).Locale.func1")] () => {
         (Ꮡp.Value.locale, _) = locale.Parse(Ꮡp.CompilerOptions().Locale);
     });
     return p.locale;
 }
 
-} // end tsoptionsᴛParsedCommandLine
+} // end tsoptions_package

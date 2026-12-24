@@ -10,8 +10,7 @@ using locale = go.github.com.microsoft.TypeScript.tsc.@internal.locale_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using spanmap = go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
-using ꓸꓸꓸany = Span<any>;
-using static ast_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class ast_package {
 
@@ -45,38 +44,36 @@ partial struct Diagnostic {
     internal ж<RepopulateDiagnosticInfo> repopulateInfo;
 }
 
-} partial class astᴛDiagnostic {
+internal static ж<SourceFile> File⁔(/*this*/ ref Diagnostic d) { return d.@file; }
+internal static nint Pos⁔(/*this*/ ref Diagnostic d) { return d.loc.Pos(); }
+internal static nint End⁔(/*this*/ ref Diagnostic d) { return d.loc.End(); }
+internal static nint Len⁔(/*this*/ ref Diagnostic d) { return d.loc.Len(); }
+internal static core.TextRange Loc⁔(/*this*/ ref Diagnostic d) { return d.loc; }
+internal static int32 Code⁔(/*this*/ ref Diagnostic d) { return d.code; }
+internal static diagnostics.Category Category⁔(/*this*/ ref Diagnostic d) { return d.category; }
+internal static @string Source⁔(/*this*/ ref Diagnostic d) { return d.source; }
+internal static @string MessageText⁔(/*this*/ ref Diagnostic d) { return d.messageText; }
+internal static diagnostics.Key MessageKey⁔(/*this*/ ref Diagnostic d) { return d.messageKey; }
+internal static slice<@string> MessageArgs⁔(/*this*/ ref Diagnostic d) { return d.messageArgs; }
+internal static slice<ж<Diagnostic>> MessageChain⁔(/*this*/ ref Diagnostic d) { return d.messageChain; }
+internal static slice<ж<Diagnostic>> RelatedInformation⁔(/*this*/ ref Diagnostic d) { return d.relatedInformation; }
+internal static bool ReportsUnnecessary⁔(/*this*/ ref Diagnostic d) { return d.reportsUnnecessary; }
+internal static bool ReportsDeprecated⁔(/*this*/ ref Diagnostic d) { return d.reportsDeprecated; }
+internal static bool SkippedOnNoEmit⁔(/*this*/ ref Diagnostic d) { return d.skippedOnNoEmit; }
+internal static ж<RepopulateDiagnosticInfo> RepopulateInfo⁔(/*this*/ ref Diagnostic d) { return d.repopulateInfo; }
 
-public static ж<SourceFile> File(this ref Diagnostic d) { return d.@file; }
-public static nint Pos(this ref Diagnostic d) { return d.loc.Pos(); }
-public static nint End(this ref Diagnostic d) { return d.loc.End(); }
-public static nint Len(this ref Diagnostic d) { return d.loc.Len(); }
-public static core.TextRange Loc(this ref Diagnostic d) { return d.loc; }
-public static int32 Code(this ref Diagnostic d) { return d.code; }
-public static diagnostics.Category Category(this ref Diagnostic d) { return d.category; }
-public static @string Source(this ref Diagnostic d) { return d.source; }
-public static @string MessageText(this ref Diagnostic d) { return d.messageText; }
-public static diagnostics.Key MessageKey(this ref Diagnostic d) { return d.messageKey; }
-public static slice<@string> MessageArgs(this ref Diagnostic d) { return d.messageArgs; }
-public static slice<ж<Diagnostic>> MessageChain(this ref Diagnostic d) { return d.messageChain; }
-public static slice<ж<Diagnostic>> RelatedInformation(this ref Diagnostic d) { return d.relatedInformation; }
-public static bool ReportsUnnecessary(this ref Diagnostic d) { return d.reportsUnnecessary; }
-public static bool ReportsDeprecated(this ref Diagnostic d) { return d.reportsDeprecated; }
-public static bool SkippedOnNoEmit(this ref Diagnostic d) { return d.skippedOnNoEmit; }
-public static ж<RepopulateDiagnosticInfo> RepopulateInfo(this ref Diagnostic d) { return d.repopulateInfo; }
-
-public static void SetFile(this ref Diagnostic d, ж<SourceFile> Ꮡfile) {
+internal static void SetFile⁔(/*this*/ ref Diagnostic d, ж<SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
     d.@file = Ꮡfile;
 }
 
-public static void SetLocation(this ref Diagnostic d, core.TextRange loc) { d.loc = loc; }
-public static void SetCategory(this ref Diagnostic d, diagnostics.Category category) { d.category = category; }
-public static void SetSkippedOnNoEmit(this ref Diagnostic d) { d.skippedOnNoEmit = true; }
-public static void SetRepopulateInfo(this ref Diagnostic d, ж<RepopulateDiagnosticInfo> info) { d.repopulateInfo = info; }
+internal static void SetLocation⁔(/*this*/ ref Diagnostic d, core.TextRange loc) { d.loc = loc; }
+internal static void SetCategory⁔(/*this*/ ref Diagnostic d, diagnostics.Category category) { d.category = category; }
+internal static void SetSkippedOnNoEmit⁔(/*this*/ ref Diagnostic d) { d.skippedOnNoEmit = true; }
+internal static void SetRepopulateInfo⁔(/*this*/ ref Diagnostic d, ж<RepopulateDiagnosticInfo> info) { d.repopulateInfo = info; }
 
-public static ж<Diagnostic> SetExternalData(this ж<Diagnostic> Ꮡd, @string source, @string messageText) {
+internal static ж<Diagnostic> SetExternalData⁔(/*this*/ ж<Diagnostic> Ꮡd, @string source, @string messageText) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     d.source = source;
@@ -84,14 +81,14 @@ public static ж<Diagnostic> SetExternalData(this ж<Diagnostic> Ꮡd, @string s
     return Ꮡd;
 }
 
-public static ж<Diagnostic> SetMessageChain(this ж<Diagnostic> Ꮡd, slice<ж<Diagnostic>> messageChain) {
+internal static ж<Diagnostic> SetMessageChain⁔(/*this*/ ж<Diagnostic> Ꮡd, slice<ж<Diagnostic>> messageChain) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     d.messageChain = messageChain;
     return Ꮡd;
 }
 
-public static ж<Diagnostic> AddMessageChain(this ж<Diagnostic> Ꮡd, ж<Diagnostic> ᏑmessageChain) {
+internal static ж<Diagnostic> AddMessageChain⁔(/*this*/ ж<Diagnostic> Ꮡd, ж<Diagnostic> ᏑmessageChain) {
     ref var d = ref Ꮡd.DerefOrNull();
     ref var messageChain = ref ᏑmessageChain.DerefOrNull();
 
@@ -101,14 +98,14 @@ public static ж<Diagnostic> AddMessageChain(this ж<Diagnostic> Ꮡd, ж<Diagno
     return Ꮡd;
 }
 
-public static ж<Diagnostic> SetRelatedInfo(this ж<Diagnostic> Ꮡd, slice<ж<Diagnostic>> relatedInformation) {
+internal static ж<Diagnostic> SetRelatedInfo⁔(/*this*/ ж<Diagnostic> Ꮡd, slice<ж<Diagnostic>> relatedInformation) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     d.relatedInformation = relatedInformation;
     return Ꮡd;
 }
 
-public static ж<Diagnostic> AddRelatedInfo(this ж<Diagnostic> Ꮡd, ж<Diagnostic> ᏑrelatedInformation) {
+internal static ж<Diagnostic> AddRelatedInfo⁔(/*this*/ ж<Diagnostic> Ꮡd, ж<Diagnostic> ᏑrelatedInformation) {
     ref var d = ref Ꮡd.DerefOrNull();
     ref var relatedInformation = ref ᏑrelatedInformation.DerefOrNull();
 
@@ -118,26 +115,28 @@ public static ж<Diagnostic> AddRelatedInfo(this ж<Diagnostic> Ꮡd, ж<Diagnos
     return Ꮡd;
 }
 
-public static ж<Diagnostic> Clone(this ref Diagnostic d) {
+internal static ж<Diagnostic> Clone⁔(/*this*/ ref Diagnostic d) {
     ref var result = ref heap<Diagnostic>(d, out var Ꮡresult);
     return Ꮡresult;
 }
 
-public static @string Localize(this ref Diagnostic d, locale.Locale localeΔ1) {
+internal static @string Localize⁔(/*this*/ ref Diagnostic d, locale.Locale localeΔ1) {
     if (d.message == nil && d.messageText != ""u8) {
         return d.messageText;
     }
-    return diagnostics.Localize(localeΔ1, d.message, d.messageKey, d.displayMessageArgs().ꓸꓸꓸ);
+    var evalᴛ1 = d.displayMessageArgs();
+    return diagnostics.Localize(localeΔ1, d.message, d.messageKey, evalᴛ1.ꓸꓸꓸ);
 }
 
-public static @string String(this ref Diagnostic d) {
+internal static @string String⁔(/*this*/ ref Diagnostic d) {
     if (d.message == nil && d.messageText != ""u8) {
         return d.messageText;
     }
-    return diagnostics.Localize(locale.Default, d.message, d.messageKey, d.displayMessageArgs().ꓸꓸꓸ);
+    var evalᴛ1 = d.displayMessageArgs();
+    return diagnostics.Localize(locale.Default, d.message, d.messageKey, evalᴛ1.ꓸꓸꓸ);
 }
 
-internal static slice<@string> displayMessageArgs(this ref Diagnostic d) {
+internal static slice<@string> displayMessageArgs⁔(/*this*/ ref Diagnostic d) {
     if (d.@file == nil || d.source != ""u8) {
         return d.messageArgs;
     }
@@ -167,8 +166,6 @@ internal static slice<@string> displayMessageArgs(this ref Diagnostic d) {
     }
     return d.messageArgs;
 }
-
-} partial class ast_package {
 
 public static ж<Diagnostic> NewDiagnosticFromSerialized(ж<SourceFile> @file, core.TextRange loc, int32 code, diagnostics.Category category, diagnostics.Key messageKey, slice<@string> messageArgs, slice<ж<Diagnostic>> messageChain, slice<ж<Diagnostic>> relatedInformation, bool reportsUnnecessary, bool reportsDeprecated, bool skippedOnNoEmit) {
     return Ꮡ(new Diagnostic(
@@ -218,7 +215,7 @@ public static ж<Diagnostic> NewDiagnostic(ж<SourceFile> @file, core.TextRange 
 }
 
 public static ж<Diagnostic> NewDiagnosticChain(ж<Diagnostic> Ꮡchain, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
     ref var chain = ref Ꮡchain.DerefOrNull();
 
     if (Ꮡchain != nil) {
@@ -228,7 +225,7 @@ public static ж<Diagnostic> NewDiagnosticChain(ж<Diagnostic> Ꮡchain, ж<diag
 }
 
 public static ж<Diagnostic> NewCompilerDiagnostic(ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp;
 
     return NewDiagnostic(nil, core.UndefinedTextRange(), message, args.ꓸꓸꓸ);
 }
@@ -255,61 +252,51 @@ partial struct DiagnosticsCollection {
     internal map<diagnosticLocationKey, slice<ж<Diagnostic>>> diagnosticCollisions;
 }
 
-} partial class astᴛDiagnosticsCollection {
+internal static ж<Diagnostic> Add⁔(/*this*/ ж<DiagnosticsCollection> Ꮡc, ж<Diagnostic> Ꮡdiagnostic) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var diagnostic = ref Ꮡdiagnostic.DerefOrNull();
 
-public static ж<Diagnostic> Add(this ж<DiagnosticsCollection> Ꮡc, ж<Diagnostic> Ꮡdiagnostic) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var diagnostic = ref Ꮡdiagnostic.DerefOrNull();
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        c.mu.Lock();
-        ᒐd1 = true;
-
-        var key = getDiagnosticLocationKey(Ꮡdiagnostic);
-        var existing = c.diagnosticIndex[key]; if (existing != nil) {
-            if (EqualDiagnostics(existing, Ꮡdiagnostic)) {
-                return existing;
-            }
-            foreach (var (_, collision) in range(c.diagnosticCollisions[key])) {
-                if (EqualDiagnostics(collision, Ꮡdiagnostic)) {
-                    return collision;
-                }
+    var key = getDiagnosticLocationKey(Ꮡdiagnostic);
+    var existing = c.diagnosticIndex[key]; if (existing != nil) {
+        if (EqualDiagnostics(existing, Ꮡdiagnostic)) {
+            return existing;
+        }
+        foreach (var (_, collision) in range(c.diagnosticCollisions[key])) {
+            if (EqualDiagnostics(collision, Ꮡdiagnostic)) {
+                return collision;
             }
         }
-        if (c.diagnosticIndex == nil) {
-            c.diagnosticIndex = new map<diagnosticLocationKey, ж<Diagnostic>>();
-        }
-        if (c.diagnosticIndex[key] == nil) {
-            c.diagnosticIndex[key] = Ꮡdiagnostic;
-        } else {
-            if (c.diagnosticCollisions == nil) {
-                c.diagnosticCollisions = new map<diagnosticLocationKey, slice<ж<Diagnostic>>>();
-            }
-            c.diagnosticCollisions[key] = append(c.diagnosticCollisions[key], Ꮡdiagnostic);
-        }
-
-        c.count++;
-
-        if (diagnostic.File() != nil) {
-            tspath.Path path = diagnostic.File().Path();
-            if (c.fileDiagnostics == nil) {
-                c.fileDiagnostics = new map<tspath.Path, slice<ж<Diagnostic>>>();
-            }
-            c.fileDiagnostics[path] = append(c.fileDiagnostics[path], Ꮡdiagnostic);
-            c.fileDiagnosticsSorted.Delete(path);
-        } else {
-            c.nonFileDiagnostics = append(c.nonFileDiagnostics, Ꮡdiagnostic);
-            c.nonFileDiagnosticsSorted = false;
-        }
-        return Ꮡdiagnostic;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    if (c.diagnosticIndex == nil) {
+        c.diagnosticIndex = new map<diagnosticLocationKey, ж<Diagnostic>>();
+    }
+    if (c.diagnosticIndex[key] == nil) {
+        c.diagnosticIndex[key] = Ꮡdiagnostic;
+    } else {
+        if (c.diagnosticCollisions == nil) {
+            c.diagnosticCollisions = new map<diagnosticLocationKey, slice<ж<Diagnostic>>>();
+        }
+        c.diagnosticCollisions[key] = append(c.diagnosticCollisions[key], Ꮡdiagnostic);
+    }
 
-} partial class ast_package {
+    c.count++;
+
+    if (diagnostic.File() != nil) {
+        tspath.Path path = diagnostic.File().Path();
+        if (c.fileDiagnostics == nil) {
+            c.fileDiagnostics = new map<tspath.Path, slice<ж<Diagnostic>>>();
+        }
+        c.fileDiagnostics[path] = append(c.fileDiagnostics[path], Ꮡdiagnostic);
+        c.fileDiagnosticsSorted.Delete(path);
+    } else {
+        c.nonFileDiagnostics = append(c.nonFileDiagnostics, Ꮡdiagnostic);
+        c.nonFileDiagnosticsSorted = false;
+    }
+    return Ꮡdiagnostic;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
 partial struct diagnosticLocationKey {
     internal tspath.Path path;
@@ -331,49 +318,35 @@ internal static diagnosticLocationKey getDiagnosticLocationKey(ж<Diagnostic> �
     );
 }
 
-} partial class astᴛDiagnosticsCollection {
+internal static ж<Diagnostic> Lookup⁔(/*this*/ ж<DiagnosticsCollection> Ꮡc, ж<Diagnostic> Ꮡdiagnostic) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var diagnostic = ref Ꮡdiagnostic.DerefOrNull();
 
-public static ж<Diagnostic> Lookup(this ж<DiagnosticsCollection> Ꮡc, ж<Diagnostic> Ꮡdiagnostic) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var diagnostic = ref Ꮡdiagnostic.DerefOrNull();
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        c.mu.Lock();
-        ᒐd1 = true;
-
-        slice<ж<Diagnostic>> diagnostics = default;
-        if (diagnostic.File() != nil) {
-            diagnostics = Ꮡc.getDiagnosticsForFileLocked(diagnostic.File());
-        } else {
-            diagnostics = c.getGlobalDiagnosticsLocked();
-        }
-        var (i, ok) = slices.BinarySearchFunc<slice<ж<Diagnostic>>, ж<Diagnostic>, ж<Diagnostic>>(diagnostics, Ꮡdiagnostic, CompareDiagnostics); if (ok) {
-            return diagnostics[i];
-        }
-        return default;
+    slice<ж<Diagnostic>> diagnostics = default;
+    if (diagnostic.File() != nil) {
+        diagnostics = Ꮡc.getDiagnosticsForFileLocked(diagnostic.File());
+    } else {
+        diagnostics = c.getGlobalDiagnosticsLocked();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
-
-public static slice<ж<Diagnostic>> GetGlobalDiagnostics(this ж<DiagnosticsCollection> Ꮡc) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-
-        c.mu.Lock();
-        ᒐd1 = true;
-
-        return c.getGlobalDiagnosticsLocked();
+    var (i, ok) = slices.BinarySearchFunc<slice<ж<Diagnostic>>, ж<Diagnostic>, ж<Diagnostic>>(diagnostics, Ꮡdiagnostic, CompareDiagnostics); if (ok) {
+        return diagnostics[i];
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static slice<ж<Diagnostic>> getGlobalDiagnosticsLocked(this ref DiagnosticsCollection c) {
+internal static slice<ж<Diagnostic>> GetGlobalDiagnostics⁔(/*this*/ ж<DiagnosticsCollection> Ꮡc) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
+
+    return c.getGlobalDiagnosticsLocked();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
+
+internal static slice<ж<Diagnostic>> getGlobalDiagnosticsLocked⁔(/*this*/ ref DiagnosticsCollection c) {
     if (!c.nonFileDiagnosticsSorted) {
         slices.SortStableFunc<slice<ж<Diagnostic>>, ж<Diagnostic>>(c.nonFileDiagnostics, CompareDiagnostics);
         c.nonFileDiagnosticsSorted = true;
@@ -381,22 +354,16 @@ internal static slice<ж<Diagnostic>> getGlobalDiagnosticsLocked(this ref Diagno
     return slices.Clone<slice<ж<Diagnostic>>, ж<Diagnostic>>(c.nonFileDiagnostics);
 }
 
-public static slice<ж<Diagnostic>> GetDiagnosticsForFile(this ж<DiagnosticsCollection> Ꮡc, ж<SourceFile> @file) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static slice<ж<Diagnostic>> GetDiagnosticsForFile⁔(/*this*/ ж<DiagnosticsCollection> Ꮡc, ж<SourceFile> @file) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        c.mu.Lock();
-        ᒐd1 = true;
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        return Ꮡc.getDiagnosticsForFileLocked(@file);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    return Ꮡc.getDiagnosticsForFileLocked(@file);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static slice<ж<Diagnostic>> getDiagnosticsForFileLocked(this ж<DiagnosticsCollection> Ꮡc, ж<SourceFile> Ꮡfile) {
+internal static slice<ж<Diagnostic>> getDiagnosticsForFileLocked⁔(/*this*/ ж<DiagnosticsCollection> Ꮡc, ж<SourceFile> Ꮡfile) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var @file = ref Ꮡfile.DerefOrNull();
 
@@ -408,28 +375,20 @@ internal static slice<ж<Diagnostic>> getDiagnosticsForFileLocked(this ж<Diagno
     return slices.Clone<slice<ж<Diagnostic>>, ж<Diagnostic>>(c.fileDiagnostics[path]);
 }
 
-public static slice<ж<Diagnostic>> GetDiagnostics(this ж<DiagnosticsCollection> Ꮡc) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static slice<ж<Diagnostic>> GetDiagnostics⁔(/*this*/ ж<DiagnosticsCollection> Ꮡc) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        c.mu.Lock();
-        ᒐd1 = true;
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        var diagnostics = new slice<ж<Diagnostic>>(0, c.count);
-        diagnostics = appendꓸꓸꓸ(diagnostics, c.nonFileDiagnostics);
-        foreach (var (_, diags) in c.fileDiagnostics) {
-            diagnostics = appendꓸꓸꓸ(diagnostics, diags);
-        }
-        slices.SortFunc<slice<ж<Diagnostic>>, ж<Diagnostic>>(diagnostics, CompareDiagnostics);
-        return diagnostics;
+    var diagnostics = new slice<ж<Diagnostic>>(0, c.count);
+    diagnostics = appendꓸꓸꓸ(diagnostics, c.nonFileDiagnostics);
+    foreach (var (_, diags) in c.fileDiagnostics) {
+        diagnostics = appendꓸꓸꓸ(diagnostics, diags);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
-
-} partial class ast_package {
+    slices.SortFunc<slice<ж<Diagnostic>>, ж<Diagnostic>>(diagnostics, CompareDiagnostics);
+    return diagnostics;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
 internal static @string getDiagnosticPath(ж<Diagnostic> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();

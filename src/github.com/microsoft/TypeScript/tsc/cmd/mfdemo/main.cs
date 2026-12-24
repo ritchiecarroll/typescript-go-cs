@@ -21,8 +21,6 @@ using github.com.microsoft.TypeScript.tsc.@internal;
 using github.com.microsoft.TypeScript.tsc.@internal.vfs;
 using io;
 using path;
-using time = time_package;
-using static main_package;
 
 partial class main_package {
 
@@ -30,12 +28,8 @@ partial struct sys {
     internal vfs.FS fs;
 }
 
-} partial class mainᴛsys {
-
 internal static vfs.FS FS(this ref sys s) { return s.fs; }
 internal static @string GetCurrentDirectory(this ref sys s) { return "/proj"; }
-
-} partial class main_package {
 
 partial struct output {
     internal @string name, text;
@@ -52,12 +46,10 @@ internal static void printDiag(ж<ast.Diagnostic> Ꮡd) {
 }
 
 internal static void main() {
-    var namesᴷ = new stackAppend<@string>(moves: true);
-
     foreach (var (_, dir) in range(os.Args[1..])) {
         var files = new map<@string, @string>{};
         var filesʗ1 = files;
-        var err = filepath.WalkDir(dir, error (@string p, fs.DirEntry e, error errΔ1) => {
+        var err = filepath.WalkDir(dir, [GoFunc("main.func1")] error (@string p, fs.DirEntry e, error errΔ1) => {
             if (errΔ1 != nil || e.IsDir()) {
                 return errΔ1;
             }
@@ -82,17 +74,17 @@ internal static void main() {
         if (config == nil) {
             continue;
         }
-        var host = compiler.NewCompilerHost("/proj", s.fs, bundled.LibPath(), default, default, default);
+        var evalᴛ1 = bundled.LibPath();
+        var host = compiler.NewCompilerHost("/proj", s.fs, evalᴛ1, default, default, default);
         var program = compiler.NewProgram(new compiler.ProgramOptions(Config: config, Host: host));
         var ctx = context.Background();
         var names = slice<@string>([]);
         foreach (var (_, f) in range(program.SourceFiles())) {
             if (!bundled.IsBundled(f.FileName())) {
-                names = append(namesᴷ, names, f.FileName());
+                names = append(names, f.FileName());
             }
         }
         fmt.Printf("files %d (%d bundled)\n"u8, len(program.SourceFiles()), len(program.SourceFiles()) - len(names));
-        names = move2heap(namesᴷ, names);
         foreach (var (_, n) in range(names)) {
             fmt.Printf("source %s\n"u8, n);
         }
@@ -105,14 +97,14 @@ internal static void main() {
         ref var outs = ref heap<slice<output>>(out var Ꮡouts);
         ref var mu = ref heap(new Δsync.Mutex(), out var Ꮡmu);
         var res = program.Emit(ctx, new compiler.EmitOptions(
-            WriteFile: (@string fileName, @string text, ж<compiler.WriteFileData> _Δp2) => {
+            WriteFile: [GoFunc("main.func2")] (@string fileName, @string text, ж<compiler.WriteFileData> _Δp2) => {
                 Ꮡmu.Lock();
                 Ꮡouts.ValueSlot = append(Ꮡouts.ValueSlot, new output(fileName, text));
                 Ꮡmu.Unlock();
                 return default;
             }
         ));
-        sort.Slice(outs, (nint i, nint j) => Ꮡouts.ValueSlot[i].name < Ꮡouts.ValueSlot[j].name);
+        sort.Slice(outs, [GoFunc("main.func3")] (nint i, nint j) => Ꮡouts.ValueSlot[i].name < Ꮡouts.ValueSlot[j].name);
         fmt.Printf("skipped %v, emit diagnostics %d, outputs %d\n"u8, res.EmitSkipped, len(res.Diagnostics), len(outs));
         foreach (var (_, d) in range(res.Diagnostics)) {
             printDiag(d);

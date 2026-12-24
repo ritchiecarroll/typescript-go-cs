@@ -2,7 +2,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using sync = sync_package;
 using time = time_package;
-using static ipc_package;
 
 partial class ipc_package {
 
@@ -39,79 +38,57 @@ internal static ж<timingCollector> newTimingCollector() {
     return Ꮡ(new timingCollector());
 }
 
-} partial class ipcᴛtimingCollector {
+internal static void record⁔(/*this*/ ж<timingCollector> Ꮡc, @string method, time.Duration d) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-internal static void record(this ж<timingCollector> Ꮡc, @string method, time.Duration d) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+    var processingMs = durationToMillis(d);
 
-        var processingMs = durationToMillis(d);
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        c.mu.Lock();
-        ᒐd1 = true;
+    c.totals.RequestCount++;
+    c.totals.TotalProcessingTimeMs += processingMs;
 
-        c.totals.RequestCount++;
-        c.totals.TotalProcessingTimeMs += processingMs;
-
-        var entry = new serverRequestTiming(
-            Method: method,
-            ProcessingTimeMs: processingMs,
-            Timestamp: time.Now().UnixMilli()
-        );
-        if (len(c.ring) < serverRecentRequestCapacity) {
-            c.ring = append(c.ring, entry);
-        } else {
-            c.ring[c.head] = entry;
-            c.head = (c.head + 1) % (nint)serverRecentRequestCapacity;
-        }
+    var entry = new serverRequestTiming(
+        Method: method,
+        ProcessingTimeMs: processingMs,
+        Timestamp: time.Now().UnixMilli()
+    );
+    if (len(c.ring) < serverRecentRequestCapacity) {
+        c.ring = append(c.ring, entry);
+    } else {
+        c.ring[c.head] = entry;
+        c.head = (c.head + 1) % (nint)serverRecentRequestCapacity;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static serverTimingInfo snapshot(this ж<timingCollector> Ꮡc) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static serverTimingInfo snapshot⁔(/*this*/ ж<timingCollector> Ꮡc) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        c.mu.Lock();
-        ᒐd1 = true;
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        var recent = new slice<serverRequestTiming>(0, len(c.ring));
-        foreach (var i in range(len(c.ring))) {
-            recent = append(recent, c.ring[(c.head + i) % len(c.ring)]);
-        }
-        return new serverTimingInfo(
-            Enabled: true,
-            Totals: c.totals,
-            RecentRequests: recent
-        );
+    var recent = new slice<serverRequestTiming>(0, len(c.ring));
+    foreach (var i in range(len(c.ring))) {
+        recent = append(recent, c.ring[(c.head + i) % len(c.ring)]);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    return new serverTimingInfo(
+        Enabled: true,
+        Totals: c.totals,
+        RecentRequests: recent
+    );
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static void reset(this ж<timingCollector> Ꮡc) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static void reset⁔(/*this*/ ж<timingCollector> Ꮡc) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        c.mu.Lock();
-        ᒐd1 = true;
+    c.mu.Lock();
+    /* defer c.mu.Unlock() */ ᒐd1 = true;
 
-        c.totals = new serverTimingTotals();
-        c.ring = default;
-        c.head = 0;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
-
-} partial class ipc_package {
+    c.totals = new serverTimingTotals();
+    c.ring = default;
+    c.head = 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡc.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
 internal static serverTimingInfo serverTimingSnapshot(ж<timingCollector> c) {
     if (c == nil) {

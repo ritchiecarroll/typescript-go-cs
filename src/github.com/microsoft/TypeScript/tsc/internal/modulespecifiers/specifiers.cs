@@ -20,7 +20,7 @@ using tsoptions = go.github.com.microsoft.TypeScript.tsc.@internal.tsoptions_pac
 
 partial class modulespecifiers_package {
 
-public static ModuleSpecifiersResult GetModuleSpecifiers(ж<ast.Symbol> moduleSymbol, CheckerShape checker, ж<core.CompilerOptions> compilerOptions, SourceFileForSpecifierGeneration importingSourceFile, ModuleSpecifierGenerationHost host, UserPreferences userPreferences, ModuleSpecifierOptions options, bool forAutoImports) {
+public static partial ModuleSpecifiersResult GetModuleSpecifiers(ж<ast.Symbol> moduleSymbol, CheckerShape checker, ж<core.CompilerOptions> compilerOptions, SourceFileForSpecifierGeneration importingSourceFile, ModuleSpecifierGenerationHost host, UserPreferences userPreferences, ModuleSpecifierOptions options, bool forAutoImports) {
     return GetModuleSpecifiersWithInfo(
         moduleSymbol,
         checker,
@@ -32,7 +32,7 @@ public static ModuleSpecifiersResult GetModuleSpecifiers(ж<ast.Symbol> moduleSy
         forAutoImports);
 }
 
-public static ModuleSpecifiersResult GetModuleSpecifiersWithInfo(ж<ast.Symbol> moduleSymbol, CheckerShape checker, ж<core.CompilerOptions> compilerOptions, SourceFileForSpecifierGeneration importingSourceFile, ModuleSpecifierGenerationHost host, UserPreferences userPreferences, ModuleSpecifierOptions options, bool forAutoImports) {
+public static partial ModuleSpecifiersResult GetModuleSpecifiersWithInfo(ж<ast.Symbol> moduleSymbol, CheckerShape checker, ж<core.CompilerOptions> compilerOptions, SourceFileForSpecifierGeneration importingSourceFile, ModuleSpecifierGenerationHost host, UserPreferences userPreferences, ModuleSpecifierOptions options, bool forAutoImports) {
     var ambient = tryGetModuleNameFromAmbientModule(moduleSymbol, checker);
     if (len(ambient.name) > 0) {
         if (forAutoImports && IsExcludedByRegex(ambient.name, userPreferences.AutoImportSpecifierExcludeRegexes)) {
@@ -59,9 +59,9 @@ public static ModuleSpecifiersResult GetModuleSpecifiersWithInfo(ж<ast.Symbol> 
     return new ModuleSpecifiersResult(Specifiers: specifiers, Kind: kind);
 }
 
-public static (slice<@string>, ResultKind) GetModuleSpecifiersForFileWithInfo(SourceFileForSpecifierGeneration importingSourceFile, @string moduleFileName, ж<core.CompilerOptions> compilerOptions, ModuleSpecifierGenerationHost host, UserPreferences userPreferences, ModuleSpecifierOptions options, bool forAutoImports) {
+public static partial (slice<@string>, ResultKind) GetModuleSpecifiersForFileWithInfo(SourceFileForSpecifierGeneration importingSourceFile, @string moduleFileName, ж<core.CompilerOptions> compilerOptions, ModuleSpecifierGenerationHost host, UserPreferences userPreferences, ModuleSpecifierOptions options, bool forAutoImports) {
     var modulePaths = getAllModulePathsWorker(
-        getInfo(host.GetSourceOfProjectReferenceIfOutputIncluded(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile)), host),
+        getInfo(host.GetSourceOfProjectReferenceIfOutputIncluded(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile)), host),
         moduleFileName,
         host,
         ref (compilerOptions).DerefOrNull(),
@@ -129,7 +129,7 @@ partial struct Info {
     public @string SourceDirectory;
 }
 
-internal static Info getInfo(@string importingSourceFileName, ModuleSpecifierGenerationHost host) {
+internal static partial Info getInfo(@string importingSourceFileName, ModuleSpecifierGenerationHost host) {
     @string sourceDirectory = tspath.GetDirectoryPath(importingSourceFileName);
     return new Info(
         ImportingSourceFileName: importingSourceFileName,
@@ -144,8 +144,6 @@ internal static slice<ModulePath> getAllModulePaths(Info info, @string importedF
 }
 
 internal static slice<ModulePath> getAllModulePathsWorker(Info info, @string importedFileName, ModuleSpecifierGenerationHost host, ref core.CompilerOptions compilerOptions, ModuleSpecifierOptions options) {
-    var pathsInDirectoryᴷ = new stackAppend<ModulePath>();
-
     var allFileNames = new map<@string, ModulePath>();
     var paths = GetEachFileNameOfModule(info.ImportingSourceFileName, importedFileName, host, true);
     foreach (var (_, p) in range(paths)) {
@@ -153,7 +151,7 @@ internal static slice<ModulePath> getAllModulePathsWorker(Info info, @string imp
     }
 
     var useCaseSensitiveFileNames = info.UseCaseSensitiveFileNames;
-    var comparePaths = (ModulePath a, ModulePath b) => comparePathsByRedirect(a, b, useCaseSensitiveFileNames);
+    var comparePaths = [GoFunc("getAllModulePathsWorker.func1")] (ModulePath a, ModulePath b) => comparePathsByRedirect(a, b, useCaseSensitiveFileNames);
 
     var sortedPaths = new slice<ModulePath>(0, len(paths));
     for (@string directory = info.SourceDirectory; len(allFileNames) != 0; ) {
@@ -161,7 +159,7 @@ internal static slice<ModulePath> getAllModulePathsWorker(Info info, @string imp
         slice<ModulePath> pathsInDirectory = default;
         foreach (var (fileName, p) in allFileNames) {
             if (strings.HasPrefix(fileName, directoryStart)) {
-                pathsInDirectory = append(pathsInDirectoryᴷ, pathsInDirectory, p);
+                pathsInDirectory = append(pathsInDirectory, p);
                 delete(allFileNames, fileName);
             }
         }
@@ -192,8 +190,6 @@ public static bool ContainsNodeModules(@string s) {
 }
 
 public static slice<ModulePath> GetEachFileNameOfModule(@string importingFileName, @string importedFileName, ModuleSpecifierGenerationHost host, bool preferSymlinks) {
-    var importedFileNamesᴷ = new stackAppend<@string>();
-
     @string cwd = host.GetCurrentDirectory();
     tspath.Path importedPath = tspath.ToPath(importedFileName, cwd, host.UseCaseSensitiveFileNames());
     @string referenceRedirect = default;
@@ -205,20 +201,21 @@ public static slice<ModulePath> GetEachFileNameOfModule(@string importingFileNam
     var redirects = host.GetRedirectTargets(importedPath);
     var importedFileNames = new slice<@string>(0, 2 + len(redirects));
     if (len(referenceRedirect) > 0) {
-        importedFileNames = append(importedFileNamesᴷ, importedFileNames, referenceRedirect);
+        importedFileNames = append(importedFileNames, referenceRedirect);
     }
     importedFileNames = append(importedFileNames, importedFileName);
     importedFileNames = appendꓸꓸꓸ(importedFileNames, redirects);
-    var targets = core.Map(importedFileNames, @string (@string f) => tspath.GetNormalizedAbsolutePath(f, cwd));
+    var targets = core.Map(importedFileNames, [GoFunc("GetEachFileNameOfModule.func1")] @string (@string f) => tspath.GetNormalizedAbsolutePath(f, cwd));
     var shouldFilterIgnoredPaths = !core.Every<@string>(targets, containsIgnoredPath);
 
     ref var results = ref heap<slice<ModulePath>>(new slice<ModulePath>(0, 2), out var Ꮡresults);
     if (!preferSymlinks) {
         foreach (var (_, p) in range(targets)) {
             if (!(shouldFilterIgnoredPaths && containsIgnoredPath(p))) {
+                var evalᴛ1 = ContainsNodeModules(p);
                 results = append(results, new ModulePath(
                     FileName: p,
-                    IsInNodeModules: ContainsNodeModules(p),
+                    IsInNodeModules: evalᴛ1,
                     IsRedirect: referenceRedirect == p
                 ));
             }
@@ -233,7 +230,7 @@ public static slice<ModulePath> GetEachFileNameOfModule(@string importingFileNam
         tspath.ForEachAncestorDirectoryStoppingAtGlobalCache(
             host.GetGlobalTypingsCacheLocation(),
             tspath.GetDirectoryPath(fullImportedFileName),
-            (bool, bool) (@string realPathDirectory) => {
+            [GoFunc("GetEachFileNameOfModule.func2")] (bool, bool) (@string realPathDirectory) => {
                 var (symlinkSet, ok) = symlinkCacheʗ1.DirectoriesByRealpath().Load(tspath.ToPath(realPathDirectory, cwd, host.UseCaseSensitiveFileNames()).EnsureTrailingDirectorySeparator());
                 if (!ok) {
                     return (false, false);
@@ -255,11 +252,12 @@ public static slice<ModulePath> GetEachFileNameOfModule(@string importingFileNam
                             UseCaseSensitiveFileNames: host.UseCaseSensitiveFileNames(),
                             CurrentDirectory: cwd
                         ));
-                    symlinkSet.Range((@string symlinkDirectory) => {
+                    symlinkSet.Range([GoFunc("GetEachFileNameOfModule.func2.1")] (@string symlinkDirectory) => {
                         @string option = tspath.ResolvePath(symlinkDirectory, relative);
+                        var evalᴛ2 = ContainsNodeModules(option);
                         Ꮡresults.ValueSlot = append(Ꮡresults.ValueSlot, new ModulePath(
                             FileName: option,
-                            IsInNodeModules: ContainsNodeModules(option),
+                            IsInNodeModules: evalᴛ2,
                             IsRedirect: target == referenceRedirect
                         ));
                         shouldFilterIgnoredPaths = true;
@@ -274,9 +272,10 @@ public static slice<ModulePath> GetEachFileNameOfModule(@string importingFileNam
     if (preferSymlinks) {
         foreach (var (_, p) in range(targets)) {
             if (!(shouldFilterIgnoredPaths && containsIgnoredPath(p))) {
+                var evalᴛ3 = ContainsNodeModules(p);
                 results = append(results, new ModulePath(
                     FileName: p,
-                    IsInNodeModules: ContainsNodeModules(p),
+                    IsInNodeModules: evalᴛ3,
                     IsRedirect: referenceRedirect == p
                 ));
             }
@@ -287,9 +286,6 @@ public static slice<ModulePath> GetEachFileNameOfModule(@string importingFileNam
 }
 
 internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<ModulePath> modulePaths, ж<core.CompilerOptions> compilerOptions, SourceFileForSpecifierGeneration importingSourceFile, ModuleSpecifierGenerationHost host, UserPreferences userPreferences, ModuleSpecifierOptions options, bool forAutoImport) {
-    var redirectPathsSpecifiersᴷ = new stackAppend<@string>(moves: true);
-    var pathsSpecifiersᴷ = new stackAppend<@string>(moves: true);
-
     var info = getInfo(importingSourceFile.FileName(), host);
     var preferences = getModuleSpecifierPreferences(userPreferences, host, compilerOptions, importingSourceFile, "");
 
@@ -298,7 +294,7 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
         tspath.Path targetPath = tspath.ToPath(modulePath.FileName, host.GetCurrentDirectory(), info.UseCaseSensitiveFileNames);
         ж<astꓸStringLiteralLike> existingImport = default;
         foreach (var (_, importSpecifier) in range(importingSourceFile.Imports())) {
-            var resolvedModule = host.GetResolvedModuleFromModuleSpecifier(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile), importSpecifier);
+            var resolvedModule = host.GetResolvedModuleFromModuleSpecifier(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile), importSpecifier);
             if (resolvedModule.IsResolved() && tspath.ToPath(resolvedModule.ResolvedFileName, host.GetCurrentDirectory(), info.UseCaseSensitiveFileNames) == targetPath) {
                 existingImport = importSpecifier;
                 break;
@@ -308,10 +304,10 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
             if (preferences.relativePreference == RelativePreferenceNonRelative && tspath.PathIsRelative(existingImport.Text())) {
                 continue;
             }
-            var existingMode = host.GetModeForUsageLocation(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile), existingImport);
+            var existingMode = host.GetModeForUsageLocation(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile), existingImport);
             var targetMode = options.OverrideImportMode;
             if (targetMode == core.ResolutionModeNone) {
-                targetMode = host.GetDefaultResolutionModeForFile(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile));
+                targetMode = host.GetDefaultResolutionModeForFile(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile));
             }
             if (existingMode != targetMode && existingMode != core.ResolutionModeNone && targetMode != core.ResolutionModeNone) {
                 continue;
@@ -325,7 +321,7 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
         return (slice<@string>([existingSpecifier]), ResultKindNone);
     }
 
-    var importedFileIsInNodeModules = core.Some(modulePaths, (ModulePath p) => p.IsInNodeModules);
+    var importedFileIsInNodeModules = core.Some(modulePaths, [GoFunc("computeModuleSpecifiers.func1")] (ModulePath p) => p.IsInNodeModules);
 
     slice<@string> pathsSpecifiers = default;
     slice<@string> redirectPathsSpecifiers = default;
@@ -346,7 +342,7 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
 
         var importMode = options.OverrideImportMode;
         if (importMode == core.ResolutionModeNone) {
-            importMode = host.GetDefaultResolutionModeForFile(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile));
+            importMode = host.GetDefaultResolutionModeForFile(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile));
         }
         @string local = getLocalModuleSpecifier(
             modulePath.FileName,
@@ -360,12 +356,12 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
             continue;
         }
         if (modulePath.IsRedirect) {
-            redirectPathsSpecifiers = append(redirectPathsSpecifiersᴷ, redirectPathsSpecifiers, local);
+            redirectPathsSpecifiers = append(redirectPathsSpecifiers, local);
         } else if (PathIsBareSpecifier(local)) {
             if (ContainsNodeModules(local)) {
                 relativeSpecifiers = append(relativeSpecifiers, local);
             } else {
-                pathsSpecifiers = append(pathsSpecifiersᴷ, pathsSpecifiers, local);
+                pathsSpecifiers = append(pathsSpecifiers, local);
             }
         } else if (forAutoImport || !importedFileIsInNodeModules || modulePath.IsInNodeModules) {
             relativeSpecifiers = append(relativeSpecifiers, local);
@@ -373,11 +369,9 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
     }
 
     if (len(pathsSpecifiers) > 0) {
-        pathsSpecifiers = move2heap(pathsSpecifiersᴷ, pathsSpecifiers);
         return (pathsSpecifiers, ResultKindPaths);
     }
     if (len(redirectPathsSpecifiers) > 0) {
-        redirectPathsSpecifiers = move2heap(redirectPathsSpecifiersᴷ, redirectPathsSpecifiers);
         return (redirectPathsSpecifiers, ResultKindRedirect);
     }
     if (len(nodeModulesSpecifiers) > 0) {
@@ -386,7 +380,7 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
     return (relativeSpecifiers, ResultKindRelative);
 }
 
-internal static @string getLocalModuleSpecifier(@string moduleFileName, Info info, ж<core.CompilerOptions> ᏑcompilerOptions, ModuleSpecifierGenerationHost host, coreꓸResolutionMode importMode, ModuleSpecifierPreferences preferences, bool pathsOnly) {
+internal static partial @string getLocalModuleSpecifier(@string moduleFileName, Info info, ж<core.CompilerOptions> ᏑcompilerOptions, ModuleSpecifierGenerationHost host, coreꓸResolutionMode importMode, ModuleSpecifierPreferences preferences, bool pathsOnly) {
     ref var compilerOptions = ref ᏑcompilerOptions.DerefOrNull();
 
     var paths = compilerOptions.Paths;
@@ -678,7 +672,7 @@ partial struct pkgJsonDirAttemptResult {
     internal bool verbatimFromExports;
 }
 
-internal static pkgJsonDirAttemptResult tryDirectoryWithPackageJson(NodeModulePathParts parts, ModulePath pathObj, SourceFileForSpecifierGeneration importingSourceFile, ModuleSpecifierGenerationHost host, coreꓸResolutionMode overrideMode, ж<core.CompilerOptions> Ꮡoptions, slice<ModuleSpecifierEnding> allowedEndings) {
+internal static partial pkgJsonDirAttemptResult tryDirectoryWithPackageJson(NodeModulePathParts parts, ModulePath pathObj, SourceFileForSpecifierGeneration importingSourceFile, ModuleSpecifierGenerationHost host, coreꓸResolutionMode overrideMode, ж<core.CompilerOptions> Ꮡoptions, slice<ModuleSpecifierEnding> allowedEndings) {
     ref var options = ref Ꮡoptions.DerefOrNull();
 
     nint rootIdx = parts.PackageRootIndex;
@@ -701,7 +695,7 @@ internal static pkgJsonDirAttemptResult tryDirectoryWithPackageJson(NodeModulePa
 
     var importMode = overrideMode;
     if (importMode == core.ResolutionModeNone) {
-        importMode = host.GetDefaultResolutionModeForFile(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile));
+        importMode = host.GetDefaultResolutionModeForFile(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile));
     }
 
     var packageJsonContent = packageJson.GetContents();
@@ -789,8 +783,15 @@ internal static pkgJsonDirAttemptResult tryDirectoryWithPackageJson(NodeModulePa
 }
 
 internal static @string tryGetModuleNameFromExports(ж<core.CompilerOptions> options, ModuleSpecifierGenerationHost host, @string targetFilePath, @string packageDirectory, @string packageName, packagejson.ExportsOrImports exports, slice<@string> conditions) {
+    @string retᴛ1 = default;
     if (exports.IsSubpaths()) {
-        foreach (var (k, subk) in range<@string, packagejson.ExportsOrImports>(exports.AsObject().Entries().Invoke)) {
+        // for k, subk := range exports.AsObject().Entries()
+        var seqᴛ1 = exports.AsObject().Entries();
+        var rangeᴛ1 = new golib.RangeFuncState();
+        nint nextᴛ1 = default;
+        var conditionsʗ1 = conditions;
+        seqᴛ1([GoFunc("tryGetModuleNameFromExports-range1")] (@string k, packagejson.ExportsOrImports subk) => {
+            rangeᴛ1.Enter();
             @string subPackageName = tspath.GetNormalizedAbsolutePath(tspath.CombinePaths(packageName, k), "");
             var mode = MatchingModeExact;
             if (strings.HasSuffix(k, "/")) {
@@ -798,10 +799,17 @@ internal static @string tryGetModuleNameFromExports(ж<core.CompilerOptions> opt
             } else if (strings.Contains(k, "*")) {
                 mode = MatchingModePattern;
             }
-            @string result = tryGetModuleNameFromExportsOrImports(options, host, targetFilePath, packageDirectory, subPackageName, subk, conditions, mode, false, false);
+            @string result = tryGetModuleNameFromExportsOrImports(options, host, targetFilePath, packageDirectory, subPackageName, subk, conditionsʗ1, mode, false, false);
             if (len(result) > 0) {
-                return result;
+                retᴛ1 = result;
+                nextᴛ1 = -1;
+                return rangeᴛ1.Break();
             }
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
+        if (nextᴛ1 == -1) {
+            return retᴛ1;
         }
     }
     return tryGetModuleNameFromExportsOrImports(
@@ -820,6 +828,7 @@ internal static @string tryGetModuleNameFromExports(ж<core.CompilerOptions> opt
 internal static @string tryGetModuleNameFromPackageJsonImports(@string moduleFileName, @string sourceDirectory, ж<core.CompilerOptions> Ꮡoptions, ModuleSpecifierGenerationHost host, coreꓸResolutionMode importMode, bool preferTsExtension) {
     ref var options = ref Ꮡoptions.DerefOrNull();
 
+    @string retᴛ1 = default;
     if (!options.GetResolvePackageJsonImports()) {
         return "";
     }
@@ -844,12 +853,17 @@ internal static @string tryGetModuleNameFromPackageJsonImports(@string moduleFil
         var conditions = module.GetConditions(Ꮡoptions, importMode);
         var top = imports.AsObject();
         var entries = top.Entries();
-        foreach (var (k, value) in range<@string, packagejson.ExportsOrImports>(entries.Invoke)) {
+        // for k, value := range entries
+        var rangeᴛ1 = new golib.RangeFuncState();
+        nint nextᴛ1 = default;
+        var conditionsʗ1 = conditions;
+        entries([GoFunc("tryGetModuleNameFromPackageJsonImports-range1")] (@string k, packagejson.ExportsOrImports value) => {
+            rangeᴛ1.Enter();
             if (k == "#"u8 || k == "#/"u8 || !strings.HasPrefix(k, "#")) {
-                continue;
+                return rangeᴛ1.Continue();
             }
-            if (strings.HasPrefix(k, "#/") && options.GetModuleResolutionKind() != core.ModuleResolutionKindNodeNext && options.GetModuleResolutionKind() != core.ModuleResolutionKindBundler) {
-                continue;
+            if (strings.HasPrefix(k, "#/") && Ꮡoptions.Value.GetModuleResolutionKind() != core.ModuleResolutionKindNodeNext && Ꮡoptions.Value.GetModuleResolutionKind() != core.ModuleResolutionKindBundler) {
+                return rangeᴛ1.Continue();
             }
             var mode = MatchingModeExact;
             if (strings.HasSuffix(k, "/")) {
@@ -864,13 +878,20 @@ internal static @string tryGetModuleNameFromPackageJsonImports(@string moduleFil
                 ancestorDirectoryWithPackageJson,
                 k,
                 value,
-                conditions,
+                conditionsʗ1,
                 mode,
                 true,
                 preferTsExtension);
             if (len(result) > 0) {
-                return result;
+                retᴛ1 = result;
+                nextᴛ1 = -1;
+                return rangeᴛ1.Break();
             }
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
+        if (nextᴛ1 == -1) {
+            return retᴛ1;
         }
         break;
     }}
@@ -884,10 +905,15 @@ partial struct specPair {
 }
 
 internal static @string tryGetModuleNameFromPaths(@string relativeToBaseUrl, ж<collections.OrderedMap<@string, slice<@string>>> paths, slice<ModuleSpecifierEnding> allowedEndings, @string baseDirectory, ModuleSpecifierGenerationHost host, ж<core.CompilerOptions> compilerOptions) {
-    var candidatesᴷ = new stackAppend<specPair>();
-
+    @string retᴛ1 = default;
     var caseSensitive = host.UseCaseSensitiveFileNames();
-    foreach (var (key, values) in range<@string, slice<@string>>(paths.Entries().Invoke)) {
+    // for key, values := range paths.Entries()
+    var seqᴛ1 = paths.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    nint nextᴛ1 = default;
+    var allowedEndingsʗ1 = allowedEndings;
+    seqᴛ1([GoFunc("tryGetModuleNameFromPaths-range1")] (@string key, slice<@string> values) => {
+        rangeᴛ1.Enter();
         foreach (var (_, patternText) in range(values)) {
             @string normalized = tspath.NormalizePath(patternText);
             @string pattern = getRelativePathIfInSameVolume(normalized, baseDirectory, caseSensitive);
@@ -897,13 +923,13 @@ internal static @string tryGetModuleNameFromPaths(@string relativeToBaseUrl, ж<
             var (prefix, suffix, ok) = strings.Cut(pattern, "*");
 
             slice<specPair> candidates = default;
-            foreach (var (_, ending) in range(allowedEndings)) {
+            foreach (var (_, ending) in range(allowedEndingsʗ1)) {
                 @string result = processEnding(
                     relativeToBaseUrl,
                     [ending],
                     compilerOptions,
                     host);
-                candidates = append(candidatesᴷ, candidates, new specPair(
+                candidates = append(candidates, new specPair(
                     ending: ending,
                     value: result
                 ));
@@ -921,14 +947,26 @@ internal static @string tryGetModuleNameFromPaths(@string relativeToBaseUrl, ж<
                     if (len(value) >= len(prefix) + len(suffix) && stringutil.HasPrefix(value, prefix, caseSensitive) && stringutil.HasSuffix(value, suffix, caseSensitive) && validateEnding(c, relativeToBaseUrl, compilerOptions, host)) {
                         @string matchedStar = value.slice(len(prefix), len(value) - len(suffix));
                         if (!tspath.PathIsRelative(matchedStar)) {
-                            return replaceFirstStar(key, matchedStar);
+                            retᴛ1 = replaceFirstStar(key, matchedStar);
+                            nextᴛ1 = -1;
+                            return rangeᴛ1.Break();
                         }
                     }
                 }
-            } else if (core.Some(candidates, (specPair c) => c.ending != ModuleSpecifierEndingMinimal && pattern == c.value) || core.Some(candidates, (specPair c) => c.ending == ModuleSpecifierEndingMinimal && pattern == c.value && validateEnding(c, relativeToBaseUrl, compilerOptions, host))) {
-                return key;
+            } else {
+    
+                if (core.Some(candidates, [GoFunc("tryGetModuleNameFromPaths.func1")] (specPair c) => c.ending != ModuleSpecifierEndingMinimal && pattern == c.value) || core.Some(candidates, [GoFunc("tryGetModuleNameFromPaths.func2")] (specPair c) => c.ending == ModuleSpecifierEndingMinimal && pattern == c.value && validateEnding(c, relativeToBaseUrl, compilerOptions, host))) {
+                    retᴛ1 = key;
+                    nextᴛ1 = -1;
+                    return rangeᴛ1.Break();
+                }
             }
         }
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    if (nextᴛ1 == -1) {
+        return retᴛ1;
     }
     return "";
 }
@@ -941,6 +979,7 @@ internal static bool validateEnding(specPair c, @string relativeToBaseUrl, ж<co
 internal static readonly @string typesˢ = "types"u8;
 
 internal static @string tryGetModuleNameFromExportsOrImports(ж<core.CompilerOptions> options, ModuleSpecifierGenerationHost host, @string targetFilePath, @string packageDirectory, @string packageName, packagejson.ExportsOrImports exports, slice<@string> conditions, MatchingMode mode, bool isImports, bool preferTsExtension) {
+    @string retᴛ1 = default;
     switch (exports.Type) {
     case var ᴛ when ᴛ == packagejson.JSONValueTypeNotPresent: {
         return "";
@@ -951,8 +990,8 @@ internal static @string tryGetModuleNameFromExportsOrImports(ж<core.CompilerOpt
         @string outputFile = default;
         @string declarationFile = default;
         if (isImports) {
-            outputFile = outputpaths.GetOutputJSFileNameWorker(targetFilePath, options, new ModuleSpecifierGenerationHostᴠOutputPathsHost(host));
-            declarationFile = outputpaths.GetOutputDeclarationFileNameWorker(targetFilePath, options, new ModuleSpecifierGenerationHostᴠOutputPathsHost(host));
+            outputFile = outputpaths.GetOutputJSFileNameWorker(targetFilePath, options, ModuleSpecifierGenerationHostᴠOutputPathsHost.ᐧFrom(host));
+            declarationFile = outputpaths.GetOutputDeclarationFileNameWorker(targetFilePath, options, ModuleSpecifierGenerationHostᴠOutputPathsHost.ᐧFrom(host));
         }
 
         @string pathOrPattern = tspath.GetNormalizedAbsolutePath(tspath.CombinePaths(packageDirectory, strValue), "");
@@ -1043,13 +1082,26 @@ internal static @string tryGetModuleNameFromExportsOrImports(ж<core.CompilerOpt
     }
     case var ᴛ when ᴛ == packagejson.JSONValueTypeObject: {
         var obj = exports.AsObject();
-        foreach (var (key, value) in range<@string, packagejson.ExportsOrImports>(obj.Entries().Invoke)) {
-            if (key == "default"u8 || slices.Contains(conditions, key) || slices.Contains(conditions, typesˢ) && module.IsApplicableVersionedTypesKey(key)) {
-                @string result = tryGetModuleNameFromExportsOrImports(options, host, targetFilePath, packageDirectory, packageName, value, conditions, mode, isImports, preferTsExtension);
+        // for key, value := range obj.Entries()
+        var seqᴛ1 = obj.Entries();
+        var rangeᴛ1 = new golib.RangeFuncState();
+        nint nextᴛ1 = default;
+        var conditionsʗ1 = conditions;
+        seqᴛ1([GoFunc("tryGetModuleNameFromExportsOrImports-range1")] (@string key, packagejson.ExportsOrImports value) => {
+            rangeᴛ1.Enter();
+            if (key == "default"u8 || slices.Contains(conditionsʗ1, key) || slices.Contains(conditionsʗ1, typesˢ) && module.IsApplicableVersionedTypesKey(key)) {
+                @string result = tryGetModuleNameFromExportsOrImports(options, host, targetFilePath, packageDirectory, packageName, value, conditionsʗ1, mode, isImports, preferTsExtension);
                 if (len(result) > 0) {
-                    return result;
+                    retᴛ1 = result;
+                    nextᴛ1 = -1;
+                    return rangeᴛ1.Break();
                 }
             }
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
+        if (nextᴛ1 == -1) {
+            return retᴛ1;
         }
         break;
     }

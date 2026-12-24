@@ -11,10 +11,18 @@
 
 // <ImportedTypeAliases>
 global using coreꓸResolutionMode = go.github.com.microsoft.TypeScript.tsc.@internal.core_package.ModuleKind;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using module = go.github.com.microsoft.TypeScript.tsc.@internal.module_package;
+using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.symlinks_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -42,6 +50,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.symlinks_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(KnownSymlinks))]
@@ -56,11 +69,19 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.symlinks_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/symlinks/knownsymlinks.go", "knownsymlinks.cs", "AB0+goKogqaCqIKogqaigoKCpqaigoKClMaC/IiClIK4ooKUgoKCgoIAChiCgoKCiIKClIKUpoI=", "85-87:1;88-90:2", "", "105=EnsureTrailingDirectorySeparator/1/3/2,EnsureTrailingDirectorySeparator/2/3/4,ToPath/1/1/5,EnsureTrailingDirectorySeparator/3/3/5")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/symlinks/knownsymlinks.go", "knownsymlinks.cs", "ABo+goKogqaCqIKogqaigoKCpqaigoKClKaC3IiClIK4ooKUgoKCgoIAChiCgoKCiIKClIKUpoI=", "85-87:1;88-90:2", "", "98=EnsureTrailingDirectorySeparator/1/3/2,EnsureTrailingDirectorySeparator/2/3/4,ToPath/1/1/5,EnsureTrailingDirectorySeparator/3/3/5")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.symlinks_package;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using module = go.github.com.microsoft.TypeScript.tsc.@internal.module_package;
+using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("symlinks", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/symlinks")]
 public static partial class symlinks_package
 {
@@ -72,7 +93,7 @@ public static partial class symlinks_package
 
     // <TypeAccessibility>
     public partial struct KnownDirectoryLink {}
-    public partial struct KnownSymlinks {}
+    [GoBoxViews] public partial struct KnownSymlinks {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -98,5 +119,25 @@ public static partial class symlinks_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(symlinks_package.KnownSymlinks)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class symlinksᴛKnownSymlinks;
+[GoMethodHost(typeof(symlinks_package.KnownSymlinks)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class symlinksᴛKnownSymlinks;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class symlinksᴛKnownSymlinks {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool HasDirectory(this ж<KnownSymlinks> Ꮡcache, tspath.Path symlinkPath) => symlinks_package.HasDirectory⁔(Ꮡcache, symlinkPath);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<collections.SyncMap<tspath.Path, ж<KnownDirectoryLink>>> Directories(this ж<KnownSymlinks> Ꮡcache) => symlinks_package.Directories⁔(Ꮡcache);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<collections.SyncMap<tspath.Path, ж<collections.SyncSet<@string>>>> DirectoriesByRealpath(this ж<KnownSymlinks> Ꮡcache) => symlinks_package.DirectoriesByRealpath⁔(Ꮡcache);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<collections.SyncMap<tspath.Path, @string>> Files(this ж<KnownSymlinks> Ꮡcache) => symlinks_package.Files⁔(Ꮡcache);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<collections.SyncMap<tspath.Path, ж<collections.SyncSet<@string>>>> FilesByRealpath(this ж<KnownSymlinks> Ꮡcache) => symlinks_package.FilesByRealpath⁔(Ꮡcache);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetDirectory(this ж<KnownSymlinks> Ꮡcache, @string symlink, tspath.Path symlinkPath, ж<KnownDirectoryLink> ᏑrealDirectory) => symlinks_package.SetDirectory⁔(Ꮡcache, symlink, symlinkPath, ᏑrealDirectory);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetFile(this ж<KnownSymlinks> Ꮡcache, @string symlink, tspath.Path symlinkPath, @string realpath) => symlinks_package.SetFile⁔(Ꮡcache, symlink, symlinkPath, realpath);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetSymlinksFromResolutions(this ж<KnownSymlinks> Ꮡcache, Action<Action<ж<module.ResolvedModule>, @string, coreꓸResolutionMode, tspath.Path>, ж<ast.SourceFile>> forEachResolvedModule, Action<Action<ж<module.ResolvedTypeReferenceDirective>, @string, coreꓸResolutionMode, tspath.Path>, ж<ast.SourceFile>> forEachResolvedTypeReferenceDirective) => symlinks_package.SetSymlinksFromResolutions⁔(Ꮡcache, forEachResolvedModule, forEachResolvedTypeReferenceDirective);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void ProcessResolution(this ж<KnownSymlinks> Ꮡcache, @string originalPath, @string resolvedFileName) => symlinks_package.ProcessResolution⁔(Ꮡcache, originalPath, resolvedFileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string, @string) guessDirectorySymlink(this ref KnownSymlinks cache, @string a, @string b, @string cwd) => symlinks_package.guessDirectorySymlink⁔(ref cache, a, b, cwd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool isNodeModulesOrScopedPackageDirectory(this ref KnownSymlinks cache, @string s) => symlinks_package.isNodeModulesOrScopedPackageDirectory⁔(ref cache, s);
+}
+// </MethodForwarders>

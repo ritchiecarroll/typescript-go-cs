@@ -8,8 +8,7 @@ using @internal = go.github.com.go_json_experiment.json.internal_package;
 using jsonflags = go.github.com.go_json_experiment.json.@internal.jsonflags_package;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
-using ꓸꓸꓸOptions = Span<jsonopts_package.Options>;
-using static jsonopts_package;
+using ꓸꓸꓸOptions = variadic<jsonopts_package.Options>;
 
 partial class jsonopts_package {
 
@@ -56,13 +55,9 @@ public static ref Struct DefaultOptionsV2 => ref ((StaticBox<Struct>)ᏑDefaultO
 )); }
 public static ref Struct DefaultOptionsV1 => ref ((StaticBox<Struct>)ᏑDefaultOptionsV1).ValueSlot;
 
-} partial class jsonoptsᴛStruct {
+internal static void JSONOptions⁔(/*this*/ ref Struct _Δp0, @internal.NotForPublicUse _Δp1) { }
 
-public static void JSONOptions(this ref Struct _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} partial class jsonopts_package {
-
-public static readonly ж<Func<Struct, Options, (any, bool)>> ᏑGetUnknownOption = new StaticBox<Func<Struct, Options, (any, bool)>>((Struct _Δp0, Options _Δp1) => {
+public static readonly ж<Func<Struct, Options, (any, bool)>> ᏑGetUnknownOption = new StaticBox<Func<Struct, Options, (any, bool)>>([GoFunc("init.func1")] (Struct _Δp0, Options _Δp1) => {
     throw panic("unknown option");
 });
 public static ref Func<Struct, Options, (any, bool)> GetUnknownOption => ref ((StaticBox<Func<Struct, Options, (any, bool)>>)ᏑGetUnknownOption).ValueSlot;
@@ -75,7 +70,7 @@ public static (T, bool) GetOption<T>(Options opts, Func<T, Options> setter) {
         structOpts = ᏑstructOpts2;
     }
 
-    T zero = GoZero<T>();
+    T zero = builtin.GoZero<T>();
     var switchᴛ1 = setter(zero);
     switch (switchᴛ1.type()) {
     case jsonflags.Bools opt: {
@@ -122,14 +117,12 @@ public static (T, bool) GetOption<T>(Options opts, Func<T, Options> setter) {
     }}
 }
 
-public static readonly ж<Func<Struct, Options, Struct>> ᏑJoinUnknownOption = new StaticBox<Func<Struct, Options, Struct>>((Struct _Δp0, Options _Δp1) => {
+public static readonly ж<Func<Struct, Options, Struct>> ᏑJoinUnknownOption = new StaticBox<Func<Struct, Options, Struct>>([GoFunc("init.func2")] (Struct _Δp0, Options _Δp1) => {
     throw panic("unknown option");
 });
 public static ref Func<Struct, Options, Struct> JoinUnknownOption => ref ((StaticBox<Func<Struct, Options, Struct>>)ᏑJoinUnknownOption).ValueSlot;
 
-} partial class jsonoptsᴛStruct {
-
-public static void Join(this ref Struct dst, params ꓸꓸꓸOptions srcsʗp) {
+internal static void Join⁔(/*this*/ ref Struct dst, params ꓸꓸꓸOptions srcsʗp) {
     var srcs = srcsʗp.sslice();
 
     foreach (var (_, src) in range(srcs)) {
@@ -205,7 +198,7 @@ public static void Join(this ref Struct dst, params ꓸꓸꓸOptions srcsʗp) {
     }
 }
 
-public static void InitializeMultiline(this ref Struct s) {
+internal static void InitializeMultiline⁔(/*this*/ ref Struct s) {
     if (!s.Flags.Has(jsonflags.SpaceAfterColon)) {
         s.Flags.Set((jsonflags.Bools)(jsonflags.SpaceAfterColon | 1));
     }
@@ -217,8 +210,6 @@ public static void InitializeMultiline(this ref Struct s) {
         s.Indent = "\t";
     }
 }
-
-} partial class jsonopts_package {
 
 public static bool ChangedWhitespace(Struct s1, Struct s2) {
     return s1.Flags.Get(jsonflags.Multiline) != s2.Flags.Get(jsonflags.Multiline) || s1.Flags.Get(jsonflags.SpaceAfterColon) != s2.Flags.Get(jsonflags.SpaceAfterColon) || s1.Flags.Get(jsonflags.SpaceAfterComma) != s2.Flags.Get(jsonflags.SpaceAfterComma) || (s2.Flags.Get(jsonflags.Multiline) && (s1.Indent != s2.Indent || s1.IndentPrefix != s2.IndentPrefix));
@@ -232,20 +223,9 @@ partial struct ByteLimit /*num:int64*/;
 
 partial struct DepthLimit /*num:nint*/;
 
-} partial class jsonoptsᴛIndent {
+internal static void JSONOptions⁔(/*this*/ Indent _Δp0, @internal.NotForPublicUse _Δp1) { }
+internal static void JSONOptions⁔(/*this*/ IndentPrefix _Δp0, @internal.NotForPublicUse _Δp1) { }
+internal static void JSONOptions⁔(/*this*/ ByteLimit _Δp0, @internal.NotForPublicUse _Δp1) { }
+internal static void JSONOptions⁔(/*this*/ DepthLimit _Δp0, @internal.NotForPublicUse _Δp1) { }
 
-public static void JSONOptions(this Indent _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} partial class jsonoptsᴛIndentPrefix {
-
-public static void JSONOptions(this IndentPrefix _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} partial class jsonoptsᴛByteLimit {
-
-public static void JSONOptions(this ByteLimit _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} partial class jsonoptsᴛDepthLimit {
-
-public static void JSONOptions(this DepthLimit _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} // end jsonoptsᴛDepthLimit
+} // end jsonopts_package

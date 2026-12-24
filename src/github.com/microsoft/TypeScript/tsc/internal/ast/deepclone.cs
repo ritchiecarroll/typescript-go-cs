@@ -2,14 +2,13 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static ast_package;
 
 partial class ast_package {
 
 internal static ж<NodeVisitor> getDeepCloneVisitor(ж<NodeFactory> f, bool syntheticLocation) {
     ref var visitor = ref heap<ж<NodeVisitor>>(out var Ꮡvisitor);
     visitor = NewNodeVisitor(
-        (ж<Node> node) => {
+        [GoFunc("getDeepCloneVisitor.func1")] (ж<Node> node) => {
             var visited = Ꮡvisitor.ValueSlot.VisitEachChild(node);
             if (visited != node) {
                 if (syntheticLocation) {
@@ -25,7 +24,7 @@ internal static ж<NodeVisitor> getDeepCloneVisitor(ж<NodeFactory> f, bool synt
         },
         f,
         new NodeVisitorHooks(
-            VisitNodes: (ж<NodeList> nodes, ж<NodeVisitor> v) => {
+            VisitNodes: [GoFunc("getDeepCloneVisitor.func2")] (ж<NodeList> nodes, ж<NodeVisitor> v) => {
                 if (nodes == nil) {
                     return default;
                 }
@@ -39,12 +38,14 @@ internal static ж<NodeVisitor> getDeepCloneVisitor(ж<NodeFactory> f, bool synt
                 if (syntheticLocation) {
                     newList.Loc = core.NewTextRange(-1, -1);
                     if (nodes.HasTrailingComma()) {
-                        newList.Nodes[len(newList.Nodes) - 1].Loc = core.NewTextRange(-2, -2);
+                        var evalᴛ1 = len(newList.Nodes);
+                        var evalᴛ2 = core.NewTextRange(-2, -2);
+                        newList.Nodes[evalᴛ1 - 1].Loc = evalᴛ2;
                     }
                 }
                 return newList;
             },
-            VisitModifiers: (ж<ModifierList> nodes, ж<NodeVisitor> v) => {
+            VisitModifiers: [GoFunc("getDeepCloneVisitor.func3")] (ж<ModifierList> nodes, ж<NodeVisitor> v) => {
                 if (nodes == nil) {
                     return default;
                 }
@@ -58,7 +59,9 @@ internal static ж<NodeVisitor> getDeepCloneVisitor(ж<NodeFactory> f, bool synt
                 if (syntheticLocation) {
                     newList.Loc = core.NewTextRange(-1, -1);
                     if (nodes.of(ModifierList.ᏑNodeList).HasTrailingComma()) {
-                        newList.Nodes[len(newList.Nodes) - 1].Loc = core.NewTextRange(-2, -2);
+                        var evalᴛ3 = len(newList.Nodes);
+                        var evalᴛ4 = core.NewTextRange(-2, -2);
+                        newList.Nodes[evalᴛ3 - 1].Loc = evalᴛ4;
                     }
                 }
                 return newList;
@@ -67,13 +70,11 @@ internal static ж<NodeVisitor> getDeepCloneVisitor(ж<NodeFactory> f, bool synt
     return visitor;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> DeepCloneNode(this ж<NodeFactory> Ꮡf, ж<Node> node) {
+internal static partial ж<Node> DeepCloneNode⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<Node> node) {
     return getDeepCloneVisitor(Ꮡf, true).VisitNode(node);
 }
 
-public static ж<Node> DeepCloneReparse(this ж<NodeFactory> Ꮡf, ж<Node> Ꮡnode) {
+internal static ж<Node> DeepCloneReparse⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (Ꮡnode != nil) {
@@ -84,8 +85,8 @@ public static ж<Node> DeepCloneReparse(this ж<NodeFactory> Ꮡf, ж<Node> Ꮡn
     return Ꮡnode;
 }
 
-public static ж<ModifierList> DeepCloneReparseModifiers(this ж<NodeFactory> Ꮡf, ж<ModifierList> modifiers) {
+internal static ж<ModifierList> DeepCloneReparseModifiers⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<ModifierList> modifiers) {
     return getDeepCloneVisitor(Ꮡf, false).VisitModifiers(modifiers);
 }
 
-} // end astᴛNodeFactory
+} // end ast_package

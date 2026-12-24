@@ -6,7 +6,9 @@ using go.github.com.microsoft.TypeScript.tsc.@internal;
 
 partial class tsoptions_package {
 
-public static readonly ж<CommandLineOption> ᏑTscBuildOption = new StaticBox<CommandLineOption>(new CommandLineOption(
+public static readonly ж<CommandLineOption> ᏑTscBuildOption = new StaticBox<CommandLineOption>(default(CommandLineOption));
+public static ref CommandLineOption TscBuildOption => ref ((StaticBox<CommandLineOption>)ᏑTscBuildOption).ValueSlot;
+internal static void initᴛTscBuildOption() { TscBuildOption = new CommandLineOption(
     Name: "build",
     Kind: (@string)"boolean",
     ShortName: "b",
@@ -14,8 +16,7 @@ public static readonly ж<CommandLineOption> ᏑTscBuildOption = new StaticBox<C
     Category: diagnostics.Command_line_Options,
     Description: diagnostics.Build_one_or_more_projects_and_their_dependencies_if_out_of_date,
     DefaultValueDescription: false
-));
-public static ref CommandLineOption TscBuildOption => ref ((StaticBox<CommandLineOption>)ᏑTscBuildOption).ValueSlot;
+); }
 
 public static readonly ж<slice<ж<CommandLineOption>>> ᏑOptionsForBuild = new StaticBox<slice<ж<CommandLineOption>>>(default(slice<ж<CommandLineOption>>));
 public static ref slice<ж<CommandLineOption>> OptionsForBuild => ref ((StaticBox<slice<ж<CommandLineOption>>>)ᏑOptionsForBuild).ValueSlot;

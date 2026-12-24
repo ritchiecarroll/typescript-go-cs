@@ -4,7 +4,6 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static declarations_package;
 
 partial class declarations_package {
 
@@ -26,9 +25,7 @@ public static ж<SupplementalReferencesTransformer> NewSupplementalReferencesTra
     ));
 }
 
-} partial class declarationsᴛSupplementalReferencesTransformer {
-
-public static ж<ast.SourceFile> TransformSourceFile(this ref SupplementalReferencesTransformer t, ж<ast.SourceFile> ᏑsourceFile) {
+internal static ж<ast.SourceFile> TransformSourceFile⁔(/*this*/ ref SupplementalReferencesTransformer t, ж<ast.SourceFile> ᏑsourceFile) {
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
     foreach (var (_, supplemental) in range(t.supplementalFiles)) {
@@ -39,22 +36,26 @@ public static ж<ast.SourceFile> TransformSourceFile(this ref SupplementalRefere
         if (declarationPath == ""u8) {
             continue;
         }
+        var evalᴛ1 = core.NewTextRange(-1, -1);
+        var evalᴛ2 = t.host.GetCurrentDirectory();
+        var evalᴛ3 = t.host.UseCaseSensitiveFileNames();
+        var evalᴛ4 = tspath.GetRelativePathFromFile(
+            t.declarationFilePath,
+            declarationPath,
+            new tspath.ComparePathsOptions(
+                CurrentDirectory: evalᴛ2,
+                UseCaseSensitiveFileNames: evalᴛ3
+            ));
         sourceFile.ReferencedFiles = append(sourceFile.ReferencedFiles, Ꮡ(new ast.FileReference(
-            TextRange: core.NewTextRange(-1, -1),
-            FileName: tspath.GetRelativePathFromFile(
-                t.declarationFilePath,
-                declarationPath,
-                new tspath.ComparePathsOptions(
-                    CurrentDirectory: t.host.GetCurrentDirectory(),
-                    UseCaseSensitiveFileNames: t.host.UseCaseSensitiveFileNames()
-                ))
+            TextRange: evalᴛ1,
+            FileName: evalᴛ4
         )));
     }
     return ᏑsourceFile;
 }
 
-public static slice<ж<ast.Diagnostic>> GetDiagnostics(this ref SupplementalReferencesTransformer t) {
+internal static slice<ж<ast.Diagnostic>> GetDiagnostics⁔(/*this*/ ref SupplementalReferencesTransformer t) {
     return default;
 }
 
-} // end declarationsᴛSupplementalReferencesTransformer
+} // end declarations_package

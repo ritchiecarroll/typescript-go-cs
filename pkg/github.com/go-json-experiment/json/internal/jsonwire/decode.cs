@@ -11,7 +11,6 @@ using strconv = strconv_package;
 using utf16 = go.unicode.utf16_package;
 using utf8 = go.unicode.utf8_package;
 using go.unicode;
-using static jsonwire_package;
 
 partial class jsonwire_package {
 
@@ -21,13 +20,9 @@ internal static ValueFlags _ᴛ1ʗ => /* (1 << iota) / 2 */ 0;
 internal static ValueFlags stringNonVerbatim => 1;
 internal static ValueFlags stringNonCanonical => 2;
 
-} partial class jsonwireᴛValueFlags {
-
-public static void Join(this ref ValueFlags f, ValueFlags f2) { f |= (ValueFlags)(f2); }
-public static bool IsVerbatim(this ValueFlags f) { return (ValueFlags)(f & stringNonVerbatim) == 0; }
-public static bool IsCanonical(this ValueFlags f) { return (ValueFlags)(f & stringNonCanonical) == 0; }
-
-} partial class jsonwire_package {
+internal static void Join⁔(/*this*/ ref ValueFlags f, ValueFlags f2) { f |= (ValueFlags)(f2); }
+internal static bool IsVerbatim⁔(/*this*/ ValueFlags f) { return (ValueFlags)(f & stringNonVerbatim) == 0; }
+internal static bool IsCanonical⁔(/*this*/ ValueFlags f) { return (ValueFlags)(f & stringNonCanonical) == 0; }
 
 public static nint /*n*/ ConsumeWhitespace(slice<byte> b) {
     nint n = default;
@@ -115,7 +110,7 @@ public static (nint n, error err) ConsumeStringResumable(ж<ValueFlags> Ꮡflags
     }}
 
     while ((nuint)len(b) > (nuint)n) {
-        bool noEscape(byte c) => c < utf8.RuneSelf && ' ' <= c && c != '\\' && c != '"';
+        [GoFunc("ConsumeStringResumable.func1")] bool noEscape(byte c) => c < utf8.RuneSelf && ' ' <= c && c != '\\' && c != '"';
         while ((nuint)len(b) > (nuint)n && noEscape(b[n])) {
             n++;
         }
@@ -242,8 +237,7 @@ public static (slice<byte> v, error err) AppendUnquote(slice<byte> dst, slice<by
 
     dst = slices.Grow<slice<byte>, byte>(dst, len(src));
 
-    nint i = default;
-    nint n = default;
+    nint i = default, n = default;
     switch (ᐧ) {
     case {} when (nuint)len(src) is 0: {
         return (dst, io.ErrUnexpectedEOF);
@@ -257,7 +251,7 @@ public static (slice<byte> v, error err) AppendUnquote(slice<byte> dst, slice<by
     }}
 
     while ((nuint)len(src) > (nuint)n) {
-        bool noEscape(byte c) => c < utf8.RuneSelf && ' ' <= c && c != '\\' && c != '"';
+        [GoFunc("AppendUnquote.func1")] bool noEscape(byte c) => c < utf8.RuneSelf && ' ' <= c && c != '\\' && c != '"';
         while ((nuint)len(src) > (nuint)n && noEscape(src[n])) {
             n++;
         }

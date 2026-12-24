@@ -5,13 +5,10 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static pseudochecker_package;
 
 partial class pseudochecker_package {
 
-} partial class pseudocheckerᴛPseudoChecker {
-
-public static ж<PseudoType> GetReturnTypeOfSignature(this ref PseudoChecker ch, ж<ast.Node> ᏑsignatureNode) {
+internal static ж<PseudoType> GetReturnTypeOfSignature⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> ᏑsignatureNode) {
     ref var signatureNode = ref ᏑsignatureNode.DerefOrNull();
 
     switch (signatureNode.Kind) {
@@ -28,15 +25,15 @@ public static ж<PseudoType> GetReturnTypeOfSignature(this ref PseudoChecker ch,
 
 }
 
-public static ж<PseudoType> GetTypeOfAccessor(this ref PseudoChecker ch, ж<ast.Node> accessor) {
+internal static ж<PseudoType> GetTypeOfAccessor⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> accessor) {
     return ch.typeFromAccessor(accessor);
 }
 
-public static ж<PseudoType> GetTypeOfExpression(this ref PseudoChecker ch, ж<ast.Node> node) {
+internal static ж<PseudoType> GetTypeOfExpression⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> node) {
     return ch.typeFromExpression(node);
 }
 
-public static ж<PseudoType> GetTypeOfDeclaration(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
+internal static ж<PseudoType> GetTypeOfDeclaration⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -83,7 +80,7 @@ public static ж<PseudoType> GetTypeOfDeclaration(this ref PseudoChecker ch, ж<
 
 }
 
-internal static ж<PseudoType> typeFromPropertyAssignment(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
+internal static ж<PseudoType> typeFromPropertyAssignment⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var annotation = node.Type();
@@ -102,7 +99,7 @@ internal static ж<PseudoType> typeFromPropertyAssignment(this ref PseudoChecker
     return NewPseudoTypeNoResult(Ꮡnode);
 }
 
-internal static ж<PseudoType> typeFromExpandoProperty(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
+internal static ж<PseudoType> typeFromExpandoProperty⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var declaredType = node.Type();
@@ -112,7 +109,7 @@ internal static ж<PseudoType> typeFromExpandoProperty(this ref PseudoChecker ch
     return NewPseudoTypeNoResult(Ꮡnode);
 }
 
-internal static ж<PseudoType> typeFromProperty(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
+internal static ж<PseudoType> typeFromProperty⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var t = node.Type();
@@ -137,7 +134,7 @@ internal static ж<PseudoType> typeFromProperty(this ref PseudoChecker ch, ж<as
     return NewPseudoTypeNoResult(Ꮡnode);
 }
 
-internal static ж<PseudoType> typeFromVariable(this ref PseudoChecker ch, ж<ast.VariableDeclaration> Ꮡdeclaration) {
+internal static ж<PseudoType> typeFromVariable⁔(/*this*/ ref PseudoChecker ch, ж<ast.VariableDeclaration> Ꮡdeclaration) {
     ref var declaration = ref Ꮡdeclaration.DerefOrNull();
 
     var t = declaration.Type;
@@ -159,7 +156,7 @@ internal static ж<PseudoType> typeFromVariable(this ref PseudoChecker ch, ж<as
     return NewPseudoTypeNoResult(Ꮡdeclaration.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<PseudoType> typeFromAccessor(this ref PseudoChecker ch, ж<ast.Node> Ꮡaccessor) {
+internal static ж<PseudoType> typeFromAccessor⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡaccessor) {
     ref var accessor = ref Ꮡaccessor.DerefOrNull();
 
     var accessorDeclarations = ast.GetAllAccessorDeclarationsForDeclaration(Ꮡaccessor, accessor.DeclarationData().Symbol.Declarations);
@@ -174,14 +171,16 @@ internal static ж<PseudoType> typeFromAccessor(this ref PseudoChecker ch, ж<as
             if (accessorDeclarations.SetAccessor != nil) {
                 errorNodes = append(errorNodes, accessorDeclarations.SetAccessor.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
             }
-            res = NewPseudoTypeInferredWithErrors(res.AsPseudoTypeInferred().Expression, res.AsPseudoTypeInferred().IsSignatureReturn, errorNodes);
+            var evalᴛ1 = res.AsPseudoTypeInferred();
+            var evalᴛ2 = res.AsPseudoTypeInferred();
+            res = NewPseudoTypeInferredWithErrors(evalᴛ1.Expression, evalᴛ2.IsSignatureReturn, errorNodes);
         }
         return res;
     }
     return NewPseudoTypeNoResult(Ꮡaccessor);
 }
 
-internal static ж<ast.Node> getTypeAnnotationFromAllAccessorDeclarations(this ref PseudoChecker ch, ж<ast.Node> node, ast.AllAccessorDeclarations accessors) {
+internal static ж<ast.Node> getTypeAnnotationFromAllAccessorDeclarations⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> node, ast.AllAccessorDeclarations accessors) {
     var accessorType = ch.getTypeAnnotationFromAccessor(node);
     if (accessorType == nil && node != accessors.FirstAccessor) {
         accessorType = ch.getTypeAnnotationFromAccessor(accessors.FirstAccessor);
@@ -192,7 +191,7 @@ internal static ж<ast.Node> getTypeAnnotationFromAllAccessorDeclarations(this r
     return accessorType;
 }
 
-internal static ж<ast.Node> getTypeAnnotationFromAccessor(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> getTypeAnnotationFromAccessor⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (Ꮡnode == nil) {
@@ -212,15 +211,11 @@ internal static ж<ast.Node> getTypeAnnotationFromAccessor(this ref PseudoChecke
     return (~p.AsParameterDeclaration()).Type;
 }
 
-} partial class pseudochecker_package {
-
 internal static bool isValueSignatureDeclaration(ж<ast.Node> node) {
     return ast.IsFunctionExpression(node) || ast.IsArrowFunction(node) || ast.IsMethodDeclaration(node) || ast.IsAccessor(node) || ast.IsFunctionDeclaration(node) || ast.IsConstructorDeclaration(node);
 }
 
-} partial class pseudocheckerᴛPseudoChecker {
-
-internal static ж<PseudoType> createReturnFromSignature(this ref PseudoChecker ch, ж<ast.Node> Ꮡfn) {
+internal static ж<PseudoType> createReturnFromSignature⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡfn) {
     ref var fn = ref Ꮡfn.DerefOrNull();
 
     if (ast.IsFunctionLike(Ꮡfn)) {
@@ -236,7 +231,7 @@ internal static ж<PseudoType> createReturnFromSignature(this ref PseudoChecker 
     return NewPseudoTypeNoResult(Ꮡfn);
 }
 
-internal static ж<PseudoType> typeFromSingleReturnExpression(this ref PseudoChecker ch, ж<ast.Node> Ꮡfn) {
+internal static ж<PseudoType> typeFromSingleReturnExpression⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡfn) {
     ref var fn = ref Ꮡfn.DerefOrNull();
 
     ref var candidateExpr = ref heap<ж<ast.Node>>(out var ᏑcandidateExpr);
@@ -249,7 +244,7 @@ internal static ж<PseudoType> typeFromSingleReturnExpression(this ref PseudoChe
         var body = fn.Body();
         if (ast.IsBlock(body)) {
             var bodyʗ1 = body;
-            ast.ForEachReturnStatement(body, (ж<ast.Node> stmt) => {
+            ast.ForEachReturnStatement(body, [GoFunc("(*PseudoChecker).typeFromSingleReturnExpression.func1")] (ж<ast.Node> stmt) => {
                 if (stmt.Parent != bodyʗ1) {
                     ᏑcandidateExpr.ValueSlot = default;
                     return true;
@@ -284,7 +279,7 @@ internal static ж<PseudoType> typeFromSingleReturnExpression(this ref PseudoChe
     return NewPseudoTypeInferred(Ꮡfn, true);
 }
 
-internal static ж<PseudoType> typeFromExpression(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
+internal static ж<PseudoType> typeFromExpression⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -307,10 +302,14 @@ internal static ж<PseudoType> typeFromExpression(this ref PseudoChecker ch, ж<
         return ch.typeFromFunctionLikeExpression(Ꮡnode);
     }
     case var ᴛ when ᴛ == ast.KindTypeAssertionExpression: {
-        return ch.typeFromTypeAssertion((~node.AsTypeAssertion()).Expression, (~node.AsTypeAssertion()).Type);
+        var evalᴛ1 = node.AsTypeAssertion();
+        var evalᴛ2 = node.AsTypeAssertion();
+        return ch.typeFromTypeAssertion((~evalᴛ1).Expression, (~evalᴛ2).Type);
     }
     case var ᴛ when ᴛ == ast.KindAsExpression: {
-        return ch.typeFromTypeAssertion((~node.AsAsExpression()).Expression, (~node.AsAsExpression()).Type);
+        var evalᴛ3 = node.AsAsExpression();
+        var evalᴛ4 = node.AsAsExpression();
+        return ch.typeFromTypeAssertion((~evalᴛ3).Expression, (~evalᴛ4).Type);
     }
     case var ᴛ when ᴛ == ast.KindPrefixUnaryExpression: {
         if (ast.IsPrimitiveLiteralValue(Ꮡnode, true)) {
@@ -355,7 +354,7 @@ internal static ж<PseudoType> typeFromExpression(this ref PseudoChecker ch, ж<
     return NewPseudoTypeInferred(Ꮡnode, false);
 }
 
-internal static ж<PseudoType> typeFromObjectLiteral(this ref PseudoChecker ch, ж<ast.ObjectLiteralExpression> Ꮡnode) {
+internal static ж<PseudoType> typeFromObjectLiteral⁔(/*this*/ ref PseudoChecker ch, ж<ast.ObjectLiteralExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var errorNodes = ch.canGetTypeFromObjectLiteral(Ꮡnode); if (errorNodes != nil) {
@@ -406,7 +405,7 @@ internal static ж<PseudoType> typeFromObjectLiteral(this ref PseudoChecker ch, 
     return NewPseudoTypeObjectLiteral(results);
 }
 
-internal static ж<PseudoObjectElement> getAccessorMember(this ref PseudoChecker ch, ж<ast.Node> Ꮡaccessor, ж<ast.Node> name) {
+internal static ж<PseudoObjectElement> getAccessorMember⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡaccessor, ж<ast.Node> name) {
     ref var accessor = ref Ꮡaccessor.DerefOrNull();
 
     var allAccessors = ast.GetAllAccessorDeclarationsForDeclaration(Ꮡaccessor, accessor.Symbol().Declarations);
@@ -439,7 +438,7 @@ internal static ж<PseudoObjectElement> getAccessorMember(this ref PseudoChecker
     return default;
 }
 
-internal static slice<ж<ast.Node>> canGetTypeFromObjectLiteral(this ref PseudoChecker ch, ж<ast.ObjectLiteralExpression> Ꮡnode) {
+internal static slice<ж<ast.Node>> canGetTypeFromObjectLiteral⁔(/*this*/ ref PseudoChecker ch, ж<ast.ObjectLiteralExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Properties == nil || len(node.Properties.Nodes) == 0) {
@@ -473,7 +472,7 @@ internal static slice<ж<ast.Node>> canGetTypeFromObjectLiteral(this ref PseudoC
     return errorNodes;
 }
 
-internal static ж<PseudoType> typeFromArrayLiteral(this ref PseudoChecker ch, ж<ast.ArrayLiteralExpression> Ꮡnode) {
+internal static ж<PseudoType> typeFromArrayLiteral⁔(/*this*/ ref PseudoChecker ch, ж<ast.ArrayLiteralExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var errorNodes = ch.canGetTypeFromArrayLiteral(Ꮡnode); if (errorNodes != nil) {
@@ -489,7 +488,7 @@ internal static ж<PseudoType> typeFromArrayLiteral(this ref PseudoChecker ch, �
     return NewPseudoTypeTuple(results);
 }
 
-internal static slice<ж<ast.Node>> canGetTypeFromArrayLiteral(this ref PseudoChecker ch, ж<ast.ArrayLiteralExpression> Ꮡnode) {
+internal static slice<ж<ast.Node>> canGetTypeFromArrayLiteral⁔(/*this*/ ref PseudoChecker ch, ж<ast.ArrayLiteralExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!IsInConstContext(Ꮡnode.of(ast.ArrayLiteralExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
@@ -502,8 +501,6 @@ internal static slice<ж<ast.Node>> canGetTypeFromArrayLiteral(this ref PseudoCh
     }
     return default;
 }
-
-} partial class pseudochecker_package {
 
 internal static bool isConstContextPropagatingKind(ast.Kind kind) {
     switch (kind) {
@@ -519,13 +516,11 @@ public static bool IsInConstContext(ж<ast.Node> Ꮡnode) {
 
     var maybeAssertion = ast.FindAncestor(
         node.Parent,
-        (ж<ast.Node> n) => ast.IsAssertionExpression(n) || !isConstContextPropagatingKind(n.Kind));
+        [GoFunc("IsInConstContext.func1")] (ж<ast.Node> n) => ast.IsAssertionExpression(n) || !isConstContextPropagatingKind(n.Kind));
     return ast.IsConstAssertion(maybeAssertion);
 }
 
-} partial class pseudocheckerᴛPseudoChecker {
-
-internal static ж<PseudoType> typeFromPrimitiveLiteralPrefix(this ref PseudoChecker ch, ж<ast.PrefixUnaryExpression> Ꮡnode) {
+internal static ж<PseudoType> typeFromPrimitiveLiteralPrefix⁔(/*this*/ ref PseudoChecker ch, ж<ast.PrefixUnaryExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expr = Ꮡnode.of(ast.PrefixUnaryExpression.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
@@ -543,14 +538,14 @@ internal static ж<PseudoType> typeFromPrimitiveLiteralPrefix(this ref PseudoChe
     return default;
 }
 
-internal static ж<PseudoType> typeFromTypeAssertion(this ref PseudoChecker ch, ж<ast.Node> expression, ж<ast.Node> typeNode) {
+internal static partial ж<PseudoType> typeFromTypeAssertion⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> expression, ж<ast.Node> typeNode) {
     if (ast.IsConstTypeReference(typeNode)) {
         return ch.typeFromExpression(expression);
     }
     return NewPseudoTypeDirect(typeNode);
 }
 
-internal static ж<PseudoType> typeFromFunctionLikeExpression(this ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
+internal static ж<PseudoType> typeFromFunctionLikeExpression⁔(/*this*/ ref PseudoChecker ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.FunctionLikeData().FullSignature != nil) {
@@ -566,7 +561,7 @@ internal static ж<PseudoType> typeFromFunctionLikeExpression(this ref PseudoChe
         returnType);
 }
 
-internal static slice<ж<ast.TypeParameterDeclaration>> cloneTypeParameters(this ref PseudoChecker ch, ж<ast.NodeList> Ꮡnodes) {
+internal static slice<ж<ast.TypeParameterDeclaration>> cloneTypeParameters⁔(/*this*/ ref PseudoChecker ch, ж<ast.NodeList> Ꮡnodes) {
     ref var nodes = ref Ꮡnodes.DerefOrNull();
 
     if (Ꮡnodes == nil) {
@@ -581,8 +576,6 @@ internal static slice<ж<ast.TypeParameterDeclaration>> cloneTypeParameters(this
     }
     return result;
 }
-
-} partial class pseudochecker_package {
 
 internal static bool isUndefinedPseudoType(ж<PseudoType> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
@@ -663,16 +656,14 @@ internal static nint lastRequiredParamIndex(slice<ж<ast.Node>> @params) {
     return 0;
 }
 
-internal static ж<PseudoType> addUndefinedIfDefinitelyRequired(ж<PseudoType> expr) {
+internal static partial ж<PseudoType> addUndefinedIfDefinitelyRequired(ж<PseudoType> expr) {
     if (CouldAlreadyReferToUndefinedType(expr)) {
         return expr;
     }
     return NewPseudoTypeUnion([expr, PseudoTypeUndefined]);
 }
 
-} partial class pseudocheckerᴛPseudoChecker {
-
-internal static ж<PseudoType> typeFromParameter(this ref PseudoChecker ch, ж<ast.ParameterDeclaration> Ꮡnode) {
+internal static ж<PseudoType> typeFromParameter⁔(/*this*/ ref PseudoChecker ch, ж<ast.ParameterDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var parent = node.Parent;
@@ -691,7 +682,7 @@ internal static ж<PseudoType> typeFromParameter(this ref PseudoChecker ch, ж<a
     return ch.typeFromParameterWorker(Ꮡnode, selfIdx, lastRequired);
 }
 
-internal static ж<PseudoType> typeFromParameterWorker(this ref PseudoChecker ch, ж<ast.ParameterDeclaration> Ꮡnode, nint selfIdx, nint lastRequired) {
+internal static ж<PseudoType> typeFromParameterWorker⁔(/*this*/ ref PseudoChecker ch, ж<ast.ParameterDeclaration> Ꮡnode, nint selfIdx, nint lastRequired) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var parent = node.Parent;
@@ -710,7 +701,9 @@ internal static ж<PseudoType> typeFromParameterWorker(this ref PseudoChecker ch
     if (node.Initializer != nil && ast.IsIdentifier(node.Name()) && !isContextuallyTyped(ref (Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()).DerefOrNull())) {
         var expr = ch.typeFromExpression(node.Initializer);
         if (expr != nil && (expr.Kind == PseudoTypeKindInferred && len(expr.AsPseudoTypeInferred().ErrorNodes) == 0)) {
-            expr = NewPseudoTypeInferredWithErrors(expr.AsPseudoTypeInferred().Expression, false, slice<ж<ast.Node>>([Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()]));
+            var evalᴛ1 = expr.AsPseudoTypeInferred();
+            var evalᴛ2 = Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            expr = NewPseudoTypeInferredWithErrors(evalᴛ1.Expression, false, slice<ж<ast.Node>>([evalᴛ2]));
         }
         if (!ch.strictNullChecks) {
             return expr;
@@ -723,7 +716,7 @@ internal static ж<PseudoType> typeFromParameterWorker(this ref PseudoChecker ch
     return NewPseudoTypeNoResult(Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static slice<ж<PseudoParameter>> cloneParameters(this ref PseudoChecker ch, ж<ast.NodeList> Ꮡnodes) {
+internal static slice<ж<PseudoParameter>> cloneParameters⁔(/*this*/ ref PseudoChecker ch, ж<ast.NodeList> Ꮡnodes) {
     ref var nodes = ref Ꮡnodes.DerefOrNull();
 
     if (Ꮡnodes == nil) {
@@ -740,19 +733,19 @@ internal static slice<ж<PseudoParameter>> cloneParameters(this ref PseudoChecke
         if (!optional && (~p).Initializer != nil) {
             optional = i >= lastRequired - 1;
         }
+        var evalᴛ1 = e.Name();
+        var evalᴛ2 = ch.typeFromParameterWorker(p, i, lastRequired);
         result = append(result, NewPseudoParameter(
             p.DotDotDotToken != nil,
-            e.Name(),
+            evalᴛ1,
             optional,
-            ch.typeFromParameterWorker(p, i, lastRequired)));
+            evalᴛ2));
     }
     return result;
 }
 
-} partial class pseudochecker_package {
-
 internal static bool isContextuallyTyped(ref ast.Node node) {
-    return ast.FindAncestor(node.Parent, (ж<ast.Node> n) => {
+    return ast.FindAncestor(node.Parent, [GoFunc("isContextuallyTyped.func1")] (ж<ast.Node> n) => {
         if (ast.IsCallExpression(n)) {
             return true;
         }

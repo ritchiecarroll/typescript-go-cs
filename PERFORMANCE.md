@@ -1,6 +1,8 @@
 <!-- typescript-go-cs:performance -->
 # Performance
 
+These times were measured with go2cs 1.26.11.1. Times for go2cs 1.26.12.1 will replace them.
+
 The converted compiler is slower than native Go. That is expected for a line-by-line translation running on a
 different runtime, and it is improving. The table gives seconds. Each time is split into start-up (the time before any
 TypeScript work begins) and work (everything after it), so the work columns can be compared directly.

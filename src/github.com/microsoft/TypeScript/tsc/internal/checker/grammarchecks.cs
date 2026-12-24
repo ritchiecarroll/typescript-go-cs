@@ -13,15 +13,12 @@ using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package
 using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸany = Span<any>;
-using static checker_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class checker_package {
 
-} partial class checkerᴛChecker {
-
-internal static bool grammarErrorOnFirstToken(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static bool grammarErrorOnFirstToken⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -34,8 +31,8 @@ internal static bool grammarErrorOnFirstToken(this ж<Checker> Ꮡc, ж<ast.Node
     return false;
 }
 
-internal static bool grammarErrorAtPos(this ж<Checker> Ꮡc, ж<ast.Node> nodeForSourceFile, nint start, nint length, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static bool grammarErrorAtPos⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> nodeForSourceFile, nint start, nint length, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
     ref var c = ref Ꮡc.DerefOrNull();
 
     var sourceFile = ast.GetSourceFileOfNode(nodeForSourceFile);
@@ -46,8 +43,8 @@ internal static bool grammarErrorAtPos(this ж<Checker> Ꮡc, ж<ast.Node> nodeF
     return false;
 }
 
-internal static bool grammarErrorOnNode(this ж<Checker> Ꮡc, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static bool grammarErrorOnNode⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
     ref var c = ref Ꮡc.DerefOrNull();
 
     var sourceFile = ast.GetSourceFileOfNode(node);
@@ -58,8 +55,8 @@ internal static bool grammarErrorOnNode(this ж<Checker> Ꮡc, ж<ast.Node> node
     return false;
 }
 
-internal static bool grammarErrorOnNodeSkippedOnNoEmit(this ж<Checker> Ꮡc, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static bool grammarErrorOnNodeSkippedOnNoEmit⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
     ref var c = ref Ꮡc.DerefOrNull();
 
     var sourceFile = ast.GetSourceFileOfNode(node);
@@ -71,8 +68,6 @@ internal static bool grammarErrorOnNodeSkippedOnNoEmit(this ж<Checker> Ꮡc, ж
     }
     return false;
 }
-
-} partial class checker_package {
 
 internal static ж<ast.Node> getIdentifierFromEntityNameExpression(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -90,9 +85,7 @@ internal static ж<ast.Node> getIdentifierFromEntityNameExpression(ж<ast.Node> 
 
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool checkGrammarRegularExpressionLiteral(this ж<Checker> Ꮡc, ж<ast.RegularExpressionLiteral> node) {
+internal static bool checkGrammarRegularExpressionLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.RegularExpressionLiteral> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var sourceFile = ast.GetSourceFileOfNode(node.of(ast.RegularExpressionLiteral.ᏑLiteralExpressionBase).of(ast.LiteralExpressionBase.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -104,8 +97,8 @@ internal static bool checkGrammarRegularExpressionLiteral(this ж<Checker> Ꮡc,
         c.regExpScanner.SetScriptTarget(c.languageVersion);
         c.regExpScanner.SetLanguageVariant(sourceFile.LanguageVariant);
         var sourceFileʗ1 = sourceFile;
-        c.regExpScanner.SetOnError((ж<diagnostics.Message> message, nint start, nint length, params ꓸꓸꓸany argsʗp) => {
-            var args = argsʗp.sslice();
+        c.regExpScanner.SetOnError([GoFunc("(*Checker).checkGrammarRegularExpressionLiteral.func1")] (ж<diagnostics.Message> message, nint start, nint length, params ꓸꓸꓸany argsʗp) => {
+            var args = argsʗp.slice();
             if (message.Category() == diagnostics.CategoryMessage && ᏑlastError.ValueSlot != nil && start == ᏑlastError.ValueSlot.Pos() && length == ᏑlastError.ValueSlot.Len()) {
                 var err = ast.NewDiagnostic(nil, core.NewTextRange(start, start + length), message, args.ꓸꓸꓸ);
                 ᏑlastError.ValueSlot.AddRelatedInfo(err);
@@ -114,8 +107,11 @@ internal static bool checkGrammarRegularExpressionLiteral(this ж<Checker> Ꮡc,
                 ᏑlastError.ValueSlot = Ꮡc.addDiagnostic(ᏑlastError.ValueSlot);
             }
         });
-        c.regExpScanner.SetText(sourceFile.Text());
-        c.regExpScanner.ResetTokenState(node.of(ast.RegularExpressionLiteral.ᏑLiteralExpressionBase).of(ast.LiteralExpressionBase.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode().Pos());
+        var evalᴛ1 = sourceFile.Text();
+        c.regExpScanner.SetText(evalᴛ1);
+        var evalᴛ2 = node.of(ast.RegularExpressionLiteral.ᏑLiteralExpressionBase).of(ast.LiteralExpressionBase.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ3 = evalᴛ2.Pos();
+        c.regExpScanner.ResetTokenState(evalᴛ3);
         c.regExpScanner.Scan();
         var tokenIsRegularExpressionLiteral = c.regExpScanner.ReScanSlashToken(true) == ast.KindRegularExpressionLiteral;
         c.regExpScanner.SetText("");
@@ -126,7 +122,7 @@ internal static bool checkGrammarRegularExpressionLiteral(this ж<Checker> Ꮡc,
     return false;
 }
 
-internal static bool checkGrammarPrivateIdentifierExpression(this ж<Checker> Ꮡc, ж<ast.PrivateIdentifier> ᏑprivId) {
+internal static bool checkGrammarPrivateIdentifierExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.PrivateIdentifier> ᏑprivId) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var privId = ref ᏑprivId.DerefOrNull();
 
@@ -149,7 +145,7 @@ internal static bool checkGrammarPrivateIdentifierExpression(this ж<Checker> �
     return false;
 }
 
-internal static bool checkGrammarMappedType(this ж<Checker> Ꮡc, ж<ast.MappedTypeNode> Ꮡnode) {
+internal static bool checkGrammarMappedType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.MappedTypeNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (len(node.Members.Nodes) > 0) {
@@ -158,7 +154,7 @@ internal static bool checkGrammarMappedType(this ж<Checker> Ꮡc, ж<ast.Mapped
     return false;
 }
 
-internal static bool checkGrammarDecorator(this ж<Checker> Ꮡc, ж<ast.Decorator> Ꮡdecorator) {
+internal static bool checkGrammarDecorator⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Decorator> Ꮡdecorator) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var decorator = ref Ꮡdecorator.DerefOrNull();
 
@@ -218,7 +214,7 @@ internal static bool checkGrammarDecorator(this ж<Checker> Ꮡc, ж<ast.Decorat
     return false;
 }
 
-internal static bool checkGrammarExportDeclaration(this ж<Checker> Ꮡc, ж<ast.ExportDeclaration> Ꮡnode) {
+internal static bool checkGrammarExportDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ExportDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.IsTypeOnly && node.ExportClause != nil && node.ExportClause.Kind == ast.KindNamedExports) {
@@ -227,7 +223,7 @@ internal static bool checkGrammarExportDeclaration(this ж<Checker> Ꮡc, ж<ast
     return false;
 }
 
-internal static bool checkGrammarModuleElementContext(this ж<Checker> Ꮡc, ж<astꓸStatement> Ꮡnode, ж<diagnostics.Message> errorMessage) {
+internal static bool checkGrammarModuleElementContext⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸStatement> Ꮡnode, ж<diagnostics.Message> errorMessage) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var isInAppropriateContext = node.Parent.Kind == ast.KindSourceFile || node.Parent.Kind == ast.KindModuleBlock || node.Parent.Kind == ast.KindModuleDeclaration;
@@ -250,7 +246,7 @@ internal static readonly object defaultˢ = (@string)"default"u8;
 internal static readonly object privateˢ = (@string)"private"u8;
 internal static readonly object outˢ = (@string)"out"u8;
 
-internal static bool checkGrammarModifiers(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarModifiers⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -322,26 +318,31 @@ internal static bool checkGrammarModifiers(this ж<Checker> Ꮡc, ж<ast.Node> �
         } else {
             if (modifier.Kind != ast.KindReadonlyKeyword) {
                 if (node.Kind == ast.KindPropertySignature || node.Kind == ast.KindMethodSignature) {
-                    return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_cannot_appear_on_a_type_member, scanner.TokenToString(modifier.Kind));
+                    var evalᴛ1 = scanner.TokenToString(modifier.Kind);
+                    return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_cannot_appear_on_a_type_member, evalᴛ1);
                 }
                 if (node.Kind == ast.KindIndexSignature && (modifier.Kind != ast.KindStaticKeyword || !ast.IsClassLike(node.Parent))) {
-                    return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_cannot_appear_on_an_index_signature, scanner.TokenToString(modifier.Kind));
+                    var evalᴛ2 = scanner.TokenToString(modifier.Kind);
+                    return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_cannot_appear_on_an_index_signature, evalᴛ2);
                 }
             }
             if (modifier.Kind != ast.KindInKeyword && modifier.Kind != ast.KindOutKeyword && modifier.Kind != ast.KindConstKeyword) {
                 if (node.Kind == ast.KindTypeParameter) {
-                    return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_cannot_appear_on_a_type_parameter, scanner.TokenToString(modifier.Kind));
+                    var evalᴛ3 = scanner.TokenToString(modifier.Kind);
+                    return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_cannot_appear_on_a_type_parameter, evalᴛ3);
                 }
             }
             switch (modifier.Kind) {
             case var ᴛ when ᴛ == ast.KindConstKeyword: {
                 if (node.Kind != ast.KindEnumDeclaration && node.Kind != ast.KindTypeParameter) {
-                    return Ꮡc.grammarErrorOnNode(Ꮡnode, diagnostics.A_class_member_cannot_have_the_0_keyword, scanner.TokenToString(ast.KindConstKeyword));
+                    var evalᴛ4 = scanner.TokenToString(ast.KindConstKeyword);
+                    return Ꮡc.grammarErrorOnNode(Ꮡnode, diagnostics.A_class_member_cannot_have_the_0_keyword, evalᴛ4);
                 }
                 var parent = node.Parent;
                 if (node.Kind == ast.KindTypeParameter) {
                     if (!(ast.IsFunctionLikeDeclaration(parent) || ast.IsClassLike(parent) || ast.IsFunctionTypeNode(parent) || ast.IsConstructorTypeNode(parent) || ast.IsCallSignatureDeclaration(parent) || ast.IsConstructSignatureDeclaration(parent) || ast.IsMethodSignatureDeclaration(parent))) {
-                        return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_can_only_appear_on_a_type_parameter_of_a_function_method_or_class, scanner.TokenToString(modifier.Kind));
+                        var evalᴛ5 = scanner.TokenToString(modifier.Kind);
+                        return Ꮡc.grammarErrorOnNode(modifier, diagnostics.X_0_modifier_can_only_appear_on_a_type_parameter_of_a_function_method_or_class, evalᴛ5);
                     }
                 }
                 break;
@@ -619,7 +620,7 @@ internal static bool checkGrammarModifiers(this ж<Checker> Ꮡc, ж<ast.Node> �
     return false;
 }
 
-internal static bool reportObviousModifierErrors(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static bool reportObviousModifierErrors⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var modifier = c.findFirstIllegalModifier(node);
@@ -629,7 +630,7 @@ internal static bool reportObviousModifierErrors(this ж<Checker> Ꮡc, ж<ast.N
     return Ꮡc.grammarErrorOnFirstToken(modifier, diagnostics.Modifiers_cannot_appear_here);
 }
 
-internal static ж<ast.Node> findFirstModifierExcept(this ref Checker c, ж<ast.Node> Ꮡnode, ast.Kind allowedModifier) {
+internal static ж<ast.Node> findFirstModifierExcept⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode, ast.Kind allowedModifier) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var modifier = core.Find<ж<ast.Node>>(node.ModifierNodes(), ast.IsModifier);
@@ -639,7 +640,7 @@ internal static ж<ast.Node> findFirstModifierExcept(this ref Checker c, ж<ast.
     return default;
 }
 
-internal static ж<ast.Node> findFirstIllegalModifier(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> findFirstIllegalModifier⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -682,7 +683,7 @@ internal static ж<ast.Node> findFirstIllegalModifier(this ref Checker c, ж<ast
 
 }
 
-internal static bool reportObviousDecoratorErrors(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static bool reportObviousDecoratorErrors⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var decorator = c.findFirstIllegalDecorator(node);
@@ -692,7 +693,7 @@ internal static bool reportObviousDecoratorErrors(this ж<Checker> Ꮡc, ж<ast.
     return Ꮡc.grammarErrorOnFirstToken(decorator, diagnostics.Decorators_are_not_valid_here);
 }
 
-internal static ж<ast.Node> findFirstIllegalDecorator(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> findFirstIllegalDecorator⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.CanHaveIllegalDecorators(Ꮡnode)) {
@@ -703,7 +704,7 @@ internal static ж<ast.Node> findFirstIllegalDecorator(this ref Checker c, ж<as
     }
 }
 
-internal static bool checkGrammarAsyncModifier(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.Node> asyncModifier) {
+internal static bool checkGrammarAsyncModifier⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.Node> asyncModifier) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -714,16 +715,17 @@ internal static bool checkGrammarAsyncModifier(this ж<Checker> Ꮡc, ж<ast.Nod
     return Ꮡc.grammarErrorOnNode(asyncModifier, diagnostics.X_0_modifier_cannot_be_used_here, asyncˢ);
 }
 
-internal static bool checkGrammarForDisallowedTrailingComma(this ж<Checker> Ꮡc, ж<ast.NodeList> Ꮡlist, ж<diagnostics.Message> diag) {
+internal static bool checkGrammarForDisallowedTrailingComma⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.NodeList> Ꮡlist, ж<diagnostics.Message> diag) {
     ref var list = ref Ꮡlist.DerefOrNull();
 
     if (Ꮡlist != nil && list.HasTrailingComma()) {
-        return Ꮡc.grammarErrorAtPos(list.Nodes[0], list.End() - len(","), len(","), diag);
+        var evalᴛ1 = list.End();
+        return Ꮡc.grammarErrorAtPos(list.Nodes[0], evalᴛ1 - len(","), len(","), diag);
     }
     return false;
 }
 
-internal static bool checkGrammarTypeParameterList(this ж<Checker> Ꮡc, ж<ast.NodeList> ᏑtypeParameters, ж<ast.SourceFile> Ꮡfile) {
+internal static bool checkGrammarTypeParameterList⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.NodeList> ᏑtypeParameters, ж<ast.SourceFile> Ꮡfile) {
     ref var typeParameters = ref ᏑtypeParameters.DerefOrNull();
     ref var @file = ref Ꮡfile.DerefOrNull();
 
@@ -735,7 +737,7 @@ internal static bool checkGrammarTypeParameterList(this ж<Checker> Ꮡc, ж<ast
     return false;
 }
 
-internal static bool checkGrammarParameterList(this ж<Checker> Ꮡc, ж<ast.NodeList> Ꮡparameters) {
+internal static bool checkGrammarParameterList⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.NodeList> Ꮡparameters) {
     ref var parameters = ref Ꮡparameters.DerefOrNull();
 
     var seenOptionalParameter = false;
@@ -771,7 +773,7 @@ internal static bool checkGrammarParameterList(this ж<Checker> Ꮡc, ж<ast.Nod
     return false;
 }
 
-internal static bool checkGrammarForUseStrictSimpleParameterList(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarForUseStrictSimpleParameterList⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -782,7 +784,7 @@ internal static bool checkGrammarForUseStrictSimpleParameterList(this ж<Checker
             useStrictDirective = binder.FindUseStrictPrologue(ast.GetSourceFileOfNode(Ꮡnode), body.Statements());
         }
         if (useStrictDirective != nil) {
-            var nonSimpleParameters = core.Filter(node.Parameters(), (ж<ast.Node> n) => {
+            var nonSimpleParameters = core.Filter(node.Parameters(), [GoFunc("(*Checker).checkGrammarForUseStrictSimpleParameterList.func1")] (ж<ast.Node> n) => {
                 var parameter = n.AsParameterDeclaration();
                 return (~parameter).Initializer != nil || ast.IsBindingPattern(parameter.Name()) || isRestParameter(parameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
             });
@@ -810,7 +812,7 @@ internal static bool checkGrammarForUseStrictSimpleParameterList(this ж<Checker
     return false;
 }
 
-internal static bool checkGrammarFunctionLikeDeclaration(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarFunctionLikeDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var @file = ast.GetSourceFileOfNode(Ꮡnode);
@@ -818,14 +820,14 @@ internal static bool checkGrammarFunctionLikeDeclaration(this ж<Checker> Ꮡc, 
     return Ꮡc.checkGrammarModifiers(Ꮡnode) || Ꮡc.checkGrammarTypeParameterList(funcData.TypeParameters, @file) || Ꮡc.checkGrammarParameterList(funcData.Parameters) || Ꮡc.checkGrammarArrowFunction(Ꮡnode, @file) || (ast.IsFunctionLikeDeclaration(Ꮡnode) && Ꮡc.checkGrammarForUseStrictSimpleParameterList(Ꮡnode));
 }
 
-internal static bool checkGrammarClassLikeDeclaration(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarClassLikeDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var @file = ast.GetSourceFileOfNode(Ꮡnode);
     return Ꮡc.checkGrammarClassDeclarationHeritageClauses(Ꮡnode, @file) || Ꮡc.checkGrammarTypeParameterList(node.TypeParameterList(), @file);
 }
 
-internal static bool checkGrammarArrowFunction(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.SourceFile> Ꮡfile) {
+internal static bool checkGrammarArrowFunction⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.SourceFile> Ꮡfile) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var @file = ref Ꮡfile.DerefOrNull();
 
@@ -850,7 +852,7 @@ internal static bool checkGrammarArrowFunction(this ж<Checker> Ꮡc, ж<ast.Nod
     return strings.ContainsFunc(arrowFullText, stringutil.IsLineBreak) && Ꮡc.grammarErrorOnNode(equalsGreaterThanToken, diagnostics.Line_terminator_not_permitted_before_arrow);
 }
 
-internal static bool checkGrammarIndexSignatureParameters(this ж<Checker> Ꮡc, ж<ast.IndexSignatureDeclaration> Ꮡnode) {
+internal static bool checkGrammarIndexSignatureParameters⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.IndexSignatureDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var paramNodes = node.Parameters.Nodes;
@@ -882,7 +884,7 @@ internal static bool checkGrammarIndexSignatureParameters(this ж<Checker> Ꮡc,
         return Ꮡc.grammarErrorOnNode(parameter.Name(), diagnostics.An_index_signature_parameter_must_have_a_type_annotation);
     }
     var t = Ꮡc.getTypeFromTypeNode(typeNode);
-    if (someType(t, (ж<Type> tΔ1) => (TypeFlags)(tΔ1.flags & TypeFlagsStringOrNumberLiteralOrUnique) != 0) || Ꮡc.isGenericType(t)) {
+    if (someType(t, [GoFunc("(*Checker).checkGrammarIndexSignatureParameters.func1")] (ж<Type> tΔ1) => (TypeFlags)(tΔ1.flags & TypeFlagsStringOrNumberLiteralOrUnique) != 0) || Ꮡc.isGenericType(t)) {
         return Ꮡc.grammarErrorOnNode(parameter.Name(), diagnostics.An_index_signature_parameter_type_cannot_be_a_literal_type_or_generic_type_Consider_using_a_mapped_object_type_instead);
     }
     if (!everyType(t, Ꮡc.isValidIndexKeyType)) {
@@ -894,11 +896,11 @@ internal static bool checkGrammarIndexSignatureParameters(this ж<Checker> Ꮡc,
     return false;
 }
 
-internal static bool checkGrammarIndexSignature(this ж<Checker> Ꮡc, ж<ast.IndexSignatureDeclaration> node) {
+internal static bool checkGrammarIndexSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.IndexSignatureDeclaration> node) {
     return Ꮡc.checkGrammarModifiers(node.of(ast.IndexSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) || Ꮡc.checkGrammarIndexSignatureParameters(node);
 }
 
-internal static bool checkGrammarForAtLeastOneTypeArgument(this ж<Checker> Ꮡc, ж<ast.Node> node, ж<ast.NodeList> ᏑtypeArguments) {
+internal static bool checkGrammarForAtLeastOneTypeArgument⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, ж<ast.NodeList> ᏑtypeArguments) {
     ref var typeArguments = ref ᏑtypeArguments.DerefOrNull();
 
     if (ᏑtypeArguments != nil && len(typeArguments.Nodes) == 0) {
@@ -910,11 +912,11 @@ internal static bool checkGrammarForAtLeastOneTypeArgument(this ж<Checker> Ꮡc
     return false;
 }
 
-internal static bool checkGrammarTypeArguments(this ж<Checker> Ꮡc, ж<ast.Node> node, ж<ast.NodeList> typeArguments) {
+internal static bool checkGrammarTypeArguments⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, ж<ast.NodeList> typeArguments) {
     return Ꮡc.checkGrammarForDisallowedTrailingComma(typeArguments, diagnostics.Trailing_comma_not_allowed) || Ꮡc.checkGrammarForAtLeastOneTypeArgument(node, typeArguments);
 }
 
-internal static bool checkGrammarTaggedTemplateChain(this ж<Checker> Ꮡc, ж<ast.TaggedTemplateExpression> Ꮡnode) {
+internal static bool checkGrammarTaggedTemplateChain⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.TaggedTemplateExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.QuestionDotToken != nil || (ast.NodeFlags)(node.Flags & ast.NodeFlagsOptionalChain) != 0) {
@@ -923,7 +925,7 @@ internal static bool checkGrammarTaggedTemplateChain(this ж<Checker> Ꮡc, ж<a
     return false;
 }
 
-internal static bool checkGrammarHeritageClause(this ж<Checker> Ꮡc, ж<ast.HeritageClause> Ꮡnode) {
+internal static bool checkGrammarHeritageClause⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.HeritageClause> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var types = node.Types;
@@ -943,7 +945,7 @@ internal static bool checkGrammarHeritageClause(this ж<Checker> Ꮡc, ж<ast.He
     return false;
 }
 
-internal static bool checkGrammarExpressionWithTypeArguments(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarExpressionWithTypeArguments⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsExpressionWithTypeArguments(Ꮡnode) && node.Expression().Kind == ast.KindImportKeyword && node.TypeArgumentList() != nil) {
@@ -952,7 +954,7 @@ internal static bool checkGrammarExpressionWithTypeArguments(this ж<Checker> �
     return Ꮡc.checkGrammarTypeArguments(Ꮡnode, node.TypeArgumentList());
 }
 
-internal static bool checkGrammarClassDeclarationHeritageClauses(this ж<Checker> Ꮡc, ж<astꓸClassLikeDeclaration> Ꮡnode, ж<ast.SourceFile> @file) {
+internal static bool checkGrammarClassDeclarationHeritageClauses⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸClassLikeDeclaration> Ꮡnode, ж<ast.SourceFile> @file) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var seenExtendsClause = false;
@@ -996,7 +998,7 @@ internal static bool checkGrammarClassDeclarationHeritageClauses(this ж<Checker
     return false;
 }
 
-internal static bool checkGrammarInterfaceDeclaration(this ж<Checker> Ꮡc, ж<ast.InterfaceDeclaration> Ꮡnode) {
+internal static bool checkGrammarInterfaceDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.InterfaceDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.HeritageClauses != nil) {
@@ -1027,7 +1029,7 @@ internal static bool checkGrammarInterfaceDeclaration(this ж<Checker> Ꮡc, ж<
     return false;
 }
 
-internal static bool checkGrammarComputedPropertyName(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarComputedPropertyName⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind != ast.KindComputedPropertyName) {
@@ -1041,7 +1043,7 @@ internal static bool checkGrammarComputedPropertyName(this ж<Checker> Ꮡc, ж<
     return false;
 }
 
-internal static bool checkGrammarForGenerator(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarForGenerator⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var bodyData = node.BodyData(); if (bodyData != nil && bodyData.AsteriskToken != nil) {
@@ -1059,19 +1061,19 @@ internal static bool checkGrammarForGenerator(this ж<Checker> Ꮡc, ж<ast.Node
     return false;
 }
 
-internal static bool checkGrammarForInvalidQuestionMark(this ж<Checker> Ꮡc, ж<astꓸTokenNode> ᏑpostfixToken, ж<diagnostics.Message> message) {
+internal static bool checkGrammarForInvalidQuestionMark⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸTokenNode> ᏑpostfixToken, ж<diagnostics.Message> message) {
     ref var postfixToken = ref ᏑpostfixToken.DerefOrNull();
 
     return ᏑpostfixToken != nil && postfixToken.Kind == ast.KindQuestionToken && Ꮡc.grammarErrorOnNode(ᏑpostfixToken, message);
 }
 
-internal static bool checkGrammarForInvalidExclamationToken(this ж<Checker> Ꮡc, ж<astꓸTokenNode> ᏑpostfixToken, ж<diagnostics.Message> message) {
+internal static bool checkGrammarForInvalidExclamationToken⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸTokenNode> ᏑpostfixToken, ж<diagnostics.Message> message) {
     ref var postfixToken = ref ᏑpostfixToken.DerefOrNull();
 
     return ᏑpostfixToken != nil && postfixToken.Kind == ast.KindExclamationToken && Ꮡc.grammarErrorOnNode(ᏑpostfixToken, message);
 }
 
-internal static bool checkGrammarObjectLiteralExpression(this ж<Checker> Ꮡc, ж<ast.ObjectLiteralExpression> Ꮡnode, bool inDestructuring) {
+internal static bool checkGrammarObjectLiteralExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ObjectLiteralExpression> Ꮡnode, bool inDestructuring) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var seen = new map<@string, DeclarationMeaning>();
@@ -1101,7 +1103,7 @@ internal static bool checkGrammarObjectLiteralExpression(this ж<Checker> Ꮡc, 
             if (shorthandProp.ObjectAssignmentInitializer != nil) {
                 ref var lastNodeBeforeInitializer = ref heap<ж<ast.Node>>(out var ᏑlastNodeBeforeInitializer);
                 var shorthandPropʗ1 = shorthandProp;
-                shorthandProp.ForEachChild((ж<ast.Node> child) => {
+                shorthandProp.ForEachChild([GoFunc("(*Checker).checkGrammarObjectLiteralExpression.func1")] (ж<ast.Node> child) => {
                     if (child != shorthandPropʗ1.ObjectAssignmentInitializer) {
                         ᏑlastNodeBeforeInitializer.ValueSlot = child;
                         return false;
@@ -1121,13 +1123,15 @@ internal static bool checkGrammarObjectLiteralExpression(this ж<Checker> Ꮡc, 
             if (ast.CanHaveModifiers(prop)) {
                 foreach (var (_, mod) in range(modifiers)) {
                     if (ast.IsModifier(mod) && (mod.Kind != ast.KindAsyncKeyword || prop.Kind != ast.KindMethodDeclaration)) {
-                        Ꮡc.grammarErrorOnNode(mod, diagnostics.X_0_modifier_cannot_be_used_here, scanner.GetTextOfNode(mod));
+                        var evalᴛ1 = scanner.GetTextOfNode(mod);
+                        Ꮡc.grammarErrorOnNode(mod, diagnostics.X_0_modifier_cannot_be_used_here, evalᴛ1);
                     }
                 }
             } else if (ast.CanHaveIllegalModifiers(prop)) {
                 foreach (var (_, mod) in range(modifiers)) {
                     if (ast.IsModifier(mod)) {
-                        Ꮡc.grammarErrorOnNode(mod, diagnostics.X_0_modifier_cannot_be_used_here, scanner.GetTextOfNode(mod));
+                        var evalᴛ2 = scanner.GetTextOfNode(mod);
+                        Ꮡc.grammarErrorOnNode(mod, diagnostics.X_0_modifier_cannot_be_used_here, evalᴛ2);
                     }
                 }
             }
@@ -1186,9 +1190,11 @@ internal static bool checkGrammarObjectLiteralExpression(this ж<Checker> Ꮡc, 
                 seen[effectiveName] = currentKind;
             } else {
                 if (((DeclarationMeaning)(currentKind & DeclarationMeaningMethod) != 0) && ((DeclarationMeaning)(existingKind & DeclarationMeaningMethod) != 0)) {
-                    Ꮡc.grammarErrorOnNode(name, diagnostics.Duplicate_identifier_0, scanner.GetTextOfNode(name));
+                    var evalᴛ3 = scanner.GetTextOfNode(name);
+                    Ꮡc.grammarErrorOnNode(name, diagnostics.Duplicate_identifier_0, evalᴛ3);
                 } else if (((DeclarationMeaning)(currentKind & DeclarationMeaningPropertyAssignment) != 0) && ((DeclarationMeaning)(existingKind & DeclarationMeaningPropertyAssignment) != 0)) {
-                    Ꮡc.grammarErrorOnNode(name, diagnostics.An_object_literal_cannot_have_multiple_properties_with_the_same_name, scanner.GetTextOfNode(name));
+                    var evalᴛ4 = scanner.GetTextOfNode(name);
+                    Ꮡc.grammarErrorOnNode(name, diagnostics.An_object_literal_cannot_have_multiple_properties_with_the_same_name, evalᴛ4);
                 } else if (((DeclarationMeaning)(currentKind & DeclarationMeaningGetOrSetAccessor) != 0) && ((DeclarationMeaning)(existingKind & DeclarationMeaningGetOrSetAccessor) != 0)) {
                     if (existingKind != DeclarationMeaningGetOrSetAccessor && currentKind != existingKind) {
                         seen[effectiveName] = (DeclarationMeaning)(currentKind | existingKind);
@@ -1205,7 +1211,7 @@ internal static bool checkGrammarObjectLiteralExpression(this ж<Checker> Ꮡc, 
     return false;
 }
 
-internal static bool checkGrammarJsxElement(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarJsxElement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡc.checkGrammarJsxName(node.TagName());
@@ -1231,7 +1237,7 @@ internal static bool checkGrammarJsxElement(this ж<Checker> Ꮡc, ж<ast.Node> 
     return false;
 }
 
-internal static bool checkGrammarJsxName(this ж<Checker> Ꮡc, ж<astꓸJsxTagNameExpression> Ꮡnode) {
+internal static bool checkGrammarJsxName⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸJsxTagNameExpression> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1246,7 +1252,7 @@ internal static bool checkGrammarJsxName(this ж<Checker> Ꮡc, ж<astꓸJsxTagN
     return false;
 }
 
-internal static bool checkGrammarJsxExpression(this ж<Checker> Ꮡc, ж<ast.JsxExpression> Ꮡnode) {
+internal static bool checkGrammarJsxExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.JsxExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Expression != nil && ast.IsCommaSequence(node.Expression)) {
@@ -1256,7 +1262,7 @@ internal static bool checkGrammarJsxExpression(this ж<Checker> Ꮡc, ж<ast.Jsx
     return false;
 }
 
-internal static bool checkGrammarForInOrForOfStatement(this ж<Checker> Ꮡc, ж<ast.ForInOrOfStatement> ᏑforInOrOfStatement) {
+internal static bool checkGrammarForInOrForOfStatement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ForInOrOfStatement> ᏑforInOrOfStatement) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var forInOrOfStatement = ref ᏑforInOrOfStatement.DerefOrNull();
 
@@ -1277,7 +1283,8 @@ internal static bool checkGrammarForInOrForOfStatement(this ж<Checker> Ꮡc, ж
                     var matchᴛ1 = false;
                     if (exprᴛ1 == core.ModuleKindNode16 || exprᴛ1 == core.ModuleKindNode18 || exprᴛ1 == core.ModuleKindNode20 || exprᴛ1 == core.ModuleKindNodeNext) { matchᴛ1 = true;
                         do {
-                            var sourceFileMetaData = c.program.GetSourceFileMetaData(sourceFile.Path());
+                            var evalᴛ1 = sourceFile.Path();
+                            var sourceFileMetaData = c.program.GetSourceFileMetaData(evalᴛ1);
                             if (sourceFileMetaData.ImpliedNodeFormat == core.ModuleKindCommonJS) {
                                 Ꮡc.addDiagnostic(createDiagnosticForNode(forInOrOfStatement.AwaitModifier, diagnostics.The_current_file_is_a_CommonJS_module_and_cannot_use_await_at_the_top_level));
                                 break;
@@ -1363,7 +1370,7 @@ internal static bool checkGrammarForInOrForOfStatement(this ж<Checker> Ꮡc, ж
     return false;
 }
 
-internal static bool checkGrammarAccessor(this ж<Checker> Ꮡc, ж<astꓸAccessorDeclaration> Ꮡaccessor) {
+internal static bool checkGrammarAccessor⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸAccessorDeclaration> Ꮡaccessor) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var accessor = ref Ꮡaccessor.DerefOrNull();
 
@@ -1418,19 +1425,20 @@ internal static bool checkGrammarAccessor(this ж<Checker> Ꮡc, ж<astꓸAccess
     return false;
 }
 
-internal static bool doesAccessorHaveCorrectParameterCount(this ref Checker c, ж<astꓸAccessorDeclaration> Ꮡaccessor) {
+internal static bool doesAccessorHaveCorrectParameterCount⁔(/*this*/ ref Checker c, ж<astꓸAccessorDeclaration> Ꮡaccessor) {
     ref var accessor = ref Ꮡaccessor.DerefOrNull();
 
     return c.getAccessorThisParameter(Ꮡaccessor) != nil || len(accessor.Parameters()) == core.IfElse<nint>(accessor.Kind == ast.KindGetAccessor, 0, 1);
 }
 
-internal static bool checkGrammarTypeOperatorNode(this ж<Checker> Ꮡc, ж<ast.TypeOperatorNode> Ꮡnode) {
+internal static bool checkGrammarTypeOperatorNode⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.TypeOperatorNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Operator == ast.KindUniqueKeyword) {
         var innerType = node.Type;
         if (innerType.Kind != ast.KindSymbolKeyword) {
-            return Ꮡc.grammarErrorOnNode(innerType, diagnostics.X_0_expected, scanner.TokenToString(ast.KindSymbolKeyword));
+            var evalᴛ1 = scanner.TokenToString(ast.KindSymbolKeyword);
+            return Ꮡc.grammarErrorOnNode(innerType, diagnostics.X_0_expected, evalᴛ1);
         }
         var parent = ast.WalkUpParenthesizedTypes(node.Parent);
         switch (parent.Kind) {
@@ -1466,14 +1474,16 @@ internal static bool checkGrammarTypeOperatorNode(this ж<Checker> Ꮡc, ж<ast.
     } else if (node.Operator == ast.KindReadonlyKeyword) {
         var innerType = node.Type;
         if (innerType.Kind != ast.KindArrayType && innerType.Kind != ast.KindTupleType) {
-            return Ꮡc.grammarErrorOnFirstToken(Ꮡnode.of(ast.TypeOperatorNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), diagnostics.X_readonly_type_modifier_is_only_permitted_on_array_and_tuple_literal_types, scanner.TokenToString(ast.KindSymbolKeyword));
+            var evalᴛ2 = Ꮡnode.of(ast.TypeOperatorNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            var evalᴛ3 = scanner.TokenToString(ast.KindSymbolKeyword);
+            return Ꮡc.grammarErrorOnFirstToken(evalᴛ2, diagnostics.X_readonly_type_modifier_is_only_permitted_on_array_and_tuple_literal_types, evalᴛ3);
         }
     }
 
     return false;
 }
 
-internal static bool checkGrammarForInvalidDynamicName(this ж<Checker> Ꮡc, ж<astꓸDeclarationName> Ꮡnode, ж<diagnostics.Message> message) {
+internal static bool checkGrammarForInvalidDynamicName⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸDeclarationName> Ꮡnode, ж<diagnostics.Message> message) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!Ꮡc.isNonBindableDynamicName(Ꮡnode)) {
@@ -1493,11 +1503,11 @@ internal static bool checkGrammarForInvalidDynamicName(this ж<Checker> Ꮡc, ж
     return false;
 }
 
-internal static bool isNonBindableDynamicName(this ж<Checker> Ꮡc, ж<astꓸDeclarationName> node) {
+internal static bool isNonBindableDynamicName⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸDeclarationName> node) {
     return ast.IsDynamicName(node) && !Ꮡc.isLateBindableName(node);
 }
 
-internal static bool checkGrammarMethod(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarMethod⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (Ꮡc.checkGrammarFunctionLikeDeclaration(Ꮡnode)) {
@@ -1541,7 +1551,7 @@ internal static bool checkGrammarMethod(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡn
     return false;
 }
 
-internal static bool checkGrammarBreakOrContinueStatement(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarBreakOrContinueStatement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var targetLabel = node.Label();
@@ -1600,7 +1610,7 @@ internal static bool checkGrammarBreakOrContinueStatement(this ж<Checker> Ꮡc,
     }
 }
 
-internal static bool checkGrammarBindingElement(this ж<Checker> Ꮡc, ж<ast.BindingElement> Ꮡnode) {
+internal static bool checkGrammarBindingElement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.BindingElement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.DotDotDotToken != nil) {
@@ -1627,7 +1637,7 @@ internal static readonly object awaitUsingˢ = (@string)"await using"u8;
 internal static readonly object usingˢ = (@string)"using"u8;
 internal static readonly object constˢ = (@string)"const"u8;
 
-internal static bool checkGrammarVariableDeclaration(this ж<Checker> Ꮡc, ж<ast.VariableDeclaration> Ꮡnode) {
+internal static bool checkGrammarVariableDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.VariableDeclaration> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1691,7 +1701,7 @@ internal static bool checkGrammarVariableDeclaration(this ж<Checker> Ꮡc, ж<a
     return blockScopeKind != 0 && Ꮡc.checkGrammarNameInLetOrConstDeclarations(node.Name());
 }
 
-internal static bool checkGrammarForEsModuleMarkerInBindingName(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡname) {
+internal static bool checkGrammarForEsModuleMarkerInBindingName⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (ast.IsIdentifier(Ꮡname)) {
@@ -1708,7 +1718,7 @@ internal static bool checkGrammarForEsModuleMarkerInBindingName(this ж<Checker>
     return false;
 }
 
-internal static bool checkGrammarNameInLetOrConstDeclarations(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡname) {
+internal static bool checkGrammarNameInLetOrConstDeclarations⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (name.Kind == ast.KindIdentifier) {
@@ -1727,7 +1737,7 @@ internal static bool checkGrammarNameInLetOrConstDeclarations(this ж<Checker> �
     return false;
 }
 
-internal static bool checkGrammarVariableDeclarationList(this ж<Checker> Ꮡc, ж<ast.VariableDeclarationList> ᏑdeclarationList) {
+internal static bool checkGrammarVariableDeclarationList⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.VariableDeclarationList> ᏑdeclarationList) {
     ref var declarationList = ref ᏑdeclarationList.DerefOrNull();
 
     var declarations = declarationList.Declarations;
@@ -1759,7 +1769,7 @@ internal static bool checkGrammarVariableDeclarationList(this ж<Checker> Ꮡc, 
     return false;
 }
 
-internal static bool checkGrammarAwaitOrAwaitUsing(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarAwaitOrAwaitUsing⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1797,7 +1807,8 @@ internal static bool checkGrammarAwaitOrAwaitUsing(this ж<Checker> Ꮡc, ж<ast
                 var matchᴛ1 = false;
                 if (exprᴛ1 == core.ModuleKindNode16 || exprᴛ1 == core.ModuleKindNode18 || exprᴛ1 == core.ModuleKindNode20 || exprᴛ1 == core.ModuleKindNodeNext) { matchᴛ1 = true;
                     do {
-                        var sourceFileMetaData = c.program.GetSourceFileMetaData(sourceFile.Path());
+                        var evalᴛ1 = sourceFile.Path();
+                        var sourceFileMetaData = c.program.GetSourceFileMetaData(evalᴛ1);
                         if (sourceFileMetaData.ImpliedNodeFormat == core.ModuleKindCommonJS) {
                             if (!spanCalculated) {
                                 span = scanner.GetRangeOfTokenAtPosition(sourceFile, node.Pos());
@@ -1861,7 +1872,7 @@ internal static bool checkGrammarAwaitOrAwaitUsing(this ж<Checker> Ꮡc, ж<ast
     return hasError;
 }
 
-internal static bool checkGrammarYieldExpression(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarYieldExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1877,7 +1888,7 @@ internal static bool checkGrammarYieldExpression(this ж<Checker> Ꮡc, ж<ast.N
     return hasError;
 }
 
-internal static bool checkGrammarForDisallowedBlockScopedVariableStatement(this ж<Checker> Ꮡc, ж<ast.VariableStatement> Ꮡnode) {
+internal static bool checkGrammarForDisallowedBlockScopedVariableStatement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.VariableStatement> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1914,7 +1925,7 @@ internal static bool checkGrammarForDisallowedBlockScopedVariableStatement(this 
     return false;
 }
 
-internal static bool containerAllowsBlockScopedVariable(this ref Checker c, ж<ast.Node> Ꮡparent) {
+internal static bool containerAllowsBlockScopedVariable⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡparent) {
     ref var parent = ref Ꮡparent.DerefOrNull();
 
     switch (parent.Kind) {
@@ -1932,7 +1943,7 @@ internal static bool containerAllowsBlockScopedVariable(this ref Checker c, ж<a
 internal static readonly object targetˢ = (@string)"target"u8;
 internal static readonly object metaˢ = (@string)"meta"u8;
 
-internal static bool checkGrammarMetaProperty(this ж<Checker> Ꮡc, ж<ast.MetaProperty> Ꮡnode) {
+internal static bool checkGrammarMetaProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.MetaProperty> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var nodeName = node.Name();
@@ -1941,7 +1952,8 @@ internal static bool checkGrammarMetaProperty(this ж<Checker> Ꮡc, ж<ast.Meta
     switch (node.KeywordToken) {
     case var ᴛ when ᴛ == ast.KindNewKeyword: {
         if (nameText != "target"u8) {
-            return Ꮡc.grammarErrorOnNode(nodeName, diagnostics.X_0_is_not_a_valid_meta_property_for_keyword_1_Did_you_mean_2, nameText, scanner.TokenToString(node.KeywordToken), targetˢ);
+            var evalᴛ1 = scanner.TokenToString(node.KeywordToken);
+            return Ꮡc.grammarErrorOnNode(nodeName, diagnostics.X_0_is_not_a_valid_meta_property_for_keyword_1_Did_you_mean_2, nameText, evalᴛ1, targetˢ);
         }
         break;
     }
@@ -1956,7 +1968,8 @@ internal static bool checkGrammarMetaProperty(this ж<Checker> Ꮡc, ж<ast.Meta
                 if (isCallee) {
                     return Ꮡc.grammarErrorOnNode(nodeName, diagnostics.X_0_is_not_a_valid_meta_property_for_keyword_import_Did_you_mean_meta_or_defer, nameText);
                 }
-                return Ꮡc.grammarErrorOnNode(nodeName, diagnostics.X_0_is_not_a_valid_meta_property_for_keyword_1_Did_you_mean_2, nameText, scanner.TokenToString(node.KeywordToken), metaˢ);
+                var evalᴛ2 = scanner.TokenToString(node.KeywordToken);
+                return Ꮡc.grammarErrorOnNode(nodeName, diagnostics.X_0_is_not_a_valid_meta_property_for_keyword_1_Did_you_mean_2, nameText, evalᴛ2, metaˢ);
             }
         }
         break;
@@ -1965,7 +1978,7 @@ internal static bool checkGrammarMetaProperty(this ж<Checker> Ꮡc, ж<ast.Meta
     return false;
 }
 
-internal static bool checkGrammarConstructorTypeParameters(this ж<Checker> Ꮡc, ж<ast.ConstructorDeclaration> Ꮡnode) {
+internal static bool checkGrammarConstructorTypeParameters⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ConstructorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var range_ = node.TypeParameters;
@@ -1982,7 +1995,7 @@ internal static bool checkGrammarConstructorTypeParameters(this ж<Checker> Ꮡc
     return false;
 }
 
-internal static bool checkGrammarConstructorTypeAnnotation(this ж<Checker> Ꮡc, ж<ast.ConstructorDeclaration> Ꮡnode) {
+internal static bool checkGrammarConstructorTypeAnnotation⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ConstructorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var t = node.Type;
@@ -1992,7 +2005,7 @@ internal static bool checkGrammarConstructorTypeAnnotation(this ж<Checker> Ꮡc
     return false;
 }
 
-internal static bool checkGrammarProperty(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var propertyName = node.Name();
@@ -2056,7 +2069,7 @@ internal static bool checkGrammarProperty(this ж<Checker> Ꮡc, ж<ast.Node> �
     return false;
 }
 
-internal static bool checkAmbientInitializer(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkAmbientInitializer⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2101,8 +2114,6 @@ internal static bool checkAmbientInitializer(this ж<Checker> Ꮡc, ж<ast.Node>
     return false;
 }
 
-} partial class checker_package {
-
 internal static bool isInitializerStringOrNumberLiteralExpression(ж<astꓸExpression> Ꮡexpr) {
     ref var expr = ref Ꮡexpr.DerefOrNull();
 
@@ -2124,9 +2135,7 @@ internal static bool isInitializerBigIntLiteralExpression(ж<astꓸExpression> �
     return false;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isInitializerSimpleLiteralEnumReference(this ж<Checker> Ꮡc, ж<astꓸExpression> Ꮡexpr) {
+internal static bool isInitializerSimpleLiteralEnumReference⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸExpression> Ꮡexpr) {
     ref var expr = ref Ꮡexpr.DerefOrNull();
 
     if (ast.IsPropertyAccessExpression(Ꮡexpr)) {
@@ -2142,7 +2151,7 @@ internal static bool isInitializerSimpleLiteralEnumReference(this ж<Checker> �
     return false;
 }
 
-internal static bool checkGrammarTopLevelElementForRequiredDeclareModifier(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarTopLevelElementForRequiredDeclareModifier⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindInterfaceDeclaration || node.Kind == ast.KindTypeAliasDeclaration || node.Kind == ast.KindImportDeclaration || node.Kind == ast.KindJSImportDeclaration || node.Kind == ast.KindImportEqualsDeclaration || node.Kind == ast.KindExportDeclaration || node.Kind == ast.KindExportAssignment || node.Kind == ast.KindNamespaceExportDeclaration || ast.HasSyntacticModifier(Ꮡnode, (ast.ModifierFlags)((ast.ModifierFlags)(ast.ModifierFlagsAmbient | ast.ModifierFlagsExport) | ast.ModifierFlagsDefault))) {
@@ -2152,7 +2161,7 @@ internal static bool checkGrammarTopLevelElementForRequiredDeclareModifier(this 
     return Ꮡc.grammarErrorOnFirstToken(Ꮡnode, diagnostics.Top_level_declarations_in_d_ts_files_must_start_with_either_a_declare_or_export_modifier);
 }
 
-internal static bool checkGrammarTopLevelElementsForRequiredDeclareModifier(this ж<Checker> Ꮡc, ж<ast.SourceFile> Ꮡfile) {
+internal static bool checkGrammarTopLevelElementsForRequiredDeclareModifier⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
     foreach (var (_, decl) in range(@file.Statements.Nodes)) {
@@ -2165,13 +2174,13 @@ internal static bool checkGrammarTopLevelElementsForRequiredDeclareModifier(this
     return false;
 }
 
-internal static bool checkGrammarSourceFile(this ж<Checker> Ꮡc, ж<ast.SourceFile> Ꮡnode) {
+internal static bool checkGrammarSourceFile⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.SourceFile> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) != 0 && Ꮡc.checkGrammarTopLevelElementsForRequiredDeclareModifier(Ꮡnode);
 }
 
-internal static bool checkGrammarStatementInAmbientContext(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarStatementInAmbientContext⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2194,7 +2203,7 @@ internal static bool checkGrammarStatementInAmbientContext(this ж<Checker> Ꮡc
     return false;
 }
 
-internal static void checkGrammarNumericLiteral(this ж<Checker> Ꮡc, ж<ast.NumericLiteral> Ꮡnode) {
+internal static void checkGrammarNumericLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.NumericLiteral> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     @string nodeText = scanner.GetTextOfNode(Ꮡnode.of(ast.NumericLiteral.ᏑLiteralExpressionBase).of(ast.LiteralExpressionBase.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -2214,7 +2223,7 @@ internal static void checkGrammarNumericLiteral(this ж<Checker> Ꮡc, ж<ast.Nu
     Ꮡc.addErrorOrSuggestion(false, createDiagnosticForNode(Ꮡnode.of(ast.NumericLiteral.ᏑLiteralExpressionBase).of(ast.LiteralExpressionBase.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), diagnostics.Numeric_literals_with_absolute_values_equal_to_2_53_or_greater_are_too_large_to_be_represented_accurately_as_integers));
 }
 
-internal static bool checkGrammarBigIntLiteral(this ж<Checker> Ꮡc, ж<ast.BigIntLiteral> Ꮡnode) {
+internal static bool checkGrammarBigIntLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.BigIntLiteral> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2229,7 +2238,7 @@ internal static bool checkGrammarBigIntLiteral(this ж<Checker> Ꮡc, ж<ast.Big
     return false;
 }
 
-internal static bool checkGrammarImportClause(this ж<Checker> Ꮡc, ж<ast.ImportClause> Ꮡnode) {
+internal static bool checkGrammarImportClause⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ImportClause> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2259,7 +2268,7 @@ internal static bool checkGrammarImportClause(this ж<Checker> Ꮡc, ж<ast.Impo
     return false;
 }
 
-internal static bool checkGrammarImportAttributeValues(this ж<Checker> Ꮡc, ж<ast.ImportAttributes> Ꮡnode) {
+internal static bool checkGrammarImportAttributeValues⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ImportAttributes> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var hasError = false;
@@ -2274,7 +2283,7 @@ internal static bool checkGrammarImportAttributeValues(this ж<Checker> Ꮡc, ж
     return hasError;
 }
 
-internal static bool checkGrammarTypeOnlyNamedImportsOrExports(this ж<Checker> Ꮡc, ж<ast.Node> ᏑnamedBindings) {
+internal static bool checkGrammarTypeOnlyNamedImportsOrExports⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> ᏑnamedBindings) {
     ref var namedBindings = ref ᏑnamedBindings.DerefOrNull();
 
     var nodeList = namedBindings.ElementList();
@@ -2297,7 +2306,7 @@ internal static bool checkGrammarTypeOnlyNamedImportsOrExports(this ж<Checker> 
     return false;
 }
 
-internal static bool checkGrammarImportCallExpression(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool checkGrammarImportCallExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2340,7 +2349,7 @@ internal static bool checkGrammarImportCallExpression(this ж<Checker> Ꮡc, ж<
     return false;
 }
 
-internal static bool checkGrammarImportAttributesType(this ж<Checker> Ꮡc, ж<ast.TypeLiteralNode> Ꮡattributes) {
+internal static bool checkGrammarImportAttributesType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.TypeLiteralNode> Ꮡattributes) {
     ref var attributes = ref Ꮡattributes.DerefOrNull();
 
     var members = attributes.Members;
@@ -2370,7 +2379,8 @@ internal static bool checkGrammarImportAttributesType(this ж<Checker> Ꮡc, ж<
             return Ꮡc.grammarErrorOnNode(name, diagnostics.An_import_attributes_property_must_have_a_string_literal_or_identifier_name);
         }
         if (name.Text() == "resolution-mode"u8) {
-            return Ꮡc.grammarErrorOnNode(name, diagnostics.X_0_is_not_a_valid_key_for_an_import_attributes_type, name.Text());
+            var evalᴛ1 = name.Text();
+            return Ꮡc.grammarErrorOnNode(name, diagnostics.X_0_is_not_a_valid_key_for_an_import_attributes_type, evalᴛ1);
         }
 
         var typeNode = propertySignature.Value.Type;
@@ -2381,4 +2391,4 @@ internal static bool checkGrammarImportAttributesType(this ж<Checker> Ꮡc, ж<
     return false;
 }
 
-} // end checkerᴛChecker
+} // end checker_package

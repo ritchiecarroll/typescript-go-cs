@@ -9,7 +9,6 @@ using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using Δvfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using math;
-using static module_package;
 
 partial class module_package {
 
@@ -48,20 +47,16 @@ partial struct PackageId {
     public @string PeerDependencies;
 }
 
-} partial class moduleᴛPackageId {
-
-public static @string String(this ref PackageId p) {
+internal static @string String⁔(/*this*/ ref PackageId p) {
     return fmt.Sprintf("%s@%s%s"u8, p.PackageName(), p.Version, p.PeerDependencies);
 }
 
-public static @string PackageName(this ref PackageId p) {
+internal static @string PackageName⁔(/*this*/ ref PackageId p) {
     if (p.SubModuleName != ""u8) {
         return p.Name + "/"u8 + p.SubModuleName;
     }
     return p.Name;
 }
-
-} partial class module_package {
 
 partial struct ResolvedModule {
     public slice<ж<ast.Diagnostic>> ResolutionDiagnostics;
@@ -75,15 +70,11 @@ partial struct ResolvedModule {
     public @string AlternateResult;
 }
 
-} partial class moduleᴛResolvedModule {
-
-public static bool IsResolved(this ж<ResolvedModule> Ꮡr) {
+internal static bool IsResolved⁔(/*this*/ ж<ResolvedModule> Ꮡr) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     return Ꮡr != nil && r.ResolvedFileName != ""u8;
 }
-
-} partial class module_package {
 
 partial struct ResolvedTypeReferenceDirective {
     public slice<ж<ast.Diagnostic>> ResolutionDiagnostics;
@@ -94,13 +85,9 @@ partial struct ResolvedTypeReferenceDirective {
     public bool IsExternalLibraryImport;
 }
 
-} partial class moduleᴛResolvedTypeReferenceDirective {
-
-public static bool IsResolved(this ref ResolvedTypeReferenceDirective r) {
+internal static bool IsResolved⁔(/*this*/ ref ResolvedTypeReferenceDirective r) {
     return r.ResolvedFileName != ""u8;
 }
-
-} partial class module_package {
 
 partial struct extensions /*num:int32*/;
 
@@ -110,14 +97,10 @@ internal static extensions extensionsDeclaration => 4;
 internal static extensions extensionsJson => 8;
 internal static extensions extensionsImplementationFiles => /* extensionsTypeScript | extensionsJavaScript */ 3;
 
-} partial class moduleᴛextensions {
-
-internal static @string String(this extensions e) {
-    var resultᴷ = new stackAppend<@string>();
-
+internal static @string String⁔(/*this*/ extensions e) {
     var result = new slice<@string>(0, bits.OnesCount((nuint)e));
     if ((extensions)(e & extensionsTypeScript) != 0) {
-        result = append(resultᴷ, result, (@string)"TypeScript");
+        result = append(result, (@string)"TypeScript");
     }
     if ((extensions)(e & extensionsJavaScript) != 0) {
         result = append(result, (@string)"JavaScript");
@@ -131,7 +114,7 @@ internal static @string String(this extensions e) {
     return strings.Join(result, ", ");
 }
 
-internal static slice<@string> Array(this extensions e) {
+internal static slice<@string> Array⁔(/*this*/ extensions e) {
     var result = slice<@string>([]);
     if ((extensions)(e & extensionsTypeScript) != 0) {
         result = appendꓸꓸꓸ(result, tspath.SupportedTSImplementationExtensions);
@@ -148,4 +131,4 @@ internal static slice<@string> Array(this extensions e) {
     return result;
 }
 
-} // end moduleᴛextensions
+} // end module_package

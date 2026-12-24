@@ -3,7 +3,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static transformers_package;
 
 partial class transformers_package {
 
@@ -12,9 +11,7 @@ partial struct modifierVisitor {
     public ast.ModifierFlags AllowedModifiers;
 }
 
-} partial class transformersᴛmodifierVisitor {
-
-internal static ж<ast.Node> visit(this ref modifierVisitor v, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref modifierVisitor v, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var flags = ast.ModifierToFlag(node.Kind);
@@ -23,8 +20,6 @@ internal static ж<ast.Node> visit(this ref modifierVisitor v, ж<ast.Node> Ꮡn
     }
     return Ꮡnode;
 }
-
-} partial class transformers_package {
 
 public static ж<ast.ModifierList> ExtractModifiers(ж<printer.EmitContext> emitContext, ж<ast.ModifierList> modifiers, ast.ModifierFlags allowed) {
     if (modifiers == nil) {

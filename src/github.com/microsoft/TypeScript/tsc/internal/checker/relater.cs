@@ -14,8 +14,7 @@ using tracing = go.github.com.microsoft.TypeScript.tsc.@internal.tracing_package
 using evaluator = go.github.com.microsoft.TypeScript.tsc.@internal.evaluator_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
-using ꓸꓸꓸany = Span<any>;
-using static checker_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class checker_package {
 
@@ -76,7 +75,7 @@ partial struct ErrorOutputContainer {
     internal bool skipLogging;
 }
 
-// type ErrorReporter is a methodless func type — rendered inline as its base delegate
+public delegate void ErrorReporter(ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp);
 
 partial struct RecursionId {
     internal any value;
@@ -90,32 +89,28 @@ partial struct Relation {
     internal map<CacheHashKey, RelationComparisonResult> results;
 }
 
-} partial class checkerᴛRelation {
-
-internal static RelationComparisonResult get(this ref Relation r, CacheHashKey key) {
+internal static RelationComparisonResult get⁔(/*this*/ ref Relation r, CacheHashKey key) {
     return r.results[key];
 }
 
-internal static void set(this ref Relation r, CacheHashKey key, RelationComparisonResult result) {
+internal static void set⁔(/*this*/ ref Relation r, CacheHashKey key, RelationComparisonResult result) {
     if (r.results == nil) {
         r.results = new map<CacheHashKey, RelationComparisonResult>();
     }
     r.results[key] = result;
 }
 
-internal static nint size(this ref Relation r) {
+internal static nint size⁔(/*this*/ ref Relation r) {
     return len(r.results);
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isTypeIdenticalTo(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static bool isTypeIdenticalTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.isTypeRelatedTo(source, target, c.identityRelation);
 }
 
-internal static Ternary compareTypesIdentical(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static Ternary compareTypesIdentical⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (Ꮡc.isTypeRelatedTo(source, target, c.identityRelation)) {
@@ -124,7 +119,7 @@ internal static Ternary compareTypesIdentical(this ж<Checker> Ꮡc, ж<Type> so
     return TernaryFalse;
 }
 
-internal static Ternary compareTypesAssignableSimple(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static Ternary compareTypesAssignableSimple⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (Ꮡc.isTypeRelatedTo(source, target, c.assignableRelation)) {
@@ -133,7 +128,7 @@ internal static Ternary compareTypesAssignableSimple(this ж<Checker> Ꮡc, ж<T
     return TernaryFalse;
 }
 
-internal static Ternary compareTypesAssignableWorker(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool reportErrors) {
+internal static Ternary compareTypesAssignableWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool reportErrors) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (Ꮡc.isTypeRelatedTo(source, target, c.assignableRelation)) {
@@ -142,7 +137,7 @@ internal static Ternary compareTypesAssignableWorker(this ж<Checker> Ꮡc, ж<T
     return TernaryFalse;
 }
 
-internal static Ternary compareTypesSubtypeOf(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static Ternary compareTypesSubtypeOf⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (Ꮡc.isTypeRelatedTo(source, target, c.subtypeRelation)) {
@@ -151,35 +146,35 @@ internal static Ternary compareTypesSubtypeOf(this ж<Checker> Ꮡc, ж<Type> so
     return TernaryFalse;
 }
 
-internal static bool isTypeAssignableTo(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static bool isTypeAssignableTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.isTypeRelatedTo(source, target, c.assignableRelation);
 }
 
-internal static bool isTypeSubtypeOf(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static bool isTypeSubtypeOf⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.isTypeRelatedTo(source, target, c.subtypeRelation);
 }
 
-internal static bool isTypeStrictSubtypeOf(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static bool isTypeStrictSubtypeOf⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.isTypeRelatedTo(source, target, c.strictSubtypeRelation);
 }
 
-internal static bool isTypeComparableTo(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static bool isTypeComparableTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.isTypeRelatedTo(source, target, c.comparableRelation);
 }
 
-internal static bool areTypesComparable(this ж<Checker> Ꮡc, ж<Type> type1, ж<Type> type2) {
+internal static bool areTypesComparable⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> type1, ж<Type> type2) {
     return Ꮡc.isTypeComparableTo(type1, type2) || Ꮡc.isTypeComparableTo(type2, type1);
 }
 
-internal static bool isTypeRelatedTo(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> Ꮡrelation) {
+internal static bool isTypeRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> Ꮡrelation) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -219,7 +214,7 @@ internal static bool isTypeRelatedTo(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, 
     return false;
 }
 
-internal static bool isSimpleTypeRelatedTo(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> relation, Actionꓸꓸꓸ<ж<diagnostics.Message>, any> errorReporter) {
+internal static bool isSimpleTypeRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> relation, ErrorReporter errorReporter) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -293,13 +288,15 @@ internal static bool isSimpleTypeRelatedTo(this ж<Checker> Ꮡc, ж<Type> Ꮡso
     return false;
 }
 
-internal static bool isEnumTypeRelatedTo(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsource, ж<ast.Symbol> Ꮡtarget, Actionꓸꓸꓸ<ж<diagnostics.Message>, any> errorReporter) {
+internal static bool isEnumTypeRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsource, ж<ast.Symbol> Ꮡtarget, ErrorReporter errorReporter) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
-    var sourceSymbol = core.IfElse((ast.SymbolFlags)(source.Flags & ast.SymbolFlagsEnumMember) != 0, Ꮡc.getParentOfSymbol(Ꮡsource), Ꮡsource);
-    var targetSymbol = core.IfElse((ast.SymbolFlags)(target.Flags & ast.SymbolFlagsEnumMember) != 0, Ꮡc.getParentOfSymbol(Ꮡtarget), Ꮡtarget);
+    var evalᴛ1 = Ꮡc.getParentOfSymbol(Ꮡsource);
+    var sourceSymbol = core.IfElse((ast.SymbolFlags)(source.Flags & ast.SymbolFlagsEnumMember) != 0, evalᴛ1, Ꮡsource);
+    var evalᴛ2 = Ꮡc.getParentOfSymbol(Ꮡtarget);
+    var targetSymbol = core.IfElse((ast.SymbolFlags)(target.Flags & ast.SymbolFlagsEnumMember) != 0, evalᴛ2, Ꮡtarget);
     if (sourceSymbol == targetSymbol) {
         return true;
     }
@@ -316,7 +313,10 @@ internal static bool isEnumTypeRelatedTo(this ж<Checker> Ꮡc, ж<ast.Symbol> �
             var targetProperty = Ꮡc.getPropertyOfType(targetEnumType, sourceProperty.Name);
             if (targetProperty == nil || (ast.SymbolFlags)(targetProperty.Flags & ast.SymbolFlagsEnumMember) == 0) {
                 if (errorReporter != nil) {
-                    errorReporter(diagnostics.Property_0_is_missing_in_type_1, Ꮡc.symbolToString(sourceProperty), Ꮡc.TypeToStringEx(Ꮡc.getDeclaredTypeOfSymbol(targetSymbol), nil, TypeFormatFlagsUseFullyQualifiedType, nil));
+                    var evalᴛ3 = Ꮡc.symbolToString(sourceProperty);
+                    var evalᴛ4 = Ꮡc.getDeclaredTypeOfSymbol(targetSymbol);
+                    var evalᴛ5 = Ꮡc.TypeToStringEx(evalᴛ4, nil, TypeFormatFlagsUseFullyQualifiedType, nil);
+                    errorReporter(diagnostics.Property_0_is_missing_in_type_1, evalᴛ3, evalᴛ5);
                 }
                 c.enumRelation[key] = RelationComparisonResultFailed;
                 return false;
@@ -326,7 +326,11 @@ internal static bool isEnumTypeRelatedTo(this ж<Checker> Ꮡc, ж<ast.Symbol> �
             if (!AreEqual(sourceValue, targetValue)) {
                 if (sourceValue != nil && targetValue != nil) {
                     if (errorReporter != nil) {
-                        errorReporter(diagnostics.Each_declaration_of_0_1_differs_in_its_value_where_2_was_expected_but_3_was_given, Ꮡc.symbolToString(targetSymbol), Ꮡc.symbolToString(targetProperty), c.valueToString(targetValue), c.valueToString(sourceValue));
+                        var evalᴛ6 = Ꮡc.symbolToString(targetSymbol);
+                        var evalᴛ7 = Ꮡc.symbolToString(targetProperty);
+                        var evalᴛ8 = c.valueToString(targetValue);
+                        var evalᴛ9 = c.valueToString(sourceValue);
+                        errorReporter(diagnostics.Each_declaration_of_0_1_differs_in_its_value_where_2_was_expected_but_3_was_given, evalᴛ6, evalᴛ7, evalᴛ8, evalᴛ9);
                     }
                     c.enumRelation[key] = RelationComparisonResultFailed;
                     return false;
@@ -336,7 +340,10 @@ internal static bool isEnumTypeRelatedTo(this ж<Checker> Ꮡc, ж<ast.Symbol> �
                 if (sourceIsString || targetIsString) {
                     if (errorReporter != nil) {
                         var knownStringValue = core.OrElse(sourceValue, targetValue);
-                        errorReporter(diagnostics.One_value_of_0_1_is_the_string_2_and_the_other_is_assumed_to_be_an_unknown_numeric_value, Ꮡc.symbolToString(targetSymbol), Ꮡc.symbolToString(targetProperty), c.valueToString(knownStringValue));
+                        var evalᴛ10 = Ꮡc.symbolToString(targetSymbol);
+                        var evalᴛ11 = Ꮡc.symbolToString(targetProperty);
+                        var evalᴛ12 = c.valueToString(knownStringValue);
+                        errorReporter(diagnostics.One_value_of_0_1_is_the_string_2_and_the_other_is_assumed_to_be_an_unknown_numeric_value, evalᴛ10, evalᴛ11, evalᴛ12);
                     }
                     c.enumRelation[key] = RelationComparisonResultFailed;
                     return false;
@@ -348,29 +355,29 @@ internal static bool isEnumTypeRelatedTo(this ж<Checker> Ꮡc, ж<ast.Symbol> �
     return true;
 }
 
-internal static bool checkTypeAssignableTo(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<diagnostics.Message> headMessage) {
+internal static bool checkTypeAssignableTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<diagnostics.Message> headMessage) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.checkTypeRelatedToEx(source, target, c.assignableRelation, errorNode, headMessage, nil);
 }
 
-internal static bool checkTypeAssignableToEx(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool checkTypeAssignableToEx⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.checkTypeRelatedToEx(source, target, c.assignableRelation, errorNode, headMessage, diagnosticOutput);
 }
 
-internal static bool checkTypeComparableTo(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<diagnostics.Message> headMessage) {
+internal static bool checkTypeComparableTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<diagnostics.Message> headMessage) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.checkTypeRelatedToEx(source, target, c.comparableRelation, errorNode, headMessage, nil);
 }
 
-internal static bool checkTypeRelatedTo(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<Relation> relation, ж<ast.Node> errorNode) {
+internal static bool checkTypeRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<Relation> relation, ж<ast.Node> errorNode) {
     return Ꮡc.checkTypeRelatedToEx(source, target, relation, errorNode, nil, nil);
 }
 
-internal static bool checkTypeRelatedToEx(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> Ꮡrelation, ж<ast.Node> ᏑerrorNode, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool checkTypeRelatedToEx⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> Ꮡrelation, ж<ast.Node> ᏑerrorNode, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -391,14 +398,17 @@ internal static bool checkTypeRelatedToEx(this ж<Checker> Ꮡc, ж<Type> Ꮡsou
         if (ᏑerrorNode == nil) {
             ᏑerrorNode = c.currentNode; errorNode = ref ᏑerrorNode.DerefOrNull();
         }
-        Ꮡc.reportDiagnostic(NewDiagnosticForNode(ᏑerrorNode, diagnostics.Excessive_complexity_comparing_types_0_and_1, Ꮡc.TypeToString(Ꮡsource), Ꮡc.TypeToString(Ꮡtarget)), diagnosticOutput);
+        var evalᴛ1 = Ꮡc.TypeToString(Ꮡsource);
+        var evalᴛ2 = Ꮡc.TypeToString(Ꮡtarget);
+        Ꮡc.reportDiagnostic(NewDiagnosticForNode(ᏑerrorNode, diagnostics.Excessive_complexity_comparing_types_0_and_1, evalᴛ1, evalᴛ2), diagnosticOutput);
     } else if (r.errorChain != nil) {
         if (headMessage != nil && ᏑerrorNode != nil && result == TernaryFalse && source.symbol != nil && c.exportTypeLinks.Has(source.symbol)) {
             var links = c.exportTypeLinks.Get(source.symbol);
             if (links.originatingImport != nil && !ast.IsImportCall(links.originatingImport)) {
                 var helpfulRetry = Ꮡc.checkTypeRelatedTo(Ꮡc.getTypeOfSymbol(links.target), Ꮡtarget, Ꮡrelation, nil);
                 if (helpfulRetry) {
-                    r.relatedInfo = append(r.relatedInfo, createDiagnosticForNode(links.originatingImport, diagnostics.Type_originates_at_this_import_A_namespace_style_import_cannot_be_called_or_constructed_and_will_cause_a_failure_at_runtime_Consider_using_a_default_import_or_import_require_here_instead));
+                    var evalᴛ3 = createDiagnosticForNode(links.originatingImport, diagnostics.Type_originates_at_this_import_A_namespace_style_import_cannot_be_called_or_constructed_and_will_cause_a_failure_at_runtime_Consider_using_a_default_import_or_import_require_here_instead);
+                    r.relatedInfo = append(r.relatedInfo, evalᴛ3);
                 }
             }
         }
@@ -407,8 +417,6 @@ internal static bool checkTypeRelatedToEx(this ж<Checker> Ꮡc, ж<Type> Ꮡsou
     Ꮡc.putRelater(r);
     return result != TernaryFalse;
 }
-
-} partial class checker_package {
 
 internal static ж<ast.Diagnostic> createDiagnosticChainFromErrorChain(ж<ErrorChain> Ꮡchain, ж<ast.Node> errorNode, slice<ж<ast.Diagnostic>> relatedInfo) {
     ref var chain = ref Ꮡchain.DerefOrNull();
@@ -426,9 +434,7 @@ internal static ж<ast.Diagnostic> createDiagnosticChainFromErrorChain(ж<ErrorC
     return ast.NewDiagnosticChain(next, chain.message, chain.args.ꓸꓸꓸ);
 }
 
-} partial class checkerᴛChecker {
-
-internal static void reportDiagnostic(this ж<Checker> Ꮡc, ж<ast.Diagnostic> diagnostic, ж<slice<ж<ast.Diagnostic>>> ᏑdiagnosticOutput) {
+internal static void reportDiagnostic⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Diagnostic> diagnostic, ж<slice<ж<ast.Diagnostic>>> ᏑdiagnosticOutput) {
     ref var diagnosticOutput = ref ᏑdiagnosticOutput.DerefOrNull();
 
     if (diagnostic != nil) {
@@ -440,13 +446,13 @@ internal static void reportDiagnostic(this ж<Checker> Ꮡc, ж<ast.Diagnostic> 
     }
 }
 
-internal static bool checkTypeAssignableToAndOptionallyElaborate(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<ast.Node> expr, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool checkTypeAssignableToAndOptionallyElaborate⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<ast.Node> errorNode, ж<ast.Node> expr, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.checkTypeRelatedToAndOptionallyElaborate(source, target, c.assignableRelation, errorNode, expr, headMessage, diagnosticOutput);
 }
 
-internal static bool checkTypeRelatedToAndOptionallyElaborate(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<Relation> relation, ж<ast.Node> errorNode, ж<ast.Node> expr, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool checkTypeRelatedToAndOptionallyElaborate⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, ж<Relation> relation, ж<ast.Node> errorNode, ж<ast.Node> expr, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     if (Ꮡc.isTypeRelatedTo(source, target, relation)) {
         return true;
     }
@@ -456,7 +462,7 @@ internal static bool checkTypeRelatedToAndOptionallyElaborate(this ж<Checker> �
     return false;
 }
 
-internal static bool elaborateError(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> source, ж<Type> target, ж<Relation> relation, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool elaborateError⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> source, ж<Type> target, ж<Relation> relation, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -505,14 +511,14 @@ internal static bool elaborateError(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode,
     return false;
 }
 
-internal static bool isOrHasGenericConditional(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static bool isOrHasGenericConditional⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     return (TypeFlags)(t.flags & TypeFlagsConditional) != 0 || ((TypeFlags)(t.flags & TypeFlagsIntersection) != 0 && core.Some<ж<Type>>(t.Types(), Ꮡc.isOrHasGenericConditional));
 }
 
-internal static bool elaborateDidYouMeanToCallOrConstruct(this ж<Checker> Ꮡc, ж<ast.Node> node, ж<Type> source, ж<Type> target, ж<Relation> relation, SignatureKind kind, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
-    if (core.Some(Ꮡc.getSignaturesOfType(source, kind), (ж<Signature> s) => {
+internal static bool elaborateDidYouMeanToCallOrConstruct⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, ж<Type> source, ж<Type> target, ж<Relation> relation, SignatureKind kind, ж<diagnostics.Message> headMessage, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+    if (core.Some(Ꮡc.getSignaturesOfType(source, kind), [GoFunc("(*Checker).elaborateDidYouMeanToCallOrConstruct.func1")] (ж<Signature> s) => {
         var returnType = Ꮡc.getReturnTypeOfSignature(s);
         return (TypeFlags)(returnType.flags & ((TypeFlags)(TypeFlagsAny | TypeFlagsNever))) == 0 && Ꮡc.checkTypeRelatedTo(returnType, target, relation, nil);
     })) {
@@ -529,7 +535,7 @@ internal static bool elaborateDidYouMeanToCallOrConstruct(this ж<Checker> Ꮡc,
     return false;
 }
 
-internal static bool elaborateObjectLiteral(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> source, ж<Type> Ꮡtarget, ж<Relation> relation, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool elaborateObjectLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> source, ж<Type> Ꮡtarget, ж<Relation> relation, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -560,7 +566,7 @@ internal static bool elaborateObjectLiteral(this ж<Checker> Ꮡc, ж<ast.Node> 
     return reportedError;
 }
 
-internal static bool elaborateArrayLiteral(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> relation, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool elaborateArrayLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<Relation> relation, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
@@ -589,7 +595,7 @@ internal static bool elaborateArrayLiteral(this ж<Checker> Ꮡc, ж<ast.Node> �
     return reportedError;
 }
 
-internal static bool elaborateElement(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget, ж<Relation> relation, ж<ast.Node> prop, ж<ast.Node> next, ж<Type> ᏑnameType, ж<diagnostics.Message> errorMessage, Func<ж<ast.Node>, ж<ast.Diagnostic>> diagnosticFactory, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static partial bool elaborateElement⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget, ж<Relation> relation, ж<ast.Node> prop, ж<ast.Node> next, ж<Type> ᏑnameType, ж<diagnostics.Message> errorMessage, Func<ж<ast.Node>, ж<ast.Diagnostic>> diagnosticFactory, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
     ref var nameType = ref ᏑnameType.DerefOrNull();
@@ -611,9 +617,13 @@ internal static bool elaborateElement(this ж<Checker> Ꮡc, ж<Type> source, ж
         specificSource = Ꮡc.checkExpressionForMutableLocationWithContextualType(next, sourcePropType);
     }
     if (diagnosticFactory != nil) {
-        diags = append(diags, diagnosticFactory(prop));
+        var evalᴛ1 = diagnosticFactory(prop);
+        diags = append(diags, evalᴛ1);
     } else if (c.exactOptionalPropertyTypes && c.isExactOptionalPropertyMismatch(specificSource, targetPropType)) {
-        diags = append(diags, createDiagnosticForNode(prop, diagnostics.Type_0_is_not_assignable_to_type_1_with_exactOptionalPropertyTypes_Colon_true_Consider_adding_undefined_to_the_type_of_the_target, Ꮡc.TypeToString(specificSource), Ꮡc.TypeToString(targetPropType)));
+        var evalᴛ2 = Ꮡc.TypeToString(specificSource);
+        var evalᴛ3 = Ꮡc.TypeToString(targetPropType);
+        var evalᴛ4 = createDiagnosticForNode(prop, diagnostics.Type_0_is_not_assignable_to_type_1_with_exactOptionalPropertyTypes_Colon_true_Consider_adding_undefined_to_the_type_of_the_target, evalᴛ2, evalᴛ3);
+        diags = append(diags, evalᴛ4);
     } else {
         @string propName = c.getPropertyNameFromIndex(ᏑnameType, nil);
         var targetIsOptional = (ast.SymbolFlags)(core.OrElse(Ꮡc.getPropertyOfType(Ꮡtarget, propName), c.unknownSymbol).Flags & ast.SymbolFlagsOptional) != 0;
@@ -653,15 +663,18 @@ internal static bool elaborateElement(this ж<Checker> Ꮡc, ж<Type> source, ж
         if (propertyName == ""u8 || (TypeFlags)(nameType.flags & TypeFlagsUniqueESSymbol) != 0) {
             propertyName = Ꮡc.TypeToString(ᏑnameType);
         }
-        if (!c.program.IsSourceFileDefaultLibrary(ast.GetSourceFileOfNode(targetNode).Path())) {
-            diagnostic.AddRelatedInfo(createDiagnosticForNode(targetNode, diagnostics.The_expected_type_comes_from_property_0_which_is_declared_here_on_type_1, propertyName, Ꮡc.TypeToString(Ꮡtarget)));
+        var evalᴛ5 = ast.GetSourceFileOfNode(targetNode);
+        var evalᴛ6 = evalᴛ5.Path();
+        if (!c.program.IsSourceFileDefaultLibrary(evalᴛ6)) {
+            var evalᴛ7 = Ꮡc.TypeToString(Ꮡtarget);
+            diagnostic.AddRelatedInfo(createDiagnosticForNode(targetNode, diagnostics.The_expected_type_comes_from_property_0_which_is_declared_here_on_type_1, propertyName, evalᴛ7));
         }
     }
     Ꮡc.reportDiagnostic(diagnostic, diagnosticOutput);
     return true;
 }
 
-internal static ж<Type> getBestMatchIndexedAccessTypeOrUndefined(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget, ж<Type> nameType) {
+internal static ж<Type> getBestMatchIndexedAccessTypeOrUndefined⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget, ж<Type> nameType) {
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     var idx = Ꮡc.getIndexedAccessTypeOrUndefined(Ꮡtarget, nameType, AccessFlagsNone, nil, nil);
@@ -677,7 +690,7 @@ internal static ж<Type> getBestMatchIndexedAccessTypeOrUndefined(this ж<Checke
     return default;
 }
 
-internal static ж<Type> checkExpressionForMutableLocationWithContextualType(this ж<Checker> Ꮡc, ж<ast.Node> next, ж<Type> sourcePropType) {
+internal static ж<Type> checkExpressionForMutableLocationWithContextualType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> next, ж<Type> sourcePropType) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     c.pushContextualType(next, sourcePropType, false);
@@ -686,7 +699,7 @@ internal static ж<Type> checkExpressionForMutableLocationWithContextualType(thi
     return result;
 }
 
-internal static bool elaborateArrowFunction(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> source, ж<Type> Ꮡtarget, ж<Relation> relation, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
+internal static bool elaborateArrowFunction⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> source, ж<Type> Ꮡtarget, ж<Relation> relation, ж<slice<ж<ast.Diagnostic>>> diagnosticOutput) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -726,12 +739,12 @@ internal static bool elaborateArrowFunction(this ж<Checker> Ꮡc, ж<ast.Node> 
     return false;
 }
 
-internal static bool isWeakType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static bool isWeakType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if ((TypeFlags)(t.flags & TypeFlagsObject) != 0) {
         var resolved = Ꮡc.resolveStructuredTypeMembers(Ꮡt);
-        return len(resolved.signatures) == 0 && len(resolved.indexInfos) == 0 && len(resolved.properties) > 0 && core.Every(resolved.properties, (ж<ast.Symbol> p) => (ast.SymbolFlags)(p.Flags & ast.SymbolFlagsOptional) != 0);
+        return len(resolved.signatures) == 0 && len(resolved.indexInfos) == 0 && len(resolved.properties) > 0 && core.Every(resolved.properties, [GoFunc("(*Checker).isWeakType.func1")] (ж<ast.Symbol> p) => (ast.SymbolFlags)(p.Flags & ast.SymbolFlagsOptional) != 0);
     }
     if ((TypeFlags)(t.flags & TypeFlagsSubstitution) != 0) {
         return Ꮡc.isWeakType(t.AsSubstitutionType().baseType);
@@ -742,7 +755,7 @@ internal static bool isWeakType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     return false;
 }
 
-internal static bool hasCommonProperties(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool isComparingJsxAttributes) {
+internal static bool hasCommonProperties⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool isComparingJsxAttributes) {
     foreach (var (_, prop) in range(Ꮡc.getPropertiesOfType(source))) {
         if (Ꮡc.isKnownProperty(target, prop.Name, isComparingJsxAttributes)) {
             return true;
@@ -751,7 +764,7 @@ internal static bool hasCommonProperties(this ж<Checker> Ꮡc, ж<Type> source,
     return false;
 }
 
-internal static bool isKnownProperty(this ж<Checker> Ꮡc, ж<Type> ᏑtargetType, @string name, bool isComparingJsxAttributes) {
+internal static bool isKnownProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> ᏑtargetType, @string name, bool isComparingJsxAttributes) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var targetType = ref ᏑtargetType.DerefOrNull();
 
@@ -773,8 +786,6 @@ internal static bool isKnownProperty(this ж<Checker> Ꮡc, ж<Type> ᏑtargetTy
     return false;
 }
 
-} partial class checker_package {
-
 internal static bool isHyphenatedJsxName(@string name) {
     return strings.Contains(name, "-");
 }
@@ -785,9 +796,7 @@ internal static bool isExcessPropertyCheckTarget(ж<Type> Ꮡt) {
     return (TypeFlags)(t.flags & TypeFlagsObject) != 0 && (ObjectFlags)(t.objectFlags & ObjectFlagsObjectLiteralPatternWithComputedProperties) == 0 || (TypeFlags)(t.flags & TypeFlagsNonPrimitive) != 0 || (TypeFlags)(t.flags & TypeFlagsSubstitution) != 0 && isExcessPropertyCheckTarget(t.AsSubstitutionType().baseType) || (TypeFlags)(t.flags & TypeFlagsUnion) != 0 && core.Some<ж<Type>>(t.Types(), isExcessPropertyCheckTarget) || (TypeFlags)(t.flags & TypeFlagsIntersection) != 0 && core.Every<ж<Type>>(t.Types(), isExcessPropertyCheckTarget);
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isDeeplyNestedType(this ref Checker c, ж<Type> t, slice<ж<Type>> stack, nint maxDepth) {
+internal static bool isDeeplyNestedType⁔(/*this*/ ref Checker c, ж<Type> t, slice<ж<Type>> stack, nint maxDepth) {
     if (len(stack) >= maxDepth) {
         var target = getRecursionIdentityTarget(t);
         if ((TypeFlags)(target.flags & TypeFlagsIntersection) != 0) {
@@ -816,8 +825,6 @@ internal static bool isDeeplyNestedType(this ref Checker c, ж<Type> t, slice<ж
     return false;
 }
 
-} partial class checker_package {
-
 internal static bool hasMatchingRecursionIdentity(ж<Type> t, RecursionId identity) {
     var target = getRecursionIdentityTarget(t);
     if ((TypeFlags)(target.flags & TypeFlagsIntersection) != 0) {
@@ -843,7 +850,7 @@ internal static ж<Type> getRecursionIdentityTarget(ж<Type> Ꮡt) {
     }
     if ((ObjectFlags)(t.objectFlags & ObjectFlagsInstantiatedMapped) == ObjectFlagsInstantiatedMapped) {
         var target = t.checker.getModifiersTypeFromMappedType(Ꮡt);
-        if (target != nil && (target.symbol != nil || (TypeFlags)(target.flags & TypeFlagsIntersection) != 0 && core.Some(target.Types(), (ж<Type> tΔ1) => tΔ1.symbol != nil))) {
+        if (target != nil && (target.symbol != nil || (TypeFlags)(target.flags & TypeFlagsIntersection) != 0 && core.Some(target.Types(), [GoFunc("getRecursionIdentityTarget.func1")] (ж<Type> tΔ1) => tΔ1.symbol != nil))) {
             return getRecursionIdentityTarget(target);
         }
     }
@@ -873,9 +880,7 @@ internal static RecursionId getRecursionIdentityFromTarget(ж<Type> Ꮡt) {
     return asRecursionId(Ꮡt);
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> getBestMatchingType(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, Func<ж<Type>, ж<Type>, Ternary> isRelatedTo) {
+internal static ж<Type> getBestMatchingType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, Func<ж<Type>, ж<Type>, Ternary> isRelatedTo) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     {
@@ -906,7 +911,7 @@ internal static ж<Type> getBestMatchingType(this ж<Checker> Ꮡc, ж<Type> sou
     return Ꮡc.findMostOverlappyType(source, target);
 }
 
-internal static ж<Type> findMatchingTypeReferenceOrTypeAliasReference(this ref Checker c, ж<Type> Ꮡsource, ж<Type> ᏑunionTarget) {
+internal static ж<Type> findMatchingTypeReferenceOrTypeAliasReference⁔(/*this*/ ref Checker c, ж<Type> Ꮡsource, ж<Type> ᏑunionTarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var unionTarget = ref ᏑunionTarget.DerefOrNull();
 
@@ -927,16 +932,16 @@ internal static ж<Type> findMatchingTypeReferenceOrTypeAliasReference(this ref 
     return default;
 }
 
-internal static ж<Type> findBestTypeForInvokable(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> ᏑunionTarget, SignatureKind kind) {
+internal static ж<Type> findBestTypeForInvokable⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> ᏑunionTarget, SignatureKind kind) {
     ref var unionTarget = ref ᏑunionTarget.DerefOrNull();
 
     if (len(Ꮡc.getSignaturesOfType(source, kind)) != 0) {
-        return core.Find(unionTarget.Types(), (ж<Type> t) => len(Ꮡc.getSignaturesOfType(t, kind)) != 0);
+        return core.Find(unionTarget.Types(), [GoFunc("(*Checker).findBestTypeForInvokable.func1")] (ж<Type> t) => len(Ꮡc.getSignaturesOfType(t, kind)) != 0);
     }
     return default;
 }
 
-internal static ж<Type> findMostOverlappyType(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> ᏑunionTarget) {
+internal static ж<Type> findMostOverlappyType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> ᏑunionTarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var unionTarget = ref ᏑunionTarget.DerefOrNull();
 
@@ -964,17 +969,17 @@ internal static ж<Type> findMostOverlappyType(this ж<Checker> Ꮡc, ж<Type> �
     return bestMatch;
 }
 
-internal static ж<Type> findBestTypeForObjectLiteral(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> ᏑunionTarget) {
+internal static ж<Type> findBestTypeForObjectLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> ᏑunionTarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var unionTarget = ref ᏑunionTarget.DerefOrNull();
 
     if ((ObjectFlags)(source.objectFlags & ObjectFlagsObjectLiteral) != 0 && someType(ᏑunionTarget, Ꮡc.isArrayLikeType)) {
-        return core.Find(unionTarget.Types(), (ж<Type> t) => !Ꮡc.isArrayLikeType(t));
+        return core.Find(unionTarget.Types(), [GoFunc("(*Checker).findBestTypeForObjectLiteral.func1")] (ж<Type> t) => !Ꮡc.isArrayLikeType(t));
     }
     return default;
 }
 
-internal static bool shouldReportUnmatchedPropertyError(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
+internal static bool shouldReportUnmatchedPropertyError⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target) {
     var typeCallSignatures = Ꮡc.getSignaturesOfStructuredType(source, SignatureKindCall);
     var typeConstructSignatures = Ꮡc.getSignaturesOfStructuredType(source, SignatureKindConstruct);
     var typeProperties = Ꮡc.getPropertiesOfObjectType(source);
@@ -987,17 +992,17 @@ internal static bool shouldReportUnmatchedPropertyError(this ж<Checker> Ꮡc, �
     return true;
 }
 
-internal static ж<ast.Symbol> getUnmatchedProperty(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool requireOptionalProperties, bool matchDiscriminantProperties) {
+internal static ж<ast.Symbol> getUnmatchedProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool requireOptionalProperties, bool matchDiscriminantProperties) {
     return Ꮡc.getUnmatchedPropertiesWorker(source, target, requireOptionalProperties, matchDiscriminantProperties, nil);
 }
 
-internal static slice<ж<ast.Symbol>> getUnmatchedProperties(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool requireOptionalProperties, bool matchDiscriminantProperties) {
+internal static slice<ж<ast.Symbol>> getUnmatchedProperties⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool requireOptionalProperties, bool matchDiscriminantProperties) {
     ref var props = ref heap<slice<ж<ast.Symbol>>>(out var Ꮡprops);
     Ꮡc.getUnmatchedPropertiesWorker(source, target, requireOptionalProperties, matchDiscriminantProperties, Ꮡprops);
     return props;
 }
 
-internal static ж<ast.Symbol> getUnmatchedPropertiesWorker(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool requireOptionalProperties, bool matchDiscriminantProperties, ж<slice<ж<ast.Symbol>>> ᏑpropsOut) {
+internal static ж<ast.Symbol> getUnmatchedPropertiesWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> target, bool requireOptionalProperties, bool matchDiscriminantProperties, ж<slice<ж<ast.Symbol>>> ᏑpropsOut) {
     ref var propsOut = ref ᏑpropsOut.DerefOrNull();
 
     var properties = Ꮡc.getPropertiesOfType(target);
@@ -1029,8 +1034,6 @@ internal static ж<ast.Symbol> getUnmatchedPropertiesWorker(this ж<Checker> Ꮡ
     return default;
 }
 
-} partial class checker_package {
-
 internal static slice<ж<ast.Symbol>> excludeProperties(slice<ж<ast.Symbol>> properties, collections.Set<@string> excludedPropertiesʗp) {
     ref var excludedProperties = ref heap(excludedPropertiesʗp, out var ᏑexcludedProperties);
 
@@ -1061,17 +1064,15 @@ partial struct TypeDiscriminator {
     internal Func<ж<Type>, ж<Type>, Ternary> isRelatedTo;
 }
 
-} partial class checkerᴛTypeDiscriminator {
-
-internal static nint len(this ref TypeDiscriminator d) {
-    return builtin.len(d.props);
+internal static nint len⁔(/*this*/ ref TypeDiscriminator d) {
+    return len(d.props);
 }
 
-internal static @string name(this ref TypeDiscriminator d, nint index) {
+internal static @string name⁔(/*this*/ ref TypeDiscriminator d, nint index) {
     return d.props[index].Name;
 }
 
-internal static bool matches(this ref TypeDiscriminator d, nint index, ж<Type> t) {
+internal static bool matches⁔(/*this*/ ref TypeDiscriminator d, nint index, ж<Type> t) {
     var propType = d.c.getTypeOfSymbol(d.props[index]);
     foreach (var (_, s) in range(propType.Distributed())) {
         if (d.isRelatedTo(s, t) != TernaryFalse) {
@@ -1081,9 +1082,7 @@ internal static bool matches(this ref TypeDiscriminator d, nint index, ж<Type> 
     return false;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> findMatchingDiscriminantType(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, Func<ж<Type>, ж<Type>, Ternary> isRelatedTo) {
+internal static ж<Type> findMatchingDiscriminantType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, Func<ж<Type>, ж<Type>, Ternary> isRelatedTo) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -1101,7 +1100,7 @@ internal static ж<Type> findMatchingDiscriminantType(this ж<Checker> Ꮡc, ж<
     return default;
 }
 
-internal static slice<ж<ast.Symbol>> findDiscriminantProperties(this ж<Checker> Ꮡc, slice<ж<ast.Symbol>> sourceProperties, ж<Type> target) {
+internal static slice<ж<ast.Symbol>> findDiscriminantProperties⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<ast.Symbol>> sourceProperties, ж<Type> target) {
     slice<ж<ast.Symbol>> result = default;
     foreach (var (_, sourceProperty) in range(sourceProperties)) {
         if (Ꮡc.isDiscriminantProperty(target, sourceProperty.Name)) {
@@ -1111,7 +1110,7 @@ internal static slice<ж<ast.Symbol>> findDiscriminantProperties(this ж<Checker
     return result;
 }
 
-internal static bool isDiscriminantProperty(this ж<Checker> Ꮡc, ж<Type> Ꮡt, @string name) {
+internal static bool isDiscriminantProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, @string name) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if (Ꮡt != nil && (TypeFlags)(t.flags & TypeFlagsUnion) != 0) {
@@ -1129,7 +1128,7 @@ internal static bool isDiscriminantProperty(this ж<Checker> Ꮡc, ж<Type> Ꮡt
     return false;
 }
 
-internal static ж<Type> getMatchingUnionConstituentForType(this ж<Checker> Ꮡc, ж<Type> unionType, ж<Type> t) {
+internal static ж<Type> getMatchingUnionConstituentForType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> unionType, ж<Type> t) {
     @string keyPropertyName = Ꮡc.getKeyPropertyName(unionType);
     if (keyPropertyName == ""u8) {
         return default;
@@ -1141,7 +1140,7 @@ internal static ж<Type> getMatchingUnionConstituentForType(this ж<Checker> Ꮡ
     return Ꮡc.getConstituentTypeForKeyType(unionType, propType);
 }
 
-internal static @string getKeyPropertyName(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static @string getKeyPropertyName⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     var u = t.AsUnionType();
@@ -1154,18 +1153,20 @@ internal static @string getKeyPropertyName(this ж<Checker> Ꮡc, ж<Type> Ꮡt)
     return u.keyPropertyName;
 }
 
-internal static ж<Type> getConstituentTypeForKeyType(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> keyType) {
+internal static ж<Type> getConstituentTypeForKeyType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> keyType) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
-    var result = t.AsUnionType().constituentMap[Ꮡc.getRegularTypeOfLiteralType(keyType)];
+    var evalᴛ1 = t.AsUnionType();
+    var evalᴛ2 = Ꮡc.getRegularTypeOfLiteralType(keyType);
+    var result = evalᴛ1.constituentMap[evalᴛ2];
     if (result != c.unknownType) {
         return result;
     }
     return default;
 }
 
-internal static (@string, map<ж<Type>, ж<Type>>) computeKeyPropertyNameAndMap(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static (@string, map<ж<Type>, ж<Type>>) computeKeyPropertyNameAndMap⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     var types = t.Types();
@@ -1183,17 +1184,13 @@ internal static (@string, map<ж<Type>, ж<Type>>) computeKeyPropertyNameAndMap(
     return (keyPropertyName, mapByKeyProperty);
 }
 
-} partial class checker_package {
-
 internal static bool isObjectOrInstantiableNonPrimitive(ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     return (TypeFlags)(t.flags & ((TypeFlags)(TypeFlagsObject | TypeFlagsInstantiableNonPrimitive))) != 0;
 }
 
-} partial class checkerᴛChecker {
-
-internal static @string getKeyPropertyCandidateName(this ж<Checker> Ꮡc, slice<ж<Type>> types) {
+internal static @string getKeyPropertyCandidateName⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types) {
     foreach (var (_, t) in range(types)) {
         if ((TypeFlags)(t.flags & ((TypeFlags)(TypeFlagsObject | TypeFlagsInstantiableNonPrimitive))) != 0) {
             foreach (var (_, p) in range(Ꮡc.getPropertiesOfType(t))) {
@@ -1206,7 +1203,7 @@ internal static @string getKeyPropertyCandidateName(this ж<Checker> Ꮡc, slice
     return "";
 }
 
-internal static map<ж<Type>, ж<Type>> mapTypesByKeyProperty(this ж<Checker> Ꮡc, slice<ж<Type>> types, @string keyPropertyName) {
+internal static map<ж<Type>, ж<Type>> mapTypesByKeyProperty⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types, @string keyPropertyName) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var typesByKey = new map<ж<Type>, ж<Type>>();
@@ -1238,19 +1235,14 @@ internal static map<ж<Type>, ж<Type>> mapTypesByKeyProperty(this ж<Checker> �
     return default;
 }
 
-} partial class checker_package {
-
 partial interface Discriminator {
     nint len();
     @string name(nint index);
     bool matches(nint index, ж<Type> t);
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> discriminateTypeByDiscriminableItems(this ж<Checker> Ꮡc, ж<Type> Ꮡtarget, Discriminator discriminator) {
+internal static ж<Type> discriminateTypeByDiscriminableItems⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡtarget, Discriminator discriminator) {
     ref var target = ref Ꮡtarget.DerefOrNull();
-    var filteredTypesᴷ = new stackAppend<ж<Type>>();
 
     var types = target.Types();
     var include = new slice<Ternary>(len(types));
@@ -1263,7 +1255,8 @@ internal static ж<Type> discriminateTypeByDiscriminableItems(this ж<Checker> �
         var matched = false;
         foreach (var i in range(len(types))) {
             if (include[i] != TernaryFalse) {
-                var targetType = Ꮡc.getTypeOfPropertyOrIndexSignatureOfType(types[i], discriminator.name(n));
+                var evalᴛ1 = discriminator.name(n);
+                var targetType = Ꮡc.getTypeOfPropertyOrIndexSignatureOfType(types[i], evalᴛ1);
                 if (targetType != nil) {
                     if (discriminator.matches(n, targetType)) {
                         matched = true;
@@ -1287,7 +1280,7 @@ internal static ж<Type> discriminateTypeByDiscriminableItems(this ж<Checker> �
         slice<ж<Type>> filteredTypes = default;
         foreach (var (i, t) in range(types)) {
             if (include[i] == TernaryTrue) {
-                filteredTypes = append(filteredTypesᴷ, filteredTypes, t);
+                filteredTypes = append(filteredTypes, t);
             }
         }
         var filtered = Ꮡc.getUnionTypeEx(filteredTypes, UnionReductionNone, nil, nil);
@@ -1298,7 +1291,7 @@ internal static ж<Type> discriminateTypeByDiscriminableItems(this ж<Checker> �
     return Ꮡtarget;
 }
 
-internal static ж<Type> filterPrimitivesIfContainsNonPrimitive(this ж<Checker> Ꮡc, ж<Type> unionType) {
+internal static ж<Type> filterPrimitivesIfContainsNonPrimitive⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> unionType) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.maybeTypeOfKind(unionType, TypeFlagsNonPrimitive)) {
@@ -1310,17 +1303,13 @@ internal static ж<Type> filterPrimitivesIfContainsNonPrimitive(this ж<Checker>
     return unionType;
 }
 
-} partial class checker_package {
-
 internal static bool isNonPrimitiveType(ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     return (TypeFlags)(t.flags & TypeFlagsPrimitive) == 0;
 }
 
-} partial class checkerᴛChecker {
-
-internal static (@string, @string) getTypeNamesForErrorDisplay(this ж<Checker> Ꮡc, ж<Type> Ꮡleft, ж<Type> Ꮡright) {
+internal static (@string, @string) getTypeNamesForErrorDisplay⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡleft, ж<Type> Ꮡright) {
     ref var left = ref Ꮡleft.DerefOrNull();
     ref var right = ref Ꮡright.DerefOrNull();
 
@@ -1343,17 +1332,17 @@ internal static (@string, @string) getTypeNamesForErrorDisplay(this ж<Checker> 
     return (leftStr, rightStr);
 }
 
-internal static @string getTypeNameForErrorDisplay(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static @string getTypeNameForErrorDisplay⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     return Ꮡc.typeToStringEx(t, nil, TypeFormatFlagsUseFullyQualifiedType, nil);
 }
 
-internal static bool symbolValueDeclarationIsContextSensitive(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
+internal static bool symbolValueDeclarationIsContextSensitive⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     return Ꮡsymbol != nil && symbol.ValueDeclaration != nil && ast.IsExpression(symbol.ValueDeclaration) && !Ꮡc.isContextSensitive(symbol.ValueDeclaration);
 }
 
-internal static bool typeCouldHaveTopLevelSingletonTypes(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static bool typeCouldHaveTopLevelSingletonTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if ((TypeFlags)(t.flags & TypeFlagsBoolean) != 0) {
@@ -1371,128 +1360,125 @@ internal static bool typeCouldHaveTopLevelSingletonTypes(this ж<Checker> Ꮡc, 
     return isUnitType(Ꮡt) || (TypeFlags)(t.flags & TypeFlagsTemplateLiteral) != 0 || (TypeFlags)(t.flags & TypeFlagsStringMapping) != 0;
 }
 
-internal static slice<VarianceFlags> getVariances(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static slice<VarianceFlags> getVariances⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
     if (Ꮡt == c.globalArrayType || Ꮡt == c.globalReadonlyArrayType || (ObjectFlags)(t.objectFlags & ObjectFlagsTuple) != 0) {
         return c.arrayVariances;
     }
-    return Ꮡc.getVariancesWorker(t.symbol, t.AsInterfaceType().TypeParameters());
+    var evalᴛ1 = t.AsInterfaceType();
+    var evalᴛ2 = evalᴛ1.TypeParameters();
+    return Ꮡc.getVariancesWorker(t.symbol, evalᴛ2);
 }
 
-internal static slice<VarianceFlags> getAliasVariances(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
+internal static slice<VarianceFlags> getAliasVariances⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.getVariancesWorker(symbol, c.typeAliasLinks.Get(symbol).typeParameters);
 }
 
-internal static slice<VarianceFlags> getVariancesWorker(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, slice<ж<Type>> typeParameters) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var symbol = ref Ꮡsymbol.DerefOrNull();
+internal static slice<VarianceFlags> getVariancesWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, slice<ж<Type>> typeParameters) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
-        var links = c.varianceLinks.Get(Ꮡsymbol);
-        if (links.variances == nil) {
-            map<@string, any> traceArgs = default;
-            {
-                var tr = c.tracer; if (tr != nil) {
-                    traceArgs = new map<@string, any>{["arity"] = len(typeParameters), ["id"] = Ꮡc.getDeclaredTypeOfSymbol(Ꮡsymbol).id};
-                    var popFn = tr.Push(tracing.PhaseCheckTypes, "getVariancesWorker", traceArgs, true);
-                    var linksʗ1 = links;
-                    var popFnʗ1 = popFn;
-                    var traceArgsʗ1 = traceArgs;
-                    defer(() => {
-                        var formatted = new slice<@string>(len(linksʗ1.variances));
-                        foreach (var (i, v) in range(linksʗ1.variances)) {
-                            formatted[i] = v.String();
-                        }
-                        traceArgsʗ1["variances"] = formatted;
-                        popFnʗ1();
-                    }, ref ᒐ);
-                }
-            }
-            nint stackIndex = c.getVarianceStackIndex(Ꮡsymbol);
-            if (stackIndex < 0) {
-                nint saveResolutionStart = c.resolutionStart;
-                if (len(c.varianceStack) == 0) {
-                    c.resolutionStart = len(c.typeResolutions);
-                }
-                c.varianceStack = append(c.varianceStack, new VarianceStackEntry(Ꮡsymbol, typeParameters));
-                var variances = new slice<VarianceFlags>(len(typeParameters));
-                foreach (var (i, tp) in range(typeParameters)) {
-                    var modifiers = c.getTypeParameterModifiers(tp);
-                    VarianceFlags variance = default;
-                    switch (ᐧ) {
-                    case {} when (ast.ModifierFlags)(modifiers & ast.ModifierFlagsOut) != 0: {
-                        if ((ast.ModifierFlags)(modifiers & ast.ModifierFlagsIn) != 0) {
-                            variance = VarianceFlagsInvariant;
-                        } else {
-                            variance = VarianceFlagsCovariant;
-                        }
-                        break;
+    var links = c.varianceLinks.Get(Ꮡsymbol);
+    if (links.variances == nil) {
+        map<@string, any> traceArgs = default;
+        {
+            var tr = c.tracer; if (tr != nil) {
+                traceArgs = new map<@string, any>{["arity"] = len(typeParameters), ["id"] = Ꮡc.getDeclaredTypeOfSymbol(Ꮡsymbol).id};
+                var popFn = tr.Push(tracing.PhaseCheckTypes, "getVariancesWorker", traceArgs, true);
+                var linksʗ1 = links;
+                var popFnʗ1 = popFn;
+                var traceArgsʗ1 = traceArgs;
+                defer([GoFunc("(*Checker).getVariancesWorker.func1")] () => {
+                    var formatted = new slice<@string>(len(linksʗ1.variances));
+                    foreach (var (i, v) in range(linksʗ1.variances)) {
+                        formatted[i] = v.String();
                     }
-                    case {} when (ast.ModifierFlags)(modifiers & ast.ModifierFlagsIn) != 0: {
-                        variance = VarianceFlagsContravariant;
-                        break;
-                    }
-                    default: {
-                        var saveReliabilityFlags = c.reliabilityFlags;
-                        c.reliabilityFlags = 0;
-                        var typeWithSuper = Ꮡc.createMarkerType(Ꮡsymbol, tp, c.markerSuperType);
-                        var typeWithSub = Ꮡc.createMarkerType(Ꮡsymbol, tp, c.markerSubType);
-                        variance = (VarianceFlags)(core.IfElse(Ꮡc.isTypeAssignableTo(typeWithSub, typeWithSuper), VarianceFlagsCovariant, (VarianceFlags)0) | core.IfElse(Ꮡc.isTypeAssignableTo(typeWithSuper, typeWithSub), VarianceFlagsContravariant, (VarianceFlags)0));
-                        if (variance == VarianceFlagsBivariant && Ꮡc.isTypeAssignableTo(Ꮡc.createMarkerType(Ꮡsymbol, tp, c.markerOtherType), typeWithSuper)) {
-                            variance = VarianceFlagsIndependent;
-                        }
-                        if ((RelationComparisonResult)(c.reliabilityFlags & RelationComparisonResultReportsUnmeasurable) != 0) {
-                            variance |= (VarianceFlags)(VarianceFlagsUnmeasurable);
-                        }
-                        if ((RelationComparisonResult)(c.reliabilityFlags & RelationComparisonResultReportsUnreliable) != 0) {
-                            variance |= (VarianceFlags)(VarianceFlagsUnreliable);
-                        }
-                        c.reliabilityFlags = saveReliabilityFlags;
-                        break;
-                    }}
-
-                    if (len(links.variances) != 0) {
-                        break;
-                    }
-                    variances[i] = variance;
-                }
-                if (len(links.variances) == 0) {
-                    links.variances = variances;
-                }
-                c.varianceStack = c.varianceStack.slice(0, len(c.varianceStack) - 1);
-                if (len(c.varianceStack) == 0) {
-                    c.resolutionStart = saveResolutionStart;
-                }
-            } else {
-                nint minIndex = stackIndex;
-                for (nint i = stackIndex + 1; i < len(c.varianceStack); i++) {
-                    if (c.compareSymbols(c.varianceStack[i].symbol, c.varianceStack[minIndex].symbol) < 0) {
-                        minIndex = i;
-                    }
-                }
-                if (minIndex > stackIndex) {
-                    var saveVarianceStack = c.varianceStack;
-                    c.varianceStack = default;
-                    Ꮡc.getVariancesWorker(saveVarianceStack[minIndex].symbol, saveVarianceStack[minIndex].typeParameters);
-                    c.varianceStack = saveVarianceStack;
-                }
-                if (len(links.variances) == 0) {
-                    links.variances = [];
-                }
+                    traceArgsʗ1["variances"] = formatted;
+                    popFnʗ1();
+                }, ref ᒐ);
             }
         }
-        return links.variances;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+        nint stackIndex = c.getVarianceStackIndex(Ꮡsymbol);
+        if (stackIndex < 0) {
+            nint saveResolutionStart = c.resolutionStart;
+            if (len(c.varianceStack) == 0) {
+                c.resolutionStart = len(c.typeResolutions);
+            }
+            c.varianceStack = append(c.varianceStack, new VarianceStackEntry(Ꮡsymbol, typeParameters));
+            var variances = new slice<VarianceFlags>(len(typeParameters));
+            foreach (var (i, tp) in range(typeParameters)) {
+                var modifiers = c.getTypeParameterModifiers(tp);
+                VarianceFlags variance = default;
+                switch (ᐧ) {
+                case {} when (ast.ModifierFlags)(modifiers & ast.ModifierFlagsOut) != 0: {
+                    if ((ast.ModifierFlags)(modifiers & ast.ModifierFlagsIn) != 0) {
+                        variance = VarianceFlagsInvariant;
+                    } else {
+                        variance = VarianceFlagsCovariant;
+                    }
+                    break;
+                }
+                case {} when (ast.ModifierFlags)(modifiers & ast.ModifierFlagsIn) != 0: {
+                    variance = VarianceFlagsContravariant;
+                    break;
+                }
+                default: {
+                    var saveReliabilityFlags = c.reliabilityFlags;
+                    c.reliabilityFlags = 0;
+                    var typeWithSuper = Ꮡc.createMarkerType(Ꮡsymbol, tp, c.markerSuperType);
+                    var typeWithSub = Ꮡc.createMarkerType(Ꮡsymbol, tp, c.markerSubType);
+                    variance = (VarianceFlags)(core.IfElse(Ꮡc.isTypeAssignableTo(typeWithSub, typeWithSuper), VarianceFlagsCovariant, (VarianceFlags)0) | core.IfElse(Ꮡc.isTypeAssignableTo(typeWithSuper, typeWithSub), VarianceFlagsContravariant, (VarianceFlags)0));
+                    if (variance == VarianceFlagsBivariant && Ꮡc.isTypeAssignableTo(Ꮡc.createMarkerType(Ꮡsymbol, tp, c.markerOtherType), typeWithSuper)) {
+                        variance = VarianceFlagsIndependent;
+                    }
+                    if ((RelationComparisonResult)(c.reliabilityFlags & RelationComparisonResultReportsUnmeasurable) != 0) {
+                        variance |= (VarianceFlags)(VarianceFlagsUnmeasurable);
+                    }
+                    if ((RelationComparisonResult)(c.reliabilityFlags & RelationComparisonResultReportsUnreliable) != 0) {
+                        variance |= (VarianceFlags)(VarianceFlagsUnreliable);
+                    }
+                    c.reliabilityFlags = saveReliabilityFlags;
+                    break;
+                }}
 
-internal static nint getVarianceStackIndex(this ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
+                if (len(links.variances) != 0) {
+                    break;
+                }
+                variances[i] = variance;
+            }
+            if (len(links.variances) == 0) {
+                links.variances = variances;
+            }
+            c.varianceStack = c.varianceStack.slice(0, len(c.varianceStack) - 1);
+            if (len(c.varianceStack) == 0) {
+                c.resolutionStart = saveResolutionStart;
+            }
+        } else {
+            nint minIndex = stackIndex;
+            for (nint i = stackIndex + 1; i < len(c.varianceStack); i++) {
+                if (c.compareSymbols(c.varianceStack[i].symbol, c.varianceStack[minIndex].symbol) < 0) {
+                    minIndex = i;
+                }
+            }
+            if (minIndex > stackIndex) {
+                var saveVarianceStack = c.varianceStack;
+                c.varianceStack = default;
+                Ꮡc.getVariancesWorker(saveVarianceStack[minIndex].symbol, saveVarianceStack[minIndex].typeParameters);
+                c.varianceStack = saveVarianceStack;
+            }
+            if (len(links.variances) == 0) {
+                links.variances = [];
+            }
+        }
+    }
+    return links.variances;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static nint getVarianceStackIndex⁔(/*this*/ ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     foreach (var (i, entry) in range(c.varianceStack)) {
@@ -1503,7 +1489,7 @@ internal static nint getVarianceStackIndex(this ref Checker c, ж<ast.Symbol> �
     return -1;
 }
 
-internal static ж<Type> createMarkerType(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<Type> source, ж<Type> target) {
+internal static ж<Type> createMarkerType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<Type> source, ж<Type> target) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
@@ -1522,11 +1508,11 @@ internal static ж<Type> createMarkerType(this ж<Checker> Ꮡc, ж<ast.Symbol> 
     return result;
 }
 
-internal static bool isMarkerType(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static bool isMarkerType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     return Ꮡc.ᏑmarkerTypes.Has(t);
 }
 
-internal static ast.ModifierFlags getTypeParameterModifiers(this ref Checker c, ж<Type> Ꮡtp) {
+internal static ast.ModifierFlags getTypeParameterModifiers⁔(/*this*/ ref Checker c, ж<Type> Ꮡtp) {
     ref var tp = ref Ꮡtp.DerefOrNull();
 
     ast.ModifierFlags flags = default;
@@ -1538,7 +1524,7 @@ internal static ast.ModifierFlags getTypeParameterModifiers(this ref Checker c, 
     return (ast.ModifierFlags)(flags & ((ast.ModifierFlags)((ast.ModifierFlags)(ast.ModifierFlagsIn | ast.ModifierFlagsOut) | ast.ModifierFlagsConst)));
 }
 
-internal static bool hasCovariantVoidArgument(this ref Checker c, slice<ж<Type>> typeArguments, slice<VarianceFlags> variances) {
+internal static bool hasCovariantVoidArgument⁔(/*this*/ ref Checker c, slice<ж<Type>> typeArguments, slice<VarianceFlags> variances) {
     foreach (var (i, v) in range(variances)) {
         if ((VarianceFlags)(v & VarianceFlagsVarianceMask) == VarianceFlagsCovariant && (TypeFlags)(typeArguments[i].flags & TypeFlagsVoid) != 0) {
             return true;
@@ -1547,13 +1533,13 @@ internal static bool hasCovariantVoidArgument(this ref Checker c, slice<ж<Type>
     return false;
 }
 
-internal static bool isSignatureAssignableTo(this ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, bool ignoreReturnTypes) {
+internal static bool isSignatureAssignableTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, bool ignoreReturnTypes) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.compareSignaturesRelated(source, target, core.IfElse(ignoreReturnTypes, SignatureCheckModeIgnoreReturnTypes, SignatureCheckModeNone), false, default, c.compareTypesAssignable, nil) != TernaryFalse;
 }
 
-internal static Ternary compareSignaturesRelated(this ж<Checker> Ꮡc, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget, SignatureCheckMode checkMode, bool reportErrors, Actionꓸꓸꓸ<ж<diagnostics.Message>, any> errorReporter, Func<ж<Type>, ж<Type>, bool, Ternary> compareTypes, ж<TypeMapper> reportUnreliableMarkers) {
+internal static Ternary compareSignaturesRelated⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget, SignatureCheckMode checkMode, bool reportErrors, ErrorReporter errorReporter, TypeComparer compareTypes, ж<TypeMapper> reportUnreliableMarkers) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -1578,7 +1564,8 @@ internal static Ternary compareSignaturesRelated(this ж<Checker> Ꮡc, ж<Signa
     }
     if (sourceHasMoreParameters) {
         if (reportErrors && ((SignatureCheckMode)(checkMode & SignatureCheckModeStrictArity) == 0)) {
-            errorReporter(diagnostics.Target_signature_provides_too_few_arguments_Expected_0_or_more_but_got_1, Ꮡc.getMinArgumentCount(Ꮡsource), targetCount);
+            var evalᴛ1 = Ꮡc.getMinArgumentCount(Ꮡsource);
+            errorReporter(diagnostics.Target_signature_provides_too_few_arguments_Expected_0_or_more_but_got_1, evalᴛ1, targetCount);
         }
         return TernaryFalse;
     }
@@ -1669,7 +1656,9 @@ internal static Ternary compareSignaturesRelated(this ж<Checker> Ꮡc, ж<Signa
             }
             if (related == TernaryFalse) {
                 if (reportErrors) {
-                    errorReporter(diagnostics.Types_of_parameters_0_and_1_are_incompatible, Ꮡc.getParameterNameAtPosition(Ꮡsource, i), Ꮡc.getParameterNameAtPosition(Ꮡtarget, i));
+                    var evalᴛ2 = Ꮡc.getParameterNameAtPosition(Ꮡsource, i);
+                    var evalᴛ3 = Ꮡc.getParameterNameAtPosition(Ꮡtarget, i);
+                    errorReporter(diagnostics.Types_of_parameters_0_and_1_are_incompatible, evalᴛ2, evalᴛ3);
                 }
                 return TernaryFalse;
             }
@@ -1689,7 +1678,8 @@ internal static Ternary compareSignaturesRelated(this ж<Checker> Ꮡc, ж<Signa
                 result &= (Ternary)(Ꮡc.compareTypePredicateRelatedTo(sourceTypePredicate, targetTypePredicate, reportErrors, errorReporter, compareTypes));
             } else if (targetTypePredicate.kind == TypePredicateKindIdentifier || targetTypePredicate.kind == TypePredicateKindThis) {
                 if (reportErrors) {
-                    errorReporter(diagnostics.Signature_0_must_be_a_type_predicate, Ꮡc.signatureToString(Ꮡsource));
+                    var evalᴛ4 = Ꮡc.signatureToString(Ꮡsource);
+                    errorReporter(diagnostics.Signature_0_must_be_a_type_predicate, evalᴛ4);
                 }
                 return TernaryFalse;
             }
@@ -1720,14 +1710,16 @@ internal static Ternary compareSignaturesRelated(this ж<Checker> Ꮡc, ж<Signa
     return result;
 }
 
-internal static Ternary compareTypePredicateRelatedTo(this ж<Checker> Ꮡc, ж<TypePredicate> Ꮡsource, ж<TypePredicate> Ꮡtarget, bool reportErrors, Actionꓸꓸꓸ<ж<diagnostics.Message>, any> errorReporter, Func<ж<Type>, ж<Type>, bool, Ternary> compareTypes) {
+internal static Ternary compareTypePredicateRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<TypePredicate> Ꮡsource, ж<TypePredicate> Ꮡtarget, bool reportErrors, ErrorReporter errorReporter, TypeComparer compareTypes) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     if (source.kind != target.kind) {
         if (reportErrors) {
             errorReporter(diagnostics.A_this_based_type_guard_is_not_compatible_with_a_parameter_based_type_guard);
-            errorReporter(diagnostics.Type_predicate_0_is_not_assignable_to_1, Ꮡc.typePredicateToString(Ꮡsource), Ꮡc.typePredicateToString(Ꮡtarget));
+            var evalᴛ1 = Ꮡc.typePredicateToString(Ꮡsource);
+            var evalᴛ2 = Ꮡc.typePredicateToString(Ꮡtarget);
+            errorReporter(diagnostics.Type_predicate_0_is_not_assignable_to_1, evalᴛ1, evalᴛ2);
         }
         return TernaryFalse;
     }
@@ -1735,7 +1727,9 @@ internal static Ternary compareTypePredicateRelatedTo(this ж<Checker> Ꮡc, ж<
         if (source.parameterIndex != target.parameterIndex) {
             if (reportErrors) {
                 errorReporter(diagnostics.Parameter_0_is_not_in_the_same_position_as_parameter_1, source.parameterName, target.parameterName);
-                errorReporter(diagnostics.Type_predicate_0_is_not_assignable_to_1, Ꮡc.typePredicateToString(Ꮡsource), Ꮡc.typePredicateToString(Ꮡtarget));
+                var evalᴛ3 = Ꮡc.typePredicateToString(Ꮡsource);
+                var evalᴛ4 = Ꮡc.typePredicateToString(Ꮡtarget);
+                errorReporter(diagnostics.Type_predicate_0_is_not_assignable_to_1, evalᴛ3, evalᴛ4);
             }
             return TernaryFalse;
         }
@@ -1756,12 +1750,14 @@ internal static Ternary compareTypePredicateRelatedTo(this ж<Checker> Ꮡc, ж<
     }}
 
     if (related == TernaryFalse && reportErrors) {
-        errorReporter(diagnostics.Type_predicate_0_is_not_assignable_to_1, Ꮡc.typePredicateToString(Ꮡsource), Ꮡc.typePredicateToString(Ꮡtarget));
+        var evalᴛ5 = Ꮡc.typePredicateToString(Ꮡsource);
+        var evalᴛ6 = Ꮡc.typePredicateToString(Ꮡtarget);
+        errorReporter(diagnostics.Type_predicate_0_is_not_assignable_to_1, evalᴛ5, evalᴛ6);
     }
     return related;
 }
 
-internal static bool isTopSignature(this ж<Checker> Ꮡc, ж<Signature> Ꮡs) {
+internal static bool isTopSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡs) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var s = ref Ꮡs.DerefOrNull();
 
@@ -1778,24 +1774,27 @@ internal static bool isTopSignature(this ж<Checker> Ꮡc, ж<Signature> Ꮡs) {
     return false;
 }
 
-internal static nint getParameterCount(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
+internal static nint getParameterCount⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
     nint length = len(signature.parameters);
     if (signatureHasRestParameter(ref (Ꮡsignature).DerefOrNull())) {
         var restType = Ꮡc.getTypeOfSymbol(signature.parameters[length - 1]);
         if (isTupleType(restType)) {
-            return length + restType.TargetTupleType().fixedLength - core.IfElse<nint>((ElementFlags)(restType.TargetTupleType().combinedFlags & ElementFlagsVariable) != 0, 0, 1);
+            var evalᴛ1 = restType.TargetTupleType();
+            var evalᴛ2 = restType.TargetTupleType();
+            var evalᴛ3 = core.IfElse<nint>((ElementFlags)(evalᴛ2.combinedFlags & ElementFlagsVariable) != 0, 0, 1);
+            return length + evalᴛ1.fixedLength - evalᴛ3;
         }
     }
     return length;
 }
 
-internal static nint getMinArgumentCount(this ж<Checker> Ꮡc, ж<Signature> signature) {
+internal static nint getMinArgumentCount⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> signature) {
     return Ꮡc.getMinArgumentCountEx(signature, MinArgumentCountFlagsNone);
 }
 
-internal static nint getMinArgumentCountEx(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, MinArgumentCountFlags flags) {
+internal static nint getMinArgumentCountEx⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, MinArgumentCountFlags flags) {
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
     var strongArityForUntypedJS = (MinArgumentCountFlags)(flags & MinArgumentCountFlagsStrongArityForUntypedJS);
@@ -1805,7 +1804,7 @@ internal static nint getMinArgumentCountEx(this ж<Checker> Ꮡc, ж<Signature> 
         if (signatureHasRestParameter(ref (Ꮡsignature).DerefOrNull())) {
             var restType = Ꮡc.getTypeOfSymbol(signature.parameters[len(signature.parameters) - 1]);
             if (isTupleType(restType)) {
-                nint firstOptionalIndex = core.FindIndex(restType.TargetTupleType().elementInfos, (TupleElementInfo info) => (ElementFlags)(info.flags & ElementFlagsRequired) == 0);
+                nint firstOptionalIndex = core.FindIndex(restType.TargetTupleType().elementInfos, [GoFunc("(*Checker).getMinArgumentCountEx.func1")] (TupleElementInfo info) => (ElementFlags)(info.flags & ElementFlagsRequired) == 0);
                 nint requiredCount = firstOptionalIndex;
                 if (firstOptionalIndex < 0) {
                     requiredCount = restType.TargetTupleType().fixedLength;
@@ -1826,7 +1825,7 @@ internal static nint getMinArgumentCountEx(this ж<Checker> Ꮡc, ж<Signature> 
         }
         for (nint i = minArgumentCount - 1; i >= 0; i--) {
             var t = Ꮡc.getTypeAtPosition(Ꮡsignature, i);
-            if (!someType(t, (ж<Type> tΔ1) => (TypeFlags)(tΔ1.flags & TypeFlagsVoid) != 0)) {
+            if (!someType(t, [GoFunc("(*Checker).getMinArgumentCountEx.func2")] (ж<Type> tΔ1) => (TypeFlags)(tΔ1.flags & TypeFlagsVoid) != 0)) {
                 break;
             }
             minArgumentCount = i;
@@ -1836,7 +1835,7 @@ internal static nint getMinArgumentCountEx(this ж<Checker> Ꮡc, ж<Signature> 
     return (nint)signature.resolvedMinArgumentCount;
 }
 
-internal static bool hasEffectiveRestParameter(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
+internal static bool hasEffectiveRestParameter⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
     if (signatureHasRestParameter(ref (Ꮡsignature).DerefOrNull())) {
@@ -1846,7 +1845,7 @@ internal static bool hasEffectiveRestParameter(this ж<Checker> Ꮡc, ж<Signatu
     return false;
 }
 
-internal static ж<Type> getTypeAtPosition(this ж<Checker> Ꮡc, ж<Signature> signature, nint pos) {
+internal static ж<Type> getTypeAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> signature, nint pos) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var t = Ꮡc.tryGetTypeAtPosition(signature, pos);
@@ -1856,7 +1855,7 @@ internal static ж<Type> getTypeAtPosition(this ж<Checker> Ꮡc, ж<Signature> 
     return c.anyType;
 }
 
-internal static ж<Type> tryGetTypeAtPosition(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
+internal static ж<Type> tryGetTypeAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
     nint paramCount = len(signature.parameters) - core.IfElse<nint>(signatureHasRestParameter(ref (Ꮡsignature).DerefOrNull()), 1, 0);
@@ -1873,7 +1872,7 @@ internal static ж<Type> tryGetTypeAtPosition(this ж<Checker> Ꮡc, ж<Signatur
     return default;
 }
 
-internal static ж<Type> getRestOrAnyTypeAtPosition(this ж<Checker> Ꮡc, ж<Signature> source, nint pos) {
+internal static ж<Type> getRestOrAnyTypeAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> source, nint pos) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var restType = Ꮡc.getRestTypeAtPosition(source, pos, false);
@@ -1885,7 +1884,7 @@ internal static ж<Type> getRestOrAnyTypeAtPosition(this ж<Checker> Ꮡc, ж<Si
     return restType;
 }
 
-internal static ж<Type> getRestTypeAtPosition(this ж<Checker> Ꮡc, ж<Signature> source, nint pos, bool @readonly) {
+internal static ж<Type> getRestTypeAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> source, nint pos, bool @readonly) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     nint parameterCount = Ꮡc.getParameterCount(source);
@@ -1918,7 +1917,7 @@ internal static ж<Type> getRestTypeAtPosition(this ж<Checker> Ꮡc, ж<Signatu
     return Ꮡc.createTupleTypeEx(types, infos, @readonly);
 }
 
-internal static ж<ast.Node> getNameableDeclarationAtPosition(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
+internal static ж<ast.Node> getNameableDeclarationAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
@@ -1948,13 +1947,13 @@ internal static ж<ast.Node> getNameableDeclarationAtPosition(this ж<Checker> �
     return default;
 }
 
-internal static bool isValidDeclarationForTupleLabel(this ref Checker c, ж<ast.Node> Ꮡd) {
+internal static bool isValidDeclarationForTupleLabel⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     return ast.IsNamedTupleMember(Ꮡd) || ast.IsParameterDeclaration(Ꮡd) && d.Name() != nil && ast.IsIdentifier(d.Name());
 }
 
-internal static ж<Type> getNonArrayRestType(this ж<Checker> Ꮡc, ж<Signature> signature) {
+internal static ж<Type> getNonArrayRestType⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> signature) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var restType = Ꮡc.getEffectiveRestType(signature);
@@ -1964,7 +1963,7 @@ internal static ж<Type> getNonArrayRestType(this ж<Checker> Ꮡc, ж<Signature
     return default;
 }
 
-internal static ж<Type> getEffectiveRestType(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
+internal static ж<Type> getEffectiveRestType⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
@@ -1983,7 +1982,7 @@ internal static ж<Type> getEffectiveRestType(this ж<Checker> Ꮡc, ж<Signatur
     return default;
 }
 
-internal static ж<Type> sliceTupleType(this ж<Checker> Ꮡc, ж<Type> Ꮡt, nint index, nint endSkipCount) {
+internal static ж<Type> sliceTupleType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, nint index, nint endSkipCount) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -2001,7 +2000,7 @@ internal static ж<Type> sliceTupleType(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ni
     return Ꮡc.createTupleTypeEx(Ꮡc.getTypeArguments(Ꮡt).slice(index, endIndex), target.elementInfos.slice(index, endIndex), false);
 }
 
-internal static ж<Type> getKnownKeysOfTupleType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static ж<Type> getKnownKeysOfTupleType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -2014,14 +2013,14 @@ internal static ж<Type> getKnownKeysOfTupleType(this ж<Checker> Ꮡc, ж<Type>
     return Ꮡc.getUnionType(keys);
 }
 
-internal static ж<Type> getRestArrayTypeOfTupleType(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> getRestArrayTypeOfTupleType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     var restType = Ꮡc.getRestTypeOfTupleType(t); if (restType != nil) {
         return Ꮡc.createArrayType(restType);
     }
     return default;
 }
 
-internal static ж<Type> getThisTypeOfSignature(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
+internal static ж<Type> getThisTypeOfSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
     if (signature.thisParameter != nil) {
@@ -2030,7 +2029,7 @@ internal static ж<Type> getThisTypeOfSignature(this ж<Checker> Ꮡc, ж<Signat
     return default;
 }
 
-internal static bool isInstantiatedGenericParameter(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
+internal static bool isInstantiatedGenericParameter⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
     if (signature.target == nil) {
@@ -2040,7 +2039,7 @@ internal static bool isInstantiatedGenericParameter(this ж<Checker> Ꮡc, ж<Si
     return t != nil && Ꮡc.isGenericType(t);
 }
 
-internal static @string getParameterNameAtPosition(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
+internal static @string getParameterNameAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature, nint pos) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
@@ -2057,7 +2056,7 @@ internal static @string getParameterNameAtPosition(this ж<Checker> Ꮡc, ж<Sig
     return restParameter.Name;
 }
 
-internal static @string getTupleElementLabel(this ref Checker c, TupleElementInfo elementInfo, ж<ast.Symbol> ᏑrestSymbol, nint index) {
+internal static @string getTupleElementLabel⁔(/*this*/ ref Checker c, TupleElementInfo elementInfo, ж<ast.Symbol> ᏑrestSymbol, nint index) {
     ref var restSymbol = ref ᏑrestSymbol.DerefOrNull();
 
     if (elementInfo.labeledDeclaration != nil) {
@@ -2075,7 +2074,7 @@ internal static @string getTupleElementLabel(this ref Checker c, TupleElementInf
     return rootName + "_"u8 + strconv.Itoa(index);
 }
 
-internal static @string getTupleElementLabelFromBindingElement(this ref Checker c, ж<ast.Node> Ꮡnode, nint index, ElementFlags elementFlags) {
+internal static @string getTupleElementLabelFromBindingElement⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode, nint index, ElementFlags elementFlags) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Name() != nil) {
@@ -2116,7 +2115,7 @@ internal static @string getTupleElementLabelFromBindingElement(this ref Checker 
     return "arg_"u8 + strconv.Itoa(index);
 }
 
-internal static ж<TypePredicate> getTypePredicateOfSignature(this ж<Checker> Ꮡc, ж<Signature> Ꮡsig) {
+internal static ж<TypePredicate> getTypePredicateOfSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsig) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var sig = ref Ꮡsig.DerefOrNull();
 
@@ -2163,9 +2162,8 @@ internal static ж<TypePredicate> getTypePredicateOfSignature(this ж<Checker> �
     return sig.resolvedTypePredicate;
 }
 
-internal static ж<TypePredicate> getUnionOrIntersectionTypePredicate(this ж<Checker> Ꮡc, slice<ж<Signature>> signatures, bool isUnion) {
+internal static ж<TypePredicate> getUnionOrIntersectionTypePredicate⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Signature>> signatures, bool isUnion) {
     ref var c = ref Ꮡc.DerefOrNull();
-    var typesᴷ = new stackAppend<ж<Type>>();
 
     ж<TypePredicate> last = default;
     slice<ж<Type>> types = default;
@@ -2176,7 +2174,7 @@ internal static ж<TypePredicate> getUnionOrIntersectionTypePredicate(this ж<Ch
                 return default;
             }
             last = pred;
-            types = append(typesᴷ, types, pred.t);
+            types = append(types, pred.t);
         } else {
             ж<Type> returnType = default;
             if (isUnion) {
@@ -2194,14 +2192,14 @@ internal static ж<TypePredicate> getUnionOrIntersectionTypePredicate(this ж<Ch
     return c.newTypePredicate(last.kind, last.parameterName, last.parameterIndex, compositeType);
 }
 
-internal static bool typePredicateKindsMatch(this ref Checker c, ж<TypePredicate> Ꮡa, ж<TypePredicate> Ꮡb) {
+internal static bool typePredicateKindsMatch⁔(/*this*/ ref Checker c, ж<TypePredicate> Ꮡa, ж<TypePredicate> Ꮡb) {
     ref var a = ref Ꮡa.DerefOrNull();
     ref var b = ref Ꮡb.DerefOrNull();
 
     return a.kind == b.kind && a.parameterIndex == b.parameterIndex;
 }
 
-internal static ж<TypePredicate> createTypePredicateFromTypePredicateNode(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Signature> Ꮡsignature) {
+internal static ж<TypePredicate> createTypePredicateFromTypePredicateNode⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Signature> Ꮡsignature) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var signature = ref Ꮡsignature.DerefOrNull();
@@ -2217,11 +2215,11 @@ internal static ж<TypePredicate> createTypePredicateFromTypePredicateNode(this 
     }
     var kind = core.IfElse(predicateNode.AssertsModifier != nil, TypePredicateKindAssertsIdentifier, TypePredicateKindIdentifier);
     @string name = predicateNode.ParameterName.Text();
-    nint index = core.FindIndex(signature.parameters, (ж<ast.Symbol> p) => p.Name == name);
+    nint index = core.FindIndex(signature.parameters, [GoFunc("(*Checker).createTypePredicateFromTypePredicateNode.func1")] (ж<ast.Symbol> p) => p.Name == name);
     return c.newTypePredicate(kind, name, (int32)index, t);
 }
 
-internal static ж<TypePredicate> instantiateTypePredicate(this ж<Checker> Ꮡc, ж<TypePredicate> Ꮡpredicate, ж<TypeMapper> mapper) {
+internal static ж<TypePredicate> instantiateTypePredicate⁔(/*this*/ ж<Checker> Ꮡc, ж<TypePredicate> Ꮡpredicate, ж<TypeMapper> mapper) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var predicate = ref Ꮡpredicate.DerefOrNull();
 
@@ -2232,11 +2230,11 @@ internal static ж<TypePredicate> instantiateTypePredicate(this ж<Checker> Ꮡc
     return c.newTypePredicate(predicate.kind, predicate.parameterName, predicate.parameterIndex, t);
 }
 
-internal static ж<TypePredicate> newTypePredicate(this ref Checker c, TypePredicateKind kind, @string parameterName, int32 parameterIndex, ж<Type> t) {
+internal static ж<TypePredicate> newTypePredicate⁔(/*this*/ ref Checker c, TypePredicateKind kind, @string parameterName, int32 parameterIndex, ж<Type> t) {
     return Ꮡ(new TypePredicate(kind: kind, parameterIndex: parameterIndex, parameterName: parameterName, t: t));
 }
 
-internal static bool isResolvingReturnTypeOfSignature(this ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
+internal static bool isResolvingReturnTypeOfSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsignature) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
@@ -2246,7 +2244,7 @@ internal static bool isResolvingReturnTypeOfSignature(this ж<Checker> Ꮡc, ж<
     return signature.resolvedReturnType == nil && c.findResolutionCycleStartIndex(Ꮡsignature.OrTypedNil(), TypeSystemPropertyNameResolvedReturnType) >= 0;
 }
 
-internal static slice<ж<Signature>> findMatchingSignatures(this ж<Checker> Ꮡc, slice<slice<ж<Signature>>> signatureLists, ж<Signature> Ꮡsignature, nint listIndex) {
+internal static slice<ж<Signature>> findMatchingSignatures⁔(/*this*/ ж<Checker> Ꮡc, slice<slice<ж<Signature>>> signatureLists, ж<Signature> Ꮡsignature, nint listIndex) {
     ref var signature = ref Ꮡsignature.DerefOrNull();
 
     if (len(signature.typeParameters) != 0) {
@@ -2279,7 +2277,7 @@ internal static slice<ж<Signature>> findMatchingSignatures(this ж<Checker> Ꮡ
     return result;
 }
 
-internal static ж<Signature> findMatchingSignature(this ж<Checker> Ꮡc, slice<ж<Signature>> signatureList, ж<Signature> signature, bool partialMatch, bool ignoreThisTypes, bool ignoreReturnTypes) {
+internal static ж<Signature> findMatchingSignature⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Signature>> signatureList, ж<Signature> signature, bool partialMatch, bool ignoreThisTypes, bool ignoreReturnTypes) {
     var compareTypes = core.IfElse<Func<ж<Type>, ж<Type>, Ternary>>(partialMatch, Ꮡc.compareTypesSubtypeOf, Ꮡc.compareTypesIdentical);
     foreach (var (_, s) in range(signatureList)) {
         if (Ꮡc.compareSignaturesIdentical(s, signature, partialMatch, ignoreThisTypes, ignoreReturnTypes, compareTypes) != 0) {
@@ -2289,7 +2287,7 @@ internal static ж<Signature> findMatchingSignature(this ж<Checker> Ꮡc, slice
     return default;
 }
 
-internal static Ternary compareSignaturesIdentical(this ж<Checker> Ꮡc, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget, bool partialMatch, bool ignoreThisTypes, bool ignoreReturnTypes, Func<ж<Type>, ж<Type>, Ternary> compareTypes) {
+internal static Ternary compareSignaturesIdentical⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget, bool partialMatch, bool ignoreThisTypes, bool ignoreReturnTypes, Func<ж<Type>, ж<Type>, Ternary> compareTypes) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -2349,7 +2347,7 @@ internal static Ternary compareSignaturesIdentical(this ж<Checker> Ꮡc, ж<Sig
     return result;
 }
 
-internal static bool isMatchingSignature(this ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, bool partialMatch) {
+internal static bool isMatchingSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> source, ж<Signature> target, bool partialMatch) {
     nint sourceParameterCount = Ꮡc.getParameterCount(source);
     nint targetParameterCount = Ꮡc.getParameterCount(target);
     nint sourceMinArgumentCount = Ꮡc.getMinArgumentCount(source);
@@ -2365,7 +2363,7 @@ internal static bool isMatchingSignature(this ж<Checker> Ꮡc, ж<Signature> so
     return false;
 }
 
-internal static bool compareTypeParametersIdentical(this ж<Checker> Ꮡc, slice<ж<Type>> sourceParams, slice<ж<Type>> targetParams) {
+internal static bool compareTypeParametersIdentical⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> sourceParams, slice<ж<Type>> targetParams) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (len(sourceParams) != len(targetParams)) {
@@ -2385,7 +2383,7 @@ internal static bool compareTypeParametersIdentical(this ж<Checker> Ꮡc, slice
     return true;
 }
 
-internal static Ternary compareTypePredicatesIdentical(this ref Checker c, ж<TypePredicate> Ꮡsource, ж<TypePredicate> Ꮡtarget, Func<ж<Type>, ж<Type>, Ternary> compareTypes) {
+internal static Ternary compareTypePredicatesIdentical⁔(/*this*/ ref Checker c, ж<TypePredicate> Ꮡsource, ж<TypePredicate> Ꮡtarget, Func<ж<Type>, ж<Type>, Ternary> compareTypes) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -2403,9 +2401,7 @@ internal static Ternary compareTypePredicatesIdentical(this ref Checker c, ж<Ty
     return TernaryFalse;
 }
 
-internal static ж<Type> getEffectiveConstraintOfIntersection(this ж<Checker> Ꮡc, slice<ж<Type>> types, bool targetIsUnion) {
-    var constraintsᴷ = new stackAppend<ж<Type>>();
-
+internal static ж<Type> getEffectiveConstraintOfIntersection⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types, bool targetIsUnion) {
     slice<ж<Type>> constraints = default;
     var hasDisjointDomainType = false;
     foreach (var (_, t) in range(types)) {
@@ -2415,7 +2411,7 @@ internal static ж<Type> getEffectiveConstraintOfIntersection(this ж<Checker> �
                 constraint = Ꮡc.getConstraintOfType(constraint);
             }
             if (constraint != nil) {
-                constraints = append(constraintsᴷ, constraints, constraint);
+                constraints = append(constraints, constraint);
                 if (targetIsUnion) {
                     constraints = append(constraints, t);
                 }
@@ -2437,7 +2433,7 @@ internal static ж<Type> getEffectiveConstraintOfIntersection(this ж<Checker> �
     return default;
 }
 
-internal static bool templateLiteralTypesDefinitelyUnrelated(this ref Checker c, ж<TemplateLiteralType> Ꮡsource, ж<TemplateLiteralType> Ꮡtarget) {
+internal static bool templateLiteralTypesDefinitelyUnrelated⁔(/*this*/ ref Checker c, ж<TemplateLiteralType> Ꮡsource, ж<TemplateLiteralType> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -2450,7 +2446,7 @@ internal static bool templateLiteralTypesDefinitelyUnrelated(this ref Checker c,
     return sourceStart.slice(0, startLen) != targetStart.slice(0, startLen) || sourceEnd.slice(len(sourceEnd) - endLen) != targetEnd.slice(len(targetEnd) - endLen);
 }
 
-internal static bool isTypeMatchedByTemplateLiteralType(this ж<Checker> Ꮡc, ж<Type> source, ж<TemplateLiteralType> Ꮡtarget, Func<ж<Type>, ж<Type>, bool, Ternary> compareTypes) {
+internal static bool isTypeMatchedByTemplateLiteralType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<TemplateLiteralType> Ꮡtarget, TypeComparer compareTypes) {
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     var inferences = Ꮡc.inferTypesFromTemplateLiteralType(source, Ꮡtarget, compareTypes);
@@ -2465,7 +2461,7 @@ internal static bool isTypeMatchedByTemplateLiteralType(this ж<Checker> Ꮡc, �
     return false;
 }
 
-internal static slice<ж<Type>> inferTypesFromTemplateLiteralType(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<TemplateLiteralType> Ꮡtarget, Func<ж<Type>, ж<Type>, bool, Ternary> compareTypes) {
+internal static slice<ж<Type>> inferTypesFromTemplateLiteralType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<TemplateLiteralType> Ꮡtarget, TypeComparer compareTypes) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -2475,14 +2471,16 @@ internal static slice<ж<Type>> inferTypesFromTemplateLiteralType(this ж<Checke
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsTemplateLiteral) != 0: {
         if (slices.Equal<slice<@string>, @string>(source.AsTemplateLiteralType().texts, target.texts)) {
-            return core.MapIndex(source.AsTemplateLiteralType().types, ж<Type> (ж<Type> s, nint i) => {
+            return core.MapIndex(source.AsTemplateLiteralType().types, [GoFunc("(*Checker).inferTypesFromTemplateLiteralType.func1")] ж<Type> (ж<Type> s, nint i) => {
                 if (compareTypes(Ꮡc.getBaseConstraintOrType(s), Ꮡc.getBaseConstraintOrType(Ꮡtarget.Value.types[i]), false) != TernaryFalse) {
                     return s;
                 }
                 return Ꮡc.getStringLikeTypeForType(s);
             });
         }
-        return Ꮡc.inferFromLiteralPartsToTemplateLiteral(source.AsTemplateLiteralType().texts, source.AsTemplateLiteralType().types, Ꮡtarget);
+        var evalᴛ1 = source.AsTemplateLiteralType();
+        var evalᴛ2 = source.AsTemplateLiteralType();
+        return Ꮡc.inferFromLiteralPartsToTemplateLiteral(evalᴛ1.texts, evalᴛ2.types, Ꮡtarget);
     }
     default: {
         return default;
@@ -2490,7 +2488,7 @@ internal static slice<ж<Type>> inferTypesFromTemplateLiteralType(this ж<Checke
 
 }
 
-internal static slice<ж<Type>> inferFromLiteralPartsToTemplateLiteral(this ж<Checker> Ꮡc, slice<@string> sourceTexts, slice<ж<Type>> sourceTypes, ж<TemplateLiteralType> Ꮡtarget) {
+internal static slice<ж<Type>> inferFromLiteralPartsToTemplateLiteral⁔(/*this*/ ж<Checker> Ꮡc, slice<@string> sourceTexts, slice<ж<Type>> sourceTypes, ж<TemplateLiteralType> Ꮡtarget) {
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     nint lastSourceIndex = len(sourceTexts) - 1;
@@ -2508,7 +2506,7 @@ internal static slice<ж<Type>> inferFromLiteralPartsToTemplateLiteral(this ж<C
     nint pos = len(targetStartText);
     ref var matches = ref heap<slice<ж<Type>>>(out var Ꮡmatches);
     var sourceTextsʗ1 = sourceTexts;
-    @string getSourceText(nint index) {
+    [GoFunc("(*Checker).inferFromLiteralPartsToTemplateLiteral.func1")] @string getSourceText(nint index) {
         if (index < lastSourceIndex) {
             return sourceTextsʗ1[index];
         }
@@ -2517,7 +2515,7 @@ internal static slice<ж<Type>> inferFromLiteralPartsToTemplateLiteral(this ж<C
     var getSourceTextʗ1 = getSourceText;
     var sourceTextsʗ2 = sourceTexts;
     var sourceTypesʗ1 = sourceTypes;
-    void addMatch(nint s, nint p) {
+    [GoFunc("(*Checker).inferFromLiteralPartsToTemplateLiteral.func2")] void addMatch(nint s, nint p) {
         ж<Type> matchType = default;
         if (s == seg) {
             matchType = Ꮡc.getStringLiteralType(stringutil.CombineSurrogatePairs(getSourceTextʗ1(s).slice(pos, p)));
@@ -2525,7 +2523,8 @@ internal static slice<ж<Type>> inferFromLiteralPartsToTemplateLiteral(this ж<C
             var matchTexts = new slice<@string>(s - seg + 1);
             matchTexts[0] = sourceTextsʗ2[seg].slice(pos);
             copy(matchTexts[1..], sourceTextsʗ2.slice(seg + 1, s));
-            matchTexts[s - seg] = getSourceTextʗ1(s).slice(0, p);
+            var evalᴛ1 = getSourceTextʗ1(s);
+            matchTexts[s - seg] = evalᴛ1.slice(0, p);
             matchType = Ꮡc.getTemplateLiteralType(matchTexts, sourceTypesʗ1.slice(seg, s));
         }
         Ꮡmatches.ValueSlot = append(Ꮡmatches.ValueSlot, matchType);
@@ -2566,7 +2565,7 @@ internal static slice<ж<Type>> inferFromLiteralPartsToTemplateLiteral(this ж<C
     return matches;
 }
 
-internal static ж<Type> getStringLikeTypeForType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static ж<Type> getStringLikeTypeForType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if ((TypeFlags)(t.flags & ((TypeFlags)(TypeFlagsAny | TypeFlagsStringLike))) != 0) {
@@ -2575,13 +2574,13 @@ internal static ж<Type> getStringLikeTypeForType(this ж<Checker> Ꮡc, ж<Type
     return Ꮡc.getTemplateLiteralType(["", ""], [Ꮡt]);
 }
 
-internal static bool isValidTypeForTemplateLiteralPlaceholder(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, Func<ж<Type>, ж<Type>, bool, Ternary> compareTypes) {
+internal static bool isValidTypeForTemplateLiteralPlaceholder⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, TypeComparer compareTypes) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     switch (ᐧ) {
     case {} when (TypeFlags)(target.flags & TypeFlagsIntersection) != 0: {
-        return core.Every(target.Types(), (ж<Type> t) => t == Ꮡc.Value.emptyTypeLiteralType || Ꮡc.isValidTypeForTemplateLiteralPlaceholder(Ꮡsource, t, compareTypes));
+        return core.Every(target.Types(), [GoFunc("(*Checker).isValidTypeForTemplateLiteralPlaceholder.func1")] (ж<Type> t) => t == Ꮡc.Value.emptyTypeLiteralType || Ꮡc.isValidTypeForTemplateLiteralPlaceholder(Ꮡsource, t, compareTypes));
     }
     case {} when (TypeFlags)(target.flags & TypeFlagsString) != 0 || compareTypes(Ꮡsource, Ꮡtarget, false) != TernaryFalse: {
         return true;
@@ -2598,7 +2597,7 @@ internal static bool isValidTypeForTemplateLiteralPlaceholder(this ж<Checker> �
     return false;
 }
 
-internal static bool isMemberOfStringMapping(this ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget) {
+internal static bool isMemberOfStringMapping⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> source, ж<Type> Ꮡtarget) {
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     switch (ᐧ) {
@@ -2616,7 +2615,7 @@ internal static bool isMemberOfStringMapping(this ж<Checker> Ꮡc, ж<Type> sou
     return false;
 }
 
-internal static (ж<Type>, ж<Type>) applyTargetStringMappingToSource(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static (ж<Type>, ж<Type>) applyTargetStringMappingToSource⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -2626,8 +2625,6 @@ internal static (ж<Type>, ж<Type>) applyTargetStringMappingToSource(this ж<Ch
     }
     return (Ꮡc.getStringMappingType(target.symbol, Ꮡsource), inner);
 }
-
-} partial class checker_package {
 
 internal static @string visibilityToString(ast.ModifierFlags flags) {
     if (flags == ast.ModifierFlagsPrivate) {
@@ -2669,9 +2666,7 @@ partial struct Relater {
     internal ж<Relater> next;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Relater> getRelater(this ж<Checker> Ꮡc) {
+internal static ж<Relater> getRelater⁔(/*this*/ ж<Checker> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var r = c.freeRelater;
@@ -2682,7 +2677,7 @@ internal static ж<Relater> getRelater(this ж<Checker> Ꮡc) {
     return r;
 }
 
-internal static void putRelater(this ж<Checker> Ꮡc, ж<Relater> Ꮡr) {
+internal static void putRelater⁔(/*this*/ ж<Checker> Ꮡc, ж<Relater> Ꮡr) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var r = ref Ꮡr.DerefOrNull();
 
@@ -2698,21 +2693,19 @@ internal static void putRelater(this ж<Checker> Ꮡc, ж<Relater> Ꮡr) {
     c.freeRelater = Ꮡr;
 }
 
-} partial class checkerᴛRelater {
-
-internal static Ternary isRelatedToSimple(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target) {
+internal static Ternary isRelatedToSimple⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target) {
     return Ꮡr.isRelatedToEx(source, target, RecursionFlagsBoth, false, nil, IntersectionStateNone);
 }
 
-internal static Ternary isRelatedToWorker(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, bool reportErrors) {
+internal static Ternary isRelatedToWorker⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, bool reportErrors) {
     return Ꮡr.isRelatedToEx(source, target, RecursionFlagsBoth, reportErrors, nil, IntersectionStateNone);
 }
 
-internal static Ternary isRelatedTo(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, RecursionFlags recursionFlags, bool reportErrors) {
+internal static Ternary isRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, RecursionFlags recursionFlags, bool reportErrors) {
     return Ꮡr.isRelatedToEx(source, target, recursionFlags, reportErrors, nil, IntersectionStateNone);
 }
 
-internal static Ternary isRelatedToEx(this ж<Relater> Ꮡr, ж<Type> ᏑoriginalSource, ж<Type> ᏑoriginalTarget, RecursionFlags recursionFlags, bool reportErrors, ж<diagnostics.Message> headMessage, IntersectionState intersectionState) {
+internal static Ternary isRelatedToEx⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> ᏑoriginalSource, ж<Type> ᏑoriginalTarget, RecursionFlags recursionFlags, bool reportErrors, ж<diagnostics.Message> headMessage, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var originalSource = ref ᏑoriginalSource.DerefOrNull();
     ref var originalTarget = ref ᏑoriginalTarget.DerefOrNull();
@@ -2721,7 +2714,7 @@ internal static Ternary isRelatedToEx(this ж<Relater> Ꮡr, ж<Type> Ꮡorigina
         return TernaryTrue;
     }
     if ((TypeFlags)(originalSource.flags & TypeFlagsObject) != 0 && (TypeFlags)(originalTarget.flags & TypeFlagsPrimitive) != 0) {
-        if (r.relation == r.c.comparableRelation && (TypeFlags)(originalTarget.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(ᏑoriginalTarget, ᏑoriginalSource, r.relation, default) || r.c.isSimpleTypeRelatedTo(ᏑoriginalSource, ᏑoriginalTarget, r.relation, core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default)))) {
+        if (r.relation == r.c.comparableRelation && (TypeFlags)(originalTarget.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(ᏑoriginalTarget, ᏑoriginalSource, r.relation, default) || r.c.isSimpleTypeRelatedTo(ᏑoriginalSource, ᏑoriginalTarget, r.relation, ((core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default))) is {} fnᴛ1 ? new ErrorReporter(fnᴛ1) : null))) {
             return TernaryTrue;
         }
         if (reportErrors) {
@@ -2767,7 +2760,7 @@ internal static Ternary isRelatedToEx(this ж<Relater> Ꮡr, ж<Type> Ꮡorigina
             }
         }
     }
-    if (r.relation == r.c.comparableRelation && (TypeFlags)(target.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(target, source, r.relation, default) || r.c.isSimpleTypeRelatedTo(source, target, r.relation, core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default)))) {
+    if (r.relation == r.c.comparableRelation && (TypeFlags)(target.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(target, source, r.relation, default) || r.c.isSimpleTypeRelatedTo(source, target, r.relation, ((core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default))) is {} fnᴛ2 ? new ErrorReporter(fnᴛ2) : null))) {
         return TernaryTrue;
     }
     if ((TypeFlags)(source.flags & TypeFlagsStructuredOrInstantiable) != 0 || (TypeFlags)(target.flags & TypeFlagsStructuredOrInstantiable) != 0) {
@@ -2784,8 +2777,10 @@ internal static Ternary isRelatedToEx(this ж<Relater> Ꮡr, ж<Type> Ꮡorigina
         var isComparingJsxAttributes = (ObjectFlags)(source.objectFlags & ObjectFlagsJsxAttributes) != 0;
         if (isPerformingCommonPropertyChecks && !r.c.hasCommonProperties(source, target, isComparingJsxAttributes)) {
             if (reportErrors) {
-                @string sourceString = r.c.TypeToString(core.IfElse(originalSource.alias != nil, ᏑoriginalSource, source));
-                @string targetString = r.c.TypeToString(core.IfElse(originalTarget.alias != nil, ᏑoriginalTarget, target));
+                var evalᴛ1 = core.IfElse(originalSource.alias != nil, ᏑoriginalSource, source);
+                @string sourceString = r.c.TypeToString(evalᴛ1);
+                var evalᴛ2 = core.IfElse(originalTarget.alias != nil, ᏑoriginalTarget, target);
+                @string targetString = r.c.TypeToString(evalᴛ2);
                 var calls = r.c.getSignaturesOfType(source, SignatureKindCall);
                 var constructs = r.c.getSignaturesOfType(source, SignatureKindConstruct);
                 if (len(calls) > 0 && Ꮡr.isRelatedTo(r.c.getReturnTypeOfSignature(calls[0]), target, RecursionFlagsSource, false) != TernaryFalse || len(constructs) > 0 && Ꮡr.isRelatedTo(r.c.getReturnTypeOfSignature(constructs[0]), target, RecursionFlagsSource, false) != TernaryFalse) {
@@ -2814,7 +2809,7 @@ internal static Ternary isRelatedToEx(this ж<Relater> Ꮡr, ж<Type> Ꮡorigina
     return TernaryFalse;
 }
 
-internal static bool hasExcessProperties(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors) {
+internal static bool hasExcessProperties⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -2850,9 +2845,12 @@ internal static bool hasExcessProperties(this ж<Relater> Ꮡr, ж<Type> Ꮡsour
                         @string propName = r.c.symbolToString(prop);
                         var suggestionSymbol = r.c.getSuggestedSymbolForNonexistentJSXAttribute(propName, errorTarget);
                         if (suggestionSymbol != nil) {
-                            r.reportError(diagnostics.Property_0_does_not_exist_on_type_1_Did_you_mean_2, propName, r.c.TypeToString(errorTarget), r.c.symbolToString(suggestionSymbol));
+                            var evalᴛ1 = r.c.TypeToString(errorTarget);
+                            var evalᴛ2 = r.c.symbolToString(suggestionSymbol);
+                            r.reportError(diagnostics.Property_0_does_not_exist_on_type_1_Did_you_mean_2, propName, evalᴛ1, evalᴛ2);
                         } else {
-                            r.reportError(diagnostics.Property_0_does_not_exist_on_type_1, propName, r.c.TypeToString(errorTarget));
+                            var evalᴛ3 = r.c.TypeToString(errorTarget);
+                            r.reportError(diagnostics.Property_0_does_not_exist_on_type_1, propName, evalᴛ3);
                         }
                     } else {
                         ref var objectLiteralDeclaration = ref heap<ж<ast.Node>>(out var ᏑobjectLiteralDeclaration);
@@ -2860,17 +2858,22 @@ internal static bool hasExcessProperties(this ж<Relater> Ꮡr, ж<Type> Ꮡsour
                             objectLiteralDeclaration = core.FirstOrNil(source.symbol.Declarations);
                         }
                         @string suggestion = default;
-                        if (prop.ValueDeclaration != nil && ast.IsObjectLiteralElement(prop.ValueDeclaration) && ast.FindAncestor(prop.ValueDeclaration, (ж<ast.Node> d) => d == ᏑobjectLiteralDeclaration.ValueSlot) != nil && ast.GetSourceFileOfNode(objectLiteralDeclaration) == ast.GetSourceFileOfNode(r.errorNode)) {
+                        if (prop.ValueDeclaration != nil && ast.IsObjectLiteralElement(prop.ValueDeclaration) && ast.FindAncestor(prop.ValueDeclaration, [GoFunc("(*Relater).hasExcessProperties.func1")] (ж<ast.Node> d) => d == ᏑobjectLiteralDeclaration.ValueSlot) != nil && ast.GetSourceFileOfNode(objectLiteralDeclaration) == ast.GetSourceFileOfNode(r.errorNode)) {
                             var name = prop.ValueDeclaration.Name();
                             r.errorNode = name;
                             if (ast.IsIdentifier(name)) {
-                                suggestion = r.c.getSuggestionForNonexistentProperty(name.Text(), errorTarget);
+                                var evalᴛ4 = name.Text();
+                                suggestion = r.c.getSuggestionForNonexistentProperty(evalᴛ4, errorTarget);
                             }
                         }
                         if (suggestion != ""u8) {
-                            r.reportError(diagnostics.Object_literal_may_only_specify_known_properties_but_0_does_not_exist_in_type_1_Did_you_mean_to_write_2, r.c.symbolToString(prop), r.c.TypeToString(errorTarget), suggestion);
+                            var evalᴛ5 = r.c.symbolToString(prop);
+                            var evalᴛ6 = r.c.TypeToString(errorTarget);
+                            r.reportError(diagnostics.Object_literal_may_only_specify_known_properties_but_0_does_not_exist_in_type_1_Did_you_mean_to_write_2, evalᴛ5, evalᴛ6, suggestion);
                         } else {
-                            r.reportError(diagnostics.Object_literal_may_only_specify_known_properties_and_0_does_not_exist_in_type_1, r.c.symbolToString(prop), r.c.TypeToString(errorTarget));
+                            var evalᴛ7 = r.c.symbolToString(prop);
+                            var evalᴛ8 = r.c.TypeToString(errorTarget);
+                            r.reportError(diagnostics.Object_literal_may_only_specify_known_properties_and_0_does_not_exist_in_type_1, evalᴛ7, evalᴛ8);
                         }
                     }
                 }
@@ -2878,7 +2881,8 @@ internal static bool hasExcessProperties(this ж<Relater> Ꮡr, ж<Type> Ꮡsour
             }
             if (checkTypes != nil && Ꮡr.isRelatedTo(r.c.getTypeOfSymbol(prop), r.c.getTypeOfPropertyInTypes(checkTypes, prop.Name), RecursionFlagsBoth, reportErrors) == TernaryFalse) {
                 if (reportErrors) {
-                    r.reportError(diagnostics.Types_of_property_0_are_incompatible, r.c.symbolToString(prop));
+                    var evalᴛ9 = r.c.symbolToString(prop);
+                    r.reportError(diagnostics.Types_of_property_0_are_incompatible, evalᴛ9);
                 }
                 return true;
             }
@@ -2887,19 +2891,15 @@ internal static bool hasExcessProperties(this ж<Relater> Ꮡr, ж<Type> Ꮡsour
     return false;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> getTypeOfPropertyInTypes(this ж<Checker> Ꮡc, slice<ж<Type>> types, @string name) {
-    var propTypesᴷ = new stackAppend<ж<Type>>();
-
+internal static ж<Type> getTypeOfPropertyInTypes⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types, @string name) {
     slice<ж<Type>> propTypes = default;
     foreach (var (_, t) in range(types)) {
-        propTypes = append(propTypesᴷ, propTypes, Ꮡc.getTypeOfPropertyInType(t, name));
+        propTypes = append(propTypes, Ꮡc.getTypeOfPropertyInType(t, name));
     }
     return Ꮡc.getUnionType(propTypes);
 }
 
-internal static ж<Type> getTypeOfPropertyInType(this ж<Checker> Ꮡc, ж<Type> Ꮡt, @string name) {
+internal static ж<Type> getTypeOfPropertyInType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, @string name) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -2920,8 +2920,6 @@ internal static ж<Type> getTypeOfPropertyInType(this ж<Checker> Ꮡc, ж<Type>
     return c.undefinedType;
 }
 
-} partial class checker_package {
-
 internal static bool shouldCheckAsExcessProperty(ref ast.Symbol prop, ref ast.Symbol container) {
     return prop.ValueDeclaration != nil && container.ValueDeclaration != nil && prop.ValueDeclaration.Parent == container.ValueDeclaration;
 }
@@ -2930,16 +2928,14 @@ internal static bool isIgnoredJsxProperty(ref Type source, ref ast.Symbol source
     return (ObjectFlags)(source.objectFlags & ObjectFlagsJsxAttributes) != 0 && isHyphenatedJsxName(sourceProp.Name);
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isTypeSubsetOf(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static bool isTypeSubsetOf⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     return Ꮡsource == Ꮡtarget || (TypeFlags)(source.flags & TypeFlagsNever) != 0 || (TypeFlags)(target.flags & TypeFlagsUnion) != 0 && Ꮡc.isTypeSubsetOfUnion(Ꮡsource, Ꮡtarget);
 }
 
-internal static bool isTypeSubsetOfUnion(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static bool isTypeSubsetOfUnion⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -2957,9 +2953,7 @@ internal static bool isTypeSubsetOfUnion(this ж<Checker> Ꮡc, ж<Type> Ꮡsour
     return containsType(target.Types(), Ꮡsource);
 }
 
-} partial class checkerᴛRelater {
-
-internal static Ternary unionOrIntersectionRelatedTo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary unionOrIntersectionRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -2987,7 +2981,7 @@ internal static Ternary unionOrIntersectionRelatedTo(this ж<Relater> Ꮡr, ж<T
         return Ꮡr.typeRelatedToEachType(Ꮡsource, Ꮡtarget, reportErrors, IntersectionStateTarget);
     }
     if (r.relation == r.c.comparableRelation && (TypeFlags)(target.flags & TypeFlagsPrimitive) != 0) {
-        var constraints = core.SameMap(source.Types(), ж<Type> (ж<Type> t) => {
+        var constraints = core.SameMap(source.Types(), [GoFunc("(*Relater).unionOrIntersectionRelatedTo.func1")] ж<Type> (ж<Type> t) => {
             if ((TypeFlags)(t.flags & TypeFlagsInstantiable) != 0) {
                 var constraint = Ꮡr.Value.c.getBaseConstraintOfType(t);
                 if (constraint != nil) {
@@ -3014,7 +3008,7 @@ internal static Ternary unionOrIntersectionRelatedTo(this ж<Relater> Ꮡr, ж<T
     return Ꮡr.someTypeRelatedToType(Ꮡsource, Ꮡtarget, false, IntersectionStateSource);
 }
 
-internal static Ternary someTypeRelatedToType(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> target, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary someTypeRelatedToType⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> target, bool reportErrors, IntersectionState intersectionState) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     var sourceTypes = source.Types();
@@ -3030,7 +3024,7 @@ internal static Ternary someTypeRelatedToType(this ж<Relater> Ꮡr, ж<Type> �
     return TernaryFalse;
 }
 
-internal static Ternary eachTypeRelatedToType(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> target, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary eachTypeRelatedToType⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> target, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
 
@@ -3058,7 +3052,7 @@ internal static Ternary eachTypeRelatedToType(this ж<Relater> Ꮡr, ж<Type> �
     return result;
 }
 
-internal static ж<Type> getUndefinedStrippedTargetIfNeeded(this ref Relater r, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static ж<Type> getUndefinedStrippedTargetIfNeeded⁔(/*this*/ ref Relater r, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -3068,7 +3062,7 @@ internal static ж<Type> getUndefinedStrippedTargetIfNeeded(this ref Relater r, 
     return Ꮡtarget;
 }
 
-internal static Ternary typeRelatedToSomeType(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary typeRelatedToSomeType⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -3128,7 +3122,7 @@ internal static Ternary typeRelatedToSomeType(this ж<Relater> Ꮡr, ж<Type> �
     return TernaryFalse;
 }
 
-internal static Ternary typeRelatedToEachType(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary typeRelatedToEachType⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     var result = TernaryTrue;
@@ -3143,7 +3137,7 @@ internal static Ternary typeRelatedToEachType(this ж<Relater> Ꮡr, ж<Type> so
     return result;
 }
 
-internal static Ternary eachTypeRelatedToSomeType(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> target) {
+internal static Ternary eachTypeRelatedToSomeType⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> target) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     var result = TernaryTrue;
@@ -3158,108 +3152,105 @@ internal static Ternary eachTypeRelatedToSomeType(this ж<Relater> Ꮡr, ж<Type
     return result;
 }
 
-internal static Ternary recursiveTypeRelatedTo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState, RecursionFlags recursionFlags) {
-    GoFrame ᒐ = default;
-    try {
-        ref var r = ref Ꮡr.DerefOrNull();
-        ref var source = ref Ꮡsource.DerefOrNull();
-        ref var target = ref Ꮡtarget.DerefOrNull();
+internal static Ternary recursiveTypeRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState, RecursionFlags recursionFlags) { GoFrame ᒐ = default; try {
+    ref var r = ref Ꮡr.DerefOrNull();
+    ref var source = ref Ꮡsource.DerefOrNull();
+    ref var target = ref Ꮡtarget.DerefOrNull();
 
-        if (r.overflow) {
-            return TernaryFalse;
-        }
-        var (id, constrained) = getRelationKey(Ꮡsource, Ꮡtarget, intersectionState, r.relation == r.c.identityRelation, false);
-        var entry = r.relation.get(id); if (entry != RelationComparisonResultNone) {
-            if (reportErrors && (RelationComparisonResult)(entry & RelationComparisonResultFailed) != 0 && (RelationComparisonResult)(entry & RelationComparisonResultOverflow) == 0) {
-            } else {
-                r.c.reliabilityFlags |= (RelationComparisonResult)((RelationComparisonResult)(entry & ((RelationComparisonResult)(RelationComparisonResultReportsUnmeasurable | RelationComparisonResultReportsUnreliable))));
-                if (reportErrors && (RelationComparisonResult)(entry & RelationComparisonResultOverflow) != 0) {
-                    r.reportError(diagnostics.Excessive_complexity_comparing_types_0_and_1, r.c.TypeToString(Ꮡsource), r.c.TypeToString(Ꮡtarget));
-                }
-                if ((RelationComparisonResult)(entry & RelationComparisonResultSucceeded) != 0) {
-                    return TernaryTrue;
-                }
-                return TernaryFalse;
-            }
-        }
-        if (r.relationCount <= 0) {
-            r.overflow = true;
-            return TernaryFalse;
-        }
-        if (Ꮡr.ᏑmaybeKeysSet.Has(id)) {
-            return TernaryMaybe;
-        }
-        if (constrained) {
-            var (broadestEquivalentId, _) = getRelationKey(Ꮡsource, Ꮡtarget, intersectionState, r.relation == r.c.identityRelation, true);
-            if (Ꮡr.ᏑmaybeKeysSet.Has(broadestEquivalentId)) {
-                return TernaryMaybe;
-            }
-        }
-        if (len(r.sourceStack) == 100 || len(r.targetStack) == 100) {
-            return TernaryMaybe;
-        }
-        nint maybeStart = len(r.maybeKeys);
-        r.maybeKeys = append(r.maybeKeys, id);
-        r.maybeKeysSet.Add(id);
-        var saveExpandingFlags = r.expandingFlags;
-        if ((RecursionFlags)(recursionFlags & RecursionFlagsSource) != 0) {
-            r.sourceStack = append(r.sourceStack, Ꮡsource);
-            if ((ExpandingFlags)(r.expandingFlags & ExpandingFlagsSource) == 0 && r.c.isDeeplyNestedType(Ꮡsource, r.sourceStack, 3)) {
-                r.expandingFlags |= (ExpandingFlags)(ExpandingFlagsSource);
-            }
-        }
-        if ((RecursionFlags)(recursionFlags & RecursionFlagsTarget) != 0) {
-            r.targetStack = append(r.targetStack, Ꮡtarget);
-            if ((ExpandingFlags)(r.expandingFlags & ExpandingFlagsTarget) == 0 && r.c.isDeeplyNestedType(Ꮡtarget, r.targetStack, 3)) {
-                r.expandingFlags |= (ExpandingFlags)(ExpandingFlagsTarget);
-            }
-        }
-        var saveReliabilityFlags = r.c.reliabilityFlags;
-        r.c.reliabilityFlags = 0;
-        Ternary result = default;
-        if (r.expandingFlags == ExpandingFlagsBoth) {
-            var tr = r.c.tracer; if (tr != nil) {
-                tr.Instant(tracing.PhaseCheckTypes, "recursiveTypeRelatedTo_DepthLimit", new map<@string, any>{["sourceId"] = source.id, ["targetId"] = target.id, ["depth"] = len(r.sourceStack), ["targetDepth"] = len(r.targetStack)});
-            }
-            result = TernaryMaybe;
-        } else {
-            {
-                var tr = r.c.tracer; if (tr != nil) {
-                    var trʗ1 = tr;
-                    defer(trʗ1.Push(tracing.PhaseCheckTypes, "structuredTypeRelatedTo", new map<@string, any>{["sourceId"] = Ꮡsource.Value.id, ["targetId"] = Ꮡtarget.Value.id}, false), ref ᒐ);
-                }
-            }
-            result = Ꮡr.structuredTypeRelatedTo(Ꮡsource, Ꮡtarget, reportErrors, intersectionState);
-        }
-        var propagatingVarianceFlags = r.c.reliabilityFlags;
-        r.c.reliabilityFlags |= (RelationComparisonResult)(saveReliabilityFlags);
-        if ((RecursionFlags)(recursionFlags & RecursionFlagsSource) != 0) {
-            r.sourceStack = r.sourceStack.slice(0, len(r.sourceStack) - 1);
-        }
-        if ((RecursionFlags)(recursionFlags & RecursionFlagsTarget) != 0) {
-            r.targetStack = r.targetStack.slice(0, len(r.targetStack) - 1);
-        }
-        r.expandingFlags = saveExpandingFlags;
-        if (result != TernaryFalse) {
-            if (result == TernaryTrue || (len(r.sourceStack) == 0 && len(r.targetStack) == 0)) {
-                if (result == TernaryTrue || result == TernaryMaybe) {
-                    r.resetMaybeStack(maybeStart, propagatingVarianceFlags, true);
-                } else {
-                    r.resetMaybeStack(maybeStart, propagatingVarianceFlags, false);
-                }
-            }
-        } else {
-            r.relation.set(id, (RelationComparisonResult)(RelationComparisonResultFailed | propagatingVarianceFlags));
-            r.relationCount--;
-            r.resetMaybeStack(maybeStart, propagatingVarianceFlags, false);
-        }
-        return result;
+    if (r.overflow) {
+        return TernaryFalse;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var (id, constrained) = getRelationKey(Ꮡsource, Ꮡtarget, intersectionState, r.relation == r.c.identityRelation, false);
+    var entry = r.relation.get(id); if (entry != RelationComparisonResultNone) {
+        if (reportErrors && (RelationComparisonResult)(entry & RelationComparisonResultFailed) != 0 && (RelationComparisonResult)(entry & RelationComparisonResultOverflow) == 0) {
+        } else {
+            r.c.reliabilityFlags |= (RelationComparisonResult)((RelationComparisonResult)(entry & ((RelationComparisonResult)(RelationComparisonResultReportsUnmeasurable | RelationComparisonResultReportsUnreliable))));
+            if (reportErrors && (RelationComparisonResult)(entry & RelationComparisonResultOverflow) != 0) {
+                var evalᴛ1 = r.c.TypeToString(Ꮡsource);
+                var evalᴛ2 = r.c.TypeToString(Ꮡtarget);
+                r.reportError(diagnostics.Excessive_complexity_comparing_types_0_and_1, evalᴛ1, evalᴛ2);
+            }
+            if ((RelationComparisonResult)(entry & RelationComparisonResultSucceeded) != 0) {
+                return TernaryTrue;
+            }
+            return TernaryFalse;
+        }
+    }
+    if (r.relationCount <= 0) {
+        r.overflow = true;
+        return TernaryFalse;
+    }
+    if (Ꮡr.ᏑmaybeKeysSet.Has(id)) {
+        return TernaryMaybe;
+    }
+    if (constrained) {
+        var (broadestEquivalentId, _) = getRelationKey(Ꮡsource, Ꮡtarget, intersectionState, r.relation == r.c.identityRelation, true);
+        if (Ꮡr.ᏑmaybeKeysSet.Has(broadestEquivalentId)) {
+            return TernaryMaybe;
+        }
+    }
+    if (len(r.sourceStack) == 100 || len(r.targetStack) == 100) {
+        return TernaryMaybe;
+    }
+    nint maybeStart = len(r.maybeKeys);
+    r.maybeKeys = append(r.maybeKeys, id);
+    r.maybeKeysSet.Add(id);
+    var saveExpandingFlags = r.expandingFlags;
+    if ((RecursionFlags)(recursionFlags & RecursionFlagsSource) != 0) {
+        r.sourceStack = append(r.sourceStack, Ꮡsource);
+        if ((ExpandingFlags)(r.expandingFlags & ExpandingFlagsSource) == 0 && r.c.isDeeplyNestedType(Ꮡsource, r.sourceStack, 3)) {
+            r.expandingFlags |= (ExpandingFlags)(ExpandingFlagsSource);
+        }
+    }
+    if ((RecursionFlags)(recursionFlags & RecursionFlagsTarget) != 0) {
+        r.targetStack = append(r.targetStack, Ꮡtarget);
+        if ((ExpandingFlags)(r.expandingFlags & ExpandingFlagsTarget) == 0 && r.c.isDeeplyNestedType(Ꮡtarget, r.targetStack, 3)) {
+            r.expandingFlags |= (ExpandingFlags)(ExpandingFlagsTarget);
+        }
+    }
+    var saveReliabilityFlags = r.c.reliabilityFlags;
+    r.c.reliabilityFlags = 0;
+    Ternary result = default;
+    if (r.expandingFlags == ExpandingFlagsBoth) {
+        var tr = r.c.tracer; if (tr != nil) {
+            tr.Instant(tracing.PhaseCheckTypes, "recursiveTypeRelatedTo_DepthLimit", new map<@string, any>{["sourceId"] = source.id, ["targetId"] = target.id, ["depth"] = len(r.sourceStack), ["targetDepth"] = len(r.targetStack)});
+        }
+        result = TernaryMaybe;
+    } else {
+        {
+            var tr = r.c.tracer; if (tr != nil) {
+                var trʗ1 = tr;
+                defer(trʗ1.Push(tracing.PhaseCheckTypes, "structuredTypeRelatedTo", new map<@string, any>{["sourceId"] = Ꮡsource.Value.id, ["targetId"] = Ꮡtarget.Value.id}, false), ref ᒐ);
+            }
+        }
+        result = Ꮡr.structuredTypeRelatedTo(Ꮡsource, Ꮡtarget, reportErrors, intersectionState);
+    }
+    var propagatingVarianceFlags = r.c.reliabilityFlags;
+    r.c.reliabilityFlags |= (RelationComparisonResult)(saveReliabilityFlags);
+    if ((RecursionFlags)(recursionFlags & RecursionFlagsSource) != 0) {
+        r.sourceStack = r.sourceStack.slice(0, len(r.sourceStack) - 1);
+    }
+    if ((RecursionFlags)(recursionFlags & RecursionFlagsTarget) != 0) {
+        r.targetStack = r.targetStack.slice(0, len(r.targetStack) - 1);
+    }
+    r.expandingFlags = saveExpandingFlags;
+    if (result != TernaryFalse) {
+        if (result == TernaryTrue || (len(r.sourceStack) == 0 && len(r.targetStack) == 0)) {
+            if (result == TernaryTrue || result == TernaryMaybe) {
+                r.resetMaybeStack(maybeStart, propagatingVarianceFlags, true);
+            } else {
+                r.resetMaybeStack(maybeStart, propagatingVarianceFlags, false);
+            }
+        }
+    } else {
+        r.relation.set(id, (RelationComparisonResult)(RelationComparisonResultFailed | propagatingVarianceFlags));
+        r.relationCount--;
+        r.resetMaybeStack(maybeStart, propagatingVarianceFlags, false);
+    }
+    return result;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static void resetMaybeStack(this ref Relater r, nint maybeStart, RelationComparisonResult propagatingVarianceFlags, bool markAllAsSucceeded) {
+internal static void resetMaybeStack⁔(/*this*/ ref Relater r, nint maybeStart, RelationComparisonResult propagatingVarianceFlags, bool markAllAsSucceeded) {
     for (nint i = maybeStart; i < len(r.maybeKeys); i++) {
         r.maybeKeysSet.Delete(r.maybeKeys[i]);
         if (markAllAsSucceeded) {
@@ -3270,19 +3261,19 @@ internal static void resetMaybeStack(this ref Relater r, nint maybeStart, Relati
     r.maybeKeys = r.maybeKeys.slice(0, maybeStart);
 }
 
-internal static errorState getErrorState(this ref Relater r) {
+internal static errorState getErrorState⁔(/*this*/ ref Relater r) {
     return new errorState(
         errorChain: r.errorChain,
         relatedInfo: r.relatedInfo
     );
 }
 
-internal static void restoreErrorState(this ref Relater r, errorState e) {
+internal static void restoreErrorState⁔(/*this*/ ref Relater r, errorState e) {
     r.errorChain = e.errorChain;
     r.relatedInfo = e.relatedInfo;
 }
 
-internal static Ternary structuredTypeRelatedTo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary structuredTypeRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -3298,7 +3289,7 @@ internal static Ternary structuredTypeRelatedTo(this ж<Relater> Ꮡr, ж<Type> 
                 sourceTypes = [Ꮡsource];
             }
             var constraint = r.c.getEffectiveConstraintOfIntersection(sourceTypes, (TypeFlags)(target.flags & TypeFlagsUnion) != 0);
-            if (constraint != nil && everyType(constraint, (ж<Type> c) => c != Ꮡsource)) {
+            if (constraint != nil && everyType(constraint, [GoFunc("(*Relater).structuredTypeRelatedTo.func1")] (ж<Type> c) => c != Ꮡsource)) {
                 result = Ꮡr.isRelatedToEx(constraint, Ꮡtarget, RecursionFlagsSource, false, nil, intersectionState);
             }
         }
@@ -3322,13 +3313,13 @@ internal static Ternary structuredTypeRelatedTo(this ж<Relater> Ꮡr, ж<Type> 
     return result;
 }
 
-internal static bool isSourceIntersectionNeedingExtraCheck(this ref Relater r, ж<Type> Ꮡsource, ж<Type> target) {
+internal static bool isSourceIntersectionNeedingExtraCheck⁔(/*this*/ ref Relater r, ж<Type> Ꮡsource, ж<Type> target) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
-    return (TypeFlags)(source.flags & TypeFlagsIntersection) != 0 && (TypeFlags)(r.c.getApparentType(Ꮡsource).flags & TypeFlagsStructuredType) != 0 && !core.Some(source.Types(), (ж<Type> t) => t == target || (ObjectFlags)(t.objectFlags & ObjectFlagsNonInferrableType) != 0);
+    return (TypeFlags)(source.flags & TypeFlagsIntersection) != 0 && (TypeFlags)(r.c.getApparentType(Ꮡsource).flags & TypeFlagsStructuredType) != 0 && !core.Some(source.Types(), [GoFunc("(*Relater).isSourceIntersectionNeedingExtraCheck.func1")] (ж<Type> t) => t == target || (ObjectFlags)(t.objectFlags & ObjectFlagsNonInferrableType) != 0);
 }
 
-internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -3338,11 +3329,11 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
     ref var originalErrorChain = ref heap<ж<ErrorChain>>(out var ᏑoriginalErrorChain);
     ref var saveErrorState = ref heap<errorState>(r.getErrorState(), out var ᏑsaveErrorState);
     var saveErrorStateʗ1 = saveErrorState;
-    (Ternary, bool) relateVariances(slice<ж<Type>> sourceTypeArguments, slice<ж<Type>> targetTypeArguments, slice<VarianceFlags> variances, IntersectionState intersectionStateΔ1) {
+    [GoFunc("(*Relater).structuredTypeRelatedToWorker.func1")] (Ternary, bool) relateVariances(slice<ж<Type>> sourceTypeArguments, slice<ж<Type>> targetTypeArguments, slice<VarianceFlags> variances, IntersectionState intersectionStateΔ1) {
         result = Ꮡr.typeArgumentsRelatedTo(sourceTypeArguments, targetTypeArguments, variances, reportErrors, intersectionStateΔ1); if (result != TernaryFalse) {
             return (result, true);
         }
-        if (core.Some(variances, (VarianceFlags v) => (VarianceFlags)(v & VarianceFlagsAllowsStructuralFallback) != 0)) {
+        if (core.Some(variances, [GoFunc("(*Relater).structuredTypeRelatedToWorker.func1.1")] (VarianceFlags v) => (VarianceFlags)(v & VarianceFlagsAllowsStructuralFallback) != 0)) {
             ᏑoriginalErrorChain.ValueSlot = default;
             Ꮡr.Value.restoreErrorState(saveErrorStateʗ1);
             return (TernaryFalse, false);
@@ -3350,7 +3341,7 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
         var allowStructuralFallback = Ꮡr.Value.c.hasCovariantVoidArgument(targetTypeArguments, variances);
         varianceCheckFailed = !allowStructuralFallback;
         if (len(variances) != 0 && !allowStructuralFallback) {
-            if (varianceCheckFailed && !(reportErrors && core.Some(variances, (VarianceFlags v) => ((VarianceFlags)(v & VarianceFlagsVarianceMask)) == VarianceFlagsInvariant))) {
+            if (varianceCheckFailed && !(reportErrors && core.Some(variances, [GoFunc("(*Relater).structuredTypeRelatedToWorker.func1.2")] (VarianceFlags v) => ((VarianceFlags)(v & VarianceFlagsVarianceMask)) == VarianceFlagsInvariant))) {
                 return (TernaryFalse, true);
             }
             ᏑoriginalErrorChain.ValueSlot = Ꮡr.Value.errorChain;
@@ -3372,9 +3363,14 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             return Ꮡr.isRelatedTo(source.Target(), target.Target(), RecursionFlagsBoth, false);
         }
         case {} when (TypeFlags)(source.flags & TypeFlagsIndexedAccess) != 0: {
-            result = Ꮡr.isRelatedTo(source.AsIndexedAccessType().objectType, target.AsIndexedAccessType().objectType, RecursionFlagsBoth, false);
+            var evalᴛ1 = source.AsIndexedAccessType();
+            var evalᴛ2 = target.AsIndexedAccessType();
+            result = Ꮡr.isRelatedTo(evalᴛ1.objectType, evalᴛ2.objectType, RecursionFlagsBoth, false);
             if (result != TernaryFalse) {
-                result &= (Ternary)(Ꮡr.isRelatedTo(source.AsIndexedAccessType().indexType, target.AsIndexedAccessType().indexType, RecursionFlagsBoth, false));
+                var evalᴛ3 = source.AsIndexedAccessType();
+                var evalᴛ4 = target.AsIndexedAccessType();
+                var evalᴛ5 = Ꮡr.isRelatedTo(evalᴛ3.indexType, evalᴛ4.indexType, RecursionFlagsBoth, false);
+                result &= (Ternary)(evalᴛ5);
                 if (result != TernaryFalse) {
                     return result;
                 }
@@ -3382,14 +3378,27 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             break;
         }
         case {} when (TypeFlags)(source.flags & TypeFlagsConditional) != 0: {
-            if (source.AsConditionalType().root.isDistributive == target.AsConditionalType().root.isDistributive) {
-                result = Ꮡr.isRelatedTo(source.AsConditionalType().checkType, target.AsConditionalType().checkType, RecursionFlagsBoth, false);
+            var evalᴛ6 = source.AsConditionalType();
+            var evalᴛ7 = target.AsConditionalType();
+            if (evalᴛ6.root.isDistributive == evalᴛ7.root.isDistributive) {
+                var evalᴛ8 = source.AsConditionalType();
+                var evalᴛ9 = target.AsConditionalType();
+                result = Ꮡr.isRelatedTo(evalᴛ8.checkType, evalᴛ9.checkType, RecursionFlagsBoth, false);
                 if (result != TernaryFalse) {
-                    result &= (Ternary)(Ꮡr.isRelatedTo(source.AsConditionalType().extendsType, target.AsConditionalType().extendsType, RecursionFlagsBoth, false));
+                    var evalᴛ10 = source.AsConditionalType();
+                    var evalᴛ11 = target.AsConditionalType();
+                    var evalᴛ12 = Ꮡr.isRelatedTo(evalᴛ10.extendsType, evalᴛ11.extendsType, RecursionFlagsBoth, false);
+                    result &= (Ternary)(evalᴛ12);
                     if (result != TernaryFalse) {
-                        result &= (Ternary)(Ꮡr.isRelatedTo(r.c.getTrueTypeFromConditionalType(Ꮡsource), r.c.getTrueTypeFromConditionalType(Ꮡtarget), RecursionFlagsBoth, false));
+                        var evalᴛ13 = r.c.getTrueTypeFromConditionalType(Ꮡsource);
+                        var evalᴛ14 = r.c.getTrueTypeFromConditionalType(Ꮡtarget);
+                        var evalᴛ15 = Ꮡr.isRelatedTo(evalᴛ13, evalᴛ14, RecursionFlagsBoth, false);
+                        result &= (Ternary)(evalᴛ15);
                         if (result != TernaryFalse) {
-                            result &= (Ternary)(Ꮡr.isRelatedTo(r.c.getFalseTypeFromConditionalType(Ꮡsource), r.c.getFalseTypeFromConditionalType(Ꮡtarget), RecursionFlagsBoth, false));
+                            var evalᴛ16 = r.c.getFalseTypeFromConditionalType(Ꮡsource);
+                            var evalᴛ17 = r.c.getFalseTypeFromConditionalType(Ꮡtarget);
+                            var evalᴛ18 = Ꮡr.isRelatedTo(evalᴛ16, evalᴛ17, RecursionFlagsBoth, false);
+                            result &= (Ternary)(evalᴛ18);
                             if (result != TernaryFalse) {
                                 return result;
                             }
@@ -3400,9 +3409,14 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             break;
         }
         case {} when (TypeFlags)(source.flags & TypeFlagsSubstitution) != 0: {
-            result = Ꮡr.isRelatedTo(source.AsSubstitutionType().baseType, target.AsSubstitutionType().baseType, RecursionFlagsBoth, false);
+            var evalᴛ19 = source.AsSubstitutionType();
+            var evalᴛ20 = target.AsSubstitutionType();
+            result = Ꮡr.isRelatedTo(evalᴛ19.baseType, evalᴛ20.baseType, RecursionFlagsBoth, false);
             if (result != TernaryFalse) {
-                result &= (Ternary)(Ꮡr.isRelatedTo(source.AsSubstitutionType().constraint, target.AsSubstitutionType().constraint, RecursionFlagsBoth, false));
+                var evalᴛ21 = source.AsSubstitutionType();
+                var evalᴛ22 = target.AsSubstitutionType();
+                var evalᴛ23 = Ꮡr.isRelatedTo(evalᴛ21.constraint, evalᴛ22.constraint, RecursionFlagsBoth, false);
+                result &= (Ternary)(evalᴛ23);
                 if (result != TernaryFalse) {
                     return result;
                 }
@@ -3410,11 +3424,14 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             break;
         }
         case {} when (TypeFlags)(source.flags & TypeFlagsTemplateLiteral) != 0: {
-            if (slices.Equal<slice<@string>, @string>(source.AsTemplateLiteralType().texts, target.AsTemplateLiteralType().texts)) {
+            var evalᴛ24 = source.AsTemplateLiteralType();
+            var evalᴛ25 = target.AsTemplateLiteralType();
+            if (slices.Equal<slice<@string>, @string>(evalᴛ24.texts, evalᴛ25.texts)) {
                 result = TernaryTrue;
                 foreach (var (i, sourceType) in range(source.AsTemplateLiteralType().types)) {
                     var targetType = target.AsTemplateLiteralType().types[i];
-                    result &= (Ternary)(Ꮡr.isRelatedTo(sourceType, targetType, RecursionFlagsBoth, false));
+                    var evalᴛ26 = Ꮡr.isRelatedTo(sourceType, targetType, RecursionFlagsBoth, false);
+                    result &= (Ternary)(evalᴛ26);
                     if (result == TernaryFalse) {
                         return result;
                     }
@@ -3424,8 +3441,10 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             break;
         }
         case {} when (TypeFlags)(source.flags & TypeFlagsStringMapping) != 0: {
-            if (source.AsStringMappingType().of(StringMappingType.ᏑConstrainedType).of(ConstrainedType.ᏑTypeBase).of(TypeBase.ᏑType).Symbol() == target.AsStringMappingType().of(StringMappingType.ᏑConstrainedType).of(ConstrainedType.ᏑTypeBase).of(TypeBase.ᏑType).Symbol()) {
-                return Ꮡr.isRelatedTo(source.AsStringMappingType().target, target.AsStringMappingType().target, RecursionFlagsBoth, false);
+            if (source.AsStringMappingType().of(StringMappingType.ᏑType).Symbol() == target.AsStringMappingType().of(StringMappingType.ᏑType).Symbol()) {
+                var evalᴛ27 = source.AsStringMappingType();
+                var evalᴛ28 = target.AsStringMappingType();
+                return Ꮡr.isRelatedTo(evalᴛ27.target, evalᴛ28.target, RecursionFlagsBoth, false);
             }
             break;
         }}
@@ -3478,7 +3497,8 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
         if ((ObjectFlags)(source.objectFlags & ObjectFlagsMapped) != 0 && source.AsMappedType().declaration.NameType == nil && Ꮡr.isRelatedTo(r.c.getIndexType(Ꮡtarget), r.c.getConstraintTypeFromMappedType(Ꮡsource), RecursionFlagsBoth, false) != TernaryFalse) {
             if ((MappedTypeModifiers)(getMappedTypeModifiers(Ꮡsource) & MappedTypeModifiersIncludeOptional) == 0) {
                 var templateType = r.c.getTemplateTypeFromMappedType(Ꮡsource);
-                var indexedAccessType = r.c.getIndexedAccessType(Ꮡtarget, r.c.getTypeParameterFromMappedType(Ꮡsource));
+                var evalᴛ29 = r.c.getTypeParameterFromMappedType(Ꮡsource);
+                var indexedAccessType = r.c.getIndexedAccessType(Ꮡtarget, evalᴛ29);
                 result = Ꮡr.isRelatedTo(templateType, indexedAccessType, RecursionFlagsBoth, reportErrors);
                 if (result != TernaryFalse) {
                     return result;
@@ -3488,7 +3508,7 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
         if (r.relation == r.c.comparableRelation && (TypeFlags)(source.flags & TypeFlagsTypeParameter) != 0) {
             {
                 var constraint = r.c.getConstraintOfTypeParameter(Ꮡsource);
-                if (constraint != nil && someType(constraint, (ж<Type> c) => (TypeFlags)(c.flags & TypeFlagsTypeParameter) != 0)) {
+                if (constraint != nil && someType(constraint, [GoFunc("(*Relater).structuredTypeRelatedToWorker.func2")] (ж<Type> c) => (TypeFlags)(c.flags & TypeFlagsTypeParameter) != 0)) {
                     return Ꮡr.isRelatedTo(constraint, Ꮡtarget, RecursionFlagsSource, false);
                 }
             }
@@ -3498,9 +3518,14 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
     }
     case {} when (TypeFlags)(target.flags & TypeFlagsIndexedAccess) != 0: {
         if ((TypeFlags)(source.flags & TypeFlagsIndexedAccess) != 0) {
-            result = Ꮡr.isRelatedTo(source.AsIndexedAccessType().objectType, target.AsIndexedAccessType().objectType, RecursionFlagsBoth, reportErrors);
+            var evalᴛ30 = source.AsIndexedAccessType();
+            var evalᴛ31 = target.AsIndexedAccessType();
+            result = Ꮡr.isRelatedTo(evalᴛ30.objectType, evalᴛ31.objectType, RecursionFlagsBoth, reportErrors);
             if (result != TernaryFalse) {
-                result &= (Ternary)(Ꮡr.isRelatedTo(source.AsIndexedAccessType().indexType, target.AsIndexedAccessType().indexType, RecursionFlagsBoth, reportErrors));
+                var evalᴛ32 = source.AsIndexedAccessType();
+                var evalᴛ33 = target.AsIndexedAccessType();
+                var evalᴛ34 = Ꮡr.isRelatedTo(evalᴛ32.indexType, evalᴛ33.indexType, RecursionFlagsBoth, reportErrors);
+                result &= (Ternary)(evalᴛ34);
             }
             if (result != TernaryFalse) {
                 return result;
@@ -3554,7 +3579,8 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
         } else {
             var constraint = r.c.getSimplifiedTypeOrConstraint(targetType);
             if (constraint != nil) {
-                if (Ꮡr.isRelatedTo(Ꮡsource, r.c.getIndexTypeEx(constraint, (IndexFlags)(target.AsIndexType().indexFlags | IndexFlagsNoReducibleCheck)), RecursionFlagsTarget, reportErrors) == TernaryTrue) {
+                var evalᴛ35 = target.AsIndexType();
+                if (Ꮡr.isRelatedTo(Ꮡsource, r.c.getIndexTypeEx(constraint, (IndexFlags)(evalᴛ35.indexFlags | IndexFlagsNoReducibleCheck)), RecursionFlagsTarget, reportErrors) == TernaryTrue) {
                     return TernaryTrue;
                 }
             } else if (r.c.isGenericMappedType(targetType)) {
@@ -3582,7 +3608,9 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
         }
         var c = target.AsConditionalType();
         if (c.root.inferTypeParameters == nil && !r.c.isDistributionDependent(c.root) && !((TypeFlags)(source.flags & TypeFlagsConditional) != 0 && source.AsConditionalType().root == c.root)) {
-            var skipTrue = !r.c.isTypeAssignableTo(r.c.getPermissiveInstantiation(c.checkType), r.c.getPermissiveInstantiation(c.extendsType));
+            var evalᴛ36 = r.c.getPermissiveInstantiation(c.checkType);
+            var evalᴛ37 = r.c.getPermissiveInstantiation(c.extendsType);
+            var skipTrue = !r.c.isTypeAssignableTo(evalᴛ36, evalᴛ37);
             var skipFalse = !skipTrue && r.c.isTypeAssignableTo(r.c.getRestrictiveInstantiation(c.checkType), r.c.getRestrictiveInstantiation(c.extendsType));
             if (skipTrue) {
                 result = TernaryTrue;
@@ -3593,7 +3621,9 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
                 if (skipFalse) {
                     result &= (Ternary)(TernaryTrue);
                 } else {
-                    result &= (Ternary)(Ꮡr.isRelatedToEx(Ꮡsource, r.c.getFalseTypeFromConditionalType(Ꮡtarget), RecursionFlagsTarget, false, nil, intersectionState));
+                    var evalᴛ38 = r.c.getFalseTypeFromConditionalType(Ꮡtarget);
+                    var evalᴛ39 = Ꮡr.isRelatedToEx(Ꮡsource, evalᴛ38, RecursionFlagsTarget, false, nil, intersectionState);
+                    result &= (Ternary)(evalᴛ39);
                 }
                 if (result != TernaryFalse) {
                     return result;
@@ -3605,14 +3635,17 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
     case {} when (TypeFlags)(target.flags & TypeFlagsTemplateLiteral) != 0: {
         if ((TypeFlags)(source.flags & TypeFlagsTemplateLiteral) != 0) {
             if (r.relation == r.c.comparableRelation) {
-                if (r.c.templateLiteralTypesDefinitelyUnrelated(source.AsTemplateLiteralType(), target.AsTemplateLiteralType())) {
+                var evalᴛ40 = source.AsTemplateLiteralType();
+                var evalᴛ41 = target.AsTemplateLiteralType();
+                if (r.c.templateLiteralTypesDefinitelyUnrelated(evalᴛ40, evalᴛ41)) {
                     return TernaryFalse;
                 }
                 return TernaryTrue;
             }
             r.c.instantiateType(Ꮡsource, r.c.reportUnreliableMapper);
         }
-        if (r.c.isTypeMatchedByTemplateLiteralType(Ꮡsource, target.AsTemplateLiteralType(), new Func<ж<Type>, ж<Type>, bool, Ternary>(Ꮡr.isRelatedToWorker))) {
+        var evalᴛ42 = target.AsTemplateLiteralType();
+        if (r.c.isTypeMatchedByTemplateLiteralType(Ꮡsource, evalᴛ42, new TypeComparer(Ꮡr.isRelatedToWorker))) {
             return TernaryTrue;
         }
         break;
@@ -3698,9 +3731,11 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
                 return result;
             }
             if (r.c.isMappedTypeGenericIndexedAccess(Ꮡsource)) {
-                var indexConstraint = r.c.getConstraintOfType(source.AsIndexedAccessType().indexType);
+                var evalᴛ43 = source.AsIndexedAccessType();
+                var indexConstraint = r.c.getConstraintOfType(evalᴛ43.indexType);
                 if (indexConstraint != nil) {
-                    result = Ꮡr.isRelatedTo(r.c.getIndexedAccessType(source.AsIndexedAccessType().objectType, indexConstraint), Ꮡtarget, RecursionFlagsSource, reportErrors);
+                    var evalᴛ44 = source.AsIndexedAccessType();
+                    result = Ꮡr.isRelatedTo(r.c.getIndexedAccessType(evalᴛ44.objectType, indexConstraint), Ꮡtarget, RecursionFlagsSource, reportErrors);
                     if (result != TernaryFalse) {
                         return result;
                     }
@@ -3742,15 +3777,20 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             var sourceExtends = source.AsConditionalType().extendsType;
             ж<TypeMapper> mapper = default;
             if (len(sourceParams) != 0) {
-                var ctx = r.c.newInferenceContext(sourceParams, nil, InferenceFlagsNone, new Func<ж<Type>, ж<Type>, bool, Ternary>(Ꮡr.isRelatedToWorker));
-                r.c.inferTypes(ctx.inferences, target.AsConditionalType().extendsType, sourceExtends, (InferencePriority)(InferencePriorityNoConstraints | InferencePriorityAlwaysStrict), false);
+                var ctx = r.c.newInferenceContext(sourceParams, nil, InferenceFlagsNone, new TypeComparer(Ꮡr.isRelatedToWorker));
+                var evalᴛ45 = target.AsConditionalType();
+                r.c.inferTypes(ctx.inferences, evalᴛ45.extendsType, sourceExtends, (InferencePriority)(InferencePriorityNoConstraints | InferencePriorityAlwaysStrict), false);
                 sourceExtends = r.c.instantiateType(sourceExtends, ctx.mapper);
                 mapper = ctx.mapper;
             }
             if (r.c.isTypeIdenticalTo(sourceExtends, target.AsConditionalType().extendsType) && (Ꮡr.isRelatedTo(source.AsConditionalType().checkType, target.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0 || Ꮡr.isRelatedTo(target.AsConditionalType().checkType, source.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0)) {
-                result = Ꮡr.isRelatedTo(r.c.instantiateType(r.c.getTrueTypeFromConditionalType(Ꮡsource), mapper), r.c.getTrueTypeFromConditionalType(Ꮡtarget), RecursionFlagsBoth, reportErrors);
+                var evalᴛ46 = r.c.getTrueTypeFromConditionalType(Ꮡsource);
+                result = Ꮡr.isRelatedTo(r.c.instantiateType(evalᴛ46, mapper), r.c.getTrueTypeFromConditionalType(Ꮡtarget), RecursionFlagsBoth, reportErrors);
                 if (result != TernaryFalse) {
-                    result &= (Ternary)(Ꮡr.isRelatedTo(r.c.getFalseTypeFromConditionalType(Ꮡsource), r.c.getFalseTypeFromConditionalType(Ꮡtarget), RecursionFlagsBoth, reportErrors));
+                    var evalᴛ47 = r.c.getFalseTypeFromConditionalType(Ꮡsource);
+                    var evalᴛ48 = r.c.getFalseTypeFromConditionalType(Ꮡtarget);
+                    var evalᴛ49 = Ꮡr.isRelatedTo(evalᴛ47, evalᴛ48, RecursionFlagsBoth, reportErrors);
+                    result &= (Ternary)(evalᴛ49);
                 }
                 if (result != TernaryFalse) {
                     return result;
@@ -3790,10 +3830,14 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsStringMapping) != 0: {
         if ((TypeFlags)(target.flags & TypeFlagsStringMapping) != 0) {
-            if (source.AsStringMappingType().symbol != target.AsStringMappingType().symbol) {
+            var evalᴛ50 = source.AsStringMappingType();
+            var evalᴛ51 = target.AsStringMappingType();
+            if (evalᴛ50.symbol != evalᴛ51.symbol) {
                 return TernaryFalse;
             }
-            result = Ꮡr.isRelatedTo(source.AsStringMappingType().target, target.AsStringMappingType().target, RecursionFlagsBoth, reportErrors);
+            var evalᴛ52 = source.AsStringMappingType();
+            var evalᴛ53 = target.AsStringMappingType();
+            result = Ꮡr.isRelatedTo(evalᴛ52.target, evalᴛ53.target, RecursionFlagsBoth, reportErrors);
             if (result != TernaryFalse) {
                 return result;
             }
@@ -3832,7 +3876,8 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             if (r.c.isEmptyArrayLiteralType(Ꮡsource)) {
                 return TernaryTrue;
             }
-            var variances = r.c.getVariances(source.Target());
+            var evalᴛ54 = source.Target();
+            var variances = r.c.getVariances(evalᴛ54);
             if (len(variances) == 0) {
                 return TernaryUnknown;
             }
@@ -3863,11 +3908,14 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
             var reportStructuralErrors = reportErrors && r.errorChain == saveErrorState.errorChain && !sourceIsPrimitive;
             result = Ꮡr.propertiesRelatedTo(Ꮡsource, Ꮡtarget, reportStructuralErrors, new collections.Set<@string>(), false, intersectionState);
             if (result != TernaryFalse) {
-                result &= (Ternary)(Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindCall, reportStructuralErrors, intersectionState));
+                var evalᴛ55 = Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindCall, reportStructuralErrors, intersectionState);
+                result &= (Ternary)(evalᴛ55);
                 if (result != TernaryFalse) {
-                    result &= (Ternary)(Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindConstruct, reportStructuralErrors, intersectionState));
+                    var evalᴛ56 = Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindConstruct, reportStructuralErrors, intersectionState);
+                    result &= (Ternary)(evalᴛ56);
                     if (result != TernaryFalse) {
-                        result &= (Ternary)(Ꮡr.indexSignaturesRelatedTo(Ꮡsource, Ꮡtarget, sourceIsPrimitive, reportStructuralErrors, intersectionState));
+                        var evalᴛ57 = Ꮡr.indexSignaturesRelatedTo(Ꮡsource, Ꮡtarget, sourceIsPrimitive, reportStructuralErrors, intersectionState);
+                        result &= (Ternary)(evalᴛ57);
                     }
                 }
             }
@@ -3897,7 +3945,7 @@ internal static Ternary structuredTypeRelatedToWorker(this ж<Relater> Ꮡr, ж<
     return TernaryFalse;
 }
 
-internal static Ternary typeArgumentsRelatedTo(this ж<Relater> Ꮡr, slice<ж<Type>> sources, slice<ж<Type>> targets, slice<VarianceFlags> variances, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary typeArgumentsRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, slice<ж<Type>> sources, slice<ж<Type>> targets, slice<VarianceFlags> variances, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     if (len(sources) != len(targets) && r.relation == r.c.identityRelation) {
@@ -3950,24 +3998,31 @@ internal static Ternary typeArgumentsRelatedTo(this ж<Relater> Ꮡr, slice<ж<T
     return result;
 }
 
-internal static Ternary mappedTypeRelatedTo(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, bool reportErrors) {
+internal static Ternary mappedTypeRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, bool reportErrors) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     var modifiersRelated = r.relation == r.c.comparableRelation || r.relation == r.c.identityRelation && getMappedTypeModifiers(source) == getMappedTypeModifiers(target) || r.relation != r.c.identityRelation && r.c.getCombinedMappedTypeOptionality(source) <= r.c.getCombinedMappedTypeOptionality(target);
     if (modifiersRelated) {
         var targetConstraint = r.c.getConstraintTypeFromMappedType(target);
-        var sourceConstraint = r.c.instantiateType(r.c.getConstraintTypeFromMappedType(source), core.IfElse(r.c.getCombinedMappedTypeOptionality(source) < 0, r.c.reportUnmeasurableMapper, r.c.reportUnreliableMapper));
+        var evalᴛ1 = r.c.getConstraintTypeFromMappedType(source);
+        var evalᴛ2 = r.c.getCombinedMappedTypeOptionality(source);
+        var evalᴛ3 = core.IfElse(evalᴛ2 < 0, r.c.reportUnmeasurableMapper, r.c.reportUnreliableMapper);
+        var sourceConstraint = r.c.instantiateType(evalᴛ1, evalᴛ3);
         var result = Ꮡr.isRelatedTo(targetConstraint, sourceConstraint, RecursionFlagsBoth, reportErrors); if (result != TernaryFalse) {
             var mapper = newSimpleTypeMapper(r.c.getTypeParameterFromMappedType(source), r.c.getTypeParameterFromMappedType(target));
-            if (r.c.instantiateType(r.c.getNameTypeFromMappedType(source), mapper) == r.c.instantiateType(r.c.getNameTypeFromMappedType(target), mapper)) {
-                return (Ternary)(result & Ꮡr.isRelatedTo(r.c.instantiateType(r.c.getTemplateTypeFromMappedType(source), mapper), r.c.getTemplateTypeFromMappedType(target), RecursionFlagsBoth, reportErrors));
+            var evalᴛ4 = r.c.getNameTypeFromMappedType(source);
+            var evalᴛ5 = r.c.instantiateType(evalᴛ4, mapper);
+            var evalᴛ6 = r.c.getNameTypeFromMappedType(target);
+            if (evalᴛ5 == r.c.instantiateType(evalᴛ6, mapper)) {
+                var evalᴛ7 = r.c.getTemplateTypeFromMappedType(source);
+                return (Ternary)(result & Ꮡr.isRelatedTo(r.c.instantiateType(evalᴛ7, mapper), r.c.getTemplateTypeFromMappedType(target), RecursionFlagsBoth, reportErrors));
             }
         }
     }
     return TernaryFalse;
 }
 
-internal static Ternary typeRelatedToDiscriminatedType(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static Ternary typeRelatedToDiscriminatedType⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -4024,7 +4079,7 @@ outer:
                     continue;
                 }
                 var combinationʗ1 = combination;
-                var related = Ꮡr.propertyRelatedTo(Ꮡsource, Ꮡtarget, sourceProperty, targetProperty, (ж<ast.Symbol> _) => combinationʗ1[i],
+                var related = Ꮡr.propertyRelatedTo(Ꮡsource, Ꮡtarget, sourceProperty, targetProperty, [GoFunc("(*Relater).typeRelatedToDiscriminatedType.func1")] (ж<ast.Symbol> _) => combinationʗ1[i],
                     false, IntersectionStateNone, r.c.strictNullChecks || r.relation == r.c.comparableRelation);
                 if (related == TernaryFalse) {
                     goto continue_outer;
@@ -4058,7 +4113,7 @@ break_outer:;
     return result;
 }
 
-internal static Ternary propertiesRelatedTo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, collections.Set<@string> excludedPropertiesʗp, bool optionalsOnly, IntersectionState intersectionState) {
+internal static Ternary propertiesRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, bool reportErrors, collections.Set<@string> excludedPropertiesʗp, bool optionalsOnly, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -4206,7 +4261,9 @@ internal static Ternary propertiesRelatedTo(this ж<Relater> Ꮡr, ж<Type> Ꮡs
         foreach (var (_, sourceProp) in range(excludeProperties(r.c.getPropertiesOfType(Ꮡsource), excludedProperties))) {
             if (r.c.getPropertyOfObjectType(Ꮡtarget, sourceProp.Name) == nil) {
                 if (reportErrors) {
-                    r.reportError(diagnostics.Property_0_does_not_exist_on_type_1, r.c.symbolToString(sourceProp), r.c.TypeToString(Ꮡtarget));
+                    var evalᴛ1 = r.c.symbolToString(sourceProp);
+                    var evalᴛ2 = r.c.TypeToString(Ꮡtarget);
+                    r.reportError(diagnostics.Property_0_does_not_exist_on_type_1, evalᴛ1, evalᴛ2);
                 }
                 return TernaryFalse;
             }
@@ -4230,7 +4287,7 @@ internal static Ternary propertiesRelatedTo(this ж<Relater> Ꮡr, ж<Type> Ꮡs
     return result;
 }
 
-internal static Ternary propertyRelatedTo(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, ж<ast.Symbol> ᏑsourceProp, ж<ast.Symbol> ᏑtargetProp, Func<ж<ast.Symbol>, ж<Type>> getTypeOfSourceProperty, bool reportErrors, IntersectionState intersectionState, bool skipOptional) {
+internal static Ternary propertyRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, ж<ast.Symbol> ᏑsourceProp, ж<ast.Symbol> ᏑtargetProp, Func<ж<ast.Symbol>, ж<Type>> getTypeOfSourceProperty, bool reportErrors, IntersectionState intersectionState, bool skipOptional) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var sourceProp = ref ᏑsourceProp.DerefOrNull();
     ref var targetProp = ref ᏑtargetProp.DerefOrNull();
@@ -4242,9 +4299,15 @@ internal static Ternary propertyRelatedTo(this ж<Relater> Ꮡr, ж<Type> source
         if (sourceProp.ValueDeclaration != targetProp.ValueDeclaration) {
             if (reportErrors) {
                 if ((ast.ModifierFlags)(sourcePropFlags & ast.ModifierFlagsPrivate) != 0 && (ast.ModifierFlags)(targetPropFlags & ast.ModifierFlagsPrivate) != 0) {
-                    r.reportError(diagnostics.Types_have_separate_declarations_of_a_private_property_0, r.c.symbolToString(ᏑtargetProp));
+                    var evalᴛ1 = r.c.symbolToString(ᏑtargetProp);
+                    r.reportError(diagnostics.Types_have_separate_declarations_of_a_private_property_0, evalᴛ1);
                 } else {
-                    r.reportError(diagnostics.Property_0_is_private_in_type_1_but_not_in_type_2, r.c.symbolToString(ᏑtargetProp), r.c.TypeToString(core.IfElse((ast.ModifierFlags)(sourcePropFlags & ast.ModifierFlagsPrivate) != 0, source, target)), r.c.TypeToString(core.IfElse((ast.ModifierFlags)(sourcePropFlags & ast.ModifierFlagsPrivate) != 0, target, source)));
+                    var evalᴛ2 = r.c.symbolToString(ᏑtargetProp);
+                    var evalᴛ3 = core.IfElse((ast.ModifierFlags)(sourcePropFlags & ast.ModifierFlagsPrivate) != 0, source, target);
+                    var evalᴛ4 = r.c.TypeToString(evalᴛ3);
+                    var evalᴛ5 = core.IfElse((ast.ModifierFlags)(sourcePropFlags & ast.ModifierFlagsPrivate) != 0, target, source);
+                    var evalᴛ6 = r.c.TypeToString(evalᴛ5);
+                    r.reportError(diagnostics.Property_0_is_private_in_type_1_but_not_in_type_2, evalᴛ2, evalᴛ4, evalᴛ6);
                 }
             }
             return TernaryFalse;
@@ -4256,7 +4319,10 @@ internal static Ternary propertyRelatedTo(this ж<Relater> Ꮡr, ж<Type> source
             if (reportErrors) {
                 var sourceType = core.OrElse(r.c.getDeclaringClass(ᏑsourceProp), source);
                 var targetType = core.OrElse(r.c.getDeclaringClass(ᏑtargetProp), target);
-                r.reportError(diagnostics.Property_0_is_protected_but_type_1_is_not_a_class_derived_from_2, r.c.symbolToString(ᏑtargetProp), r.c.TypeToString(sourceType), r.c.TypeToString(targetType));
+                var evalᴛ7 = r.c.symbolToString(ᏑtargetProp);
+                var evalᴛ8 = r.c.TypeToString(sourceType);
+                var evalᴛ9 = r.c.TypeToString(targetType);
+                r.reportError(diagnostics.Property_0_is_protected_but_type_1_is_not_a_class_derived_from_2, evalᴛ7, evalᴛ8, evalᴛ9);
             }
             return TernaryFalse;
         }
@@ -4264,7 +4330,10 @@ internal static Ternary propertyRelatedTo(this ж<Relater> Ꮡr, ж<Type> source
     }
     case {} when (ast.ModifierFlags)(sourcePropFlags & ast.ModifierFlagsProtected) != 0: {
         if (reportErrors) {
-            r.reportError(diagnostics.Property_0_is_protected_in_type_1_but_public_in_type_2, r.c.symbolToString(ᏑtargetProp), r.c.TypeToString(source), r.c.TypeToString(target));
+            var evalᴛ10 = r.c.symbolToString(ᏑtargetProp);
+            var evalᴛ11 = r.c.TypeToString(source);
+            var evalᴛ12 = r.c.TypeToString(target);
+            r.reportError(diagnostics.Property_0_is_protected_in_type_1_but_public_in_type_2, evalᴛ10, evalᴛ11, evalᴛ12);
         }
         return TernaryFalse;
     }}
@@ -4275,33 +4344,39 @@ internal static Ternary propertyRelatedTo(this ж<Relater> Ꮡr, ж<Type> source
     var related = Ꮡr.isPropertySymbolTypeRelated(ᏑsourceProp, ᏑtargetProp, getTypeOfSourceProperty, reportErrors, intersectionState);
     if (related == TernaryFalse) {
         if (reportErrors) {
-            r.reportError(diagnostics.Types_of_property_0_are_incompatible, r.c.symbolToString(ᏑtargetProp));
+            var evalᴛ13 = r.c.symbolToString(ᏑtargetProp);
+            r.reportError(diagnostics.Types_of_property_0_are_incompatible, evalᴛ13);
         }
         return TernaryFalse;
     }
     if (!skipOptional && (ast.SymbolFlags)(sourceProp.Flags & ast.SymbolFlagsOptional) != 0 && (ast.SymbolFlags)(targetProp.Flags & ast.SymbolFlagsClassMember) != 0 && (ast.SymbolFlags)(targetProp.Flags & ast.SymbolFlagsOptional) == 0) {
         if (reportErrors) {
-            r.reportError(diagnostics.Property_0_is_optional_in_type_1_but_required_in_type_2, r.c.symbolToString(ᏑtargetProp), r.c.TypeToString(source), r.c.TypeToString(target));
+            var evalᴛ14 = r.c.symbolToString(ᏑtargetProp);
+            var evalᴛ15 = r.c.TypeToString(source);
+            var evalᴛ16 = r.c.TypeToString(target);
+            r.reportError(diagnostics.Property_0_is_optional_in_type_1_but_required_in_type_2, evalᴛ14, evalᴛ15, evalᴛ16);
         }
         return TernaryFalse;
     }
     return related;
 }
 
-internal static Ternary isPropertySymbolTypeRelated(this ж<Relater> Ꮡr, ж<ast.Symbol> sourceProp, ж<ast.Symbol> ᏑtargetProp, Func<ж<ast.Symbol>, ж<Type>> getTypeOfSourceProperty, bool reportErrors, IntersectionState intersectionState) {
+internal static partial Ternary isPropertySymbolTypeRelated⁔(/*this*/ ж<Relater> Ꮡr, ж<ast.Symbol> sourceProp, ж<ast.Symbol> ᏑtargetProp, Func<ж<ast.Symbol>, ж<Type>> getTypeOfSourceProperty, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var targetProp = ref ᏑtargetProp.DerefOrNull();
 
     var targetIsOptional = r.c.strictNullChecks && (ast.CheckFlags)(targetProp.CheckFlags & ast.CheckFlagsPartial) != 0;
-    var effectiveTarget = r.c.addOptionalityEx(r.c.getNonMissingTypeOfSymbol(ᏑtargetProp), false, targetIsOptional);
-    if ((TypeFlags)(effectiveTarget.flags & core.IfElse(r.relation == r.c.strictSubtypeRelation, TypeFlagsAny, TypeFlagsAnyOrUnknown)) != 0) {
+    var evalᴛ1 = r.c.getNonMissingTypeOfSymbol(ᏑtargetProp);
+    var effectiveTarget = r.c.addOptionalityEx(evalᴛ1, false, targetIsOptional);
+    var evalᴛ2 = core.IfElse(r.relation == r.c.strictSubtypeRelation, TypeFlagsAny, TypeFlagsAnyOrUnknown);
+    if ((TypeFlags)(effectiveTarget.flags & evalᴛ2) != 0) {
         return TernaryTrue;
     }
     var effectiveSource = getTypeOfSourceProperty(sourceProp);
     return Ꮡr.isRelatedToEx(effectiveSource, effectiveTarget, RecursionFlagsBoth, reportErrors, nil, intersectionState);
 }
 
-internal static void reportUnmatchedProperty(this ref Relater r, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<ast.Symbol> ᏑunmatchedProperty, bool requireOptionalProperties) {
+internal static void reportUnmatchedProperty⁔(/*this*/ ref Relater r, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<ast.Symbol> ᏑunmatchedProperty, bool requireOptionalProperties) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
     ref var unmatchedProperty = ref ᏑunmatchedProperty.DerefOrNull();
@@ -4310,7 +4385,9 @@ internal static void reportUnmatchedProperty(this ref Relater r, ж<Type> Ꮡsou
         @string privateIdentifierDescription = unmatchedProperty.ValueDeclaration.Name().Text();
         @string symbolTableKey = binder.GetSymbolNameForPrivateIdentifier(source.symbol, privateIdentifierDescription);
         if (r.c.getPropertyOfType(Ꮡsource, symbolTableKey) != nil) {
-            r.reportError(diagnostics.Property_0_in_type_1_refers_to_a_different_member_that_cannot_be_accessed_from_within_type_2, privateIdentifierDescription, r.c.SymbolToString(source.symbol), r.c.SymbolToString(target.symbol));
+            var evalᴛ1 = r.c.SymbolToString(source.symbol);
+            var evalᴛ2 = r.c.SymbolToString(target.symbol);
+            r.reportError(diagnostics.Property_0_in_type_1_refers_to_a_different_member_that_cannot_be_accessed_from_within_type_2, privateIdentifierDescription, evalᴛ1, evalᴛ2);
             return;
         }
     }
@@ -4320,7 +4397,8 @@ internal static void reportUnmatchedProperty(this ref Relater r, ж<Type> Ꮡsou
         @string propName = r.c.symbolToString(ᏑunmatchedProperty);
         r.reportError(diagnostics.Property_0_is_missing_in_type_1_but_required_in_type_2, propName, sourceType, targetType);
         if (len(unmatchedProperty.Declarations) != 0) {
-            r.relatedInfo = append(r.relatedInfo, createDiagnosticForNode(unmatchedProperty.Declarations[0], diagnostics.X_0_is_declared_here, propName));
+            var evalᴛ3 = createDiagnosticForNode(unmatchedProperty.Declarations[0], diagnostics.X_0_is_declared_here, propName);
+            r.relatedInfo = append(r.relatedInfo, evalᴛ3);
         }
     } else if (r.tryElaborateArrayLikeErrors(Ꮡsource, Ꮡtarget, false)) {
         var (sourceType, targetType) = r.c.getTypeNamesForErrorDisplay(Ꮡsource, Ꮡtarget);
@@ -4334,13 +4412,15 @@ internal static void reportUnmatchedProperty(this ref Relater r, ж<Type> Ꮡsou
     }
 }
 
-internal static bool tryElaborateArrayLikeErrors(this ref Relater r, ж<Type> Ꮡsource, ж<Type> target, bool reportErrors) {
+internal static bool tryElaborateArrayLikeErrors⁔(/*this*/ ref Relater r, ж<Type> Ꮡsource, ж<Type> target, bool reportErrors) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     if (isTupleType(Ꮡsource)) {
         if (source.TargetTupleType().@readonly && r.c.isMutableArrayOrTuple(target)) {
             if (reportErrors) {
-                r.reportError(diagnostics.The_type_0_is_readonly_and_cannot_be_assigned_to_the_mutable_type_1, r.c.TypeToString(Ꮡsource), r.c.TypeToString(target));
+                var evalᴛ1 = r.c.TypeToString(Ꮡsource);
+                var evalᴛ2 = r.c.TypeToString(target);
+                r.reportError(diagnostics.The_type_0_is_readonly_and_cannot_be_assigned_to_the_mutable_type_1, evalᴛ1, evalᴛ2);
             }
             return false;
         }
@@ -4348,7 +4428,9 @@ internal static bool tryElaborateArrayLikeErrors(this ref Relater r, ж<Type> �
     }
     if (r.c.isReadonlyArrayType(Ꮡsource) && r.c.isMutableArrayOrTuple(target)) {
         if (reportErrors) {
-            r.reportError(diagnostics.The_type_0_is_readonly_and_cannot_be_assigned_to_the_mutable_type_1, r.c.TypeToString(Ꮡsource), r.c.TypeToString(target));
+            var evalᴛ3 = r.c.TypeToString(Ꮡsource);
+            var evalᴛ4 = r.c.TypeToString(target);
+            r.reportError(diagnostics.The_type_0_is_readonly_and_cannot_be_assigned_to_the_mutable_type_1, evalᴛ3, evalᴛ4);
         }
         return false;
     }
@@ -4358,13 +4440,15 @@ internal static bool tryElaborateArrayLikeErrors(this ref Relater r, ж<Type> �
     return true;
 }
 
-internal static void tryElaborateErrorsForPrimitivesAndObjects(this ref Relater r, ж<Type> source, ж<Type> target) {
+internal static partial void tryElaborateErrorsForPrimitivesAndObjects⁔(/*this*/ ref Relater r, ж<Type> source, ж<Type> target) {
     if ((source == r.c.globalStringType && target == r.c.stringType) || (source == r.c.globalNumberType && target == r.c.numberType) || (source == r.c.globalBooleanType && target == r.c.booleanType) || (source == r.c.getGlobalESSymbolType() && target == r.c.esSymbolType)) {
-        r.reportError(diagnostics.X_0_is_a_primitive_but_1_is_a_wrapper_object_Prefer_using_0_when_possible, r.c.TypeToString(target), r.c.TypeToString(source));
+        var evalᴛ1 = r.c.TypeToString(target);
+        var evalᴛ2 = r.c.TypeToString(source);
+        r.reportError(diagnostics.X_0_is_a_primitive_but_1_is_a_wrapper_object_Prefer_using_0_when_possible, evalᴛ1, evalᴛ2);
     }
 }
 
-internal static Ternary propertiesIdenticalTo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, collections.Set<@string> excludedProperties) {
+internal static Ternary propertiesIdenticalTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, collections.Set<@string> excludedProperties) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -4392,7 +4476,7 @@ internal static Ternary propertiesIdenticalTo(this ж<Relater> Ꮡr, ж<Type> �
     return result;
 }
 
-internal static Ternary signaturesRelatedTo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, SignatureKind kind, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary signaturesRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, SignatureKind kind, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -4453,7 +4537,9 @@ outer:
                 shouldElaborateErrors = false;
             }
             if (shouldElaborateErrors) {
-                r.reportError(diagnostics.Type_0_provides_no_match_for_the_signature_1, r.c.TypeToString(Ꮡsource), r.c.signatureToString(t));
+                var evalᴛ1 = r.c.TypeToString(Ꮡsource);
+                var evalᴛ2 = r.c.signatureToString(t);
+                r.reportError(diagnostics.Type_0_provides_no_match_for_the_signature_1, evalᴛ1, evalᴛ2);
             }
             return TernaryFalse;
 continue_outer:;
@@ -4465,7 +4551,7 @@ break_outer:;
     return result;
 }
 
-internal static bool constructorVisibilitiesAreCompatible(this ref Relater r, ж<Signature> ᏑsourceSignature, ж<Signature> ᏑtargetSignature, bool reportErrors) {
+internal static bool constructorVisibilitiesAreCompatible⁔(/*this*/ ref Relater r, ж<Signature> ᏑsourceSignature, ж<Signature> ᏑtargetSignature, bool reportErrors) {
     ref var sourceSignature = ref ᏑsourceSignature.DerefOrNull();
     ref var targetSignature = ref ᏑtargetSignature.DerefOrNull();
 
@@ -4484,12 +4570,14 @@ internal static bool constructorVisibilitiesAreCompatible(this ref Relater r, ж
         return true;
     }
     if (reportErrors) {
-        r.reportError(diagnostics.Cannot_assign_a_0_constructor_type_to_a_1_constructor_type, visibilityToString(sourceAccessibility), visibilityToString(targetAccessibility));
+        var evalᴛ1 = visibilityToString(sourceAccessibility);
+        var evalᴛ2 = visibilityToString(targetAccessibility);
+        r.reportError(diagnostics.Cannot_assign_a_0_constructor_type_to_a_1_constructor_type, evalᴛ1, evalᴛ2);
     }
     return false;
 }
 
-internal static Ternary signatureRelatedTo(this ж<Relater> Ꮡr, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget, bool erase, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary signatureRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Signature> Ꮡsource, ж<Signature> Ꮡtarget, bool erase, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -4509,11 +4597,11 @@ internal static Ternary signatureRelatedTo(this ж<Relater> Ꮡr, ж<Signature> 
         Ꮡsource = r.c.getErasedSignature(Ꮡsource); source = ref Ꮡsource.DerefOrNull();
         Ꮡtarget = r.c.getErasedSignature(Ꮡtarget); target = ref Ꮡtarget.DerefOrNull();
     }
-    var isRelatedToWorker = (ж<Type> sourceΔ1, ж<Type> targetΔ1, bool reportErrorsΔ1) => Ꮡr.isRelatedToEx(sourceΔ1, targetΔ1, RecursionFlagsBoth, reportErrorsΔ1, nil, intersectionState);
-    return r.c.compareSignaturesRelated(Ꮡsource, Ꮡtarget, checkMode, reportErrors, new Actionꓸꓸꓸ<ж<diagnostics.Message>, any>(Ꮡr.reportError), isRelatedToWorker, r.c.reportUnreliableMapper);
+    var isRelatedToWorker = [GoFunc("(*Relater).signatureRelatedTo.func1")] (ж<Type> sourceΔ1, ж<Type> targetΔ1, bool reportErrorsΔ1) => Ꮡr.isRelatedToEx(sourceΔ1, targetΔ1, RecursionFlagsBoth, reportErrorsΔ1, nil, intersectionState);
+    return r.c.compareSignaturesRelated(Ꮡsource, Ꮡtarget, checkMode, reportErrors, new ErrorReporter(Ꮡr.reportError), (isRelatedToWorker is {} fnᴛ1 ? new TypeComparer(fnᴛ1) : null), r.c.reportUnreliableMapper);
 }
 
-internal static Ternary signaturesIdenticalTo(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, SignatureKind kind) {
+internal static Ternary signaturesIdenticalTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, SignatureKind kind) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     var sourceSignatures = r.c.getSignaturesOfType(source, kind);
@@ -4532,14 +4620,14 @@ internal static Ternary signaturesIdenticalTo(this ж<Relater> Ꮡr, ж<Type> so
     return result;
 }
 
-internal static Ternary indexSignaturesRelatedTo(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, bool sourceIsPrimitive, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary indexSignaturesRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target, bool sourceIsPrimitive, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     if (r.relation == r.c.identityRelation) {
         return Ꮡr.indexSignaturesIdenticalTo(source, target);
     }
     var indexInfos = r.c.getIndexInfosOfType(target);
-    var targetHasStringIndex = core.Some(indexInfos, (ж<IndexInfo> info) => info.keyType == Ꮡr.Value.c.stringType);
+    var targetHasStringIndex = core.Some(indexInfos, [GoFunc("(*Relater).indexSignaturesRelatedTo.func1")] (ж<IndexInfo> info) => info.keyType == Ꮡr.Value.c.stringType);
     var result = TernaryTrue;
     foreach (var (_, targetInfo) in range(indexInfos)) {
         Ternary related = default;
@@ -4565,7 +4653,7 @@ internal static Ternary indexSignaturesRelatedTo(this ж<Relater> Ꮡr, ж<Type>
     return result;
 }
 
-internal static Ternary typeRelatedToIndexInfo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<IndexInfo> ᏑtargetInfo, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary typeRelatedToIndexInfo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<IndexInfo> ᏑtargetInfo, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var targetInfo = ref ᏑtargetInfo.DerefOrNull();
@@ -4578,14 +4666,14 @@ internal static Ternary typeRelatedToIndexInfo(this ж<Relater> Ꮡr, ж<Type> �
         return Ꮡr.membersRelatedToIndexInfo(Ꮡsource, ᏑtargetInfo, reportErrors, intersectionState);
     }
     if (reportErrors) {
-        r.reportError(diagnostics.Index_signature_for_type_0_is_missing_in_type_1, r.c.TypeToString(targetInfo.keyType), r.c.TypeToString(Ꮡsource));
+        var evalᴛ1 = r.c.TypeToString(targetInfo.keyType);
+        var evalᴛ2 = r.c.TypeToString(Ꮡsource);
+        r.reportError(diagnostics.Index_signature_for_type_0_is_missing_in_type_1, evalᴛ1, evalᴛ2);
     }
     return TernaryFalse;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isObjectTypeWithInferableIndex(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static bool isObjectTypeWithInferableIndex⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if ((TypeFlags)(t.flags & TypeFlagsIntersection) != 0) {
@@ -4594,9 +4682,7 @@ internal static bool isObjectTypeWithInferableIndex(this ж<Checker> Ꮡc, ж<Ty
     return t.symbol != nil && (ast.SymbolFlags)(t.symbol.Flags & ((ast.SymbolFlags)((ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsObjectLiteral | ast.SymbolFlagsTypeLiteral) | ast.SymbolFlagsEnum) | ast.SymbolFlagsValueModule))) != 0 && (ast.SymbolFlags)(t.symbol.Flags & ast.SymbolFlagsClass) == 0 && !Ꮡc.typeHasCallOrConstructSignatures(Ꮡt) || (ObjectFlags)(t.objectFlags & ((ObjectFlags)(ObjectFlagsJSLiteral | (uint32)ObjectFlagsObjectRestType))) != 0 || (ObjectFlags)(t.objectFlags & ObjectFlagsReverseMapped) != 0 && Ꮡc.isObjectTypeWithInferableIndex(t.AsReverseMappedType().source);
 }
 
-} partial class checkerᴛRelater {
-
-internal static Ternary membersRelatedToIndexInfo(this ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<IndexInfo> ᏑtargetInfo, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary membersRelatedToIndexInfo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡsource, ж<IndexInfo> ᏑtargetInfo, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var targetInfo = ref ᏑtargetInfo.DerefOrNull();
@@ -4613,7 +4699,8 @@ internal static Ternary membersRelatedToIndexInfo(this ж<Relater> Ꮡr, ж<Type
         if (isIgnoredJsxProperty(ref (Ꮡsource).DerefOrNull(), ref (prop).DerefOrNull())) {
             continue;
         }
-        if (r.c.isApplicableIndexType(r.c.getLiteralTypeFromProperty(prop, TypeFlagsStringOrNumberLiteralOrUnique, false), keyType)) {
+        var evalᴛ1 = r.c.getLiteralTypeFromProperty(prop, TypeFlagsStringOrNumberLiteralOrUnique, false);
+        if (r.c.isApplicableIndexType(evalᴛ1, keyType)) {
             var propType = r.c.getNonMissingTypeOfSymbol(prop);
             ж<Type> t = default;
             if (r.c.exactOptionalPropertyTypes || (TypeFlags)(propType.flags & TypeFlagsUndefined) != 0 || keyType == r.c.numberType || (ast.SymbolFlags)(prop.Flags & ast.SymbolFlagsOptional) == 0) {
@@ -4624,7 +4711,8 @@ internal static Ternary membersRelatedToIndexInfo(this ж<Relater> Ꮡr, ж<Type
             var related = Ꮡr.isRelatedToEx(t, targetInfo.valueType, RecursionFlagsBoth, reportErrors, nil, intersectionState);
             if (related == TernaryFalse) {
                 if (reportErrors) {
-                    r.reportError(diagnostics.Property_0_is_incompatible_with_index_signature, r.c.symbolToString(prop));
+                    var evalᴛ2 = r.c.symbolToString(prop);
+                    r.reportError(diagnostics.Property_0_is_incompatible_with_index_signature, evalᴛ2);
                 }
                 return TernaryFalse;
             }
@@ -4643,7 +4731,7 @@ internal static Ternary membersRelatedToIndexInfo(this ж<Relater> Ꮡr, ж<Type
     return result;
 }
 
-internal static Ternary indexInfoRelatedTo(this ж<Relater> Ꮡr, ж<IndexInfo> ᏑsourceInfo, ж<IndexInfo> ᏑtargetInfo, bool reportErrors, IntersectionState intersectionState) {
+internal static Ternary indexInfoRelatedTo⁔(/*this*/ ж<Relater> Ꮡr, ж<IndexInfo> ᏑsourceInfo, ж<IndexInfo> ᏑtargetInfo, bool reportErrors, IntersectionState intersectionState) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var sourceInfo = ref ᏑsourceInfo.DerefOrNull();
     ref var targetInfo = ref ᏑtargetInfo.DerefOrNull();
@@ -4651,15 +4739,18 @@ internal static Ternary indexInfoRelatedTo(this ж<Relater> Ꮡr, ж<IndexInfo> 
     var related = Ꮡr.isRelatedToEx(sourceInfo.valueType, targetInfo.valueType, RecursionFlagsBoth, reportErrors, nil, intersectionState);
     if (related == TernaryFalse && reportErrors) {
         if (sourceInfo.keyType == targetInfo.keyType) {
-            r.reportError(diagnostics.X_0_index_signatures_are_incompatible, r.c.TypeToString(sourceInfo.keyType));
+            var evalᴛ1 = r.c.TypeToString(sourceInfo.keyType);
+            r.reportError(diagnostics.X_0_index_signatures_are_incompatible, evalᴛ1);
         } else {
-            r.reportError(diagnostics.X_0_and_1_index_signatures_are_incompatible, r.c.TypeToString(sourceInfo.keyType), r.c.TypeToString(targetInfo.keyType));
+            var evalᴛ2 = r.c.TypeToString(sourceInfo.keyType);
+            var evalᴛ3 = r.c.TypeToString(targetInfo.keyType);
+            r.reportError(diagnostics.X_0_and_1_index_signatures_are_incompatible, evalᴛ2, evalᴛ3);
         }
     }
     return related;
 }
 
-internal static Ternary indexSignaturesIdenticalTo(this ж<Relater> Ꮡr, ж<Type> source, ж<Type> target) {
+internal static Ternary indexSignaturesIdenticalTo⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> source, ж<Type> target) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     var sourceInfos = r.c.getIndexInfosOfType(source);
@@ -4676,7 +4767,7 @@ internal static Ternary indexSignaturesIdenticalTo(this ж<Relater> Ꮡr, ж<Typ
     return TernaryTrue;
 }
 
-internal static void reportErrorResults(this ref Relater r, ж<Type> ᏑoriginalSource, ж<Type> ᏑoriginalTarget, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<diagnostics.Message> headMessage) {
+internal static void reportErrorResults⁔(/*this*/ ref Relater r, ж<Type> ᏑoriginalSource, ж<Type> ᏑoriginalTarget, ж<Type> Ꮡsource, ж<Type> Ꮡtarget, ж<diagnostics.Message> headMessage) {
     ref var originalSource = ref ᏑoriginalSource.DerefOrNull();
     ref var originalTarget = ref ᏑoriginalTarget.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
@@ -4727,15 +4818,18 @@ internal static void reportErrorResults(this ref Relater r, ж<Type> Ꮡoriginal
     r.reportRelationError(headMessage, Ꮡsource, Ꮡtarget);
     if ((TypeFlags)(source.flags & TypeFlagsTypeParameter) != 0 && source.symbol != nil && len(source.symbol.Declarations) != 0 && r.c.getConstraintOfType(Ꮡsource) == nil) {
         var syntheticParam = r.c.cloneTypeParameter(Ꮡsource);
-        syntheticParam.AsTypeParameter().constraint = r.c.instantiateType(Ꮡtarget, newSimpleTypeMapper(Ꮡsource, syntheticParam));
+        var evalᴛ1 = syntheticParam.AsTypeParameter();
+        var evalᴛ2 = newSimpleTypeMapper(Ꮡsource, syntheticParam);
+        evalᴛ1.constraint = r.c.instantiateType(Ꮡtarget, evalᴛ2);
         if (r.c.hasNonCircularBaseConstraint(syntheticParam)) {
             @string targetConstraintString = r.c.TypeToString(Ꮡtarget);
-            r.relatedInfo = append(r.relatedInfo, NewDiagnosticForNode(source.symbol.Declarations[0], diagnostics.This_type_parameter_might_need_an_extends_0_constraint, targetConstraintString));
+            var evalᴛ3 = NewDiagnosticForNode(source.symbol.Declarations[0], diagnostics.This_type_parameter_might_need_an_extends_0_constraint, targetConstraintString);
+            r.relatedInfo = append(r.relatedInfo, evalᴛ3);
         }
     }
 }
 
-internal static void reportRelationError(this ref Relater r, ж<diagnostics.Message> Ꮡmessage, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static void reportRelationError⁔(/*this*/ ref Relater r, ж<diagnostics.Message> Ꮡmessage, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var message = ref Ꮡmessage.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -4761,11 +4855,13 @@ internal static void reportRelationError(this ref Relater r, ж<diagnostics.Mess
             break;
         }
         case {} when constraint != nil && r.c.isTypeAssignableTo(generalizedSource, constraint): {
-            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, generalizedSourceType, targetType, r.c.TypeToString(constraint));
+            var evalᴛ1 = r.c.TypeToString(constraint);
+            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, generalizedSourceType, targetType, evalᴛ1);
             break;
         }
         case {} when constraint != nil && r.c.isTypeAssignableTo(Ꮡsource, constraint): {
-            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, sourceType, targetType, r.c.TypeToString(constraint));
+            var evalᴛ2 = r.c.TypeToString(constraint);
+            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, sourceType, targetType, evalᴛ2);
             break;
         }
         default: {
@@ -4793,7 +4889,8 @@ internal static void reportRelationError(this ref Relater r, ж<diagnostics.Mess
             if ((TypeFlags)(source.flags & TypeFlagsStringLiteral) != 0 && (TypeFlags)(target.flags & TypeFlagsUnion) != 0) {
                 var suggestedType = r.c.getSuggestedTypeForNonexistentStringLiteralType(Ꮡsource, Ꮡtarget);
                 if (suggestedType != nil) {
-                    r.reportError(diagnostics.Type_0_is_not_assignable_to_type_1_Did_you_mean_2, generalizedSourceType, targetType, r.c.TypeToString(suggestedType));
+                    var evalᴛ3 = r.c.TypeToString(suggestedType);
+                    r.reportError(diagnostics.Type_0_is_not_assignable_to_type_1_Did_you_mean_2, generalizedSourceType, targetType, evalᴛ3);
                     return;
                 }
             }
@@ -4830,7 +4927,7 @@ internal static void reportRelationError(this ref Relater r, ж<diagnostics.Mess
     r.reportError(Ꮡmessage, generalizedSourceType, targetType);
 }
 
-internal static void reportError(this ref Relater r, ж<diagnostics.Message> Ꮡmessage, params ꓸꓸꓸany argsʗp) {
+internal static void reportError⁔(/*this*/ ref Relater r, ж<diagnostics.Message> Ꮡmessage, params ꓸꓸꓸany argsʗp) {
     var args = argsʗp.slice();
     ref var message = ref Ꮡmessage.DerefOrNull();
 
@@ -4881,8 +4978,6 @@ internal static void reportError(this ref Relater r, ж<diagnostics.Message> Ꮡ
     r.errorChain = Ꮡ(new ErrorChain(next: r.errorChain, message: Ꮡmessage, args: args));
 }
 
-} partial class checker_package {
-
 internal static @string addToDottedName(@string head, @string tail) {
     if (strings.HasPrefix(head, "new ")) {
         head = "("u8 + head + ")"u8;
@@ -4905,9 +5000,7 @@ internal static @string addToDottedName(@string head, @string tail) {
     return prefix + head + "."u8 + suffix;
 }
 
-} partial class checkerᴛRelater {
-
-internal static ж<diagnostics.Message> getChainMessage(this ref Relater r, nint index) {
+internal static ж<diagnostics.Message> getChainMessage⁔(/*this*/ ref Relater r, nint index) {
     var e = r.errorChain;
     for (;;) {
         if (e == nil) {
@@ -4921,7 +5014,7 @@ internal static ж<diagnostics.Message> getChainMessage(this ref Relater r, nint
     }
 }
 
-internal static bool chainArgsMatch(this ref Relater r, params ꓸꓸꓸany argsʗp) {
+internal static bool chainArgsMatch⁔(/*this*/ ref Relater r, params ꓸꓸꓸany argsʗp) {
     var args = argsʗp.sslice();
 
     foreach (var (i, a) in range(args)) {
@@ -4931,8 +5024,6 @@ internal static bool chainArgsMatch(this ref Relater r, params ꓸꓸꓸany args
     }
     return true;
 }
-
-} partial class checker_package {
 
 internal static @string getPropertyNameArg(any arg) {
     @string s = arg._<@string>();
@@ -4957,22 +5048,20 @@ internal static nint chainDepth(ж<ErrorChain> Ꮡchain) {
     return depth;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isTypeDerivedFrom(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static bool isTypeDerivedFrom⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
     switch (ᐧ) {
     case {} when (TypeFlags)(source.flags & TypeFlagsUnion) != 0: {
-        return core.Every(source.AsUnionType().types, (ж<Type> t) => Ꮡc.isTypeDerivedFrom(t, Ꮡtarget));
+        return core.Every(source.AsUnionType().types, [GoFunc("(*Checker).isTypeDerivedFrom.func1")] (ж<Type> t) => Ꮡc.isTypeDerivedFrom(t, Ꮡtarget));
     }
     case {} when (TypeFlags)(target.flags & TypeFlagsUnion) != 0: {
-        return core.Some(target.AsUnionType().types, (ж<Type> t) => Ꮡc.isTypeDerivedFrom(Ꮡsource, t));
+        return core.Some(target.AsUnionType().types, [GoFunc("(*Checker).isTypeDerivedFrom.func2")] (ж<Type> t) => Ꮡc.isTypeDerivedFrom(Ꮡsource, t));
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsIntersection) != 0: {
-        return core.Some(source.AsIntersectionType().types, (ж<Type> t) => Ꮡc.isTypeDerivedFrom(t, Ꮡtarget));
+        return core.Some(source.AsIntersectionType().types, [GoFunc("(*Checker).isTypeDerivedFrom.func3")] (ж<Type> t) => Ꮡc.isTypeDerivedFrom(t, Ꮡtarget));
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsInstantiableNonPrimitive) != 0: {
         var constraint = Ꮡc.getBaseConstraintOfType(Ꮡsource);
@@ -4996,15 +5085,13 @@ internal static bool isTypeDerivedFrom(this ж<Checker> Ꮡc, ж<Type> Ꮡsource
 
 }
 
-internal static bool isDistributionDependent(this ж<Checker> Ꮡc, ж<ConditionalRoot> Ꮡroot) {
+internal static bool isDistributionDependent⁔(/*this*/ ж<Checker> Ꮡc, ж<ConditionalRoot> Ꮡroot) {
     ref var root = ref Ꮡroot.DerefOrNull();
 
     return root.isDistributive && (Ꮡc.isTypeParameterPossiblyReferenced(root.checkType, root.node.TrueType) || Ꮡc.isTypeParameterPossiblyReferenced(root.checkType, root.node.FalseType));
 }
 
-} partial class checkerᴛRelater {
-
-internal static void traceUnionsOrIntersectionsTooLarge(this ref Relater r, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static void traceUnionsOrIntersectionsTooLarge⁔(/*this*/ ref Relater r, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -5024,4 +5111,4 @@ internal static void traceUnionsOrIntersectionsTooLarge(this ref Relater r, ж<T
     }
 }
 
-} // end checkerᴛRelater
+} // end checker_package

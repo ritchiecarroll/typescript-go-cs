@@ -22,9 +22,8 @@ using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_packag
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
-using ꓸꓸꓸжMarshalers = Span<ж<Marshalers>>;
-using ꓸꓸꓸжUnmarshalers = Span<ж<Unmarshalers>>;
-using static json_package;
+using ꓸꓸꓸжMarshalers = variadic<ж<Marshalers>>;
+using ꓸꓸꓸжUnmarshalers = variadic<ж<Unmarshalers>>;
 
 partial class json_package {
 
@@ -32,13 +31,13 @@ internal static error errUnsupportedMutation = errors.New("unsupported calls mus
 internal static error errNonSingularValue = errors.New("must read or write exactly one value");
 
 public static ж<Marshalers> JoinMarshalers(params ꓸꓸꓸжMarshalers msʗp) {
-    var ms = msʗp.sslice();
+    var ms = msʗp;
 
     return newMarshalers(ms.ꓸꓸꓸ);
 }
 
 public static ж<Unmarshalers> JoinUnmarshalers(params ꓸꓸꓸжUnmarshalers usʗp) {
-    var us = usʗp.sslice();
+    var us = usʗp;
 
     return newUnmarshalers(us.ꓸꓸꓸ);
 }
@@ -57,18 +56,18 @@ partial struct typedArshaler<Coder> {
 }
 
 internal static ж<Marshalers> newMarshalers(params ꓸꓸꓸжMarshalers msʗp) {
-    var ms = msʗp.sslice();
+    var ms = msʗp;
 
     return newTypedArshalers(ms.ꓸꓸꓸ);
 }
 
 internal static ж<Unmarshalers> newUnmarshalers(params ꓸꓸꓸжUnmarshalers usʗp) {
-    var us = usʗp.sslice();
+    var us = usʗp;
 
     return newTypedArshalers(us.ꓸꓸꓸ);
 }
 
-internal static ж<typedArshalers<Coder>> newTypedArshalers<Coder>(params Span<ж<typedArshalers<Coder>>> @asʗp) {
+internal static ж<typedArshalers<Coder>> newTypedArshalers<Coder>(params variadic<ж<typedArshalers<Coder>>> @asʗp) {
     var @as = @asʗp.sslice();
 
     ref var a = ref heap(new typedArshalers<Coder>(), out var Ꮡa);
@@ -84,9 +83,7 @@ internal static ж<typedArshalers<Coder>> newTypedArshalers<Coder>(params Span<�
     return Ꮡa;
 }
 
-} partial class jsonᴛtypedArshalers {
-
-internal static (Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>, bool) lookup<Coder>(this ж<typedArshalers<Coder>> Ꮡa, Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error> fnc, reflect.Type t) {
+internal static (Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>, bool) lookup⁔<Coder>(/*this*/ ж<typedArshalers<Coder>> Ꮡa, Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error> fnc, reflect.Type t) {
     ref var a = ref Ꮡa.DerefOrNull();
 
     if (Ꮡa == nil) {
@@ -96,7 +93,7 @@ internal static (Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>, 
         if (vΔ1 == nil) {
             return (fnc, false);
         }
-        return (vΔ1._<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(), true);
+        return (vΔ1._ᶠ<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(), true);
     }
 
     slice<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>> fncs = default;
@@ -118,7 +115,7 @@ internal static (Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>, 
     var fncDefault = fnc;
     var fncDefaultʗ1 = fncDefault;
     var fncsʗ1 = fncs;
-    fnc = (ж<Coder> c, addressableValue vΔ2, ж<jsonopts.Struct> o) => {
+    fnc = [GoFunc("(*typedArshalers[...]).lookup.func1")] (ж<Coder> c, addressableValue vΔ2, ж<jsonopts.Struct> o) => {
         foreach (var (_, fncΔ1) in range(fncsʗ1)) {
             var err = fncΔ1(c, vΔ2, o); if (!errors.Is(err, errors.ErrUnsupported)) {
                 return err;
@@ -128,10 +125,8 @@ internal static (Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>, 
     };
 
     var (v, _) = Ꮡa.ᏑfncCache.LoadOrStore(t, (fnc).OrTypedNilFunc());
-    return (v._<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(), true);
+    return (v._ᶠ<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(), true);
 }
-
-} partial class json_package {
 
 public static ж<Marshalers> MarshalFunc<T, Tᴺ>(Func<T, (slice<byte>, error)> fn) {
     var t = reflect.TypeFor<Tᴺ>();
@@ -139,20 +134,24 @@ public static ж<Marshalers> MarshalFunc<T, Tᴺ>(Func<T, (slice<byte>, error)> 
         var tʗ1 = t;
     var typFnc = new typedMarshaler(
         typ: t,
-        fnc: error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+        fnc: [GoFunc("MarshalFunc[...].func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
             var (v, _) = reflect.TypeAssert<T>(va.castTo(tʗ1));
             var (val, err) = fn(v);
             if (err != nil) {
                 err = wrapErrUnsupported(err, "marshal function of type func(T) ([]byte, error)");
                 if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                    return @internal.NewMarshalerError(va.Value.Addr().Interface(), err, "MarshalFunc");
+                    var evalᴛ1 = va.Value.Addr();
+                    var evalᴛ2 = evalᴛ1.Interface();
+                    return @internal.NewMarshalerError(evalᴛ2, err, "MarshalFunc");
                 }
                 err = newMarshalErrorBefore(enc, tʗ1, err);
                 return collapseSemanticErrors(err);
             }
             var errΔ1 = enc.WriteValue(val); if (errΔ1 != nil) {
                 if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                    return @internal.NewMarshalerError(va.Value.Addr().Interface(), errΔ1, "MarshalFunc");
+                    var evalᴛ3 = va.Value.Addr();
+                    var evalᴛ4 = evalᴛ3.Interface();
+                    return @internal.NewMarshalerError(evalᴛ4, errΔ1, "MarshalFunc");
                 }
                 if (isSyntacticError(errΔ1)) {
                     errΔ1 = newMarshalErrorBefore(enc, tʗ1, errΔ1);
@@ -171,7 +170,7 @@ public static ж<Marshalers> MarshalToFunc<T, Tᴺ>(Func<ж<jsontext.Encoder>, T
         var tʗ1 = t;
     var typFnc = new typedMarshaler(
         typ: t,
-        fnc: error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+        fnc: [GoFunc("MarshalToFunc[...].func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
             var xe = export.Encoder(enc);
             var (prevDepth, prevLength) = xe.Tokens.DepthLength();
             xe.of(jsontext.encoderState.ᏑFlags).Set((jsonflags.Bools)(jsonflags.WithinArshalCall | 1));
@@ -190,7 +189,9 @@ public static ж<Marshalers> MarshalToFunc<T, Tᴺ>(Func<ж<jsontext.Encoder>, T
                     err = errUnsupportedMutation;
                 }
                 if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                    return @internal.NewMarshalerError(va.Value.Addr().Interface(), err, "MarshalToFunc");
+                    var evalᴛ1 = va.Value.Addr();
+                    var evalᴛ2 = evalᴛ1.Interface();
+                    return @internal.NewMarshalerError(evalᴛ2, err, "MarshalToFunc");
                 }
                 if (!export.IsIOError(err)) {
                     err = newSemanticErrorWithPosition(new jsontext_Encoderжcoder(enc), tʗ1, prevDepth, prevLength, err);
@@ -210,7 +211,7 @@ public static ж<Unmarshalers> UnmarshalFunc<T, Tᴺ>(Func<slice<byte>, T, error
         var tʗ1 = t;
     var typFnc = new typedUnmarshaler(
         typ: t,
-        fnc: error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+        fnc: [GoFunc("UnmarshalFunc[...].func1")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
             var (val, err) = dec.ReadValue();
             if (err != nil) {
                 return err;
@@ -237,7 +238,7 @@ public static ж<Unmarshalers> UnmarshalFromFunc<T, Tᴺ>(Func<ж<jsontext.Decod
         var tʗ1 = t;
     var typFnc = new typedUnmarshaler(
         typ: t,
-        fnc: error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+        fnc: [GoFunc("UnmarshalFromFunc[...].func1")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
             var xd = export.Decoder(dec);
             var (prevDepth, prevLength) = xd.Tokens.DepthLength();
             if (prevDepth == 1 && xd.AtEOF()) {
@@ -315,9 +316,7 @@ internal static bool castableTo(reflect.Type from, reflect.Type to) {
 
 }
 
-} partial class jsonᴛaddressableValue {
-
-internal static reflect.Value castTo(this addressableValue va, reflect.Type to) {
+internal static reflect.Value castTo⁔(/*this*/ addressableValue va, reflect.Type to) {
     switch (to.Kind()) {
     case var ᴛ when ᴛ == reflect.Interface: {
         return va.Value.Addr().Convert(to);
@@ -330,8 +329,6 @@ internal static reflect.Value castTo(this addressableValue va, reflect.Type to) 
     }}
 
 }
-
-} partial class json_package {
 
 internal static bool castableToFromAny(reflect.Type to) {
     foreach (var (_, from) in range(slice<reflect.Type>([anyType, boolType, stringType, float64Type, mapStringAnyType, sliceAnyType]))) {

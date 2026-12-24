@@ -5,22 +5,19 @@
 namespace go.golang.org.x.text.@internal;
 
 using sort = sort_package;
-using static tag_package;
 
 partial class tag_package {
 
 partial struct Index /*@string*/;
 
-} partial class tagᴛIndex {
-
-public static @string Elem(this Index s, nint x) {
+internal static @string Elem⁔(/*this*/ Index s, nint x) {
     return (@string)(s.slice(x * 4, x * 4 + 4));
 }
 
-public static nint Index(this Index s, slice<byte> key) {
+internal static nint Index⁔(/*this*/ Index s, slice<byte> key) {
     nint n = len(key);
     var keyʗ1 = key;
-    nint index = sort.Search(len(s) / 4, (nint iΔ1) => cmp(s.slice(iΔ1 * 4, iΔ1 * 4 + n), keyʗ1) != -1);
+    nint index = sort.Search(len(s) / 4, [GoFunc("Index.Index.func1")] (nint iΔ1) => cmp(s.slice(iΔ1 * 4, iΔ1 * 4 + n), keyʗ1) != -1);
     nint i = index * 4;
     if (cmp(s.slice(i, i + len(key)), key) != 0) {
         return -1;
@@ -28,14 +25,12 @@ public static nint Index(this Index s, slice<byte> key) {
     return index;
 }
 
-public static nint Next(this Index s, slice<byte> key, nint x) {
+internal static nint Next⁔(/*this*/ Index s, slice<byte> key, nint x) {
     x++; if (x * 4 < len(s) && cmp(s.slice(x * 4, x * 4 + len(key)), key) == 0) {
         return x;
     }
     return -1;
 }
-
-} partial class tag_package {
 
 internal static nint cmp(Index a, slice<byte> b) {
     nint n = len(a);

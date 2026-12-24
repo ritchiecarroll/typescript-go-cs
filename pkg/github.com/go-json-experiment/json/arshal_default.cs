@@ -29,20 +29,27 @@ using @unsafe = unsafe_package;
 using go.encoding;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
-using static json_package;
 
 partial class json_package {
 
 internal const bool optimizeCommon = true;
 
-internal static reflect.Type anyType = reflect.TypeFor<any>();
-internal static reflect.Type boolType = reflect.TypeFor<bool>();
-internal static reflect.Type stringType = reflect.TypeFor<@string>();
-internal static reflect.Type float64Type = reflect.TypeFor<float64>();
-internal static reflect.Type mapStringAnyType = reflect.TypeFor<map<@string, any>>();
-internal static reflect.Type sliceAnyType = reflect.TypeFor<slice<any>>();
-internal static reflect.Type bytesType = reflect.TypeFor<slice<byte>>();
-internal static reflect.Type emptyStructType = reflect.TypeFor<EmptyStruct>();
+internal static reflect.Type anyType;
+internal static void initᴛanyType() { anyType = reflect.TypeFor<any>(); }
+internal static reflect.Type boolType;
+internal static void initᴛboolType() { boolType = reflect.TypeFor<bool>(); }
+internal static reflect.Type stringType;
+internal static void initᴛstringType() { stringType = reflect.TypeFor<@string>(); }
+internal static reflect.Type float64Type;
+internal static void initᴛfloat64Type() { float64Type = reflect.TypeFor<float64>(); }
+internal static reflect.Type mapStringAnyType;
+internal static void initᴛmapStringAnyType() { mapStringAnyType = reflect.TypeFor<map<@string, any>>(); }
+internal static reflect.Type sliceAnyType;
+internal static void initᴛsliceAnyType() { sliceAnyType = reflect.TypeFor<slice<any>>(); }
+internal static reflect.Type bytesType;
+internal static void initᴛbytesType() { bytesType = reflect.TypeFor<slice<byte>>(); }
+internal static reflect.Type emptyStructType;
+internal static void initᴛemptyStructType() { emptyStructType = reflect.TypeFor<EmptyStruct>(); }
 
 internal static UntypedInt startDetectingCyclesAfter => 1000;
 
@@ -132,7 +139,7 @@ internal static ж<arshaler> makeDefaultArshaler(reflect.Type t) {
 
 internal static ж<arshaler> makeBoolArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeBoolArshaler.func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         var xe = export.Encoder(enc);
         bool stringify = default;
         if (mo.Flags.Has(jsonflags.TagFlags)) {
@@ -163,7 +170,7 @@ internal static ж<arshaler> makeBoolArshaler(reflect.Type t) {
         }
         return enc.WriteToken(jsontext.Bool(va.Value.Bool()));
     };
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeBoolArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         bool stringify = default;
         if (uo.Flags.Has(jsonflags.TagFlags)) {
             stringify = uo.Flags.Get(jsonflags.StringTag) && uo.Flags.Get(jsonflags.StringifyWithLegacySemantics);
@@ -227,7 +234,7 @@ internal static ж<arshaler> makeBoolArshaler(reflect.Type t) {
 
 internal static ж<arshaler> makeStringArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeStringArshaler.func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         var xe = export.Encoder(enc);
         bool stringify = default;
         if (mo.Flags.Has(jsonflags.TagFlags)) {
@@ -268,7 +275,7 @@ internal static ж<arshaler> makeStringArshaler(reflect.Type t) {
         }
         return enc.WriteToken(jsontext.String(s));
     };
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeStringArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         var xd = export.Decoder(dec);
         bool stringify = default;
         if (uo.Flags.Has(jsonflags.TagFlags)) {
@@ -321,20 +328,32 @@ internal static ж<arshaler> makeStringArshaler(reflect.Type t) {
 }
 
 internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase16 = hex.AppendEncode;
-internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase32 = base32.StdEncoding.AppendEncode;
-internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase32Hex = base32.HexEncoding.AppendEncode;
-internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase64 = base64.StdEncoding.AppendEncode;
-internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase64URL = base64.URLEncoding.AppendEncode;
+internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase32;
+internal static void initᴛappendEncodeBase32() { appendEncodeBase32 = base32.StdEncoding.AppendEncode; }
+internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase32Hex;
+internal static void initᴛappendEncodeBase32Hex() { appendEncodeBase32Hex = base32.HexEncoding.AppendEncode; }
+internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase64;
+internal static void initᴛappendEncodeBase64() { appendEncodeBase64 = base64.StdEncoding.AppendEncode; }
+internal static Func<slice<byte>, slice<byte>, slice<byte>> appendEncodeBase64URL;
+internal static void initᴛappendEncodeBase64URL() { appendEncodeBase64URL = base64.URLEncoding.AppendEncode; }
 internal static Func<nint, nint> encodedLenBase16 = hex.EncodedLen;
-internal static Func<nint, nint> encodedLenBase32 = base32.StdEncoding.EncodedLen;
-internal static Func<nint, nint> encodedLenBase32Hex = base32.HexEncoding.EncodedLen;
-internal static Func<nint, nint> encodedLenBase64 = base64.StdEncoding.EncodedLen;
-internal static Func<nint, nint> encodedLenBase64URL = base64.URLEncoding.EncodedLen;
+internal static Func<nint, nint> encodedLenBase32;
+internal static void initᴛencodedLenBase32() { encodedLenBase32 = base32.StdEncoding.EncodedLen; }
+internal static Func<nint, nint> encodedLenBase32Hex;
+internal static void initᴛencodedLenBase32Hex() { encodedLenBase32Hex = base32.HexEncoding.EncodedLen; }
+internal static Func<nint, nint> encodedLenBase64;
+internal static void initᴛencodedLenBase64() { encodedLenBase64 = base64.StdEncoding.EncodedLen; }
+internal static Func<nint, nint> encodedLenBase64URL;
+internal static void initᴛencodedLenBase64URL() { encodedLenBase64URL = base64.URLEncoding.EncodedLen; }
 internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase16 = hex.AppendDecode;
-internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase32 = base32.StdEncoding.AppendDecode;
-internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase32Hex = base32.HexEncoding.AppendDecode;
-internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase64 = base64.StdEncoding.AppendDecode;
-internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase64URL = base64.URLEncoding.AppendDecode;
+internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase32;
+internal static void initᴛappendDecodeBase32() { appendDecodeBase32 = base32.StdEncoding.AppendDecode; }
+internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase32Hex;
+internal static void initᴛappendDecodeBase32Hex() { appendDecodeBase32Hex = base32.HexEncoding.AppendDecode; }
+internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase64;
+internal static void initᴛappendDecodeBase64() { appendDecodeBase64 = base64.StdEncoding.AppendDecode; }
+internal static Func<slice<byte>, slice<byte>, (slice<byte>, error)> appendDecodeBase64URL;
+internal static void initᴛappendDecodeBase64URL() { appendDecodeBase64URL = base64.URLEncoding.AppendDecode; }
 
 internal static ж<arshaler> makeBytesArshaler(reflect.Type t, ж<arshaler> Ꮡfncs) {
     ref var fncs = ref Ꮡfncs.DerefOrNull();
@@ -343,12 +362,12 @@ internal static ж<arshaler> makeBytesArshaler(reflect.Type t, ж<arshaler> Ꮡf
     var isNamedByte = t.Elem().PkgPath() != ""u8;
     var hasMarshaler = implementsAny(t.Elem(), allMarshalerTypes.ꓸꓸꓸ);
     var marshalArrayʗ1 = marshalArray;
-    fncs.marshal = (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeBytesArshaler.func1")] (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         if (!mo.Flags.Get(jsonflags.FormatBytesWithLegacySemantics) && isNamedByte) {
             return marshalArrayʗ1(enc, va, mo);
         }
         var xe = export.Encoder(enc);
-        ref var appendEncode = ref heap<Func<slice<byte>, slice<byte>, slice<byte>>>(appendEncodeBase64, out var ᏑappendEncode);
+        var appendEncode = appendEncodeBase64;
         if (mo.Flags.Has((jsonflags.Bools)((jsonflags.Bools)((jsonflags.Bools)(jsonflags.TagFlags | jsonflags.FormatByteArrayAsArray) | jsonflags.FormatBytesWithLegacySemantics) | jsonflags.FormatNilSliceAsNull))) {
             switch (ᐧ) {
             case {} when mo.Flags.Get(jsonflags.StringTag) && !mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics): {
@@ -358,23 +377,23 @@ internal static ж<arshaler> makeBytesArshaler(reflect.Type t, ж<arshaler> Ꮡf
                 var exprᴛ1 = mo.Format;
                 switch (ᐧ) {
                 case {} when exprᴛ1 == "base64"u8: {
-                    ᏑappendEncode.ValueSlot = appendEncodeBase64;
+                    appendEncode = appendEncodeBase64;
                     break;
                 }
                 case {} when exprᴛ1 == "base64url"u8: {
-                    ᏑappendEncode.ValueSlot = appendEncodeBase64URL;
+                    appendEncode = appendEncodeBase64URL;
                     break;
                 }
                 case {} when exprᴛ1 == "base32"u8: {
-                    ᏑappendEncode.ValueSlot = appendEncodeBase32;
+                    appendEncode = appendEncodeBase32;
                     break;
                 }
                 case {} when exprᴛ1 == "base32hex"u8: {
-                    ᏑappendEncode.ValueSlot = appendEncodeBase32Hex;
+                    appendEncode = appendEncodeBase32Hex;
                     break;
                 }
                 case {} when exprᴛ1 == "base16"u8 || exprᴛ1 == "hex"u8: {
-                    ᏑappendEncode.ValueSlot = appendEncodeBase16;
+                    appendEncode = appendEncodeBase16;
                     break;
                 }
                 case {} when exprᴛ1 == "array"u8: {
@@ -398,12 +417,13 @@ internal static ж<arshaler> makeBytesArshaler(reflect.Type t, ж<arshaler> Ꮡf
                 return enc.WriteToken(jsontext.Null);
             }
         }
+        var appendEncodeʗ1 = appendEncode;
         var vaʗ1 = va;
-        return xe.AppendRaw((rune)'"', true, (slice<byte> b) => (ᏑappendEncode.ValueSlot(b, vaʗ1.Value.Bytes()), default));
+        return xe.AppendRaw((rune)'"', true, [GoFunc("makeBytesArshaler.func1.1")] (slice<byte> b) => (appendEncodeʗ1(b, vaʗ1.Value.Bytes()), default));
     };
     var unmarshalArray = fncs.unmarshal;
     var unmarshalArrayʗ1 = unmarshalArray;
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeBytesArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         if (!uo.Flags.Get(jsonflags.FormatBytesWithLegacySemantics) && isNamedByte) {
             return unmarshalArrayʗ1(dec, va, uo);
         }
@@ -504,7 +524,7 @@ internal static ж<arshaler> makeBytesArshaler(reflect.Type t, ж<arshaler> Ꮡf
 internal static ж<arshaler> makeIntArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
     nint bits = t.Bits();
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeIntArshaler.func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         var xe = export.Encoder(enc);
         var stringify = xe.Tokens.Last.NeedObjectName() || mo.Flags.Get((jsonflags.Bools)(jsonflags.StringifyNumbers | jsonflags.StringTag));
         if (mo.Flags.Has(jsonflags.FormatTag)) {
@@ -522,9 +542,9 @@ internal static ж<arshaler> makeIntArshaler(reflect.Type t) {
 
         var k = stringOrNumberKind(stringify);
         var vaʗ1 = va;
-        return xe.AppendRaw(k, true, (slice<byte> b) => (strconv.AppendInt(b, vaʗ1.Value.Int(), 10), default));
+        return xe.AppendRaw(k, true, [GoFunc("makeIntArshaler.func1.1")] (slice<byte> b) => (strconv.AppendInt(b, vaʗ1.Value.Int(), 10), default));
     };
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeIntArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         var xd = export.Decoder(dec);
         var stringify = xd.Tokens.Last.NeedObjectName() || uo.Flags.Get((jsonflags.Bools)(jsonflags.StringifyNumbers | jsonflags.StringTag));
         if (uo.Flags.Has(jsonflags.FormatTag)) {
@@ -605,7 +625,7 @@ internal static ж<arshaler> makeIntArshaler(reflect.Type t) {
 internal static ж<arshaler> makeUintArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
     nint bits = t.Bits();
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeUintArshaler.func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         var xe = export.Encoder(enc);
         var stringify = xe.Tokens.Last.NeedObjectName() || mo.Flags.Get((jsonflags.Bools)(jsonflags.StringifyNumbers | jsonflags.StringTag));
         if (mo.Flags.Has(jsonflags.FormatTag)) {
@@ -623,9 +643,9 @@ internal static ж<arshaler> makeUintArshaler(reflect.Type t) {
 
         var k = stringOrNumberKind(stringify);
         var vaʗ1 = va;
-        return xe.AppendRaw(k, true, (slice<byte> b) => (strconv.AppendUint(b, vaʗ1.Value.Uint(), 10), default));
+        return xe.AppendRaw(k, true, [GoFunc("makeUintArshaler.func1.1")] (slice<byte> b) => (strconv.AppendUint(b, vaʗ1.Value.Uint(), 10), default));
     };
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeUintArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         var xd = export.Decoder(dec);
         var stringify = xd.Tokens.Last.NeedObjectName() || uo.Flags.Get((jsonflags.Bools)(jsonflags.StringifyNumbers | jsonflags.StringTag));
         if (uo.Flags.Has(jsonflags.FormatTag)) {
@@ -697,7 +717,7 @@ internal static ж<arshaler> makeUintArshaler(reflect.Type t) {
 internal static ж<arshaler> makeFloatArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
     nint bits = t.Bits();
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeFloatArshaler.func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         var xe = export.Encoder(enc);
         var stringify = xe.Tokens.Last.NeedObjectName() || mo.Flags.Get((jsonflags.Bools)(jsonflags.StringifyNumbers | jsonflags.StringTag));
         bool allowNonFinite = default;
@@ -729,9 +749,9 @@ internal static ж<arshaler> makeFloatArshaler(reflect.Type t) {
 
         var k = stringOrNumberKind(stringify);
         var vaʗ1 = va;
-        return xe.AppendRaw(k, true, (slice<byte> b) => (jsonwire.AppendFloat(b, vaʗ1.Value.Float(), bits), default));
+        return xe.AppendRaw(k, true, [GoFunc("makeFloatArshaler.func1.1")] (slice<byte> b) => (jsonwire.AppendFloat(b, vaʗ1.Value.Float(), bits), default));
     };
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeFloatArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         var xd = export.Decoder(dec);
         var stringify = xd.Tokens.Last.NeedObjectName() || uo.Flags.Get((jsonflags.Bools)(jsonflags.StringifyNumbers | jsonflags.StringTag));
         bool allowNonFinite = default;
@@ -831,184 +851,182 @@ internal static ж<arshaler> makeMapArshaler(reflect.Type t) {
     ref var once = ref heap(new sync.Once(), out var Ꮡonce);
     ref var keyFncs = ref heap<ж<arshaler>>(out var ᏑkeyFncs);
     ref var valFncs = ref heap<ж<arshaler>>(out var ᏑvalFncs);
-    var init = () => {
+    var init = [GoFunc("makeMapArshaler.func1")] () => {
         ᏑkeyFncs.ValueSlot = lookupArshaler(t.Key());
         ᏑvalFncs.ValueSlot = lookupArshaler(t.Elem());
     };
     var nillableLegacyKey = t.Key().Kind() == reflect.Pointer && implementsAny(t.Key(), textMarshalerType, textAppenderType);
     var initʗ1 = init;
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
-        GoFrame ᒐ = default;
-        try {
-            var xe = export.Encoder(enc);
-            if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
-                var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), va.Value); if (err != nil) {
-                    return newMarshalErrorBefore(enc, t, err);
-                }
-                defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, va.Value, ref ᒐ);
+    fncs.marshal = [GoFunc("makeMapArshaler.func2")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => { GoFrame ᒐ = default; try {
+        var xe = export.Encoder(enc);
+        if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
+            var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), va.Value); if (err != nil) {
+                return newMarshalErrorBefore(enc, t, err);
             }
+            defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, va.Value, ref ᒐ);
+        }
 
-            var emitNull = mo.Flags.Get(jsonflags.FormatNilMapAsNull);
-            if (mo.Flags.Has(jsonflags.TagFlags)) {
-                if (mo.Flags.Get(jsonflags.StringTag) && !mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                    return newMarshalErrorBefore(enc, t, errInvalidStringTag);
-                }
-                if (mo.Flags.Has(jsonflags.FormatTag)) {
-                    var exprᴛ1 = mo.Format;
-                    switch (ᐧ) {
-                    case {} when exprᴛ1 == "emitnull"u8: {
-                        emitNull = true;
-                        break;
-                    }
-                    case {} when exprᴛ1 == "emitempty"u8: {
-                        emitNull = false;
-                        break;
-                    }
-                    default: {
-                        return newInvalidFormatError(new jsontext_Encoderжcoder(enc), t);
-                    }}
-
-                }
+        var emitNull = mo.Flags.Get(jsonflags.FormatNilMapAsNull);
+        if (mo.Flags.Has(jsonflags.TagFlags)) {
+            if (mo.Flags.Get(jsonflags.StringTag) && !mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+                return newMarshalErrorBefore(enc, t, errInvalidStringTag);
             }
-
-            nint n = va.Value.Len();
-            if (n == 0) {
-                if (emitNull && va.Value.IsNil()) {
-                    return enc.WriteToken(jsontext.Null);
-                }
-                if (optimizeCommon && !mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
-                    xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'{'), ((@string)"{}").ꓸꓸꓸ);
-                    xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
-                    if (xe.NeedFlush()) {
-                        return xe.Flush();
-                    }
-                    return default;
-                }
-            }
-
-            Ꮡonce.Do(initʗ1);
-            {
-                var err = enc.WriteToken(jsontext.BeginObject); if (err != nil) {
-                    return err;
-                }
-            }
-            if (n > 0) {
-                var nonDefaultKey = ᏑkeyFncs.ValueSlot.nonDefault;
-                var marshalKey = ᏑkeyFncs.ValueSlot.marshal;
-                var marshalVal = ᏑvalFncs.ValueSlot.marshal;
-                if (mo.Marshalers != nil) {
-                    bool ok = default;
-                    (marshalKey, ok) = mo.Marshalers._<ж<Marshalers>>().lookup(marshalKey, t.Key());
-                    (marshalVal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshalVal, t.Elem());
-                    nonDefaultKey = nonDefaultKey || ok;
-                }
-                var k = newAddressableValue(t.Key());
-                var v = newAddressableValue(t.Elem());
-
-                if (!nonDefaultKey && mapKeyWithUniqueRepresentation(k.Value.Kind(), mo.Flags.Get(jsonflags.AllowInvalidUTF8))) {
-                    xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.DisableNamespace();
-                }
-
+            if (mo.Flags.Has(jsonflags.FormatTag)) {
+                var exprᴛ1 = mo.Format;
                 switch (ᐧ) {
-                case {} when !mo.Flags.Get(jsonflags.Deterministic) || n <= 1: {
-                    for (var iter = va.Value.MapRange(); iter.Next(); ) {
-                        k.Value.SetIterKey(iter);
-                        var err = marshalKey(enc, k, mo);
-                        if (err != nil) {
-                            if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && errors.Is(err, jsontext.ErrNonStringName) && nillableLegacyKey && k.Value.IsNil()) {
-                                err = enc.WriteToken(jsontext.String(""));
-                            }
-                            if (err != nil) {
-                                var (serr, ok) = err._<ж<jsontext.SyntacticError>>(ᐧ); if (ok && AreEqual(serr.Err, jsontext.ErrNonStringName)) {
-                                    err = newMarshalErrorBefore(enc, k.Value.Type(), err);
-                                }
-                                return err;
-                            }
-                        }
-                        v.Value.SetIterValue(iter);
-                        var errΔ1 = marshalVal(enc, v, mo); if (errΔ1 != nil) {
-                            return errΔ1;
-                        }
-                    }
+                case {} when exprᴛ1 == "emitnull"u8: {
+                    emitNull = true;
                     break;
                 }
-                case {} when !nonDefaultKey && t.Key().Kind() == reflect.String: {
-                    var names = getStrings(n);
-                    for ((nint i, var iter) = (0, va.Value.MapRange()); i < n && iter.Next(); i++) {
-                        k.Value.SetIterKey(iter);
-                        (names.ValueSlot)[i] = k.Value.String();
-                    }
-                    slices.Sort<stringSlice, @string>(names.ValueSlot);
-                    foreach (var (_, name) in range<@string>(names.ValueSlot)) {
-                        {
-                            var err = enc.WriteToken(jsontext.String(name)); if (err != nil) {
-                                return err;
-                            }
-                        }
-                        k.Value.SetString(name);
-                        v.Value.Set(va.Value.MapIndex(k.Value));
-                        {
-                            var err = marshalVal(enc, v, mo); if (err != nil) {
-                                return err;
-                            }
-                        }
-                    }
-                    putStrings(names);
+                case {} when exprᴛ1 == "emitempty"u8: {
+                    emitNull = false;
                     break;
                 }
                 default: {
-                    var members = new slice<makeMapArshaler_member>(n, () => new());
-                    var keys = reflect.MakeSlice(reflect.SliceOf(t.Key()), n, n);
-                    var vals = reflect.MakeSlice(reflect.SliceOf(t.Elem()), n, n);
-                    for ((nint i, var iter) = (0, va.Value.MapRange()); i < n && iter.Next(); i++) {
-                        var kΔ2 = new addressableValue(keys.Index(i), true);
-                        kΔ2.Value.SetIterKey(iter);
-                        var vΔ2 = new addressableValue(vals.Index(i), true);
-                        vΔ2.Value.SetIterValue(iter);
-                        var err = marshalKey(enc, kΔ2, mo);
-                        if (err != nil) {
-                            if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && errors.Is(err, jsontext.ErrNonStringName) && nillableLegacyKey && kΔ2.Value.IsNil()) {
-                                err = enc.WriteToken(jsontext.String(""));
-                            }
-                            if (err != nil) {
-                                var (serr, ok) = err._<ж<jsontext.SyntacticError>>(ᐧ); if (ok && AreEqual(serr.Err, jsontext.ErrNonStringName)) {
-                                    err = newMarshalErrorBefore(enc, kΔ2.Value.Type(), err);
-                                }
-                                return err;
-                            }
-                        }
-                        @string name = xe.UnwriteOnlyObjectMemberName();
-                        members[i] = new makeMapArshaler_member(name, kΔ2, vΔ2);
-                    }
-                    slices.SortFunc(members, (makeMapArshaler_member x, makeMapArshaler_member y) => strings.Compare(x.name, y.name));
-                    foreach (var (_, member) in range(members)) {
-                        {
-                            var err = enc.WriteToken(jsontext.String(member.name)); if (err != nil) {
-                                return err;
-                            }
-                        }
-                        {
-                            var err = marshalVal(enc, member.val, mo); if (err != nil) {
-                                return err;
-                            }
-                        }
-                    }
-                    break;
+                    return newInvalidFormatError(new jsontext_Encoderжcoder(enc), t);
                 }}
 
             }
-            {
-                var err = enc.WriteToken(jsontext.EndObject); if (err != nil) {
-                    return err;
-                }
-            }
-            return default;
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-        finally { ᒐ.Run(); }
-    };
+
+        nint n = va.Value.Len();
+        if (n == 0) {
+            if (emitNull && va.Value.IsNil()) {
+                return enc.WriteToken(jsontext.Null);
+            }
+            if (optimizeCommon && !mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
+                xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'{'), ((@string)"{}").ꓸꓸꓸ);
+                xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
+                if (xe.NeedFlush()) {
+                    return xe.Flush();
+                }
+                return default;
+            }
+        }
+
+        Ꮡonce.Do(initʗ1);
+        {
+            var err = enc.WriteToken(jsontext.BeginObject); if (err != nil) {
+                return err;
+            }
+        }
+        if (n > 0) {
+            var nonDefaultKey = ᏑkeyFncs.ValueSlot.nonDefault;
+            var marshalKey = ᏑkeyFncs.ValueSlot.marshal;
+            var marshalVal = ᏑvalFncs.ValueSlot.marshal;
+            if (mo.Marshalers != nil) {
+                bool ok = default;
+                var evalᴛ1 = t.Key();
+                (marshalKey, ok) = mo.Marshalers._<ж<Marshalers>>().lookup(marshalKey, evalᴛ1);
+                var evalᴛ2 = t.Elem();
+                (marshalVal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshalVal, evalᴛ2);
+                nonDefaultKey = nonDefaultKey || ok;
+            }
+            var k = newAddressableValue(t.Key());
+            var v = newAddressableValue(t.Elem());
+
+            if (!nonDefaultKey && mapKeyWithUniqueRepresentation(k.Value.Kind(), mo.Flags.Get(jsonflags.AllowInvalidUTF8))) {
+                xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.DisableNamespace();
+            }
+
+            switch (ᐧ) {
+            case {} when !mo.Flags.Get(jsonflags.Deterministic) || n <= 1: {
+                for (var iter = va.Value.MapRange(); iter.Next(); ) {
+                    k.Value.SetIterKey(iter);
+                    var err = marshalKey(enc, k, mo);
+                    if (err != nil) {
+                        if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && errors.Is(err, jsontext.ErrNonStringName) && nillableLegacyKey && k.Value.IsNil()) {
+                            err = enc.WriteToken(jsontext.String(""));
+                        }
+                        if (err != nil) {
+                            var (serr, ok) = err._<ж<jsontext.SyntacticError>>(ᐧ); if (ok && AreEqual(serr.Err, jsontext.ErrNonStringName)) {
+                                err = newMarshalErrorBefore(enc, k.Value.Type(), err);
+                            }
+                            return err;
+                        }
+                    }
+                    v.Value.SetIterValue(iter);
+                    var errΔ1 = marshalVal(enc, v, mo); if (errΔ1 != nil) {
+                        return errΔ1;
+                    }
+                }
+                break;
+            }
+            case {} when !nonDefaultKey && t.Key().Kind() == reflect.String: {
+                var names = getStrings(n);
+                for ((nint i, var iter) = (0, va.Value.MapRange()); i < n && iter.Next(); i++) {
+                    k.Value.SetIterKey(iter);
+                    var evalᴛ3 = k.Value.String();
+                    (names.ValueSlot)[i] = evalᴛ3;
+                }
+                slices.Sort<stringSlice, @string>(names.ValueSlot);
+                foreach (var (_, name) in range<@string>(names.ValueSlot)) {
+                    {
+                        var err = enc.WriteToken(jsontext.String(name)); if (err != nil) {
+                            return err;
+                        }
+                    }
+                    k.Value.SetString(name);
+                    v.Value.Set(va.Value.MapIndex(k.Value));
+                    {
+                        var err = marshalVal(enc, v, mo); if (err != nil) {
+                            return err;
+                        }
+                    }
+                }
+                putStrings(names);
+                break;
+            }
+            default: {
+                var members = new slice<makeMapArshaler_member>(n, () => new());
+                var keys = reflect.MakeSlice(reflect.SliceOf(t.Key()), n, n);
+                var vals = reflect.MakeSlice(reflect.SliceOf(t.Elem()), n, n);
+                for ((nint i, var iter) = (0, va.Value.MapRange()); i < n && iter.Next(); i++) {
+                    var kΔ2 = new addressableValue(keys.Index(i), true);
+                    kΔ2.Value.SetIterKey(iter);
+                    var vΔ2 = new addressableValue(vals.Index(i), true);
+                    vΔ2.Value.SetIterValue(iter);
+                    var err = marshalKey(enc, kΔ2, mo);
+                    if (err != nil) {
+                        if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && errors.Is(err, jsontext.ErrNonStringName) && nillableLegacyKey && kΔ2.Value.IsNil()) {
+                            err = enc.WriteToken(jsontext.String(""));
+                        }
+                        if (err != nil) {
+                            var (serr, ok) = err._<ж<jsontext.SyntacticError>>(ᐧ); if (ok && AreEqual(serr.Err, jsontext.ErrNonStringName)) {
+                                err = newMarshalErrorBefore(enc, kΔ2.Value.Type(), err);
+                            }
+                            return err;
+                        }
+                    }
+                    @string name = xe.UnwriteOnlyObjectMemberName();
+                    members[i] = new makeMapArshaler_member(name, kΔ2, vΔ2);
+                }
+                slices.SortFunc(members, [GoFunc("makeMapArshaler.func2.1")] (makeMapArshaler_member x, makeMapArshaler_member y) => strings.Compare(x.name, y.name));
+                foreach (var (_, member) in range(members)) {
+                    {
+                        var err = enc.WriteToken(jsontext.String(member.name)); if (err != nil) {
+                            return err;
+                        }
+                    }
+                    {
+                        var err = marshalVal(enc, member.val, mo); if (err != nil) {
+                            return err;
+                        }
+                    }
+                }
+                break;
+            }}
+
+        }
+        {
+            var err = enc.WriteToken(jsontext.EndObject); if (err != nil) {
+                return err;
+            }
+        }
+        return default;
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } };
     var initʗ2 = init;
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeMapArshaler.func3")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         var xd = export.Decoder(dec);
         if (uo.Flags.Has(jsonflags.TagFlags)) {
             if (uo.Flags.Get(jsonflags.StringTag) && !uo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
@@ -1047,8 +1065,10 @@ internal static ж<arshaler> makeMapArshaler(reflect.Type t) {
             var unmarshalVal = ᏑvalFncs.ValueSlot.unmarshal;
             if (uo.Unmarshalers != nil) {
                 bool ok = default;
-                (unmarshalKey, ok) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshalKey, t.Key());
-                (unmarshalVal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshalVal, t.Elem());
+                var evalᴛ4 = t.Key();
+                (unmarshalKey, ok) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshalKey, evalᴛ4);
+                var evalᴛ5 = t.Elem();
+                (unmarshalVal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshalVal, evalᴛ5);
                 nonDefaultKey = nonDefaultKey || ok;
             }
             var kΔ2 = newAddressableValue(t.Key());
@@ -1148,11 +1168,11 @@ internal static ж<arshaler> makeStructArshaler(reflect.Type t) {
     ref var once = ref heap(new sync.Once(), out var Ꮡonce);
     ref var fields = ref heap(new structFields(), out var Ꮡfields);
     ref var errInit = ref heap<ж<SemanticError>>(out var ᏑerrInit);
-    var init = () => {
+    var init = [GoFunc("makeStructArshaler.func1")] () => {
         (Ꮡfields.Value, ᏑerrInit.ValueSlot) = makeStructFields(t);
     };
     var initʗ1 = init;
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeStructArshaler.func2")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         var xe = export.Encoder(enc);
         if (mo.Flags.Has(jsonflags.TagFlags)) {
             if (mo.Flags.Get(jsonflags.StringTag) && !mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
@@ -1268,10 +1288,10 @@ internal static ж<arshaler> makeStructArshaler(reflect.Type t) {
             Func<slice<byte>, bool> insertUnquotedName = default;
             if (!mo.Flags.Get(jsonflags.AllowDuplicateNames)) {
                 var xeʗ1 = xe;
-                insertUnquotedName = (slice<byte> name) => {
+                insertUnquotedName = [GoFunc("makeStructArshaler.func2.1")] (slice<byte> name) => {
                     var foldedFields = Ꮡfields.Value.lookupByFoldedName(name); if (len(foldedFields) > 0) {
                         {
-                            var f = Ꮡfields.Value.byActualName[tmpstring(name)]; if (f != nil) {
+                            var f = Ꮡfields.Value.byActualName[builtin.tmpstring(name)]; if (f != nil) {
                                 return seenIdxs.insert((nuint)f.id);
                             }
                         }
@@ -1297,7 +1317,7 @@ internal static ж<arshaler> makeStructArshaler(reflect.Type t) {
         return default;
     };
     var initʗ2 = init;
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeStructArshaler.func3")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         var xd = export.Decoder(dec);
         if (uo.Flags.Has(jsonflags.TagFlags)) {
             if (uo.Flags.Get(jsonflags.StringTag) && !uo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
@@ -1337,7 +1357,7 @@ internal static ж<arshaler> makeStructArshaler(reflect.Type t) {
                     return errΔ7;
                 }
                 var name = jsonwire.UnquoteMayCopy(val, flags.IsVerbatim());
-                var f = Ꮡfields.Value.byActualName[tmpstring(name)];
+                var f = Ꮡfields.Value.byActualName[builtin.tmpstring(name)];
                 if (f == nil) {
                     nint numMatch = default;
                     foreach (var (_, f2) in range(Ꮡfields.Value.lookupByFoldedName(name))) {
@@ -1403,7 +1423,7 @@ internal static ж<arshaler> makeStructArshaler(reflect.Type t) {
                             return errΔ11;
                         }
                         errUnmarshal = cmp.Or(errUnmarshal, errΔ11);
-                        unmarshal = (ж<jsontext.Decoder> decΔ2, addressableValue _Δp1, ж<jsonopts.Struct> _Δp2) => decΔ2.SkipValue();
+                        unmarshal = [GoFunc("makeStructArshaler.func3.1")] (ж<jsontext.Decoder> decΔ2, addressableValue _Δp1, ж<jsonopts.Struct> _Δp2) => decΔ2.SkipValue();
                     }
                 }
                 errΔ7 = unmarshal(dec, v, uo);
@@ -1427,9 +1447,7 @@ internal static ж<arshaler> makeStructArshaler(reflect.Type t) {
     return Ꮡfncs;
 }
 
-} partial class jsonᴛaddressableValue {
-
-internal static addressableValue fieldByIndex(this addressableValue va, slice<nint> index, bool mayAlloc) {
+internal static addressableValue fieldByIndex⁔(/*this*/ addressableValue va, slice<nint> index, bool mayAlloc) {
     foreach (var (_, i) in range(index)) {
         va = va.indirect(mayAlloc);
         if (!va.Value.IsValid()) {
@@ -1440,7 +1458,7 @@ internal static addressableValue fieldByIndex(this addressableValue va, slice<ni
     return va;
 }
 
-internal static addressableValue indirect(this addressableValue va, bool mayAlloc) {
+internal static partial addressableValue indirect⁔(/*this*/ addressableValue va, bool mayAlloc) {
     if (va.Value.Kind() == reflect.Pointer) {
         if (va.Value.IsNil()) {
             if (!mayAlloc || !va.Value.CanSet()) {
@@ -1452,8 +1470,6 @@ internal static addressableValue indirect(this addressableValue va, bool mayAllo
     }
     return va;
 }
-
-} partial class json_package {
 
 internal static bool isLegacyEmpty(addressableValue v) {
     switch (v.Value.Kind()) {
@@ -1483,89 +1499,85 @@ internal static ж<arshaler> makeSliceArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
     ref var once = ref heap(new sync.Once(), out var Ꮡonce);
     ref var valFncs = ref heap<ж<arshaler>>(out var ᏑvalFncs);
-    var init = () => {
+    var init = [GoFunc("makeSliceArshaler.func1")] () => {
         ᏑvalFncs.ValueSlot = lookupArshaler(t.Elem());
     };
     var initʗ1 = init;
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
-        GoFrame ᒐ = default;
-        try {
-            var xe = export.Encoder(enc);
-            if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
-                var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), va.Value); if (err != nil) {
-                    return newMarshalErrorBefore(enc, t, err);
-                }
-                defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, va.Value, ref ᒐ);
+    fncs.marshal = [GoFunc("makeSliceArshaler.func2")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => { GoFrame ᒐ = default; try {
+        var xe = export.Encoder(enc);
+        if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
+            var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), va.Value); if (err != nil) {
+                return newMarshalErrorBefore(enc, t, err);
             }
-
-            var emitNull = mo.Flags.Get(jsonflags.FormatNilSliceAsNull);
-            if (mo.Flags.Has(jsonflags.TagFlags)) {
-                if (mo.Flags.Get(jsonflags.StringTag) && !mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                    return newMarshalErrorBefore(enc, t, errInvalidStringTag);
-                }
-                if (mo.Flags.Has(jsonflags.FormatTag)) {
-                    var exprᴛ1 = mo.Format;
-                    switch (ᐧ) {
-                    case {} when exprᴛ1 == "emitnull"u8: {
-                        emitNull = true;
-                        break;
-                    }
-                    case {} when exprᴛ1 == "emitempty"u8: {
-                        emitNull = false;
-                        break;
-                    }
-                    default: {
-                        return newInvalidFormatError(new jsontext_Encoderжcoder(enc), t);
-                    }}
-
-                }
-            }
-
-            nint n = va.Value.Len();
-            if (n == 0) {
-                if (emitNull && va.Value.IsNil()) {
-                    return enc.WriteToken(jsontext.Null);
-                }
-                if (optimizeCommon && !mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
-                    xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'['), ((@string)"[]").ꓸꓸꓸ);
-                    xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
-                    if (xe.NeedFlush()) {
-                        return xe.Flush();
-                    }
-                    return default;
-                }
-            }
-
-            Ꮡonce.Do(initʗ1);
-            {
-                var err = enc.WriteToken(jsontext.BeginArray); if (err != nil) {
-                    return err;
-                }
-            }
-            var marshal = ᏑvalFncs.ValueSlot.marshal;
-            if (mo.Marshalers != nil) {
-                (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, t.Elem());
-            }
-            foreach (var i in range(n)) {
-                var v = new addressableValue(va.Value.Index(i), false);
-                var err = marshal(enc, v, mo); if (err != nil) {
-                    return err;
-                }
-            }
-            {
-                var err = enc.WriteToken(jsontext.EndArray); if (err != nil) {
-                    return err;
-                }
-            }
-            return default;
+            defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, va.Value, ref ᒐ);
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-        finally { ᒐ.Run(); }
-    };
+
+        var emitNull = mo.Flags.Get(jsonflags.FormatNilSliceAsNull);
+        if (mo.Flags.Has(jsonflags.TagFlags)) {
+            if (mo.Flags.Get(jsonflags.StringTag) && !mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+                return newMarshalErrorBefore(enc, t, errInvalidStringTag);
+            }
+            if (mo.Flags.Has(jsonflags.FormatTag)) {
+                var exprᴛ1 = mo.Format;
+                switch (ᐧ) {
+                case {} when exprᴛ1 == "emitnull"u8: {
+                    emitNull = true;
+                    break;
+                }
+                case {} when exprᴛ1 == "emitempty"u8: {
+                    emitNull = false;
+                    break;
+                }
+                default: {
+                    return newInvalidFormatError(new jsontext_Encoderжcoder(enc), t);
+                }}
+
+            }
+        }
+
+        nint n = va.Value.Len();
+        if (n == 0) {
+            if (emitNull && va.Value.IsNil()) {
+                return enc.WriteToken(jsontext.Null);
+            }
+            if (optimizeCommon && !mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
+                xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'['), ((@string)"[]").ꓸꓸꓸ);
+                xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
+                if (xe.NeedFlush()) {
+                    return xe.Flush();
+                }
+                return default;
+            }
+        }
+
+        Ꮡonce.Do(initʗ1);
+        {
+            var err = enc.WriteToken(jsontext.BeginArray); if (err != nil) {
+                return err;
+            }
+        }
+        var marshal = ᏑvalFncs.ValueSlot.marshal;
+        if (mo.Marshalers != nil) {
+            var evalᴛ1 = t.Elem();
+            (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, evalᴛ1);
+        }
+        foreach (var i in range(n)) {
+            var v = new addressableValue(va.Value.Index(i), false);
+            var err = marshal(enc, v, mo); if (err != nil) {
+                return err;
+            }
+        }
+        {
+            var err = enc.WriteToken(jsontext.EndArray); if (err != nil) {
+                return err;
+            }
+        }
+        return default;
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } };
     ref var emptySlice = ref heap<reflect.Value>(reflect.MakeSlice(t, 0, 0), out var ᏑemptySlice);
     var emptySliceʗ1 = emptySlice;
     var initʗ2 = init;
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeSliceArshaler.func3")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         if (uo.Flags.Has(jsonflags.TagFlags)) {
             if (uo.Flags.Get(jsonflags.StringTag) && !uo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
                 return newUnmarshalErrorBeforeWithSkipping(dec, t, errInvalidStringTag);
@@ -1597,7 +1609,8 @@ internal static ж<arshaler> makeSliceArshaler(reflect.Type t) {
             Ꮡonce.Do(initʗ2);
             var unmarshal = ᏑvalFncs.ValueSlot.unmarshal;
             if (uo.Unmarshalers != nil) {
-                (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, t.Elem());
+                var evalᴛ2 = t.Elem();
+                (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, evalᴛ2);
             }
             var mustZero = true;
             nint cap = va.Value.Cap();
@@ -1649,12 +1662,12 @@ internal static ж<arshaler> makeArrayArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
     ref var once = ref heap(new sync.Once(), out var Ꮡonce);
     ref var valFncs = ref heap<ж<arshaler>>(out var ᏑvalFncs);
-    var init = () => {
+    var init = [GoFunc("makeArrayArshaler.func1")] () => {
         ᏑvalFncs.ValueSlot = lookupArshaler(t.Elem());
     };
     nint n = t.Len();
     var initʗ1 = init;
-    fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeArrayArshaler.func2")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         if (mo.Flags.Has(jsonflags.TagFlags)) {
             if (mo.Flags.Get(jsonflags.StringTag) && !mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
                 return newMarshalErrorBefore(enc, t, errInvalidStringTag);
@@ -1671,7 +1684,8 @@ internal static ж<arshaler> makeArrayArshaler(reflect.Type t) {
         }
         var marshal = ᏑvalFncs.ValueSlot.marshal;
         if (mo.Marshalers != nil) {
-            (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, t.Elem());
+            var evalᴛ1 = t.Elem();
+            (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, evalᴛ1);
         }
         foreach (var i in range(n)) {
             var v = new addressableValue(va.Value.Index(i), va.forcedAddr);
@@ -1687,7 +1701,7 @@ internal static ж<arshaler> makeArrayArshaler(reflect.Type t) {
         return default;
     };
     var initʗ2 = init;
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeArrayArshaler.func3")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         if (uo.Flags.Has(jsonflags.TagFlags)) {
             if (uo.Flags.Get(jsonflags.StringTag) && !uo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
                 return newUnmarshalErrorBeforeWithSkipping(dec, t, errInvalidStringTag);
@@ -1712,7 +1726,8 @@ internal static ж<arshaler> makeArrayArshaler(reflect.Type t) {
             Ꮡonce.Do(initʗ2);
             var unmarshal = ᏑvalFncs.ValueSlot.unmarshal;
             if (uo.Unmarshalers != nil) {
-                (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, t.Elem());
+                var evalᴛ2 = t.Elem();
+                (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, evalᴛ2);
             }
             nint i = default;
             error errUnmarshal = default;
@@ -1758,43 +1773,39 @@ internal static ж<arshaler> makePointerArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
     ref var once = ref heap(new sync.Once(), out var Ꮡonce);
     ref var valFncs = ref heap<ж<arshaler>>(out var ᏑvalFncs);
-    var init = () => {
+    var init = [GoFunc("makePointerArshaler.func1")] () => {
         ᏑvalFncs.ValueSlot = lookupArshaler(t.Elem());
     };
     var initʗ1 = init;
-    fncs.marshal = (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
-        GoFrame ᒐ = default;
-        try {
-            var xe = export.Encoder(enc);
-            if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
-                var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), va.Value); if (err != nil) {
-                    return newMarshalErrorBefore(enc, t, err);
-                }
-                defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, va.Value, ref ᒐ);
+    fncs.marshal = [GoFunc("makePointerArshaler.func2")] (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => { GoFrame ᒐ = default; try {
+        var xe = export.Encoder(enc);
+        if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
+            var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), va.Value); if (err != nil) {
+                return newMarshalErrorBefore(enc, t, err);
             }
-
-            if (mo.Flags.Get(jsonflags.StringTag) && mo.Flags.Get(jsonflags.StringifyWithLegacySemantics) && t.Elem().Kind() == reflect.Pointer) {
-                if (!mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                    return newMarshalErrorBefore(enc, t, errInvalidStringTag);
-                }
-                mo.ᏑFlags.Clear(jsonflags.StringTag);
-            }
-            if (va.Value.IsNil()) {
-                return enc.WriteToken(jsontext.Null);
-            }
-            Ꮡonce.Do(initʗ1);
-            var marshal = ᏑvalFncs.ValueSlot.marshal;
-            if (mo.Marshalers != nil) {
-                (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, t.Elem());
-            }
-            var v = new addressableValue(va.Value.Elem(), false);
-            return marshal(enc, v, mo);
+            defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, va.Value, ref ᒐ);
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-        finally { ᒐ.Run(); }
-    };
+
+        if (mo.Flags.Get(jsonflags.StringTag) && mo.Flags.Get(jsonflags.StringifyWithLegacySemantics) && t.Elem().Kind() == reflect.Pointer) {
+            if (!mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+                return newMarshalErrorBefore(enc, t, errInvalidStringTag);
+            }
+            mo.ᏑFlags.Clear(jsonflags.StringTag);
+        }
+        if (va.Value.IsNil()) {
+            return enc.WriteToken(jsontext.Null);
+        }
+        Ꮡonce.Do(initʗ1);
+        var marshal = ᏑvalFncs.ValueSlot.marshal;
+        if (mo.Marshalers != nil) {
+            var evalᴛ1 = t.Elem();
+            (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, evalᴛ1);
+        }
+        var v = new addressableValue(va.Value.Elem(), false);
+        return marshal(enc, v, mo);
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } };
     var initʗ2 = init;
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makePointerArshaler.func3")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         if (dec.PeekKind() == (rune)'n') {
             var (_, err) = dec.ReadToken(); if (err != nil) {
                 return err;
@@ -1811,7 +1822,8 @@ internal static ж<arshaler> makePointerArshaler(reflect.Type t) {
         Ꮡonce.Do(initʗ2);
         var unmarshal = ᏑvalFncs.ValueSlot.unmarshal;
         if (uo.Unmarshalers != nil) {
-            (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, t.Elem());
+            var evalᴛ2 = t.Elem();
+            (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, evalᴛ2);
         }
         if (va.Value.IsNil()) {
             va.Value.Set(reflect.New(t.Elem()));
@@ -1858,7 +1870,7 @@ internal static ж<arshaler> makeInterfaceArshaler(reflect.Type t) {
         }
     }
     var whichMarshalerʗ1 = whichMarshaler;
-    fncs.marshal = (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+    fncs.marshal = [GoFunc("makeInterfaceArshaler.func1")] (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
         if (mo.Flags.Has(jsonflags.TagFlags)) {
             if (mo.Flags.Get(jsonflags.StringTag)) {
                 if (!mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
@@ -1902,14 +1914,15 @@ internal static ж<arshaler> makeInterfaceArshaler(reflect.Type t) {
         v.Value.Set(va.Value.Elem());
         var marshal = lookupArshaler(v.Value.Type()).marshal;
         if (mo.Marshalers != nil) {
-            (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, v.Value.Type());
+            var evalᴛ1 = v.Value.Type();
+            (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, evalᴛ1);
         }
         if (optimizeCommon && AreEqual(t, anyType) && !mo.Flags.Get((jsonflags.Bools)(jsonflags.StringifyNumbers | jsonflags.TagFlags)) && (mo.Marshalers == nil || !mo.Marshalers._<ж<Marshalers>>().fromAny)) {
             return marshalValueAny(enc, va.Value.Elem().Interface(), mo);
         }
         return marshal(enc, v, mo);
     };
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.unmarshal = [GoFunc("makeInterfaceArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         if (uo.Flags.Has(jsonflags.TagFlags)) {
             if (uo.Flags.Get(jsonflags.StringTag)) {
                 if (!uo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
@@ -1994,7 +2007,8 @@ internal static ж<arshaler> makeInterfaceArshaler(reflect.Type t) {
         }
         var unmarshal = lookupArshaler(v.Value.Type()).unmarshal;
         if (uo.Unmarshalers != nil) {
-            (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, v.Value.Type());
+            var evalᴛ2 = v.Value.Type();
+            (unmarshal, _) = uo.Unmarshalers._<ж<Unmarshalers>>().lookup(unmarshal, evalᴛ2);
         }
         var err = unmarshal(dec, v, uo);
         va.Value.Set(v.Value);
@@ -2003,14 +2017,14 @@ internal static ж<arshaler> makeInterfaceArshaler(reflect.Type t) {
     return Ꮡfncs;
 }
 
-internal static bool isAnyType(reflect.Type t) {
+internal static partial bool isAnyType(reflect.Type t) {
     return AreEqual(t, anyType) || anyType.Implements(t);
 }
 
 internal static ж<arshaler> makeInvalidArshaler(reflect.Type t) {
     ref var fncs = ref heap(new arshaler(), out var Ꮡfncs);
-    fncs.marshal = (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => newMarshalErrorBefore(enc, t, default);
-    fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+    fncs.marshal = [GoFunc("makeInvalidArshaler.func1")] (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => newMarshalErrorBefore(enc, t, default);
+    fncs.unmarshal = [GoFunc("makeInvalidArshaler.func2")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
         if (uo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
             var (val, err) = dec.ReadValue();
             switch (ᐧ) {
@@ -2040,21 +2054,15 @@ internal static jsontext.Kind stringOrNumberKind(bool isString) {
 
 partial struct uintSet64 /*num:uint64*/;
 
-} partial class jsonᴛuintSet64 {
-
-internal static bool has(this uintSet64 s, nuint i) { return (uintSet64)(s & ((uintSet64)((uint64)1 << (int)(i)))) > 0; }
-internal static void set(this ref uintSet64 s, nuint i) { s |= (uintSet64)((uintSet64)((uint64)1 << (int)(i))); }
-
-} partial class json_package {
+internal static bool has⁔(/*this*/ uintSet64 s, nuint i) { return (uintSet64)(s & ((uintSet64)(((uint64)1).Lsh(i)))) > 0; }
+internal static void set⁔(/*this*/ ref uintSet64 s, nuint i) { s |= (uintSet64)((uintSet64)(((uint64)1).Lsh(i))); }
 
 partial struct uintSet {
     internal uintSet64 lo;
     internal slice<uintSet64> hi;
 }
 
-} partial class jsonᴛuintSet {
-
-internal static bool has(this ref uintSet s, nuint i) {
+internal static bool has⁔(/*this*/ ref uintSet s, nuint i) {
     if (i < 64) {
         return s.lo.has(i);
     } else {
@@ -2065,7 +2073,7 @@ internal static bool has(this ref uintSet s, nuint i) {
     }
 }
 
-internal static bool insert(this ref uintSet s, nuint i) {
+internal static bool insert⁔(/*this*/ ref uintSet s, nuint i) {
     if (i < 64) {
         var has = s.lo.has(i);
         s.lo.set(i);
@@ -2084,4 +2092,4 @@ internal static bool insert(this ref uintSet s, nuint i) {
     }
 }
 
-} // end jsonᴛuintSet
+} // end json_package

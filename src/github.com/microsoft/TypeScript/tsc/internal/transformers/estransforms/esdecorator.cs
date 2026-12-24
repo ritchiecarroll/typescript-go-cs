@@ -9,7 +9,6 @@ using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -101,19 +100,19 @@ internal static ж<transformers.Transformer> newESDecoratorTransformer(ж<transf
     tx.constructorClassElementVisitor = ec.NewNodeVisitor(tx.constructorClassElementVisit);
     tx.arrayAssignmentVisitor = ec.NewNodeVisitor(tx.visitArrayAssignmentElement);
     tx.objectAssignmentVisitor = ec.NewNodeVisitor(tx.visitObjectAssignmentElement);
-    tx.staticOnlyModifierVisitor = ec.NewNodeVisitor((ж<ast.Node> node) => {
+    tx.staticOnlyModifierVisitor = ec.NewNodeVisitor([GoFunc("newESDecoratorTransformer.func1")] (ж<ast.Node> node) => {
         if (node.Kind == ast.KindStaticKeyword) {
             return node;
         }
         return default;
     });
-    tx.asyncOnlyModifierVisitor = ec.NewNodeVisitor((ж<ast.Node> node) => {
+    tx.asyncOnlyModifierVisitor = ec.NewNodeVisitor([GoFunc("newESDecoratorTransformer.func2")] (ж<ast.Node> node) => {
         if (node.Kind == ast.KindAsyncKeyword) {
             return node;
         }
         return default;
     });
-    tx.accessorStrippingModifierVisitor = ec.NewNodeVisitor((ж<ast.Node> node) => {
+    tx.accessorStrippingModifierVisitor = ec.NewNodeVisitor([GoFunc("newESDecoratorTransformer.func3")] (ж<ast.Node> node) => {
         if (node.Kind == ast.KindAccessorKeyword) {
             return default;
         }
@@ -122,9 +121,7 @@ internal static ж<transformers.Transformer> newESDecoratorTransformer(ж<transf
     return result;
 }
 
-} partial class estransformsᴛesDecoratorTransformer {
-
-internal static void updateState(this ref esDecoratorTransformer tx) {
+internal static void updateState⁔(/*this*/ ref esDecoratorTransformer tx) {
     tx.classInfoStack = default;
     tx.classThis = default;
     tx.classSuper = default;
@@ -154,7 +151,7 @@ internal static void updateState(this ref esDecoratorTransformer tx) {
 
 }
 
-internal static void enterClass(this ref esDecoratorTransformer tx, ж<classInfo> ci) {
+internal static void enterClass⁔(/*this*/ ref esDecoratorTransformer tx, ж<classInfo> ci) {
     tx.top = Ꮡ(new lexicalEntry(
         kind: lexicalEntryKindClass,
         next: tx.top,
@@ -165,14 +162,14 @@ internal static void enterClass(this ref esDecoratorTransformer tx, ж<classInfo
     tx.updateState();
 }
 
-internal static void exitClass(this ref esDecoratorTransformer tx) {
+internal static void exitClass⁔(/*this*/ ref esDecoratorTransformer tx) {
     debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindClass, "Incorrect value for top.kind. Expected top.kind to be 'class' but got '", tx.top.kind, "' instead.");
     tx.pendingExpressions = tx.top.savedPendingExpressions;
     tx.top = tx.top.next;
     tx.updateState();
 }
 
-internal static void enterClassElement(this ref esDecoratorTransformer tx, ж<ast.Node> node) {
+internal static void enterClassElement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node) {
     debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindClass, "Incorrect value for top.kind. Expected top.kind to be 'class' but got '", tx.top.kind, "' instead.");
     tx.top = Ꮡ(new lexicalEntry(
         kind: lexicalEntryKindClassElement,
@@ -187,14 +184,14 @@ internal static void enterClassElement(this ref esDecoratorTransformer tx, ж<as
     tx.updateState();
 }
 
-internal static void exitClassElement(this ref esDecoratorTransformer tx) {
+internal static void exitClassElement⁔(/*this*/ ref esDecoratorTransformer tx) {
     debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindClassElement, "Incorrect value for top.kind. Expected top.kind to be 'class-element' but got '", tx.top.kind, "' instead.");
     debug.Assert(tx.top.next != nil && tx.top.next.kind == lexicalEntryKindClass, "Incorrect value for top.next.kind. Expected top.next.kind to be 'class' but got '", tx.top.next.kind, "' instead.");
     tx.top = tx.top.next;
     tx.updateState();
 }
 
-internal static void enterName(this ref esDecoratorTransformer tx) {
+internal static void enterName⁔(/*this*/ ref esDecoratorTransformer tx) {
     debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindClassElement, "Incorrect value for top.kind. Expected top.kind to be 'class-element' but got '", tx.top.kind, "' instead.");
     tx.top = Ꮡ(new lexicalEntry(
         kind: lexicalEntryKindName,
@@ -203,13 +200,13 @@ internal static void enterName(this ref esDecoratorTransformer tx) {
     tx.updateState();
 }
 
-internal static void exitName(this ref esDecoratorTransformer tx) {
+internal static void exitName⁔(/*this*/ ref esDecoratorTransformer tx) {
     debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindName, "Incorrect value for top.kind. Expected top.kind to be 'name' but got '", tx.top.kind, "' instead.");
     tx.top = tx.top.next;
     tx.updateState();
 }
 
-internal static void enterOther(this ref esDecoratorTransformer tx) {
+internal static void enterOther⁔(/*this*/ ref esDecoratorTransformer tx) {
     if (tx.top != nil && tx.top.kind == lexicalEntryKindOther) {
         debug.Assert(len(tx.pendingExpressions) == 0);
         tx.top.depth++;
@@ -224,7 +221,7 @@ internal static void enterOther(this ref esDecoratorTransformer tx) {
     }
 }
 
-internal static void exitOther(this ref esDecoratorTransformer tx) {
+internal static void exitOther⁔(/*this*/ ref esDecoratorTransformer tx) {
     debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindOther, "Incorrect value for top.kind. Expected top.kind to be 'other' but got '", tx.top.kind, "' instead.");
     if (tx.top.depth > 0) {
         debug.Assert(len(tx.pendingExpressions) == 0);
@@ -236,7 +233,7 @@ internal static void exitOther(this ref esDecoratorTransformer tx) {
     }
 }
 
-internal static ж<ast.Node> visitSourceFile(this ref esDecoratorTransformer tx, ж<ast.SourceFile> node) {
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.SourceFile> node) {
     tx.top = default;
     tx.shouldTransformPrivateStaticElementsInFile = false;
     var visited = tx.Transformer.Visitor().VisitEachChild(node.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -248,7 +245,7 @@ internal static ж<ast.Node> visitSourceFile(this ref esDecoratorTransformer tx,
     return visited;
 }
 
-internal static ж<ast.Node> outerThisVisit(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡn) {
+internal static ж<ast.Node> outerThisVisit⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     if ((ast.SubtreeFacts)(n.SubtreeFacts() & ast.SubtreeContainsLexicalThis) == 0 && n.Kind != ast.KindThisKeyword) {
@@ -265,13 +262,14 @@ internal static ж<ast.Node> outerThisVisit(this ref esDecoratorTransformer tx, 
     return tx.outerThisVisitor.VisitEachChild(Ꮡn);
 }
 
-internal static bool shouldVisitNode(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool shouldVisitNode⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return (ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsDecorators) != 0 || (tx.classThis != nil && (ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsLexicalThis) != 0) || (tx.classThis != nil && tx.classSuper != nil && (ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsLexicalSuper) != 0);
 }
 
-internal static ж<ast.Node> visit(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindSourceFile) {
@@ -285,10 +283,10 @@ internal static ж<ast.Node> visit(this ref esDecoratorTransformer tx, ж<ast.No
         return default;
     }
     case var ᴛ when ᴛ == ast.KindClassDeclaration: {
-        return tx.visitClassDeclaration(node.AsClassDeclaration());
+        return Ꮡtx.visitClassDeclaration(node.AsClassDeclaration());
     }
     case var ᴛ when ᴛ == ast.KindClassExpression: {
-        return tx.visitClassExpression(node.AsClassExpression());
+        return Ꮡtx.visitClassExpression(node.AsClassExpression());
     }
     case var ᴛ when ᴛ == ast.KindConstructor || ᴛ == ast.KindPropertyDeclaration || ᴛ == ast.KindClassStaticBlockDeclaration: {
         debug.Fail("Not supported outside of a class. Use 'classElementVisitor' instead.");
@@ -341,17 +339,17 @@ internal static ж<ast.Node> visit(this ref esDecoratorTransformer tx, ж<ast.No
     }
     case var ᴛ when ᴛ == ast.KindMethodDeclaration || ᴛ == ast.KindSetAccessor || ᴛ == ast.KindGetAccessor || ᴛ == ast.KindFunctionExpression || ᴛ == ast.KindFunctionDeclaration: {
         tx.enterOther();
-        var result = tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
+        var result = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
         tx.exitOther();
         return result;
     }
     default: {
-        return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
+        return Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
     }}
 
 }
 
-internal static ж<ast.Node> modifierVisitorVisit(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> modifierVisitorVisit⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindDecorator) {
@@ -360,7 +358,7 @@ internal static ж<ast.Node> modifierVisitorVisit(this ref esDecoratorTransforme
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> classElementVisitorVisit(this ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> classElementVisitorVisit⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -384,12 +382,13 @@ internal static ж<ast.Node> classElementVisitorVisit(this ж<esDecoratorTransfo
         return tx.visitClassStaticBlockDeclaration(Ꮡnode);
     }
     default: {
-        return tx.visit(Ꮡnode);
+        return Ꮡtx.visit(Ꮡnode);
     }}
 
 }
 
-internal static ж<ast.Node> discardedValueVisit(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> discardedValueVisit⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -406,26 +405,26 @@ internal static ж<ast.Node> discardedValueVisit(this ref esDecoratorTransformer
         return tx.visitPartiallyEmittedExpression(Ꮡnode, true);
     }
     default: {
-        return tx.visit(Ꮡnode);
+        return Ꮡtx.visit(Ꮡnode);
     }}
 
 }
 
-internal static ж<ast.Node> nonConstructorClassElementVisit(this ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> node) {
+internal static ж<ast.Node> nonConstructorClassElementVisit⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> node) {
     if (ast.IsConstructorDeclaration(node)) {
         return node;
     }
     return Ꮡtx.classElementVisitorVisit(node);
 }
 
-internal static ж<ast.Node> constructorClassElementVisit(this ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> node) {
+internal static ж<ast.Node> constructorClassElementVisit⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> node) {
     if (ast.IsConstructorDeclaration(node)) {
         return Ꮡtx.classElementVisitorVisit(node);
     }
     return node;
 }
 
-internal static ж<ast.Node> exportStrippingModifierVisit(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> exportStrippingModifierVisit⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindExportKeyword) {
@@ -433,8 +432,6 @@ internal static ж<ast.Node> exportStrippingModifierVisit(this ref esDecoratorTr
     }
     return tx.modifierVisitorVisit(Ꮡnode);
 }
-
-} partial class estransforms_package {
 
 internal static @string getHelperVariableName(ж<printer.EmitContext> Ꮡec, ж<ast.Node> Ꮡnode) {
     ref var ec = ref Ꮡec.DerefOrNull();
@@ -481,15 +478,13 @@ internal static @string getHelperVariableName(ж<printer.EmitContext> Ꮡec, ж<
     return "_"u8 + declarationName;
 }
 
-} partial class estransformsᴛesDecoratorTransformer {
-
-internal static ж<astꓸIdentifierNode> createHelperVariable(this ref esDecoratorTransformer tx, ж<ast.Node> node, @string suffix) {
+internal static ж<astꓸIdentifierNode> createHelperVariable⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node, @string suffix) {
     return tx.Transformer.Factory().NewUniqueNameEx(
         getHelperVariableName(tx.Transformer.EmitContext(), node) + "_"u8 + suffix,
         new printer.AutoGenerateOptions(Flags: (printer.GeneratedIdentifierFlags)((nint)printer.GeneratedIdentifierFlagsOptimistic | (nint)printer.GeneratedIdentifierFlagsReservedInNestedScopes)));
 }
 
-internal static ж<astꓸStatement> createLet(this ref esDecoratorTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸExpression> initializer) {
+internal static ж<astꓸStatement> createLet⁔(/*this*/ ref esDecoratorTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸExpression> initializer) {
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
         nil,
         tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
@@ -499,7 +494,7 @@ internal static ж<astꓸStatement> createLet(this ref esDecoratorTransformer tx
             ast.NodeFlagsLet));
 }
 
-internal static ж<classInfo> createClassInfo(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<classInfo> createClassInfo⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -511,7 +506,7 @@ internal static ж<classInfo> createClassInfo(this ref esDecoratorTransformer tx
     ));
 
     if (ast.NodeIsDecorated(false, Ꮡnode, nil, nil)) {
-        var needsUniqueClassThis = core.Some(node.Members(), (ж<ast.Node> member) => (ast.IsPrivateIdentifierClassElementDeclaration(member) || ast.IsAutoAccessorPropertyDeclaration(member)) && ast.HasStaticModifier(member));
+        var needsUniqueClassThis = core.Some(node.Members(), [GoFunc("(*esDecoratorTransformer).createClassInfo.func1")] (ж<ast.Node> member) => (ast.IsPrivateIdentifierClassElementDeclaration(member) || ast.IsAutoAccessorPropertyDeclaration(member)) && ast.HasStaticModifier(member));
         printer.GeneratedIdentifierFlags flags = (printer.GeneratedIdentifierFlags)((nint)printer.GeneratedIdentifierFlagsOptimistic | (nint)printer.GeneratedIdentifierFlagsFileLevel);
         if (needsUniqueClassThis) {
             flags = (printer.GeneratedIdentifierFlags)((nint)printer.GeneratedIdentifierFlagsOptimistic | (nint)printer.GeneratedIdentifierFlagsReservedInNestedScopes);
@@ -582,11 +577,12 @@ internal static ж<classInfo> createClassInfo(this ref esDecoratorTransformer tx
     return ci;
 }
 
-internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<astꓸExpression> transformClassLike⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var f = tx.Transformer.Factory();
-    var ec = tx.Transformer.EmitContext();
+    var f = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Factory();
+    var ec = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).EmitContext();
 
     ec.StartVariableEnvironment();
 
@@ -620,11 +616,15 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
         var decoratorsArray = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(
             f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(classDecorators),
             false);
+        var evalᴛ1 = tx.createLet(ci.classDecoratorsName, decoratorsArray);
+        var evalᴛ2 = tx.createLet(ci.classDescriptorName, nil);
+        var evalᴛ3 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default);
+        var evalᴛ4 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ3, false);
         classDefinitionStatements = append(
             classDefinitionStatements,
-            tx.createLet(ci.classDecoratorsName, decoratorsArray),
-            tx.createLet(ci.classDescriptorName, nil),
-            tx.createLet(ci.classExtraInitializersName, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default), false)),
+            evalᴛ1,
+            evalᴛ2,
+            tx.createLet(ci.classExtraInitializersName, evalᴛ4),
             tx.createLet(ci.classThis, nil));
 
         if (len(classDecorators) > 0 && ci.hasStaticPrivateClassElements) {
@@ -643,7 +643,7 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
     }
     ж<astꓸExpression> extendsExpression = default;
     if (extendsElement != nil) {
-        extendsExpression = tx.Transformer.Visitor().VisitNode((~extendsElement.AsExpressionWithTypeArguments()).Expression);
+        extendsExpression = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Visitor().VisitNode((~extendsElement.AsExpressionWithTypeArguments()).Expression);
     }
 
     if (extendsExpression != nil) {
@@ -662,7 +662,8 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
 
         var updatedExtendsElement = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateExpressionWithTypeArguments(extendsElement.AsExpressionWithTypeArguments(), ci.classSuper, nil);
         var hc = extendsClause.AsHeritageClause();
-        var updatedExtendsClause = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateHeritageClause(hc, hc.Token, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([updatedExtendsElement]));
+        var evalᴛ5 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([updatedExtendsElement]);
+        var updatedExtendsClause = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateHeritageClause(hc, hc.Token, evalᴛ5);
         heritageClauses = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([updatedExtendsClause]);
     }
 
@@ -677,7 +678,8 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
 
     leadingBlockStatements = append(leadingBlockStatements, tx.createMetadata(ci.metadataReference, ci.classSuper));
 
-    var members = tx.nonConstructorClassElementVisitor.VisitNodes(node.MemberList());
+    var evalᴛ6 = node.MemberList();
+    var members = tx.nonConstructorClassElementVisitor.VisitNodes(evalᴛ6);
     members = tx.constructorClassElementVisitor.VisitNodes(members);
 
     if (len(tx.pendingExpressions) > 0) {
@@ -692,8 +694,9 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
             leadingBlockStatements = append(leadingBlockStatements, statement);
         }
         if (tx.outerThis != nil) {
+            var evalᴛ7 = f.NewThisExpression();
             classDefinitionStatements = appendꓸꓸꓸ(
-                slice<ж<astꓸStatement>>([tx.createLet(tx.outerThis, f.NewThisExpression())]),
+                slice<ж<astꓸStatement>>([tx.createLet(tx.outerThis, evalᴛ7)]),
                 classDefinitionStatements);
         }
         tx.pendingExpressions = default;
@@ -717,20 +720,24 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
     }
 
     if (ci.staticMethodExtraInitializersName != nil) {
+        var evalᴛ8 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default);
+        var evalᴛ9 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ8, false);
         classDefinitionStatements = append(
             classDefinitionStatements,
-            tx.createLet(ci.staticMethodExtraInitializersName, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default), false)));
+            tx.createLet(ci.staticMethodExtraInitializersName, evalᴛ9));
     }
 
     if (ci.instanceMethodExtraInitializersName != nil) {
+        var evalᴛ10 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default);
+        var evalᴛ11 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ10, false);
         classDefinitionStatements = append(
             classDefinitionStatements,
-            tx.createLet(ci.instanceMethodExtraInitializersName, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default), false)));
+            tx.createLet(ci.instanceMethodExtraInitializersName, evalᴛ11));
     }
 
     if (ci.ᏑmemberInfos.Size() > 0) {
-        classDefinitionStatements = appendꓸꓸꓸ(classDefinitionStatements, tx.emitMemberInfoDeclarations(ci, true));
-        classDefinitionStatements = appendꓸꓸꓸ(classDefinitionStatements, tx.emitMemberInfoDeclarations(ci, false));
+        classDefinitionStatements = appendꓸꓸꓸ(classDefinitionStatements, Ꮡtx.emitMemberInfoDeclarations(ci, true));
+        classDefinitionStatements = appendꓸꓸꓸ(classDefinitionStatements, Ꮡtx.emitMemberInfoDeclarations(ci, false));
     }
 
     leadingBlockStatements = appendꓸꓸꓸ(leadingBlockStatements, ci.staticNonFieldDecorationStatements);
@@ -749,18 +756,21 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
 
         var contextObj = f.NewESDecorateClassContextObject(classNameReference, ci.metadataReference);
 
+        var evalᴛ12 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindNullKeyword);
+        var evalᴛ13 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindNullKeyword);
         var esDecorateHelper = f.NewESDecorateHelper(
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindNullKeyword),
+            evalᴛ12,
             classDescriptorAssignment,
             ci.classDecoratorsName,
             contextObj,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindNullKeyword),
+            evalᴛ13,
             ci.classExtraInitializersName);
         var esDecorateStatement = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(esDecorateHelper);
         ec.SetSourceMapRange(esDecorateStatement, transformers.MoveRangePastDecorators(Ꮡnode));
         leadingBlockStatements = append(leadingBlockStatements, esDecorateStatement);
 
-        var classDescriptorValueRef = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(ci.classDescriptorName, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value"), ast.NodeFlagsNone);
+        var evalᴛ14 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value");
+        var classDescriptorValueRef = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(ci.classDescriptorName, nil, evalᴛ14, ast.NodeFlagsNone);
         var classThisAssignment = f.NewAssignmentExpression(ci.classThis, classDescriptorValueRef);
         var classReferenceAssignment = f.NewAssignmentExpression(classReference, classThisAssignment);
         leadingBlockStatements = append(leadingBlockStatements, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(classReferenceAssignment));
@@ -884,41 +894,53 @@ internal static ж<astꓸExpression> transformClassLike(this ref esDecoratorTran
     return f.NewImmediatelyInvokedArrowFunction(mergedStatements);
 }
 
-internal static slice<ж<astꓸStatement>> emitMemberInfoDeclarations(this ref esDecoratorTransformer tx, ж<classInfo> ci, bool isStatic) {
-    var f = tx.Transformer.Factory();
-    slice<ж<astꓸStatement>> stmts = default;
-    foreach (var (member, mi) in range<ж<ast.Node>, ж<memberInfo>>(ci.ᏑmemberInfos.Entries().Invoke)) {
+internal static slice<ж<astꓸStatement>> emitMemberInfoDeclarations⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<classInfo> ci, bool isStatic) {
+    var f = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Factory();
+    ref var stmts = ref heap<slice<ж<astꓸStatement>>>(out var Ꮡstmts);
+    // for member, mi := range ci.memberInfos.Entries()
+    var seqᴛ1 = ci.ᏑmemberInfos.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    var fʗ1 = f;
+    seqᴛ1([GoFunc("(*esDecoratorTransformer).emitMemberInfoDeclarations-range1")] (ж<ast.Node> member, ж<memberInfo> mi) => {
+        rangeᴛ1.Enter();
         if (ast.IsStatic(member) != isStatic) {
-            continue;
+            return rangeᴛ1.Continue();
         }
-        stmts = append(stmts, tx.createLet(mi.memberDecoratorsName, nil));
+        var evalᴛ1 = Ꮡtx.Value.createLet(mi.memberDecoratorsName, nil);
+        Ꮡstmts.ValueSlot = append(Ꮡstmts.ValueSlot, evalᴛ1);
         if (mi.memberInitializersName != nil) {
-            stmts = append(stmts, tx.createLet(mi.memberInitializersName, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default), false)));
+            var evalᴛ2 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default);
+            var evalᴛ3 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ2, false);
+            var evalᴛ4 = Ꮡtx.Value.createLet(mi.memberInitializersName, evalᴛ3);
+            Ꮡstmts.ValueSlot = append(Ꮡstmts.ValueSlot, evalᴛ4);
         }
         if (mi.memberExtraInitializersName != nil) {
-            stmts = append(stmts, tx.createLet(mi.memberExtraInitializersName, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default), false)));
+            var evalᴛ5 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default);
+            var evalᴛ6 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ5, false);
+            var evalᴛ7 = Ꮡtx.Value.createLet(mi.memberExtraInitializersName, evalᴛ6);
+            Ꮡstmts.ValueSlot = append(Ꮡstmts.ValueSlot, evalᴛ7);
         }
         if (mi.memberDescriptorName != nil) {
-            stmts = append(stmts, tx.createLet(mi.memberDescriptorName, nil));
+            var evalᴛ8 = Ꮡtx.Value.createLet(mi.memberDescriptorName, nil);
+            Ꮡstmts.ValueSlot = append(Ꮡstmts.ValueSlot, evalᴛ8);
         }
-    }
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
     return stmts;
 }
-
-} partial class estransforms_package {
 
 internal static bool isDecoratedClassLike(ж<ast.Node> node) {
     return ast.ClassOrConstructorParameterIsDecorated(false, node) || ast.ChildIsDecorated(false, node, nil);
 }
 
-} partial class estransformsᴛesDecoratorTransformer {
-
-internal static ж<ast.Node> visitClassDeclaration(this ref esDecoratorTransformer tx, ж<ast.ClassDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isDecoratedClassLike(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-        var f = tx.Transformer.Factory();
-        var ec = tx.Transformer.EmitContext();
+        var f = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Factory();
+        var ec = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).EmitContext();
         var statements = slice<ж<astꓸStatement>>([]);
 
         var originalClass = ec.MostOriginal(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -941,7 +963,7 @@ internal static ж<ast.Node> visitClassDeclaration(this ref esDecoratorTransform
         }
 
         if (isExport && isDefault) {
-            var iife = tx.transformClassLike(classNode);
+            var iife = Ꮡtx.transformClassLike(classNode);
             if (classNode.Name() != nil) {
                 var varDecl = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(f.GetLocalName(classNode), nil, nil, iife);
                 ec.SetOriginal(varDecl, classNode);
@@ -963,8 +985,9 @@ internal static ж<ast.Node> visitClassDeclaration(this ref esDecoratorTransform
             }
         } else {
             debug.Assert(classNode.Name() != nil, "A class declaration that is not a default export must have a name.");
-            var iife = tx.transformClassLike(classNode);
-            var modifiersΔ1 = tx.exportStrippingModifierVisitor.VisitModifiers(classNode.Modifiers());
+            var iife = Ꮡtx.transformClassLike(classNode);
+            var evalᴛ1 = classNode.Modifiers();
+            var modifiersΔ1 = tx.exportStrippingModifierVisitor.VisitModifiers(evalᴛ1);
 
             var declName = f.GetLocalNameEx(classNode, new printer.AssignedNameOptions(AllowSourceMaps: true));
             var varDecl = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(declName, nil, nil, iife);
@@ -985,32 +1008,35 @@ internal static ж<ast.Node> visitClassDeclaration(this ref esDecoratorTransform
         return transformers.SingleOrMany(statements, f);
     }
 
-    var modifiers = tx.modifierVisitor.VisitModifiers(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers());
-    var heritageClauses = tx.Transformer.Visitor().VisitNodes(node.HeritageClauses);
+    var evalᴛ2 = Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
+    var modifiers = tx.modifierVisitor.VisitModifiers(evalᴛ2);
+    var heritageClauses = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses);
     tx.enterClass(nil);
     var members = tx.classElementVisitor.VisitNodes(node.Members);
     tx.exitClass();
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(Ꮡnode, modifiers, node.Name(), nil, heritageClauses, members);
+    return Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(Ꮡnode, modifiers, node.Name(), nil, heritageClauses, members);
 }
 
-internal static ж<ast.Node> visitClassExpression(this ref esDecoratorTransformer tx, ж<ast.ClassExpression> Ꮡnode) {
+internal static ж<ast.Node> visitClassExpression⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.ClassExpression> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isDecoratedClassLike(Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-        var iife = tx.transformClassLike(Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        tx.Transformer.EmitContext().SetOriginal(iife, Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+        var iife = Ꮡtx.transformClassLike(Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+        Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).EmitContext().SetOriginal(iife, Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return iife;
     }
 
-    var modifiers = tx.modifierVisitor.VisitModifiers(Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers());
-    var heritageClauses = tx.Transformer.Visitor().VisitNodes(node.HeritageClauses);
+    var evalᴛ1 = Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
+    var modifiers = tx.modifierVisitor.VisitModifiers(evalᴛ1);
+    var heritageClauses = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses);
     tx.enterClass(nil);
     var members = tx.classElementVisitor.VisitNodes(node.Members);
     tx.exitClass();
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(Ꮡnode, modifiers, node.Name(), nil, heritageClauses, members);
+    return Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(Ꮡnode, modifiers, node.Name(), nil, heritageClauses, members);
 }
 
-internal static slice<ж<astꓸStatement>> prepareConstructor(this ref esDecoratorTransformer tx, ж<classInfo> Ꮡci) {
+internal static slice<ж<astꓸStatement>> prepareConstructor⁔(/*this*/ ref esDecoratorTransformer tx, ж<classInfo> Ꮡci) {
     ref var ci = ref Ꮡci.DerefOrNull();
 
     if (len(ci.pendingInstanceInitializers) == 0) {
@@ -1024,7 +1050,7 @@ internal static slice<ж<astꓸStatement>> prepareConstructor(this ref esDecorat
     return statements;
 }
 
-internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this ref esDecoratorTransformer tx, slice<ж<astꓸStatement>> statementsOut, slice<ж<astꓸStatement>> statementsIn, nint statementOffset, slice<nint> superPath, nint superPathDepth, slice<ж<astꓸStatement>> initializerStatements) {
+internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker⁔(/*this*/ ref esDecoratorTransformer tx, slice<ж<astꓸStatement>> statementsOut, slice<ж<astꓸStatement>> statementsIn, nint statementOffset, slice<nint> superPath, nint superPathDepth, slice<ж<astꓸStatement>> initializerStatements) {
     nint superStatementIndex = superPath[superPathDepth];
     if (superStatementIndex > statementOffset) {
         foreach (var (_, s) in range(statementsIn.slice(statementOffset, superStatementIndex))) {
@@ -1064,11 +1090,12 @@ internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this r
     return statementsOut;
 }
 
-internal static ж<ast.Node> visitConstructorDeclaration(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitConstructorDeclaration⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     tx.enterClassElement(Ꮡnode);
-    var modifiers = tx.modifierVisitor.VisitModifiers(node.Modifiers());
+    var evalᴛ1 = node.Modifiers();
+    var modifiers = tx.modifierVisitor.VisitModifiers(evalᴛ1);
     var parameters = tx.Transformer.Visitor().VisitNodes(node.ParameterList());
 
     ж<ast.Node> body = default;
@@ -1102,15 +1129,13 @@ internal static ж<ast.Node> visitConstructorDeclaration(this ref esDecoratorTra
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(ctor, modifiers, nil, parameters, nil, nil, body);
 }
 
-internal static ж<ast.Node> finishClassElement(this ref esDecoratorTransformer tx, ж<ast.Node> updated, ж<ast.Node> original) {
+internal static ж<ast.Node> finishClassElement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> updated, ж<ast.Node> original) {
     if (updated != original) {
         tx.Transformer.EmitContext().AssignCommentRange(updated, original);
         tx.Transformer.EmitContext().SetSourceMapRange(updated, transformers.MoveRangePastDecorators(original));
     }
     return updated;
 }
-
-} partial class estransforms_package {
 
 partial struct partialResult {
     internal ж<ast.ModifierList> modifiers;
@@ -1122,11 +1147,9 @@ partial struct partialResult {
     internal ж<astꓸIdentifierNode> thisArg;
 }
 
-// type createDescriptorFunc is a methodless func type — rendered inline as its base delegate
+internal delegate ж<astꓸExpression> createDescriptorFunc(ж<ast.Node> member, ж<ast.ModifierList> modifiers);
 
-} partial class estransformsᴛesDecoratorTransformer {
-
-internal static partialResult partialTransformClassElement(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<classInfo> Ꮡci, Func<ж<ast.Node>, ж<ast.ModifierList>, ж<astꓸExpression>> createDescriptor) {
+internal static partialResult partialTransformClassElement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<classInfo> Ꮡci, createDescriptorFunc createDescriptor) {
     ref var member = ref Ꮡmember.DerefOrNull();
     ref var ci = ref Ꮡci.DerefOrNull();
 
@@ -1134,7 +1157,8 @@ internal static partialResult partialTransformClassElement(this ref esDecoratorT
     var ec = tx.Transformer.EmitContext();
 
     if (Ꮡci == nil) {
-        var modifiersΔ1 = tx.modifierVisitor.VisitModifiers(member.Modifiers());
+        var evalᴛ1 = member.Modifiers();
+        var modifiersΔ1 = tx.modifierVisitor.VisitModifiers(evalᴛ1);
         tx.enterName();
         var name = tx.visitPropertyName(member.Name());
         tx.exitName();
@@ -1145,7 +1169,8 @@ internal static partialResult partialTransformClassElement(this ref esDecoratorT
     tx.classThis = default;
     var memberDecorators = tx.transformAllDecoratorsOfDeclaration(member.Decorators());
     tx.classThis = savedClassThis;
-    var modifiers = tx.modifierVisitor.VisitModifiers(member.Modifiers());
+    var evalᴛ2 = member.Modifiers();
+    var modifiers = tx.modifierVisitor.VisitModifiers(evalᴛ2);
 
     partialResult result = default;
     result.modifiers = modifiers;
@@ -1299,7 +1324,7 @@ internal static partialResult partialTransformClassElement(this ref esDecoratorT
     return result;
 }
 
-internal static void appendDecorationStatement(this ref esDecoratorTransformer tx, ж<classInfo> Ꮡci, ж<ast.Node> member, ж<astꓸStatement> stmt) {
+internal static void appendDecorationStatement⁔(/*this*/ ref esDecoratorTransformer tx, ж<classInfo> Ꮡci, ж<ast.Node> member, ж<astꓸStatement> stmt) {
     ref var ci = ref Ꮡci.DerefOrNull();
 
     if (ast.IsMethodOrAccessor(member) || ast.IsAutoAccessorPropertyDeclaration(member)) {
@@ -1319,12 +1344,12 @@ internal static void appendDecorationStatement(this ref esDecoratorTransformer t
     }
 }
 
-internal static ж<ast.Node> visitMethodDeclaration(this ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     tx.enterClassElement(Ꮡnode);
-    var result = tx.partialTransformClassElement(Ꮡnode, tx.classInfoStack, new Func<ж<ast.Node>, ж<ast.ModifierList>, ж<astꓸExpression>>(Ꮡtx.createMethodDescriptorObject));
+    var result = tx.partialTransformClassElement(Ꮡnode, tx.classInfoStack, new createDescriptorFunc(Ꮡtx.createMethodDescriptorObject));
     if (result.descriptorName != nil) {
         tx.exitClassElement();
         return tx.finishClassElement(tx.createMethodDescriptorForwarder(result.modifiers, result.name, result.descriptorName), Ꮡnode);
@@ -1338,12 +1363,12 @@ internal static ж<ast.Node> visitMethodDeclaration(this ж<esDecoratorTransform
         Ꮡnode);
 }
 
-internal static ж<ast.Node> visitGetAccessorDeclaration(this ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     tx.enterClassElement(Ꮡnode);
-    var result = tx.partialTransformClassElement(Ꮡnode, tx.classInfoStack, new Func<ж<ast.Node>, ж<ast.ModifierList>, ж<astꓸExpression>>(Ꮡtx.createGetAccessorDescriptorObject));
+    var result = tx.partialTransformClassElement(Ꮡnode, tx.classInfoStack, new createDescriptorFunc(Ꮡtx.createGetAccessorDescriptorObject));
     if (result.descriptorName != nil) {
         tx.exitClassElement();
         return tx.finishClassElement(tx.createGetAccessorDescriptorForwarder(result.modifiers, result.name, result.descriptorName), Ꮡnode);
@@ -1357,12 +1382,12 @@ internal static ж<ast.Node> visitGetAccessorDeclaration(this ж<esDecoratorTran
         Ꮡnode);
 }
 
-internal static ж<ast.Node> visitSetAccessorDeclaration(this ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     tx.enterClassElement(Ꮡnode);
-    var result = tx.partialTransformClassElement(Ꮡnode, tx.classInfoStack, new Func<ж<ast.Node>, ж<ast.ModifierList>, ж<astꓸExpression>>(Ꮡtx.createSetAccessorDescriptorObject));
+    var result = tx.partialTransformClassElement(Ꮡnode, tx.classInfoStack, new createDescriptorFunc(Ꮡtx.createSetAccessorDescriptorObject));
     if (result.descriptorName != nil) {
         tx.exitClassElement();
         return tx.finishClassElement(tx.createSetAccessorDescriptorForwarder(result.modifiers, result.name, result.descriptorName), Ꮡnode);
@@ -1376,7 +1401,7 @@ internal static ж<ast.Node> visitSetAccessorDeclaration(this ж<esDecoratorTran
         Ꮡnode);
 }
 
-internal static ж<ast.Node> visitClassStaticBlockDeclaration(this ref esDecoratorTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitClassStaticBlockDeclaration⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node) {
     tx.enterClassElement(node);
     var f = tx.Transformer.Factory();
 
@@ -1425,7 +1450,7 @@ internal static ж<ast.Node> visitClassStaticBlockDeclaration(this ref esDecorat
     return result;
 }
 
-internal static ж<ast.Node> visitPropertyDeclaration(this ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyDeclaration⁔(/*this*/ ж<esDecoratorTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1440,7 +1465,7 @@ internal static ж<ast.Node> visitPropertyDeclaration(this ж<esDecoratorTransfo
     var f = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).Factory();
     var ec = Ꮡtx.of(esDecoratorTransformer.ᏑTransformer).EmitContext();
 
-    Func<ж<ast.Node>, ж<ast.ModifierList>, ж<astꓸExpression>> createDescriptor = default;
+    createDescriptorFunc createDescriptor = default;
     if (ast.HasAccessorModifier(Ꮡnode)) {
         createDescriptor = (ж<ast.Node> p1, ж<ast.ModifierList> p2) => Ꮡtx.createAccessorPropertyDescriptorObject(p1, p2);
     }
@@ -1484,16 +1509,19 @@ internal static ж<ast.Node> visitPropertyDeclaration(this ж<esDecoratorTransfo
                 } else {
                     thisArg = f.NewThisExpression();
                 }
+                var evalᴛ1 = f.NewRunInitializersHelper(thisArg, result.extraInitializersName, nil);
                 tx.classInfoStack.pendingStaticInitializers = append(
                     tx.classInfoStack.pendingStaticInitializers,
-                    f.NewRunInitializersHelper(thisArg, result.extraInitializersName, nil));
+                    evalᴛ1);
             }
         } else {
             initializer = tx.injectPendingInitializers(tx.classInfoStack, false, initializer);
             if (result.extraInitializersName != nil) {
+                var evalᴛ2 = f.NewThisExpression();
+                var evalᴛ3 = f.NewRunInitializersHelper(evalᴛ2, result.extraInitializersName, nil);
                 tx.classInfoStack.pendingInstanceInitializers = append(
                     tx.classInfoStack.pendingInstanceInitializers,
-                    f.NewRunInitializersHelper(f.NewThisExpression(), result.extraInitializersName, nil));
+                    evalᴛ3);
             }
         }
     }
@@ -1551,14 +1579,14 @@ internal static ж<ast.Node> visitPropertyDeclaration(this ж<esDecoratorTransfo
         Ꮡnode);
 }
 
-internal static ж<ast.Node> visitThisExpression(this ref esDecoratorTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitThisExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node) {
     if (tx.classThis != nil) {
         return tx.classThis;
     }
     return node;
 }
 
-internal static ж<ast.Node> visitCallExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitCallExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var call = node.AsCallExpression();
@@ -1573,7 +1601,7 @@ internal static ж<ast.Node> visitCallExpression(this ref esDecoratorTransformer
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitTaggedTemplateExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitTaggedTemplateExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var tte = node.AsTaggedTemplateExpression();
@@ -1588,7 +1616,7 @@ internal static ж<ast.Node> visitTaggedTemplateExpression(this ref esDecoratorT
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitPropertyAccessExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyAccessExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var pa = node.AsPropertyAccessExpression();
@@ -1602,7 +1630,7 @@ internal static ж<ast.Node> visitPropertyAccessExpression(this ref esDecoratorT
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitElementAccessExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitElementAccessExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var ea = node.AsElementAccessExpression();
@@ -1616,7 +1644,7 @@ internal static ж<ast.Node> visitElementAccessExpression(this ref esDecoratorTr
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitParameterDeclaration(this ref esDecoratorTransformer tx, ж<ast.ParameterDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitParameterDeclaration⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.ParameterDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var paramNode = Ꮡnode.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
@@ -1625,14 +1653,20 @@ internal static ж<ast.Node> visitParameterDeclaration(this ref esDecoratorTrans
         Ꮡnode = paramNode.AsParameterDeclaration(); node = ref Ꮡnode.DerefOrNull();
     }
 
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = node.Name();
+    var evalᴛ4 = evalᴛ2.VisitNode(evalᴛ3);
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = evalᴛ5.VisitNode(node.Initializer);
+    var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
         Ꮡnode,
         nil,
         node.DotDotDotToken,
-        tx.Transformer.Visitor().VisitNode(node.Name()),
+        evalᴛ4,
         nil,
         nil,
-        tx.Transformer.Visitor().VisitNode(node.Initializer));
+        evalᴛ6);
     if (updated != paramNode) {
         tx.Transformer.EmitContext().SetCommentRange(updated, paramNode.Loc);
         var newLoc = transformers.MoveRangePastModifiers(paramNode);
@@ -1643,7 +1677,7 @@ internal static ж<ast.Node> visitParameterDeclaration(this ref esDecoratorTrans
     return updated;
 }
 
-internal static ж<ast.Node> visitNamedEvaluationSite(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, ж<ast.Node> classExpr) {
+internal static ж<ast.Node> visitNamedEvaluationSite⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, ж<ast.Node> classExpr) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode, isAnonymousClassNeedingAssignedName)) {
@@ -1651,8 +1685,6 @@ internal static ж<ast.Node> visitNamedEvaluationSite(this ref esDecoratorTransf
     }
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
-
-} partial class estransforms_package {
 
 internal static bool isAnonymousClassNeedingAssignedName(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1668,26 +1700,30 @@ internal static bool canIgnoreEmptyStringLiteralInAssignedName(ж<ast.Node> node
     return ast.IsClassExpression(innerExpression) && innerExpression.Name() == nil && !ast.ClassOrConstructorParameterIsDecorated(false, innerExpression);
 }
 
-} partial class estransformsᴛesDecoratorTransformer {
-
-internal static ж<ast.Node> visitForStatement(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitForStatement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
     var forStmt = node.AsForStatement();
+    var evalᴛ1 = tx.discardedVisitor.VisitNode((~forStmt).Initializer);
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.VisitNode(forStmt.Condition);
+    var evalᴛ4 = tx.discardedVisitor.VisitNode(forStmt.Incrementor);
+    var evalᴛ5 = tx.Transformer.EmitContext();
+    var evalᴛ6 = tx.Transformer.Visitor();
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForStatement(
         forStmt,
-        tx.discardedVisitor.VisitNode((~forStmt).Initializer),
-        tx.Transformer.Visitor().VisitNode(forStmt.Condition),
-        tx.discardedVisitor.VisitNode(forStmt.Incrementor),
-        tx.Transformer.EmitContext().VisitIterationBody((~forStmt).Statement, tx.Transformer.Visitor()));
+        evalᴛ1,
+        evalᴛ3,
+        evalᴛ4,
+        evalᴛ5.VisitIterationBody((~forStmt).Statement, evalᴛ6));
 }
 
-internal static ж<ast.Node> visitExpressionStatement(this ref esDecoratorTransformer tx, ж<ast.Node> node) {
+internal static partial ж<ast.Node> visitExpressionStatement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node) {
     return tx.discardedVisitor.VisitEachChild(node);
 }
 
-internal static ж<ast.Node> visitBinaryExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
+internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -1768,7 +1804,7 @@ internal static ж<ast.Node> visitBinaryExpression(this ref esDecoratorTransform
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitPreOrPostfixUnaryExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
+internal static ж<ast.Node> visitPreOrPostfixUnaryExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -1830,7 +1866,7 @@ internal static ж<ast.Node> visitPreOrPostfixUnaryExpression(this ref esDecorat
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static (ж<astꓸExpression>, ж<ast.Node>) visitReferencedPropertyName(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static (ж<astꓸExpression>, ж<ast.Node>) visitReferencedPropertyName⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsPropertyNameLiteral(Ꮡnode) || ast.IsPrivateIdentifier(Ꮡnode)) {
@@ -1851,14 +1887,14 @@ internal static (ж<astꓸExpression>, ж<ast.Node>) visitReferencedPropertyName
     return (referencedName, updatedName);
 }
 
-internal static ж<ast.Node> visitPropertyName(this ref esDecoratorTransformer tx, ж<ast.Node> node) {
+internal static partial ж<ast.Node> visitPropertyName⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node) {
     if (ast.IsComputedPropertyName(node)) {
         return tx.visitComputedPropertyName(node);
     }
     return tx.Transformer.Visitor().VisitNode(node);
 }
 
-internal static ж<ast.Node> visitComputedPropertyName(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitComputedPropertyName⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var cpn = node.AsComputedPropertyName();
@@ -1869,7 +1905,7 @@ internal static ж<ast.Node> visitComputedPropertyName(this ref esDecoratorTrans
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateComputedPropertyName(cpn, expression);
 }
 
-internal static ж<ast.Node> visitDestructuringAssignmentTarget(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitDestructuringAssignmentTarget⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsObjectLiteralExpression(Ꮡnode) || ast.IsArrayLiteralExpression(Ꮡnode)) {
@@ -1903,7 +1939,7 @@ internal static ж<ast.Node> visitDestructuringAssignmentTarget(this ref esDecor
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitAssignmentElement(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentElement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsAssignmentExpression(Ꮡnode, true)) {
@@ -1920,7 +1956,7 @@ internal static ж<ast.Node> visitAssignmentElement(this ref esDecoratorTransfor
     return tx.visitDestructuringAssignmentTarget(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitAssignmentRestElement(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentRestElement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var se = node.AsSpreadElement();
@@ -1932,7 +1968,7 @@ internal static ж<ast.Node> visitAssignmentRestElement(this ref esDecoratorTran
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitArrayAssignmentElement(this ref esDecoratorTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitArrayAssignmentElement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node) {
     debug.Assert(ast.IsArrayBindingOrAssignmentElement(node));
     if (ast.IsSpreadElement(node)) {
         return tx.visitAssignmentRestElement(node);
@@ -1943,7 +1979,7 @@ internal static ж<ast.Node> visitArrayAssignmentElement(this ref esDecoratorTra
     return tx.Transformer.Visitor().VisitEachChild(node);
 }
 
-internal static ж<ast.Node> visitAssignmentPropertyNode(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentPropertyNode⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -1960,7 +1996,7 @@ internal static ж<ast.Node> visitAssignmentPropertyNode(this ref esDecoratorTra
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitShorthandAssignmentProperty(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitShorthandAssignmentProperty⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isNamedEvaluationAnd(tx.Transformer.EmitContext(), Ꮡnode, isAnonymousClassNeedingAssignedName)) {
@@ -1969,7 +2005,7 @@ internal static ж<ast.Node> visitShorthandAssignmentProperty(this ref esDecorat
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitAssignmentRestProperty(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentRestProperty⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var sa = node.AsSpreadAssignment();
@@ -1981,7 +2017,7 @@ internal static ж<ast.Node> visitAssignmentRestProperty(this ref esDecoratorTra
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitObjectAssignmentElement(this ref esDecoratorTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitObjectAssignmentElement⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> node) {
     debug.Assert(ast.IsObjectBindingOrAssignmentElement(node));
     if (ast.IsSpreadAssignment(node)) {
         return tx.visitAssignmentRestProperty(node);
@@ -1995,7 +2031,7 @@ internal static ж<ast.Node> visitObjectAssignmentElement(this ref esDecoratorTr
     return tx.Transformer.Visitor().VisitEachChild(node);
 }
 
-internal static ж<ast.Node> visitAssignmentPattern(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentPattern⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2009,13 +2045,13 @@ internal static ж<ast.Node> visitAssignmentPattern(this ref esDecoratorTransfor
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateObjectLiteralExpression(ole, properties, ole.MultiLine);
 }
 
-internal static ж<ast.Node> visitExportAssignment(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitExportAssignment⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.visitNamedEvaluationSite(Ꮡnode, node.Expression());
 }
 
-internal static ж<ast.Node> visitParenthesizedExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
+internal static ж<ast.Node> visitParenthesizedExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2029,7 +2065,7 @@ internal static ж<ast.Node> visitParenthesizedExpression(this ref esDecoratorTr
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParenthesizedExpression(pe, expression);
 }
 
-internal static ж<ast.Node> visitPartiallyEmittedExpression(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
+internal static ж<ast.Node> visitPartiallyEmittedExpression⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡnode, bool discarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var pe = node.AsPartiallyEmittedExpression();
@@ -2042,7 +2078,7 @@ internal static ж<ast.Node> visitPartiallyEmittedExpression(this ref esDecorato
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePartiallyEmittedExpression(pe, expression);
 }
 
-internal static ж<astꓸExpression> prependExpressions(this ref esDecoratorTransformer tx, slice<ж<astꓸExpression>> pending, ж<astꓸExpression> Ꮡexpression) {
+internal static ж<astꓸExpression> prependExpressions⁔(/*this*/ ref esDecoratorTransformer tx, slice<ж<astꓸExpression>> pending, ж<astꓸExpression> Ꮡexpression) {
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2065,7 +2101,7 @@ internal static ж<astꓸExpression> prependExpressions(this ref esDecoratorTran
     return f.InlineExpressions(exprs);
 }
 
-internal static ж<astꓸExpression> injectPendingExpressions(this ref esDecoratorTransformer tx, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> injectPendingExpressions⁔(/*this*/ ref esDecoratorTransformer tx, ж<astꓸExpression> expression) {
     var result = tx.prependExpressions(tx.pendingExpressions, expression);
     debug.Assert(result != nil);
     if (result != expression) {
@@ -2074,7 +2110,7 @@ internal static ж<astꓸExpression> injectPendingExpressions(this ref esDecorat
     return result;
 }
 
-internal static ж<astꓸExpression> injectPendingInitializers(this ref esDecoratorTransformer tx, ж<classInfo> ci, bool isStatic, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> injectPendingInitializers⁔(/*this*/ ref esDecoratorTransformer tx, ж<classInfo> ci, bool isStatic, ж<astꓸExpression> expression) {
     ж<slice<ж<astꓸExpression>>> pending = default;
     if (isStatic) {
         pending = ci.ᏑpendingStaticInitializers;
@@ -2088,7 +2124,7 @@ internal static ж<astꓸExpression> injectPendingInitializers(this ref esDecora
     return result;
 }
 
-internal static slice<ж<astꓸExpression>> transformAllDecoratorsOfDeclaration(this ref esDecoratorTransformer tx, slice<ж<ast.Node>> decorators) {
+internal static slice<ж<astꓸExpression>> transformAllDecoratorsOfDeclaration⁔(/*this*/ ref esDecoratorTransformer tx, slice<ж<ast.Node>> decorators) {
     if (len(decorators) == 0) {
         return default;
     }
@@ -2099,7 +2135,7 @@ internal static slice<ж<astꓸExpression>> transformAllDecoratorsOfDeclaration(
     return result;
 }
 
-internal static ж<astꓸExpression> transformDecorator(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡdecorator) {
+internal static ж<astꓸExpression> transformDecorator⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡdecorator) {
     ref var decorator = ref Ꮡdecorator.DerefOrNull();
 
     var expression = tx.Transformer.Visitor().VisitNode((~decorator.AsDecorator()).Expression);
@@ -2114,7 +2150,7 @@ internal static ж<astꓸExpression> transformDecorator(this ref esDecoratorTran
     return expression;
 }
 
-internal static (ж<astꓸExpression>, ж<astꓸExpression>) createCallBinding(this ref esDecoratorTransformer tx, ж<astꓸExpression> expression) {
+internal static (ж<astꓸExpression>, ж<astꓸExpression>) createCallBinding⁔(/*this*/ ref esDecoratorTransformer tx, ж<astꓸExpression> expression) {
     var f = tx.Transformer.Factory();
     var callee = ast.SkipOuterExpressions(expression, ast.OEKAll);
     if (ast.IsSuperProperty(callee)) {
@@ -2155,7 +2191,7 @@ internal static (ж<astꓸExpression>, ж<astꓸExpression>) createCallBinding(t
     return (expression, f.NewVoidZeroExpression());
 }
 
-internal static bool shouldBeCapturedInTempVariable(this ref esDecoratorTransformer tx, ж<astꓸExpression> node) {
+internal static bool shouldBeCapturedInTempVariable⁔(/*this*/ ref esDecoratorTransformer tx, ж<astꓸExpression> node) {
     var target = ast.SkipParentheses(node);
     switch (target.Kind) {
     case var ᴛ when ᴛ == ast.KindIdentifier: {
@@ -2170,7 +2206,7 @@ internal static bool shouldBeCapturedInTempVariable(this ref esDecoratorTransfor
 
 }
 
-internal static ж<ast.Node> createDescriptorMethod(this ref esDecoratorTransformer tx, ж<ast.Node> original, ж<ast.Node> name, ж<ast.ModifierList> modifiers, ж<astꓸTokenNode> asteriskToken, @string kind, ж<ast.NodeList> parameters, ж<ast.Node> Ꮡbody) {
+internal static ж<ast.Node> createDescriptorMethod⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> original, ж<ast.Node> name, ж<ast.ModifierList> modifiers, ж<astꓸTokenNode> asteriskToken, @string kind, ж<ast.NodeList> parameters, ж<ast.Node> Ꮡbody) {
     ref var body = ref Ꮡbody.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2207,7 +2243,7 @@ internal static ж<ast.Node> createDescriptorMethod(this ref esDecoratorTransfor
     return method;
 }
 
-internal static ж<astꓸExpression> createMethodDescriptorObject(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> modifiers) {
+internal static ж<astꓸExpression> createMethodDescriptorObject⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> modifiers) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2221,7 +2257,7 @@ internal static ж<astꓸExpression> createMethodDescriptorObject(this ref esDec
         false);
 }
 
-internal static ж<astꓸExpression> createGetAccessorDescriptorObject(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> modifiers) {
+internal static ж<astꓸExpression> createGetAccessorDescriptorObject⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> modifiers) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2233,7 +2269,7 @@ internal static ж<astꓸExpression> createGetAccessorDescriptorObject(this ref 
         false);
 }
 
-internal static ж<astꓸExpression> createSetAccessorDescriptorObject(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> modifiers) {
+internal static ж<astꓸExpression> createSetAccessorDescriptorObject⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> modifiers) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2246,7 +2282,7 @@ internal static ж<astꓸExpression> createSetAccessorDescriptorObject(this ref 
         false);
 }
 
-internal static ж<astꓸExpression> createAccessorPropertyDescriptorObject(this ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> _) {
+internal static ж<astꓸExpression> createAccessorPropertyDescriptorObject⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.Node> Ꮡmember, ж<ast.ModifierList> _) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -2275,7 +2311,7 @@ internal static ж<astꓸExpression> createAccessorPropertyDescriptorObject(this
         false);
 }
 
-internal static ж<ast.Node> createMethodDescriptorForwarder(this ref esDecoratorTransformer tx, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<astꓸIdentifierNode> descriptorName) {
+internal static ж<ast.Node> createMethodDescriptorForwarder⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<astꓸIdentifierNode> descriptorName) {
     var f = tx.Transformer.Factory();
     var staticOnly = tx.staticOnlyModifierVisitor.VisitModifiers(modifiers);
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewGetAccessorDeclaration(
@@ -2291,7 +2327,7 @@ internal static ж<ast.Node> createMethodDescriptorForwarder(this ref esDecorato
         ])), false));
 }
 
-internal static ж<ast.Node> createGetAccessorDescriptorForwarder(this ref esDecoratorTransformer tx, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<astꓸIdentifierNode> descriptorName) {
+internal static ж<ast.Node> createGetAccessorDescriptorForwarder⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<astꓸIdentifierNode> descriptorName) {
     var f = tx.Transformer.Factory();
     var staticOnly = tx.staticOnlyModifierVisitor.VisitModifiers(modifiers);
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewGetAccessorDeclaration(
@@ -2310,7 +2346,7 @@ internal static ж<ast.Node> createGetAccessorDescriptorForwarder(this ref esDec
         ])), false));
 }
 
-internal static ж<ast.Node> createSetAccessorDescriptorForwarder(this ref esDecoratorTransformer tx, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<astꓸIdentifierNode> descriptorName) {
+internal static ж<ast.Node> createSetAccessorDescriptorForwarder⁔(/*this*/ ref esDecoratorTransformer tx, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<astꓸIdentifierNode> descriptorName) {
     var f = tx.Transformer.Factory();
     var staticOnly = tx.staticOnlyModifierVisitor.VisitModifiers(modifiers);
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewSetAccessorDeclaration(
@@ -2331,7 +2367,7 @@ internal static ж<ast.Node> createSetAccessorDescriptorForwarder(this ref esDec
         ])), false));
 }
 
-internal static ж<astꓸStatement> createMetadata(this ref esDecoratorTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸIdentifierNode> classSuper) {
+internal static ж<astꓸStatement> createMetadata⁔(/*this*/ ref esDecoratorTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸIdentifierNode> classSuper) {
     var f = tx.Transformer.Factory();
 
     ж<astꓸExpression> superMetadata = default;
@@ -2363,7 +2399,7 @@ internal static ж<astꓸStatement> createMetadata(this ref esDecoratorTransform
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, varDeclList);
 }
 
-internal static ж<astꓸStatement> createSymbolMetadata(this ref esDecoratorTransformer tx, ж<astꓸExpression> target, ж<astꓸIdentifierNode> value) {
+internal static ж<astꓸStatement> createSymbolMetadata⁔(/*this*/ ref esDecoratorTransformer tx, ж<astꓸExpression> target, ж<astꓸIdentifierNode> value) {
     var f = tx.Transformer.Factory();
 
     var symbolMetadata = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Symbol"), nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("metadata"), ast.NodeFlagsNone);
@@ -2387,14 +2423,12 @@ internal static ж<astꓸStatement> createSymbolMetadata(this ref esDecoratorTra
     return ifStatement;
 }
 
-internal static ж<astꓸExpression> createSymbolMetadataReference(this ref esDecoratorTransformer tx, ж<astꓸIdentifierNode> classSuper) {
+internal static ж<astꓸExpression> createSymbolMetadataReference⁔(/*this*/ ref esDecoratorTransformer tx, ж<astꓸIdentifierNode> classSuper) {
     var f = tx.Transformer.Factory();
     var symbolMetadata = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Symbol"), nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("metadata"), ast.NodeFlagsNone);
     var elementAccess = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(classSuper, nil, symbolMetadata, ast.NodeFlagsNone);
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(nil, elementAccess, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionQuestionToken), f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindNullKeyword));
 }
-
-} partial class estransforms_package {
 
 internal static ж<ast.Node> injectClassThisAssignmentIfMissing(ж<printer.EmitContext> Ꮡec, ж<printer.NodeFactory> Ꮡf, ж<ast.Node> Ꮡnode, ж<astꓸIdentifierNode> classThis) {
     ref var ec = ref Ꮡec.DerefOrNull();

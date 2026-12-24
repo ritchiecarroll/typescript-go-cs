@@ -91,7 +91,7 @@ internal static ModuleSpecifierEnding getModuleSpecifierEndingPreference(ImportM
     return inferPreference(resolutionMode, sourceFile, moduleResolutionIsNodeNext);
 }
 
-internal static ModuleSpecifierEnding getPreferredEnding(UserPreferences prefs, ModuleSpecifierGenerationHost host, ж<core.CompilerOptions> compilerOptions, SourceFileForSpecifierGeneration importingSourceFile, @string oldImportSpecifier, coreꓸResolutionMode resolutionMode) {
+internal static partial ModuleSpecifierEnding getPreferredEnding(UserPreferences prefs, ModuleSpecifierGenerationHost host, ж<core.CompilerOptions> compilerOptions, SourceFileForSpecifierGeneration importingSourceFile, @string oldImportSpecifier, coreꓸResolutionMode resolutionMode) {
     if (len(oldImportSpecifier) > 0) {
         if (tspath.HasJSFileExtension(oldImportSpecifier)) {
             return ModuleSpecifierEndingJsExtension;
@@ -101,7 +101,7 @@ internal static ModuleSpecifierEnding getPreferredEnding(UserPreferences prefs, 
         }
     }
     if (resolutionMode == core.ResolutionModeNone) {
-        resolutionMode = host.GetDefaultResolutionModeForFile(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile));
+        resolutionMode = host.GetDefaultResolutionModeForFile(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile));
     }
     return getModuleSpecifierEndingPreference(
         prefs.ImportModuleSpecifierEnding,
@@ -126,7 +126,7 @@ public static slice<ModuleSpecifierEnding> GetAllowedEndingsInPreferredOrder(Use
         importingSourceFile,
         oldImportSpecifier,
         core.ResolutionModeNone);
-    var resolutionMode = host.GetDefaultResolutionModeForFile(new SourceFileForSpecifierGenerationᴠHasFileName(importingSourceFile));
+    var resolutionMode = host.GetDefaultResolutionModeForFile(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile));
     if (resolutionMode != syntaxImpliedNodeFormat) {
         preferredEnding = getPreferredEnding(
             prefs,
@@ -207,7 +207,7 @@ internal static ModuleSpecifierPreferences getModuleSpecifierPreferences(UserPre
     }
 
     var prefsʗ1 = prefs;
-    var getAllowedEndingsInPreferredOrder = (coreꓸResolutionMode syntaxImpliedNodeFormat) => GetAllowedEndingsInPreferredOrder(
+    var getAllowedEndingsInPreferredOrder = [GoFunc("getModuleSpecifierPreferences.func1")] (coreꓸResolutionMode syntaxImpliedNodeFormat) => GetAllowedEndingsInPreferredOrder(
             prefsʗ1,
             host,
             compilerOptions,

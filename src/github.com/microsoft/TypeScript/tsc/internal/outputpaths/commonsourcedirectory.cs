@@ -50,7 +50,7 @@ public static @string GetComputedCommonSourceDirectory(slice<@string> emittedFil
     return commonSourceDirectory;
 }
 
-public static @string GetCommonSourceDirectory(ж<core.CompilerOptions> Ꮡoptions, Func<slice<@string>> files, @string currentDirectory, bool useCaseSensitiveFileNames, Func<slice<@string>, @string, bool> checkSourceFilesBelongToPath) {
+public static partial @string GetCommonSourceDirectory(ж<core.CompilerOptions> Ꮡoptions, Func<slice<@string>> files, @string currentDirectory, bool useCaseSensitiveFileNames, Func<slice<@string>, @string, bool> checkSourceFilesBelongToPath) {
     ref var options = ref Ꮡoptions.DerefOrNull();
 
     @string commonSourceDirectory = default;

@@ -27,7 +27,7 @@ public static (ж<T>, error) UnmarshalParams<T>(jsontext.Value @params) {
     if (len(@params) == 0) {
         return (default, default);
     }
-    ref var v = ref heap<T>(out var Ꮡv);
+    ref var v = ref heap(builtin.GoZero<T>(), out var Ꮡv);
     var err = json.Unmarshal(@params, Ꮡv); if (err != nil) {
         return (default, err);
     }

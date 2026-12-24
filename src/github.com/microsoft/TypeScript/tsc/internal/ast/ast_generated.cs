@@ -331,10 +331,9 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using atomic = go.sync.atomic_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using System.Runtime.CompilerServices;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.sync;
-using ast = ast_package;
-using static ast_package;
 
 partial class ast_package {
 
@@ -571,22 +570,16 @@ partial struct Token {
     /*embed*/ public NodeBase NodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewToken(this ref NodeFactory f, TokenSyntaxKind kind) {
+internal static ж<Node> NewToken⁔(/*this*/ ref NodeFactory f, TokenSyntaxKind kind) {
     var data = f.tokenArena.New();
     return f.newNode(kind, new TokenжnodeData(data));
 }
 
-} partial class astᴛToken {
-
-public static ж<Node> Clone(this ж<Token> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<Token> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewToken(node.Kind), Ꮡnode.of(Token.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewToken(node.Kind), Ꮡnode.of(Token.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsToken(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -605,24 +598,18 @@ partial struct Identifier {
     public @string Text;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewIdentifier(this ref NodeFactory f, @string text) {
+internal static ж<Node> NewIdentifier⁔(/*this*/ ref NodeFactory f, @string text) {
     var data = f.identifierArena.New();
     data.Value.Text = text;
     f.textCount++;
     return f.newNode(KindIdentifier, new IdentifierжnodeData(data));
 }
 
-} partial class astᴛIdentifier {
-
-public static ж<Node> Clone(this ж<Identifier> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<Identifier> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewIdentifier(node.Text), Ꮡnode.of(Identifier.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewIdentifier(node.Text), Ꮡnode.of(Identifier.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsIdentifier(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -635,24 +622,18 @@ partial struct PrivateIdentifier {
     public @string Text;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPrivateIdentifier(this ref NodeFactory f, @string text) {
+internal static ж<Node> NewPrivateIdentifier⁔(/*this*/ ref NodeFactory f, @string text) {
     var data = Ꮡ(new PrivateIdentifier());
     data.Value.Text = text;
     f.textCount++;
     return f.newNode(KindPrivateIdentifier, new PrivateIdentifierжnodeData(data));
 }
 
-} partial class astᴛPrivateIdentifier {
-
-public static ж<Node> Clone(this ж<PrivateIdentifier> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PrivateIdentifier> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPrivateIdentifier(node.Text), Ꮡnode.of(PrivateIdentifier.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPrivateIdentifier(node.Text), Ꮡnode.of(PrivateIdentifier.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsPrivateIdentifier(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -668,48 +649,44 @@ partial struct QualifiedName {
     public ж<MemberName> Right;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewQualifiedName(this ref NodeFactory f, ж<EntityName> left, ж<MemberName> right) {
+internal static ж<Node> NewQualifiedName⁔(/*this*/ ref NodeFactory f, ж<EntityName> left, ж<MemberName> right) {
     var data = Ꮡ(new QualifiedName());
     data.Left = left;
     data.Right = right;
     return f.newNode(KindQualifiedName, new QualifiedNameжnodeData(data));
 }
 
-public static ж<Node> UpdateQualifiedName(this ref NodeFactory f, ж<QualifiedName> Ꮡnode, ж<EntityName> left, ж<MemberName> right) {
+internal static ж<Node> UpdateQualifiedName⁔(/*this*/ ref NodeFactory f, ж<QualifiedName> Ꮡnode, ж<EntityName> left, ж<MemberName> right) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (left != node.Left || right != node.Right) {
-        return updateNode(f.NewQualifiedName(left, right), Ꮡnode.of(QualifiedName.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewQualifiedName(left, right), Ꮡnode.of(QualifiedName.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(QualifiedName.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(QualifiedName.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛQualifiedName {
-
-public static bool ForEachChild(this ref QualifiedName node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref QualifiedName node, Visitor v) {
     return visit(v, node.Left) || visit(v, node.Right);
 }
 
-public static ж<Node> VisitEachChild(this ж<QualifiedName> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<QualifiedName> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateQualifiedName(Ꮡnode, Ꮡv.visitNode(node.Left), Ꮡv.visitNode(node.Right));
+    var evalᴛ1 = Ꮡv.visitNode(node.Left);
+    var evalᴛ2 = Ꮡv.visitNode(node.Right);
+    return v.Factory.UpdateQualifiedName(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<QualifiedName> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<QualifiedName> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewQualifiedName(node.Left, node.Right), Ꮡnode.of(QualifiedName.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewQualifiedName(node.Left, node.Right), Ꮡnode.of(QualifiedName.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref QualifiedName node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref QualifiedName node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Left) | propagateSubtreeFacts(node.Right));
 }
-
-} partial class ast_package {
 
 public static bool IsQualifiedName(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -723,47 +700,42 @@ partial struct ComputedPropertyName {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewComputedPropertyName(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewComputedPropertyName⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new ComputedPropertyName());
     data.Value.Expression = expression;
     return f.newNode(KindComputedPropertyName, new ComputedPropertyNameжnodeData(data));
 }
 
-public static ж<Node> UpdateComputedPropertyName(this ref NodeFactory f, ж<ComputedPropertyName> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateComputedPropertyName⁔(/*this*/ ref NodeFactory f, ж<ComputedPropertyName> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewComputedPropertyName(expression), Ꮡnode.of(ComputedPropertyName.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewComputedPropertyName(expression), Ꮡnode.of(ComputedPropertyName.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ComputedPropertyName.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ComputedPropertyName.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛComputedPropertyName {
-
-public static bool ForEachChild(this ref ComputedPropertyName node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ComputedPropertyName node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ComputedPropertyName> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ComputedPropertyName> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateComputedPropertyName(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateComputedPropertyName(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ComputedPropertyName> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ComputedPropertyName> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewComputedPropertyName(node.Expression), Ꮡnode.of(ComputedPropertyName.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewComputedPropertyName(node.Expression), Ꮡnode.of(ComputedPropertyName.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ComputedPropertyName node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ComputedPropertyName node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsComputedPropertyName(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -777,43 +749,38 @@ partial struct Decorator {
     public ж<LeftHandSideExpression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewDecorator(this ref NodeFactory f, ж<LeftHandSideExpression> expression) {
+internal static ж<Node> NewDecorator⁔(/*this*/ ref NodeFactory f, ж<LeftHandSideExpression> expression) {
     var data = Ꮡ(new Decorator());
     data.Value.Expression = expression;
     return f.newNode(KindDecorator, new DecoratorжnodeData(data));
 }
 
-public static ж<Node> UpdateDecorator(this ref NodeFactory f, ж<Decorator> Ꮡnode, ж<LeftHandSideExpression> expression) {
+internal static ж<Node> UpdateDecorator⁔(/*this*/ ref NodeFactory f, ж<Decorator> Ꮡnode, ж<LeftHandSideExpression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewDecorator(expression), Ꮡnode.of(Decorator.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewDecorator(expression), Ꮡnode.of(Decorator.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(Decorator.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(Decorator.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛDecorator {
-
-public static bool ForEachChild(this ref Decorator node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref Decorator node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<Decorator> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<Decorator> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateDecorator(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateDecorator(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<Decorator> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<Decorator> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewDecorator(node.Expression), Ꮡnode.of(Decorator.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewDecorator(node.Expression), Ꮡnode.of(Decorator.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsDecorator(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -825,20 +792,14 @@ partial struct EmptyStatement {
     /*embed*/ public StatementBase StatementBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewEmptyStatement(this ref NodeFactory f) {
+internal static ж<Node> NewEmptyStatement⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new EmptyStatement());
     return f.newNode(KindEmptyStatement, new EmptyStatementжnodeData(data));
 }
 
-} partial class astᴛEmptyStatement {
-
-public static ж<Node> Clone(this ж<EmptyStatement> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewEmptyStatement(), Ꮡnode.of(EmptyStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<EmptyStatement> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewEmptyStatement(), Ꮡnode.of(EmptyStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsEmptyStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -854,9 +815,7 @@ partial struct IfStatement {
     public ж<Statement> ElseStatement;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewIfStatement(this ref NodeFactory f, ж<Expression> expression, ж<Statement> thenStatement, ж<Statement> elseStatement) {
+internal static ж<Node> NewIfStatement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<Statement> thenStatement, ж<Statement> elseStatement) {
     var data = f.ifStatementArena.New();
     data.Value.Expression = expression;
     data.ThenStatement = thenStatement;
@@ -864,39 +823,38 @@ public static ж<Node> NewIfStatement(this ref NodeFactory f, ж<Expression> exp
     return f.newNode(KindIfStatement, new IfStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateIfStatement(this ref NodeFactory f, ж<IfStatement> Ꮡnode, ж<Expression> expression, ж<Statement> thenStatement, ж<Statement> elseStatement) {
+internal static ж<Node> UpdateIfStatement⁔(/*this*/ ref NodeFactory f, ж<IfStatement> Ꮡnode, ж<Expression> expression, ж<Statement> thenStatement, ж<Statement> elseStatement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || thenStatement != node.ThenStatement || elseStatement != node.ElseStatement) {
-        return updateNode(f.NewIfStatement(expression, thenStatement, elseStatement), Ꮡnode.of(IfStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewIfStatement(expression, thenStatement, elseStatement), Ꮡnode.of(IfStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(IfStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(IfStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛIfStatement {
-
-public static bool ForEachChild(this ref IfStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref IfStatement node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.ThenStatement) || visit(v, node.ElseStatement);
 }
 
-public static ж<Node> VisitEachChild(this ж<IfStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<IfStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateIfStatement(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitEmbeddedStatement(node.ThenStatement), Ꮡv.visitEmbeddedStatement(node.ElseStatement));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitEmbeddedStatement(node.ThenStatement);
+    var evalᴛ3 = Ꮡv.visitEmbeddedStatement(node.ElseStatement);
+    return v.Factory.UpdateIfStatement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<IfStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<IfStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewIfStatement(node.Expression, node.ThenStatement, node.ElseStatement), Ꮡnode.of(IfStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewIfStatement(node.Expression, node.ThenStatement, node.ElseStatement), Ꮡnode.of(IfStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref IfStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref IfStatement node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.ThenStatement)) | propagateSubtreeFacts(node.ElseStatement));
 }
-
-} partial class ast_package {
 
 public static bool IsIfStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -910,48 +868,44 @@ partial struct DoStatement {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewDoStatement(this ref NodeFactory f, ж<Statement> statement, ж<Expression> expression) {
+internal static ж<Node> NewDoStatement⁔(/*this*/ ref NodeFactory f, ж<Statement> statement, ж<Expression> expression) {
     var data = Ꮡ(new DoStatement());
     data.Value.Statement = statement;
     data.Value.Expression = expression;
     return f.newNode(KindDoStatement, new DoStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateDoStatement(this ref NodeFactory f, ж<DoStatement> Ꮡnode, ж<Statement> statement, ж<Expression> expression) {
+internal static ж<Node> UpdateDoStatement⁔(/*this*/ ref NodeFactory f, ж<DoStatement> Ꮡnode, ж<Statement> statement, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (statement != node.Statement || expression != node.Expression) {
-        return updateNode(f.NewDoStatement(statement, expression), Ꮡnode.of(DoStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewDoStatement(statement, expression), Ꮡnode.of(DoStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(DoStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(DoStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛDoStatement {
-
-public static bool ForEachChild(this ref DoStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref DoStatement node, Visitor v) {
     return visit(v, node.Statement) || visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<DoStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<DoStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateDoStatement(Ꮡnode, Ꮡv.visitIterationBody(node.Statement), Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitIterationBody(node.Statement);
+    var evalᴛ2 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateDoStatement(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<DoStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<DoStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewDoStatement(node.Statement, node.Expression), Ꮡnode.of(DoStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewDoStatement(node.Statement, node.Expression), Ꮡnode.of(DoStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref DoStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref DoStatement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Statement) | propagateSubtreeFacts(node.Expression));
 }
-
-} partial class ast_package {
 
 public static bool IsDoStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -965,48 +919,44 @@ partial struct WhileStatement {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewWhileStatement(this ref NodeFactory f, ж<Expression> expression, ж<Statement> statement) {
+internal static ж<Node> NewWhileStatement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<Statement> statement) {
     var data = Ꮡ(new WhileStatement());
     data.Value.Expression = expression;
     data.Value.Statement = statement;
     return f.newNode(KindWhileStatement, new WhileStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateWhileStatement(this ref NodeFactory f, ж<WhileStatement> Ꮡnode, ж<Expression> expression, ж<Statement> statement) {
+internal static ж<Node> UpdateWhileStatement⁔(/*this*/ ref NodeFactory f, ж<WhileStatement> Ꮡnode, ж<Expression> expression, ж<Statement> statement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || statement != node.Statement) {
-        return updateNode(f.NewWhileStatement(expression, statement), Ꮡnode.of(WhileStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewWhileStatement(expression, statement), Ꮡnode.of(WhileStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(WhileStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(WhileStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛWhileStatement {
-
-public static bool ForEachChild(this ref WhileStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref WhileStatement node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.Statement);
 }
 
-public static ж<Node> VisitEachChild(this ж<WhileStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<WhileStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateWhileStatement(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitIterationBody(node.Statement));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitIterationBody(node.Statement);
+    return v.Factory.UpdateWhileStatement(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<WhileStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<WhileStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewWhileStatement(node.Expression, node.Statement), Ꮡnode.of(WhileStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewWhileStatement(node.Expression, node.Statement), Ꮡnode.of(WhileStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref WhileStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref WhileStatement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.Statement));
 }
-
-} partial class ast_package {
 
 public static bool IsWhileStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1023,9 +973,7 @@ partial struct ForStatement {
     public ж<Expression> Incrementor;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewForStatement(this ref NodeFactory f, ж<ForInitializer> initializer, ж<Expression> condition, ж<Expression> incrementor, ж<Statement> statement) {
+internal static ж<Node> NewForStatement⁔(/*this*/ ref NodeFactory f, ж<ForInitializer> initializer, ж<Expression> condition, ж<Expression> incrementor, ж<Statement> statement) {
     var data = Ꮡ(new ForStatement());
     data.Value.Initializer = initializer;
     data.Condition = condition;
@@ -1034,39 +982,39 @@ public static ж<Node> NewForStatement(this ref NodeFactory f, ж<ForInitializer
     return f.newNode(KindForStatement, new ForStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateForStatement(this ref NodeFactory f, ж<ForStatement> Ꮡnode, ж<ForInitializer> initializer, ж<Expression> condition, ж<Expression> incrementor, ж<Statement> statement) {
+internal static ж<Node> UpdateForStatement⁔(/*this*/ ref NodeFactory f, ж<ForStatement> Ꮡnode, ж<ForInitializer> initializer, ж<Expression> condition, ж<Expression> incrementor, ж<Statement> statement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (initializer != node.Initializer || condition != node.Condition || incrementor != node.Incrementor || statement != node.Statement) {
-        return updateNode(f.NewForStatement(initializer, condition, incrementor, statement), Ꮡnode.of(ForStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewForStatement(initializer, condition, incrementor, statement), Ꮡnode.of(ForStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ForStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ForStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛForStatement {
-
-public static bool ForEachChild(this ref ForStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ForStatement node, Visitor v) {
     return visit(v, node.Initializer) || visit(v, node.Condition) || visit(v, node.Incrementor) || visit(v, node.Statement);
 }
 
-public static ж<Node> VisitEachChild(this ж<ForStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ForStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateForStatement(Ꮡnode, Ꮡv.visitNode(node.Initializer), Ꮡv.visitNode(node.Condition), Ꮡv.visitNode(node.Incrementor), Ꮡv.visitIterationBody(node.Statement));
+    var evalᴛ1 = Ꮡv.visitNode(node.Initializer);
+    var evalᴛ2 = Ꮡv.visitNode(node.Condition);
+    var evalᴛ3 = Ꮡv.visitNode(node.Incrementor);
+    var evalᴛ4 = Ꮡv.visitIterationBody(node.Statement);
+    return v.Factory.UpdateForStatement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ForStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ForStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewForStatement(node.Initializer, node.Condition, node.Incrementor, node.Statement), Ꮡnode.of(ForStatement.ᏑIterationStatementBase).of(IterationStatementBase.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewForStatement(node.Initializer, node.Condition, node.Incrementor, node.Statement), Ꮡnode.of(ForStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ForStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ForStatement node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Initializer) | propagateSubtreeFacts(node.Condition)) | propagateSubtreeFacts(node.Incrementor)) | propagateSubtreeFacts(node.Statement));
 }
-
-} partial class ast_package {
 
 public static bool IsForStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1084,9 +1032,7 @@ partial struct ForInOrOfStatement {
     public ж<Statement> Statement;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewForInOrOfStatement(this ref NodeFactory f, Kind kind, ж<AwaitKeyword> awaitModifier, ж<ForInitializer> initializer, ж<Expression> expression, ж<Statement> statement) {
+internal static ж<Node> NewForInOrOfStatement⁔(/*this*/ ref NodeFactory f, Kind kind, ж<AwaitKeyword> awaitModifier, ж<ForInitializer> initializer, ж<Expression> expression, ж<Statement> statement) {
     var data = Ꮡ(new ForInOrOfStatement());
     data.AwaitModifier = awaitModifier;
     data.Value.Initializer = initializer;
@@ -1095,35 +1041,35 @@ public static ж<Node> NewForInOrOfStatement(this ref NodeFactory f, Kind kind, 
     return f.newNode(kind, new ForInOrOfStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateForInOrOfStatement(this ref NodeFactory f, ж<ForInOrOfStatement> Ꮡnode, ж<AwaitKeyword> awaitModifier, ж<ForInitializer> initializer, ж<Expression> expression, ж<Statement> statement) {
+internal static ж<Node> UpdateForInOrOfStatement⁔(/*this*/ ref NodeFactory f, ж<ForInOrOfStatement> Ꮡnode, ж<AwaitKeyword> awaitModifier, ж<ForInitializer> initializer, ж<Expression> expression, ж<Statement> statement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (awaitModifier != node.AwaitModifier || initializer != node.Initializer || expression != node.Expression || statement != node.Statement) {
-        return updateNode(f.NewForInOrOfStatement(node.Kind, awaitModifier, initializer, expression, statement), Ꮡnode.of(ForInOrOfStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewForInOrOfStatement(node.Kind, awaitModifier, initializer, expression, statement), Ꮡnode.of(ForInOrOfStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ForInOrOfStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ForInOrOfStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛForInOrOfStatement {
-
-public static bool ForEachChild(this ref ForInOrOfStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ForInOrOfStatement node, Visitor v) {
     return visit(v, node.AwaitModifier) || visit(v, node.Initializer) || visit(v, node.Expression) || visit(v, node.Statement);
 }
 
-public static ж<Node> VisitEachChild(this ж<ForInOrOfStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ForInOrOfStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateForInOrOfStatement(Ꮡnode, Ꮡv.visitNode(node.AwaitModifier), Ꮡv.visitNode(node.Initializer), Ꮡv.visitNode(node.Expression), Ꮡv.visitIterationBody(node.Statement));
+    var evalᴛ1 = Ꮡv.visitNode(node.AwaitModifier);
+    var evalᴛ2 = Ꮡv.visitNode(node.Initializer);
+    var evalᴛ3 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ4 = Ꮡv.visitIterationBody(node.Statement);
+    return v.Factory.UpdateForInOrOfStatement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ForInOrOfStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ForInOrOfStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewForInOrOfStatement(node.Kind, node.AwaitModifier, node.Initializer, node.Expression, node.Statement), Ꮡnode.of(ForInOrOfStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewForInOrOfStatement(node.Kind, node.AwaitModifier, node.Initializer, node.Expression, node.Statement), Ꮡnode.of(ForInOrOfStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsForInStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1142,43 +1088,38 @@ partial struct BreakStatement {
     public ж<IdentifierNode> Label;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewBreakStatement(this ref NodeFactory f, ж<IdentifierNode> label) {
+internal static ж<Node> NewBreakStatement⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> label) {
     var data = Ꮡ(new BreakStatement());
     data.Value.Label = label;
     return f.newNode(KindBreakStatement, new BreakStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateBreakStatement(this ref NodeFactory f, ж<BreakStatement> Ꮡnode, ж<IdentifierNode> label) {
+internal static ж<Node> UpdateBreakStatement⁔(/*this*/ ref NodeFactory f, ж<BreakStatement> Ꮡnode, ж<IdentifierNode> label) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (label != node.Label) {
-        return updateNode(f.NewBreakStatement(label), Ꮡnode.of(BreakStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewBreakStatement(label), Ꮡnode.of(BreakStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(BreakStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(BreakStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛBreakStatement {
-
-public static bool ForEachChild(this ref BreakStatement node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref BreakStatement node, Visitor v) {
     return visit(v, node.Label);
 }
 
-public static ж<Node> VisitEachChild(this ж<BreakStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<BreakStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateBreakStatement(Ꮡnode, Ꮡv.visitNode(node.Label));
+    var evalᴛ1 = Ꮡv.visitNode(node.Label);
+    return v.Factory.UpdateBreakStatement(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<BreakStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<BreakStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewBreakStatement(node.Label), Ꮡnode.of(BreakStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewBreakStatement(node.Label), Ꮡnode.of(BreakStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsBreakStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1191,43 +1132,38 @@ partial struct ContinueStatement {
     public ж<IdentifierNode> Label;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewContinueStatement(this ref NodeFactory f, ж<IdentifierNode> label) {
+internal static ж<Node> NewContinueStatement⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> label) {
     var data = Ꮡ(new ContinueStatement());
     data.Value.Label = label;
     return f.newNode(KindContinueStatement, new ContinueStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateContinueStatement(this ref NodeFactory f, ж<ContinueStatement> Ꮡnode, ж<IdentifierNode> label) {
+internal static ж<Node> UpdateContinueStatement⁔(/*this*/ ref NodeFactory f, ж<ContinueStatement> Ꮡnode, ж<IdentifierNode> label) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (label != node.Label) {
-        return updateNode(f.NewContinueStatement(label), Ꮡnode.of(ContinueStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewContinueStatement(label), Ꮡnode.of(ContinueStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ContinueStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ContinueStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛContinueStatement {
-
-public static bool ForEachChild(this ref ContinueStatement node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ContinueStatement node, Visitor v) {
     return visit(v, node.Label);
 }
 
-public static ж<Node> VisitEachChild(this ж<ContinueStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ContinueStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateContinueStatement(Ꮡnode, Ꮡv.visitNode(node.Label));
+    var evalᴛ1 = Ꮡv.visitNode(node.Label);
+    return v.Factory.UpdateContinueStatement(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ContinueStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ContinueStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewContinueStatement(node.Label), Ꮡnode.of(ContinueStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewContinueStatement(node.Label), Ꮡnode.of(ContinueStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsContinueStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1241,43 +1177,38 @@ partial struct ReturnStatement {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewReturnStatement(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewReturnStatement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = f.returnStatementArena.New();
     data.Value.Expression = expression;
     return f.newNode(KindReturnStatement, new ReturnStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateReturnStatement(this ref NodeFactory f, ж<ReturnStatement> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateReturnStatement⁔(/*this*/ ref NodeFactory f, ж<ReturnStatement> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewReturnStatement(expression), Ꮡnode.of(ReturnStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewReturnStatement(expression), Ꮡnode.of(ReturnStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ReturnStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ReturnStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛReturnStatement {
-
-public static bool ForEachChild(this ref ReturnStatement node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ReturnStatement node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ReturnStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ReturnStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateReturnStatement(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateReturnStatement(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ReturnStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ReturnStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewReturnStatement(node.Expression), Ꮡnode.of(ReturnStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewReturnStatement(node.Expression), Ꮡnode.of(ReturnStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsReturnStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1292,48 +1223,44 @@ partial struct WithStatement {
     public ж<Statement> Statement;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewWithStatement(this ref NodeFactory f, ж<Expression> expression, ж<Statement> statement) {
+internal static ж<Node> NewWithStatement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<Statement> statement) {
     var data = Ꮡ(new WithStatement());
     data.Value.Expression = expression;
     data.Value.Statement = statement;
     return f.newNode(KindWithStatement, new WithStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateWithStatement(this ref NodeFactory f, ж<WithStatement> Ꮡnode, ж<Expression> expression, ж<Statement> statement) {
+internal static ж<Node> UpdateWithStatement⁔(/*this*/ ref NodeFactory f, ж<WithStatement> Ꮡnode, ж<Expression> expression, ж<Statement> statement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || statement != node.Statement) {
-        return updateNode(f.NewWithStatement(expression, statement), Ꮡnode.of(WithStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewWithStatement(expression, statement), Ꮡnode.of(WithStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(WithStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(WithStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛWithStatement {
-
-public static bool ForEachChild(this ref WithStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref WithStatement node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.Statement);
 }
 
-public static ж<Node> VisitEachChild(this ж<WithStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<WithStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateWithStatement(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitEmbeddedStatement(node.Statement));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitEmbeddedStatement(node.Statement);
+    return v.Factory.UpdateWithStatement(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<WithStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<WithStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewWithStatement(node.Expression, node.Statement), Ꮡnode.of(WithStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewWithStatement(node.Expression, node.Statement), Ꮡnode.of(WithStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref WithStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref WithStatement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.Statement));
 }
-
-} partial class ast_package {
 
 public static bool IsWithStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1348,48 +1275,44 @@ partial struct SwitchStatement {
     public ж<CaseBlockNode> CaseBlock;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSwitchStatement(this ref NodeFactory f, ж<Expression> expression, ж<CaseBlockNode> caseBlock) {
+internal static ж<Node> NewSwitchStatement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<CaseBlockNode> caseBlock) {
     var data = Ꮡ(new SwitchStatement());
     data.Value.Expression = expression;
     data.CaseBlock = caseBlock;
     return f.newNode(KindSwitchStatement, new SwitchStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateSwitchStatement(this ref NodeFactory f, ж<SwitchStatement> Ꮡnode, ж<Expression> expression, ж<CaseBlockNode> caseBlock) {
+internal static ж<Node> UpdateSwitchStatement⁔(/*this*/ ref NodeFactory f, ж<SwitchStatement> Ꮡnode, ж<Expression> expression, ж<CaseBlockNode> caseBlock) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || caseBlock != node.CaseBlock) {
-        return updateNode(f.NewSwitchStatement(expression, caseBlock), Ꮡnode.of(SwitchStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSwitchStatement(expression, caseBlock), Ꮡnode.of(SwitchStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SwitchStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SwitchStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSwitchStatement {
-
-public static bool ForEachChild(this ref SwitchStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref SwitchStatement node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.CaseBlock);
 }
 
-public static ж<Node> VisitEachChild(this ж<SwitchStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SwitchStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSwitchStatement(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.CaseBlock));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.CaseBlock);
+    return v.Factory.UpdateSwitchStatement(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<SwitchStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SwitchStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSwitchStatement(node.Expression, node.CaseBlock), Ꮡnode.of(SwitchStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSwitchStatement(node.Expression, node.CaseBlock), Ꮡnode.of(SwitchStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref SwitchStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref SwitchStatement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.CaseBlock));
 }
-
-} partial class ast_package {
 
 public static bool IsSwitchStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1404,47 +1327,42 @@ partial struct CaseBlock {
     public ж<CaseClausesList> Clauses;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewCaseBlock(this ref NodeFactory f, ж<CaseClausesList> clauses) {
+internal static ж<Node> NewCaseBlock⁔(/*this*/ ref NodeFactory f, ж<CaseClausesList> clauses) {
     var data = Ꮡ(new CaseBlock());
     data.Clauses = clauses;
     return f.newNode(KindCaseBlock, new CaseBlockжnodeData(data));
 }
 
-public static ж<Node> UpdateCaseBlock(this ref NodeFactory f, ж<CaseBlock> Ꮡnode, ж<CaseClausesList> clauses) {
+internal static ж<Node> UpdateCaseBlock⁔(/*this*/ ref NodeFactory f, ж<CaseBlock> Ꮡnode, ж<CaseClausesList> clauses) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (clauses != node.Clauses) {
-        return updateNode(f.NewCaseBlock(clauses), Ꮡnode.of(CaseBlock.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewCaseBlock(clauses), Ꮡnode.of(CaseBlock.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(CaseBlock.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(CaseBlock.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛCaseBlock {
-
-public static bool ForEachChild(this ref CaseBlock node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref CaseBlock node, Visitor v) {
     return visitNodeList(v, node.Clauses);
 }
 
-public static ж<Node> VisitEachChild(this ж<CaseBlock> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<CaseBlock> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateCaseBlock(Ꮡnode, Ꮡv.visitNodes(node.Clauses));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Clauses);
+    return v.Factory.UpdateCaseBlock(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<CaseBlock> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<CaseBlock> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewCaseBlock(node.Clauses), Ꮡnode.of(CaseBlock.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewCaseBlock(node.Clauses), Ꮡnode.of(CaseBlock.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref CaseBlock node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref CaseBlock node) {
     return propagateNodeListSubtreeFacts(node.Clauses, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsCaseBlock(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1460,48 +1378,44 @@ partial struct CaseOrDefaultClause {
     public ж<FlowNode> FallthroughFlowNode;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewCaseOrDefaultClause(this ref NodeFactory f, Kind kind, ж<Expression> expression, ж<StatementList> statements) {
+internal static ж<Node> NewCaseOrDefaultClause⁔(/*this*/ ref NodeFactory f, Kind kind, ж<Expression> expression, ж<StatementList> statements) {
     var data = Ꮡ(new CaseOrDefaultClause());
     data.Value.Expression = expression;
     data.Value.Statements = statements;
     return f.newNode(kind, new CaseOrDefaultClauseжnodeData(data));
 }
 
-public static ж<Node> UpdateCaseOrDefaultClause(this ref NodeFactory f, ж<CaseOrDefaultClause> Ꮡnode, ж<Expression> expression, ж<StatementList> statements) {
+internal static ж<Node> UpdateCaseOrDefaultClause⁔(/*this*/ ref NodeFactory f, ж<CaseOrDefaultClause> Ꮡnode, ж<Expression> expression, ж<StatementList> statements) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || statements != node.Statements) {
-        return updateNode(f.NewCaseOrDefaultClause(node.Kind, expression, statements), Ꮡnode.of(CaseOrDefaultClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewCaseOrDefaultClause(node.Kind, expression, statements), Ꮡnode.of(CaseOrDefaultClause.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(CaseOrDefaultClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(CaseOrDefaultClause.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛCaseOrDefaultClause {
-
-public static bool ForEachChild(this ref CaseOrDefaultClause node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref CaseOrDefaultClause node, Visitor v) {
     return visit(v, node.Expression) || visitNodeList(v, node.Statements);
 }
 
-public static ж<Node> VisitEachChild(this ж<CaseOrDefaultClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<CaseOrDefaultClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateCaseOrDefaultClause(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNodes(node.Statements));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Statements);
+    return v.Factory.UpdateCaseOrDefaultClause(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<CaseOrDefaultClause> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<CaseOrDefaultClause> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewCaseOrDefaultClause(node.Kind, node.Expression, node.Statements), Ꮡnode.of(CaseOrDefaultClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewCaseOrDefaultClause(node.Kind, node.Expression, node.Statements), Ꮡnode.of(CaseOrDefaultClause.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref CaseOrDefaultClause node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref CaseOrDefaultClause node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateNodeListSubtreeFacts(node.Statements, propagateSubtreeFacts));
 }
-
-} partial class ast_package {
 
 public static bool IsCaseClause(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1521,47 +1435,42 @@ partial struct ThrowStatement {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewThrowStatement(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewThrowStatement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new ThrowStatement());
     data.Value.Expression = expression;
     return f.newNode(KindThrowStatement, new ThrowStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateThrowStatement(this ref NodeFactory f, ж<ThrowStatement> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateThrowStatement⁔(/*this*/ ref NodeFactory f, ж<ThrowStatement> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewThrowStatement(expression), Ꮡnode.of(ThrowStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewThrowStatement(expression), Ꮡnode.of(ThrowStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ThrowStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ThrowStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛThrowStatement {
-
-public static bool ForEachChild(this ref ThrowStatement node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ThrowStatement node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ThrowStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ThrowStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateThrowStatement(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateThrowStatement(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ThrowStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ThrowStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewThrowStatement(node.Expression), Ꮡnode.of(ThrowStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewThrowStatement(node.Expression), Ꮡnode.of(ThrowStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ThrowStatement node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ThrowStatement node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsThrowStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1577,9 +1486,7 @@ partial struct TryStatement {
     public ж<BlockNode> FinallyBlock;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTryStatement(this ref NodeFactory f, ж<BlockNode> tryBlock, ж<CatchClauseNode> catchClause, ж<BlockNode> finallyBlock) {
+internal static ж<Node> NewTryStatement⁔(/*this*/ ref NodeFactory f, ж<BlockNode> tryBlock, ж<CatchClauseNode> catchClause, ж<BlockNode> finallyBlock) {
     var data = Ꮡ(new TryStatement());
     data.TryBlock = tryBlock;
     data.CatchClause = catchClause;
@@ -1587,39 +1494,38 @@ public static ж<Node> NewTryStatement(this ref NodeFactory f, ж<BlockNode> try
     return f.newNode(KindTryStatement, new TryStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateTryStatement(this ref NodeFactory f, ж<TryStatement> Ꮡnode, ж<BlockNode> tryBlock, ж<CatchClauseNode> catchClause, ж<BlockNode> finallyBlock) {
+internal static ж<Node> UpdateTryStatement⁔(/*this*/ ref NodeFactory f, ж<TryStatement> Ꮡnode, ж<BlockNode> tryBlock, ж<CatchClauseNode> catchClause, ж<BlockNode> finallyBlock) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tryBlock != node.TryBlock || catchClause != node.CatchClause || finallyBlock != node.FinallyBlock) {
-        return updateNode(f.NewTryStatement(tryBlock, catchClause, finallyBlock), Ꮡnode.of(TryStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTryStatement(tryBlock, catchClause, finallyBlock), Ꮡnode.of(TryStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TryStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TryStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTryStatement {
-
-public static bool ForEachChild(this ref TryStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TryStatement node, Visitor v) {
     return visit(v, node.TryBlock) || visit(v, node.CatchClause) || visit(v, node.FinallyBlock);
 }
 
-public static ж<Node> VisitEachChild(this ж<TryStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TryStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTryStatement(Ꮡnode, Ꮡv.visitNode(node.TryBlock), Ꮡv.visitNode(node.CatchClause), Ꮡv.visitNode(node.FinallyBlock));
+    var evalᴛ1 = Ꮡv.visitNode(node.TryBlock);
+    var evalᴛ2 = Ꮡv.visitNode(node.CatchClause);
+    var evalᴛ3 = Ꮡv.visitNode(node.FinallyBlock);
+    return v.Factory.UpdateTryStatement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<TryStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TryStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTryStatement(node.TryBlock, node.CatchClause, node.FinallyBlock), Ꮡnode.of(TryStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTryStatement(node.TryBlock, node.CatchClause, node.FinallyBlock), Ꮡnode.of(TryStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref TryStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TryStatement node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.TryBlock) | propagateSubtreeFacts(node.CatchClause)) | propagateSubtreeFacts(node.FinallyBlock));
 }
-
-} partial class ast_package {
 
 public static bool IsTryStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1635,44 +1541,40 @@ partial struct CatchClause {
     public ж<BlockNode> Block;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewCatchClause(this ref NodeFactory f, ж<VariableDeclarationNode> variableDeclaration, ж<BlockNode> block) {
+internal static ж<Node> NewCatchClause⁔(/*this*/ ref NodeFactory f, ж<VariableDeclarationNode> variableDeclaration, ж<BlockNode> block) {
     var data = Ꮡ(new CatchClause());
     data.VariableDeclaration = variableDeclaration;
     data.Block = block;
     return f.newNode(KindCatchClause, new CatchClauseжnodeData(data));
 }
 
-public static ж<Node> UpdateCatchClause(this ref NodeFactory f, ж<CatchClause> Ꮡnode, ж<VariableDeclarationNode> variableDeclaration, ж<BlockNode> block) {
+internal static ж<Node> UpdateCatchClause⁔(/*this*/ ref NodeFactory f, ж<CatchClause> Ꮡnode, ж<VariableDeclarationNode> variableDeclaration, ж<BlockNode> block) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (variableDeclaration != node.VariableDeclaration || block != node.Block) {
-        return updateNode(f.NewCatchClause(variableDeclaration, block), Ꮡnode.of(CatchClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewCatchClause(variableDeclaration, block), Ꮡnode.of(CatchClause.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(CatchClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(CatchClause.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛCatchClause {
-
-public static bool ForEachChild(this ref CatchClause node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref CatchClause node, Visitor v) {
     return visit(v, node.VariableDeclaration) || visit(v, node.Block);
 }
 
-public static ж<Node> VisitEachChild(this ж<CatchClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<CatchClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateCatchClause(Ꮡnode, Ꮡv.visitNode(node.VariableDeclaration), Ꮡv.visitNode(node.Block));
+    var evalᴛ1 = Ꮡv.visitNode(node.VariableDeclaration);
+    var evalᴛ2 = Ꮡv.visitNode(node.Block);
+    return v.Factory.UpdateCatchClause(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<CatchClause> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<CatchClause> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewCatchClause(node.VariableDeclaration, node.Block), Ꮡnode.of(CatchClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewCatchClause(node.VariableDeclaration, node.Block), Ꮡnode.of(CatchClause.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsCatchClause(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1684,20 +1586,14 @@ partial struct DebuggerStatement {
     /*embed*/ public StatementBase StatementBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewDebuggerStatement(this ref NodeFactory f) {
+internal static ж<Node> NewDebuggerStatement⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new DebuggerStatement());
     return f.newNode(KindDebuggerStatement, new DebuggerStatementжnodeData(data));
 }
 
-} partial class astᴛDebuggerStatement {
-
-public static ж<Node> Clone(this ж<DebuggerStatement> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewDebuggerStatement(), Ꮡnode.of(DebuggerStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<DebuggerStatement> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewDebuggerStatement(), Ꮡnode.of(DebuggerStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsDebuggerStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1711,48 +1607,44 @@ partial struct LabeledStatement {
     public ж<Statement> Statement;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewLabeledStatement(this ref NodeFactory f, ж<IdentifierNode> label, ж<Statement> statement) {
+internal static ж<Node> NewLabeledStatement⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> label, ж<Statement> statement) {
     var data = Ꮡ(new LabeledStatement());
     data.Value.Label = label;
     data.Value.Statement = statement;
     return f.newNode(KindLabeledStatement, new LabeledStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateLabeledStatement(this ref NodeFactory f, ж<LabeledStatement> Ꮡnode, ж<IdentifierNode> label, ж<Statement> statement) {
+internal static ж<Node> UpdateLabeledStatement⁔(/*this*/ ref NodeFactory f, ж<LabeledStatement> Ꮡnode, ж<IdentifierNode> label, ж<Statement> statement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (label != node.Label || statement != node.Statement) {
-        return updateNode(f.NewLabeledStatement(label, statement), Ꮡnode.of(LabeledStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewLabeledStatement(label, statement), Ꮡnode.of(LabeledStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(LabeledStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(LabeledStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛLabeledStatement {
-
-public static bool ForEachChild(this ref LabeledStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref LabeledStatement node, Visitor v) {
     return visit(v, node.Label) || visit(v, node.Statement);
 }
 
-public static ж<Node> VisitEachChild(this ж<LabeledStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<LabeledStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateLabeledStatement(Ꮡnode, Ꮡv.visitNode(node.Label), Ꮡv.visitEmbeddedStatement(node.Statement));
+    var evalᴛ1 = Ꮡv.visitNode(node.Label);
+    var evalᴛ2 = Ꮡv.visitEmbeddedStatement(node.Statement);
+    return v.Factory.UpdateLabeledStatement(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<LabeledStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<LabeledStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewLabeledStatement(node.Label, node.Statement), Ꮡnode.of(LabeledStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewLabeledStatement(node.Label, node.Statement), Ꮡnode.of(LabeledStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref LabeledStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref LabeledStatement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Label) | propagateSubtreeFacts(node.Statement));
 }
-
-} partial class ast_package {
 
 public static bool IsLabeledStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1765,47 +1657,42 @@ partial struct ExpressionStatement {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewExpressionStatement(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewExpressionStatement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = f.expressionStatementArena.New();
     data.Value.Expression = expression;
     return f.newNode(KindExpressionStatement, new ExpressionStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateExpressionStatement(this ref NodeFactory f, ж<ExpressionStatement> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateExpressionStatement⁔(/*this*/ ref NodeFactory f, ж<ExpressionStatement> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewExpressionStatement(expression), Ꮡnode.of(ExpressionStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewExpressionStatement(expression), Ꮡnode.of(ExpressionStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ExpressionStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ExpressionStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛExpressionStatement {
-
-public static bool ForEachChild(this ref ExpressionStatement node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ExpressionStatement node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ExpressionStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ExpressionStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateExpressionStatement(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateExpressionStatement(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ExpressionStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ExpressionStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewExpressionStatement(node.Expression), Ꮡnode.of(ExpressionStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewExpressionStatement(node.Expression), Ꮡnode.of(ExpressionStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ExpressionStatement node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ExpressionStatement node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsExpressionStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1821,48 +1708,43 @@ partial struct Block {
     public bool MultiLine;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewBlock(this ref NodeFactory f, ж<StatementList> statements, bool multiLine) {
+internal static ж<Node> NewBlock⁔(/*this*/ ref NodeFactory f, ж<StatementList> statements, bool multiLine) {
     var data = f.blockArena.New();
     data.Value.Statements = statements;
     data.MultiLine = multiLine;
     return f.newNode(KindBlock, new BlockжnodeData(data));
 }
 
-public static ж<Node> UpdateBlock(this ref NodeFactory f, ж<Block> Ꮡnode, ж<StatementList> statements, bool multiLine) {
+internal static ж<Node> UpdateBlock⁔(/*this*/ ref NodeFactory f, ж<Block> Ꮡnode, ж<StatementList> statements, bool multiLine) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (statements != node.Statements || multiLine != node.MultiLine) {
-        return updateNode(f.NewBlock(statements, multiLine), Ꮡnode.of(Block.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewBlock(statements, multiLine), Ꮡnode.of(Block.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(Block.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(Block.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛBlock {
-
-public static bool ForEachChild(this ref Block node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref Block node, Visitor v) {
     return visitNodeList(v, node.Statements);
 }
 
-public static ж<Node> VisitEachChild(this ж<Block> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<Block> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateBlock(Ꮡnode, Ꮡv.visitNodes(node.Statements), node.MultiLine);
+    var evalᴛ1 = Ꮡv.visitNodes(node.Statements);
+    return v.Factory.UpdateBlock(Ꮡnode, evalᴛ1, node.MultiLine);
 }
 
-public static ж<Node> Clone(this ж<Block> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<Block> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewBlock(node.Statements, node.MultiLine), Ꮡnode.of(Block.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewBlock(node.Statements, node.MultiLine), Ꮡnode.of(Block.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref Block node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref Block node) {
     return propagateNodeListSubtreeFacts(node.Statements, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsBlock(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1877,9 +1759,7 @@ partial struct VariableStatement {
     public ж<VariableDeclarationListNode> DeclarationList;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewVariableStatement(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<VariableDeclarationListNode> declarationList) {
+internal static ж<Node> NewVariableStatement⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<VariableDeclarationListNode> declarationList) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = f.variableStatementArena.New();
@@ -1888,36 +1768,34 @@ public static ж<Node> NewVariableStatement(this ref NodeFactory f, ж<ModifierL
     return f.newNode(KindVariableStatement, new VariableStatementжnodeData(data));
 }
 
-public static ж<Node> UpdateVariableStatement(this ref NodeFactory f, ж<VariableStatement> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<VariableDeclarationListNode> declarationList) {
+internal static ж<Node> UpdateVariableStatement⁔(/*this*/ ref NodeFactory f, ж<VariableStatement> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<VariableDeclarationListNode> declarationList) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || declarationList != node.DeclarationList) {
-        return updateNode(f.NewVariableStatement(Ꮡmodifiers, declarationList), Ꮡnode.of(VariableStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewVariableStatement(Ꮡmodifiers, declarationList), Ꮡnode.of(VariableStatement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(VariableStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(VariableStatement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛVariableStatement {
-
-public static bool ForEachChild(this ref VariableStatement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref VariableStatement node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.DeclarationList);
 }
 
-public static ж<Node> VisitEachChild(this ж<VariableStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<VariableStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateVariableStatement(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.DeclarationList));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.DeclarationList);
+    return v.Factory.UpdateVariableStatement(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<VariableStatement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<VariableStatement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewVariableStatement(Ꮡnode.of(VariableStatement.ᏑModifiersBase).Modifiers(), node.DeclarationList), Ꮡnode.of(VariableStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewVariableStatement(Ꮡnode.of(VariableStatement.ᏑModifiersBase).Modifiers(), node.DeclarationList), Ꮡnode.of(VariableStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsVariableStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1936,9 +1814,7 @@ partial struct VariableDeclaration {
     public ж<Expression> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewVariableDeclaration(this ref NodeFactory f, ж<BindingName> Ꮡname, ж<ExclamationToken> exclamationToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> NewVariableDeclaration⁔(/*this*/ ref NodeFactory f, ж<BindingName> Ꮡname, ж<ExclamationToken> exclamationToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = f.variableDeclarationArena.New();
@@ -1949,40 +1825,40 @@ public static ж<Node> NewVariableDeclaration(this ref NodeFactory f, ж<Binding
     return f.newNode(KindVariableDeclaration, new VariableDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateVariableDeclaration(this ref NodeFactory f, ж<VariableDeclaration> Ꮡnode, ж<BindingName> Ꮡname, ж<ExclamationToken> exclamationToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> UpdateVariableDeclaration⁔(/*this*/ ref NodeFactory f, ж<VariableDeclaration> Ꮡnode, ж<BindingName> Ꮡname, ж<ExclamationToken> exclamationToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name || exclamationToken != node.ExclamationToken || typeNode != node.Type || initializer != node.Initializer) {
-        return updateNode(f.NewVariableDeclaration(Ꮡname, exclamationToken, typeNode, initializer), Ꮡnode.of(VariableDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewVariableDeclaration(Ꮡname, exclamationToken, typeNode, initializer), Ꮡnode.of(VariableDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(VariableDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(VariableDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛVariableDeclaration {
-
-public static bool ForEachChild(this ref VariableDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref VariableDeclaration node, Visitor v) {
     return visit(v, node.name) || visit(v, node.ExclamationToken) || visit(v, node.Type) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<VariableDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<VariableDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateVariableDeclaration(Ꮡnode, Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.ExclamationToken), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    var evalᴛ2 = Ꮡv.visitNode(node.ExclamationToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    var evalᴛ4 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdateVariableDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<VariableDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<VariableDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewVariableDeclaration(node.name, node.ExclamationToken, node.Type, node.Initializer), Ꮡnode.of(VariableDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewVariableDeclaration(node.name, node.ExclamationToken, node.Type, node.Initializer), Ꮡnode.of(VariableDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref VariableDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref VariableDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsVariableDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1996,9 +1872,7 @@ partial struct VariableDeclarationList {
     public ж<VariableDeclarationNodeList> Declarations;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewVariableDeclarationList(this ref NodeFactory f, ж<VariableDeclarationNodeList> declarations, NodeFlags flags) {
+internal static ж<Node> NewVariableDeclarationList⁔(/*this*/ ref NodeFactory f, ж<VariableDeclarationNodeList> declarations, NodeFlags flags) {
     var data = f.variableDeclarationListArena.New();
     data.Declarations = declarations;
     var node = f.newNode(KindVariableDeclarationList, new VariableDeclarationListжnodeData(data));
@@ -2006,35 +1880,32 @@ public static ж<Node> NewVariableDeclarationList(this ref NodeFactory f, ж<Var
     return node;
 }
 
-public static ж<Node> UpdateVariableDeclarationList(this ref NodeFactory f, ж<VariableDeclarationList> Ꮡnode, ж<VariableDeclarationNodeList> declarations, NodeFlags flags) {
+internal static ж<Node> UpdateVariableDeclarationList⁔(/*this*/ ref NodeFactory f, ж<VariableDeclarationList> Ꮡnode, ж<VariableDeclarationNodeList> declarations, NodeFlags flags) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (declarations != node.Declarations || flags != node.Flags) {
-        return updateNode(f.NewVariableDeclarationList(declarations, flags), Ꮡnode.of(VariableDeclarationList.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewVariableDeclarationList(declarations, flags), Ꮡnode.of(VariableDeclarationList.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(VariableDeclarationList.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(VariableDeclarationList.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛVariableDeclarationList {
-
-public static bool ForEachChild(this ref VariableDeclarationList node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref VariableDeclarationList node, Visitor v) {
     return visitNodeList(v, node.Declarations);
 }
 
-public static ж<Node> VisitEachChild(this ж<VariableDeclarationList> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<VariableDeclarationList> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateVariableDeclarationList(Ꮡnode, Ꮡv.visitNodes(node.Declarations), node.Flags);
+    var evalᴛ1 = Ꮡv.visitNodes(node.Declarations);
+    return v.Factory.UpdateVariableDeclarationList(Ꮡnode, evalᴛ1, node.Flags);
 }
 
-public static ж<Node> Clone(this ж<VariableDeclarationList> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<VariableDeclarationList> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewVariableDeclarationList(node.Declarations, node.Flags), Ꮡnode.of(VariableDeclarationList.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewVariableDeclarationList(node.Declarations, node.Flags), Ꮡnode.of(VariableDeclarationList.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsVariableDeclarationList(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2048,43 +1919,38 @@ partial struct BindingPattern {
     public ж<BindingElementList> Elements;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewBindingPattern(this ref NodeFactory f, Kind kind, ж<BindingElementList> elements) {
+internal static ж<Node> NewBindingPattern⁔(/*this*/ ref NodeFactory f, Kind kind, ж<BindingElementList> elements) {
     var data = Ꮡ(new BindingPattern());
     data.Value.Elements = elements;
     return f.newNode(kind, new BindingPatternжnodeData(data));
 }
 
-public static ж<Node> UpdateBindingPattern(this ref NodeFactory f, ж<BindingPattern> Ꮡnode, ж<BindingElementList> elements) {
+internal static ж<Node> UpdateBindingPattern⁔(/*this*/ ref NodeFactory f, ж<BindingPattern> Ꮡnode, ж<BindingElementList> elements) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (elements != node.Elements) {
-        return updateNode(f.NewBindingPattern(node.Kind, elements), Ꮡnode.of(BindingPattern.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewBindingPattern(node.Kind, elements), Ꮡnode.of(BindingPattern.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(BindingPattern.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(BindingPattern.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛBindingPattern {
-
-public static bool ForEachChild(this ref BindingPattern node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref BindingPattern node, Visitor v) {
     return visitNodeList(v, node.Elements);
 }
 
-public static ж<Node> VisitEachChild(this ж<BindingPattern> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<BindingPattern> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateBindingPattern(Ꮡnode, Ꮡv.visitNodes(node.Elements));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Elements);
+    return v.Factory.UpdateBindingPattern(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<BindingPattern> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<BindingPattern> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewBindingPattern(node.Kind, node.Elements), Ꮡnode.of(BindingPattern.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewBindingPattern(node.Kind, node.Elements), Ꮡnode.of(BindingPattern.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsObjectBindingPattern(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2110,9 +1976,7 @@ partial struct ParameterDeclaration {
     public ж<Expression> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewParameterDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<DotDotDotToken> dotDotDotToken, ж<BindingName> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> NewParameterDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<DotDotDotToken> dotDotDotToken, ж<BindingName> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2126,41 +1990,43 @@ public static ж<Node> NewParameterDeclaration(this ref NodeFactory f, ж<Modifi
     return f.newNode(KindParameter, new ParameterDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateParameterDeclaration(this ref NodeFactory f, ж<ParameterDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<DotDotDotToken> dotDotDotToken, ж<BindingName> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> UpdateParameterDeclaration⁔(/*this*/ ref NodeFactory f, ж<ParameterDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<DotDotDotToken> dotDotDotToken, ж<BindingName> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || dotDotDotToken != node.DotDotDotToken || Ꮡname != node.name || questionToken != node.QuestionToken || typeNode != node.Type || initializer != node.Initializer) {
-        return updateNode(f.NewParameterDeclaration(Ꮡmodifiers, dotDotDotToken, Ꮡname, questionToken, typeNode, initializer), Ꮡnode.of(ParameterDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewParameterDeclaration(Ꮡmodifiers, dotDotDotToken, Ꮡname, questionToken, typeNode, initializer), Ꮡnode.of(ParameterDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ParameterDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ParameterDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛParameterDeclaration {
-
-public static bool ForEachChild(this ref ParameterDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ParameterDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.DotDotDotToken) || visit(v, node.name) || visit(v, node.QuestionToken) || visit(v, node.Type) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<ParameterDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ParameterDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateParameterDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.DotDotDotToken), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.QuestionToken), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.DotDotDotToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    var evalᴛ4 = Ꮡv.visitNode(node.QuestionToken);
+    var evalᴛ5 = Ꮡv.visitNode(node.Type);
+    var evalᴛ6 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdateParameterDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6);
 }
 
-public static ж<Node> Clone(this ж<ParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewParameterDeclaration(Ꮡnode.of(ParameterDeclaration.ᏑModifiersBase).Modifiers(), node.DotDotDotToken, node.name, node.QuestionToken, node.Type, node.Initializer), Ꮡnode.of(ParameterDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewParameterDeclaration(Ꮡnode.of(ParameterDeclaration.ᏑModifiersBase).Modifiers(), node.DotDotDotToken, node.name, node.QuestionToken, node.Type, node.Initializer), Ꮡnode.of(ParameterDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ParameterDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ParameterDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsParameterDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2180,9 +2046,7 @@ partial struct BindingElement {
     public ж<Expression> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewBindingElement(this ref NodeFactory f, ж<DotDotDotToken> dotDotDotToken, ж<PropertyName> propertyName, ж<BindingName> Ꮡname, ж<Expression> initializer) {
+internal static ж<Node> NewBindingElement⁔(/*this*/ ref NodeFactory f, ж<DotDotDotToken> dotDotDotToken, ж<PropertyName> propertyName, ж<BindingName> Ꮡname, ж<Expression> initializer) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new BindingElement());
@@ -2193,40 +2057,40 @@ public static ж<Node> NewBindingElement(this ref NodeFactory f, ж<DotDotDotTok
     return f.newNode(KindBindingElement, new BindingElementжnodeData(data));
 }
 
-public static ж<Node> UpdateBindingElement(this ref NodeFactory f, ж<BindingElement> Ꮡnode, ж<DotDotDotToken> dotDotDotToken, ж<PropertyName> propertyName, ж<BindingName> Ꮡname, ж<Expression> initializer) {
+internal static ж<Node> UpdateBindingElement⁔(/*this*/ ref NodeFactory f, ж<BindingElement> Ꮡnode, ж<DotDotDotToken> dotDotDotToken, ж<PropertyName> propertyName, ж<BindingName> Ꮡname, ж<Expression> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (dotDotDotToken != node.DotDotDotToken || propertyName != node.PropertyName || Ꮡname != node.name || initializer != node.Initializer) {
-        return updateNode(f.NewBindingElement(dotDotDotToken, propertyName, Ꮡname, initializer), Ꮡnode.of(BindingElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewBindingElement(dotDotDotToken, propertyName, Ꮡname, initializer), Ꮡnode.of(BindingElement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(BindingElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(BindingElement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛBindingElement {
-
-public static bool ForEachChild(this ref BindingElement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref BindingElement node, Visitor v) {
     return visit(v, node.DotDotDotToken) || visit(v, node.PropertyName) || visit(v, node.name) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<BindingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<BindingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateBindingElement(Ꮡnode, Ꮡv.visitNode(node.DotDotDotToken), Ꮡv.visitNode(node.PropertyName), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitNode(node.DotDotDotToken);
+    var evalᴛ2 = Ꮡv.visitNode(node.PropertyName);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    var evalᴛ4 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdateBindingElement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<BindingElement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<BindingElement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewBindingElement(node.DotDotDotToken, node.PropertyName, node.name, node.Initializer), Ꮡnode.of(BindingElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewBindingElement(node.DotDotDotToken, node.PropertyName, node.name, node.Initializer), Ꮡnode.of(BindingElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref BindingElement node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref BindingElement node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsBindingElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2240,9 +2104,7 @@ partial struct MissingDeclaration {
     /*embed*/ public ModifiersBase ModifiersBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewMissingDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers) {
+internal static ж<Node> NewMissingDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new MissingDeclaration());
@@ -2250,34 +2112,31 @@ public static ж<Node> NewMissingDeclaration(this ref NodeFactory f, ж<Modifier
     return f.newNode(KindMissingDeclaration, new MissingDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateMissingDeclaration(this ref NodeFactory f, ж<MissingDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers) {
+internal static ж<Node> UpdateMissingDeclaration⁔(/*this*/ ref NodeFactory f, ж<MissingDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers) {
-        return updateNode(f.NewMissingDeclaration(Ꮡmodifiers), Ꮡnode.of(MissingDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewMissingDeclaration(Ꮡmodifiers), Ꮡnode.of(MissingDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(MissingDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(MissingDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛMissingDeclaration {
-
-public static bool ForEachChild(this ref MissingDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref MissingDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers);
 }
 
-public static ж<Node> VisitEachChild(this ж<MissingDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<MissingDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateMissingDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    return v.Factory.UpdateMissingDeclaration(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<MissingDeclaration> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewMissingDeclaration(Ꮡnode.of(MissingDeclaration.ᏑModifiersBase).Modifiers()), Ꮡnode.of(MissingDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<MissingDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewMissingDeclaration(Ꮡnode.of(MissingDeclaration.ᏑModifiersBase).Modifiers()), Ꮡnode.of(MissingDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsMissingDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2296,9 +2155,7 @@ partial struct FunctionDeclaration {
     public ж<FlowNode> ReturnFlowNode;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewFunctionDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> NewFunctionDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2314,41 +2171,45 @@ public static ж<Node> NewFunctionDeclaration(this ref NodeFactory f, ж<Modifie
     return f.newNode(KindFunctionDeclaration, new FunctionDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateFunctionDeclaration(this ref NodeFactory f, ж<FunctionDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> UpdateFunctionDeclaration⁔(/*this*/ ref NodeFactory f, ж<FunctionDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || asteriskToken != node.AsteriskToken || Ꮡname != node.name || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type || fullSignature != node.FullSignature || body != node.Body) {
-        return updateNode(f.NewFunctionDeclaration(Ꮡmodifiers, asteriskToken, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(FunctionDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewFunctionDeclaration(Ꮡmodifiers, asteriskToken, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(FunctionDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(FunctionDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(FunctionDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛFunctionDeclaration {
-
-public static bool ForEachChild(this ref FunctionDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref FunctionDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.AsteriskToken) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type) || visit(v, node.FullSignature) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<FunctionDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<FunctionDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateFunctionDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.AsteriskToken), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitParameters(node.Parameters), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.FullSignature), Ꮡv.visitFunctionBody(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.AsteriskToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    var evalᴛ4 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ5 = Ꮡv.visitParameters(node.Parameters);
+    var evalᴛ6 = Ꮡv.visitNode(node.Type);
+    var evalᴛ7 = Ꮡv.visitNode(node.FullSignature);
+    var evalᴛ8 = Ꮡv.visitFunctionBody(node.Body);
+    return v.Factory.UpdateFunctionDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6, evalᴛ7, evalᴛ8);
 }
 
-public static ж<Node> Clone(this ж<FunctionDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<FunctionDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewFunctionDeclaration(Ꮡnode.of(FunctionDeclaration.ᏑModifiersBase).Modifiers(), node.AsteriskToken, node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(FunctionDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewFunctionDeclaration(Ꮡnode.of(FunctionDeclaration.ᏑModifiersBase).Modifiers(), node.AsteriskToken, node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(FunctionDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref FunctionDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref FunctionDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsFunctionDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2362,9 +2223,7 @@ partial struct ClassDeclaration {
     /*embed*/ public ClassLikeBase ClassLikeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewClassDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
+internal static ж<Node> NewClassDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2377,41 +2236,42 @@ public static ж<Node> NewClassDeclaration(this ref NodeFactory f, ж<ModifierLi
     return f.newNode(KindClassDeclaration, new ClassDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateClassDeclaration(this ref NodeFactory f, ж<ClassDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
+internal static ж<Node> UpdateClassDeclaration⁔(/*this*/ ref NodeFactory f, ж<ClassDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || typeParameters != node.TypeParameters || heritageClauses != node.HeritageClauses || members != node.Members) {
-        return updateNode(f.NewClassDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, heritageClauses, members), Ꮡnode.of(ClassDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewClassDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, heritageClauses, members), Ꮡnode.of(ClassDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ClassDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ClassDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛClassDeclaration {
-
-public static bool ForEachChild(this ref ClassDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ClassDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.HeritageClauses) || visitNodeList(v, node.Members);
 }
 
-public static ж<Node> VisitEachChild(this ж<ClassDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ClassDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateClassDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.HeritageClauses), Ꮡv.visitNodes(node.Members));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ4 = Ꮡv.visitNodes(node.HeritageClauses);
+    var evalᴛ5 = Ꮡv.visitNodes(node.Members);
+    return v.Factory.UpdateClassDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<ClassDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ClassDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewClassDeclaration(Ꮡnode.of(ClassDeclaration.ᏑClassLikeBase).of(ClassLikeBase.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.HeritageClauses, node.Members), Ꮡnode.of(ClassDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewClassDeclaration(Ꮡnode.of(ClassDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.HeritageClauses, node.Members), Ꮡnode.of(ClassDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ClassDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ClassDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsClassDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2425,9 +2285,7 @@ partial struct ClassExpression {
     /*embed*/ public ClassLikeBase ClassLikeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewClassExpression(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
+internal static ж<Node> NewClassExpression⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2440,41 +2298,42 @@ public static ж<Node> NewClassExpression(this ref NodeFactory f, ж<ModifierLis
     return f.newNode(KindClassExpression, new ClassExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateClassExpression(this ref NodeFactory f, ж<ClassExpression> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
+internal static ж<Node> UpdateClassExpression⁔(/*this*/ ref NodeFactory f, ж<ClassExpression> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<ClassElementList> members) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || typeParameters != node.TypeParameters || heritageClauses != node.HeritageClauses || members != node.Members) {
-        return updateNode(f.NewClassExpression(Ꮡmodifiers, Ꮡname, typeParameters, heritageClauses, members), Ꮡnode.of(ClassExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewClassExpression(Ꮡmodifiers, Ꮡname, typeParameters, heritageClauses, members), Ꮡnode.of(ClassExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ClassExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ClassExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛClassExpression {
-
-public static bool ForEachChild(this ref ClassExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ClassExpression node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.HeritageClauses) || visitNodeList(v, node.Members);
 }
 
-public static ж<Node> VisitEachChild(this ж<ClassExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ClassExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateClassExpression(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.HeritageClauses), Ꮡv.visitNodes(node.Members));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ4 = Ꮡv.visitNodes(node.HeritageClauses);
+    var evalᴛ5 = Ꮡv.visitNodes(node.Members);
+    return v.Factory.UpdateClassExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<ClassExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ClassExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewClassExpression(Ꮡnode.of(ClassExpression.ᏑClassLikeBase).of(ClassLikeBase.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.HeritageClauses, node.Members), Ꮡnode.of(ClassExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewClassExpression(Ꮡnode.of(ClassExpression.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.HeritageClauses, node.Members), Ꮡnode.of(ClassExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ClassExpression node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ClassExpression node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsClassExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2489,44 +2348,39 @@ partial struct HeritageClause {
     public ж<HeritageClauseElementList> Types;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewHeritageClause(this ref NodeFactory f, Kind token, ж<HeritageClauseElementList> types) {
+internal static ж<Node> NewHeritageClause⁔(/*this*/ ref NodeFactory f, Kind token, ж<HeritageClauseElementList> types) {
     var data = f.heritageClauseArena.New();
     data.Token = token;
     data.Types = types;
     return f.newNode(KindHeritageClause, new HeritageClauseжnodeData(data));
 }
 
-public static ж<Node> UpdateHeritageClause(this ref NodeFactory f, ж<HeritageClause> Ꮡnode, Kind token, ж<HeritageClauseElementList> types) {
+internal static ж<Node> UpdateHeritageClause⁔(/*this*/ ref NodeFactory f, ж<HeritageClause> Ꮡnode, Kind token, ж<HeritageClauseElementList> types) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (token != node.Token || types != node.Types) {
-        return updateNode(f.NewHeritageClause(token, types), Ꮡnode.of(HeritageClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewHeritageClause(token, types), Ꮡnode.of(HeritageClause.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(HeritageClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(HeritageClause.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛHeritageClause {
-
-public static bool ForEachChild(this ref HeritageClause node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref HeritageClause node, Visitor v) {
     return visitNodeList(v, node.Types);
 }
 
-public static ж<Node> VisitEachChild(this ж<HeritageClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<HeritageClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateHeritageClause(Ꮡnode, node.Token, Ꮡv.visitNodes(node.Types));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Types);
+    return v.Factory.UpdateHeritageClause(Ꮡnode, node.Token, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<HeritageClause> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<HeritageClause> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewHeritageClause(node.Token, node.Types), Ꮡnode.of(HeritageClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewHeritageClause(node.Token, node.Types), Ꮡnode.of(HeritageClause.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsHeritageClause(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2546,9 +2400,7 @@ partial struct InterfaceDeclaration {
     public ж<TypeElementList> Members;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewInterfaceDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<TypeElementList> members) {
+internal static ж<Node> NewInterfaceDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<TypeElementList> members) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2561,41 +2413,42 @@ public static ж<Node> NewInterfaceDeclaration(this ref NodeFactory f, ж<Modifi
     return f.newNode(KindInterfaceDeclaration, new InterfaceDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateInterfaceDeclaration(this ref NodeFactory f, ж<InterfaceDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<TypeElementList> members) {
+internal static ж<Node> UpdateInterfaceDeclaration⁔(/*this*/ ref NodeFactory f, ж<InterfaceDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<HeritageClauseList> heritageClauses, ж<TypeElementList> members) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || typeParameters != node.TypeParameters || heritageClauses != node.HeritageClauses || members != node.Members) {
-        return updateNode(f.NewInterfaceDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, heritageClauses, members), Ꮡnode.of(InterfaceDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewInterfaceDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, heritageClauses, members), Ꮡnode.of(InterfaceDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(InterfaceDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(InterfaceDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛInterfaceDeclaration {
-
-public static bool ForEachChild(this ref InterfaceDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref InterfaceDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.HeritageClauses) || visitNodeList(v, node.Members);
 }
 
-public static ж<Node> VisitEachChild(this ж<InterfaceDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<InterfaceDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateInterfaceDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.HeritageClauses), Ꮡv.visitNodes(node.Members));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ4 = Ꮡv.visitNodes(node.HeritageClauses);
+    var evalᴛ5 = Ꮡv.visitNodes(node.Members);
+    return v.Factory.UpdateInterfaceDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<InterfaceDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<InterfaceDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewInterfaceDeclaration(Ꮡnode.of(InterfaceDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.HeritageClauses, node.Members), Ꮡnode.of(InterfaceDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewInterfaceDeclaration(Ꮡnode.of(InterfaceDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.HeritageClauses, node.Members), Ꮡnode.of(InterfaceDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref InterfaceDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref InterfaceDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsInterfaceDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2615,9 +2468,7 @@ partial struct TypeAliasDeclaration {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeAliasDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewTypeAliasDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<TypeNode> typeNode) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2629,7 +2480,7 @@ public static ж<Node> NewTypeAliasDeclaration(this ref NodeFactory f, ж<Modifi
     return f.newNode(KindTypeAliasDeclaration, new TypeAliasDeclarationжnodeData(data));
 }
 
-public static ж<Node> NewJSTypeAliasDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewJSTypeAliasDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<TypeNode> typeNode) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2641,7 +2492,7 @@ public static ж<Node> NewJSTypeAliasDeclaration(this ref NodeFactory f, ж<Modi
     return f.newNode(KindJSTypeAliasDeclaration, new TypeAliasDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeAliasDeclaration(this ref NodeFactory f, ж<TypeAliasDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateTypeAliasDeclaration⁔(/*this*/ ref NodeFactory f, ж<TypeAliasDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
@@ -2649,10 +2500,10 @@ public static ж<Node> UpdateTypeAliasDeclaration(this ref NodeFactory f, ж<Typ
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || typeParameters != node.TypeParameters || typeNode != node.Type) {
         switch (node.Kind) {
         case var ᴛ when ᴛ == KindTypeAliasDeclaration: {
-            return updateNode(f.NewTypeAliasDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, typeNode), Ꮡnode.of(TypeAliasDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+            return updateNode(f.NewTypeAliasDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, typeNode), Ꮡnode.of(TypeAliasDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
         }
         case var ᴛ when ᴛ == KindJSTypeAliasDeclaration: {
-            return updateNode(f.NewJSTypeAliasDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, typeNode), Ꮡnode.of(TypeAliasDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+            return updateNode(f.NewJSTypeAliasDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, typeNode), Ꮡnode.of(TypeAliasDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
         }
         default: {
             throw panic("unexpected kind in UpdateTypeAliasDeclaration: " + node.Kind.String());
@@ -2660,31 +2511,33 @@ public static ж<Node> UpdateTypeAliasDeclaration(this ref NodeFactory f, ж<Typ
         }}
 
     }
-    return Ꮡnode.of(TypeAliasDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeAliasDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeAliasDeclaration {
-
-public static bool ForEachChild(this ref TypeAliasDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TypeAliasDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeAliasDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeAliasDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeAliasDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateTypeAliasDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<TypeAliasDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static ж<Node> Clone⁔(/*this*/ ж<TypeAliasDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == KindTypeAliasDeclaration: {
-        return cloneNode(f.AsNodeFactory().NewTypeAliasDeclaration(Ꮡnode.of(TypeAliasDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.Type), Ꮡnode.of(TypeAliasDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+        return cloneNode(f.AsNodeFactory().NewTypeAliasDeclaration(Ꮡnode.of(TypeAliasDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.Type), Ꮡnode.of(TypeAliasDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
     }
     case var ᴛ when ᴛ == KindJSTypeAliasDeclaration: {
-        return cloneNode(f.AsNodeFactory().NewJSTypeAliasDeclaration(Ꮡnode.of(TypeAliasDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.Type), Ꮡnode.of(TypeAliasDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+        return cloneNode(f.AsNodeFactory().NewJSTypeAliasDeclaration(Ꮡnode.of(TypeAliasDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.TypeParameters, node.Type), Ꮡnode.of(TypeAliasDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
     }
     default: {
         throw panic("unexpected kind in TypeAliasDeclaration.Clone: " + node.Kind.String());
@@ -2693,11 +2546,9 @@ public static ж<Node> Clone(this ж<TypeAliasDeclaration> Ꮡnode, NodeFactoryC
 
 }
 
-public static ж<DeclarationName> Name(this ref TypeAliasDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref TypeAliasDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsTypeAliasDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2719,9 +2570,7 @@ partial struct EnumMember {
     public ж<Expression> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewEnumMember(this ref NodeFactory f, ж<PropertyName> Ꮡname, ж<Expression> initializer) {
+internal static ж<Node> NewEnumMember⁔(/*this*/ ref NodeFactory f, ж<PropertyName> Ꮡname, ж<Expression> initializer) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new EnumMember());
@@ -2730,40 +2579,38 @@ public static ж<Node> NewEnumMember(this ref NodeFactory f, ж<PropertyName> �
     return f.newNode(KindEnumMember, new EnumMemberжnodeData(data));
 }
 
-public static ж<Node> UpdateEnumMember(this ref NodeFactory f, ж<EnumMember> Ꮡnode, ж<PropertyName> Ꮡname, ж<Expression> initializer) {
+internal static ж<Node> UpdateEnumMember⁔(/*this*/ ref NodeFactory f, ж<EnumMember> Ꮡnode, ж<PropertyName> Ꮡname, ж<Expression> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name || initializer != node.Initializer) {
-        return updateNode(f.NewEnumMember(Ꮡname, initializer), Ꮡnode.of(EnumMember.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewEnumMember(Ꮡname, initializer), Ꮡnode.of(EnumMember.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(EnumMember.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(EnumMember.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛEnumMember {
-
-public static bool ForEachChild(this ref EnumMember node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref EnumMember node, Visitor v) {
     return visit(v, node.name) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<EnumMember> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<EnumMember> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateEnumMember(Ꮡnode, Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    var evalᴛ2 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdateEnumMember(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<EnumMember> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<EnumMember> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewEnumMember(node.name, node.Initializer), Ꮡnode.of(EnumMember.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewEnumMember(node.name, node.Initializer), Ꮡnode.of(EnumMember.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref EnumMember node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref EnumMember node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsEnumMember(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2781,9 +2628,7 @@ partial struct EnumDeclaration {
     public ж<EnumMemberList> Members;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewEnumDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<EnumMemberList> members) {
+internal static ж<Node> NewEnumDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<EnumMemberList> members) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -2794,41 +2639,40 @@ public static ж<Node> NewEnumDeclaration(this ref NodeFactory f, ж<ModifierLis
     return f.newNode(KindEnumDeclaration, new EnumDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateEnumDeclaration(this ref NodeFactory f, ж<EnumDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<EnumMemberList> members) {
+internal static ж<Node> UpdateEnumDeclaration⁔(/*this*/ ref NodeFactory f, ж<EnumDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<EnumMemberList> members) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || members != node.Members) {
-        return updateNode(f.NewEnumDeclaration(Ꮡmodifiers, Ꮡname, members), Ꮡnode.of(EnumDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewEnumDeclaration(Ꮡmodifiers, Ꮡname, members), Ꮡnode.of(EnumDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(EnumDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(EnumDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛEnumDeclaration {
-
-public static bool ForEachChild(this ref EnumDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref EnumDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visitNodeList(v, node.Members);
 }
 
-public static ж<Node> VisitEachChild(this ж<EnumDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<EnumDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateEnumDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.Members));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Members);
+    return v.Factory.UpdateEnumDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<EnumDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<EnumDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewEnumDeclaration(Ꮡnode.of(EnumDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.Members), Ꮡnode.of(EnumDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewEnumDeclaration(Ꮡnode.of(EnumDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.Members), Ꮡnode.of(EnumDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref EnumDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref EnumDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsEnumDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2842,47 +2686,42 @@ partial struct ModuleBlock {
     public ж<StatementList> Statements;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewModuleBlock(this ref NodeFactory f, ж<StatementList> statements) {
+internal static ж<Node> NewModuleBlock⁔(/*this*/ ref NodeFactory f, ж<StatementList> statements) {
     var data = Ꮡ(new ModuleBlock());
     data.Value.Statements = statements;
     return f.newNode(KindModuleBlock, new ModuleBlockжnodeData(data));
 }
 
-public static ж<Node> UpdateModuleBlock(this ref NodeFactory f, ж<ModuleBlock> Ꮡnode, ж<StatementList> statements) {
+internal static ж<Node> UpdateModuleBlock⁔(/*this*/ ref NodeFactory f, ж<ModuleBlock> Ꮡnode, ж<StatementList> statements) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (statements != node.Statements) {
-        return updateNode(f.NewModuleBlock(statements), Ꮡnode.of(ModuleBlock.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewModuleBlock(statements), Ꮡnode.of(ModuleBlock.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ModuleBlock.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ModuleBlock.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛModuleBlock {
-
-public static bool ForEachChild(this ref ModuleBlock node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ModuleBlock node, Visitor v) {
     return visitNodeList(v, node.Statements);
 }
 
-public static ж<Node> VisitEachChild(this ж<ModuleBlock> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ModuleBlock> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateModuleBlock(Ꮡnode, Ꮡv.visitNodes(node.Statements));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Statements);
+    return v.Factory.UpdateModuleBlock(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ModuleBlock> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ModuleBlock> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewModuleBlock(node.Statements), Ꮡnode.of(ModuleBlock.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewModuleBlock(node.Statements), Ꮡnode.of(ModuleBlock.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ModuleBlock node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ModuleBlock node) {
     return propagateNodeListSubtreeFacts(node.Statements, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsModuleBlock(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2894,20 +2733,14 @@ partial struct NotEmittedStatement {
     /*embed*/ public StatementBase StatementBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNotEmittedStatement(this ref NodeFactory f) {
+internal static ж<Node> NewNotEmittedStatement⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new NotEmittedStatement());
     return f.newNode(KindNotEmittedStatement, new NotEmittedStatementжnodeData(data));
 }
 
-} partial class astᴛNotEmittedStatement {
-
-public static ж<Node> Clone(this ж<NotEmittedStatement> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewNotEmittedStatement(), Ꮡnode.of(NotEmittedStatement.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NotEmittedStatement> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewNotEmittedStatement(), Ꮡnode.of(NotEmittedStatement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsNotEmittedStatement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2920,20 +2753,14 @@ partial struct NotEmittedTypeElement {
     /*embed*/ public NodeBase NodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNotEmittedTypeElement(this ref NodeFactory f) {
+internal static ж<Node> NewNotEmittedTypeElement⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new NotEmittedTypeElement());
     return f.newNode(KindNotEmittedTypeElement, new NotEmittedTypeElementжnodeData(data));
 }
 
-} partial class astᴛNotEmittedTypeElement {
-
-public static ж<Node> Clone(this ж<NotEmittedTypeElement> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewNotEmittedTypeElement(), Ꮡnode.of(NotEmittedTypeElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NotEmittedTypeElement> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewNotEmittedTypeElement(), Ꮡnode.of(NotEmittedTypeElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsNotEmittedTypeElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2951,9 +2778,7 @@ partial struct ImportDeclaration {
     public ж<ImportAttributesNode> Attributes;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewImportDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
+internal static ж<Node> NewImportDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ImportDeclaration());
@@ -2964,7 +2789,7 @@ public static ж<Node> NewImportDeclaration(this ref NodeFactory f, ж<ModifierL
     return f.newNode(KindImportDeclaration, new ImportDeclarationжnodeData(data));
 }
 
-public static ж<Node> NewJSImportDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
+internal static ж<Node> NewJSImportDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ImportDeclaration());
@@ -2975,17 +2800,17 @@ public static ж<Node> NewJSImportDeclaration(this ref NodeFactory f, ж<Modifie
     return f.newNode(KindJSImportDeclaration, new ImportDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateImportDeclaration(this ref NodeFactory f, ж<ImportDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
+internal static ж<Node> UpdateImportDeclaration⁔(/*this*/ ref NodeFactory f, ж<ImportDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || importClause != node.ImportClause || moduleSpecifier != node.ModuleSpecifier || attributes != node.Attributes) {
         switch (node.Kind) {
         case var ᴛ when ᴛ == KindImportDeclaration: {
-            return updateNode(f.NewImportDeclaration(Ꮡmodifiers, importClause, moduleSpecifier, attributes), Ꮡnode.of(ImportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+            return updateNode(f.NewImportDeclaration(Ꮡmodifiers, importClause, moduleSpecifier, attributes), Ꮡnode.of(ImportDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
         }
         case var ᴛ when ᴛ == KindJSImportDeclaration: {
-            return updateNode(f.NewJSImportDeclaration(Ꮡmodifiers, importClause, moduleSpecifier, attributes), Ꮡnode.of(ImportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+            return updateNode(f.NewJSImportDeclaration(Ꮡmodifiers, importClause, moduleSpecifier, attributes), Ꮡnode.of(ImportDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
         }
         default: {
             throw panic("unexpected kind in UpdateImportDeclaration: " + node.Kind.String());
@@ -2993,31 +2818,33 @@ public static ж<Node> UpdateImportDeclaration(this ref NodeFactory f, ж<Import
         }}
 
     }
-    return Ꮡnode.of(ImportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ImportDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛImportDeclaration {
-
-public static bool ForEachChild(this ref ImportDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ImportDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.ImportClause) || visit(v, node.ModuleSpecifier) || visit(v, node.Attributes);
 }
 
-public static ж<Node> VisitEachChild(this ж<ImportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ImportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateImportDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.ImportClause), Ꮡv.visitNode(node.ModuleSpecifier), Ꮡv.visitNode(node.Attributes));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.ImportClause);
+    var evalᴛ3 = Ꮡv.visitNode(node.ModuleSpecifier);
+    var evalᴛ4 = Ꮡv.visitNode(node.Attributes);
+    return v.Factory.UpdateImportDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ImportDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static ж<Node> Clone⁔(/*this*/ ж<ImportDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == KindImportDeclaration: {
-        return cloneNode(f.AsNodeFactory().NewImportDeclaration(Ꮡnode.of(ImportDeclaration.ᏑModifiersBase).Modifiers(), node.ImportClause, node.ModuleSpecifier, node.Attributes), Ꮡnode.of(ImportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+        return cloneNode(f.AsNodeFactory().NewImportDeclaration(Ꮡnode.of(ImportDeclaration.ᏑModifiersBase).Modifiers(), node.ImportClause, node.ModuleSpecifier, node.Attributes), Ꮡnode.of(ImportDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
     }
     case var ᴛ when ᴛ == KindJSImportDeclaration: {
-        return cloneNode(f.AsNodeFactory().NewJSImportDeclaration(Ꮡnode.of(ImportDeclaration.ᏑModifiersBase).Modifiers(), node.ImportClause, node.ModuleSpecifier, node.Attributes), Ꮡnode.of(ImportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+        return cloneNode(f.AsNodeFactory().NewJSImportDeclaration(Ꮡnode.of(ImportDeclaration.ᏑModifiersBase).Modifiers(), node.ImportClause, node.ModuleSpecifier, node.Attributes), Ꮡnode.of(ImportDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
     }
     default: {
         throw panic("unexpected kind in ImportDeclaration.Clone: " + node.Kind.String());
@@ -3026,11 +2853,9 @@ public static ж<Node> Clone(this ж<ImportDeclaration> Ꮡnode, NodeFactoryCoer
 
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ImportDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ImportDeclaration node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.ImportClause)) | propagateSubtreeFacts(node.ModuleSpecifier)) | propagateSubtreeFacts(node.Attributes));
 }
-
-} partial class ast_package {
 
 public static bool IsImportDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3049,47 +2874,42 @@ partial struct ExternalModuleReference {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewExternalModuleReference(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewExternalModuleReference⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new ExternalModuleReference());
     data.Value.Expression = expression;
     return f.newNode(KindExternalModuleReference, new ExternalModuleReferenceжnodeData(data));
 }
 
-public static ж<Node> UpdateExternalModuleReference(this ref NodeFactory f, ж<ExternalModuleReference> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateExternalModuleReference⁔(/*this*/ ref NodeFactory f, ж<ExternalModuleReference> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewExternalModuleReference(expression), Ꮡnode.of(ExternalModuleReference.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewExternalModuleReference(expression), Ꮡnode.of(ExternalModuleReference.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ExternalModuleReference.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ExternalModuleReference.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛExternalModuleReference {
-
-public static bool ForEachChild(this ref ExternalModuleReference node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ExternalModuleReference node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ExternalModuleReference> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ExternalModuleReference> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateExternalModuleReference(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateExternalModuleReference(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ExternalModuleReference> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ExternalModuleReference> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewExternalModuleReference(node.Expression), Ꮡnode.of(ExternalModuleReference.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewExternalModuleReference(node.Expression), Ꮡnode.of(ExternalModuleReference.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ExternalModuleReference node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ExternalModuleReference node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsExternalModuleReference(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3104,9 +2924,7 @@ partial struct NamespaceImport {
     internal ж<IdentifierNode> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNamespaceImport(this ref NodeFactory f, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> NewNamespaceImport⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new NamespaceImport());
@@ -3114,44 +2932,41 @@ public static ж<Node> NewNamespaceImport(this ref NodeFactory f, ж<IdentifierN
     return f.newNode(KindNamespaceImport, new NamespaceImportжnodeData(data));
 }
 
-public static ж<Node> UpdateNamespaceImport(this ref NodeFactory f, ж<NamespaceImport> Ꮡnode, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> UpdateNamespaceImport⁔(/*this*/ ref NodeFactory f, ж<NamespaceImport> Ꮡnode, ж<IdentifierNode> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name) {
-        return updateNode(f.NewNamespaceImport(Ꮡname), Ꮡnode.of(NamespaceImport.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNamespaceImport(Ꮡname), Ꮡnode.of(NamespaceImport.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NamespaceImport.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NamespaceImport.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNamespaceImport {
-
-public static bool ForEachChild(this ref NamespaceImport node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref NamespaceImport node, Visitor v) {
     return visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<NamespaceImport> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NamespaceImport> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNamespaceImport(Ꮡnode, Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateNamespaceImport(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<NamespaceImport> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NamespaceImport> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNamespaceImport(node.name), Ꮡnode.of(NamespaceImport.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNamespaceImport(node.name), Ꮡnode.of(NamespaceImport.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref NamespaceImport node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NamespaceImport node) {
     return propagateSubtreeFacts(node.name);
 }
 
-public static ж<DeclarationName> Name(this ref NamespaceImport node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref NamespaceImport node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsNamespaceImport(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3165,47 +2980,42 @@ partial struct NamedImports {
     public ж<ImportSpecifierList> Elements;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNamedImports(this ref NodeFactory f, ж<ImportSpecifierList> elements) {
+internal static ж<Node> NewNamedImports⁔(/*this*/ ref NodeFactory f, ж<ImportSpecifierList> elements) {
     var data = Ꮡ(new NamedImports());
     data.Value.Elements = elements;
     return f.newNode(KindNamedImports, new NamedImportsжnodeData(data));
 }
 
-public static ж<Node> UpdateNamedImports(this ref NodeFactory f, ж<NamedImports> Ꮡnode, ж<ImportSpecifierList> elements) {
+internal static ж<Node> UpdateNamedImports⁔(/*this*/ ref NodeFactory f, ж<NamedImports> Ꮡnode, ж<ImportSpecifierList> elements) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (elements != node.Elements) {
-        return updateNode(f.NewNamedImports(elements), Ꮡnode.of(NamedImports.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNamedImports(elements), Ꮡnode.of(NamedImports.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NamedImports.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NamedImports.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNamedImports {
-
-public static bool ForEachChild(this ref NamedImports node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref NamedImports node, Visitor v) {
     return visitNodeList(v, node.Elements);
 }
 
-public static ж<Node> VisitEachChild(this ж<NamedImports> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NamedImports> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNamedImports(Ꮡnode, Ꮡv.visitNodes(node.Elements));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Elements);
+    return v.Factory.UpdateNamedImports(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<NamedImports> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NamedImports> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNamedImports(node.Elements), Ꮡnode.of(NamedImports.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNamedImports(node.Elements), Ꮡnode.of(NamedImports.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref NamedImports node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NamedImports node) {
     return propagateNodeListSubtreeFacts(node.Elements, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsNamedImports(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3223,9 +3033,7 @@ partial struct ExportAssignment {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewExportAssignment(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, bool isExportEquals, ж<TypeNode> typeNode, ж<Expression> expression) {
+internal static ж<Node> NewExportAssignment⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, bool isExportEquals, ж<TypeNode> typeNode, ж<Expression> expression) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ExportAssignment());
@@ -3236,36 +3044,35 @@ public static ж<Node> NewExportAssignment(this ref NodeFactory f, ж<ModifierLi
     return f.newNode(KindExportAssignment, new ExportAssignmentжnodeData(data));
 }
 
-public static ж<Node> UpdateExportAssignment(this ref NodeFactory f, ж<ExportAssignment> Ꮡnode, ж<ModifierList> Ꮡmodifiers, bool isExportEquals, ж<TypeNode> typeNode, ж<Expression> expression) {
+internal static ж<Node> UpdateExportAssignment⁔(/*this*/ ref NodeFactory f, ж<ExportAssignment> Ꮡnode, ж<ModifierList> Ꮡmodifiers, bool isExportEquals, ж<TypeNode> typeNode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || isExportEquals != node.IsExportEquals || typeNode != node.Type || expression != node.Expression) {
-        return updateNode(f.NewExportAssignment(Ꮡmodifiers, isExportEquals, typeNode, expression), Ꮡnode.of(ExportAssignment.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewExportAssignment(Ꮡmodifiers, isExportEquals, typeNode, expression), Ꮡnode.of(ExportAssignment.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ExportAssignment.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ExportAssignment.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛExportAssignment {
-
-public static bool ForEachChild(this ref ExportAssignment node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ExportAssignment node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.Type) || visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ExportAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ExportAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateExportAssignment(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), node.IsExportEquals, Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.Type);
+    var evalᴛ3 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateExportAssignment(Ꮡnode, evalᴛ1, node.IsExportEquals, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<ExportAssignment> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ExportAssignment> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewExportAssignment(Ꮡnode.of(ExportAssignment.ᏑModifiersBase).Modifiers(), node.IsExportEquals, node.Type, node.Expression), Ꮡnode.of(ExportAssignment.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewExportAssignment(Ꮡnode.of(ExportAssignment.ᏑModifiersBase).Modifiers(), node.IsExportEquals, node.Type, node.Expression), Ꮡnode.of(ExportAssignment.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsExportAssignment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3281,9 +3088,7 @@ partial struct NamespaceExportDeclaration {
     internal ж<IdentifierNode> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNamespaceExportDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> NewNamespaceExportDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -3293,41 +3098,39 @@ public static ж<Node> NewNamespaceExportDeclaration(this ref NodeFactory f, ж<
     return f.newNode(KindNamespaceExportDeclaration, new NamespaceExportDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateNamespaceExportDeclaration(this ref NodeFactory f, ж<NamespaceExportDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> UpdateNamespaceExportDeclaration⁔(/*this*/ ref NodeFactory f, ж<NamespaceExportDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name) {
-        return updateNode(f.NewNamespaceExportDeclaration(Ꮡmodifiers, Ꮡname), Ꮡnode.of(NamespaceExportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNamespaceExportDeclaration(Ꮡmodifiers, Ꮡname), Ꮡnode.of(NamespaceExportDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NamespaceExportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NamespaceExportDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNamespaceExportDeclaration {
-
-public static bool ForEachChild(this ref NamespaceExportDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref NamespaceExportDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<NamespaceExportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NamespaceExportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNamespaceExportDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateNamespaceExportDeclaration(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<NamespaceExportDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NamespaceExportDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNamespaceExportDeclaration(Ꮡnode.of(NamespaceExportDeclaration.ᏑModifiersBase).Modifiers(), node.name), Ꮡnode.of(NamespaceExportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNamespaceExportDeclaration(Ꮡnode.of(NamespaceExportDeclaration.ᏑModifiersBase).Modifiers(), node.name), Ꮡnode.of(NamespaceExportDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref NamespaceExportDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref NamespaceExportDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsNamespaceExportDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3341,9 +3144,7 @@ partial struct NamespaceExport {
     internal ж<ModuleExportName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNamespaceExport(this ref NodeFactory f, ж<ModuleExportName> Ꮡname) {
+internal static ж<Node> NewNamespaceExport⁔(/*this*/ ref NodeFactory f, ж<ModuleExportName> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new NamespaceExport());
@@ -3351,44 +3152,41 @@ public static ж<Node> NewNamespaceExport(this ref NodeFactory f, ж<ModuleExpor
     return f.newNode(KindNamespaceExport, new NamespaceExportжnodeData(data));
 }
 
-public static ж<Node> UpdateNamespaceExport(this ref NodeFactory f, ж<NamespaceExport> Ꮡnode, ж<ModuleExportName> Ꮡname) {
+internal static ж<Node> UpdateNamespaceExport⁔(/*this*/ ref NodeFactory f, ж<NamespaceExport> Ꮡnode, ж<ModuleExportName> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name) {
-        return updateNode(f.NewNamespaceExport(Ꮡname), Ꮡnode.of(NamespaceExport.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNamespaceExport(Ꮡname), Ꮡnode.of(NamespaceExport.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NamespaceExport.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NamespaceExport.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNamespaceExport {
-
-public static bool ForEachChild(this ref NamespaceExport node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref NamespaceExport node, Visitor v) {
     return visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<NamespaceExport> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NamespaceExport> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNamespaceExport(Ꮡnode, Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateNamespaceExport(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<NamespaceExport> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NamespaceExport> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNamespaceExport(node.name), Ꮡnode.of(NamespaceExport.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNamespaceExport(node.name), Ꮡnode.of(NamespaceExport.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref NamespaceExport node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NamespaceExport node) {
     return propagateSubtreeFacts(node.name);
 }
 
-public static ж<DeclarationName> Name(this ref NamespaceExport node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref NamespaceExport node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsNamespaceExport(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3402,47 +3200,42 @@ partial struct NamedExports {
     public ж<ExportSpecifierList> Elements;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNamedExports(this ref NodeFactory f, ж<ExportSpecifierList> elements) {
+internal static ж<Node> NewNamedExports⁔(/*this*/ ref NodeFactory f, ж<ExportSpecifierList> elements) {
     var data = Ꮡ(new NamedExports());
     data.Value.Elements = elements;
     return f.newNode(KindNamedExports, new NamedExportsжnodeData(data));
 }
 
-public static ж<Node> UpdateNamedExports(this ref NodeFactory f, ж<NamedExports> Ꮡnode, ж<ExportSpecifierList> elements) {
+internal static ж<Node> UpdateNamedExports⁔(/*this*/ ref NodeFactory f, ж<NamedExports> Ꮡnode, ж<ExportSpecifierList> elements) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (elements != node.Elements) {
-        return updateNode(f.NewNamedExports(elements), Ꮡnode.of(NamedExports.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNamedExports(elements), Ꮡnode.of(NamedExports.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NamedExports.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NamedExports.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNamedExports {
-
-public static bool ForEachChild(this ref NamedExports node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref NamedExports node, Visitor v) {
     return visitNodeList(v, node.Elements);
 }
 
-public static ж<Node> VisitEachChild(this ж<NamedExports> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NamedExports> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNamedExports(Ꮡnode, Ꮡv.visitNodes(node.Elements));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Elements);
+    return v.Factory.UpdateNamedExports(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<NamedExports> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NamedExports> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNamedExports(node.Elements), Ꮡnode.of(NamedExports.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNamedExports(node.Elements), Ꮡnode.of(NamedExports.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref NamedExports node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NamedExports node) {
     return propagateNodeListSubtreeFacts(node.Elements, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsNamedExports(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3460,9 +3253,7 @@ partial struct ExportSpecifier {
     internal ж<ModuleExportName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewExportSpecifier(this ref NodeFactory f, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<ModuleExportName> Ꮡname) {
+internal static ж<Node> NewExportSpecifier⁔(/*this*/ ref NodeFactory f, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<ModuleExportName> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new ExportSpecifier());
@@ -3472,40 +3263,38 @@ public static ж<Node> NewExportSpecifier(this ref NodeFactory f, bool isTypeOnl
     return f.newNode(KindExportSpecifier, new ExportSpecifierжnodeData(data));
 }
 
-public static ж<Node> UpdateExportSpecifier(this ref NodeFactory f, ж<ExportSpecifier> Ꮡnode, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<ModuleExportName> Ꮡname) {
+internal static ж<Node> UpdateExportSpecifier⁔(/*this*/ ref NodeFactory f, ж<ExportSpecifier> Ꮡnode, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<ModuleExportName> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (isTypeOnly != node.IsTypeOnly || propertyName != node.PropertyName || Ꮡname != node.name) {
-        return updateNode(f.NewExportSpecifier(isTypeOnly, propertyName, Ꮡname), Ꮡnode.of(ExportSpecifier.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewExportSpecifier(isTypeOnly, propertyName, Ꮡname), Ꮡnode.of(ExportSpecifier.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ExportSpecifier.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ExportSpecifier.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛExportSpecifier {
-
-public static bool ForEachChild(this ref ExportSpecifier node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ExportSpecifier node, Visitor v) {
     return visit(v, node.PropertyName) || visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<ExportSpecifier> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ExportSpecifier> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateExportSpecifier(Ꮡnode, node.IsTypeOnly, Ꮡv.visitNode(node.PropertyName), Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitNode(node.PropertyName);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateExportSpecifier(Ꮡnode, node.IsTypeOnly, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<ExportSpecifier> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ExportSpecifier> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewExportSpecifier(node.IsTypeOnly, node.PropertyName, node.name), Ꮡnode.of(ExportSpecifier.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewExportSpecifier(node.IsTypeOnly, node.PropertyName, node.name), Ꮡnode.of(ExportSpecifier.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ExportSpecifier node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ExportSpecifier node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsExportSpecifier(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3521,9 +3310,7 @@ partial struct CallSignatureDeclaration {
     /*embed*/ public FunctionLikeBase FunctionLikeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewCallSignatureDeclaration(this ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewCallSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     var data = Ꮡ(new CallSignatureDeclaration());
     data.Value.TypeParameters = typeParameters;
     data.Value.Parameters = parameters;
@@ -3531,35 +3318,34 @@ public static ж<Node> NewCallSignatureDeclaration(this ref NodeFactory f, ж<Ty
     return f.newNode(KindCallSignature, new CallSignatureDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateCallSignatureDeclaration(this ref NodeFactory f, ж<CallSignatureDeclaration> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateCallSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<CallSignatureDeclaration> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type) {
-        return updateNode(f.NewCallSignatureDeclaration(typeParameters, parameters, typeNode), Ꮡnode.of(CallSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewCallSignatureDeclaration(typeParameters, parameters, typeNode), Ꮡnode.of(CallSignatureDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(CallSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(CallSignatureDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛCallSignatureDeclaration {
-
-public static bool ForEachChild(this ref CallSignatureDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref CallSignatureDeclaration node, Visitor v) {
     return visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<CallSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<CallSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateCallSignatureDeclaration(Ꮡnode, Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.Parameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Parameters);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateCallSignatureDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<CallSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<CallSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewCallSignatureDeclaration(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(CallSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewCallSignatureDeclaration(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(CallSignatureDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsCallSignatureDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3575,9 +3361,7 @@ partial struct ConstructSignatureDeclaration {
     /*embed*/ public FunctionLikeBase FunctionLikeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewConstructSignatureDeclaration(this ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewConstructSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     var data = f.constructSignatureDeclarationArena.New();
     data.Value.TypeParameters = typeParameters;
     data.Value.Parameters = parameters;
@@ -3585,35 +3369,34 @@ public static ж<Node> NewConstructSignatureDeclaration(this ref NodeFactory f, 
     return f.newNode(KindConstructSignature, new ConstructSignatureDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateConstructSignatureDeclaration(this ref NodeFactory f, ж<ConstructSignatureDeclaration> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateConstructSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<ConstructSignatureDeclaration> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type) {
-        return updateNode(f.NewConstructSignatureDeclaration(typeParameters, parameters, typeNode), Ꮡnode.of(ConstructSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewConstructSignatureDeclaration(typeParameters, parameters, typeNode), Ꮡnode.of(ConstructSignatureDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ConstructSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ConstructSignatureDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛConstructSignatureDeclaration {
-
-public static bool ForEachChild(this ref ConstructSignatureDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ConstructSignatureDeclaration node, Visitor v) {
     return visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<ConstructSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ConstructSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateConstructSignatureDeclaration(Ꮡnode, Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.Parameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Parameters);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateConstructSignatureDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<ConstructSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ConstructSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewConstructSignatureDeclaration(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(ConstructSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewConstructSignatureDeclaration(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(ConstructSignatureDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsConstructSignatureDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3631,9 +3414,7 @@ partial struct ConstructorDeclaration {
     public ж<FlowNode> ReturnFlowNode;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewConstructorDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> NewConstructorDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ConstructorDeclaration());
@@ -3646,36 +3427,38 @@ public static ж<Node> NewConstructorDeclaration(this ref NodeFactory f, ж<Modi
     return f.newNode(KindConstructor, new ConstructorDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateConstructorDeclaration(this ref NodeFactory f, ж<ConstructorDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> UpdateConstructorDeclaration⁔(/*this*/ ref NodeFactory f, ж<ConstructorDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type || fullSignature != node.FullSignature || body != node.Body) {
-        return updateNode(f.NewConstructorDeclaration(Ꮡmodifiers, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(ConstructorDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewConstructorDeclaration(Ꮡmodifiers, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(ConstructorDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ConstructorDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ConstructorDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛConstructorDeclaration {
-
-public static bool ForEachChild(this ref ConstructorDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ConstructorDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type) || visit(v, node.FullSignature) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<ConstructorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ConstructorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateConstructorDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitParameters(node.Parameters), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.FullSignature), Ꮡv.visitFunctionBody(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ3 = Ꮡv.visitParameters(node.Parameters);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    var evalᴛ5 = Ꮡv.visitNode(node.FullSignature);
+    var evalᴛ6 = Ꮡv.visitFunctionBody(node.Body);
+    return v.Factory.UpdateConstructorDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6);
 }
 
-public static ж<Node> Clone(this ж<ConstructorDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ConstructorDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewConstructorDeclaration(Ꮡnode.of(ConstructorDeclaration.ᏑModifiersBase).Modifiers(), node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(ConstructorDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewConstructorDeclaration(Ꮡnode.of(ConstructorDeclaration.ᏑModifiersBase).Modifiers(), node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(ConstructorDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsConstructorDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3687,9 +3470,7 @@ partial struct GetAccessorDeclaration {
     /*embed*/ public AccessorDeclarationBase AccessorDeclarationBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewGetAccessorDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> NewGetAccessorDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -3704,41 +3485,44 @@ public static ж<Node> NewGetAccessorDeclaration(this ref NodeFactory f, ж<Modi
     return f.newNode(KindGetAccessor, new GetAccessorDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateGetAccessorDeclaration(this ref NodeFactory f, ж<GetAccessorDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> UpdateGetAccessorDeclaration⁔(/*this*/ ref NodeFactory f, ж<GetAccessorDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type || fullSignature != node.FullSignature || body != node.Body) {
-        return updateNode(f.NewGetAccessorDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewGetAccessorDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(GetAccessorDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(GetAccessorDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛGetAccessorDeclaration {
-
-public static bool ForEachChild(this ref GetAccessorDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref GetAccessorDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type) || visit(v, node.FullSignature) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<GetAccessorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<GetAccessorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateGetAccessorDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitParameters(node.Parameters), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.FullSignature), Ꮡv.visitFunctionBody(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ4 = Ꮡv.visitParameters(node.Parameters);
+    var evalᴛ5 = Ꮡv.visitNode(node.Type);
+    var evalᴛ6 = Ꮡv.visitNode(node.FullSignature);
+    var evalᴛ7 = Ꮡv.visitFunctionBody(node.Body);
+    return v.Factory.UpdateGetAccessorDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6, evalᴛ7);
 }
 
-public static ж<Node> Clone(this ж<GetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<GetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewGetAccessorDeclaration(Ꮡnode.of(GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(), node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewGetAccessorDeclaration(Ꮡnode.of(GetAccessorDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(GetAccessorDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref GetAccessorDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref GetAccessorDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsGetAccessorDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3750,9 +3534,7 @@ partial struct SetAccessorDeclaration {
     /*embed*/ public AccessorDeclarationBase AccessorDeclarationBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSetAccessorDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> NewSetAccessorDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -3767,41 +3549,44 @@ public static ж<Node> NewSetAccessorDeclaration(this ref NodeFactory f, ж<Modi
     return f.newNode(KindSetAccessor, new SetAccessorDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateSetAccessorDeclaration(this ref NodeFactory f, ж<SetAccessorDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> UpdateSetAccessorDeclaration⁔(/*this*/ ref NodeFactory f, ж<SetAccessorDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type || fullSignature != node.FullSignature || body != node.Body) {
-        return updateNode(f.NewSetAccessorDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSetAccessorDeclaration(Ꮡmodifiers, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(SetAccessorDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SetAccessorDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSetAccessorDeclaration {
-
-public static bool ForEachChild(this ref SetAccessorDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref SetAccessorDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type) || visit(v, node.FullSignature) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<SetAccessorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SetAccessorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSetAccessorDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitParameters(node.Parameters), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.FullSignature), Ꮡv.visitFunctionBody(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ4 = Ꮡv.visitParameters(node.Parameters);
+    var evalᴛ5 = Ꮡv.visitNode(node.Type);
+    var evalᴛ6 = Ꮡv.visitNode(node.FullSignature);
+    var evalᴛ7 = Ꮡv.visitFunctionBody(node.Body);
+    return v.Factory.UpdateSetAccessorDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6, evalᴛ7);
 }
 
-public static ж<Node> Clone(this ж<SetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSetAccessorDeclaration(Ꮡnode.of(SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(), node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(AccessorDeclarationBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSetAccessorDeclaration(Ꮡnode.of(SetAccessorDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(SetAccessorDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref SetAccessorDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref SetAccessorDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsSetAccessorDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3819,9 +3604,7 @@ partial struct IndexSignatureDeclaration {
     /*embed*/ public FunctionLikeBase FunctionLikeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewIndexSignatureDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewIndexSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new IndexSignatureDeclaration());
@@ -3831,36 +3614,35 @@ public static ж<Node> NewIndexSignatureDeclaration(this ref NodeFactory f, ж<M
     return f.newNode(KindIndexSignature, new IndexSignatureDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateIndexSignatureDeclaration(this ref NodeFactory f, ж<IndexSignatureDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateIndexSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<IndexSignatureDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || parameters != node.Parameters || typeNode != node.Type) {
-        return updateNode(f.NewIndexSignatureDeclaration(Ꮡmodifiers, parameters, typeNode), Ꮡnode.of(IndexSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewIndexSignatureDeclaration(Ꮡmodifiers, parameters, typeNode), Ꮡnode.of(IndexSignatureDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(IndexSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(IndexSignatureDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛIndexSignatureDeclaration {
-
-public static bool ForEachChild(this ref IndexSignatureDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref IndexSignatureDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visitNodeList(v, node.Parameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<IndexSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<IndexSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateIndexSignatureDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNodes(node.Parameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Parameters);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateIndexSignatureDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<IndexSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<IndexSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewIndexSignatureDeclaration(Ꮡnode.of(IndexSignatureDeclaration.ᏑModifiersBase).Modifiers(), node.Parameters, node.Type), Ꮡnode.of(IndexSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewIndexSignatureDeclaration(Ꮡnode.of(IndexSignatureDeclaration.ᏑModifiersBase).Modifiers(), node.Parameters, node.Type), Ꮡnode.of(IndexSignatureDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsIndexSignatureDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3877,9 +3659,7 @@ partial struct MethodSignatureDeclaration {
     /*embed*/ public FunctionLikeBase FunctionLikeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewMethodSignatureDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewMethodSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -3893,41 +3673,43 @@ public static ж<Node> NewMethodSignatureDeclaration(this ref NodeFactory f, ж<
     return f.newNode(KindMethodSignature, new MethodSignatureDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateMethodSignatureDeclaration(this ref NodeFactory f, ж<MethodSignatureDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateMethodSignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<MethodSignatureDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || postfixToken != node.PostfixToken || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type) {
-        return updateNode(f.NewMethodSignatureDeclaration(Ꮡmodifiers, Ꮡname, postfixToken, typeParameters, parameters, typeNode), Ꮡnode.of(MethodSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewMethodSignatureDeclaration(Ꮡmodifiers, Ꮡname, postfixToken, typeParameters, parameters, typeNode), Ꮡnode.of(MethodSignatureDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(MethodSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(MethodSignatureDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛMethodSignatureDeclaration {
-
-public static bool ForEachChild(this ref MethodSignatureDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref MethodSignatureDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.PostfixToken) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<MethodSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<MethodSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateMethodSignatureDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.PostfixToken), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.Parameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.PostfixToken);
+    var evalᴛ4 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ5 = Ꮡv.visitNodes(node.Parameters);
+    var evalᴛ6 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateMethodSignatureDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6);
 }
 
-public static ж<Node> Clone(this ж<MethodSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<MethodSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewMethodSignatureDeclaration(Ꮡnode.of(MethodSignatureDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(MethodSignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewMethodSignatureDeclaration(Ꮡnode.of(MethodSignatureDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(MethodSignatureDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref MethodSignatureDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref MethodSignatureDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsMethodSignatureDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -3946,9 +3728,7 @@ partial struct MethodDeclaration {
     /*embed*/ public CompositeBase CompositeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewMethodDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> NewMethodDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -3965,41 +3745,46 @@ public static ж<Node> NewMethodDeclaration(this ref NodeFactory f, ж<ModifierL
     return f.newNode(KindMethodDeclaration, new MethodDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateMethodDeclaration(this ref NodeFactory f, ж<MethodDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> UpdateMethodDeclaration⁔(/*this*/ ref NodeFactory f, ж<MethodDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || asteriskToken != node.AsteriskToken || Ꮡname != node.name || postfixToken != node.PostfixToken || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type || fullSignature != node.FullSignature || body != node.Body) {
-        return updateNode(f.NewMethodDeclaration(Ꮡmodifiers, asteriskToken, Ꮡname, postfixToken, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(MethodDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewMethodDeclaration(Ꮡmodifiers, asteriskToken, Ꮡname, postfixToken, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(MethodDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(MethodDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(MethodDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛMethodDeclaration {
-
-public static bool ForEachChild(this ref MethodDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref MethodDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.AsteriskToken) || visit(v, node.name) || visit(v, node.PostfixToken) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type) || visit(v, node.FullSignature) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<MethodDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<MethodDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateMethodDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.AsteriskToken), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.PostfixToken), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitParameters(node.Parameters), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.FullSignature), Ꮡv.visitFunctionBody(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.AsteriskToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    var evalᴛ4 = Ꮡv.visitNode(node.PostfixToken);
+    var evalᴛ5 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ6 = Ꮡv.visitParameters(node.Parameters);
+    var evalᴛ7 = Ꮡv.visitNode(node.Type);
+    var evalᴛ8 = Ꮡv.visitNode(node.FullSignature);
+    var evalᴛ9 = Ꮡv.visitFunctionBody(node.Body);
+    return v.Factory.UpdateMethodDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6, evalᴛ7, evalᴛ8, evalᴛ9);
 }
 
-public static ж<Node> Clone(this ж<MethodDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<MethodDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewMethodDeclaration(Ꮡnode.of(MethodDeclaration.ᏑNamedMemberBase).Modifiers(), node.AsteriskToken, node.name, node.PostfixToken, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(MethodDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewMethodDeclaration(Ꮡnode.of(MethodDeclaration.ᏑNamedMemberBase).Modifiers(), node.AsteriskToken, node.name, node.PostfixToken, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(MethodDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref MethodDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref MethodDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsMethodDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4017,9 +3802,7 @@ partial struct PropertySignatureDeclaration {
     public ж<Expression> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPropertySignatureDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> NewPropertySignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -4032,41 +3815,42 @@ public static ж<Node> NewPropertySignatureDeclaration(this ref NodeFactory f, �
     return f.newNode(KindPropertySignature, new PropertySignatureDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdatePropertySignatureDeclaration(this ref NodeFactory f, ж<PropertySignatureDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> UpdatePropertySignatureDeclaration⁔(/*this*/ ref NodeFactory f, ж<PropertySignatureDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || postfixToken != node.PostfixToken || typeNode != node.Type || initializer != node.Initializer) {
-        return updateNode(f.NewPropertySignatureDeclaration(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, initializer), Ꮡnode.of(PropertySignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewPropertySignatureDeclaration(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, initializer), Ꮡnode.of(PropertySignatureDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(PropertySignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(PropertySignatureDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛPropertySignatureDeclaration {
-
-public static bool ForEachChild(this ref PropertySignatureDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref PropertySignatureDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.PostfixToken) || visit(v, node.Type) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<PropertySignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<PropertySignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdatePropertySignatureDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.PostfixToken), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.PostfixToken);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    var evalᴛ5 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdatePropertySignatureDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<PropertySignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PropertySignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPropertySignatureDeclaration(Ꮡnode.of(PropertySignatureDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.Initializer), Ꮡnode.of(PropertySignatureDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPropertySignatureDeclaration(Ꮡnode.of(PropertySignatureDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.Initializer), Ꮡnode.of(PropertySignatureDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref PropertySignatureDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref PropertySignatureDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsPropertySignatureDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4084,9 +3868,7 @@ partial struct PropertyDeclaration {
     public ж<Expression> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPropertyDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> NewPropertyDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -4099,41 +3881,42 @@ public static ж<Node> NewPropertyDeclaration(this ref NodeFactory f, ж<Modifie
     return f.newNode(KindPropertyDeclaration, new PropertyDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdatePropertyDeclaration(this ref NodeFactory f, ж<PropertyDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> UpdatePropertyDeclaration⁔(/*this*/ ref NodeFactory f, ж<PropertyDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || postfixToken != node.PostfixToken || typeNode != node.Type || initializer != node.Initializer) {
-        return updateNode(f.NewPropertyDeclaration(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, initializer), Ꮡnode.of(PropertyDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewPropertyDeclaration(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, initializer), Ꮡnode.of(PropertyDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(PropertyDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(PropertyDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛPropertyDeclaration {
-
-public static bool ForEachChild(this ref PropertyDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref PropertyDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.PostfixToken) || visit(v, node.Type) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<PropertyDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<PropertyDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdatePropertyDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.PostfixToken), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.PostfixToken);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    var evalᴛ5 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdatePropertyDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<PropertyDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PropertyDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPropertyDeclaration(Ꮡnode.of(PropertyDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.Initializer), Ꮡnode.of(PropertyDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPropertyDeclaration(Ꮡnode.of(PropertyDeclaration.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.Initializer), Ꮡnode.of(PropertyDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref PropertyDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref PropertyDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsPropertyDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4147,20 +3930,14 @@ partial struct SemicolonClassElement {
     /*embed*/ public DeclarationBase DeclarationBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSemicolonClassElement(this ref NodeFactory f) {
+internal static ж<Node> NewSemicolonClassElement⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new SemicolonClassElement());
     return f.newNode(KindSemicolonClassElement, new SemicolonClassElementжnodeData(data));
 }
 
-} partial class astᴛSemicolonClassElement {
-
-public static ж<Node> Clone(this ж<SemicolonClassElement> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewSemicolonClassElement(), Ꮡnode.of(SemicolonClassElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SemicolonClassElement> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewSemicolonClassElement(), Ꮡnode.of(SemicolonClassElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsSemicolonClassElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4179,9 +3956,7 @@ partial struct ClassStaticBlockDeclaration {
     public ж<FlowNode> ReturnFlowNode;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewClassStaticBlockDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<BlockNode> body) {
+internal static ж<Node> NewClassStaticBlockDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<BlockNode> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ClassStaticBlockDeclaration());
@@ -4190,36 +3965,34 @@ public static ж<Node> NewClassStaticBlockDeclaration(this ref NodeFactory f, ж
     return f.newNode(KindClassStaticBlockDeclaration, new ClassStaticBlockDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateClassStaticBlockDeclaration(this ref NodeFactory f, ж<ClassStaticBlockDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<BlockNode> body) {
+internal static ж<Node> UpdateClassStaticBlockDeclaration⁔(/*this*/ ref NodeFactory f, ж<ClassStaticBlockDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<BlockNode> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || body != node.Body) {
-        return updateNode(f.NewClassStaticBlockDeclaration(Ꮡmodifiers, body), Ꮡnode.of(ClassStaticBlockDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewClassStaticBlockDeclaration(Ꮡmodifiers, body), Ꮡnode.of(ClassStaticBlockDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ClassStaticBlockDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ClassStaticBlockDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛClassStaticBlockDeclaration {
-
-public static bool ForEachChild(this ref ClassStaticBlockDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ClassStaticBlockDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<ClassStaticBlockDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ClassStaticBlockDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateClassStaticBlockDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.Body);
+    return v.Factory.UpdateClassStaticBlockDeclaration(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<ClassStaticBlockDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ClassStaticBlockDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewClassStaticBlockDeclaration(Ꮡnode.of(ClassStaticBlockDeclaration.ᏑModifiersBase).Modifiers(), node.Body), Ꮡnode.of(ClassStaticBlockDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewClassStaticBlockDeclaration(Ꮡnode.of(ClassStaticBlockDeclaration.ᏑModifiersBase).Modifiers(), node.Body), Ꮡnode.of(ClassStaticBlockDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsClassStaticBlockDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4231,20 +4004,14 @@ partial struct OmittedExpression {
     /*embed*/ public ExpressionBase ExpressionBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewOmittedExpression(this ref NodeFactory f) {
+internal static ж<Node> NewOmittedExpression⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new OmittedExpression());
     return f.newNode(KindOmittedExpression, new OmittedExpressionжnodeData(data));
 }
 
-} partial class astᴛOmittedExpression {
-
-public static ж<Node> Clone(this ж<OmittedExpression> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewOmittedExpression(), Ꮡnode.of(OmittedExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<OmittedExpression> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewOmittedExpression(), Ꮡnode.of(OmittedExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsOmittedExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4257,22 +4024,16 @@ partial struct KeywordExpression {
     /*embed*/ public FlowNodeBase FlowNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewKeywordExpression(this ref NodeFactory f, KeywordExpressionSyntaxKind kind) {
+internal static ж<Node> NewKeywordExpression⁔(/*this*/ ref NodeFactory f, KeywordExpressionSyntaxKind kind) {
     var data = f.keywordExpressionArena.New();
     return f.newNode(kind, new KeywordExpressionжnodeData(data));
 }
 
-} partial class astᴛKeywordExpression {
-
-public static ж<Node> Clone(this ж<KeywordExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<KeywordExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewKeywordExpression(node.Kind), Ꮡnode.of(KeywordExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewKeywordExpression(node.Kind), Ꮡnode.of(KeywordExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsKeywordExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4289,9 +4050,7 @@ partial struct StringLiteral {
     /*embed*/ public LiteralExpressionBase LiteralExpressionBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewStringLiteral(this ref NodeFactory f, @string text, TokenFlags tokenFlags) {
+internal static ж<Node> NewStringLiteral⁔(/*this*/ ref NodeFactory f, @string text, TokenFlags tokenFlags) {
     var data = f.stringLiteralArena.New();
     data.Value.Text = text;
     data.TokenFlags = (TokenFlags)(tokenFlags & TokenFlagsStringLiteralFlags);
@@ -4299,15 +4058,11 @@ public static ж<Node> NewStringLiteral(this ref NodeFactory f, @string text, To
     return f.newNode(KindStringLiteral, new StringLiteralжnodeData(data));
 }
 
-} partial class astᴛStringLiteral {
-
-public static ж<Node> Clone(this ж<StringLiteral> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<StringLiteral> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewStringLiteral(node.Text, node.TokenFlags), Ꮡnode.of(StringLiteral.ᏑLiteralExpressionBase).of(LiteralExpressionBase.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewStringLiteral(node.Text, node.TokenFlags), Ꮡnode.of(StringLiteral.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsStringLiteral(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4319,9 +4074,7 @@ partial struct NumericLiteral {
     /*embed*/ public LiteralExpressionBase LiteralExpressionBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNumericLiteral(this ref NodeFactory f, @string text, TokenFlags tokenFlags) {
+internal static ж<Node> NewNumericLiteral⁔(/*this*/ ref NodeFactory f, @string text, TokenFlags tokenFlags) {
     var data = f.numericLiteralArena.New();
     data.Value.Text = text;
     data.TokenFlags = (TokenFlags)(tokenFlags & TokenFlagsNumericLiteralFlags);
@@ -4329,15 +4082,11 @@ public static ж<Node> NewNumericLiteral(this ref NodeFactory f, @string text, T
     return f.newNode(KindNumericLiteral, new NumericLiteralжnodeData(data));
 }
 
-} partial class astᴛNumericLiteral {
-
-public static ж<Node> Clone(this ж<NumericLiteral> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NumericLiteral> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNumericLiteral(node.Text, node.TokenFlags), Ꮡnode.of(NumericLiteral.ᏑLiteralExpressionBase).of(LiteralExpressionBase.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNumericLiteral(node.Text, node.TokenFlags), Ꮡnode.of(NumericLiteral.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsNumericLiteral(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4349,9 +4098,7 @@ partial struct BigIntLiteral {
     /*embed*/ public LiteralExpressionBase LiteralExpressionBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewBigIntLiteral(this ref NodeFactory f, @string text, TokenFlags tokenFlags) {
+internal static ж<Node> NewBigIntLiteral⁔(/*this*/ ref NodeFactory f, @string text, TokenFlags tokenFlags) {
     var data = Ꮡ(new BigIntLiteral());
     data.Value.Text = text;
     data.TokenFlags = (TokenFlags)(tokenFlags & TokenFlagsNumericLiteralFlags);
@@ -4359,15 +4106,11 @@ public static ж<Node> NewBigIntLiteral(this ref NodeFactory f, @string text, To
     return f.newNode(KindBigIntLiteral, new BigIntLiteralжnodeData(data));
 }
 
-} partial class astᴛBigIntLiteral {
-
-public static ж<Node> Clone(this ж<BigIntLiteral> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<BigIntLiteral> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewBigIntLiteral(node.Text, node.TokenFlags), Ꮡnode.of(BigIntLiteral.ᏑLiteralExpressionBase).of(LiteralExpressionBase.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewBigIntLiteral(node.Text, node.TokenFlags), Ꮡnode.of(BigIntLiteral.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsBigIntLiteral(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4379,9 +4122,7 @@ partial struct RegularExpressionLiteral {
     /*embed*/ public LiteralExpressionBase LiteralExpressionBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewRegularExpressionLiteral(this ref NodeFactory f, @string text, TokenFlags tokenFlags) {
+internal static ж<Node> NewRegularExpressionLiteral⁔(/*this*/ ref NodeFactory f, @string text, TokenFlags tokenFlags) {
     var data = Ꮡ(new RegularExpressionLiteral());
     data.Value.Text = text;
     data.TokenFlags = (TokenFlags)(tokenFlags & TokenFlagsRegularExpressionLiteralFlags);
@@ -4389,15 +4130,11 @@ public static ж<Node> NewRegularExpressionLiteral(this ref NodeFactory f, @stri
     return f.newNode(KindRegularExpressionLiteral, new RegularExpressionLiteralжnodeData(data));
 }
 
-} partial class astᴛRegularExpressionLiteral {
-
-public static ж<Node> Clone(this ж<RegularExpressionLiteral> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<RegularExpressionLiteral> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewRegularExpressionLiteral(node.Text, node.TokenFlags), Ꮡnode.of(RegularExpressionLiteral.ᏑLiteralExpressionBase).of(LiteralExpressionBase.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewRegularExpressionLiteral(node.Text, node.TokenFlags), Ꮡnode.of(RegularExpressionLiteral.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsRegularExpressionLiteral(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4411,9 +4148,7 @@ partial struct NoSubstitutionTemplateLiteral {
     /*embed*/ public DeclarationBase DeclarationBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNoSubstitutionTemplateLiteral(this ref NodeFactory f, @string text, TokenFlags templateFlags) {
+internal static ж<Node> NewNoSubstitutionTemplateLiteral⁔(/*this*/ ref NodeFactory f, @string text, TokenFlags templateFlags) {
     var data = Ꮡ(new NoSubstitutionTemplateLiteral());
     data.Value.Text = text;
     data.TemplateFlags = (TokenFlags)(templateFlags & TokenFlagsTemplateLiteralLikeFlags);
@@ -4421,15 +4156,11 @@ public static ж<Node> NewNoSubstitutionTemplateLiteral(this ref NodeFactory f, 
     return f.newNode(KindNoSubstitutionTemplateLiteral, new NoSubstitutionTemplateLiteralжnodeData(data));
 }
 
-} partial class astᴛNoSubstitutionTemplateLiteral {
-
-public static ж<Node> Clone(this ж<NoSubstitutionTemplateLiteral> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NoSubstitutionTemplateLiteral> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNoSubstitutionTemplateLiteral(node.Text, node.TemplateFlags), Ꮡnode.of(NoSubstitutionTemplateLiteral.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNoSubstitutionTemplateLiteral(node.Text, node.TemplateFlags), Ꮡnode.of(NoSubstitutionTemplateLiteral.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsNoSubstitutionTemplateLiteral(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4448,9 +4179,7 @@ partial struct BinaryExpression {
     public ж<Expression> Right;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewBinaryExpression(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<Expression> left, ж<TypeNode> typeNode, ж<BinaryOperatorToken> operatorToken, ж<Expression> right) {
+internal static ж<Node> NewBinaryExpression⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<Expression> left, ж<TypeNode> typeNode, ж<BinaryOperatorToken> operatorToken, ж<Expression> right) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = f.binaryExpressionArena.New();
@@ -4462,36 +4191,37 @@ public static ж<Node> NewBinaryExpression(this ref NodeFactory f, ж<ModifierLi
     return f.newNode(KindBinaryExpression, new BinaryExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateBinaryExpression(this ref NodeFactory f, ж<BinaryExpression> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<Expression> left, ж<TypeNode> typeNode, ж<BinaryOperatorToken> operatorToken, ж<Expression> right) {
+internal static ж<Node> UpdateBinaryExpression⁔(/*this*/ ref NodeFactory f, ж<BinaryExpression> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<Expression> left, ж<TypeNode> typeNode, ж<BinaryOperatorToken> operatorToken, ж<Expression> right) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || left != node.Left || typeNode != node.Type || operatorToken != node.OperatorToken || right != node.Right) {
-        return updateNode(f.NewBinaryExpression(Ꮡmodifiers, left, typeNode, operatorToken, right), Ꮡnode.of(BinaryExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewBinaryExpression(Ꮡmodifiers, left, typeNode, operatorToken, right), Ꮡnode.of(BinaryExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(BinaryExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(BinaryExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛBinaryExpression {
-
-public static bool ForEachChild(this ref BinaryExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref BinaryExpression node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.Left) || visit(v, node.Type) || visit(v, node.OperatorToken) || visit(v, node.Right);
 }
 
-public static ж<Node> VisitEachChild(this ж<BinaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<BinaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateBinaryExpression(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.Left), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.OperatorToken), Ꮡv.visitNode(node.Right));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.Left);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    var evalᴛ4 = Ꮡv.visitNode(node.OperatorToken);
+    var evalᴛ5 = Ꮡv.visitNode(node.Right);
+    return v.Factory.UpdateBinaryExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<BinaryExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<BinaryExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewBinaryExpression(Ꮡnode.of(BinaryExpression.ᏑModifiersBase).Modifiers(), node.Left, node.Type, node.OperatorToken, node.Right), Ꮡnode.of(BinaryExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewBinaryExpression(Ꮡnode.of(BinaryExpression.ᏑModifiersBase).Modifiers(), node.Left, node.Type, node.OperatorToken, node.Right), Ꮡnode.of(BinaryExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsBinaryExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4505,48 +4235,43 @@ partial struct PrefixUnaryExpression {
     public ж<Expression> Operand;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPrefixUnaryExpression(this ref NodeFactory f, Kind @operator, ж<Expression> operand) {
+internal static ж<Node> NewPrefixUnaryExpression⁔(/*this*/ ref NodeFactory f, Kind @operator, ж<Expression> operand) {
     var data = f.prefixUnaryExpressionArena.New();
     data.Operator = @operator;
     data.Operand = operand;
     return f.newNode(KindPrefixUnaryExpression, new PrefixUnaryExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdatePrefixUnaryExpression(this ref NodeFactory f, ж<PrefixUnaryExpression> Ꮡnode, Kind @operator, ж<Expression> operand) {
+internal static ж<Node> UpdatePrefixUnaryExpression⁔(/*this*/ ref NodeFactory f, ж<PrefixUnaryExpression> Ꮡnode, Kind @operator, ж<Expression> operand) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (@operator != node.Operator || operand != node.Operand) {
-        return updateNode(f.NewPrefixUnaryExpression(@operator, operand), Ꮡnode.of(PrefixUnaryExpression.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewPrefixUnaryExpression(@operator, operand), Ꮡnode.of(PrefixUnaryExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(PrefixUnaryExpression.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(PrefixUnaryExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛPrefixUnaryExpression {
-
-public static bool ForEachChild(this ref PrefixUnaryExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref PrefixUnaryExpression node, Visitor v) {
     return visit(v, node.Operand);
 }
 
-public static ж<Node> VisitEachChild(this ж<PrefixUnaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<PrefixUnaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdatePrefixUnaryExpression(Ꮡnode, node.Operator, Ꮡv.visitNode(node.Operand));
+    var evalᴛ1 = Ꮡv.visitNode(node.Operand);
+    return v.Factory.UpdatePrefixUnaryExpression(Ꮡnode, node.Operator, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<PrefixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PrefixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPrefixUnaryExpression(node.Operator, node.Operand), Ꮡnode.of(PrefixUnaryExpression.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPrefixUnaryExpression(node.Operator, node.Operand), Ꮡnode.of(PrefixUnaryExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref PrefixUnaryExpression node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref PrefixUnaryExpression node) {
     return propagateSubtreeFacts(node.Operand);
 }
-
-} partial class ast_package {
 
 public static bool IsPrefixUnaryExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4560,48 +4285,43 @@ partial struct PostfixUnaryExpression {
     public Kind Operator;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPostfixUnaryExpression(this ref NodeFactory f, ж<Expression> operand, Kind @operator) {
+internal static ж<Node> NewPostfixUnaryExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> operand, Kind @operator) {
     var data = Ꮡ(new PostfixUnaryExpression());
     data.Operand = operand;
     data.Operator = @operator;
     return f.newNode(KindPostfixUnaryExpression, new PostfixUnaryExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdatePostfixUnaryExpression(this ref NodeFactory f, ж<PostfixUnaryExpression> Ꮡnode, ж<Expression> operand, Kind @operator) {
+internal static ж<Node> UpdatePostfixUnaryExpression⁔(/*this*/ ref NodeFactory f, ж<PostfixUnaryExpression> Ꮡnode, ж<Expression> operand, Kind @operator) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (operand != node.Operand || @operator != node.Operator) {
-        return updateNode(f.NewPostfixUnaryExpression(operand, @operator), Ꮡnode.of(PostfixUnaryExpression.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewPostfixUnaryExpression(operand, @operator), Ꮡnode.of(PostfixUnaryExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(PostfixUnaryExpression.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(PostfixUnaryExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛPostfixUnaryExpression {
-
-public static bool ForEachChild(this ref PostfixUnaryExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref PostfixUnaryExpression node, Visitor v) {
     return visit(v, node.Operand);
 }
 
-public static ж<Node> VisitEachChild(this ж<PostfixUnaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<PostfixUnaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdatePostfixUnaryExpression(Ꮡnode, Ꮡv.visitNode(node.Operand), node.Operator);
+    var evalᴛ1 = Ꮡv.visitNode(node.Operand);
+    return v.Factory.UpdatePostfixUnaryExpression(Ꮡnode, evalᴛ1, node.Operator);
 }
 
-public static ж<Node> Clone(this ж<PostfixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PostfixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPostfixUnaryExpression(node.Operand, node.Operator), Ꮡnode.of(PostfixUnaryExpression.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPostfixUnaryExpression(node.Operand, node.Operator), Ꮡnode.of(PostfixUnaryExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref PostfixUnaryExpression node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref PostfixUnaryExpression node) {
     return propagateSubtreeFacts(node.Operand);
 }
-
-} partial class ast_package {
 
 public static bool IsPostfixUnaryExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4615,44 +4335,40 @@ partial struct YieldExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewYieldExpression(this ref NodeFactory f, ж<AsteriskToken> asteriskToken, ж<Expression> expression) {
+internal static ж<Node> NewYieldExpression⁔(/*this*/ ref NodeFactory f, ж<AsteriskToken> asteriskToken, ж<Expression> expression) {
     var data = Ꮡ(new YieldExpression());
     data.AsteriskToken = asteriskToken;
     data.Value.Expression = expression;
     return f.newNode(KindYieldExpression, new YieldExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateYieldExpression(this ref NodeFactory f, ж<YieldExpression> Ꮡnode, ж<AsteriskToken> asteriskToken, ж<Expression> expression) {
+internal static ж<Node> UpdateYieldExpression⁔(/*this*/ ref NodeFactory f, ж<YieldExpression> Ꮡnode, ж<AsteriskToken> asteriskToken, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (asteriskToken != node.AsteriskToken || expression != node.Expression) {
-        return updateNode(f.NewYieldExpression(asteriskToken, expression), Ꮡnode.of(YieldExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewYieldExpression(asteriskToken, expression), Ꮡnode.of(YieldExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(YieldExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(YieldExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛYieldExpression {
-
-public static bool ForEachChild(this ref YieldExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref YieldExpression node, Visitor v) {
     return visit(v, node.AsteriskToken) || visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<YieldExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<YieldExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateYieldExpression(Ꮡnode, Ꮡv.visitNode(node.AsteriskToken), Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.AsteriskToken);
+    var evalᴛ2 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateYieldExpression(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<YieldExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<YieldExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewYieldExpression(node.AsteriskToken, node.Expression), Ꮡnode.of(YieldExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewYieldExpression(node.AsteriskToken, node.Expression), Ꮡnode.of(YieldExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsYieldExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4670,9 +4386,7 @@ partial struct ArrowFunction {
     public ж<EqualsGreaterThanToken> EqualsGreaterThanToken;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewArrowFunction(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<EqualsGreaterThanToken> equalsGreaterThanToken, ж<ConciseBody> body) {
+internal static ж<Node> NewArrowFunction⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<EqualsGreaterThanToken> equalsGreaterThanToken, ж<ConciseBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ArrowFunction());
@@ -4686,36 +4400,39 @@ public static ж<Node> NewArrowFunction(this ref NodeFactory f, ж<ModifierList>
     return f.newNode(KindArrowFunction, new ArrowFunctionжnodeData(data));
 }
 
-public static ж<Node> UpdateArrowFunction(this ref NodeFactory f, ж<ArrowFunction> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<EqualsGreaterThanToken> equalsGreaterThanToken, ж<ConciseBody> body) {
+internal static ж<Node> UpdateArrowFunction⁔(/*this*/ ref NodeFactory f, ж<ArrowFunction> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<EqualsGreaterThanToken> equalsGreaterThanToken, ж<ConciseBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type || fullSignature != node.FullSignature || equalsGreaterThanToken != node.EqualsGreaterThanToken || body != node.Body) {
-        return updateNode(f.NewArrowFunction(Ꮡmodifiers, typeParameters, parameters, typeNode, fullSignature, equalsGreaterThanToken, body), Ꮡnode.of(ArrowFunction.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewArrowFunction(Ꮡmodifiers, typeParameters, parameters, typeNode, fullSignature, equalsGreaterThanToken, body), Ꮡnode.of(ArrowFunction.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ArrowFunction.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ArrowFunction.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛArrowFunction {
-
-public static bool ForEachChild(this ref ArrowFunction node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ArrowFunction node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type) || visit(v, node.FullSignature) || visit(v, node.EqualsGreaterThanToken) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<ArrowFunction> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ArrowFunction> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateArrowFunction(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitParameters(node.Parameters), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.FullSignature), Ꮡv.visitNode(node.EqualsGreaterThanToken), Ꮡv.visitFunctionBody(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ3 = Ꮡv.visitParameters(node.Parameters);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    var evalᴛ5 = Ꮡv.visitNode(node.FullSignature);
+    var evalᴛ6 = Ꮡv.visitNode(node.EqualsGreaterThanToken);
+    var evalᴛ7 = Ꮡv.visitFunctionBody(node.Body);
+    return v.Factory.UpdateArrowFunction(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6, evalᴛ7);
 }
 
-public static ж<Node> Clone(this ж<ArrowFunction> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ArrowFunction> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewArrowFunction(Ꮡnode.of(ArrowFunction.ᏑModifiersBase).Modifiers(), node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.EqualsGreaterThanToken, node.Body), Ꮡnode.of(ArrowFunction.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewArrowFunction(Ꮡnode.of(ArrowFunction.ᏑModifiersBase).Modifiers(), node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.EqualsGreaterThanToken, node.Body), Ꮡnode.of(ArrowFunction.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsArrowFunction(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4734,9 +4451,7 @@ partial struct FunctionExpression {
     public ж<FlowNode> ReturnFlowNode;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewFunctionExpression(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> NewFunctionExpression⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -4752,41 +4467,45 @@ public static ж<Node> NewFunctionExpression(this ref NodeFactory f, ж<Modifier
     return f.newNode(KindFunctionExpression, new FunctionExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateFunctionExpression(this ref NodeFactory f, ж<FunctionExpression> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
+internal static ж<Node> UpdateFunctionExpression⁔(/*this*/ ref NodeFactory f, ж<FunctionExpression> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<AsteriskToken> asteriskToken, ж<IdentifierNode> Ꮡname, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode, ж<TypeNode> fullSignature, ж<FunctionBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || asteriskToken != node.AsteriskToken || Ꮡname != node.name || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type || fullSignature != node.FullSignature || body != node.Body) {
-        return updateNode(f.NewFunctionExpression(Ꮡmodifiers, asteriskToken, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(FunctionExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewFunctionExpression(Ꮡmodifiers, asteriskToken, Ꮡname, typeParameters, parameters, typeNode, fullSignature, body), Ꮡnode.of(FunctionExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(FunctionExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(FunctionExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛFunctionExpression {
-
-public static bool ForEachChild(this ref FunctionExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref FunctionExpression node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.AsteriskToken) || visit(v, node.name) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type) || visit(v, node.FullSignature) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<FunctionExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<FunctionExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateFunctionExpression(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.AsteriskToken), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitParameters(node.Parameters), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.FullSignature), Ꮡv.visitFunctionBody(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.AsteriskToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    var evalᴛ4 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ5 = Ꮡv.visitParameters(node.Parameters);
+    var evalᴛ6 = Ꮡv.visitNode(node.Type);
+    var evalᴛ7 = Ꮡv.visitNode(node.FullSignature);
+    var evalᴛ8 = Ꮡv.visitFunctionBody(node.Body);
+    return v.Factory.UpdateFunctionExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6, evalᴛ7, evalᴛ8);
 }
 
-public static ж<Node> Clone(this ж<FunctionExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<FunctionExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewFunctionExpression(Ꮡnode.of(FunctionExpression.ᏑModifiersBase).Modifiers(), node.AsteriskToken, node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(FunctionExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewFunctionExpression(Ꮡnode.of(FunctionExpression.ᏑModifiersBase).Modifiers(), node.AsteriskToken, node.name, node.TypeParameters, node.Parameters, node.Type, node.FullSignature, node.Body), Ꮡnode.of(FunctionExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref FunctionExpression node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref FunctionExpression node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsFunctionExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4800,44 +4519,40 @@ partial struct AsExpression {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewAsExpression(this ref NodeFactory f, ж<Expression> expression, ж<TypeNode> typeNode) {
+internal static ж<Node> NewAsExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<TypeNode> typeNode) {
     var data = Ꮡ(new AsExpression());
     data.Value.Expression = expression;
     data.Value.Type = typeNode;
     return f.newNode(KindAsExpression, new AsExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateAsExpression(this ref NodeFactory f, ж<AsExpression> Ꮡnode, ж<Expression> expression, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateAsExpression⁔(/*this*/ ref NodeFactory f, ж<AsExpression> Ꮡnode, ж<Expression> expression, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || typeNode != node.Type) {
-        return updateNode(f.NewAsExpression(expression, typeNode), Ꮡnode.of(AsExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewAsExpression(expression, typeNode), Ꮡnode.of(AsExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(AsExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(AsExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛAsExpression {
-
-public static bool ForEachChild(this ref AsExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref AsExpression node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<AsExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<AsExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateAsExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateAsExpression(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<AsExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<AsExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewAsExpression(node.Expression, node.Type), Ꮡnode.of(AsExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewAsExpression(node.Expression, node.Type), Ꮡnode.of(AsExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsAsExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4851,44 +4566,40 @@ partial struct SatisfiesExpression {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSatisfiesExpression(this ref NodeFactory f, ж<Expression> expression, ж<TypeNode> typeNode) {
+internal static ж<Node> NewSatisfiesExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<TypeNode> typeNode) {
     var data = Ꮡ(new SatisfiesExpression());
     data.Value.Expression = expression;
     data.Value.Type = typeNode;
     return f.newNode(KindSatisfiesExpression, new SatisfiesExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateSatisfiesExpression(this ref NodeFactory f, ж<SatisfiesExpression> Ꮡnode, ж<Expression> expression, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateSatisfiesExpression⁔(/*this*/ ref NodeFactory f, ж<SatisfiesExpression> Ꮡnode, ж<Expression> expression, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || typeNode != node.Type) {
-        return updateNode(f.NewSatisfiesExpression(expression, typeNode), Ꮡnode.of(SatisfiesExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSatisfiesExpression(expression, typeNode), Ꮡnode.of(SatisfiesExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SatisfiesExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SatisfiesExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSatisfiesExpression {
-
-public static bool ForEachChild(this ref SatisfiesExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref SatisfiesExpression node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<SatisfiesExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SatisfiesExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSatisfiesExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateSatisfiesExpression(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<SatisfiesExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SatisfiesExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSatisfiesExpression(node.Expression, node.Type), Ꮡnode.of(SatisfiesExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSatisfiesExpression(node.Expression, node.Type), Ꮡnode.of(SatisfiesExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsSatisfiesExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4906,9 +4617,7 @@ partial struct ConditionalExpression {
     public ж<Expression> WhenFalse;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewConditionalExpression(this ref NodeFactory f, ж<Expression> condition, ж<QuestionToken> questionToken, ж<Expression> whenTrue, ж<ColonToken> colonToken, ж<Expression> whenFalse) {
+internal static ж<Node> NewConditionalExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> condition, ж<QuestionToken> questionToken, ж<Expression> whenTrue, ж<ColonToken> colonToken, ж<Expression> whenFalse) {
     var data = f.conditionalExpressionArena.New();
     data.Condition = condition;
     data.Value.QuestionToken = questionToken;
@@ -4918,39 +4627,40 @@ public static ж<Node> NewConditionalExpression(this ref NodeFactory f, ж<Expre
     return f.newNode(KindConditionalExpression, new ConditionalExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateConditionalExpression(this ref NodeFactory f, ж<ConditionalExpression> Ꮡnode, ж<Expression> condition, ж<QuestionToken> questionToken, ж<Expression> whenTrue, ж<ColonToken> colonToken, ж<Expression> whenFalse) {
+internal static ж<Node> UpdateConditionalExpression⁔(/*this*/ ref NodeFactory f, ж<ConditionalExpression> Ꮡnode, ж<Expression> condition, ж<QuestionToken> questionToken, ж<Expression> whenTrue, ж<ColonToken> colonToken, ж<Expression> whenFalse) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (condition != node.Condition || questionToken != node.QuestionToken || whenTrue != node.WhenTrue || colonToken != node.ColonToken || whenFalse != node.WhenFalse) {
-        return updateNode(f.NewConditionalExpression(condition, questionToken, whenTrue, colonToken, whenFalse), Ꮡnode.of(ConditionalExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewConditionalExpression(condition, questionToken, whenTrue, colonToken, whenFalse), Ꮡnode.of(ConditionalExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ConditionalExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ConditionalExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛConditionalExpression {
-
-public static bool ForEachChild(this ref ConditionalExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ConditionalExpression node, Visitor v) {
     return visit(v, node.Condition) || visit(v, node.QuestionToken) || visit(v, node.WhenTrue) || visit(v, node.ColonToken) || visit(v, node.WhenFalse);
 }
 
-public static ж<Node> VisitEachChild(this ж<ConditionalExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ConditionalExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateConditionalExpression(Ꮡnode, Ꮡv.visitNode(node.Condition), Ꮡv.visitNode(node.QuestionToken), Ꮡv.visitNode(node.WhenTrue), Ꮡv.visitNode(node.ColonToken), Ꮡv.visitNode(node.WhenFalse));
+    var evalᴛ1 = Ꮡv.visitNode(node.Condition);
+    var evalᴛ2 = Ꮡv.visitNode(node.QuestionToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.WhenTrue);
+    var evalᴛ4 = Ꮡv.visitNode(node.ColonToken);
+    var evalᴛ5 = Ꮡv.visitNode(node.WhenFalse);
+    return v.Factory.UpdateConditionalExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<ConditionalExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ConditionalExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewConditionalExpression(node.Condition, node.QuestionToken, node.WhenTrue, node.ColonToken, node.WhenFalse), Ꮡnode.of(ConditionalExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewConditionalExpression(node.Condition, node.QuestionToken, node.WhenTrue, node.ColonToken, node.WhenFalse), Ꮡnode.of(ConditionalExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ConditionalExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ConditionalExpression node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Condition) | propagateSubtreeFacts(node.QuestionToken)) | propagateSubtreeFacts(node.WhenTrue)) | propagateSubtreeFacts(node.ColonToken)) | propagateSubtreeFacts(node.WhenFalse));
 }
-
-} partial class ast_package {
 
 public static bool IsConditionalExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4967,9 +4677,7 @@ partial struct PropertyAccessExpression {
     internal ж<MemberName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPropertyAccessExpression(this ref NodeFactory f, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<MemberName> Ꮡname, NodeFlags flags) {
+internal static ж<Node> NewPropertyAccessExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<MemberName> Ꮡname, NodeFlags flags) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = f.propertyAccessExpressionArena.New();
@@ -4981,40 +4689,39 @@ public static ж<Node> NewPropertyAccessExpression(this ref NodeFactory f, ж<Ex
     return node;
 }
 
-public static ж<Node> UpdatePropertyAccessExpression(this ref NodeFactory f, ж<PropertyAccessExpression> Ꮡnode, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<MemberName> Ꮡname, NodeFlags flags) {
+internal static ж<Node> UpdatePropertyAccessExpression⁔(/*this*/ ref NodeFactory f, ж<PropertyAccessExpression> Ꮡnode, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<MemberName> Ꮡname, NodeFlags flags) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (expression != node.Expression || questionDotToken != node.QuestionDotToken || Ꮡname != node.name || flags != node.Flags) {
-        return updateNode(f.NewPropertyAccessExpression(expression, questionDotToken, Ꮡname, flags), Ꮡnode.of(PropertyAccessExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewPropertyAccessExpression(expression, questionDotToken, Ꮡname, flags), Ꮡnode.of(PropertyAccessExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(PropertyAccessExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(PropertyAccessExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛPropertyAccessExpression {
-
-public static bool ForEachChild(this ref PropertyAccessExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref PropertyAccessExpression node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.QuestionDotToken) || visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<PropertyAccessExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<PropertyAccessExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdatePropertyAccessExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.QuestionDotToken), Ꮡv.visitNode(node.name), node.Flags);
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.QuestionDotToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdatePropertyAccessExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, node.Flags);
 }
 
-public static ж<Node> Clone(this ж<PropertyAccessExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PropertyAccessExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPropertyAccessExpression(node.Expression, node.QuestionDotToken, node.name, node.Flags), Ꮡnode.of(PropertyAccessExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPropertyAccessExpression(node.Expression, node.QuestionDotToken, node.name, node.Flags), Ꮡnode.of(PropertyAccessExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref PropertyAccessExpression node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref PropertyAccessExpression node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsPropertyAccessExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5031,9 +4738,7 @@ partial struct ElementAccessExpression {
     public ж<Expression> ArgumentExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewElementAccessExpression(this ref NodeFactory f, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<Expression> argumentExpression, NodeFlags flags) {
+internal static ж<Node> NewElementAccessExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<Expression> argumentExpression, NodeFlags flags) {
     var data = f.elementAccessExpressionArena.New();
     data.Value.Expression = expression;
     data.Value.QuestionDotToken = questionDotToken;
@@ -5043,39 +4748,38 @@ public static ж<Node> NewElementAccessExpression(this ref NodeFactory f, ж<Exp
     return node;
 }
 
-public static ж<Node> UpdateElementAccessExpression(this ref NodeFactory f, ж<ElementAccessExpression> Ꮡnode, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<Expression> argumentExpression, NodeFlags flags) {
+internal static ж<Node> UpdateElementAccessExpression⁔(/*this*/ ref NodeFactory f, ж<ElementAccessExpression> Ꮡnode, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<Expression> argumentExpression, NodeFlags flags) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || questionDotToken != node.QuestionDotToken || argumentExpression != node.ArgumentExpression || flags != node.Flags) {
-        return updateNode(f.NewElementAccessExpression(expression, questionDotToken, argumentExpression, flags), Ꮡnode.of(ElementAccessExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewElementAccessExpression(expression, questionDotToken, argumentExpression, flags), Ꮡnode.of(ElementAccessExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ElementAccessExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ElementAccessExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛElementAccessExpression {
-
-public static bool ForEachChild(this ref ElementAccessExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ElementAccessExpression node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.QuestionDotToken) || visit(v, node.ArgumentExpression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ElementAccessExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ElementAccessExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateElementAccessExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.QuestionDotToken), Ꮡv.visitNode(node.ArgumentExpression), node.Flags);
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.QuestionDotToken);
+    var evalᴛ3 = Ꮡv.visitNode(node.ArgumentExpression);
+    return v.Factory.UpdateElementAccessExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, node.Flags);
 }
 
-public static ж<Node> Clone(this ж<ElementAccessExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ElementAccessExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewElementAccessExpression(node.Expression, node.QuestionDotToken, node.ArgumentExpression, node.Flags), Ꮡnode.of(ElementAccessExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewElementAccessExpression(node.Expression, node.QuestionDotToken, node.ArgumentExpression, node.Flags), Ꮡnode.of(ElementAccessExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ElementAccessExpression node) {
-    return (SubtreeFacts)((SubtreeFacts)(ast.propagateSubtreeFacts(node.Expression) | ast.propagateSubtreeFacts(node.QuestionDotToken)) | ast.propagateSubtreeFacts(node.ArgumentExpression));
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ElementAccessExpression node) {
+    return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.QuestionDotToken)) | propagateSubtreeFacts(node.ArgumentExpression));
 }
-
-} partial class ast_package {
 
 public static bool IsElementAccessExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5093,9 +4797,7 @@ partial struct CallExpression {
     public ж<ElementList> Arguments;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewCallExpression(this ref NodeFactory f, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<ElementList> arguments, NodeFlags flags) {
+internal static ж<Node> NewCallExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<ElementList> arguments, NodeFlags flags) {
     var data = f.callExpressionArena.New();
     data.Value.Expression = expression;
     data.Value.QuestionDotToken = questionDotToken;
@@ -5106,35 +4808,35 @@ public static ж<Node> NewCallExpression(this ref NodeFactory f, ж<Expression> 
     return node;
 }
 
-public static ж<Node> UpdateCallExpression(this ref NodeFactory f, ж<CallExpression> Ꮡnode, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<ElementList> arguments, NodeFlags flags) {
+internal static ж<Node> UpdateCallExpression⁔(/*this*/ ref NodeFactory f, ж<CallExpression> Ꮡnode, ж<Expression> expression, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<ElementList> arguments, NodeFlags flags) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || questionDotToken != node.QuestionDotToken || typeArguments != node.TypeArguments || arguments != node.Arguments || flags != node.Flags) {
-        return updateNode(f.NewCallExpression(expression, questionDotToken, typeArguments, arguments, flags), Ꮡnode.of(CallExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewCallExpression(expression, questionDotToken, typeArguments, arguments, flags), Ꮡnode.of(CallExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(CallExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(CallExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛCallExpression {
-
-public static bool ForEachChild(this ref CallExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref CallExpression node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.QuestionDotToken) || visitNodeList(v, node.TypeArguments) || visitNodeList(v, node.Arguments);
 }
 
-public static ж<Node> VisitEachChild(this ж<CallExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<CallExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateCallExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.QuestionDotToken), Ꮡv.visitNodes(node.TypeArguments), Ꮡv.visitNodes(node.Arguments), node.Flags);
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.QuestionDotToken);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeArguments);
+    var evalᴛ4 = Ꮡv.visitNodes(node.Arguments);
+    return v.Factory.UpdateCallExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, node.Flags);
 }
 
-public static ж<Node> Clone(this ж<CallExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<CallExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewCallExpression(node.Expression, node.QuestionDotToken, node.TypeArguments, node.Arguments, node.Flags), Ꮡnode.of(CallExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewCallExpression(node.Expression, node.QuestionDotToken, node.TypeArguments, node.Arguments, node.Flags), Ꮡnode.of(CallExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsCallExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5150,9 +4852,7 @@ partial struct NewExpression {
     public ж<ElementList> Arguments;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNewExpression(this ref NodeFactory f, ж<Expression> expression, ж<TypeList> typeArguments, ж<ElementList> arguments) {
+internal static ж<Node> NewNewExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<TypeList> typeArguments, ж<ElementList> arguments) {
     var data = Ꮡ(new NewExpression());
     data.Value.Expression = expression;
     data.Value.TypeArguments = typeArguments;
@@ -5160,35 +4860,34 @@ public static ж<Node> NewNewExpression(this ref NodeFactory f, ж<Expression> e
     return f.newNode(KindNewExpression, new NewExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateNewExpression(this ref NodeFactory f, ж<NewExpression> Ꮡnode, ж<Expression> expression, ж<TypeList> typeArguments, ж<ElementList> arguments) {
+internal static ж<Node> UpdateNewExpression⁔(/*this*/ ref NodeFactory f, ж<NewExpression> Ꮡnode, ж<Expression> expression, ж<TypeList> typeArguments, ж<ElementList> arguments) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || typeArguments != node.TypeArguments || arguments != node.Arguments) {
-        return updateNode(f.NewNewExpression(expression, typeArguments, arguments), Ꮡnode.of(NewExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNewExpression(expression, typeArguments, arguments), Ꮡnode.of(NewExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NewExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NewExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNewExpression {
-
-public static bool ForEachChild(this ref NewExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref NewExpression node, Visitor v) {
     return visit(v, node.Expression) || visitNodeList(v, node.TypeArguments) || visitNodeList(v, node.Arguments);
 }
 
-public static ж<Node> VisitEachChild(this ж<NewExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NewExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNewExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNodes(node.TypeArguments), Ꮡv.visitNodes(node.Arguments));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeArguments);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Arguments);
+    return v.Factory.UpdateNewExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<NewExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NewExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNewExpression(node.Expression, node.TypeArguments, node.Arguments), Ꮡnode.of(NewExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNewExpression(node.Expression, node.TypeArguments, node.Arguments), Ꮡnode.of(NewExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsNewExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5204,9 +4903,7 @@ partial struct MetaProperty {
     internal ж<IdentifierNode> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewMetaProperty(this ref NodeFactory f, Kind keywordToken, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> NewMetaProperty⁔(/*this*/ ref NodeFactory f, Kind keywordToken, ж<IdentifierNode> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new MetaProperty());
@@ -5215,40 +4912,37 @@ public static ж<Node> NewMetaProperty(this ref NodeFactory f, Kind keywordToken
     return f.newNode(KindMetaProperty, new MetaPropertyжnodeData(data));
 }
 
-public static ж<Node> UpdateMetaProperty(this ref NodeFactory f, ж<MetaProperty> Ꮡnode, Kind keywordToken, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> UpdateMetaProperty⁔(/*this*/ ref NodeFactory f, ж<MetaProperty> Ꮡnode, Kind keywordToken, ж<IdentifierNode> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (keywordToken != node.KeywordToken || Ꮡname != node.name) {
-        return updateNode(f.NewMetaProperty(keywordToken, Ꮡname), Ꮡnode.of(MetaProperty.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewMetaProperty(keywordToken, Ꮡname), Ꮡnode.of(MetaProperty.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(MetaProperty.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(MetaProperty.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛMetaProperty {
-
-public static bool ForEachChild(this ref MetaProperty node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref MetaProperty node, Visitor v) {
     return visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<MetaProperty> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<MetaProperty> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateMetaProperty(Ꮡnode, node.KeywordToken, Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateMetaProperty(Ꮡnode, node.KeywordToken, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<MetaProperty> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<MetaProperty> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewMetaProperty(node.KeywordToken, node.name), Ꮡnode.of(MetaProperty.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewMetaProperty(node.KeywordToken, node.name), Ꮡnode.of(MetaProperty.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref MetaProperty node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref MetaProperty node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsMetaProperty(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5261,9 +4955,7 @@ partial struct NonNullExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNonNullExpression(this ref NodeFactory f, ж<Expression> expression, NodeFlags flags) {
+internal static ж<Node> NewNonNullExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, NodeFlags flags) {
     var data = Ꮡ(new NonNullExpression());
     data.Value.Expression = expression;
     var node = f.newNode(KindNonNullExpression, new NonNullExpressionжnodeData(data));
@@ -5271,35 +4963,32 @@ public static ж<Node> NewNonNullExpression(this ref NodeFactory f, ж<Expressio
     return node;
 }
 
-public static ж<Node> UpdateNonNullExpression(this ref NodeFactory f, ж<NonNullExpression> Ꮡnode, ж<Expression> expression, NodeFlags flags) {
+internal static ж<Node> UpdateNonNullExpression⁔(/*this*/ ref NodeFactory f, ж<NonNullExpression> Ꮡnode, ж<Expression> expression, NodeFlags flags) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || flags != node.Flags) {
-        return updateNode(f.NewNonNullExpression(expression, flags), Ꮡnode.of(NonNullExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNonNullExpression(expression, flags), Ꮡnode.of(NonNullExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NonNullExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NonNullExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNonNullExpression {
-
-public static bool ForEachChild(this ref NonNullExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref NonNullExpression node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<NonNullExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NonNullExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNonNullExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), node.Flags);
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateNonNullExpression(Ꮡnode, evalᴛ1, node.Flags);
 }
 
-public static ж<Node> Clone(this ж<NonNullExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NonNullExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNonNullExpression(node.Expression, node.Flags), Ꮡnode.of(NonNullExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNonNullExpression(node.Expression, node.Flags), Ꮡnode.of(NonNullExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsNonNullExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5312,43 +5001,38 @@ partial struct SpreadElement {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSpreadElement(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewSpreadElement⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new SpreadElement());
     data.Value.Expression = expression;
     return f.newNode(KindSpreadElement, new SpreadElementжnodeData(data));
 }
 
-public static ж<Node> UpdateSpreadElement(this ref NodeFactory f, ж<SpreadElement> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateSpreadElement⁔(/*this*/ ref NodeFactory f, ж<SpreadElement> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewSpreadElement(expression), Ꮡnode.of(SpreadElement.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSpreadElement(expression), Ꮡnode.of(SpreadElement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SpreadElement.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SpreadElement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSpreadElement {
-
-public static bool ForEachChild(this ref SpreadElement node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref SpreadElement node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<SpreadElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SpreadElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSpreadElement(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateSpreadElement(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<SpreadElement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SpreadElement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSpreadElement(node.Expression), Ꮡnode.of(SpreadElement.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSpreadElement(node.Expression), Ꮡnode.of(SpreadElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsSpreadElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5363,48 +5047,44 @@ partial struct TemplateExpression {
     public ж<TemplateSpanList> TemplateSpans;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTemplateExpression(this ref NodeFactory f, ж<TemplateHeadNode> head, ж<TemplateSpanList> templateSpans) {
+internal static ж<Node> NewTemplateExpression⁔(/*this*/ ref NodeFactory f, ж<TemplateHeadNode> head, ж<TemplateSpanList> templateSpans) {
     var data = Ꮡ(new TemplateExpression());
     data.Head = head;
     data.TemplateSpans = templateSpans;
     return f.newNode(KindTemplateExpression, new TemplateExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateTemplateExpression(this ref NodeFactory f, ж<TemplateExpression> Ꮡnode, ж<TemplateHeadNode> head, ж<TemplateSpanList> templateSpans) {
+internal static ж<Node> UpdateTemplateExpression⁔(/*this*/ ref NodeFactory f, ж<TemplateExpression> Ꮡnode, ж<TemplateHeadNode> head, ж<TemplateSpanList> templateSpans) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (head != node.Head || templateSpans != node.TemplateSpans) {
-        return updateNode(f.NewTemplateExpression(head, templateSpans), Ꮡnode.of(TemplateExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTemplateExpression(head, templateSpans), Ꮡnode.of(TemplateExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TemplateExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TemplateExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTemplateExpression {
-
-public static bool ForEachChild(this ref TemplateExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TemplateExpression node, Visitor v) {
     return visit(v, node.Head) || visitNodeList(v, node.TemplateSpans);
 }
 
-public static ж<Node> VisitEachChild(this ж<TemplateExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TemplateExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTemplateExpression(Ꮡnode, Ꮡv.visitNode(node.Head), Ꮡv.visitNodes(node.TemplateSpans));
+    var evalᴛ1 = Ꮡv.visitNode(node.Head);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TemplateSpans);
+    return v.Factory.UpdateTemplateExpression(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<TemplateExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TemplateExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTemplateExpression(node.Head, node.TemplateSpans), Ꮡnode.of(TemplateExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTemplateExpression(node.Head, node.TemplateSpans), Ꮡnode.of(TemplateExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref TemplateExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TemplateExpression node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Head) | propagateNodeListSubtreeFacts(node.TemplateSpans, propagateSubtreeFacts));
 }
-
-} partial class ast_package {
 
 public static bool IsTemplateExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5418,48 +5098,44 @@ partial struct TemplateSpan {
     public ж<TemplateMiddleOrTail> Literal;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTemplateSpan(this ref NodeFactory f, ж<Expression> expression, ж<TemplateMiddleOrTail> literal) {
+internal static ж<Node> NewTemplateSpan⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<TemplateMiddleOrTail> literal) {
     var data = Ꮡ(new TemplateSpan());
     data.Value.Expression = expression;
     data.Literal = literal;
     return f.newNode(KindTemplateSpan, new TemplateSpanжnodeData(data));
 }
 
-public static ж<Node> UpdateTemplateSpan(this ref NodeFactory f, ж<TemplateSpan> Ꮡnode, ж<Expression> expression, ж<TemplateMiddleOrTail> literal) {
+internal static ж<Node> UpdateTemplateSpan⁔(/*this*/ ref NodeFactory f, ж<TemplateSpan> Ꮡnode, ж<Expression> expression, ж<TemplateMiddleOrTail> literal) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || literal != node.Literal) {
-        return updateNode(f.NewTemplateSpan(expression, literal), Ꮡnode.of(TemplateSpan.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTemplateSpan(expression, literal), Ꮡnode.of(TemplateSpan.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TemplateSpan.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TemplateSpan.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTemplateSpan {
-
-public static bool ForEachChild(this ref TemplateSpan node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TemplateSpan node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.Literal);
 }
 
-public static ж<Node> VisitEachChild(this ж<TemplateSpan> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TemplateSpan> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTemplateSpan(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.Literal));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.Literal);
+    return v.Factory.UpdateTemplateSpan(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<TemplateSpan> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TemplateSpan> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTemplateSpan(node.Expression, node.Literal), Ꮡnode.of(TemplateSpan.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTemplateSpan(node.Expression, node.Literal), Ꮡnode.of(TemplateSpan.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref TemplateSpan node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TemplateSpan node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.Literal));
 }
-
-} partial class ast_package {
 
 public static bool IsTemplateSpan(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5476,9 +5152,7 @@ partial struct TaggedTemplateExpression {
     public ж<TemplateLiteral> Template;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTaggedTemplateExpression(this ref NodeFactory f, ж<Expression> tag, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<TemplateLiteral> template, NodeFlags flags) {
+internal static ж<Node> NewTaggedTemplateExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> tag, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<TemplateLiteral> template, NodeFlags flags) {
     var data = Ꮡ(new TaggedTemplateExpression());
     data.Tag = tag;
     data.Value.QuestionDotToken = questionDotToken;
@@ -5489,35 +5163,35 @@ public static ж<Node> NewTaggedTemplateExpression(this ref NodeFactory f, ж<Ex
     return node;
 }
 
-public static ж<Node> UpdateTaggedTemplateExpression(this ref NodeFactory f, ж<TaggedTemplateExpression> Ꮡnode, ж<Expression> tag, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<TemplateLiteral> template, NodeFlags flags) {
+internal static ж<Node> UpdateTaggedTemplateExpression⁔(/*this*/ ref NodeFactory f, ж<TaggedTemplateExpression> Ꮡnode, ж<Expression> tag, ж<QuestionDotToken> questionDotToken, ж<TypeList> typeArguments, ж<TemplateLiteral> template, NodeFlags flags) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tag != node.Tag || questionDotToken != node.QuestionDotToken || typeArguments != node.TypeArguments || template != node.Template || flags != node.Flags) {
-        return updateNode(f.NewTaggedTemplateExpression(tag, questionDotToken, typeArguments, template, flags), Ꮡnode.of(TaggedTemplateExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTaggedTemplateExpression(tag, questionDotToken, typeArguments, template, flags), Ꮡnode.of(TaggedTemplateExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TaggedTemplateExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TaggedTemplateExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTaggedTemplateExpression {
-
-public static bool ForEachChild(this ref TaggedTemplateExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TaggedTemplateExpression node, Visitor v) {
     return visit(v, node.Tag) || visit(v, node.QuestionDotToken) || visitNodeList(v, node.TypeArguments) || visit(v, node.Template);
 }
 
-public static ж<Node> VisitEachChild(this ж<TaggedTemplateExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TaggedTemplateExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTaggedTemplateExpression(Ꮡnode, Ꮡv.visitNode(node.Tag), Ꮡv.visitNode(node.QuestionDotToken), Ꮡv.visitNodes(node.TypeArguments), Ꮡv.visitNode(node.Template), node.Flags);
+    var evalᴛ1 = Ꮡv.visitNode(node.Tag);
+    var evalᴛ2 = Ꮡv.visitNode(node.QuestionDotToken);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeArguments);
+    var evalᴛ4 = Ꮡv.visitNode(node.Template);
+    return v.Factory.UpdateTaggedTemplateExpression(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, node.Flags);
 }
 
-public static ж<Node> Clone(this ж<TaggedTemplateExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TaggedTemplateExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTaggedTemplateExpression(node.Tag, node.QuestionDotToken, node.TypeArguments, node.Template, node.Flags), Ꮡnode.of(TaggedTemplateExpression.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTaggedTemplateExpression(node.Tag, node.QuestionDotToken, node.TypeArguments, node.Template, node.Flags), Ꮡnode.of(TaggedTemplateExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTaggedTemplateExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5530,47 +5204,42 @@ partial struct ParenthesizedExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewParenthesizedExpression(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewParenthesizedExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = f.parenthesizedExpressionArena.New();
     data.Value.Expression = expression;
     return f.newNode(KindParenthesizedExpression, new ParenthesizedExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateParenthesizedExpression(this ref NodeFactory f, ж<ParenthesizedExpression> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateParenthesizedExpression⁔(/*this*/ ref NodeFactory f, ж<ParenthesizedExpression> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewParenthesizedExpression(expression), Ꮡnode.of(ParenthesizedExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewParenthesizedExpression(expression), Ꮡnode.of(ParenthesizedExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ParenthesizedExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ParenthesizedExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛParenthesizedExpression {
-
-public static bool ForEachChild(this ref ParenthesizedExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ParenthesizedExpression node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<ParenthesizedExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ParenthesizedExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateParenthesizedExpression(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateParenthesizedExpression(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ParenthesizedExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ParenthesizedExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewParenthesizedExpression(node.Expression), Ꮡnode.of(ParenthesizedExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewParenthesizedExpression(node.Expression), Ꮡnode.of(ParenthesizedExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ParenthesizedExpression node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ParenthesizedExpression node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsParenthesizedExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5585,48 +5254,43 @@ partial struct ArrayLiteralExpression {
     public bool MultiLine;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewArrayLiteralExpression(this ref NodeFactory f, ж<ElementList> elements, bool multiLine) {
+internal static ж<Node> NewArrayLiteralExpression⁔(/*this*/ ref NodeFactory f, ж<ElementList> elements, bool multiLine) {
     var data = Ꮡ(new ArrayLiteralExpression());
     data.Value.Elements = elements;
     data.MultiLine = multiLine;
     return f.newNode(KindArrayLiteralExpression, new ArrayLiteralExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateArrayLiteralExpression(this ref NodeFactory f, ж<ArrayLiteralExpression> Ꮡnode, ж<ElementList> elements, bool multiLine) {
+internal static ж<Node> UpdateArrayLiteralExpression⁔(/*this*/ ref NodeFactory f, ж<ArrayLiteralExpression> Ꮡnode, ж<ElementList> elements, bool multiLine) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (elements != node.Elements || multiLine != node.MultiLine) {
-        return updateNode(f.NewArrayLiteralExpression(elements, multiLine), Ꮡnode.of(ArrayLiteralExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewArrayLiteralExpression(elements, multiLine), Ꮡnode.of(ArrayLiteralExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ArrayLiteralExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ArrayLiteralExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛArrayLiteralExpression {
-
-public static bool ForEachChild(this ref ArrayLiteralExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ArrayLiteralExpression node, Visitor v) {
     return visitNodeList(v, node.Elements);
 }
 
-public static ж<Node> VisitEachChild(this ж<ArrayLiteralExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ArrayLiteralExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateArrayLiteralExpression(Ꮡnode, Ꮡv.visitNodes(node.Elements), node.MultiLine);
+    var evalᴛ1 = Ꮡv.visitNodes(node.Elements);
+    return v.Factory.UpdateArrayLiteralExpression(Ꮡnode, evalᴛ1, node.MultiLine);
 }
 
-public static ж<Node> Clone(this ж<ArrayLiteralExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ArrayLiteralExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewArrayLiteralExpression(node.Elements, node.MultiLine), Ꮡnode.of(ArrayLiteralExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewArrayLiteralExpression(node.Elements, node.MultiLine), Ꮡnode.of(ArrayLiteralExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ArrayLiteralExpression node) {
-    return propagateNodeListSubtreeFacts(node.Elements, ast.propagateSubtreeFacts);
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ArrayLiteralExpression node) {
+    return propagateNodeListSubtreeFacts(node.Elements, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsArrayLiteralExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5642,48 +5306,43 @@ partial struct ObjectLiteralExpression {
     public bool MultiLine;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewObjectLiteralExpression(this ref NodeFactory f, ж<NodeList> properties, bool multiLine) {
+internal static ж<Node> NewObjectLiteralExpression⁔(/*this*/ ref NodeFactory f, ж<NodeList> properties, bool multiLine) {
     var data = Ꮡ(new ObjectLiteralExpression());
     data.Value.Properties = properties;
     data.MultiLine = multiLine;
     return f.newNode(KindObjectLiteralExpression, new ObjectLiteralExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateObjectLiteralExpression(this ref NodeFactory f, ж<ObjectLiteralExpression> Ꮡnode, ж<NodeList> properties, bool multiLine) {
+internal static ж<Node> UpdateObjectLiteralExpression⁔(/*this*/ ref NodeFactory f, ж<ObjectLiteralExpression> Ꮡnode, ж<NodeList> properties, bool multiLine) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (properties != node.Properties || multiLine != node.MultiLine) {
-        return updateNode(f.NewObjectLiteralExpression(properties, multiLine), Ꮡnode.of(ObjectLiteralExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewObjectLiteralExpression(properties, multiLine), Ꮡnode.of(ObjectLiteralExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ObjectLiteralExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ObjectLiteralExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛObjectLiteralExpression {
-
-public static bool ForEachChild(this ref ObjectLiteralExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ObjectLiteralExpression node, Visitor v) {
     return visitNodeList(v, node.Properties);
 }
 
-public static ж<Node> VisitEachChild(this ж<ObjectLiteralExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ObjectLiteralExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateObjectLiteralExpression(Ꮡnode, Ꮡv.visitNodes(node.Properties), node.MultiLine);
+    var evalᴛ1 = Ꮡv.visitNodes(node.Properties);
+    return v.Factory.UpdateObjectLiteralExpression(Ꮡnode, evalᴛ1, node.MultiLine);
 }
 
-public static ж<Node> Clone(this ж<ObjectLiteralExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ObjectLiteralExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewObjectLiteralExpression(node.Properties, node.MultiLine), Ꮡnode.of(ObjectLiteralExpression.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewObjectLiteralExpression(node.Properties, node.MultiLine), Ꮡnode.of(ObjectLiteralExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ObjectLiteralExpression node) {
-    return propagateNodeListSubtreeFacts(node.Properties, ast.propagateSubtreeFacts);
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ObjectLiteralExpression node) {
+    return propagateNodeListSubtreeFacts(node.Properties, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsObjectLiteralExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5698,43 +5357,38 @@ partial struct SpreadAssignment {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSpreadAssignment(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewSpreadAssignment⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new SpreadAssignment());
     data.Value.Expression = expression;
     return f.newNode(KindSpreadAssignment, new SpreadAssignmentжnodeData(data));
 }
 
-public static ж<Node> UpdateSpreadAssignment(this ref NodeFactory f, ж<SpreadAssignment> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateSpreadAssignment⁔(/*this*/ ref NodeFactory f, ж<SpreadAssignment> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewSpreadAssignment(expression), Ꮡnode.of(SpreadAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSpreadAssignment(expression), Ꮡnode.of(SpreadAssignment.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SpreadAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SpreadAssignment.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSpreadAssignment {
-
-public static bool ForEachChild(this ref SpreadAssignment node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref SpreadAssignment node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<SpreadAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SpreadAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSpreadAssignment(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateSpreadAssignment(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<SpreadAssignment> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SpreadAssignment> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSpreadAssignment(node.Expression), Ꮡnode.of(SpreadAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSpreadAssignment(node.Expression), Ꮡnode.of(SpreadAssignment.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsSpreadAssignment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5752,9 +5406,7 @@ partial struct PropertyAssignment {
     public ж<Expression> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPropertyAssignment(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> NewPropertyAssignment⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -5767,41 +5419,42 @@ public static ж<Node> NewPropertyAssignment(this ref NodeFactory f, ж<Modifier
     return f.newNode(KindPropertyAssignment, new PropertyAssignmentжnodeData(data));
 }
 
-public static ж<Node> UpdatePropertyAssignment(this ref NodeFactory f, ж<PropertyAssignment> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
+internal static ж<Node> UpdatePropertyAssignment⁔(/*this*/ ref NodeFactory f, ж<PropertyAssignment> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<Expression> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || postfixToken != node.PostfixToken || typeNode != node.Type || initializer != node.Initializer) {
-        return updateNode(f.NewPropertyAssignment(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, initializer), Ꮡnode.of(PropertyAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewPropertyAssignment(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, initializer), Ꮡnode.of(PropertyAssignment.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(PropertyAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(PropertyAssignment.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛPropertyAssignment {
-
-public static bool ForEachChild(this ref PropertyAssignment node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref PropertyAssignment node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.PostfixToken) || visit(v, node.Type) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<PropertyAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<PropertyAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdatePropertyAssignment(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.PostfixToken), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.PostfixToken);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    var evalᴛ5 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdatePropertyAssignment(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<PropertyAssignment> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PropertyAssignment> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPropertyAssignment(Ꮡnode.of(PropertyAssignment.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.Initializer), Ꮡnode.of(PropertyAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPropertyAssignment(Ꮡnode.of(PropertyAssignment.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.Initializer), Ꮡnode.of(PropertyAssignment.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref PropertyAssignment node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref PropertyAssignment node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsPropertyAssignment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5820,9 +5473,7 @@ partial struct ShorthandPropertyAssignment {
     public ж<Expression> ObjectAssignmentInitializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewShorthandPropertyAssignment(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<EqualsToken> equalsToken, ж<Expression> objectAssignmentInitializer) {
+internal static ж<Node> NewShorthandPropertyAssignment⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<EqualsToken> equalsToken, ж<Expression> objectAssignmentInitializer) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -5836,41 +5487,43 @@ public static ж<Node> NewShorthandPropertyAssignment(this ref NodeFactory f, ж
     return f.newNode(KindShorthandPropertyAssignment, new ShorthandPropertyAssignmentжnodeData(data));
 }
 
-public static ж<Node> UpdateShorthandPropertyAssignment(this ref NodeFactory f, ж<ShorthandPropertyAssignment> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<EqualsToken> equalsToken, ж<Expression> objectAssignmentInitializer) {
+internal static ж<Node> UpdateShorthandPropertyAssignment⁔(/*this*/ ref NodeFactory f, ж<ShorthandPropertyAssignment> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<PropertyName> Ꮡname, ж<TokenNode> postfixToken, ж<TypeNode> typeNode, ж<EqualsToken> equalsToken, ж<Expression> objectAssignmentInitializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || postfixToken != node.PostfixToken || typeNode != node.Type || equalsToken != node.EqualsToken || objectAssignmentInitializer != node.ObjectAssignmentInitializer) {
-        return updateNode(f.NewShorthandPropertyAssignment(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, equalsToken, objectAssignmentInitializer), Ꮡnode.of(ShorthandPropertyAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewShorthandPropertyAssignment(Ꮡmodifiers, Ꮡname, postfixToken, typeNode, equalsToken, objectAssignmentInitializer), Ꮡnode.of(ShorthandPropertyAssignment.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ShorthandPropertyAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ShorthandPropertyAssignment.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛShorthandPropertyAssignment {
-
-public static bool ForEachChild(this ref ShorthandPropertyAssignment node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ShorthandPropertyAssignment node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.PostfixToken) || visit(v, node.Type) || visit(v, node.EqualsToken) || visit(v, node.ObjectAssignmentInitializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<ShorthandPropertyAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ShorthandPropertyAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateShorthandPropertyAssignment(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.PostfixToken), Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.EqualsToken), Ꮡv.visitNode(node.ObjectAssignmentInitializer));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.PostfixToken);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    var evalᴛ5 = Ꮡv.visitNode(node.EqualsToken);
+    var evalᴛ6 = Ꮡv.visitNode(node.ObjectAssignmentInitializer);
+    return v.Factory.UpdateShorthandPropertyAssignment(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6);
 }
 
-public static ж<Node> Clone(this ж<ShorthandPropertyAssignment> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ShorthandPropertyAssignment> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewShorthandPropertyAssignment(Ꮡnode.of(ShorthandPropertyAssignment.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.EqualsToken, node.ObjectAssignmentInitializer), Ꮡnode.of(ShorthandPropertyAssignment.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewShorthandPropertyAssignment(Ꮡnode.of(ShorthandPropertyAssignment.ᏑNamedMemberBase).Modifiers(), node.name, node.PostfixToken, node.Type, node.EqualsToken, node.ObjectAssignmentInitializer), Ꮡnode.of(ShorthandPropertyAssignment.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ShorthandPropertyAssignment node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ShorthandPropertyAssignment node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsShorthandPropertyAssignment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5883,47 +5536,42 @@ partial struct DeleteExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewDeleteExpression(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewDeleteExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new DeleteExpression());
     data.Value.Expression = expression;
     return f.newNode(KindDeleteExpression, new DeleteExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateDeleteExpression(this ref NodeFactory f, ж<DeleteExpression> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateDeleteExpression⁔(/*this*/ ref NodeFactory f, ж<DeleteExpression> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewDeleteExpression(expression), Ꮡnode.of(DeleteExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewDeleteExpression(expression), Ꮡnode.of(DeleteExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(DeleteExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(DeleteExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛDeleteExpression {
-
-public static bool ForEachChild(this ref DeleteExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref DeleteExpression node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<DeleteExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<DeleteExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateDeleteExpression(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateDeleteExpression(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<DeleteExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<DeleteExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewDeleteExpression(node.Expression), Ꮡnode.of(DeleteExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewDeleteExpression(node.Expression), Ꮡnode.of(DeleteExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref DeleteExpression node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref DeleteExpression node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsDeleteExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5936,47 +5584,42 @@ partial struct TypeOfExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeOfExpression(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewTypeOfExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new TypeOfExpression());
     data.Value.Expression = expression;
     return f.newNode(KindTypeOfExpression, new TypeOfExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeOfExpression(this ref NodeFactory f, ж<TypeOfExpression> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateTypeOfExpression⁔(/*this*/ ref NodeFactory f, ж<TypeOfExpression> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewTypeOfExpression(expression), Ꮡnode.of(TypeOfExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypeOfExpression(expression), Ꮡnode.of(TypeOfExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypeOfExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeOfExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeOfExpression {
-
-public static bool ForEachChild(this ref TypeOfExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref TypeOfExpression node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeOfExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeOfExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeOfExpression(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateTypeOfExpression(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<TypeOfExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypeOfExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypeOfExpression(node.Expression), Ꮡnode.of(TypeOfExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypeOfExpression(node.Expression), Ꮡnode.of(TypeOfExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref TypeOfExpression node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TypeOfExpression node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsTypeOfExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -5989,47 +5632,42 @@ partial struct VoidExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewVoidExpression(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewVoidExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new VoidExpression());
     data.Value.Expression = expression;
     return f.newNode(KindVoidExpression, new VoidExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateVoidExpression(this ref NodeFactory f, ж<VoidExpression> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateVoidExpression⁔(/*this*/ ref NodeFactory f, ж<VoidExpression> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewVoidExpression(expression), Ꮡnode.of(VoidExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewVoidExpression(expression), Ꮡnode.of(VoidExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(VoidExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(VoidExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛVoidExpression {
-
-public static bool ForEachChild(this ref VoidExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref VoidExpression node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<VoidExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<VoidExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateVoidExpression(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateVoidExpression(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<VoidExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<VoidExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewVoidExpression(node.Expression), Ꮡnode.of(VoidExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewVoidExpression(node.Expression), Ꮡnode.of(VoidExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref VoidExpression node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref VoidExpression node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsVoidExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6042,43 +5680,38 @@ partial struct AwaitExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewAwaitExpression(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewAwaitExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new AwaitExpression());
     data.Value.Expression = expression;
     return f.newNode(KindAwaitExpression, new AwaitExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateAwaitExpression(this ref NodeFactory f, ж<AwaitExpression> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateAwaitExpression⁔(/*this*/ ref NodeFactory f, ж<AwaitExpression> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewAwaitExpression(expression), Ꮡnode.of(AwaitExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewAwaitExpression(expression), Ꮡnode.of(AwaitExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(AwaitExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(AwaitExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛAwaitExpression {
-
-public static bool ForEachChild(this ref AwaitExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref AwaitExpression node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<AwaitExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<AwaitExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateAwaitExpression(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateAwaitExpression(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<AwaitExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<AwaitExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewAwaitExpression(node.Expression), Ꮡnode.of(AwaitExpression.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewAwaitExpression(node.Expression), Ꮡnode.of(AwaitExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsAwaitExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6092,44 +5725,40 @@ partial struct TypeAssertion {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeAssertion(this ref NodeFactory f, ж<TypeNode> typeNode, ж<Expression> expression) {
+internal static ж<Node> NewTypeAssertion⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode, ж<Expression> expression) {
     var data = Ꮡ(new TypeAssertion());
     data.Value.Type = typeNode;
     data.Value.Expression = expression;
     return f.newNode(KindTypeAssertionExpression, new TypeAssertionжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeAssertion(this ref NodeFactory f, ж<TypeAssertion> Ꮡnode, ж<TypeNode> typeNode, ж<Expression> expression) {
+internal static ж<Node> UpdateTypeAssertion⁔(/*this*/ ref NodeFactory f, ж<TypeAssertion> Ꮡnode, ж<TypeNode> typeNode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type || expression != node.Expression) {
-        return updateNode(f.NewTypeAssertion(typeNode, expression), Ꮡnode.of(TypeAssertion.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypeAssertion(typeNode, expression), Ꮡnode.of(TypeAssertion.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypeAssertion.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeAssertion.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeAssertion {
-
-public static bool ForEachChild(this ref TypeAssertion node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TypeAssertion node, Visitor v) {
     return visit(v, node.Type) || visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeAssertion> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeAssertion> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeAssertion(Ꮡnode, Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    var evalᴛ2 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateTypeAssertion(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<TypeAssertion> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypeAssertion> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypeAssertion(node.Type, node.Expression), Ꮡnode.of(TypeAssertion.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypeAssertion(node.Type, node.Expression), Ꮡnode.of(TypeAssertion.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTypeAssertion(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6141,22 +5770,16 @@ partial struct KeywordTypeNode {
     /*embed*/ public TypeNodeBase TypeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewKeywordTypeNode(this ref NodeFactory f, KeywordTypeSyntaxKind kind) {
+internal static ж<Node> NewKeywordTypeNode⁔(/*this*/ ref NodeFactory f, KeywordTypeSyntaxKind kind) {
     var data = f.keywordTypeNodeArena.New();
     return f.newNode(kind, new KeywordTypeNodeжnodeData(data));
 }
 
-} partial class astᴛKeywordTypeNode {
-
-public static ж<Node> Clone(this ж<KeywordTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<KeywordTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewKeywordTypeNode(node.Kind), Ꮡnode.of(KeywordTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewKeywordTypeNode(node.Kind), Ꮡnode.of(KeywordTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsKeywordTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6173,43 +5796,38 @@ partial struct UnionTypeNode {
     /*embed*/ public UnionOrIntersectionTypeNodeBase UnionOrIntersectionTypeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewUnionTypeNode(this ref NodeFactory f, ж<TypeList> types) {
+internal static ж<Node> NewUnionTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeList> types) {
     var data = f.unionTypeNodeArena.New();
     data.Types = types;
     return f.newNode(KindUnionType, new UnionTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateUnionTypeNode(this ref NodeFactory f, ж<UnionTypeNode> Ꮡnode, ж<TypeList> types) {
+internal static ж<Node> UpdateUnionTypeNode⁔(/*this*/ ref NodeFactory f, ж<UnionTypeNode> Ꮡnode, ж<TypeList> types) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (types != node.Types) {
-        return updateNode(f.NewUnionTypeNode(types), Ꮡnode.of(UnionTypeNode.ᏑUnionOrIntersectionTypeNodeBase).of(UnionOrIntersectionTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewUnionTypeNode(types), Ꮡnode.of(UnionTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(UnionTypeNode.ᏑUnionOrIntersectionTypeNodeBase).of(UnionOrIntersectionTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(UnionTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛUnionTypeNode {
-
-public static bool ForEachChild(this ref UnionTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref UnionTypeNode node, Visitor v) {
     return visitNodeList(v, node.Types);
 }
 
-public static ж<Node> VisitEachChild(this ж<UnionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<UnionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateUnionTypeNode(Ꮡnode, Ꮡv.visitNodes(node.Types));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Types);
+    return v.Factory.UpdateUnionTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<UnionTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<UnionTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewUnionTypeNode(node.Types), Ꮡnode.of(UnionTypeNode.ᏑUnionOrIntersectionTypeNodeBase).of(UnionOrIntersectionTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewUnionTypeNode(node.Types), Ꮡnode.of(UnionTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsUnionTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6221,43 +5839,38 @@ partial struct IntersectionTypeNode {
     /*embed*/ public UnionOrIntersectionTypeNodeBase UnionOrIntersectionTypeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewIntersectionTypeNode(this ref NodeFactory f, ж<TypeList> types) {
+internal static ж<Node> NewIntersectionTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeList> types) {
     var data = f.intersectionTypeNodeArena.New();
     data.Types = types;
     return f.newNode(KindIntersectionType, new IntersectionTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateIntersectionTypeNode(this ref NodeFactory f, ж<IntersectionTypeNode> Ꮡnode, ж<TypeList> types) {
+internal static ж<Node> UpdateIntersectionTypeNode⁔(/*this*/ ref NodeFactory f, ж<IntersectionTypeNode> Ꮡnode, ж<TypeList> types) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (types != node.Types) {
-        return updateNode(f.NewIntersectionTypeNode(types), Ꮡnode.of(IntersectionTypeNode.ᏑUnionOrIntersectionTypeNodeBase).of(UnionOrIntersectionTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewIntersectionTypeNode(types), Ꮡnode.of(IntersectionTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(IntersectionTypeNode.ᏑUnionOrIntersectionTypeNodeBase).of(UnionOrIntersectionTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(IntersectionTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛIntersectionTypeNode {
-
-public static bool ForEachChild(this ref IntersectionTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref IntersectionTypeNode node, Visitor v) {
     return visitNodeList(v, node.Types);
 }
 
-public static ж<Node> VisitEachChild(this ж<IntersectionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<IntersectionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateIntersectionTypeNode(Ꮡnode, Ꮡv.visitNodes(node.Types));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Types);
+    return v.Factory.UpdateIntersectionTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<IntersectionTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<IntersectionTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewIntersectionTypeNode(node.Types), Ꮡnode.of(IntersectionTypeNode.ᏑUnionOrIntersectionTypeNodeBase).of(UnionOrIntersectionTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewIntersectionTypeNode(node.Types), Ꮡnode.of(IntersectionTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsIntersectionTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6274,9 +5887,7 @@ partial struct ConditionalTypeNode {
     public ж<TypeNode> FalseType;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewConditionalTypeNode(this ref NodeFactory f, ж<TypeNode> checkType, ж<TypeNode> extendsType, ж<TypeNode> trueType, ж<TypeNode> falseType) {
+internal static ж<Node> NewConditionalTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeNode> checkType, ж<TypeNode> extendsType, ж<TypeNode> trueType, ж<TypeNode> falseType) {
     var data = Ꮡ(new ConditionalTypeNode());
     data.CheckType = checkType;
     data.ExtendsType = extendsType;
@@ -6285,35 +5896,35 @@ public static ж<Node> NewConditionalTypeNode(this ref NodeFactory f, ж<TypeNod
     return f.newNode(KindConditionalType, new ConditionalTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateConditionalTypeNode(this ref NodeFactory f, ж<ConditionalTypeNode> Ꮡnode, ж<TypeNode> checkType, ж<TypeNode> extendsType, ж<TypeNode> trueType, ж<TypeNode> falseType) {
+internal static ж<Node> UpdateConditionalTypeNode⁔(/*this*/ ref NodeFactory f, ж<ConditionalTypeNode> Ꮡnode, ж<TypeNode> checkType, ж<TypeNode> extendsType, ж<TypeNode> trueType, ж<TypeNode> falseType) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (checkType != node.CheckType || extendsType != node.ExtendsType || trueType != node.TrueType || falseType != node.FalseType) {
-        return updateNode(f.NewConditionalTypeNode(checkType, extendsType, trueType, falseType), Ꮡnode.of(ConditionalTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewConditionalTypeNode(checkType, extendsType, trueType, falseType), Ꮡnode.of(ConditionalTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ConditionalTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ConditionalTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛConditionalTypeNode {
-
-public static bool ForEachChild(this ref ConditionalTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ConditionalTypeNode node, Visitor v) {
     return visit(v, node.CheckType) || visit(v, node.ExtendsType) || visit(v, node.TrueType) || visit(v, node.FalseType);
 }
 
-public static ж<Node> VisitEachChild(this ж<ConditionalTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ConditionalTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateConditionalTypeNode(Ꮡnode, Ꮡv.visitNode(node.CheckType), Ꮡv.visitNode(node.ExtendsType), Ꮡv.visitNode(node.TrueType), Ꮡv.visitNode(node.FalseType));
+    var evalᴛ1 = Ꮡv.visitNode(node.CheckType);
+    var evalᴛ2 = Ꮡv.visitNode(node.ExtendsType);
+    var evalᴛ3 = Ꮡv.visitNode(node.TrueType);
+    var evalᴛ4 = Ꮡv.visitNode(node.FalseType);
+    return v.Factory.UpdateConditionalTypeNode(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ConditionalTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ConditionalTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewConditionalTypeNode(node.CheckType, node.ExtendsType, node.TrueType, node.FalseType), Ꮡnode.of(ConditionalTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewConditionalTypeNode(node.CheckType, node.ExtendsType, node.TrueType, node.FalseType), Ꮡnode.of(ConditionalTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsConditionalTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6327,44 +5938,39 @@ partial struct TypeOperatorNode {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeOperatorNode(this ref NodeFactory f, Kind @operator, ж<TypeNode> typeNode) {
+internal static ж<Node> NewTypeOperatorNode⁔(/*this*/ ref NodeFactory f, Kind @operator, ж<TypeNode> typeNode) {
     var data = f.typeOperatorNodeArena.New();
     data.Operator = @operator;
     data.Value.Type = typeNode;
     return f.newNode(KindTypeOperator, new TypeOperatorNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeOperatorNode(this ref NodeFactory f, ж<TypeOperatorNode> Ꮡnode, Kind @operator, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateTypeOperatorNode⁔(/*this*/ ref NodeFactory f, ж<TypeOperatorNode> Ꮡnode, Kind @operator, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (@operator != node.Operator || typeNode != node.Type) {
-        return updateNode(f.NewTypeOperatorNode(@operator, typeNode), Ꮡnode.of(TypeOperatorNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypeOperatorNode(@operator, typeNode), Ꮡnode.of(TypeOperatorNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypeOperatorNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeOperatorNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeOperatorNode {
-
-public static bool ForEachChild(this ref TypeOperatorNode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref TypeOperatorNode node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeOperatorNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeOperatorNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeOperatorNode(Ꮡnode, node.Operator, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateTypeOperatorNode(Ꮡnode, node.Operator, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<TypeOperatorNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypeOperatorNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypeOperatorNode(node.Operator, node.Type), Ꮡnode.of(TypeOperatorNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypeOperatorNode(node.Operator, node.Type), Ꮡnode.of(TypeOperatorNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTypeOperatorNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6377,43 +5983,38 @@ partial struct InferTypeNode {
     public ж<TypeParameterDeclarationNode> TypeParameter;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewInferTypeNode(this ref NodeFactory f, ж<TypeParameterDeclarationNode> typeParameter) {
+internal static ж<Node> NewInferTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeParameterDeclarationNode> typeParameter) {
     var data = Ꮡ(new InferTypeNode());
     data.TypeParameter = typeParameter;
     return f.newNode(KindInferType, new InferTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateInferTypeNode(this ref NodeFactory f, ж<InferTypeNode> Ꮡnode, ж<TypeParameterDeclarationNode> typeParameter) {
+internal static ж<Node> UpdateInferTypeNode⁔(/*this*/ ref NodeFactory f, ж<InferTypeNode> Ꮡnode, ж<TypeParameterDeclarationNode> typeParameter) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeParameter != node.TypeParameter) {
-        return updateNode(f.NewInferTypeNode(typeParameter), Ꮡnode.of(InferTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewInferTypeNode(typeParameter), Ꮡnode.of(InferTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(InferTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(InferTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛInferTypeNode {
-
-public static bool ForEachChild(this ref InferTypeNode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref InferTypeNode node, Visitor v) {
     return visit(v, node.TypeParameter);
 }
 
-public static ж<Node> VisitEachChild(this ж<InferTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<InferTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateInferTypeNode(Ꮡnode, Ꮡv.visitNode(node.TypeParameter));
+    var evalᴛ1 = Ꮡv.visitNode(node.TypeParameter);
+    return v.Factory.UpdateInferTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<InferTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<InferTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewInferTypeNode(node.TypeParameter), Ꮡnode.of(InferTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewInferTypeNode(node.TypeParameter), Ꮡnode.of(InferTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsInferTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6426,43 +6027,38 @@ partial struct ArrayTypeNode {
     public ж<TypeNode> ElementType;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewArrayTypeNode(this ref NodeFactory f, ж<TypeNode> elementType) {
+internal static ж<Node> NewArrayTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeNode> elementType) {
     var data = f.arrayTypeNodeArena.New();
     data.ElementType = elementType;
     return f.newNode(KindArrayType, new ArrayTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateArrayTypeNode(this ref NodeFactory f, ж<ArrayTypeNode> Ꮡnode, ж<TypeNode> elementType) {
+internal static ж<Node> UpdateArrayTypeNode⁔(/*this*/ ref NodeFactory f, ж<ArrayTypeNode> Ꮡnode, ж<TypeNode> elementType) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (elementType != node.ElementType) {
-        return updateNode(f.NewArrayTypeNode(elementType), Ꮡnode.of(ArrayTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewArrayTypeNode(elementType), Ꮡnode.of(ArrayTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ArrayTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ArrayTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛArrayTypeNode {
-
-public static bool ForEachChild(this ref ArrayTypeNode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ArrayTypeNode node, Visitor v) {
     return visit(v, node.ElementType);
 }
 
-public static ж<Node> VisitEachChild(this ж<ArrayTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ArrayTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateArrayTypeNode(Ꮡnode, Ꮡv.visitNode(node.ElementType));
+    var evalᴛ1 = Ꮡv.visitNode(node.ElementType);
+    return v.Factory.UpdateArrayTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ArrayTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ArrayTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewArrayTypeNode(node.ElementType), Ꮡnode.of(ArrayTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewArrayTypeNode(node.ElementType), Ꮡnode.of(ArrayTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsArrayTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6476,44 +6072,40 @@ partial struct IndexedAccessTypeNode {
     public ж<TypeNode> IndexType;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewIndexedAccessTypeNode(this ref NodeFactory f, ж<TypeNode> objectType, ж<TypeNode> indexType) {
+internal static ж<Node> NewIndexedAccessTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeNode> objectType, ж<TypeNode> indexType) {
     var data = f.indexedAccessTypeNodeArena.New();
     data.ObjectType = objectType;
     data.IndexType = indexType;
     return f.newNode(KindIndexedAccessType, new IndexedAccessTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateIndexedAccessTypeNode(this ref NodeFactory f, ж<IndexedAccessTypeNode> Ꮡnode, ж<TypeNode> objectType, ж<TypeNode> indexType) {
+internal static ж<Node> UpdateIndexedAccessTypeNode⁔(/*this*/ ref NodeFactory f, ж<IndexedAccessTypeNode> Ꮡnode, ж<TypeNode> objectType, ж<TypeNode> indexType) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (objectType != node.ObjectType || indexType != node.IndexType) {
-        return updateNode(f.NewIndexedAccessTypeNode(objectType, indexType), Ꮡnode.of(IndexedAccessTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewIndexedAccessTypeNode(objectType, indexType), Ꮡnode.of(IndexedAccessTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(IndexedAccessTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(IndexedAccessTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛIndexedAccessTypeNode {
-
-public static bool ForEachChild(this ref IndexedAccessTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref IndexedAccessTypeNode node, Visitor v) {
     return visit(v, node.ObjectType) || visit(v, node.IndexType);
 }
 
-public static ж<Node> VisitEachChild(this ж<IndexedAccessTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<IndexedAccessTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateIndexedAccessTypeNode(Ꮡnode, Ꮡv.visitNode(node.ObjectType), Ꮡv.visitNode(node.IndexType));
+    var evalᴛ1 = Ꮡv.visitNode(node.ObjectType);
+    var evalᴛ2 = Ꮡv.visitNode(node.IndexType);
+    return v.Factory.UpdateIndexedAccessTypeNode(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<IndexedAccessTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<IndexedAccessTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewIndexedAccessTypeNode(node.ObjectType, node.IndexType), Ꮡnode.of(IndexedAccessTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewIndexedAccessTypeNode(node.ObjectType, node.IndexType), Ꮡnode.of(IndexedAccessTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsIndexedAccessTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6526,44 +6118,40 @@ partial struct TypeReferenceNode {
     public ж<EntityName> TypeName;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeReferenceNode(this ref NodeFactory f, ж<EntityName> typeName, ж<TypeList> typeArguments) {
+internal static ж<Node> NewTypeReferenceNode⁔(/*this*/ ref NodeFactory f, ж<EntityName> typeName, ж<TypeList> typeArguments) {
     var data = f.typeReferenceNodeArena.New();
     data.TypeName = typeName;
     data.Value.TypeArguments = typeArguments;
     return f.newNode(KindTypeReference, new TypeReferenceNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeReferenceNode(this ref NodeFactory f, ж<TypeReferenceNode> Ꮡnode, ж<EntityName> typeName, ж<TypeList> typeArguments) {
+internal static ж<Node> UpdateTypeReferenceNode⁔(/*this*/ ref NodeFactory f, ж<TypeReferenceNode> Ꮡnode, ж<EntityName> typeName, ж<TypeList> typeArguments) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeName != node.TypeName || typeArguments != node.TypeArguments) {
-        return updateNode(f.NewTypeReferenceNode(typeName, typeArguments), Ꮡnode.of(TypeReferenceNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypeReferenceNode(typeName, typeArguments), Ꮡnode.of(TypeReferenceNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypeReferenceNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeReferenceNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeReferenceNode {
-
-public static bool ForEachChild(this ref TypeReferenceNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TypeReferenceNode node, Visitor v) {
     return visit(v, node.TypeName) || visitNodeList(v, node.TypeArguments);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeReferenceNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeReferenceNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeReferenceNode(Ꮡnode, Ꮡv.visitNode(node.TypeName), Ꮡv.visitNodes(node.TypeArguments));
+    var evalᴛ1 = Ꮡv.visitNode(node.TypeName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeArguments);
+    return v.Factory.UpdateTypeReferenceNode(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<TypeReferenceNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypeReferenceNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypeReferenceNode(node.TypeName, node.TypeArguments), Ꮡnode.of(TypeReferenceNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypeReferenceNode(node.TypeName, node.TypeArguments), Ꮡnode.of(TypeReferenceNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTypeReferenceNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6578,44 +6166,40 @@ partial struct ExpressionWithTypeArguments {
     public ж<TypeList> TypeArguments;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewExpressionWithTypeArguments(this ref NodeFactory f, ж<Expression> expression, ж<TypeList> typeArguments) {
+internal static ж<Node> NewExpressionWithTypeArguments⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<TypeList> typeArguments) {
     var data = f.expressionWithTypeArgumentsArena.New();
     data.Value.Expression = expression;
     data.Value.TypeArguments = typeArguments;
     return f.newNode(KindExpressionWithTypeArguments, new ExpressionWithTypeArgumentsжnodeData(data));
 }
 
-public static ж<Node> UpdateExpressionWithTypeArguments(this ref NodeFactory f, ж<ExpressionWithTypeArguments> Ꮡnode, ж<Expression> expression, ж<TypeList> typeArguments) {
+internal static ж<Node> UpdateExpressionWithTypeArguments⁔(/*this*/ ref NodeFactory f, ж<ExpressionWithTypeArguments> Ꮡnode, ж<Expression> expression, ж<TypeList> typeArguments) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || typeArguments != node.TypeArguments) {
-        return updateNode(f.NewExpressionWithTypeArguments(expression, typeArguments), Ꮡnode.of(ExpressionWithTypeArguments.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewExpressionWithTypeArguments(expression, typeArguments), Ꮡnode.of(ExpressionWithTypeArguments.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ExpressionWithTypeArguments.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ExpressionWithTypeArguments.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛExpressionWithTypeArguments {
-
-public static bool ForEachChild(this ref ExpressionWithTypeArguments node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ExpressionWithTypeArguments node, Visitor v) {
     return visit(v, node.Expression) || visitNodeList(v, node.TypeArguments);
 }
 
-public static ж<Node> VisitEachChild(this ж<ExpressionWithTypeArguments> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ExpressionWithTypeArguments> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateExpressionWithTypeArguments(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNodes(node.TypeArguments));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeArguments);
+    return v.Factory.UpdateExpressionWithTypeArguments(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<ExpressionWithTypeArguments> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ExpressionWithTypeArguments> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewExpressionWithTypeArguments(node.Expression, node.TypeArguments), Ꮡnode.of(ExpressionWithTypeArguments.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewExpressionWithTypeArguments(node.Expression, node.TypeArguments), Ꮡnode.of(ExpressionWithTypeArguments.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsExpressionWithTypeArguments(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6628,43 +6212,38 @@ partial struct LiteralTypeNode {
     public ж<Node> Literal;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewLiteralTypeNode(this ref NodeFactory f, ж<Node> literal) {
+internal static ж<Node> NewLiteralTypeNode⁔(/*this*/ ref NodeFactory f, ж<Node> literal) {
     var data = f.literalTypeNodeArena.New();
     data.Literal = literal;
     return f.newNode(KindLiteralType, new LiteralTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateLiteralTypeNode(this ref NodeFactory f, ж<LiteralTypeNode> Ꮡnode, ж<Node> literal) {
+internal static ж<Node> UpdateLiteralTypeNode⁔(/*this*/ ref NodeFactory f, ж<LiteralTypeNode> Ꮡnode, ж<Node> literal) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (literal != node.Literal) {
-        return updateNode(f.NewLiteralTypeNode(literal), Ꮡnode.of(LiteralTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewLiteralTypeNode(literal), Ꮡnode.of(LiteralTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(LiteralTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(LiteralTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛLiteralTypeNode {
-
-public static bool ForEachChild(this ref LiteralTypeNode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref LiteralTypeNode node, Visitor v) {
     return visit(v, node.Literal);
 }
 
-public static ж<Node> VisitEachChild(this ж<LiteralTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<LiteralTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateLiteralTypeNode(Ꮡnode, Ꮡv.visitNode(node.Literal));
+    var evalᴛ1 = Ꮡv.visitNode(node.Literal);
+    return v.Factory.UpdateLiteralTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<LiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<LiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewLiteralTypeNode(node.Literal), Ꮡnode.of(LiteralTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewLiteralTypeNode(node.Literal), Ꮡnode.of(LiteralTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsLiteralTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6676,20 +6255,14 @@ partial struct ThisTypeNode {
     /*embed*/ public TypeNodeBase TypeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewThisTypeNode(this ref NodeFactory f) {
+internal static ж<Node> NewThisTypeNode⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new ThisTypeNode());
     return f.newNode(KindThisType, new ThisTypeNodeжnodeData(data));
 }
 
-} partial class astᴛThisTypeNode {
-
-public static ж<Node> Clone(this ж<ThisTypeNode> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewThisTypeNode(), Ꮡnode.of(ThisTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ThisTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewThisTypeNode(), Ꮡnode.of(ThisTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsThisTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6704,9 +6277,7 @@ partial struct TypePredicateNode {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypePredicateNode(this ref NodeFactory f, ж<AssertsKeyword> assertsModifier, ж<TypePredicateParameterName> parameterName, ж<TypeNode> typeNode) {
+internal static ж<Node> NewTypePredicateNode⁔(/*this*/ ref NodeFactory f, ж<AssertsKeyword> assertsModifier, ж<TypePredicateParameterName> parameterName, ж<TypeNode> typeNode) {
     var data = Ꮡ(new TypePredicateNode());
     data.AssertsModifier = assertsModifier;
     data.ParameterName = parameterName;
@@ -6714,35 +6285,34 @@ public static ж<Node> NewTypePredicateNode(this ref NodeFactory f, ж<AssertsKe
     return f.newNode(KindTypePredicate, new TypePredicateNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateTypePredicateNode(this ref NodeFactory f, ж<TypePredicateNode> Ꮡnode, ж<AssertsKeyword> assertsModifier, ж<TypePredicateParameterName> parameterName, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateTypePredicateNode⁔(/*this*/ ref NodeFactory f, ж<TypePredicateNode> Ꮡnode, ж<AssertsKeyword> assertsModifier, ж<TypePredicateParameterName> parameterName, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (assertsModifier != node.AssertsModifier || parameterName != node.ParameterName || typeNode != node.Type) {
-        return updateNode(f.NewTypePredicateNode(assertsModifier, parameterName, typeNode), Ꮡnode.of(TypePredicateNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypePredicateNode(assertsModifier, parameterName, typeNode), Ꮡnode.of(TypePredicateNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypePredicateNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypePredicateNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypePredicateNode {
-
-public static bool ForEachChild(this ref TypePredicateNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TypePredicateNode node, Visitor v) {
     return visit(v, node.AssertsModifier) || visit(v, node.ParameterName) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypePredicateNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypePredicateNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypePredicateNode(Ꮡnode, Ꮡv.visitNode(node.AssertsModifier), Ꮡv.visitNode(node.ParameterName), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.AssertsModifier);
+    var evalᴛ2 = Ꮡv.visitNode(node.ParameterName);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateTypePredicateNode(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<TypePredicateNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypePredicateNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypePredicateNode(node.AssertsModifier, node.ParameterName, node.Type), Ꮡnode.of(TypePredicateNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypePredicateNode(node.AssertsModifier, node.ParameterName, node.Type), Ꮡnode.of(TypePredicateNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTypePredicateNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6757,9 +6327,7 @@ partial struct ImportAttribute {
     public ж<Expression> Value;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewImportAttribute(this ref NodeFactory f, ж<ImportAttributeName> Ꮡname, ж<Expression> value) {
+internal static ж<Node> NewImportAttribute⁔(/*this*/ ref NodeFactory f, ж<ImportAttributeName> Ꮡname, ж<Expression> value) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new ImportAttribute());
@@ -6768,44 +6336,42 @@ public static ж<Node> NewImportAttribute(this ref NodeFactory f, ж<ImportAttri
     return f.newNode(KindImportAttribute, new ImportAttributeжnodeData(data));
 }
 
-public static ж<Node> UpdateImportAttribute(this ref NodeFactory f, ж<ImportAttribute> Ꮡnode, ж<ImportAttributeName> Ꮡname, ж<Expression> value) {
+internal static ж<Node> UpdateImportAttribute⁔(/*this*/ ref NodeFactory f, ж<ImportAttribute> Ꮡnode, ж<ImportAttributeName> Ꮡname, ж<Expression> value) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name || value != node.Value) {
-        return updateNode(f.NewImportAttribute(Ꮡname, value), Ꮡnode.of(ImportAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewImportAttribute(Ꮡname, value), Ꮡnode.of(ImportAttribute.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ImportAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ImportAttribute.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛImportAttribute {
-
-public static bool ForEachChild(this ref ImportAttribute node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ImportAttribute node, Visitor v) {
     return visit(v, node.name) || visit(v, node.Value);
 }
 
-public static ж<Node> VisitEachChild(this ж<ImportAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ImportAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateImportAttribute(Ꮡnode, Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.Value));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    var evalᴛ2 = Ꮡv.visitNode(node.Value);
+    return v.Factory.UpdateImportAttribute(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<ImportAttribute> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ImportAttribute> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewImportAttribute(node.name, node.Value), Ꮡnode.of(ImportAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewImportAttribute(node.name, node.Value), Ꮡnode.of(ImportAttribute.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ImportAttribute node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ImportAttribute node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.name) | propagateSubtreeFacts(node.Value));
 }
 
-public static ж<DeclarationName> Name(this ref ImportAttribute node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ImportAttribute node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsImportAttribute(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6821,9 +6387,7 @@ partial struct ImportAttributes {
     public bool MultiLine;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewImportAttributes(this ref NodeFactory f, Kind token, ж<ImportAttributeList> attributes, bool multiLine) {
+internal static ж<Node> NewImportAttributes⁔(/*this*/ ref NodeFactory f, Kind token, ж<ImportAttributeList> attributes, bool multiLine) {
     var data = Ꮡ(new ImportAttributes());
     data.Token = token;
     data.Value.Attributes = attributes;
@@ -6831,39 +6395,36 @@ public static ж<Node> NewImportAttributes(this ref NodeFactory f, Kind token, �
     return f.newNode(KindImportAttributes, new ImportAttributesжnodeData(data));
 }
 
-public static ж<Node> UpdateImportAttributes(this ref NodeFactory f, ж<ImportAttributes> Ꮡnode, Kind token, ж<ImportAttributeList> attributes, bool multiLine) {
+internal static ж<Node> UpdateImportAttributes⁔(/*this*/ ref NodeFactory f, ж<ImportAttributes> Ꮡnode, Kind token, ж<ImportAttributeList> attributes, bool multiLine) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (token != node.Token || attributes != node.Attributes || multiLine != node.MultiLine) {
-        return updateNode(f.NewImportAttributes(token, attributes, multiLine), Ꮡnode.of(ImportAttributes.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewImportAttributes(token, attributes, multiLine), Ꮡnode.of(ImportAttributes.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ImportAttributes.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ImportAttributes.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛImportAttributes {
-
-public static bool ForEachChild(this ref ImportAttributes node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ImportAttributes node, Visitor v) {
     return visitNodeList(v, node.Attributes);
 }
 
-public static ж<Node> VisitEachChild(this ж<ImportAttributes> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ImportAttributes> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateImportAttributes(Ꮡnode, node.Token, Ꮡv.visitNodes(node.Attributes), node.MultiLine);
+    var evalᴛ1 = Ꮡv.visitNodes(node.Attributes);
+    return v.Factory.UpdateImportAttributes(Ꮡnode, node.Token, evalᴛ1, node.MultiLine);
 }
 
-public static ж<Node> Clone(this ж<ImportAttributes> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ImportAttributes> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewImportAttributes(node.Token, node.Attributes, node.MultiLine), Ꮡnode.of(ImportAttributes.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewImportAttributes(node.Token, node.Attributes, node.MultiLine), Ꮡnode.of(ImportAttributes.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref ImportAttributes node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ImportAttributes node) {
     return propagateNodeListSubtreeFacts(node.Attributes, propagateSubtreeFacts);
 }
-
-} partial class ast_package {
 
 public static bool IsImportAttributes(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6876,44 +6437,40 @@ partial struct TypeQueryNode {
     public ж<EntityName> ExprName;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeQueryNode(this ref NodeFactory f, ж<EntityName> exprName, ж<TypeList> typeArguments) {
+internal static ж<Node> NewTypeQueryNode⁔(/*this*/ ref NodeFactory f, ж<EntityName> exprName, ж<TypeList> typeArguments) {
     var data = Ꮡ(new TypeQueryNode());
     data.ExprName = exprName;
     data.Value.TypeArguments = typeArguments;
     return f.newNode(KindTypeQuery, new TypeQueryNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeQueryNode(this ref NodeFactory f, ж<TypeQueryNode> Ꮡnode, ж<EntityName> exprName, ж<TypeList> typeArguments) {
+internal static ж<Node> UpdateTypeQueryNode⁔(/*this*/ ref NodeFactory f, ж<TypeQueryNode> Ꮡnode, ж<EntityName> exprName, ж<TypeList> typeArguments) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (exprName != node.ExprName || typeArguments != node.TypeArguments) {
-        return updateNode(f.NewTypeQueryNode(exprName, typeArguments), Ꮡnode.of(TypeQueryNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypeQueryNode(exprName, typeArguments), Ꮡnode.of(TypeQueryNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypeQueryNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeQueryNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeQueryNode {
-
-public static bool ForEachChild(this ref TypeQueryNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TypeQueryNode node, Visitor v) {
     return visit(v, node.ExprName) || visitNodeList(v, node.TypeArguments);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeQueryNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeQueryNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeQueryNode(Ꮡnode, Ꮡv.visitNode(node.ExprName), Ꮡv.visitNodes(node.TypeArguments));
+    var evalᴛ1 = Ꮡv.visitNode(node.ExprName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeArguments);
+    return v.Factory.UpdateTypeQueryNode(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<TypeQueryNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypeQueryNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypeQueryNode(node.ExprName, node.TypeArguments), Ꮡnode.of(TypeQueryNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypeQueryNode(node.ExprName, node.TypeArguments), Ꮡnode.of(TypeQueryNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTypeQueryNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6933,9 +6490,7 @@ partial struct MappedTypeNode {
     public ж<TypeElementList> Members;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewMappedTypeNode(this ref NodeFactory f, ж<TokenNode> readonlyToken, ж<TypeParameterDeclarationNode> typeParameter, ж<TypeNode> nameType, ж<TokenNode> questionToken, ж<TypeNode> typeNode, ж<TypeElementList> members) {
+internal static ж<Node> NewMappedTypeNode⁔(/*this*/ ref NodeFactory f, ж<TokenNode> readonlyToken, ж<TypeParameterDeclarationNode> typeParameter, ж<TypeNode> nameType, ж<TokenNode> questionToken, ж<TypeNode> typeNode, ж<TypeElementList> members) {
     var data = Ꮡ(new MappedTypeNode());
     data.ReadonlyToken = readonlyToken;
     data.TypeParameter = typeParameter;
@@ -6946,35 +6501,37 @@ public static ж<Node> NewMappedTypeNode(this ref NodeFactory f, ж<TokenNode> r
     return f.newNode(KindMappedType, new MappedTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateMappedTypeNode(this ref NodeFactory f, ж<MappedTypeNode> Ꮡnode, ж<TokenNode> readonlyToken, ж<TypeParameterDeclarationNode> typeParameter, ж<TypeNode> nameType, ж<TokenNode> questionToken, ж<TypeNode> typeNode, ж<TypeElementList> members) {
+internal static ж<Node> UpdateMappedTypeNode⁔(/*this*/ ref NodeFactory f, ж<MappedTypeNode> Ꮡnode, ж<TokenNode> readonlyToken, ж<TypeParameterDeclarationNode> typeParameter, ж<TypeNode> nameType, ж<TokenNode> questionToken, ж<TypeNode> typeNode, ж<TypeElementList> members) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (readonlyToken != node.ReadonlyToken || typeParameter != node.TypeParameter || nameType != node.NameType || questionToken != node.QuestionToken || typeNode != node.Type || members != node.Members) {
-        return updateNode(f.NewMappedTypeNode(readonlyToken, typeParameter, nameType, questionToken, typeNode, members), Ꮡnode.of(MappedTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewMappedTypeNode(readonlyToken, typeParameter, nameType, questionToken, typeNode, members), Ꮡnode.of(MappedTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(MappedTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(MappedTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛMappedTypeNode {
-
-public static bool ForEachChild(this ref MappedTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref MappedTypeNode node, Visitor v) {
     return visit(v, node.ReadonlyToken) || visit(v, node.TypeParameter) || visit(v, node.NameType) || visit(v, node.QuestionToken) || visit(v, node.Type) || visitNodeList(v, node.Members);
 }
 
-public static ж<Node> VisitEachChild(this ж<MappedTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<MappedTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateMappedTypeNode(Ꮡnode, Ꮡv.visitNode(node.ReadonlyToken), Ꮡv.visitNode(node.TypeParameter), Ꮡv.visitNode(node.NameType), Ꮡv.visitNode(node.QuestionToken), Ꮡv.visitNode(node.Type), Ꮡv.visitNodes(node.Members));
+    var evalᴛ1 = Ꮡv.visitNode(node.ReadonlyToken);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeParameter);
+    var evalᴛ3 = Ꮡv.visitNode(node.NameType);
+    var evalᴛ4 = Ꮡv.visitNode(node.QuestionToken);
+    var evalᴛ5 = Ꮡv.visitNode(node.Type);
+    var evalᴛ6 = Ꮡv.visitNodes(node.Members);
+    return v.Factory.UpdateMappedTypeNode(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5, evalᴛ6);
 }
 
-public static ж<Node> Clone(this ж<MappedTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<MappedTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewMappedTypeNode(node.ReadonlyToken, node.TypeParameter, node.NameType, node.QuestionToken, node.Type, node.Members), Ꮡnode.of(MappedTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewMappedTypeNode(node.ReadonlyToken, node.TypeParameter, node.NameType, node.QuestionToken, node.Type, node.Members), Ꮡnode.of(MappedTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsMappedTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -6988,43 +6545,38 @@ partial struct TypeLiteralNode {
     public ж<TypeElementList> Members;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeLiteralNode(this ref NodeFactory f, ж<TypeElementList> members) {
+internal static ж<Node> NewTypeLiteralNode⁔(/*this*/ ref NodeFactory f, ж<TypeElementList> members) {
     var data = f.typeLiteralNodeArena.New();
     data.Value.Members = members;
     return f.newNode(KindTypeLiteral, new TypeLiteralNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeLiteralNode(this ref NodeFactory f, ж<TypeLiteralNode> Ꮡnode, ж<TypeElementList> members) {
+internal static ж<Node> UpdateTypeLiteralNode⁔(/*this*/ ref NodeFactory f, ж<TypeLiteralNode> Ꮡnode, ж<TypeElementList> members) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (members != node.Members) {
-        return updateNode(f.NewTypeLiteralNode(members), Ꮡnode.of(TypeLiteralNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypeLiteralNode(members), Ꮡnode.of(TypeLiteralNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypeLiteralNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeLiteralNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeLiteralNode {
-
-public static bool ForEachChild(this ref TypeLiteralNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TypeLiteralNode node, Visitor v) {
     return visitNodeList(v, node.Members);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeLiteralNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeLiteralNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeLiteralNode(Ꮡnode, Ꮡv.visitNodes(node.Members));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Members);
+    return v.Factory.UpdateTypeLiteralNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<TypeLiteralNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypeLiteralNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypeLiteralNode(node.Members), Ꮡnode.of(TypeLiteralNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypeLiteralNode(node.Members), Ꮡnode.of(TypeLiteralNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTypeLiteralNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7037,43 +6589,38 @@ partial struct TupleTypeNode {
     public ж<TypeList> Elements;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTupleTypeNode(this ref NodeFactory f, ж<TypeList> elements) {
+internal static ж<Node> NewTupleTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeList> elements) {
     var data = Ꮡ(new TupleTypeNode());
     data.Value.Elements = elements;
     return f.newNode(KindTupleType, new TupleTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateTupleTypeNode(this ref NodeFactory f, ж<TupleTypeNode> Ꮡnode, ж<TypeList> elements) {
+internal static ж<Node> UpdateTupleTypeNode⁔(/*this*/ ref NodeFactory f, ж<TupleTypeNode> Ꮡnode, ж<TypeList> elements) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (elements != node.Elements) {
-        return updateNode(f.NewTupleTypeNode(elements), Ꮡnode.of(TupleTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTupleTypeNode(elements), Ꮡnode.of(TupleTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TupleTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TupleTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTupleTypeNode {
-
-public static bool ForEachChild(this ref TupleTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TupleTypeNode node, Visitor v) {
     return visitNodeList(v, node.Elements);
 }
 
-public static ж<Node> VisitEachChild(this ж<TupleTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TupleTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTupleTypeNode(Ꮡnode, Ꮡv.visitNodes(node.Elements));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Elements);
+    return v.Factory.UpdateTupleTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<TupleTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TupleTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTupleTypeNode(node.Elements), Ꮡnode.of(TupleTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTupleTypeNode(node.Elements), Ꮡnode.of(TupleTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTupleTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7090,9 +6637,7 @@ partial struct NamedTupleMember {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewNamedTupleMember(this ref NodeFactory f, ж<DotDotDotToken> dotDotDotToken, ж<IdentifierNode> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode) {
+internal static ж<Node> NewNamedTupleMember⁔(/*this*/ ref NodeFactory f, ж<DotDotDotToken> dotDotDotToken, ж<IdentifierNode> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new NamedTupleMember());
@@ -7103,40 +6648,40 @@ public static ж<Node> NewNamedTupleMember(this ref NodeFactory f, ж<DotDotDotT
     return f.newNode(KindNamedTupleMember, new NamedTupleMemberжnodeData(data));
 }
 
-public static ж<Node> UpdateNamedTupleMember(this ref NodeFactory f, ж<NamedTupleMember> Ꮡnode, ж<DotDotDotToken> dotDotDotToken, ж<IdentifierNode> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateNamedTupleMember⁔(/*this*/ ref NodeFactory f, ж<NamedTupleMember> Ꮡnode, ж<DotDotDotToken> dotDotDotToken, ж<IdentifierNode> Ꮡname, ж<QuestionToken> questionToken, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (dotDotDotToken != node.DotDotDotToken || Ꮡname != node.name || questionToken != node.QuestionToken || typeNode != node.Type) {
-        return updateNode(f.NewNamedTupleMember(dotDotDotToken, Ꮡname, questionToken, typeNode), Ꮡnode.of(NamedTupleMember.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewNamedTupleMember(dotDotDotToken, Ꮡname, questionToken, typeNode), Ꮡnode.of(NamedTupleMember.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(NamedTupleMember.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(NamedTupleMember.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛNamedTupleMember {
-
-public static bool ForEachChild(this ref NamedTupleMember node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref NamedTupleMember node, Visitor v) {
     return visit(v, node.DotDotDotToken) || visit(v, node.name) || visit(v, node.QuestionToken) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<NamedTupleMember> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NamedTupleMember> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateNamedTupleMember(Ꮡnode, Ꮡv.visitNode(node.DotDotDotToken), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.QuestionToken), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.DotDotDotToken);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.QuestionToken);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateNamedTupleMember(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<NamedTupleMember> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<NamedTupleMember> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewNamedTupleMember(node.DotDotDotToken, node.name, node.QuestionToken, node.Type), Ꮡnode.of(NamedTupleMember.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewNamedTupleMember(node.DotDotDotToken, node.name, node.QuestionToken, node.Type), Ꮡnode.of(NamedTupleMember.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref NamedTupleMember node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref NamedTupleMember node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsNamedTupleMember(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7149,43 +6694,38 @@ partial struct OptionalTypeNode {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewOptionalTypeNode(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewOptionalTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = Ꮡ(new OptionalTypeNode());
     data.Value.Type = typeNode;
     return f.newNode(KindOptionalType, new OptionalTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateOptionalTypeNode(this ref NodeFactory f, ж<OptionalTypeNode> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateOptionalTypeNode⁔(/*this*/ ref NodeFactory f, ж<OptionalTypeNode> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewOptionalTypeNode(typeNode), Ꮡnode.of(OptionalTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewOptionalTypeNode(typeNode), Ꮡnode.of(OptionalTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(OptionalTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(OptionalTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛOptionalTypeNode {
-
-public static bool ForEachChild(this ref OptionalTypeNode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref OptionalTypeNode node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<OptionalTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<OptionalTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateOptionalTypeNode(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateOptionalTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<OptionalTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<OptionalTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewOptionalTypeNode(node.Type), Ꮡnode.of(OptionalTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewOptionalTypeNode(node.Type), Ꮡnode.of(OptionalTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsOptionalTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7198,43 +6738,38 @@ partial struct RestTypeNode {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewRestTypeNode(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewRestTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = Ꮡ(new RestTypeNode());
     data.Value.Type = typeNode;
     return f.newNode(KindRestType, new RestTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateRestTypeNode(this ref NodeFactory f, ж<RestTypeNode> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateRestTypeNode⁔(/*this*/ ref NodeFactory f, ж<RestTypeNode> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewRestTypeNode(typeNode), Ꮡnode.of(RestTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewRestTypeNode(typeNode), Ꮡnode.of(RestTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(RestTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(RestTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛRestTypeNode {
-
-public static bool ForEachChild(this ref RestTypeNode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref RestTypeNode node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<RestTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<RestTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateRestTypeNode(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateRestTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<RestTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<RestTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewRestTypeNode(node.Type), Ꮡnode.of(RestTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewRestTypeNode(node.Type), Ꮡnode.of(RestTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsRestTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7247,43 +6782,38 @@ partial struct ParenthesizedTypeNode {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewParenthesizedTypeNode(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewParenthesizedTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = f.parenthesizedTypeNodeArena.New();
     data.Value.Type = typeNode;
     return f.newNode(KindParenthesizedType, new ParenthesizedTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateParenthesizedTypeNode(this ref NodeFactory f, ж<ParenthesizedTypeNode> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateParenthesizedTypeNode⁔(/*this*/ ref NodeFactory f, ж<ParenthesizedTypeNode> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewParenthesizedTypeNode(typeNode), Ꮡnode.of(ParenthesizedTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewParenthesizedTypeNode(typeNode), Ꮡnode.of(ParenthesizedTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ParenthesizedTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ParenthesizedTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛParenthesizedTypeNode {
-
-public static bool ForEachChild(this ref ParenthesizedTypeNode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref ParenthesizedTypeNode node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<ParenthesizedTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ParenthesizedTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateParenthesizedTypeNode(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateParenthesizedTypeNode(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<ParenthesizedTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ParenthesizedTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewParenthesizedTypeNode(node.Type), Ꮡnode.of(ParenthesizedTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewParenthesizedTypeNode(node.Type), Ꮡnode.of(ParenthesizedTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsParenthesizedTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7295,9 +6825,7 @@ partial struct FunctionTypeNode {
     /*embed*/ public FunctionOrConstructorTypeNodeBase FunctionOrConstructorTypeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewFunctionTypeNode(this ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewFunctionTypeNode⁔(/*this*/ ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     var data = f.functionTypeNodeArena.New();
     data.Value.TypeParameters = typeParameters;
     data.Value.Parameters = parameters;
@@ -7305,35 +6833,34 @@ public static ж<Node> NewFunctionTypeNode(this ref NodeFactory f, ж<TypeParame
     return f.newNode(KindFunctionType, new FunctionTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateFunctionTypeNode(this ref NodeFactory f, ж<FunctionTypeNode> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateFunctionTypeNode⁔(/*this*/ ref NodeFactory f, ж<FunctionTypeNode> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type) {
-        return updateNode(f.NewFunctionTypeNode(typeParameters, parameters, typeNode), Ꮡnode.of(FunctionTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewFunctionTypeNode(typeParameters, parameters, typeNode), Ꮡnode.of(FunctionTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(FunctionTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(FunctionTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛFunctionTypeNode {
-
-public static bool ForEachChild(this ref FunctionTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref FunctionTypeNode node, Visitor v) {
     return visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<FunctionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<FunctionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateFunctionTypeNode(Ꮡnode, Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.Parameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Parameters);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateFunctionTypeNode(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<FunctionTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<FunctionTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewFunctionTypeNode(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(FunctionTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewFunctionTypeNode(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(FunctionTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsFunctionTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7345,9 +6872,7 @@ partial struct ConstructorTypeNode {
     /*embed*/ public FunctionOrConstructorTypeNodeBase FunctionOrConstructorTypeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewConstructorTypeNode(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewConstructorTypeNode⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ConstructorTypeNode());
@@ -7358,36 +6883,36 @@ public static ж<Node> NewConstructorTypeNode(this ref NodeFactory f, ж<Modifie
     return f.newNode(KindConstructorType, new ConstructorTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateConstructorTypeNode(this ref NodeFactory f, ж<ConstructorTypeNode> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateConstructorTypeNode⁔(/*this*/ ref NodeFactory f, ж<ConstructorTypeNode> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type) {
-        return updateNode(f.NewConstructorTypeNode(Ꮡmodifiers, typeParameters, parameters, typeNode), Ꮡnode.of(ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewConstructorTypeNode(Ꮡmodifiers, typeParameters, parameters, typeNode), Ꮡnode.of(ConstructorTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ConstructorTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛConstructorTypeNode {
-
-public static bool ForEachChild(this ref ConstructorTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ConstructorTypeNode node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<ConstructorTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ConstructorTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateConstructorTypeNode(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.Parameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Parameters);
+    var evalᴛ4 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateConstructorTypeNode(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ConstructorTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ConstructorTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewConstructorTypeNode(Ꮡnode.of(ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(FunctionOrConstructorTypeNodeBase.ᏑModifiersBase).Modifiers(), node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewConstructorTypeNode(Ꮡnode.of(ConstructorTypeNode.ᏑModifiersBase).Modifiers(), node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(ConstructorTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsConstructorTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7400,9 +6925,7 @@ partial struct TemplateHead {
     /*embed*/ public TemplateLiteralLikeNodeBase TemplateLiteralLikeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTemplateHead(this ref NodeFactory f, @string text, @string rawText, TokenFlags templateFlags) {
+internal static ж<Node> NewTemplateHead⁔(/*this*/ ref NodeFactory f, @string text, @string rawText, TokenFlags templateFlags) {
     var data = Ꮡ(new TemplateHead());
     data.Value.Text = text;
     data.Value.RawText = rawText;
@@ -7411,15 +6934,11 @@ public static ж<Node> NewTemplateHead(this ref NodeFactory f, @string text, @st
     return f.newNode(KindTemplateHead, new TemplateHeadжnodeData(data));
 }
 
-} partial class astᴛTemplateHead {
-
-public static ж<Node> Clone(this ж<TemplateHead> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TemplateHead> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTemplateHead(node.Text, node.RawText, node.TemplateFlags), Ꮡnode.of(TemplateHead.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTemplateHead(node.Text, node.RawText, node.TemplateFlags), Ꮡnode.of(TemplateHead.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTemplateHead(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7432,9 +6951,7 @@ partial struct TemplateMiddle {
     /*embed*/ public TemplateLiteralLikeNodeBase TemplateLiteralLikeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTemplateMiddle(this ref NodeFactory f, @string text, @string rawText, TokenFlags templateFlags) {
+internal static ж<Node> NewTemplateMiddle⁔(/*this*/ ref NodeFactory f, @string text, @string rawText, TokenFlags templateFlags) {
     var data = Ꮡ(new TemplateMiddle());
     data.Value.Text = text;
     data.Value.RawText = rawText;
@@ -7443,15 +6960,11 @@ public static ж<Node> NewTemplateMiddle(this ref NodeFactory f, @string text, @
     return f.newNode(KindTemplateMiddle, new TemplateMiddleжnodeData(data));
 }
 
-} partial class astᴛTemplateMiddle {
-
-public static ж<Node> Clone(this ж<TemplateMiddle> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TemplateMiddle> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTemplateMiddle(node.Text, node.RawText, node.TemplateFlags), Ꮡnode.of(TemplateMiddle.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTemplateMiddle(node.Text, node.RawText, node.TemplateFlags), Ꮡnode.of(TemplateMiddle.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTemplateMiddle(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7464,9 +6977,7 @@ partial struct TemplateTail {
     /*embed*/ public TemplateLiteralLikeNodeBase TemplateLiteralLikeNodeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTemplateTail(this ref NodeFactory f, @string text, @string rawText, TokenFlags templateFlags) {
+internal static ж<Node> NewTemplateTail⁔(/*this*/ ref NodeFactory f, @string text, @string rawText, TokenFlags templateFlags) {
     var data = Ꮡ(new TemplateTail());
     data.Value.Text = text;
     data.Value.RawText = rawText;
@@ -7475,15 +6986,11 @@ public static ж<Node> NewTemplateTail(this ref NodeFactory f, @string text, @st
     return f.newNode(KindTemplateTail, new TemplateTailжnodeData(data));
 }
 
-} partial class astᴛTemplateTail {
-
-public static ж<Node> Clone(this ж<TemplateTail> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TemplateTail> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTemplateTail(node.Text, node.RawText, node.TemplateFlags), Ꮡnode.of(TemplateTail.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTemplateTail(node.Text, node.RawText, node.TemplateFlags), Ꮡnode.of(TemplateTail.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTemplateTail(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7497,44 +7004,40 @@ partial struct TemplateLiteralTypeNode {
     public ж<TemplateLiteralTypeSpanList> TemplateSpans;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTemplateLiteralTypeNode(this ref NodeFactory f, ж<TemplateHeadNode> head, ж<TemplateLiteralTypeSpanList> templateSpans) {
+internal static ж<Node> NewTemplateLiteralTypeNode⁔(/*this*/ ref NodeFactory f, ж<TemplateHeadNode> head, ж<TemplateLiteralTypeSpanList> templateSpans) {
     var data = Ꮡ(new TemplateLiteralTypeNode());
     data.Head = head;
     data.TemplateSpans = templateSpans;
     return f.newNode(KindTemplateLiteralType, new TemplateLiteralTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateTemplateLiteralTypeNode(this ref NodeFactory f, ж<TemplateLiteralTypeNode> Ꮡnode, ж<TemplateHeadNode> head, ж<TemplateLiteralTypeSpanList> templateSpans) {
+internal static ж<Node> UpdateTemplateLiteralTypeNode⁔(/*this*/ ref NodeFactory f, ж<TemplateLiteralTypeNode> Ꮡnode, ж<TemplateHeadNode> head, ж<TemplateLiteralTypeSpanList> templateSpans) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (head != node.Head || templateSpans != node.TemplateSpans) {
-        return updateNode(f.NewTemplateLiteralTypeNode(head, templateSpans), Ꮡnode.of(TemplateLiteralTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTemplateLiteralTypeNode(head, templateSpans), Ꮡnode.of(TemplateLiteralTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TemplateLiteralTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TemplateLiteralTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTemplateLiteralTypeNode {
-
-public static bool ForEachChild(this ref TemplateLiteralTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TemplateLiteralTypeNode node, Visitor v) {
     return visit(v, node.Head) || visitNodeList(v, node.TemplateSpans);
 }
 
-public static ж<Node> VisitEachChild(this ж<TemplateLiteralTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TemplateLiteralTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTemplateLiteralTypeNode(Ꮡnode, Ꮡv.visitNode(node.Head), Ꮡv.visitNodes(node.TemplateSpans));
+    var evalᴛ1 = Ꮡv.visitNode(node.Head);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TemplateSpans);
+    return v.Factory.UpdateTemplateLiteralTypeNode(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<TemplateLiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TemplateLiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTemplateLiteralTypeNode(node.Head, node.TemplateSpans), Ꮡnode.of(TemplateLiteralTypeNode.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTemplateLiteralTypeNode(node.Head, node.TemplateSpans), Ꮡnode.of(TemplateLiteralTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTemplateLiteralTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7548,44 +7051,40 @@ partial struct TemplateLiteralTypeSpan {
     public ж<TemplateMiddleOrTail> Literal;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTemplateLiteralTypeSpan(this ref NodeFactory f, ж<TypeNode> typeNode, ж<TemplateMiddleOrTail> literal) {
+internal static ж<Node> NewTemplateLiteralTypeSpan⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode, ж<TemplateMiddleOrTail> literal) {
     var data = Ꮡ(new TemplateLiteralTypeSpan());
     data.Value.Type = typeNode;
     data.Literal = literal;
     return f.newNode(KindTemplateLiteralTypeSpan, new TemplateLiteralTypeSpanжnodeData(data));
 }
 
-public static ж<Node> UpdateTemplateLiteralTypeSpan(this ref NodeFactory f, ж<TemplateLiteralTypeSpan> Ꮡnode, ж<TypeNode> typeNode, ж<TemplateMiddleOrTail> literal) {
+internal static ж<Node> UpdateTemplateLiteralTypeSpan⁔(/*this*/ ref NodeFactory f, ж<TemplateLiteralTypeSpan> Ꮡnode, ж<TypeNode> typeNode, ж<TemplateMiddleOrTail> literal) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type || literal != node.Literal) {
-        return updateNode(f.NewTemplateLiteralTypeSpan(typeNode, literal), Ꮡnode.of(TemplateLiteralTypeSpan.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTemplateLiteralTypeSpan(typeNode, literal), Ꮡnode.of(TemplateLiteralTypeSpan.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TemplateLiteralTypeSpan.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TemplateLiteralTypeSpan.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTemplateLiteralTypeSpan {
-
-public static bool ForEachChild(this ref TemplateLiteralTypeSpan node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TemplateLiteralTypeSpan node, Visitor v) {
     return visit(v, node.Type) || visit(v, node.Literal);
 }
 
-public static ж<Node> VisitEachChild(this ж<TemplateLiteralTypeSpan> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TemplateLiteralTypeSpan> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTemplateLiteralTypeSpan(Ꮡnode, Ꮡv.visitNode(node.Type), Ꮡv.visitNode(node.Literal));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    var evalᴛ2 = Ꮡv.visitNode(node.Literal);
+    return v.Factory.UpdateTemplateLiteralTypeSpan(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<TemplateLiteralTypeSpan> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TemplateLiteralTypeSpan> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTemplateLiteralTypeSpan(node.Type, node.Literal), Ꮡnode.of(TemplateLiteralTypeSpan.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTemplateLiteralTypeSpan(node.Type, node.Literal), Ꮡnode.of(TemplateLiteralTypeSpan.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsTemplateLiteralTypeSpan(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7600,9 +7099,7 @@ partial struct SyntheticExpression {
     public ж<Node> TupleNameSource;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSyntheticExpression(this ref NodeFactory f, any typeNode, bool isSpread, ж<Node> tupleNameSource) {
+internal static ж<Node> NewSyntheticExpression⁔(/*this*/ ref NodeFactory f, any typeNode, bool isSpread, ж<Node> tupleNameSource) {
     var data = Ꮡ(new SyntheticExpression());
     data.Value.Type = typeNode;
     data.IsSpread = isSpread;
@@ -7610,35 +7107,32 @@ public static ж<Node> NewSyntheticExpression(this ref NodeFactory f, any typeNo
     return f.newNode(KindSyntheticExpression, new SyntheticExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateSyntheticExpression(this ref NodeFactory f, ж<SyntheticExpression> Ꮡnode, any typeNode, bool isSpread, ж<Node> tupleNameSource) {
+internal static ж<Node> UpdateSyntheticExpression⁔(/*this*/ ref NodeFactory f, ж<SyntheticExpression> Ꮡnode, any typeNode, bool isSpread, ж<Node> tupleNameSource) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!AreEqual(typeNode, node.Type) || isSpread != node.IsSpread || tupleNameSource != node.TupleNameSource) {
-        return updateNode(f.NewSyntheticExpression(typeNode, isSpread, tupleNameSource), Ꮡnode.of(SyntheticExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSyntheticExpression(typeNode, isSpread, tupleNameSource), Ꮡnode.of(SyntheticExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SyntheticExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SyntheticExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSyntheticExpression {
-
-public static bool ForEachChild(this ref SyntheticExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref SyntheticExpression node, Visitor v) {
     return visit(v, node.TupleNameSource);
 }
 
-public static ж<Node> VisitEachChild(this ж<SyntheticExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SyntheticExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSyntheticExpression(Ꮡnode, node.Type, node.IsSpread, Ꮡv.visitNode(node.TupleNameSource));
+    var evalᴛ1 = Ꮡv.visitNode(node.TupleNameSource);
+    return v.Factory.UpdateSyntheticExpression(Ꮡnode, node.Type, node.IsSpread, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<SyntheticExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SyntheticExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSyntheticExpression(node.Type, node.IsSpread, node.TupleNameSource), Ꮡnode.of(SyntheticExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSyntheticExpression(node.Type, node.IsSpread, node.TupleNameSource), Ꮡnode.of(SyntheticExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsSyntheticExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7651,47 +7145,42 @@ partial struct PartiallyEmittedExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewPartiallyEmittedExpression(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewPartiallyEmittedExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new PartiallyEmittedExpression());
     data.Value.Expression = expression;
     return f.newNode(KindPartiallyEmittedExpression, new PartiallyEmittedExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdatePartiallyEmittedExpression(this ref NodeFactory f, ж<PartiallyEmittedExpression> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdatePartiallyEmittedExpression⁔(/*this*/ ref NodeFactory f, ж<PartiallyEmittedExpression> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewPartiallyEmittedExpression(expression), Ꮡnode.of(PartiallyEmittedExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewPartiallyEmittedExpression(expression), Ꮡnode.of(PartiallyEmittedExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(PartiallyEmittedExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(PartiallyEmittedExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛPartiallyEmittedExpression {
-
-public static bool ForEachChild(this ref PartiallyEmittedExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref PartiallyEmittedExpression node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<PartiallyEmittedExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<PartiallyEmittedExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdatePartiallyEmittedExpression(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdatePartiallyEmittedExpression(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<PartiallyEmittedExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<PartiallyEmittedExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewPartiallyEmittedExpression(node.Expression), Ꮡnode.of(PartiallyEmittedExpression.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewPartiallyEmittedExpression(node.Expression), Ꮡnode.of(PartiallyEmittedExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref PartiallyEmittedExpression node) {
+internal static partial SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref PartiallyEmittedExpression node) {
     return propagateSubtreeFacts(node.Expression);
 }
-
-} partial class ast_package {
 
 public static bool IsPartiallyEmittedExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7707,9 +7196,7 @@ partial struct JsxElement {
     public ж<JsxClosingElementNode> ClosingElement;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxElement(this ref NodeFactory f, ж<JsxOpeningElementNode> openingElement, ж<JsxChildList> children, ж<JsxClosingElementNode> closingElement) {
+internal static ж<Node> NewJsxElement⁔(/*this*/ ref NodeFactory f, ж<JsxOpeningElementNode> openingElement, ж<JsxChildList> children, ж<JsxClosingElementNode> closingElement) {
     var data = Ꮡ(new JsxElement());
     data.OpeningElement = openingElement;
     data.Value.Children = children;
@@ -7717,35 +7204,34 @@ public static ж<Node> NewJsxElement(this ref NodeFactory f, ж<JsxOpeningElemen
     return f.newNode(KindJsxElement, new JsxElementжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxElement(this ref NodeFactory f, ж<JsxElement> Ꮡnode, ж<JsxOpeningElementNode> openingElement, ж<JsxChildList> children, ж<JsxClosingElementNode> closingElement) {
+internal static ж<Node> UpdateJsxElement⁔(/*this*/ ref NodeFactory f, ж<JsxElement> Ꮡnode, ж<JsxOpeningElementNode> openingElement, ж<JsxChildList> children, ж<JsxClosingElementNode> closingElement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (openingElement != node.OpeningElement || children != node.Children || closingElement != node.ClosingElement) {
-        return updateNode(f.NewJsxElement(openingElement, children, closingElement), Ꮡnode.of(JsxElement.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxElement(openingElement, children, closingElement), Ꮡnode.of(JsxElement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxElement.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxElement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxElement {
-
-public static bool ForEachChild(this ref JsxElement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxElement node, Visitor v) {
     return visit(v, node.OpeningElement) || visitNodeList(v, node.Children) || visit(v, node.ClosingElement);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxElement(Ꮡnode, Ꮡv.visitNode(node.OpeningElement), Ꮡv.visitNodes(node.Children), Ꮡv.visitNode(node.ClosingElement));
+    var evalᴛ1 = Ꮡv.visitNode(node.OpeningElement);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Children);
+    var evalᴛ3 = Ꮡv.visitNode(node.ClosingElement);
+    return v.Factory.UpdateJsxElement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JsxElement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxElement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxElement(node.OpeningElement, node.Children, node.ClosingElement), Ꮡnode.of(JsxElement.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxElement(node.OpeningElement, node.Children, node.ClosingElement), Ꮡnode.of(JsxElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7760,43 +7246,38 @@ partial struct JsxAttributes {
     public ж<JsxAttributeList> Properties;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxAttributes(this ref NodeFactory f, ж<JsxAttributeList> properties) {
+internal static ж<Node> NewJsxAttributes⁔(/*this*/ ref NodeFactory f, ж<JsxAttributeList> properties) {
     var data = Ꮡ(new JsxAttributes());
     data.Value.Properties = properties;
     return f.newNode(KindJsxAttributes, new JsxAttributesжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxAttributes(this ref NodeFactory f, ж<JsxAttributes> Ꮡnode, ж<JsxAttributeList> properties) {
+internal static ж<Node> UpdateJsxAttributes⁔(/*this*/ ref NodeFactory f, ж<JsxAttributes> Ꮡnode, ж<JsxAttributeList> properties) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (properties != node.Properties) {
-        return updateNode(f.NewJsxAttributes(properties), Ꮡnode.of(JsxAttributes.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxAttributes(properties), Ꮡnode.of(JsxAttributes.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxAttributes.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxAttributes.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxAttributes {
-
-public static bool ForEachChild(this ref JsxAttributes node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxAttributes node, Visitor v) {
     return visitNodeList(v, node.Properties);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxAttributes> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxAttributes> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxAttributes(Ꮡnode, Ꮡv.visitNodes(node.Properties));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Properties);
+    return v.Factory.UpdateJsxAttributes(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JsxAttributes> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxAttributes> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxAttributes(node.Properties), Ꮡnode.of(JsxAttributes.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxAttributes(node.Properties), Ꮡnode.of(JsxAttributes.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxAttributes(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7811,9 +7292,7 @@ partial struct JsxNamespacedName {
     internal ж<IdentifierNode> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxNamespacedName(this ref NodeFactory f, ж<IdentifierNode> @namespace, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> NewJsxNamespacedName⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> @namespace, ж<IdentifierNode> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JsxNamespacedName());
@@ -7822,40 +7301,38 @@ public static ж<Node> NewJsxNamespacedName(this ref NodeFactory f, ж<Identifie
     return f.newNode(KindJsxNamespacedName, new JsxNamespacedNameжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxNamespacedName(this ref NodeFactory f, ж<JsxNamespacedName> Ꮡnode, ж<IdentifierNode> @namespace, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> UpdateJsxNamespacedName⁔(/*this*/ ref NodeFactory f, ж<JsxNamespacedName> Ꮡnode, ж<IdentifierNode> @namespace, ж<IdentifierNode> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (@namespace != node.Namespace || Ꮡname != node.name) {
-        return updateNode(f.NewJsxNamespacedName(@namespace, Ꮡname), Ꮡnode.of(JsxNamespacedName.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxNamespacedName(@namespace, Ꮡname), Ꮡnode.of(JsxNamespacedName.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxNamespacedName.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxNamespacedName.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxNamespacedName {
-
-public static bool ForEachChild(this ref JsxNamespacedName node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxNamespacedName node, Visitor v) {
     return visit(v, node.Namespace) || visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxNamespacedName> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxNamespacedName> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxNamespacedName(Ꮡnode, Ꮡv.visitNode(node.Namespace), Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitNode(node.Namespace);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateJsxNamespacedName(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JsxNamespacedName> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxNamespacedName> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxNamespacedName(node.Namespace, node.name), Ꮡnode.of(JsxNamespacedName.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxNamespacedName(node.Namespace, node.name), Ꮡnode.of(JsxNamespacedName.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JsxNamespacedName node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JsxNamespacedName node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJsxNamespacedName(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7871,9 +7348,7 @@ partial struct JsxOpeningElement {
     public ж<JsxAttributesNode> Attributes;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxOpeningElement(this ref NodeFactory f, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
+internal static ж<Node> NewJsxOpeningElement⁔(/*this*/ ref NodeFactory f, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
     var data = Ꮡ(new JsxOpeningElement());
     data.Value.TagName = tagName;
     data.Value.TypeArguments = typeArguments;
@@ -7881,35 +7356,34 @@ public static ж<Node> NewJsxOpeningElement(this ref NodeFactory f, ж<JsxTagNam
     return f.newNode(KindJsxOpeningElement, new JsxOpeningElementжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxOpeningElement(this ref NodeFactory f, ж<JsxOpeningElement> Ꮡnode, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
+internal static ж<Node> UpdateJsxOpeningElement⁔(/*this*/ ref NodeFactory f, ж<JsxOpeningElement> Ꮡnode, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeArguments != node.TypeArguments || attributes != node.Attributes) {
-        return updateNode(f.NewJsxOpeningElement(tagName, typeArguments, attributes), Ꮡnode.of(JsxOpeningElement.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxOpeningElement(tagName, typeArguments, attributes), Ꮡnode.of(JsxOpeningElement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxOpeningElement.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxOpeningElement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxOpeningElement {
-
-public static bool ForEachChild(this ref JsxOpeningElement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxOpeningElement node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.TypeArguments) || visit(v, node.Attributes);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxOpeningElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxOpeningElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxOpeningElement(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.TypeArguments), Ꮡv.visitNode(node.Attributes));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeArguments);
+    var evalᴛ3 = Ꮡv.visitNode(node.Attributes);
+    return v.Factory.UpdateJsxOpeningElement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JsxOpeningElement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxOpeningElement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxOpeningElement(node.TagName, node.TypeArguments, node.Attributes), Ꮡnode.of(JsxOpeningElement.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxOpeningElement(node.TagName, node.TypeArguments, node.Attributes), Ꮡnode.of(JsxOpeningElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxOpeningElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7925,9 +7399,7 @@ partial struct JsxSelfClosingElement {
     public ж<JsxAttributesNode> Attributes;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxSelfClosingElement(this ref NodeFactory f, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
+internal static ж<Node> NewJsxSelfClosingElement⁔(/*this*/ ref NodeFactory f, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
     var data = Ꮡ(new JsxSelfClosingElement());
     data.Value.TagName = tagName;
     data.Value.TypeArguments = typeArguments;
@@ -7935,35 +7407,34 @@ public static ж<Node> NewJsxSelfClosingElement(this ref NodeFactory f, ж<JsxTa
     return f.newNode(KindJsxSelfClosingElement, new JsxSelfClosingElementжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxSelfClosingElement(this ref NodeFactory f, ж<JsxSelfClosingElement> Ꮡnode, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
+internal static ж<Node> UpdateJsxSelfClosingElement⁔(/*this*/ ref NodeFactory f, ж<JsxSelfClosingElement> Ꮡnode, ж<JsxTagNameExpression> tagName, ж<TypeList> typeArguments, ж<JsxAttributesNode> attributes) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeArguments != node.TypeArguments || attributes != node.Attributes) {
-        return updateNode(f.NewJsxSelfClosingElement(tagName, typeArguments, attributes), Ꮡnode.of(JsxSelfClosingElement.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxSelfClosingElement(tagName, typeArguments, attributes), Ꮡnode.of(JsxSelfClosingElement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxSelfClosingElement.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxSelfClosingElement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxSelfClosingElement {
-
-public static bool ForEachChild(this ref JsxSelfClosingElement node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxSelfClosingElement node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.TypeArguments) || visit(v, node.Attributes);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxSelfClosingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxSelfClosingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxSelfClosingElement(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.TypeArguments), Ꮡv.visitNode(node.Attributes));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.TypeArguments);
+    var evalᴛ3 = Ꮡv.visitNode(node.Attributes);
+    return v.Factory.UpdateJsxSelfClosingElement(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JsxSelfClosingElement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxSelfClosingElement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxSelfClosingElement(node.TagName, node.TypeArguments, node.Attributes), Ꮡnode.of(JsxSelfClosingElement.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxSelfClosingElement(node.TagName, node.TypeArguments, node.Attributes), Ꮡnode.of(JsxSelfClosingElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxSelfClosingElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -7979,9 +7450,7 @@ partial struct JsxFragment {
     public ж<JsxClosingFragmentNode> ClosingFragment;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxFragment(this ref NodeFactory f, ж<JsxOpeningFragmentNode> openingFragment, ж<JsxChildList> children, ж<JsxClosingFragmentNode> closingFragment) {
+internal static ж<Node> NewJsxFragment⁔(/*this*/ ref NodeFactory f, ж<JsxOpeningFragmentNode> openingFragment, ж<JsxChildList> children, ж<JsxClosingFragmentNode> closingFragment) {
     var data = Ꮡ(new JsxFragment());
     data.OpeningFragment = openingFragment;
     data.Value.Children = children;
@@ -7989,35 +7458,34 @@ public static ж<Node> NewJsxFragment(this ref NodeFactory f, ж<JsxOpeningFragm
     return f.newNode(KindJsxFragment, new JsxFragmentжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxFragment(this ref NodeFactory f, ж<JsxFragment> Ꮡnode, ж<JsxOpeningFragmentNode> openingFragment, ж<JsxChildList> children, ж<JsxClosingFragmentNode> closingFragment) {
+internal static ж<Node> UpdateJsxFragment⁔(/*this*/ ref NodeFactory f, ж<JsxFragment> Ꮡnode, ж<JsxOpeningFragmentNode> openingFragment, ж<JsxChildList> children, ж<JsxClosingFragmentNode> closingFragment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (openingFragment != node.OpeningFragment || children != node.Children || closingFragment != node.ClosingFragment) {
-        return updateNode(f.NewJsxFragment(openingFragment, children, closingFragment), Ꮡnode.of(JsxFragment.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxFragment(openingFragment, children, closingFragment), Ꮡnode.of(JsxFragment.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxFragment.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxFragment.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxFragment {
-
-public static bool ForEachChild(this ref JsxFragment node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxFragment node, Visitor v) {
     return visit(v, node.OpeningFragment) || visitNodeList(v, node.Children) || visit(v, node.ClosingFragment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxFragment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxFragment> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxFragment(Ꮡnode, Ꮡv.visitNode(node.OpeningFragment), Ꮡv.visitNodes(node.Children), Ꮡv.visitNode(node.ClosingFragment));
+    var evalᴛ1 = Ꮡv.visitNode(node.OpeningFragment);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Children);
+    var evalᴛ3 = Ꮡv.visitNode(node.ClosingFragment);
+    return v.Factory.UpdateJsxFragment(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JsxFragment> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxFragment> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxFragment(node.OpeningFragment, node.Children, node.ClosingFragment), Ꮡnode.of(JsxFragment.ᏑPrimaryExpressionBase).of(PrimaryExpressionBase.ᏑMemberExpressionBase).of(MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(UpdateExpressionBase.ᏑUnaryExpressionBase).of(UnaryExpressionBase.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxFragment(node.OpeningFragment, node.Children, node.ClosingFragment), Ꮡnode.of(JsxFragment.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxFragment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8029,20 +7497,14 @@ partial struct JsxOpeningFragment {
     /*embed*/ public ExpressionBase ExpressionBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxOpeningFragment(this ref NodeFactory f) {
+internal static ж<Node> NewJsxOpeningFragment⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new JsxOpeningFragment());
     return f.newNode(KindJsxOpeningFragment, new JsxOpeningFragmentжnodeData(data));
 }
 
-} partial class astᴛJsxOpeningFragment {
-
-public static ж<Node> Clone(this ж<JsxOpeningFragment> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewJsxOpeningFragment(), Ꮡnode.of(JsxOpeningFragment.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxOpeningFragment> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewJsxOpeningFragment(), Ꮡnode.of(JsxOpeningFragment.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxOpeningFragment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8054,20 +7516,14 @@ partial struct JsxClosingFragment {
     /*embed*/ public ExpressionBase ExpressionBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxClosingFragment(this ref NodeFactory f) {
+internal static ж<Node> NewJsxClosingFragment⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new JsxClosingFragment());
     return f.newNode(KindJsxClosingFragment, new JsxClosingFragmentжnodeData(data));
 }
 
-} partial class astᴛJsxClosingFragment {
-
-public static ж<Node> Clone(this ж<JsxClosingFragment> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewJsxClosingFragment(), Ꮡnode.of(JsxClosingFragment.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxClosingFragment> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewJsxClosingFragment(), Ꮡnode.of(JsxClosingFragment.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxClosingFragment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8083,9 +7539,7 @@ partial struct JsxAttribute {
     public ж<JsxAttributeValue> Initializer;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxAttribute(this ref NodeFactory f, ж<JsxAttributeName> Ꮡname, ж<JsxAttributeValue> initializer) {
+internal static ж<Node> NewJsxAttribute⁔(/*this*/ ref NodeFactory f, ж<JsxAttributeName> Ꮡname, ж<JsxAttributeValue> initializer) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JsxAttribute());
@@ -8094,40 +7548,38 @@ public static ж<Node> NewJsxAttribute(this ref NodeFactory f, ж<JsxAttributeNa
     return f.newNode(KindJsxAttribute, new JsxAttributeжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxAttribute(this ref NodeFactory f, ж<JsxAttribute> Ꮡnode, ж<JsxAttributeName> Ꮡname, ж<JsxAttributeValue> initializer) {
+internal static ж<Node> UpdateJsxAttribute⁔(/*this*/ ref NodeFactory f, ж<JsxAttribute> Ꮡnode, ж<JsxAttributeName> Ꮡname, ж<JsxAttributeValue> initializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name || initializer != node.Initializer) {
-        return updateNode(f.NewJsxAttribute(Ꮡname, initializer), Ꮡnode.of(JsxAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxAttribute(Ꮡname, initializer), Ꮡnode.of(JsxAttribute.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxAttribute.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxAttribute {
-
-public static bool ForEachChild(this ref JsxAttribute node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxAttribute node, Visitor v) {
     return visit(v, node.name) || visit(v, node.Initializer);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxAttribute(Ꮡnode, Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.Initializer));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    var evalᴛ2 = Ꮡv.visitNode(node.Initializer);
+    return v.Factory.UpdateJsxAttribute(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JsxAttribute> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxAttribute> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxAttribute(node.name, node.Initializer), Ꮡnode.of(JsxAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxAttribute(node.name, node.Initializer), Ꮡnode.of(JsxAttribute.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JsxAttribute node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JsxAttribute node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJsxAttribute(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8141,43 +7593,38 @@ partial struct JsxSpreadAttribute {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxSpreadAttribute(this ref NodeFactory f, ж<Expression> expression) {
+internal static ж<Node> NewJsxSpreadAttribute⁔(/*this*/ ref NodeFactory f, ж<Expression> expression) {
     var data = Ꮡ(new JsxSpreadAttribute());
     data.Value.Expression = expression;
     return f.newNode(KindJsxSpreadAttribute, new JsxSpreadAttributeжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxSpreadAttribute(this ref NodeFactory f, ж<JsxSpreadAttribute> Ꮡnode, ж<Expression> expression) {
+internal static ж<Node> UpdateJsxSpreadAttribute⁔(/*this*/ ref NodeFactory f, ж<JsxSpreadAttribute> Ꮡnode, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression) {
-        return updateNode(f.NewJsxSpreadAttribute(expression), Ꮡnode.of(JsxSpreadAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxSpreadAttribute(expression), Ꮡnode.of(JsxSpreadAttribute.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxSpreadAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxSpreadAttribute.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxSpreadAttribute {
-
-public static bool ForEachChild(this ref JsxSpreadAttribute node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JsxSpreadAttribute node, Visitor v) {
     return visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxSpreadAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxSpreadAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxSpreadAttribute(Ꮡnode, Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateJsxSpreadAttribute(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JsxSpreadAttribute> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxSpreadAttribute> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxSpreadAttribute(node.Expression), Ꮡnode.of(JsxSpreadAttribute.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxSpreadAttribute(node.Expression), Ꮡnode.of(JsxSpreadAttribute.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxSpreadAttribute(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8190,43 +7637,38 @@ partial struct JsxClosingElement {
     public ж<JsxTagNameExpression> TagName;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxClosingElement(this ref NodeFactory f, ж<JsxTagNameExpression> tagName) {
+internal static ж<Node> NewJsxClosingElement⁔(/*this*/ ref NodeFactory f, ж<JsxTagNameExpression> tagName) {
     var data = Ꮡ(new JsxClosingElement());
     data.Value.TagName = tagName;
     return f.newNode(KindJsxClosingElement, new JsxClosingElementжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxClosingElement(this ref NodeFactory f, ж<JsxClosingElement> Ꮡnode, ж<JsxTagNameExpression> tagName) {
+internal static ж<Node> UpdateJsxClosingElement⁔(/*this*/ ref NodeFactory f, ж<JsxClosingElement> Ꮡnode, ж<JsxTagNameExpression> tagName) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName) {
-        return updateNode(f.NewJsxClosingElement(tagName), Ꮡnode.of(JsxClosingElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxClosingElement(tagName), Ꮡnode.of(JsxClosingElement.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxClosingElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxClosingElement.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxClosingElement {
-
-public static bool ForEachChild(this ref JsxClosingElement node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JsxClosingElement node, Visitor v) {
     return visit(v, node.TagName);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxClosingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxClosingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxClosingElement(Ꮡnode, Ꮡv.visitNode(node.TagName));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    return v.Factory.UpdateJsxClosingElement(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JsxClosingElement> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxClosingElement> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxClosingElement(node.TagName), Ꮡnode.of(JsxClosingElement.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxClosingElement(node.TagName), Ꮡnode.of(JsxClosingElement.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxClosingElement(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8240,44 +7682,40 @@ partial struct JsxExpression {
     public ж<Expression> Expression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxExpression(this ref NodeFactory f, ж<DotDotDotToken> dotDotDotToken, ж<Expression> expression) {
+internal static ж<Node> NewJsxExpression⁔(/*this*/ ref NodeFactory f, ж<DotDotDotToken> dotDotDotToken, ж<Expression> expression) {
     var data = Ꮡ(new JsxExpression());
     data.DotDotDotToken = dotDotDotToken;
     data.Value.Expression = expression;
     return f.newNode(KindJsxExpression, new JsxExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateJsxExpression(this ref NodeFactory f, ж<JsxExpression> Ꮡnode, ж<DotDotDotToken> dotDotDotToken, ж<Expression> expression) {
+internal static ж<Node> UpdateJsxExpression⁔(/*this*/ ref NodeFactory f, ж<JsxExpression> Ꮡnode, ж<DotDotDotToken> dotDotDotToken, ж<Expression> expression) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (dotDotDotToken != node.DotDotDotToken || expression != node.Expression) {
-        return updateNode(f.NewJsxExpression(dotDotDotToken, expression), Ꮡnode.of(JsxExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJsxExpression(dotDotDotToken, expression), Ꮡnode.of(JsxExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JsxExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JsxExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJsxExpression {
-
-public static bool ForEachChild(this ref JsxExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JsxExpression node, Visitor v) {
     return visit(v, node.DotDotDotToken) || visit(v, node.Expression);
 }
 
-public static ж<Node> VisitEachChild(this ж<JsxExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JsxExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJsxExpression(Ꮡnode, Ꮡv.visitNode(node.DotDotDotToken), Ꮡv.visitNode(node.Expression));
+    var evalᴛ1 = Ꮡv.visitNode(node.DotDotDotToken);
+    var evalᴛ2 = Ꮡv.visitNode(node.Expression);
+    return v.Factory.UpdateJsxExpression(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JsxExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxExpression(node.DotDotDotToken, node.Expression), Ꮡnode.of(JsxExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxExpression(node.DotDotDotToken, node.Expression), Ꮡnode.of(JsxExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8291,9 +7729,7 @@ partial struct JsxText {
     public bool ContainsOnlyTriviaWhiteSpaces;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJsxText(this ref NodeFactory f, @string text, bool containsOnlyTriviaWhiteSpaces) {
+internal static ж<Node> NewJsxText⁔(/*this*/ ref NodeFactory f, @string text, bool containsOnlyTriviaWhiteSpaces) {
     var data = Ꮡ(new JsxText());
     data.Value.Text = text;
     data.ContainsOnlyTriviaWhiteSpaces = containsOnlyTriviaWhiteSpaces;
@@ -8301,15 +7737,11 @@ public static ж<Node> NewJsxText(this ref NodeFactory f, @string text, bool con
     return f.newNode(KindJsxText, new JsxTextжnodeData(data));
 }
 
-} partial class astᴛJsxText {
-
-public static ж<Node> Clone(this ж<JsxText> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JsxText> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJsxText(node.Text, node.ContainsOnlyTriviaWhiteSpaces), Ꮡnode.of(JsxText.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJsxText(node.Text, node.ContainsOnlyTriviaWhiteSpaces), Ꮡnode.of(JsxText.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJsxText(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8322,44 +7754,38 @@ partial struct SyntaxList {
     public slice<ж<Node>> Children;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSyntaxList(this ref NodeFactory f, slice<ж<Node>> children) {
+internal static ж<Node> NewSyntaxList⁔(/*this*/ ref NodeFactory f, slice<ж<Node>> children) {
     var data = Ꮡ(new SyntaxList());
     data.Value.Children = children;
     return f.newNode(KindSyntaxList, new SyntaxListжnodeData(data));
 }
 
-public static ж<Node> UpdateSyntaxList(this ref NodeFactory f, ж<SyntaxList> Ꮡnode, slice<ж<Node>> children) {
+internal static ж<Node> UpdateSyntaxList⁔(/*this*/ ref NodeFactory f, ж<SyntaxList> Ꮡnode, slice<ж<Node>> children) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!core.Same(children, node.Children)) {
-        return updateNode(f.NewSyntaxList(children), Ꮡnode.of(SyntaxList.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSyntaxList(children), Ꮡnode.of(SyntaxList.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SyntaxList.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SyntaxList.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSyntaxList {
-
-public static bool ForEachChild(this ref SyntaxList node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref SyntaxList node, Visitor v) {
     return visitNodes(v, node.Children);
 }
 
-public static ж<Node> VisitEachChild(this ж<SyntaxList> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SyntaxList> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    var children = core.SameMap(node.Children, ж<Node> (ж<Node> n) => Ꮡv.visitNode(n));
+    var children = core.SameMap(node.Children, [MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*SyntaxList).VisitEachChild.func1")] ж<Node> (ж<Node> n) => Ꮡv.visitNode(n));
     return v.Factory.UpdateSyntaxList(Ꮡnode, children);
 }
 
-public static ж<Node> Clone(this ж<SyntaxList> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SyntaxList> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSyntaxList(node.Children), Ꮡnode.of(SyntaxList.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSyntaxList(node.Children), Ꮡnode.of(SyntaxList.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsSyntaxList(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8373,44 +7799,40 @@ partial struct JSDoc {
     public ж<NodeList> Tags;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDoc(this ref NodeFactory f, ж<NodeList> comment, ж<NodeList> tags) {
+internal static ж<Node> NewJSDoc⁔(/*this*/ ref NodeFactory f, ж<NodeList> comment, ж<NodeList> tags) {
     var data = f.jsdocArena.New();
     data.Comment = comment;
     data.Tags = tags;
     return f.newNode(KindJSDoc, new JSDocжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDoc(this ref NodeFactory f, ж<JSDoc> Ꮡnode, ж<NodeList> comment, ж<NodeList> tags) {
+internal static ж<Node> UpdateJSDoc⁔(/*this*/ ref NodeFactory f, ж<JSDoc> Ꮡnode, ж<NodeList> comment, ж<NodeList> tags) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (comment != node.Comment || tags != node.Tags) {
-        return updateNode(f.NewJSDoc(comment, tags), Ꮡnode.of(JSDoc.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDoc(comment, tags), Ꮡnode.of(JSDoc.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDoc.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDoc.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDoc {
-
-public static bool ForEachChild(this ref JSDoc node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDoc node, Visitor v) {
     return visitNodeList(v, node.Comment) || visitNodeList(v, node.Tags);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDoc> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDoc> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDoc(Ꮡnode, Ꮡv.visitNodes(node.Comment), Ꮡv.visitNodes(node.Tags));
+    var evalᴛ1 = Ꮡv.visitNodes(node.Comment);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Tags);
+    return v.Factory.UpdateJSDoc(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDoc> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDoc> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDoc(node.Comment, node.Tags), Ꮡnode.of(JSDoc.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDoc(node.Comment, node.Tags), Ꮡnode.of(JSDoc.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDoc(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8423,43 +7845,38 @@ partial struct JSDocTypeExpression {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocTypeExpression(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewJSDocTypeExpression⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = Ꮡ(new JSDocTypeExpression());
     data.Value.Type = typeNode;
     return f.newNode(KindJSDocTypeExpression, new JSDocTypeExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocTypeExpression(this ref NodeFactory f, ж<JSDocTypeExpression> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateJSDocTypeExpression⁔(/*this*/ ref NodeFactory f, ж<JSDocTypeExpression> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewJSDocTypeExpression(typeNode), Ꮡnode.of(JSDocTypeExpression.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocTypeExpression(typeNode), Ꮡnode.of(JSDocTypeExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocTypeExpression.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocTypeExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocTypeExpression {
-
-public static bool ForEachChild(this ref JSDocTypeExpression node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocTypeExpression node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocTypeExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocTypeExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocTypeExpression(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateJSDocTypeExpression(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JSDocTypeExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocTypeExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocTypeExpression(node.Type), Ꮡnode.of(JSDocTypeExpression.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocTypeExpression(node.Type), Ꮡnode.of(JSDocTypeExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocTypeExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8472,43 +7889,38 @@ partial struct JSDocNonNullableType {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocNonNullableType(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewJSDocNonNullableType⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = Ꮡ(new JSDocNonNullableType());
     data.Value.Type = typeNode;
     return f.newNode(KindJSDocNonNullableType, new JSDocNonNullableTypeжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocNonNullableType(this ref NodeFactory f, ж<JSDocNonNullableType> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateJSDocNonNullableType⁔(/*this*/ ref NodeFactory f, ж<JSDocNonNullableType> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewJSDocNonNullableType(typeNode), Ꮡnode.of(JSDocNonNullableType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocNonNullableType(typeNode), Ꮡnode.of(JSDocNonNullableType.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocNonNullableType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocNonNullableType.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocNonNullableType {
-
-public static bool ForEachChild(this ref JSDocNonNullableType node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocNonNullableType node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocNonNullableType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocNonNullableType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocNonNullableType(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateJSDocNonNullableType(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JSDocNonNullableType> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocNonNullableType> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocNonNullableType(node.Type), Ꮡnode.of(JSDocNonNullableType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocNonNullableType(node.Type), Ꮡnode.of(JSDocNonNullableType.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocNonNullableType(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8521,43 +7933,38 @@ partial struct JSDocNullableType {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocNullableType(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewJSDocNullableType⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = Ꮡ(new JSDocNullableType());
     data.Value.Type = typeNode;
     return f.newNode(KindJSDocNullableType, new JSDocNullableTypeжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocNullableType(this ref NodeFactory f, ж<JSDocNullableType> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateJSDocNullableType⁔(/*this*/ ref NodeFactory f, ж<JSDocNullableType> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewJSDocNullableType(typeNode), Ꮡnode.of(JSDocNullableType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocNullableType(typeNode), Ꮡnode.of(JSDocNullableType.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocNullableType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocNullableType.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocNullableType {
-
-public static bool ForEachChild(this ref JSDocNullableType node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocNullableType node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocNullableType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocNullableType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocNullableType(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateJSDocNullableType(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JSDocNullableType> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocNullableType> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocNullableType(node.Type), Ꮡnode.of(JSDocNullableType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocNullableType(node.Type), Ꮡnode.of(JSDocNullableType.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocNullableType(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8569,20 +7976,14 @@ partial struct JSDocAllType {
     /*embed*/ public JSDocTypeBase JSDocTypeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocAllType(this ref NodeFactory f) {
+internal static ж<Node> NewJSDocAllType⁔(/*this*/ ref NodeFactory f) {
     var data = Ꮡ(new JSDocAllType());
     return f.newNode(KindJSDocAllType, new JSDocAllTypeжnodeData(data));
 }
 
-} partial class astᴛJSDocAllType {
-
-public static ж<Node> Clone(this ж<JSDocAllType> Ꮡnode, NodeFactoryCoercible f) {
-    return cloneNode(f.AsNodeFactory().NewJSDocAllType(), Ꮡnode.of(JSDocAllType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocAllType> Ꮡnode, NodeFactoryCoercible f) {
+    return cloneNode(f.AsNodeFactory().NewJSDocAllType(), Ꮡnode.of(JSDocAllType.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocAllType(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8595,43 +7996,38 @@ partial struct JSDocVariadicType {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocVariadicType(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewJSDocVariadicType⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = Ꮡ(new JSDocVariadicType());
     data.Value.Type = typeNode;
     return f.newNode(KindJSDocVariadicType, new JSDocVariadicTypeжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocVariadicType(this ref NodeFactory f, ж<JSDocVariadicType> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateJSDocVariadicType⁔(/*this*/ ref NodeFactory f, ж<JSDocVariadicType> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewJSDocVariadicType(typeNode), Ꮡnode.of(JSDocVariadicType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocVariadicType(typeNode), Ꮡnode.of(JSDocVariadicType.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocVariadicType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocVariadicType.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocVariadicType {
-
-public static bool ForEachChild(this ref JSDocVariadicType node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocVariadicType node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocVariadicType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocVariadicType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocVariadicType(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateJSDocVariadicType(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JSDocVariadicType> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocVariadicType> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocVariadicType(node.Type), Ꮡnode.of(JSDocVariadicType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocVariadicType(node.Type), Ꮡnode.of(JSDocVariadicType.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocVariadicType(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8644,43 +8040,38 @@ partial struct JSDocOptionalType {
     public ж<TypeNode> Type;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocOptionalType(this ref NodeFactory f, ж<TypeNode> typeNode) {
+internal static ж<Node> NewJSDocOptionalType⁔(/*this*/ ref NodeFactory f, ж<TypeNode> typeNode) {
     var data = Ꮡ(new JSDocOptionalType());
     data.Value.Type = typeNode;
     return f.newNode(KindJSDocOptionalType, new JSDocOptionalTypeжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocOptionalType(this ref NodeFactory f, ж<JSDocOptionalType> Ꮡnode, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateJSDocOptionalType⁔(/*this*/ ref NodeFactory f, ж<JSDocOptionalType> Ꮡnode, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeNode != node.Type) {
-        return updateNode(f.NewJSDocOptionalType(typeNode), Ꮡnode.of(JSDocOptionalType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocOptionalType(typeNode), Ꮡnode.of(JSDocOptionalType.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocOptionalType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocOptionalType.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocOptionalType {
-
-public static bool ForEachChild(this ref JSDocOptionalType node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocOptionalType node, Visitor v) {
     return visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocOptionalType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocOptionalType> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocOptionalType(Ꮡnode, Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateJSDocOptionalType(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JSDocOptionalType> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocOptionalType> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocOptionalType(node.Type), Ꮡnode.of(JSDocOptionalType.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocOptionalType(node.Type), Ꮡnode.of(JSDocOptionalType.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocOptionalType(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8693,9 +8084,7 @@ partial struct JSDocTypeTag {
     public ж<Node> TypeExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocTypeTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocTypeTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocTypeTag());
     data.Value.TagName = tagName;
     data.Value.TypeExpression = typeExpression;
@@ -8703,35 +8092,34 @@ public static ж<Node> NewJSDocTypeTag(this ref NodeFactory f, ж<IdentifierNode
     return f.newNode(KindJSDocTypeTag, new JSDocTypeTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocTypeTag(this ref NodeFactory f, ж<JSDocTypeTag> Ꮡnode, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocTypeTag⁔(/*this*/ ref NodeFactory f, ж<JSDocTypeTag> Ꮡnode, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || comment != node.Comment) {
-        return updateNode(f.NewJSDocTypeTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocTypeTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocTypeTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocTypeTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocTypeTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocTypeTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocTypeTag {
-
-public static bool ForEachChild(this ref JSDocTypeTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocTypeTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocTypeTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocTypeTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocTypeTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocTypeTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocTypeTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocTypeTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocTypeTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocTypeTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocTypeTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocTypeTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocTypeTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8743,44 +8131,40 @@ partial struct JSDocUnknownTag {
     /*embed*/ public JSDocTagBase JSDocTagBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocUnknownTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocUnknownTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     var data = f.jsdocUnknownTagArena.New();
     data.Value.TagName = tagName;
     data.Comment = comment;
     return f.newNode(KindJSDocUnknownTag, new JSDocUnknownTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocUnknownTag(this ref NodeFactory f, ж<JSDocUnknownTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocUnknownTag⁔(/*this*/ ref NodeFactory f, ж<JSDocUnknownTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || comment != node.Comment) {
-        return updateNode(f.NewJSDocUnknownTag(tagName, comment), Ꮡnode.of(JSDocUnknownTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocUnknownTag(tagName, comment), Ꮡnode.of(JSDocUnknownTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocUnknownTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocUnknownTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocUnknownTag {
-
-public static bool ForEachChild(this ref JSDocUnknownTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocUnknownTag node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocUnknownTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocUnknownTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocUnknownTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocUnknownTag(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDocUnknownTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocUnknownTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocUnknownTag(node.TagName, node.Comment), Ꮡnode.of(JSDocUnknownTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocUnknownTag(node.TagName, node.Comment), Ꮡnode.of(JSDocUnknownTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocUnknownTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8794,9 +8178,7 @@ partial struct JSDocTemplateTag {
     public ж<TypeParameterList> TypeParameters;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocTemplateTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<Node> constraint, ж<TypeParameterList> typeParameters, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocTemplateTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<Node> constraint, ж<TypeParameterList> typeParameters, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocTemplateTag());
     data.Value.TagName = tagName;
     data.Constraint = constraint;
@@ -8805,35 +8187,35 @@ public static ж<Node> NewJSDocTemplateTag(this ref NodeFactory f, ж<Identifier
     return f.newNode(KindJSDocTemplateTag, new JSDocTemplateTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocTemplateTag(this ref NodeFactory f, ж<JSDocTemplateTag> Ꮡnode, ж<IdentifierNode> tagName, ж<Node> constraint, ж<TypeParameterList> typeParameters, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocTemplateTag⁔(/*this*/ ref NodeFactory f, ж<JSDocTemplateTag> Ꮡnode, ж<IdentifierNode> tagName, ж<Node> constraint, ж<TypeParameterList> typeParameters, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || constraint != node.Constraint || typeParameters != node.TypeParameters || comment != node.Comment) {
-        return updateNode(f.NewJSDocTemplateTag(tagName, constraint, typeParameters, comment), Ꮡnode.of(JSDocTemplateTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocTemplateTag(tagName, constraint, typeParameters, comment), Ꮡnode.of(JSDocTemplateTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocTemplateTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocTemplateTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocTemplateTag {
-
-public static bool ForEachChild(this ref JSDocTemplateTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocTemplateTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.Constraint) || visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocTemplateTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocTemplateTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocTemplateTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.Constraint), Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.Constraint);
+    var evalᴛ3 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ4 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocTemplateTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<JSDocTemplateTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocTemplateTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocTemplateTag(node.TagName, node.Constraint, node.TypeParameters, node.Comment), Ꮡnode.of(JSDocTemplateTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocTemplateTag(node.TagName, node.Constraint, node.TypeParameters, node.Comment), Ꮡnode.of(JSDocTemplateTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocTemplateTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8846,9 +8228,7 @@ partial struct JSDocReturnTag {
     public ж<TypeNode> TypeExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocReturnTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocReturnTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocReturnTag());
     data.Value.TagName = tagName;
     data.Value.TypeExpression = typeExpression;
@@ -8856,35 +8236,34 @@ public static ж<Node> NewJSDocReturnTag(this ref NodeFactory f, ж<IdentifierNo
     return f.newNode(KindJSDocReturnTag, new JSDocReturnTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocReturnTag(this ref NodeFactory f, ж<JSDocReturnTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocReturnTag⁔(/*this*/ ref NodeFactory f, ж<JSDocReturnTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || comment != node.Comment) {
-        return updateNode(f.NewJSDocReturnTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocReturnTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocReturnTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocReturnTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocReturnTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocReturnTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocReturnTag {
-
-public static bool ForEachChild(this ref JSDocReturnTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocReturnTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocReturnTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocReturnTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocReturnTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocReturnTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocReturnTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocReturnTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocReturnTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocReturnTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocReturnTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocReturnTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocReturnTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8896,44 +8275,40 @@ partial struct JSDocPublicTag {
     /*embed*/ public JSDocTagBase JSDocTagBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocPublicTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocPublicTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocPublicTag());
     data.Value.TagName = tagName;
     data.Comment = comment;
     return f.newNode(KindJSDocPublicTag, new JSDocPublicTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocPublicTag(this ref NodeFactory f, ж<JSDocPublicTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocPublicTag⁔(/*this*/ ref NodeFactory f, ж<JSDocPublicTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || comment != node.Comment) {
-        return updateNode(f.NewJSDocPublicTag(tagName, comment), Ꮡnode.of(JSDocPublicTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocPublicTag(tagName, comment), Ꮡnode.of(JSDocPublicTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocPublicTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocPublicTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocPublicTag {
-
-public static bool ForEachChild(this ref JSDocPublicTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocPublicTag node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocPublicTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocPublicTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocPublicTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocPublicTag(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDocPublicTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocPublicTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocPublicTag(node.TagName, node.Comment), Ꮡnode.of(JSDocPublicTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocPublicTag(node.TagName, node.Comment), Ꮡnode.of(JSDocPublicTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocPublicTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8945,44 +8320,40 @@ partial struct JSDocPrivateTag {
     /*embed*/ public JSDocTagBase JSDocTagBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocPrivateTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocPrivateTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocPrivateTag());
     data.Value.TagName = tagName;
     data.Comment = comment;
     return f.newNode(KindJSDocPrivateTag, new JSDocPrivateTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocPrivateTag(this ref NodeFactory f, ж<JSDocPrivateTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocPrivateTag⁔(/*this*/ ref NodeFactory f, ж<JSDocPrivateTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || comment != node.Comment) {
-        return updateNode(f.NewJSDocPrivateTag(tagName, comment), Ꮡnode.of(JSDocPrivateTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocPrivateTag(tagName, comment), Ꮡnode.of(JSDocPrivateTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocPrivateTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocPrivateTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocPrivateTag {
-
-public static bool ForEachChild(this ref JSDocPrivateTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocPrivateTag node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocPrivateTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocPrivateTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocPrivateTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocPrivateTag(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDocPrivateTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocPrivateTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocPrivateTag(node.TagName, node.Comment), Ꮡnode.of(JSDocPrivateTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocPrivateTag(node.TagName, node.Comment), Ꮡnode.of(JSDocPrivateTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocPrivateTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -8994,44 +8365,40 @@ partial struct JSDocProtectedTag {
     /*embed*/ public JSDocTagBase JSDocTagBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocProtectedTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocProtectedTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocProtectedTag());
     data.Value.TagName = tagName;
     data.Comment = comment;
     return f.newNode(KindJSDocProtectedTag, new JSDocProtectedTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocProtectedTag(this ref NodeFactory f, ж<JSDocProtectedTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocProtectedTag⁔(/*this*/ ref NodeFactory f, ж<JSDocProtectedTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || comment != node.Comment) {
-        return updateNode(f.NewJSDocProtectedTag(tagName, comment), Ꮡnode.of(JSDocProtectedTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocProtectedTag(tagName, comment), Ꮡnode.of(JSDocProtectedTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocProtectedTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocProtectedTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocProtectedTag {
-
-public static bool ForEachChild(this ref JSDocProtectedTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocProtectedTag node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocProtectedTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocProtectedTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocProtectedTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocProtectedTag(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDocProtectedTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocProtectedTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocProtectedTag(node.TagName, node.Comment), Ꮡnode.of(JSDocProtectedTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocProtectedTag(node.TagName, node.Comment), Ꮡnode.of(JSDocProtectedTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocProtectedTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9043,44 +8410,40 @@ partial struct JSDocReadonlyTag {
     /*embed*/ public JSDocTagBase JSDocTagBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocReadonlyTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocReadonlyTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocReadonlyTag());
     data.Value.TagName = tagName;
     data.Comment = comment;
     return f.newNode(KindJSDocReadonlyTag, new JSDocReadonlyTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocReadonlyTag(this ref NodeFactory f, ж<JSDocReadonlyTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocReadonlyTag⁔(/*this*/ ref NodeFactory f, ж<JSDocReadonlyTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || comment != node.Comment) {
-        return updateNode(f.NewJSDocReadonlyTag(tagName, comment), Ꮡnode.of(JSDocReadonlyTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocReadonlyTag(tagName, comment), Ꮡnode.of(JSDocReadonlyTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocReadonlyTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocReadonlyTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocReadonlyTag {
-
-public static bool ForEachChild(this ref JSDocReadonlyTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocReadonlyTag node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocReadonlyTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocReadonlyTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocReadonlyTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocReadonlyTag(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDocReadonlyTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocReadonlyTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocReadonlyTag(node.TagName, node.Comment), Ꮡnode.of(JSDocReadonlyTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocReadonlyTag(node.TagName, node.Comment), Ꮡnode.of(JSDocReadonlyTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocReadonlyTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9092,44 +8455,40 @@ partial struct JSDocOverrideTag {
     /*embed*/ public JSDocTagBase JSDocTagBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocOverrideTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocOverrideTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocOverrideTag());
     data.Value.TagName = tagName;
     data.Comment = comment;
     return f.newNode(KindJSDocOverrideTag, new JSDocOverrideTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocOverrideTag(this ref NodeFactory f, ж<JSDocOverrideTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocOverrideTag⁔(/*this*/ ref NodeFactory f, ж<JSDocOverrideTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || comment != node.Comment) {
-        return updateNode(f.NewJSDocOverrideTag(tagName, comment), Ꮡnode.of(JSDocOverrideTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocOverrideTag(tagName, comment), Ꮡnode.of(JSDocOverrideTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocOverrideTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocOverrideTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocOverrideTag {
-
-public static bool ForEachChild(this ref JSDocOverrideTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocOverrideTag node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocOverrideTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocOverrideTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocOverrideTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocOverrideTag(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDocOverrideTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocOverrideTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocOverrideTag(node.TagName, node.Comment), Ꮡnode.of(JSDocOverrideTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocOverrideTag(node.TagName, node.Comment), Ꮡnode.of(JSDocOverrideTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocOverrideTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9141,44 +8500,40 @@ partial struct JSDocDeprecatedTag {
     /*embed*/ public JSDocTagBase JSDocTagBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocDeprecatedTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocDeprecatedTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     var data = f.jsdocDeprecatedTagArena.New();
     data.Value.TagName = tagName;
     data.Comment = comment;
     return f.newNode(KindJSDocDeprecatedTag, new JSDocDeprecatedTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocDeprecatedTag(this ref NodeFactory f, ж<JSDocDeprecatedTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocDeprecatedTag⁔(/*this*/ ref NodeFactory f, ж<JSDocDeprecatedTag> Ꮡnode, ж<IdentifierNode> tagName, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || comment != node.Comment) {
-        return updateNode(f.NewJSDocDeprecatedTag(tagName, comment), Ꮡnode.of(JSDocDeprecatedTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocDeprecatedTag(tagName, comment), Ꮡnode.of(JSDocDeprecatedTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocDeprecatedTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocDeprecatedTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocDeprecatedTag {
-
-public static bool ForEachChild(this ref JSDocDeprecatedTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocDeprecatedTag node, Visitor v) {
     return visit(v, node.TagName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocDeprecatedTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocDeprecatedTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocDeprecatedTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocDeprecatedTag(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<JSDocDeprecatedTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocDeprecatedTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocDeprecatedTag(node.TagName, node.Comment), Ꮡnode.of(JSDocDeprecatedTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocDeprecatedTag(node.TagName, node.Comment), Ꮡnode.of(JSDocDeprecatedTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocDeprecatedTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9191,9 +8546,7 @@ partial struct JSDocSeeTag {
     public ж<TypeNode> NameExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocSeeTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> nameExpression, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocSeeTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> nameExpression, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocSeeTag());
     data.Value.TagName = tagName;
     data.NameExpression = nameExpression;
@@ -9201,35 +8554,34 @@ public static ж<Node> NewJSDocSeeTag(this ref NodeFactory f, ж<IdentifierNode>
     return f.newNode(KindJSDocSeeTag, new JSDocSeeTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocSeeTag(this ref NodeFactory f, ж<JSDocSeeTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> nameExpression, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocSeeTag⁔(/*this*/ ref NodeFactory f, ж<JSDocSeeTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> nameExpression, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || nameExpression != node.NameExpression || comment != node.Comment) {
-        return updateNode(f.NewJSDocSeeTag(tagName, nameExpression, comment), Ꮡnode.of(JSDocSeeTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocSeeTag(tagName, nameExpression, comment), Ꮡnode.of(JSDocSeeTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocSeeTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocSeeTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocSeeTag {
-
-public static bool ForEachChild(this ref JSDocSeeTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocSeeTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.NameExpression) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocSeeTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocSeeTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocSeeTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.NameExpression), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.NameExpression);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocSeeTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocSeeTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocSeeTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocSeeTag(node.TagName, node.NameExpression, node.Comment), Ꮡnode.of(JSDocSeeTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocSeeTag(node.TagName, node.NameExpression, node.Comment), Ꮡnode.of(JSDocSeeTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocSeeTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9242,9 +8594,7 @@ partial struct JSDocImplementsTag {
     public ж<ExpressionWithTypeArgumentsNode> ClassName;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocImplementsTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocImplementsTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocImplementsTag());
     data.Value.TagName = tagName;
     data.Value.ClassName = className;
@@ -9252,35 +8602,34 @@ public static ж<Node> NewJSDocImplementsTag(this ref NodeFactory f, ж<Identifi
     return f.newNode(KindJSDocImplementsTag, new JSDocImplementsTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocImplementsTag(this ref NodeFactory f, ж<JSDocImplementsTag> Ꮡnode, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocImplementsTag⁔(/*this*/ ref NodeFactory f, ж<JSDocImplementsTag> Ꮡnode, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || className != node.ClassName || comment != node.Comment) {
-        return updateNode(f.NewJSDocImplementsTag(tagName, className, comment), Ꮡnode.of(JSDocImplementsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocImplementsTag(tagName, className, comment), Ꮡnode.of(JSDocImplementsTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocImplementsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocImplementsTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocImplementsTag {
-
-public static bool ForEachChild(this ref JSDocImplementsTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocImplementsTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.ClassName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocImplementsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocImplementsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocImplementsTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.ClassName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.ClassName);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocImplementsTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocImplementsTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocImplementsTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocImplementsTag(node.TagName, node.ClassName, node.Comment), Ꮡnode.of(JSDocImplementsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocImplementsTag(node.TagName, node.ClassName, node.Comment), Ꮡnode.of(JSDocImplementsTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocImplementsTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9293,9 +8642,7 @@ partial struct JSDocAugmentsTag {
     public ж<ExpressionWithTypeArgumentsNode> ClassName;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocAugmentsTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocAugmentsTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocAugmentsTag());
     data.Value.TagName = tagName;
     data.Value.ClassName = className;
@@ -9303,35 +8650,34 @@ public static ж<Node> NewJSDocAugmentsTag(this ref NodeFactory f, ж<Identifier
     return f.newNode(KindJSDocAugmentsTag, new JSDocAugmentsTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocAugmentsTag(this ref NodeFactory f, ж<JSDocAugmentsTag> Ꮡnode, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocAugmentsTag⁔(/*this*/ ref NodeFactory f, ж<JSDocAugmentsTag> Ꮡnode, ж<IdentifierNode> tagName, ж<ExpressionWithTypeArgumentsNode> className, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || className != node.ClassName || comment != node.Comment) {
-        return updateNode(f.NewJSDocAugmentsTag(tagName, className, comment), Ꮡnode.of(JSDocAugmentsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocAugmentsTag(tagName, className, comment), Ꮡnode.of(JSDocAugmentsTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocAugmentsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocAugmentsTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocAugmentsTag {
-
-public static bool ForEachChild(this ref JSDocAugmentsTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocAugmentsTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.ClassName) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocAugmentsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocAugmentsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocAugmentsTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.ClassName), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.ClassName);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocAugmentsTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocAugmentsTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocAugmentsTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocAugmentsTag(node.TagName, node.ClassName, node.Comment), Ꮡnode.of(JSDocAugmentsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocAugmentsTag(node.TagName, node.ClassName, node.Comment), Ꮡnode.of(JSDocAugmentsTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocAugmentsTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9344,9 +8690,7 @@ partial struct JSDocSatisfiesTag {
     public ж<TypeNode> TypeExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocSatisfiesTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocSatisfiesTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocSatisfiesTag());
     data.Value.TagName = tagName;
     data.Value.TypeExpression = typeExpression;
@@ -9354,35 +8698,34 @@ public static ж<Node> NewJSDocSatisfiesTag(this ref NodeFactory f, ж<Identifie
     return f.newNode(KindJSDocSatisfiesTag, new JSDocSatisfiesTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocSatisfiesTag(this ref NodeFactory f, ж<JSDocSatisfiesTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocSatisfiesTag⁔(/*this*/ ref NodeFactory f, ж<JSDocSatisfiesTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || comment != node.Comment) {
-        return updateNode(f.NewJSDocSatisfiesTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocSatisfiesTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocSatisfiesTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocSatisfiesTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocSatisfiesTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocSatisfiesTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocSatisfiesTag {
-
-public static bool ForEachChild(this ref JSDocSatisfiesTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocSatisfiesTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocSatisfiesTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocSatisfiesTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocSatisfiesTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocSatisfiesTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocSatisfiesTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocSatisfiesTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocSatisfiesTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocSatisfiesTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocSatisfiesTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocSatisfiesTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocSatisfiesTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9395,9 +8738,7 @@ partial struct JSDocThrowsTag {
     public ж<TypeNode> TypeExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocThrowsTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocThrowsTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocThrowsTag());
     data.Value.TagName = tagName;
     data.Value.TypeExpression = typeExpression;
@@ -9405,35 +8746,34 @@ public static ж<Node> NewJSDocThrowsTag(this ref NodeFactory f, ж<IdentifierNo
     return f.newNode(KindJSDocThrowsTag, new JSDocThrowsTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocThrowsTag(this ref NodeFactory f, ж<JSDocThrowsTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocThrowsTag⁔(/*this*/ ref NodeFactory f, ж<JSDocThrowsTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || comment != node.Comment) {
-        return updateNode(f.NewJSDocThrowsTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocThrowsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocThrowsTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocThrowsTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocThrowsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocThrowsTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocThrowsTag {
-
-public static bool ForEachChild(this ref JSDocThrowsTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocThrowsTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocThrowsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocThrowsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocThrowsTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocThrowsTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocThrowsTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocThrowsTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocThrowsTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocThrowsTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocThrowsTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocThrowsTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocThrowsTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9446,9 +8786,7 @@ partial struct JSDocThisTag {
     public ж<TypeNode> TypeExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocThisTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocThisTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocThisTag());
     data.Value.TagName = tagName;
     data.Value.TypeExpression = typeExpression;
@@ -9456,35 +8794,34 @@ public static ж<Node> NewJSDocThisTag(this ref NodeFactory f, ж<IdentifierNode
     return f.newNode(KindJSDocThisTag, new JSDocThisTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocThisTag(this ref NodeFactory f, ж<JSDocThisTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocThisTag⁔(/*this*/ ref NodeFactory f, ж<JSDocThisTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || comment != node.Comment) {
-        return updateNode(f.NewJSDocThisTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocThisTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocThisTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocThisTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocThisTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocThisTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocThisTag {
-
-public static bool ForEachChild(this ref JSDocThisTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocThisTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocThisTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocThisTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocThisTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocThisTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocThisTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocThisTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocThisTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocThisTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocThisTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocThisTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocThisTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9499,9 +8836,7 @@ partial struct JSDocImportTag {
     public ж<ImportAttributesNode> Attributes;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocImportTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocImportTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocImportTag());
     data.Value.TagName = tagName;
     data.Value.ImportClause = importClause;
@@ -9511,35 +8846,36 @@ public static ж<Node> NewJSDocImportTag(this ref NodeFactory f, ж<IdentifierNo
     return f.newNode(KindJSDocImportTag, new JSDocImportTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocImportTag(this ref NodeFactory f, ж<JSDocImportTag> Ꮡnode, ж<IdentifierNode> tagName, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocImportTag⁔(/*this*/ ref NodeFactory f, ж<JSDocImportTag> Ꮡnode, ж<IdentifierNode> tagName, ж<ImportClauseNode> importClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || importClause != node.ImportClause || moduleSpecifier != node.ModuleSpecifier || attributes != node.Attributes || comment != node.Comment) {
-        return updateNode(f.NewJSDocImportTag(tagName, importClause, moduleSpecifier, attributes, comment), Ꮡnode.of(JSDocImportTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocImportTag(tagName, importClause, moduleSpecifier, attributes, comment), Ꮡnode.of(JSDocImportTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocImportTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocImportTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocImportTag {
-
-public static bool ForEachChild(this ref JSDocImportTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocImportTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.ImportClause) || visit(v, node.ModuleSpecifier) || visit(v, node.Attributes) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocImportTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocImportTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocImportTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.ImportClause), Ꮡv.visitNode(node.ModuleSpecifier), Ꮡv.visitNode(node.Attributes), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.ImportClause);
+    var evalᴛ3 = Ꮡv.visitNode(node.ModuleSpecifier);
+    var evalᴛ4 = Ꮡv.visitNode(node.Attributes);
+    var evalᴛ5 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocImportTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<JSDocImportTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocImportTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocImportTag(node.TagName, node.ImportClause, node.ModuleSpecifier, node.Attributes, node.Comment), Ꮡnode.of(JSDocImportTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocImportTag(node.TagName, node.ImportClause, node.ModuleSpecifier, node.Attributes, node.Comment), Ꮡnode.of(JSDocImportTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocImportTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9553,9 +8889,7 @@ partial struct JSDocCallbackTag {
     internal ж<JSDocFullName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocCallbackTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocCallbackTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JSDocCallbackTag());
@@ -9566,40 +8900,40 @@ public static ж<Node> NewJSDocCallbackTag(this ref NodeFactory f, ж<Identifier
     return f.newNode(KindJSDocCallbackTag, new JSDocCallbackTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocCallbackTag(this ref NodeFactory f, ж<JSDocCallbackTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocCallbackTag⁔(/*this*/ ref NodeFactory f, ж<JSDocCallbackTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || Ꮡname != node.name || comment != node.Comment) {
-        return updateNode(f.NewJSDocCallbackTag(tagName, typeExpression, Ꮡname, comment), Ꮡnode.of(JSDocCallbackTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocCallbackTag(tagName, typeExpression, Ꮡname, comment), Ꮡnode.of(JSDocCallbackTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocCallbackTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocCallbackTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocCallbackTag {
-
-public static bool ForEachChild(this ref JSDocCallbackTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocCallbackTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visit(v, node.name) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocCallbackTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocCallbackTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocCallbackTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    var evalᴛ4 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocCallbackTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<JSDocCallbackTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocCallbackTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocCallbackTag(node.TagName, node.TypeExpression, node.name, node.Comment), Ꮡnode.of(JSDocCallbackTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocCallbackTag(node.TagName, node.TypeExpression, node.name, node.Comment), Ꮡnode.of(JSDocCallbackTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JSDocCallbackTag node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JSDocCallbackTag node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocCallbackTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9612,9 +8946,7 @@ partial struct JSDocOverloadTag {
     public ж<TypeNode> TypeExpression;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocOverloadTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocOverloadTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     var data = Ꮡ(new JSDocOverloadTag());
     data.Value.TagName = tagName;
     data.Value.TypeExpression = typeExpression;
@@ -9622,35 +8954,34 @@ public static ж<Node> NewJSDocOverloadTag(this ref NodeFactory f, ж<Identifier
     return f.newNode(KindJSDocOverloadTag, new JSDocOverloadTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocOverloadTag(this ref NodeFactory f, ж<JSDocOverloadTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocOverloadTag⁔(/*this*/ ref NodeFactory f, ж<JSDocOverloadTag> Ꮡnode, ж<IdentifierNode> tagName, ж<TypeNode> typeExpression, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || comment != node.Comment) {
-        return updateNode(f.NewJSDocOverloadTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocOverloadTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocOverloadTag(tagName, typeExpression, comment), Ꮡnode.of(JSDocOverloadTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocOverloadTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocOverloadTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocOverloadTag {
-
-public static bool ForEachChild(this ref JSDocOverloadTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocOverloadTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocOverloadTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocOverloadTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocOverloadTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocOverloadTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocOverloadTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocOverloadTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocOverloadTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocOverloadTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocOverloadTag(node.TagName, node.TypeExpression, node.Comment), Ꮡnode.of(JSDocOverloadTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocOverloadTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9664,9 +8995,7 @@ partial struct JSDocTypedefTag {
     internal ж<JSDocFullName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocTypedefTag(this ref NodeFactory f, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocTypedefTag⁔(/*this*/ ref NodeFactory f, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JSDocTypedefTag());
@@ -9677,40 +9006,40 @@ public static ж<Node> NewJSDocTypedefTag(this ref NodeFactory f, ж<IdentifierN
     return f.newNode(KindJSDocTypedefTag, new JSDocTypedefTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocTypedefTag(this ref NodeFactory f, ж<JSDocTypedefTag> Ꮡnode, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocTypedefTag⁔(/*this*/ ref NodeFactory f, ж<JSDocTypedefTag> Ꮡnode, ж<IdentifierNode> tagName, ж<Node> typeExpression, ж<JSDocFullName> Ꮡname, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (tagName != node.TagName || typeExpression != node.TypeExpression || Ꮡname != node.name || comment != node.Comment) {
-        return updateNode(f.NewJSDocTypedefTag(tagName, typeExpression, Ꮡname, comment), Ꮡnode.of(JSDocTypedefTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocTypedefTag(tagName, typeExpression, Ꮡname, comment), Ꮡnode.of(JSDocTypedefTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocTypedefTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocTypedefTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocTypedefTag {
-
-public static bool ForEachChild(this ref JSDocTypedefTag node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocTypedefTag node, Visitor v) {
     return visit(v, node.TagName) || visit(v, node.TypeExpression) || visit(v, node.name) || visitNodeList(v, node.Comment);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocTypedefTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocTypedefTag> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocTypedefTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.TypeExpression), Ꮡv.visitNode(node.name), Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ3 = Ꮡv.visitNode(node.name);
+    var evalᴛ4 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocTypedefTag(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<JSDocTypedefTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocTypedefTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocTypedefTag(node.TagName, node.TypeExpression, node.name, node.Comment), Ꮡnode.of(JSDocTypedefTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocTypedefTag(node.TagName, node.TypeExpression, node.name, node.Comment), Ꮡnode.of(JSDocTypedefTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JSDocTypedefTag node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JSDocTypedefTag node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocTypedefTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9724,9 +9053,7 @@ partial struct JSDocSignature {
     /*embed*/ public FunctionLikeBase FunctionLikeBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocSignature(this ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> NewJSDocSignature⁔(/*this*/ ref NodeFactory f, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     var data = Ꮡ(new JSDocSignature());
     data.Value.TypeParameters = typeParameters;
     data.Value.Parameters = parameters;
@@ -9734,35 +9061,34 @@ public static ж<Node> NewJSDocSignature(this ref NodeFactory f, ж<TypeParamete
     return f.newNode(KindJSDocSignature, new JSDocSignatureжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocSignature(this ref NodeFactory f, ж<JSDocSignature> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
+internal static ж<Node> UpdateJSDocSignature⁔(/*this*/ ref NodeFactory f, ж<JSDocSignature> Ꮡnode, ж<TypeParameterList> typeParameters, ж<ParameterList> parameters, ж<TypeNode> typeNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (typeParameters != node.TypeParameters || parameters != node.Parameters || typeNode != node.Type) {
-        return updateNode(f.NewJSDocSignature(typeParameters, parameters, typeNode), Ꮡnode.of(JSDocSignature.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocSignature(typeParameters, parameters, typeNode), Ꮡnode.of(JSDocSignature.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocSignature.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocSignature.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocSignature {
-
-public static bool ForEachChild(this ref JSDocSignature node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocSignature node, Visitor v) {
     return visitNodeList(v, node.TypeParameters) || visitNodeList(v, node.Parameters) || visit(v, node.Type);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocSignature> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocSignature> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocSignature(Ꮡnode, Ꮡv.visitNodes(node.TypeParameters), Ꮡv.visitNodes(node.Parameters), Ꮡv.visitNode(node.Type));
+    var evalᴛ1 = Ꮡv.visitNodes(node.TypeParameters);
+    var evalᴛ2 = Ꮡv.visitNodes(node.Parameters);
+    var evalᴛ3 = Ꮡv.visitNode(node.Type);
+    return v.Factory.UpdateJSDocSignature(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<JSDocSignature> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocSignature> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocSignature(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(JSDocSignature.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocSignature(node.TypeParameters, node.Parameters, node.Type), Ꮡnode.of(JSDocSignature.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocSignature(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9775,9 +9101,7 @@ partial struct JSDocNameReference {
     internal ж<EntityName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocNameReference(this ref NodeFactory f, ж<EntityName> Ꮡname) {
+internal static ж<Node> NewJSDocNameReference⁔(/*this*/ ref NodeFactory f, ж<EntityName> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JSDocNameReference());
@@ -9785,40 +9109,37 @@ public static ж<Node> NewJSDocNameReference(this ref NodeFactory f, ж<EntityNa
     return f.newNode(KindJSDocNameReference, new JSDocNameReferenceжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocNameReference(this ref NodeFactory f, ж<JSDocNameReference> Ꮡnode, ж<EntityName> Ꮡname) {
+internal static ж<Node> UpdateJSDocNameReference⁔(/*this*/ ref NodeFactory f, ж<JSDocNameReference> Ꮡnode, ж<EntityName> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name) {
-        return updateNode(f.NewJSDocNameReference(Ꮡname), Ꮡnode.of(JSDocNameReference.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocNameReference(Ꮡname), Ꮡnode.of(JSDocNameReference.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocNameReference.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocNameReference.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocNameReference {
-
-public static bool ForEachChild(this ref JSDocNameReference node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocNameReference node, Visitor v) {
     return visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocNameReference> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocNameReference> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocNameReference(Ꮡnode, Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateJSDocNameReference(Ꮡnode, evalᴛ1);
 }
 
-public static ж<Node> Clone(this ж<JSDocNameReference> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocNameReference> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocNameReference(node.name), Ꮡnode.of(JSDocNameReference.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocNameReference(node.name), Ꮡnode.of(JSDocNameReference.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JSDocNameReference node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JSDocNameReference node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocNameReference(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9845,9 +9166,7 @@ partial struct ModuleDeclaration {
     public ж<TypeLiteralNodeNode> Attributes;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewModuleDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, Kind keyword, ж<ModuleName> Ꮡname, ж<TypeLiteralNodeNode> attributes, ж<ModuleBody> body) {
+internal static ж<Node> NewModuleDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, Kind keyword, ж<ModuleName> Ꮡname, ж<TypeLiteralNodeNode> attributes, ж<ModuleBody> body) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -9860,41 +9179,41 @@ public static ж<Node> NewModuleDeclaration(this ref NodeFactory f, ж<ModifierL
     return f.newNode(KindModuleDeclaration, new ModuleDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateModuleDeclaration(this ref NodeFactory f, ж<ModuleDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, Kind keyword, ж<ModuleName> Ꮡname, ж<TypeLiteralNodeNode> attributes, ж<ModuleBody> body) {
+internal static ж<Node> UpdateModuleDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModuleDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, Kind keyword, ж<ModuleName> Ꮡname, ж<TypeLiteralNodeNode> attributes, ж<ModuleBody> body) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || keyword != node.Keyword || Ꮡname != node.name || attributes != node.Attributes || body != node.Body) {
-        return updateNode(f.NewModuleDeclaration(Ꮡmodifiers, keyword, Ꮡname, attributes, body), Ꮡnode.of(ModuleDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewModuleDeclaration(Ꮡmodifiers, keyword, Ꮡname, attributes, body), Ꮡnode.of(ModuleDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ModuleDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ModuleDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛModuleDeclaration {
-
-public static bool ForEachChild(this ref ModuleDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ModuleDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.Attributes) || visit(v, node.Body);
 }
 
-public static ж<Node> VisitEachChild(this ж<ModuleDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ModuleDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateModuleDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), node.Keyword, Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.Attributes), Ꮡv.visitNode(node.Body));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.Attributes);
+    var evalᴛ4 = Ꮡv.visitNode(node.Body);
+    return v.Factory.UpdateModuleDeclaration(Ꮡnode, evalᴛ1, node.Keyword, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ModuleDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ModuleDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewModuleDeclaration(Ꮡnode.of(ModuleDeclaration.ᏑModifiersBase).Modifiers(), node.Keyword, node.name, node.Attributes, node.Body), Ꮡnode.of(ModuleDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewModuleDeclaration(Ꮡnode.of(ModuleDeclaration.ᏑModifiersBase).Modifiers(), node.Keyword, node.name, node.Attributes, node.Body), Ꮡnode.of(ModuleDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ModuleDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ModuleDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsModuleDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9913,9 +9232,7 @@ partial struct ImportEqualsDeclaration {
     public ж<ModuleReference> ModuleReference;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewImportEqualsDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<IdentifierNode> Ꮡname, ж<ModuleReference> moduleReference) {
+internal static ж<Node> NewImportEqualsDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<IdentifierNode> Ꮡname, ж<ModuleReference> moduleReference) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -9927,41 +9244,40 @@ public static ж<Node> NewImportEqualsDeclaration(this ref NodeFactory f, ж<Mod
     return f.newNode(KindImportEqualsDeclaration, new ImportEqualsDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateImportEqualsDeclaration(this ref NodeFactory f, ж<ImportEqualsDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<IdentifierNode> Ꮡname, ж<ModuleReference> moduleReference) {
+internal static ж<Node> UpdateImportEqualsDeclaration⁔(/*this*/ ref NodeFactory f, ж<ImportEqualsDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<IdentifierNode> Ꮡname, ж<ModuleReference> moduleReference) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || isTypeOnly != node.IsTypeOnly || Ꮡname != node.name || moduleReference != node.ModuleReference) {
-        return updateNode(f.NewImportEqualsDeclaration(Ꮡmodifiers, isTypeOnly, Ꮡname, moduleReference), Ꮡnode.of(ImportEqualsDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewImportEqualsDeclaration(Ꮡmodifiers, isTypeOnly, Ꮡname, moduleReference), Ꮡnode.of(ImportEqualsDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ImportEqualsDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ImportEqualsDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛImportEqualsDeclaration {
-
-public static bool ForEachChild(this ref ImportEqualsDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ImportEqualsDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.ModuleReference);
 }
 
-public static ж<Node> VisitEachChild(this ж<ImportEqualsDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ImportEqualsDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateImportEqualsDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), node.IsTypeOnly, Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.ModuleReference));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.ModuleReference);
+    return v.Factory.UpdateImportEqualsDeclaration(Ꮡnode, evalᴛ1, node.IsTypeOnly, evalᴛ2, evalᴛ3);
 }
 
-public static ж<Node> Clone(this ж<ImportEqualsDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ImportEqualsDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewImportEqualsDeclaration(Ꮡnode.of(ImportEqualsDeclaration.ᏑModifiersBase).Modifiers(), node.IsTypeOnly, node.name, node.ModuleReference), Ꮡnode.of(ImportEqualsDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewImportEqualsDeclaration(Ꮡnode.of(ImportEqualsDeclaration.ᏑModifiersBase).Modifiers(), node.IsTypeOnly, node.name, node.ModuleReference), Ꮡnode.of(ImportEqualsDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ImportEqualsDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ImportEqualsDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsImportEqualsDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -9980,9 +9296,7 @@ partial struct ExportDeclaration {
     public ж<ImportAttributesNode> Attributes;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewExportDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<NamedExportBindings> exportClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
+internal static ж<Node> NewExportDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<NamedExportBindings> exportClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     var data = Ꮡ(new ExportDeclaration());
@@ -9994,36 +9308,36 @@ public static ж<Node> NewExportDeclaration(this ref NodeFactory f, ж<ModifierL
     return f.newNode(KindExportDeclaration, new ExportDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateExportDeclaration(this ref NodeFactory f, ж<ExportDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<NamedExportBindings> exportClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
+internal static ж<Node> UpdateExportDeclaration⁔(/*this*/ ref NodeFactory f, ж<ExportDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, bool isTypeOnly, ж<NamedExportBindings> exportClause, ж<Expression> moduleSpecifier, ж<ImportAttributesNode> attributes) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || isTypeOnly != node.IsTypeOnly || exportClause != node.ExportClause || moduleSpecifier != node.ModuleSpecifier || attributes != node.Attributes) {
-        return updateNode(f.NewExportDeclaration(Ꮡmodifiers, isTypeOnly, exportClause, moduleSpecifier, attributes), Ꮡnode.of(ExportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewExportDeclaration(Ꮡmodifiers, isTypeOnly, exportClause, moduleSpecifier, attributes), Ꮡnode.of(ExportDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ExportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ExportDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛExportDeclaration {
-
-public static bool ForEachChild(this ref ExportDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ExportDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.ExportClause) || visit(v, node.ModuleSpecifier) || visit(v, node.Attributes);
 }
 
-public static ж<Node> VisitEachChild(this ж<ExportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ExportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateExportDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), node.IsTypeOnly, Ꮡv.visitNode(node.ExportClause), Ꮡv.visitNode(node.ModuleSpecifier), Ꮡv.visitNode(node.Attributes));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.ExportClause);
+    var evalᴛ3 = Ꮡv.visitNode(node.ModuleSpecifier);
+    var evalᴛ4 = Ꮡv.visitNode(node.Attributes);
+    return v.Factory.UpdateExportDeclaration(Ꮡnode, evalᴛ1, node.IsTypeOnly, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ExportDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ExportDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewExportDeclaration(Ꮡnode.of(ExportDeclaration.ᏑModifiersBase).Modifiers(), node.IsTypeOnly, node.ExportClause, node.ModuleSpecifier, node.Attributes), Ꮡnode.of(ExportDeclaration.ᏑStatementBase).of(StatementBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewExportDeclaration(Ꮡnode.of(ExportDeclaration.ᏑModifiersBase).Modifiers(), node.IsTypeOnly, node.ExportClause, node.ModuleSpecifier, node.Attributes), Ꮡnode.of(ExportDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsExportDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10039,9 +9353,7 @@ partial struct ImportTypeNode {
     public ж<EntityName> Qualifier;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewImportTypeNode(this ref NodeFactory f, bool isTypeOf, ж<TypeNode> argument, ж<ImportAttributesNode> attributes, ж<EntityName> qualifier, ж<TypeList> typeArguments) {
+internal static ж<Node> NewImportTypeNode⁔(/*this*/ ref NodeFactory f, bool isTypeOf, ж<TypeNode> argument, ж<ImportAttributesNode> attributes, ж<EntityName> qualifier, ж<TypeList> typeArguments) {
     var data = Ꮡ(new ImportTypeNode());
     data.IsTypeOf = isTypeOf;
     data.Argument = argument;
@@ -10051,35 +9363,35 @@ public static ж<Node> NewImportTypeNode(this ref NodeFactory f, bool isTypeOf, 
     return f.newNode(KindImportType, new ImportTypeNodeжnodeData(data));
 }
 
-public static ж<Node> UpdateImportTypeNode(this ref NodeFactory f, ж<ImportTypeNode> Ꮡnode, bool isTypeOf, ж<TypeNode> argument, ж<ImportAttributesNode> attributes, ж<EntityName> qualifier, ж<TypeList> typeArguments) {
+internal static ж<Node> UpdateImportTypeNode⁔(/*this*/ ref NodeFactory f, ж<ImportTypeNode> Ꮡnode, bool isTypeOf, ж<TypeNode> argument, ж<ImportAttributesNode> attributes, ж<EntityName> qualifier, ж<TypeList> typeArguments) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isTypeOf != node.IsTypeOf || argument != node.Argument || attributes != node.Attributes || qualifier != node.Qualifier || typeArguments != node.TypeArguments) {
-        return updateNode(f.NewImportTypeNode(isTypeOf, argument, attributes, qualifier, typeArguments), Ꮡnode.of(ImportTypeNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewImportTypeNode(isTypeOf, argument, attributes, qualifier, typeArguments), Ꮡnode.of(ImportTypeNode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ImportTypeNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ImportTypeNode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛImportTypeNode {
-
-public static bool ForEachChild(this ref ImportTypeNode node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ImportTypeNode node, Visitor v) {
     return visit(v, node.Argument) || visit(v, node.Attributes) || visit(v, node.Qualifier) || visitNodeList(v, node.TypeArguments);
 }
 
-public static ж<Node> VisitEachChild(this ж<ImportTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ImportTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateImportTypeNode(Ꮡnode, node.IsTypeOf, Ꮡv.visitNode(node.Argument), Ꮡv.visitNode(node.Attributes), Ꮡv.visitNode(node.Qualifier), Ꮡv.visitNodes(node.TypeArguments));
+    var evalᴛ1 = Ꮡv.visitNode(node.Argument);
+    var evalᴛ2 = Ꮡv.visitNode(node.Attributes);
+    var evalᴛ3 = Ꮡv.visitNode(node.Qualifier);
+    var evalᴛ4 = Ꮡv.visitNodes(node.TypeArguments);
+    return v.Factory.UpdateImportTypeNode(Ꮡnode, node.IsTypeOf, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4);
 }
 
-public static ж<Node> Clone(this ж<ImportTypeNode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ImportTypeNode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewImportTypeNode(node.IsTypeOf, node.Argument, node.Attributes, node.Qualifier, node.TypeArguments), Ꮡnode.of(ImportTypeNode.ᏑNodeWithTypeArgumentsBase).of(NodeWithTypeArgumentsBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewImportTypeNode(node.IsTypeOf, node.Argument, node.Attributes, node.Qualifier, node.TypeArguments), Ꮡnode.of(ImportTypeNode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsImportTypeNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10097,9 +9409,7 @@ partial struct ImportClause {
     public ж<NamedImportBindings> NamedBindings;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewImportClause(this ref NodeFactory f, ImportPhaseModifierSyntaxKind phaseModifier, ж<IdentifierNode> Ꮡname, ж<NamedImportBindings> namedBindings) {
+internal static ж<Node> NewImportClause⁔(/*this*/ ref NodeFactory f, ImportPhaseModifierSyntaxKind phaseModifier, ж<IdentifierNode> Ꮡname, ж<NamedImportBindings> namedBindings) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new ImportClause());
@@ -10109,40 +9419,38 @@ public static ж<Node> NewImportClause(this ref NodeFactory f, ImportPhaseModifi
     return f.newNode(KindImportClause, new ImportClauseжnodeData(data));
 }
 
-public static ж<Node> UpdateImportClause(this ref NodeFactory f, ж<ImportClause> Ꮡnode, ImportPhaseModifierSyntaxKind phaseModifier, ж<IdentifierNode> Ꮡname, ж<NamedImportBindings> namedBindings) {
+internal static ж<Node> UpdateImportClause⁔(/*this*/ ref NodeFactory f, ж<ImportClause> Ꮡnode, ImportPhaseModifierSyntaxKind phaseModifier, ж<IdentifierNode> Ꮡname, ж<NamedImportBindings> namedBindings) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (phaseModifier != node.PhaseModifier || Ꮡname != node.name || namedBindings != node.NamedBindings) {
-        return updateNode(f.NewImportClause(phaseModifier, Ꮡname, namedBindings), Ꮡnode.of(ImportClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewImportClause(phaseModifier, Ꮡname, namedBindings), Ꮡnode.of(ImportClause.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ImportClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ImportClause.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛImportClause {
-
-public static bool ForEachChild(this ref ImportClause node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ImportClause node, Visitor v) {
     return visit(v, node.name) || visit(v, node.NamedBindings);
 }
 
-public static ж<Node> VisitEachChild(this ж<ImportClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ImportClause> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateImportClause(Ꮡnode, node.PhaseModifier, Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.NamedBindings));
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    var evalᴛ2 = Ꮡv.visitNode(node.NamedBindings);
+    return v.Factory.UpdateImportClause(Ꮡnode, node.PhaseModifier, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<ImportClause> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ImportClause> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewImportClause(node.PhaseModifier, node.name, node.NamedBindings), Ꮡnode.of(ImportClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewImportClause(node.PhaseModifier, node.name, node.NamedBindings), Ꮡnode.of(ImportClause.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ImportClause node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ImportClause node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsImportClause(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10160,9 +9468,7 @@ partial struct ImportSpecifier {
     internal ж<IdentifierNode> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewImportSpecifier(this ref NodeFactory f, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> NewImportSpecifier⁔(/*this*/ ref NodeFactory f, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<IdentifierNode> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = f.importSpecifierArena.New();
@@ -10172,40 +9478,38 @@ public static ж<Node> NewImportSpecifier(this ref NodeFactory f, bool isTypeOnl
     return f.newNode(KindImportSpecifier, new ImportSpecifierжnodeData(data));
 }
 
-public static ж<Node> UpdateImportSpecifier(this ref NodeFactory f, ж<ImportSpecifier> Ꮡnode, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<IdentifierNode> Ꮡname) {
+internal static ж<Node> UpdateImportSpecifier⁔(/*this*/ ref NodeFactory f, ж<ImportSpecifier> Ꮡnode, bool isTypeOnly, ж<ModuleExportName> propertyName, ж<IdentifierNode> Ꮡname) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (isTypeOnly != node.IsTypeOnly || propertyName != node.PropertyName || Ꮡname != node.name) {
-        return updateNode(f.NewImportSpecifier(isTypeOnly, propertyName, Ꮡname), Ꮡnode.of(ImportSpecifier.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewImportSpecifier(isTypeOnly, propertyName, Ꮡname), Ꮡnode.of(ImportSpecifier.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(ImportSpecifier.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(ImportSpecifier.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛImportSpecifier {
-
-public static bool ForEachChild(this ref ImportSpecifier node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref ImportSpecifier node, Visitor v) {
     return visit(v, node.PropertyName) || visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<ImportSpecifier> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<ImportSpecifier> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateImportSpecifier(Ꮡnode, node.IsTypeOnly, Ꮡv.visitNode(node.PropertyName), Ꮡv.visitNode(node.name));
+    var evalᴛ1 = Ꮡv.visitNode(node.PropertyName);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateImportSpecifier(Ꮡnode, node.IsTypeOnly, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<ImportSpecifier> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<ImportSpecifier> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewImportSpecifier(node.IsTypeOnly, node.PropertyName, node.name), Ꮡnode.of(ImportSpecifier.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewImportSpecifier(node.IsTypeOnly, node.PropertyName, node.name), Ꮡnode.of(ImportSpecifier.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref ImportSpecifier node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ImportSpecifier node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsImportSpecifier(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10217,24 +9521,18 @@ partial struct JSDocText {
     /*embed*/ public JSDocCommentBase JSDocCommentBase;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocText(this ref NodeFactory f, slice<@string> text) {
+internal static ж<Node> NewJSDocText⁔(/*this*/ ref NodeFactory f, slice<@string> text) {
     var data = f.jsdocTextArena.New();
     data.text = text;
     f.textCount++;
     return f.newNode(KindJSDocText, new JSDocTextжnodeData(data));
 }
 
-} partial class astᴛJSDocText {
-
-public static ж<Node> Clone(this ж<JSDocText> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocText> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocText(node.text), Ꮡnode.of(JSDocText.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocText(node.text), Ꮡnode.of(JSDocText.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocText(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10247,9 +9545,7 @@ partial struct JSDocLink {
     internal ж<EntityName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocLink(this ref NodeFactory f, ж<EntityName> Ꮡname, slice<@string> text) {
+internal static ж<Node> NewJSDocLink⁔(/*this*/ ref NodeFactory f, ж<EntityName> Ꮡname, slice<@string> text) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JSDocLink());
@@ -10259,40 +9555,37 @@ public static ж<Node> NewJSDocLink(this ref NodeFactory f, ж<EntityName> Ꮡna
     return f.newNode(KindJSDocLink, new JSDocLinkжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocLink(this ref NodeFactory f, ж<JSDocLink> Ꮡnode, ж<EntityName> Ꮡname, slice<@string> text) {
+internal static ж<Node> UpdateJSDocLink⁔(/*this*/ ref NodeFactory f, ж<JSDocLink> Ꮡnode, ж<EntityName> Ꮡname, slice<@string> text) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name || !core.Same(text, node.text)) {
-        return updateNode(f.NewJSDocLink(Ꮡname, text), Ꮡnode.of(JSDocLink.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocLink(Ꮡname, text), Ꮡnode.of(JSDocLink.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocLink.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocLink.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocLink {
-
-public static bool ForEachChild(this ref JSDocLink node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocLink node, Visitor v) {
     return visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocLink> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocLink> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocLink(Ꮡnode, Ꮡv.visitNode(node.name), node.text);
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateJSDocLink(Ꮡnode, evalᴛ1, node.text);
 }
 
-public static ж<Node> Clone(this ж<JSDocLink> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocLink> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocLink(node.name, node.text), Ꮡnode.of(JSDocLink.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocLink(node.name, node.text), Ꮡnode.of(JSDocLink.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JSDocLink node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JSDocLink node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocLink(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10305,9 +9598,7 @@ partial struct JSDocLinkPlain {
     internal ж<EntityName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocLinkPlain(this ref NodeFactory f, ж<EntityName> Ꮡname, slice<@string> text) {
+internal static ж<Node> NewJSDocLinkPlain⁔(/*this*/ ref NodeFactory f, ж<EntityName> Ꮡname, slice<@string> text) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JSDocLinkPlain());
@@ -10317,40 +9608,37 @@ public static ж<Node> NewJSDocLinkPlain(this ref NodeFactory f, ж<EntityName> 
     return f.newNode(KindJSDocLinkPlain, new JSDocLinkPlainжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocLinkPlain(this ref NodeFactory f, ж<JSDocLinkPlain> Ꮡnode, ж<EntityName> Ꮡname, slice<@string> text) {
+internal static ж<Node> UpdateJSDocLinkPlain⁔(/*this*/ ref NodeFactory f, ж<JSDocLinkPlain> Ꮡnode, ж<EntityName> Ꮡname, slice<@string> text) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name || !core.Same(text, node.text)) {
-        return updateNode(f.NewJSDocLinkPlain(Ꮡname, text), Ꮡnode.of(JSDocLinkPlain.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocLinkPlain(Ꮡname, text), Ꮡnode.of(JSDocLinkPlain.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocLinkPlain.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocLinkPlain.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocLinkPlain {
-
-public static bool ForEachChild(this ref JSDocLinkPlain node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocLinkPlain node, Visitor v) {
     return visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocLinkPlain> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocLinkPlain> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocLinkPlain(Ꮡnode, Ꮡv.visitNode(node.name), node.text);
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateJSDocLinkPlain(Ꮡnode, evalᴛ1, node.text);
 }
 
-public static ж<Node> Clone(this ж<JSDocLinkPlain> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocLinkPlain> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocLinkPlain(node.name, node.text), Ꮡnode.of(JSDocLinkPlain.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocLinkPlain(node.name, node.text), Ꮡnode.of(JSDocLinkPlain.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JSDocLinkPlain node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JSDocLinkPlain node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocLinkPlain(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10363,9 +9651,7 @@ partial struct JSDocLinkCode {
     internal ж<EntityName> name;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocLinkCode(this ref NodeFactory f, ж<EntityName> Ꮡname, slice<@string> text) {
+internal static ж<Node> NewJSDocLinkCode⁔(/*this*/ ref NodeFactory f, ж<EntityName> Ꮡname, slice<@string> text) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JSDocLinkCode());
@@ -10375,40 +9661,37 @@ public static ж<Node> NewJSDocLinkCode(this ref NodeFactory f, ж<EntityName> �
     return f.newNode(KindJSDocLinkCode, new JSDocLinkCodeжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocLinkCode(this ref NodeFactory f, ж<JSDocLinkCode> Ꮡnode, ж<EntityName> Ꮡname, slice<@string> text) {
+internal static ж<Node> UpdateJSDocLinkCode⁔(/*this*/ ref NodeFactory f, ж<JSDocLinkCode> Ꮡnode, ж<EntityName> Ꮡname, slice<@string> text) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname != node.name || !core.Same(text, node.text)) {
-        return updateNode(f.NewJSDocLinkCode(Ꮡname, text), Ꮡnode.of(JSDocLinkCode.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocLinkCode(Ꮡname, text), Ꮡnode.of(JSDocLinkCode.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocLinkCode.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocLinkCode.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocLinkCode {
-
-public static bool ForEachChild(this ref JSDocLinkCode node, Func<ж<Node>, bool> v) {
+internal static partial bool ForEachChild⁔(/*this*/ ref JSDocLinkCode node, Visitor v) {
     return visit(v, node.name);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocLinkCode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocLinkCode> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocLinkCode(Ꮡnode, Ꮡv.visitNode(node.name), node.text);
+    var evalᴛ1 = Ꮡv.visitNode(node.name);
+    return v.Factory.UpdateJSDocLinkCode(Ꮡnode, evalᴛ1, node.text);
 }
 
-public static ж<Node> Clone(this ж<JSDocLinkCode> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocLinkCode> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocLinkCode(node.name, node.text), Ꮡnode.of(JSDocLinkCode.ᏑJSDocCommentBase).of(JSDocCommentBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocLinkCode(node.name, node.text), Ꮡnode.of(JSDocLinkCode.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JSDocLinkCode node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JSDocLinkCode node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocLinkCode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10427,9 +9710,7 @@ partial struct TypeParameterDeclaration {
     public ж<TypeNode> DefaultType;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewTypeParameterDeclaration(this ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeNode> constraint, ж<Expression> expression, ж<TypeNode> defaultType) {
+internal static ж<Node> NewTypeParameterDeclaration⁔(/*this*/ ref NodeFactory f, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeNode> constraint, ж<Expression> expression, ж<TypeNode> defaultType) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -10442,41 +9723,42 @@ public static ж<Node> NewTypeParameterDeclaration(this ref NodeFactory f, ж<Mo
     return f.newNode(KindTypeParameter, new TypeParameterDeclarationжnodeData(data));
 }
 
-public static ж<Node> UpdateTypeParameterDeclaration(this ref NodeFactory f, ж<TypeParameterDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeNode> constraint, ж<Expression> expression, ж<TypeNode> defaultType) {
+internal static ж<Node> UpdateTypeParameterDeclaration⁔(/*this*/ ref NodeFactory f, ж<TypeParameterDeclaration> Ꮡnode, ж<ModifierList> Ꮡmodifiers, ж<IdentifierNode> Ꮡname, ж<TypeNode> constraint, ж<Expression> expression, ж<TypeNode> defaultType) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡmodifiers != node.modifiers || Ꮡname != node.name || constraint != node.Constraint || expression != node.Expression || defaultType != node.DefaultType) {
-        return updateNode(f.NewTypeParameterDeclaration(Ꮡmodifiers, Ꮡname, constraint, expression, defaultType), Ꮡnode.of(TypeParameterDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewTypeParameterDeclaration(Ꮡmodifiers, Ꮡname, constraint, expression, defaultType), Ꮡnode.of(TypeParameterDeclaration.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(TypeParameterDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(TypeParameterDeclaration.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛTypeParameterDeclaration {
-
-public static bool ForEachChild(this ref TypeParameterDeclaration node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref TypeParameterDeclaration node, Visitor v) {
     return visitModifiers(v, node.modifiers) || visit(v, node.name) || visit(v, node.Constraint) || visit(v, node.Expression) || visit(v, node.DefaultType);
 }
 
-public static ж<Node> VisitEachChild(this ж<TypeParameterDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<TypeParameterDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateTypeParameterDeclaration(Ꮡnode, Ꮡv.visitModifiers(node.modifiers), Ꮡv.visitNode(node.name), Ꮡv.visitNode(node.Constraint), Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.DefaultType));
+    var evalᴛ1 = Ꮡv.visitModifiers(node.modifiers);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.Constraint);
+    var evalᴛ4 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ5 = Ꮡv.visitNode(node.DefaultType);
+    return v.Factory.UpdateTypeParameterDeclaration(Ꮡnode, evalᴛ1, evalᴛ2, evalᴛ3, evalᴛ4, evalᴛ5);
 }
 
-public static ж<Node> Clone(this ж<TypeParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<TypeParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewTypeParameterDeclaration(Ꮡnode.of(TypeParameterDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.Constraint, node.Expression, node.DefaultType), Ꮡnode.of(TypeParameterDeclaration.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewTypeParameterDeclaration(Ꮡnode.of(TypeParameterDeclaration.ᏑModifiersBase).Modifiers(), node.name, node.Constraint, node.Expression, node.DefaultType), Ꮡnode.of(TypeParameterDeclaration.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref TypeParameterDeclaration node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref TypeParameterDeclaration node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsTypeParameterDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10490,48 +9772,44 @@ partial struct SyntheticReferenceExpression {
     public ж<Expression> ThisArg;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSyntheticReferenceExpression(this ref NodeFactory f, ж<Expression> expression, ж<Expression> thisArg) {
+internal static ж<Node> NewSyntheticReferenceExpression⁔(/*this*/ ref NodeFactory f, ж<Expression> expression, ж<Expression> thisArg) {
     var data = Ꮡ(new SyntheticReferenceExpression());
     data.Value.Expression = expression;
     data.ThisArg = thisArg;
     return f.newNode(KindSyntheticReferenceExpression, new SyntheticReferenceExpressionжnodeData(data));
 }
 
-public static ж<Node> UpdateSyntheticReferenceExpression(this ref NodeFactory f, ж<SyntheticReferenceExpression> Ꮡnode, ж<Expression> expression, ж<Expression> thisArg) {
+internal static ж<Node> UpdateSyntheticReferenceExpression⁔(/*this*/ ref NodeFactory f, ж<SyntheticReferenceExpression> Ꮡnode, ж<Expression> expression, ж<Expression> thisArg) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (expression != node.Expression || thisArg != node.ThisArg) {
-        return updateNode(f.NewSyntheticReferenceExpression(expression, thisArg), Ꮡnode.of(SyntheticReferenceExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewSyntheticReferenceExpression(expression, thisArg), Ꮡnode.of(SyntheticReferenceExpression.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SyntheticReferenceExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SyntheticReferenceExpression.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSyntheticReferenceExpression {
-
-public static bool ForEachChild(this ref SyntheticReferenceExpression node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref SyntheticReferenceExpression node, Visitor v) {
     return visit(v, node.Expression) || visit(v, node.ThisArg);
 }
 
-public static ж<Node> VisitEachChild(this ж<SyntheticReferenceExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SyntheticReferenceExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSyntheticReferenceExpression(Ꮡnode, Ꮡv.visitNode(node.Expression), Ꮡv.visitNode(node.ThisArg));
+    var evalᴛ1 = Ꮡv.visitNode(node.Expression);
+    var evalᴛ2 = Ꮡv.visitNode(node.ThisArg);
+    return v.Factory.UpdateSyntheticReferenceExpression(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static ж<Node> Clone(this ж<SyntheticReferenceExpression> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SyntheticReferenceExpression> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewSyntheticReferenceExpression(node.Expression, node.ThisArg), Ꮡnode.of(SyntheticReferenceExpression.ᏑExpressionBase).of(ExpressionBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewSyntheticReferenceExpression(node.Expression, node.ThisArg), Ꮡnode.of(SyntheticReferenceExpression.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref SyntheticReferenceExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref SyntheticReferenceExpression node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.ThisArg));
 }
-
-} partial class ast_package {
 
 public static bool IsSyntheticReferenceExpression(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10546,45 +9824,39 @@ partial struct JSDocTypeLiteral {
     public bool IsArrayType;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocTypeLiteral(this ref NodeFactory f, slice<ж<Node>> jsdocPropertyTags, bool isArrayType) {
+internal static ж<Node> NewJSDocTypeLiteral⁔(/*this*/ ref NodeFactory f, slice<ж<Node>> jsdocPropertyTags, bool isArrayType) {
     var data = Ꮡ(new JSDocTypeLiteral());
     data.JSDocPropertyTags = jsdocPropertyTags;
     data.IsArrayType = isArrayType;
     return f.newNode(KindJSDocTypeLiteral, new JSDocTypeLiteralжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocTypeLiteral(this ref NodeFactory f, ж<JSDocTypeLiteral> Ꮡnode, slice<ж<Node>> jsdocPropertyTags, bool isArrayType) {
+internal static ж<Node> UpdateJSDocTypeLiteral⁔(/*this*/ ref NodeFactory f, ж<JSDocTypeLiteral> Ꮡnode, slice<ж<Node>> jsdocPropertyTags, bool isArrayType) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!core.Same(jsdocPropertyTags, node.JSDocPropertyTags) || isArrayType != node.IsArrayType) {
-        return updateNode(f.NewJSDocTypeLiteral(jsdocPropertyTags, isArrayType), Ꮡnode.of(JSDocTypeLiteral.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocTypeLiteral(jsdocPropertyTags, isArrayType), Ꮡnode.of(JSDocTypeLiteral.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocTypeLiteral.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocTypeLiteral.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocTypeLiteral {
-
-public static bool ForEachChild(this ref JSDocTypeLiteral node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref JSDocTypeLiteral node, Visitor v) {
     return visitNodes(v, node.JSDocPropertyTags);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocTypeLiteral> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocTypeLiteral> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    var jsdocPropertyTags = core.SameMap(node.JSDocPropertyTags, ж<Node> (ж<Node> n) => Ꮡv.visitNode(n));
+    var jsdocPropertyTags = core.SameMap(node.JSDocPropertyTags, [MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*JSDocTypeLiteral).VisitEachChild.func1")] ж<Node> (ж<Node> n) => Ꮡv.visitNode(n));
     return v.Factory.UpdateJSDocTypeLiteral(Ꮡnode, jsdocPropertyTags, node.IsArrayType);
 }
 
-public static ж<Node> Clone(this ж<JSDocTypeLiteral> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocTypeLiteral> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocTypeLiteral(node.JSDocPropertyTags, node.IsArrayType), Ꮡnode.of(JSDocTypeLiteral.ᏑJSDocTypeBase).of(JSDocTypeBase.ᏑTypeNodeBase).of(TypeNodeBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocTypeLiteral(node.JSDocPropertyTags, node.IsArrayType), Ꮡnode.of(JSDocTypeLiteral.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocTypeLiteral(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10600,9 +9872,7 @@ partial struct JSDocParameterOrPropertyTag {
     public bool IsNameFirst;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewJSDocParameterOrPropertyTag(this ref NodeFactory f, Kind kind, ж<IdentifierNode> tagName, ж<EntityName> Ꮡname, bool isBracketed, ж<TypeNode> typeExpression, bool isNameFirst, ж<NodeList> comment) {
+internal static ж<Node> NewJSDocParameterOrPropertyTag⁔(/*this*/ ref NodeFactory f, Kind kind, ж<IdentifierNode> tagName, ж<EntityName> Ꮡname, bool isBracketed, ж<TypeNode> typeExpression, bool isNameFirst, ж<NodeList> comment) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var data = Ꮡ(new JSDocParameterOrPropertyTag());
@@ -10615,37 +9885,33 @@ public static ж<Node> NewJSDocParameterOrPropertyTag(this ref NodeFactory f, Ki
     return f.newNode(kind, new JSDocParameterOrPropertyTagжnodeData(data));
 }
 
-public static ж<Node> UpdateJSDocParameterOrPropertyTag(this ref NodeFactory f, ж<JSDocParameterOrPropertyTag> Ꮡnode, ж<IdentifierNode> tagName, ж<EntityName> Ꮡname, bool isBracketed, ж<TypeNode> typeExpression, bool isNameFirst, ж<NodeList> comment) {
+internal static ж<Node> UpdateJSDocParameterOrPropertyTag⁔(/*this*/ ref NodeFactory f, ж<JSDocParameterOrPropertyTag> Ꮡnode, ж<IdentifierNode> tagName, ж<EntityName> Ꮡname, bool isBracketed, ж<TypeNode> typeExpression, bool isNameFirst, ж<NodeList> comment) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (tagName != node.TagName || Ꮡname != node.name || isBracketed != node.IsBracketed || typeExpression != node.TypeExpression || isNameFirst != node.IsNameFirst || comment != node.Comment) {
-        return updateNode(f.NewJSDocParameterOrPropertyTag(node.Kind, tagName, Ꮡname, isBracketed, typeExpression, isNameFirst, comment), Ꮡnode.of(JSDocParameterOrPropertyTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(f.NewJSDocParameterOrPropertyTag(node.Kind, tagName, Ꮡname, isBracketed, typeExpression, isNameFirst, comment), Ꮡnode.of(JSDocParameterOrPropertyTag.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(JSDocParameterOrPropertyTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(JSDocParameterOrPropertyTag.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛJSDocParameterOrPropertyTag {
-
-public static bool ForEachChild(this ж<JSDocParameterOrPropertyTag> Ꮡnode, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ж<JSDocParameterOrPropertyTag> Ꮡnode, Visitor v) {
     return forEachChild_JSDocParameterOrPropertyTag(ref (Ꮡnode).DerefOrNull(), v);
 }
 
-public static ж<Node> VisitEachChild(this ж<JSDocParameterOrPropertyTag> Ꮡnode, ж<NodeVisitor> v) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<JSDocParameterOrPropertyTag> Ꮡnode, ж<NodeVisitor> v) {
     return visitEachChild_JSDocParameterOrPropertyTag(Ꮡnode, v);
 }
 
-public static ж<Node> Clone(this ж<JSDocParameterOrPropertyTag> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<JSDocParameterOrPropertyTag> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return cloneNode(f.AsNodeFactory().NewJSDocParameterOrPropertyTag(node.Kind, node.TagName, node.name, node.IsBracketed, node.TypeExpression, node.IsNameFirst, node.Comment), Ꮡnode.of(JSDocParameterOrPropertyTag.ᏑJSDocTagBase).of(JSDocTagBase.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(f.AsNodeFactory().NewJSDocParameterOrPropertyTag(node.Kind, node.TagName, node.name, node.IsBracketed, node.TypeExpression, node.IsNameFirst, node.Comment), Ꮡnode.of(JSDocParameterOrPropertyTag.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-public static ж<DeclarationName> Name(this ref JSDocParameterOrPropertyTag node) {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref JSDocParameterOrPropertyTag node) {
     return node.name;
 }
-
-} partial class ast_package {
 
 public static bool IsJSDocParameterTag(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -10659,9 +9925,7 @@ public static bool IsJSDocPropertyTag(ж<Node> Ꮡnode) {
     return node.Kind == KindJSDocPropertyTag;
 }
 
-} partial class astᴛNode {
-
-public static bool ForEachChild(this ref Node n, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref Node n, Visitor v) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindQualifiedName: {
         return n.data._<nodeData, ж<QualifiedName>>().ForEachChild(v);
@@ -11170,775 +10434,773 @@ public static bool ForEachChild(this ref Node n, Func<ж<Node>, bool> v) {
 
 }
 
-public static ж<Token> AsToken(this ref Node n) {
+internal static ж<Token> AsToken⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<Token>>();
 }
 
-public static ж<Identifier> AsIdentifier(this ref Node n) {
+internal static ж<Identifier> AsIdentifier⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<Identifier>>();
 }
 
-public static ж<PrivateIdentifier> AsPrivateIdentifier(this ref Node n) {
+internal static ж<PrivateIdentifier> AsPrivateIdentifier⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PrivateIdentifier>>();
 }
 
-public static ж<QualifiedName> AsQualifiedName(this ref Node n) {
+internal static ж<QualifiedName> AsQualifiedName⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<QualifiedName>>();
 }
 
-public static ж<ComputedPropertyName> AsComputedPropertyName(this ref Node n) {
+internal static ж<ComputedPropertyName> AsComputedPropertyName⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ComputedPropertyName>>();
 }
 
-public static ж<Decorator> AsDecorator(this ref Node n) {
+internal static ж<Decorator> AsDecorator⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<Decorator>>();
 }
 
-public static ж<EmptyStatement> AsEmptyStatement(this ref Node n) {
+internal static ж<EmptyStatement> AsEmptyStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<EmptyStatement>>();
 }
 
-public static ж<IfStatement> AsIfStatement(this ref Node n) {
+internal static ж<IfStatement> AsIfStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<IfStatement>>();
 }
 
-public static ж<DoStatement> AsDoStatement(this ref Node n) {
+internal static ж<DoStatement> AsDoStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<DoStatement>>();
 }
 
-public static ж<WhileStatement> AsWhileStatement(this ref Node n) {
+internal static ж<WhileStatement> AsWhileStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<WhileStatement>>();
 }
 
-public static ж<ForStatement> AsForStatement(this ref Node n) {
+internal static ж<ForStatement> AsForStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ForStatement>>();
 }
 
-public static ж<ForInOrOfStatement> AsForInOrOfStatement(this ref Node n) {
+internal static ж<ForInOrOfStatement> AsForInOrOfStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ForInOrOfStatement>>();
 }
 
-public static ж<BreakStatement> AsBreakStatement(this ref Node n) {
+internal static ж<BreakStatement> AsBreakStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<BreakStatement>>();
 }
 
-public static ж<ContinueStatement> AsContinueStatement(this ref Node n) {
+internal static ж<ContinueStatement> AsContinueStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ContinueStatement>>();
 }
 
-public static ж<ReturnStatement> AsReturnStatement(this ref Node n) {
+internal static ж<ReturnStatement> AsReturnStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ReturnStatement>>();
 }
 
-public static ж<WithStatement> AsWithStatement(this ref Node n) {
+internal static ж<WithStatement> AsWithStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<WithStatement>>();
 }
 
-public static ж<SwitchStatement> AsSwitchStatement(this ref Node n) {
+internal static ж<SwitchStatement> AsSwitchStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SwitchStatement>>();
 }
 
-public static ж<CaseBlock> AsCaseBlock(this ref Node n) {
+internal static ж<CaseBlock> AsCaseBlock⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<CaseBlock>>();
 }
 
-public static ж<CaseOrDefaultClause> AsCaseOrDefaultClause(this ref Node n) {
+internal static ж<CaseOrDefaultClause> AsCaseOrDefaultClause⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<CaseOrDefaultClause>>();
 }
 
-public static ж<ThrowStatement> AsThrowStatement(this ref Node n) {
+internal static ж<ThrowStatement> AsThrowStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ThrowStatement>>();
 }
 
-public static ж<TryStatement> AsTryStatement(this ref Node n) {
+internal static ж<TryStatement> AsTryStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TryStatement>>();
 }
 
-public static ж<CatchClause> AsCatchClause(this ref Node n) {
+internal static ж<CatchClause> AsCatchClause⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<CatchClause>>();
 }
 
-public static ж<DebuggerStatement> AsDebuggerStatement(this ref Node n) {
+internal static ж<DebuggerStatement> AsDebuggerStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<DebuggerStatement>>();
 }
 
-public static ж<LabeledStatement> AsLabeledStatement(this ref Node n) {
+internal static ж<LabeledStatement> AsLabeledStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<LabeledStatement>>();
 }
 
-public static ж<ExpressionStatement> AsExpressionStatement(this ref Node n) {
+internal static ж<ExpressionStatement> AsExpressionStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ExpressionStatement>>();
 }
 
-public static ж<Block> AsBlock(this ref Node n) {
+internal static ж<Block> AsBlock⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<Block>>();
 }
 
-public static ж<VariableStatement> AsVariableStatement(this ref Node n) {
+internal static ж<VariableStatement> AsVariableStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<VariableStatement>>();
 }
 
-public static ж<VariableDeclaration> AsVariableDeclaration(this ref Node n) {
+internal static ж<VariableDeclaration> AsVariableDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<VariableDeclaration>>();
 }
 
-public static ж<VariableDeclarationList> AsVariableDeclarationList(this ref Node n) {
+internal static ж<VariableDeclarationList> AsVariableDeclarationList⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<VariableDeclarationList>>();
 }
 
-public static ж<BindingPattern> AsBindingPattern(this ref Node n) {
+internal static ж<BindingPattern> AsBindingPattern⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<BindingPattern>>();
 }
 
-public static ж<ParameterDeclaration> AsParameterDeclaration(this ref Node n) {
+internal static ж<ParameterDeclaration> AsParameterDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ParameterDeclaration>>();
 }
 
-public static ж<BindingElement> AsBindingElement(this ref Node n) {
+internal static ж<BindingElement> AsBindingElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<BindingElement>>();
 }
 
-public static ж<MissingDeclaration> AsMissingDeclaration(this ref Node n) {
+internal static ж<MissingDeclaration> AsMissingDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<MissingDeclaration>>();
 }
 
-public static ж<FunctionDeclaration> AsFunctionDeclaration(this ref Node n) {
+internal static ж<FunctionDeclaration> AsFunctionDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<FunctionDeclaration>>();
 }
 
-public static ж<ClassDeclaration> AsClassDeclaration(this ref Node n) {
+internal static ж<ClassDeclaration> AsClassDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ClassDeclaration>>();
 }
 
-public static ж<ClassExpression> AsClassExpression(this ref Node n) {
+internal static ж<ClassExpression> AsClassExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ClassExpression>>();
 }
 
-public static ж<HeritageClause> AsHeritageClause(this ref Node n) {
+internal static ж<HeritageClause> AsHeritageClause⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<HeritageClause>>();
 }
 
-public static ж<InterfaceDeclaration> AsInterfaceDeclaration(this ref Node n) {
+internal static ж<InterfaceDeclaration> AsInterfaceDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<InterfaceDeclaration>>();
 }
 
-public static ж<TypeAliasDeclaration> AsTypeAliasDeclaration(this ref Node n) {
+internal static ж<TypeAliasDeclaration> AsTypeAliasDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeAliasDeclaration>>();
 }
 
-public static ж<EnumMember> AsEnumMember(this ref Node n) {
+internal static ж<EnumMember> AsEnumMember⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<EnumMember>>();
 }
 
-public static ж<EnumDeclaration> AsEnumDeclaration(this ref Node n) {
+internal static ж<EnumDeclaration> AsEnumDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<EnumDeclaration>>();
 }
 
-public static ж<ModuleBlock> AsModuleBlock(this ref Node n) {
+internal static ж<ModuleBlock> AsModuleBlock⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ModuleBlock>>();
 }
 
-public static ж<NotEmittedStatement> AsNotEmittedStatement(this ref Node n) {
+internal static ж<NotEmittedStatement> AsNotEmittedStatement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NotEmittedStatement>>();
 }
 
-public static ж<NotEmittedTypeElement> AsNotEmittedTypeElement(this ref Node n) {
+internal static ж<NotEmittedTypeElement> AsNotEmittedTypeElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NotEmittedTypeElement>>();
 }
 
-public static ж<ImportDeclaration> AsImportDeclaration(this ref Node n) {
+internal static ж<ImportDeclaration> AsImportDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ImportDeclaration>>();
 }
 
-public static ж<ExternalModuleReference> AsExternalModuleReference(this ref Node n) {
+internal static ж<ExternalModuleReference> AsExternalModuleReference⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ExternalModuleReference>>();
 }
 
-public static ж<NamespaceImport> AsNamespaceImport(this ref Node n) {
+internal static ж<NamespaceImport> AsNamespaceImport⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NamespaceImport>>();
 }
 
-public static ж<NamedImports> AsNamedImports(this ref Node n) {
+internal static ж<NamedImports> AsNamedImports⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NamedImports>>();
 }
 
-public static ж<ExportAssignment> AsExportAssignment(this ref Node n) {
+internal static ж<ExportAssignment> AsExportAssignment⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ExportAssignment>>();
 }
 
-public static ж<NamespaceExportDeclaration> AsNamespaceExportDeclaration(this ref Node n) {
+internal static ж<NamespaceExportDeclaration> AsNamespaceExportDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NamespaceExportDeclaration>>();
 }
 
-public static ж<NamespaceExport> AsNamespaceExport(this ref Node n) {
+internal static ж<NamespaceExport> AsNamespaceExport⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NamespaceExport>>();
 }
 
-public static ж<NamedExports> AsNamedExports(this ref Node n) {
+internal static ж<NamedExports> AsNamedExports⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NamedExports>>();
 }
 
-public static ж<ExportSpecifier> AsExportSpecifier(this ref Node n) {
+internal static ж<ExportSpecifier> AsExportSpecifier⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ExportSpecifier>>();
 }
 
-public static ж<CallSignatureDeclaration> AsCallSignatureDeclaration(this ref Node n) {
+internal static ж<CallSignatureDeclaration> AsCallSignatureDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<CallSignatureDeclaration>>();
 }
 
-public static ж<ConstructSignatureDeclaration> AsConstructSignatureDeclaration(this ref Node n) {
+internal static ж<ConstructSignatureDeclaration> AsConstructSignatureDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ConstructSignatureDeclaration>>();
 }
 
-public static ж<ConstructorDeclaration> AsConstructorDeclaration(this ref Node n) {
+internal static ж<ConstructorDeclaration> AsConstructorDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ConstructorDeclaration>>();
 }
 
-public static ж<GetAccessorDeclaration> AsGetAccessorDeclaration(this ref Node n) {
+internal static ж<GetAccessorDeclaration> AsGetAccessorDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<GetAccessorDeclaration>>();
 }
 
-public static ж<SetAccessorDeclaration> AsSetAccessorDeclaration(this ref Node n) {
+internal static ж<SetAccessorDeclaration> AsSetAccessorDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SetAccessorDeclaration>>();
 }
 
-public static ж<IndexSignatureDeclaration> AsIndexSignatureDeclaration(this ref Node n) {
+internal static ж<IndexSignatureDeclaration> AsIndexSignatureDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<IndexSignatureDeclaration>>();
 }
 
-public static ж<MethodSignatureDeclaration> AsMethodSignatureDeclaration(this ref Node n) {
+internal static ж<MethodSignatureDeclaration> AsMethodSignatureDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<MethodSignatureDeclaration>>();
 }
 
-public static ж<MethodDeclaration> AsMethodDeclaration(this ref Node n) {
+internal static ж<MethodDeclaration> AsMethodDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<MethodDeclaration>>();
 }
 
-public static ж<PropertySignatureDeclaration> AsPropertySignatureDeclaration(this ref Node n) {
+internal static ж<PropertySignatureDeclaration> AsPropertySignatureDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PropertySignatureDeclaration>>();
 }
 
-public static ж<PropertyDeclaration> AsPropertyDeclaration(this ref Node n) {
+internal static ж<PropertyDeclaration> AsPropertyDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PropertyDeclaration>>();
 }
 
-public static ж<SemicolonClassElement> AsSemicolonClassElement(this ref Node n) {
+internal static ж<SemicolonClassElement> AsSemicolonClassElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SemicolonClassElement>>();
 }
 
-public static ж<ClassStaticBlockDeclaration> AsClassStaticBlockDeclaration(this ref Node n) {
+internal static ж<ClassStaticBlockDeclaration> AsClassStaticBlockDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ClassStaticBlockDeclaration>>();
 }
 
-public static ж<OmittedExpression> AsOmittedExpression(this ref Node n) {
+internal static ж<OmittedExpression> AsOmittedExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<OmittedExpression>>();
 }
 
-public static ж<KeywordExpression> AsKeywordExpression(this ref Node n) {
+internal static ж<KeywordExpression> AsKeywordExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<KeywordExpression>>();
 }
 
-public static ж<StringLiteral> AsStringLiteral(this ref Node n) {
+internal static ж<StringLiteral> AsStringLiteral⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<StringLiteral>>();
 }
 
-public static ж<NumericLiteral> AsNumericLiteral(this ref Node n) {
+internal static ж<NumericLiteral> AsNumericLiteral⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NumericLiteral>>();
 }
 
-public static ж<BigIntLiteral> AsBigIntLiteral(this ref Node n) {
+internal static ж<BigIntLiteral> AsBigIntLiteral⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<BigIntLiteral>>();
 }
 
-public static ж<RegularExpressionLiteral> AsRegularExpressionLiteral(this ref Node n) {
+internal static ж<RegularExpressionLiteral> AsRegularExpressionLiteral⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<RegularExpressionLiteral>>();
 }
 
-public static ж<NoSubstitutionTemplateLiteral> AsNoSubstitutionTemplateLiteral(this ref Node n) {
+internal static ж<NoSubstitutionTemplateLiteral> AsNoSubstitutionTemplateLiteral⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NoSubstitutionTemplateLiteral>>();
 }
 
-public static ж<BinaryExpression> AsBinaryExpression(this ref Node n) {
+internal static ж<BinaryExpression> AsBinaryExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<BinaryExpression>>();
 }
 
-public static ж<PrefixUnaryExpression> AsPrefixUnaryExpression(this ref Node n) {
+internal static ж<PrefixUnaryExpression> AsPrefixUnaryExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PrefixUnaryExpression>>();
 }
 
-public static ж<PostfixUnaryExpression> AsPostfixUnaryExpression(this ref Node n) {
+internal static ж<PostfixUnaryExpression> AsPostfixUnaryExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PostfixUnaryExpression>>();
 }
 
-public static ж<YieldExpression> AsYieldExpression(this ref Node n) {
+internal static ж<YieldExpression> AsYieldExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<YieldExpression>>();
 }
 
-public static ж<ArrowFunction> AsArrowFunction(this ref Node n) {
+internal static ж<ArrowFunction> AsArrowFunction⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ArrowFunction>>();
 }
 
-public static ж<FunctionExpression> AsFunctionExpression(this ref Node n) {
+internal static ж<FunctionExpression> AsFunctionExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<FunctionExpression>>();
 }
 
-public static ж<AsExpression> AsAsExpression(this ref Node n) {
+internal static ж<AsExpression> AsAsExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<AsExpression>>();
 }
 
-public static ж<SatisfiesExpression> AsSatisfiesExpression(this ref Node n) {
+internal static ж<SatisfiesExpression> AsSatisfiesExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SatisfiesExpression>>();
 }
 
-public static ж<ConditionalExpression> AsConditionalExpression(this ref Node n) {
+internal static ж<ConditionalExpression> AsConditionalExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ConditionalExpression>>();
 }
 
-public static ж<PropertyAccessExpression> AsPropertyAccessExpression(this ref Node n) {
+internal static ж<PropertyAccessExpression> AsPropertyAccessExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PropertyAccessExpression>>();
 }
 
-public static ж<ElementAccessExpression> AsElementAccessExpression(this ref Node n) {
+internal static ж<ElementAccessExpression> AsElementAccessExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ElementAccessExpression>>();
 }
 
-public static ж<CallExpression> AsCallExpression(this ref Node n) {
+internal static ж<CallExpression> AsCallExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<CallExpression>>();
 }
 
-public static ж<NewExpression> AsNewExpression(this ref Node n) {
+internal static ж<NewExpression> AsNewExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NewExpression>>();
 }
 
-public static ж<MetaProperty> AsMetaProperty(this ref Node n) {
+internal static ж<MetaProperty> AsMetaProperty⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<MetaProperty>>();
 }
 
-public static ж<NonNullExpression> AsNonNullExpression(this ref Node n) {
+internal static ж<NonNullExpression> AsNonNullExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NonNullExpression>>();
 }
 
-public static ж<SpreadElement> AsSpreadElement(this ref Node n) {
+internal static ж<SpreadElement> AsSpreadElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SpreadElement>>();
 }
 
-public static ж<TemplateExpression> AsTemplateExpression(this ref Node n) {
+internal static ж<TemplateExpression> AsTemplateExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TemplateExpression>>();
 }
 
-public static ж<TemplateSpan> AsTemplateSpan(this ref Node n) {
+internal static ж<TemplateSpan> AsTemplateSpan⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TemplateSpan>>();
 }
 
-public static ж<TaggedTemplateExpression> AsTaggedTemplateExpression(this ref Node n) {
+internal static ж<TaggedTemplateExpression> AsTaggedTemplateExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TaggedTemplateExpression>>();
 }
 
-public static ж<ParenthesizedExpression> AsParenthesizedExpression(this ref Node n) {
+internal static ж<ParenthesizedExpression> AsParenthesizedExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ParenthesizedExpression>>();
 }
 
-public static ж<ArrayLiteralExpression> AsArrayLiteralExpression(this ref Node n) {
+internal static ж<ArrayLiteralExpression> AsArrayLiteralExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ArrayLiteralExpression>>();
 }
 
-public static ж<ObjectLiteralExpression> AsObjectLiteralExpression(this ref Node n) {
+internal static ж<ObjectLiteralExpression> AsObjectLiteralExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ObjectLiteralExpression>>();
 }
 
-public static ж<SpreadAssignment> AsSpreadAssignment(this ref Node n) {
+internal static ж<SpreadAssignment> AsSpreadAssignment⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SpreadAssignment>>();
 }
 
-public static ж<PropertyAssignment> AsPropertyAssignment(this ref Node n) {
+internal static ж<PropertyAssignment> AsPropertyAssignment⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PropertyAssignment>>();
 }
 
-public static ж<ShorthandPropertyAssignment> AsShorthandPropertyAssignment(this ref Node n) {
+internal static ж<ShorthandPropertyAssignment> AsShorthandPropertyAssignment⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ShorthandPropertyAssignment>>();
 }
 
-public static ж<DeleteExpression> AsDeleteExpression(this ref Node n) {
+internal static ж<DeleteExpression> AsDeleteExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<DeleteExpression>>();
 }
 
-public static ж<TypeOfExpression> AsTypeOfExpression(this ref Node n) {
+internal static ж<TypeOfExpression> AsTypeOfExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeOfExpression>>();
 }
 
-public static ж<VoidExpression> AsVoidExpression(this ref Node n) {
+internal static ж<VoidExpression> AsVoidExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<VoidExpression>>();
 }
 
-public static ж<AwaitExpression> AsAwaitExpression(this ref Node n) {
+internal static ж<AwaitExpression> AsAwaitExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<AwaitExpression>>();
 }
 
-public static ж<TypeAssertion> AsTypeAssertion(this ref Node n) {
+internal static ж<TypeAssertion> AsTypeAssertion⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeAssertion>>();
 }
 
-public static ж<KeywordTypeNode> AsKeywordTypeNode(this ref Node n) {
+internal static ж<KeywordTypeNode> AsKeywordTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<KeywordTypeNode>>();
 }
 
-public static ж<UnionTypeNode> AsUnionTypeNode(this ref Node n) {
+internal static ж<UnionTypeNode> AsUnionTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<UnionTypeNode>>();
 }
 
-public static ж<IntersectionTypeNode> AsIntersectionTypeNode(this ref Node n) {
+internal static ж<IntersectionTypeNode> AsIntersectionTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<IntersectionTypeNode>>();
 }
 
-public static ж<ConditionalTypeNode> AsConditionalTypeNode(this ref Node n) {
+internal static ж<ConditionalTypeNode> AsConditionalTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ConditionalTypeNode>>();
 }
 
-public static ж<TypeOperatorNode> AsTypeOperatorNode(this ref Node n) {
+internal static ж<TypeOperatorNode> AsTypeOperatorNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeOperatorNode>>();
 }
 
-public static ж<InferTypeNode> AsInferTypeNode(this ref Node n) {
+internal static ж<InferTypeNode> AsInferTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<InferTypeNode>>();
 }
 
-public static ж<ArrayTypeNode> AsArrayTypeNode(this ref Node n) {
+internal static ж<ArrayTypeNode> AsArrayTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ArrayTypeNode>>();
 }
 
-public static ж<IndexedAccessTypeNode> AsIndexedAccessTypeNode(this ref Node n) {
+internal static ж<IndexedAccessTypeNode> AsIndexedAccessTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<IndexedAccessTypeNode>>();
 }
 
-public static ж<TypeReferenceNode> AsTypeReferenceNode(this ref Node n) {
+internal static ж<TypeReferenceNode> AsTypeReferenceNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeReferenceNode>>();
 }
 
-public static ж<ExpressionWithTypeArguments> AsExpressionWithTypeArguments(this ref Node n) {
+internal static ж<ExpressionWithTypeArguments> AsExpressionWithTypeArguments⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ExpressionWithTypeArguments>>();
 }
 
-public static ж<LiteralTypeNode> AsLiteralTypeNode(this ref Node n) {
+internal static ж<LiteralTypeNode> AsLiteralTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<LiteralTypeNode>>();
 }
 
-public static ж<ThisTypeNode> AsThisTypeNode(this ref Node n) {
+internal static ж<ThisTypeNode> AsThisTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ThisTypeNode>>();
 }
 
-public static ж<TypePredicateNode> AsTypePredicateNode(this ref Node n) {
+internal static ж<TypePredicateNode> AsTypePredicateNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypePredicateNode>>();
 }
 
-public static ж<ImportAttribute> AsImportAttribute(this ref Node n) {
+internal static ж<ImportAttribute> AsImportAttribute⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ImportAttribute>>();
 }
 
-public static ж<ImportAttributes> AsImportAttributes(this ref Node n) {
+internal static ж<ImportAttributes> AsImportAttributes⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ImportAttributes>>();
 }
 
-public static ж<TypeQueryNode> AsTypeQueryNode(this ref Node n) {
+internal static ж<TypeQueryNode> AsTypeQueryNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeQueryNode>>();
 }
 
-public static ж<MappedTypeNode> AsMappedTypeNode(this ref Node n) {
+internal static ж<MappedTypeNode> AsMappedTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<MappedTypeNode>>();
 }
 
-public static ж<TypeLiteralNode> AsTypeLiteralNode(this ref Node n) {
+internal static ж<TypeLiteralNode> AsTypeLiteralNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeLiteralNode>>();
 }
 
-public static ж<TupleTypeNode> AsTupleTypeNode(this ref Node n) {
+internal static ж<TupleTypeNode> AsTupleTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TupleTypeNode>>();
 }
 
-public static ж<NamedTupleMember> AsNamedTupleMember(this ref Node n) {
+internal static ж<NamedTupleMember> AsNamedTupleMember⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<NamedTupleMember>>();
 }
 
-public static ж<OptionalTypeNode> AsOptionalTypeNode(this ref Node n) {
+internal static ж<OptionalTypeNode> AsOptionalTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<OptionalTypeNode>>();
 }
 
-public static ж<RestTypeNode> AsRestTypeNode(this ref Node n) {
+internal static ж<RestTypeNode> AsRestTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<RestTypeNode>>();
 }
 
-public static ж<ParenthesizedTypeNode> AsParenthesizedTypeNode(this ref Node n) {
+internal static ж<ParenthesizedTypeNode> AsParenthesizedTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ParenthesizedTypeNode>>();
 }
 
-public static ж<FunctionTypeNode> AsFunctionTypeNode(this ref Node n) {
+internal static ж<FunctionTypeNode> AsFunctionTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<FunctionTypeNode>>();
 }
 
-public static ж<ConstructorTypeNode> AsConstructorTypeNode(this ref Node n) {
+internal static ж<ConstructorTypeNode> AsConstructorTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ConstructorTypeNode>>();
 }
 
-public static ж<TemplateHead> AsTemplateHead(this ref Node n) {
+internal static ж<TemplateHead> AsTemplateHead⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TemplateHead>>();
 }
 
-public static ж<TemplateMiddle> AsTemplateMiddle(this ref Node n) {
+internal static ж<TemplateMiddle> AsTemplateMiddle⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TemplateMiddle>>();
 }
 
-public static ж<TemplateTail> AsTemplateTail(this ref Node n) {
+internal static ж<TemplateTail> AsTemplateTail⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TemplateTail>>();
 }
 
-public static ж<TemplateLiteralTypeNode> AsTemplateLiteralTypeNode(this ref Node n) {
+internal static ж<TemplateLiteralTypeNode> AsTemplateLiteralTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TemplateLiteralTypeNode>>();
 }
 
-public static ж<TemplateLiteralTypeSpan> AsTemplateLiteralTypeSpan(this ref Node n) {
+internal static ж<TemplateLiteralTypeSpan> AsTemplateLiteralTypeSpan⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TemplateLiteralTypeSpan>>();
 }
 
-public static ж<SyntheticExpression> AsSyntheticExpression(this ref Node n) {
+internal static ж<SyntheticExpression> AsSyntheticExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SyntheticExpression>>();
 }
 
-public static ж<PartiallyEmittedExpression> AsPartiallyEmittedExpression(this ref Node n) {
+internal static ж<PartiallyEmittedExpression> AsPartiallyEmittedExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<PartiallyEmittedExpression>>();
 }
 
-public static ж<JsxElement> AsJsxElement(this ref Node n) {
+internal static ж<JsxElement> AsJsxElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxElement>>();
 }
 
-public static ж<JsxAttributes> AsJsxAttributes(this ref Node n) {
+internal static ж<JsxAttributes> AsJsxAttributes⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxAttributes>>();
 }
 
-public static ж<JsxNamespacedName> AsJsxNamespacedName(this ref Node n) {
+internal static ж<JsxNamespacedName> AsJsxNamespacedName⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxNamespacedName>>();
 }
 
-public static ж<JsxOpeningElement> AsJsxOpeningElement(this ref Node n) {
+internal static ж<JsxOpeningElement> AsJsxOpeningElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxOpeningElement>>();
 }
 
-public static ж<JsxSelfClosingElement> AsJsxSelfClosingElement(this ref Node n) {
+internal static ж<JsxSelfClosingElement> AsJsxSelfClosingElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxSelfClosingElement>>();
 }
 
-public static ж<JsxFragment> AsJsxFragment(this ref Node n) {
+internal static ж<JsxFragment> AsJsxFragment⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxFragment>>();
 }
 
-public static ж<JsxOpeningFragment> AsJsxOpeningFragment(this ref Node n) {
+internal static ж<JsxOpeningFragment> AsJsxOpeningFragment⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxOpeningFragment>>();
 }
 
-public static ж<JsxClosingFragment> AsJsxClosingFragment(this ref Node n) {
+internal static ж<JsxClosingFragment> AsJsxClosingFragment⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxClosingFragment>>();
 }
 
-public static ж<JsxAttribute> AsJsxAttribute(this ref Node n) {
+internal static ж<JsxAttribute> AsJsxAttribute⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxAttribute>>();
 }
 
-public static ж<JsxSpreadAttribute> AsJsxSpreadAttribute(this ref Node n) {
+internal static ж<JsxSpreadAttribute> AsJsxSpreadAttribute⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxSpreadAttribute>>();
 }
 
-public static ж<JsxClosingElement> AsJsxClosingElement(this ref Node n) {
+internal static ж<JsxClosingElement> AsJsxClosingElement⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxClosingElement>>();
 }
 
-public static ж<JsxExpression> AsJsxExpression(this ref Node n) {
+internal static ж<JsxExpression> AsJsxExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxExpression>>();
 }
 
-public static ж<JsxText> AsJsxText(this ref Node n) {
+internal static ж<JsxText> AsJsxText⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JsxText>>();
 }
 
-public static ж<SyntaxList> AsSyntaxList(this ref Node n) {
+internal static ж<SyntaxList> AsSyntaxList⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SyntaxList>>();
 }
 
-public static ж<JSDoc> AsJSDoc(this ref Node n) {
+internal static ж<JSDoc> AsJSDoc⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDoc>>();
 }
 
-public static ж<JSDocTypeExpression> AsJSDocTypeExpression(this ref Node n) {
+internal static ж<JSDocTypeExpression> AsJSDocTypeExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocTypeExpression>>();
 }
 
-public static ж<JSDocNonNullableType> AsJSDocNonNullableType(this ref Node n) {
+internal static ж<JSDocNonNullableType> AsJSDocNonNullableType⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocNonNullableType>>();
 }
 
-public static ж<JSDocNullableType> AsJSDocNullableType(this ref Node n) {
+internal static ж<JSDocNullableType> AsJSDocNullableType⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocNullableType>>();
 }
 
-public static ж<JSDocAllType> AsJSDocAllType(this ref Node n) {
+internal static ж<JSDocAllType> AsJSDocAllType⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocAllType>>();
 }
 
-public static ж<JSDocVariadicType> AsJSDocVariadicType(this ref Node n) {
+internal static ж<JSDocVariadicType> AsJSDocVariadicType⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocVariadicType>>();
 }
 
-public static ж<JSDocOptionalType> AsJSDocOptionalType(this ref Node n) {
+internal static ж<JSDocOptionalType> AsJSDocOptionalType⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocOptionalType>>();
 }
 
-public static ж<JSDocTypeTag> AsJSDocTypeTag(this ref Node n) {
+internal static ж<JSDocTypeTag> AsJSDocTypeTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocTypeTag>>();
 }
 
-public static ж<JSDocUnknownTag> AsJSDocUnknownTag(this ref Node n) {
+internal static ж<JSDocUnknownTag> AsJSDocUnknownTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocUnknownTag>>();
 }
 
-public static ж<JSDocTemplateTag> AsJSDocTemplateTag(this ref Node n) {
+internal static ж<JSDocTemplateTag> AsJSDocTemplateTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocTemplateTag>>();
 }
 
-public static ж<JSDocReturnTag> AsJSDocReturnTag(this ref Node n) {
+internal static ж<JSDocReturnTag> AsJSDocReturnTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocReturnTag>>();
 }
 
-public static ж<JSDocPublicTag> AsJSDocPublicTag(this ref Node n) {
+internal static ж<JSDocPublicTag> AsJSDocPublicTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocPublicTag>>();
 }
 
-public static ж<JSDocPrivateTag> AsJSDocPrivateTag(this ref Node n) {
+internal static ж<JSDocPrivateTag> AsJSDocPrivateTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocPrivateTag>>();
 }
 
-public static ж<JSDocProtectedTag> AsJSDocProtectedTag(this ref Node n) {
+internal static ж<JSDocProtectedTag> AsJSDocProtectedTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocProtectedTag>>();
 }
 
-public static ж<JSDocReadonlyTag> AsJSDocReadonlyTag(this ref Node n) {
+internal static ж<JSDocReadonlyTag> AsJSDocReadonlyTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocReadonlyTag>>();
 }
 
-public static ж<JSDocOverrideTag> AsJSDocOverrideTag(this ref Node n) {
+internal static ж<JSDocOverrideTag> AsJSDocOverrideTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocOverrideTag>>();
 }
 
-public static ж<JSDocDeprecatedTag> AsJSDocDeprecatedTag(this ref Node n) {
+internal static ж<JSDocDeprecatedTag> AsJSDocDeprecatedTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocDeprecatedTag>>();
 }
 
-public static ж<JSDocSeeTag> AsJSDocSeeTag(this ref Node n) {
+internal static ж<JSDocSeeTag> AsJSDocSeeTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocSeeTag>>();
 }
 
-public static ж<JSDocImplementsTag> AsJSDocImplementsTag(this ref Node n) {
+internal static ж<JSDocImplementsTag> AsJSDocImplementsTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocImplementsTag>>();
 }
 
-public static ж<JSDocAugmentsTag> AsJSDocAugmentsTag(this ref Node n) {
+internal static ж<JSDocAugmentsTag> AsJSDocAugmentsTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocAugmentsTag>>();
 }
 
-public static ж<JSDocSatisfiesTag> AsJSDocSatisfiesTag(this ref Node n) {
+internal static ж<JSDocSatisfiesTag> AsJSDocSatisfiesTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocSatisfiesTag>>();
 }
 
-public static ж<JSDocThrowsTag> AsJSDocThrowsTag(this ref Node n) {
+internal static ж<JSDocThrowsTag> AsJSDocThrowsTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocThrowsTag>>();
 }
 
-public static ж<JSDocThisTag> AsJSDocThisTag(this ref Node n) {
+internal static ж<JSDocThisTag> AsJSDocThisTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocThisTag>>();
 }
 
-public static ж<JSDocImportTag> AsJSDocImportTag(this ref Node n) {
+internal static ж<JSDocImportTag> AsJSDocImportTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocImportTag>>();
 }
 
-public static ж<JSDocCallbackTag> AsJSDocCallbackTag(this ref Node n) {
+internal static ж<JSDocCallbackTag> AsJSDocCallbackTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocCallbackTag>>();
 }
 
-public static ж<JSDocOverloadTag> AsJSDocOverloadTag(this ref Node n) {
+internal static ж<JSDocOverloadTag> AsJSDocOverloadTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocOverloadTag>>();
 }
 
-public static ж<JSDocTypedefTag> AsJSDocTypedefTag(this ref Node n) {
+internal static ж<JSDocTypedefTag> AsJSDocTypedefTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocTypedefTag>>();
 }
 
-public static ж<JSDocSignature> AsJSDocSignature(this ref Node n) {
+internal static ж<JSDocSignature> AsJSDocSignature⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocSignature>>();
 }
 
-public static ж<JSDocNameReference> AsJSDocNameReference(this ref Node n) {
+internal static ж<JSDocNameReference> AsJSDocNameReference⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocNameReference>>();
 }
 
-public static ж<SourceFile> AsSourceFile(this ref Node n) {
+internal static ж<SourceFile> AsSourceFile⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SourceFile>>();
 }
 
-public static ж<ModuleDeclaration> AsModuleDeclaration(this ref Node n) {
+internal static ж<ModuleDeclaration> AsModuleDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ModuleDeclaration>>();
 }
 
-public static ж<ImportEqualsDeclaration> AsImportEqualsDeclaration(this ref Node n) {
+internal static ж<ImportEqualsDeclaration> AsImportEqualsDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ImportEqualsDeclaration>>();
 }
 
-public static ж<ExportDeclaration> AsExportDeclaration(this ref Node n) {
+internal static ж<ExportDeclaration> AsExportDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ExportDeclaration>>();
 }
 
-public static ж<ImportTypeNode> AsImportTypeNode(this ref Node n) {
+internal static ж<ImportTypeNode> AsImportTypeNode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ImportTypeNode>>();
 }
 
-public static ж<ImportClause> AsImportClause(this ref Node n) {
+internal static ж<ImportClause> AsImportClause⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ImportClause>>();
 }
 
-public static ж<ImportSpecifier> AsImportSpecifier(this ref Node n) {
+internal static ж<ImportSpecifier> AsImportSpecifier⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<ImportSpecifier>>();
 }
 
-public static ж<JSDocText> AsJSDocText(this ref Node n) {
+internal static ж<JSDocText> AsJSDocText⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocText>>();
 }
 
-public static ж<JSDocLink> AsJSDocLink(this ref Node n) {
+internal static ж<JSDocLink> AsJSDocLink⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocLink>>();
 }
 
-public static ж<JSDocLinkPlain> AsJSDocLinkPlain(this ref Node n) {
+internal static ж<JSDocLinkPlain> AsJSDocLinkPlain⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocLinkPlain>>();
 }
 
-public static ж<JSDocLinkCode> AsJSDocLinkCode(this ref Node n) {
+internal static ж<JSDocLinkCode> AsJSDocLinkCode⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocLinkCode>>();
 }
 
-public static ж<TypeParameterDeclaration> AsTypeParameterDeclaration(this ref Node n) {
+internal static ж<TypeParameterDeclaration> AsTypeParameterDeclaration⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<TypeParameterDeclaration>>();
 }
 
-public static ж<SyntheticReferenceExpression> AsSyntheticReferenceExpression(this ref Node n) {
+internal static ж<SyntheticReferenceExpression> AsSyntheticReferenceExpression⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<SyntheticReferenceExpression>>();
 }
 
-public static ж<JSDocTypeLiteral> AsJSDocTypeLiteral(this ref Node n) {
+internal static ж<JSDocTypeLiteral> AsJSDocTypeLiteral⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocTypeLiteral>>();
 }
 
-public static ж<JSDocParameterOrPropertyTag> AsJSDocParameterOrPropertyTag(this ref Node n) {
+internal static ж<JSDocParameterOrPropertyTag> AsJSDocParameterOrPropertyTag⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<JSDocParameterOrPropertyTag>>();
 }
-
-} partial class ast_package {
 
 public static bool IsTriviaKind(Kind kind) {
     switch (kind) {

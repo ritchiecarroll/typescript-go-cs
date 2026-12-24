@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using strconv = strconv_package;
-using static core_package;
 
 partial class core_package {
 
@@ -13,11 +12,9 @@ internal static void _ᴛ1() {
 
 internal static readonly @string _LanguageVariant_name = "LanguageVariantStandardLanguageVariantJSX"u8;
 
-internal static array<uint8> _LanguageVariant_index = new uint8[]{0, 23, 41}.array();
+internal static array<uint8> _LanguageVariant_index = array<uint8>([0, 23, 41]);
 
-} partial class coreᴛLanguageVariant {
-
-public static @string String(this LanguageVariant i) {
+internal static @string String⁔(/*this*/ LanguageVariant i) {
     nint idx = (nint)i - 0;
     if (i < 0 || idx >= len(_LanguageVariant_index) - 1) {
         return "LanguageVariant("u8 + strconv.FormatInt((int64)i, 10) + ")"u8;
@@ -25,4 +22,4 @@ public static @string String(this LanguageVariant i) {
     return _LanguageVariant_name.slice(_LanguageVariant_index[idx], _LanguageVariant_index[idx + 1]);
 }
 
-} // end coreᴛLanguageVariant
+} // end core_package

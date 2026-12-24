@@ -8,7 +8,6 @@ using errors = errors_package;
 using fmt = fmt_package;
 using strings = strings_package;
 using tag = go.golang.org.x.text.@internal.tag_package;
-using static language_package;
 
 partial class language_package {
 
@@ -30,30 +29,27 @@ public static Tag Make(@string s) {
     return t;
 }
 
-} partial class languageᴛTag {
-
-public static (Language b, Script s, Region r) Raw(this Tag t) {
+internal static (Language b, Script s, Region r) Raw⁔(/*this*/ Tag t) {
     return (t.LangID, t.ScriptID, t.RegionID);
 }
 
-internal static bool equalTags(this Tag t, Tag a) {
+internal static bool equalTags⁔(/*this*/ Tag t, Tag a) {
     return t.LangID == a.LangID && t.ScriptID == a.ScriptID && t.RegionID == a.RegionID;
 }
 
-public static bool IsRoot(this Tag t) {
+internal static bool IsRoot⁔(/*this*/ Tag t) {
     if ((nint)t.pVariant < len(t.str)) {
         return false;
     }
     return t.equalTags(Und);
 }
 
-public static bool IsPrivateUse(this Tag t) {
+internal static bool IsPrivateUse⁔(/*this*/ Tag t) {
     return t.str != ""u8 && t.pVariant == 0;
 }
 
-public static void RemakeString(this ж<Tag> Ꮡt) {
+internal static void RemakeString⁔(/*this*/ ж<Tag> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
-    var bᴷ = new stackAppend<byte>();
 
     if (t.str == ""u8) {
         return;
@@ -69,10 +65,12 @@ public static void RemakeString(this ж<Tag> Ꮡt) {
         return;
     }
     array<byte> buf = new(32); /* max99thPercentileSize */
-    var b = buf.slice(0, t.genCoreBytes(buf[..]));
+    var evalᴛ1 = buf[..];
+    var evalᴛ2 = t.genCoreBytes(evalᴛ1);
+    var b = buf.slice(0, evalᴛ2);
     if (extra != ""u8) {
         nint diff = len(b) - (nint)t.pVariant;
-        b = append(bᴷ, b, (byte)'-');
+        b = append(b, (byte)'-');
         b = append(b, extra.ꓸꓸꓸ);
         t.pVariant = (uint8)((nint)t.pVariant + diff);
         t.pExt = (uint16)((nint)t.pExt + diff);
@@ -83,7 +81,7 @@ public static void RemakeString(this ж<Tag> Ꮡt) {
     t.str = (@string)b;
 }
 
-internal static nint genCoreBytes(this ref Tag t, slice<byte> buf) {
+internal static nint genCoreBytes⁔(/*this*/ ref Tag t, slice<byte> buf) {
     nint n = t.LangID.StringToBuf(buf[..]);
     if (t.ScriptID != 0) {
         n += copy(buf.slice(n), "-"u8);
@@ -96,7 +94,7 @@ internal static nint genCoreBytes(this ref Tag t, slice<byte> buf) {
     return n;
 }
 
-public static @string String(this Tag t) {
+internal static @string String⁔(/*this*/ Tag t) {
     if (t.str != ""u8) {
         return t.str;
     }
@@ -104,10 +102,12 @@ public static @string String(this Tag t) {
         return t.LangID.String();
     }
     var buf = new byte[]{}.array(12);
-    return (@string)(buf.slice(0, t.genCoreBytes(buf[..])));
+    var evalᴛ1 = buf[..];
+    var evalᴛ2 = t.genCoreBytes(evalᴛ1);
+    return (@string)(buf.slice(0, evalᴛ2));
 }
 
-public static (slice<byte> text, error err) MarshalText(this Tag t) {
+internal static (slice<byte> text, error err) MarshalText⁔(/*this*/ Tag t) {
     slice<byte> text = default;
 
     if (t.str != ""u8) {
@@ -116,36 +116,38 @@ public static (slice<byte> text, error err) MarshalText(this Tag t) {
         text = append(text, t.LangID.String().ꓸꓸꓸ);
     } else {
         var buf = new byte[]{}.array(12);
-        text = buf.slice(0, t.genCoreBytes(buf[..]));
+        var evalᴛ1 = buf[..];
+        var evalᴛ2 = t.genCoreBytes(evalᴛ1);
+        text = buf.slice(0, evalᴛ2);
     }
     return (text, default);
 }
 
-public static error UnmarshalText(this ref Tag t, slice<byte> text) {
+internal static error UnmarshalText⁔(/*this*/ ref Tag t, slice<byte> text) {
     var (tag, err) = Parse((@string)text);
     t = tag;
     return err;
 }
 
-public static @string Variants(this Tag t) {
+internal static @string Variants⁔(/*this*/ Tag t) {
     if (t.pVariant == 0) {
         return "";
     }
     return t.str.slice(t.pVariant, t.pExt);
 }
 
-public static @string VariantOrPrivateUseTags(this Tag t) {
+internal static @string VariantOrPrivateUseTags⁔(/*this*/ Tag t) {
     if (t.pExt > 0) {
         return t.str.slice(t.pVariant, t.pExt);
     }
     return t.str.slice(t.pVariant);
 }
 
-public static bool HasString(this Tag t) {
+internal static bool HasString⁔(/*this*/ Tag t) {
     return t.str != ""u8;
 }
 
-public static Tag Parent(this Tag t) {
+internal static Tag Parent⁔(/*this*/ Tag t) {
     if (t.str != ""u8) {
         var (b, s, r) = t.Raw();
         t = new Tag(LangID: b, ScriptID: s, RegionID: r);
@@ -195,48 +197,36 @@ public static Tag Parent(this Tag t) {
     return Und;
 }
 
-} partial class language_package {
-
-public static (@string ext, error err) ParseExtension(@string s) {
-    @string ext = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            if (recover() != nil) {
-                ext = "";
-                err = ErrSyntax;
-            }
-        }, ref ᒐ);
-
-        ref var scan = ref heap<scanner>(makeScannerString(s), out var Ꮡscan);
-        nint end = default;
-        nint n = len(scan.token); if (n != 1) {
-            (ext, err) = ("", ErrSyntax); goto ᒐdone;
+public static (@string ext, error err) ParseExtension(@string s) { @string ext = default; error err = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("ParseExtension.func1")] () => {
+        if (recover() != nil) {
+            ext = "";
+            err = ErrSyntax;
         }
-        scan.toLower(0, len(scan.b));
-        end = parseExtension(Ꮡscan);
-        if (end != len(s)) {
-            (ext, err) = ("", ErrSyntax); goto ᒐdone;
-        }
-        (ext, err) = ((@string)scan.b, default);
+    }, ref ᒐ);
+
+    ref var scan = ref heap<scanner>(makeScannerString(s), out var Ꮡscan);
+    nint end = default;
+    nint n = len(scan.token); if (n != 1) {
+        (ext, err) = ("", ErrSyntax); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (ext, err);
-}
+    scan.toLower(0, len(scan.b));
+    end = parseExtension(Ꮡscan);
+    if (end != len(s)) {
+        (ext, err) = ("", ErrSyntax); goto ᒐdone;
+    }
+    (ext, err) = ((@string)scan.b, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (ext, err); }
 
-} partial class languageᴛTag {
-
-public static bool HasVariants(this Tag t) {
+internal static bool HasVariants⁔(/*this*/ Tag t) {
     return (uint16)t.pVariant < t.pExt;
 }
 
-public static bool HasExtensions(this Tag t) {
+internal static bool HasExtensions⁔(/*this*/ Tag t) {
     return (nint)t.pExt < len(t.str);
 }
 
-public static (@string ext, bool ok) Extension(this Tag t, byte x) {
+internal static (@string ext, bool ok) Extension⁔(/*this*/ Tag t, byte x) {
     for (nint i = (nint)t.pExt; i < len(t.str) - 1; ) {
         @string extΔ1 = default;
         (i, extΔ1) = getExtension(t.str, i);
@@ -247,20 +237,17 @@ public static (@string ext, bool ok) Extension(this Tag t, byte x) {
     return ("", false);
 }
 
-public static slice<@string> Extensions(this Tag t) {
-    var eᴷ = new stackAppend<@string>(moves: true);
-
+internal static slice<@string> Extensions⁔(/*this*/ Tag t) {
     var e = slice<@string>([]);
     for (nint i = (nint)t.pExt; i < len(t.str) - 1; ) {
         @string ext = default;
         (i, ext) = getExtension(t.str, i);
-        e = append(eᴷ, e, ext);
+        e = append(e, ext);
     }
-    e = move2heap(eᴷ, e);
     return e;
 }
 
-public static @string TypeForKey(this Tag t, @string key) {
+internal static @string TypeForKey⁔(/*this*/ Tag t, @string key) {
     var (_, start, end, _) = t.findTypeForKey(key); if (end != start) {
         @string s = t.str.slice(start, end);
         nint p = strings.IndexByte(s, (byte)'-'); if (p >= 0) {
@@ -271,14 +258,10 @@ public static @string TypeForKey(this Tag t, @string key) {
     return "";
 }
 
-} partial class language_package {
-
 internal static error errPrivateUse = errors.New("cannot set a key on a private use tag");
 internal static error errInvalidArguments = errors.New("invalid key or type");
 
-} partial class languageᴛTag {
-
-public static (Tag, error) SetTypeForKey(this Tag t, @string key, @string value) {
+internal static (Tag, error) SetTypeForKey⁔(/*this*/ Tag t, @string key, @string value) {
     if (t.IsPrivateUse()) {
         return (t, errPrivateUse);
     }
@@ -349,7 +332,7 @@ public static (Tag, error) SetTypeForKey(this Tag t, @string key, @string value)
     return (t, default);
 }
 
-internal static (nint start, nint sep, nint end, bool hasExt) findTypeForKey(this Tag t, @string key) {
+internal static (nint start, nint sep, nint end, bool hasExt) findTypeForKey⁔(/*this*/ Tag t, @string key) {
     nint start = default;
     nint sep = default;
     nint end = default;
@@ -401,98 +384,70 @@ internal static (nint start, nint sep, nint end, bool hasExt) findTypeForKey(thi
     }
 }
 
-} partial class language_package {
-
-public static (Language l, error err) ParseBase(@string s) {
-    Language l = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            if (recover() != nil) {
-                l = 0;
-                err = ErrSyntax;
-            }
-        }, ref ᒐ);
-
-        nint n = len(s); if (n < 2 || 3 < n) {
-            (l, err) = (0, ErrSyntax); goto ᒐdone;
+public static (Language l, error err) ParseBase(@string s) { Language l = default; error err = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("ParseBase.func1")] () => {
+        if (recover() != nil) {
+            l = 0;
+            err = ErrSyntax;
         }
-        array<byte> buf = new(3);
-        (l, err) = getLangID(buf.slice(0, copy(buf[..], s)));
+    }, ref ᒐ);
+
+    nint n = len(s); if (n < 2 || 3 < n) {
+        (l, err) = (0, ErrSyntax); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (l, err);
-}
+    array<byte> buf = new(3);
+    (l, err) = getLangID(buf.slice(0, copy(buf[..], s)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (l, err); }
 
-public static (Script scr, error err) ParseScript(@string s) {
-    Script scr = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            if (recover() != nil) {
-                scr = 0;
-                err = ErrSyntax;
-            }
-        }, ref ᒐ);
-
-        if (len(s) != 4) {
-            (scr, err) = (0, ErrSyntax); goto ᒐdone;
+public static (Script scr, error err) ParseScript(@string s) { Script scr = default; error err = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("ParseScript.func1")] () => {
+        if (recover() != nil) {
+            scr = 0;
+            err = ErrSyntax;
         }
-        array<byte> buf = new(4);
-        (scr, err) = getScriptID(script, buf.slice(0, copy(buf[..], s)));
+    }, ref ᒐ);
+
+    if (len(s) != 4) {
+        (scr, err) = (0, ErrSyntax); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (scr, err);
-}
+    array<byte> buf = new(4);
+    (scr, err) = getScriptID(script, buf.slice(0, copy(buf[..], s)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (scr, err); }
 
 public static (Region, error) EncodeM49(nint r) {
     return getRegionM49(r);
 }
 
-public static (Region r, error err) ParseRegion(@string s) {
-    Region r = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            if (recover() != nil) {
-                r = 0;
-                err = ErrSyntax;
-            }
-        }, ref ᒐ);
-
-        nint n = len(s); if (n < 2 || 3 < n) {
-            (r, err) = (0, ErrSyntax); goto ᒐdone;
+public static (Region r, error err) ParseRegion(@string s) { Region r = default; error err = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("ParseRegion.func1")] () => {
+        if (recover() != nil) {
+            r = 0;
+            err = ErrSyntax;
         }
-        array<byte> buf = new(3);
-        (r, err) = getRegionID(buf.slice(0, copy(buf[..], s)));
+    }, ref ᒐ);
+
+    nint n = len(s); if (n < 2 || 3 < n) {
+        (r, err) = (0, ErrSyntax); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (r, err);
-}
+    array<byte> buf = new(3);
+    (r, err) = getRegionID(buf.slice(0, copy(buf[..], s)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (r, err); }
 
-} partial class languageᴛRegion {
-
-public static bool IsCountry(this Region r) {
+internal static bool IsCountry⁔(/*this*/ Region r) {
     if (r == 0 || r.IsGroup() || r.IsPrivateUse() && r != _XK) {
         return false;
     }
     return true;
 }
 
-public static bool IsGroup(this Region r) {
+internal static bool IsGroup⁔(/*this*/ Region r) {
     if (r == 0) {
         return false;
     }
     return (nint)regionInclusion[r] < len(regionContainment);
 }
 
-public static bool Contains(this Region r, Region c) {
+internal static bool Contains⁔(/*this*/ Region r, Region c) {
     if (r == c) {
         return true;
     }
@@ -511,13 +466,9 @@ public static bool Contains(this Region r, Region c) {
     return (b & ~m) == 0;
 }
 
-} partial class language_package {
-
 internal static error errNoTLD = errors.New("language: region is not a valid ccTLD");
 
-} partial class languageᴛRegion {
-
-public static (Region, error) TLD(this Region r) {
+internal static (Region, error) TLD⁔(/*this*/ Region r) {
     if (r == _GB) {
         r = _UK;
     }
@@ -527,47 +478,35 @@ public static (Region, error) TLD(this Region r) {
     return (r, default);
 }
 
-public static Region Canonicalize(this Region r) {
+internal static Region Canonicalize⁔(/*this*/ Region r) {
     var cr = normRegion(r); if (cr != 0) {
         return cr;
     }
     return r;
 }
 
-} partial class language_package {
-
 partial struct Variant {
     public uint8 ID;
     internal @string str;
 }
 
-public static (Variant v, error err) ParseVariant(@string s) {
-    Variant v = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            if (recover() != nil) {
-                v = new Variant();
-                err = ErrSyntax;
-            }
-        }, ref ᒐ);
-
-        s = strings.ToLower(s);
-        var (id, ok) = variantIndex[s, ꟷ]; if (ok) {
-            (v, err) = (new Variant(id, s), default); goto ᒐdone;
+public static (Variant v, error err) ParseVariant(@string s) { Variant v = default; error err = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("ParseVariant.func1")] () => {
+        if (recover() != nil) {
+            v = new Variant();
+            err = ErrSyntax;
         }
-        (v, err) = (new Variant(), NewValueError(slice<byte>(s)));
+    }, ref ᒐ);
+
+    s = strings.ToLower(s);
+    var (id, ok) = variantIndex[s, ꟷ]; if (ok) {
+        (v, err) = (new Variant(id, s), default); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (v, err);
-}
+    (v, err) = (new Variant(), NewValueError(slice<byte>(s)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (v, err); }
 
-} partial class languageᴛVariant {
-
-public static @string String(this Variant v) {
+internal static @string String⁔(/*this*/ Variant v) {
     return v.str;
 }
 
-} // end languageᴛVariant
+} // end language_package

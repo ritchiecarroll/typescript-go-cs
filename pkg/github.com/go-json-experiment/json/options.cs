@@ -12,13 +12,12 @@ using jsonflags = go.github.com.go_json_experiment.json.@internal.jsonflags_pack
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
-using ꓸꓸꓸOptions = Span<Options>;
-using static json_package;
+using ꓸꓸꓸOptions = variadic<Options>;
 
 partial class json_package {
 
 public static Options JoinOptions(params ꓸꓸꓸOptions srcsʗp) {
-    var srcs = srcsʗp.sslice();
+    var srcs = srcsʗp;
 
     ref var dst = ref heap(new jsonopts.Struct(), out var Ꮡdst);
     dst.Join(srcs.ꓸꓸꓸ);
@@ -101,18 +100,11 @@ partial struct marshalersOption /*typedArshalers<global::go.github.com.go_json_e
 
 partial struct unmarshalersOption /*typedArshalers<global::go.github.com.go_json_experiment.json.jsontext_package.Decoder>*/;
 
-} partial class jsonᴛmarshalersOption {
+internal static void JSONOptions⁔(/*this*/ ref marshalersOption _Δp0, @internal.NotForPublicUse _Δp1) { }
+internal static void JSONOptions⁔(/*this*/ ref unmarshalersOption _Δp0, @internal.NotForPublicUse _Δp1) { }
 
-internal static void JSONOptions(this ref marshalersOption _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} partial class jsonᴛunmarshalersOption {
-
-internal static void JSONOptions(this ref unmarshalersOption _Δp0, @internal.NotForPublicUse _Δp1) { }
-
-} partial class json_package {
-
-[GoInit] internal static void init() {
-    jsonopts.GetUnknownOption = (jsonopts.Struct src, jsonopts.Options zero) => {
+internal static void init() {
+    jsonopts.GetUnknownOption = [GoFunc("init.0.func1")] (any, bool) (jsonopts.Struct src, jsonopts.Options zero) => {
         switch (zero.type()) {
         case ж<marshalersOption>: {
             if (!src.Flags.Has(jsonflags.Marshalers)) {
@@ -132,7 +124,7 @@ internal static void JSONOptions(this ref unmarshalersOption _Δp0, @internal.No
         }}
 
     };
-    jsonopts.JoinUnknownOption = (jsonopts.Struct dst, jsonopts.Options src) => {
+    jsonopts.JoinUnknownOption = [GoFunc("init.0.func2")] (jsonopts.Struct dst, jsonopts.Options src) => {
         switch (src.type()) {
         case ж<marshalersOption> srcΔ1: {
             dst.Flags.Set((jsonflags.Bools)(jsonflags.Marshalers | 1));

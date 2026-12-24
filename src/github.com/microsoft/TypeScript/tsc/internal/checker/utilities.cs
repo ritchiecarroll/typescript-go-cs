@@ -17,13 +17,12 @@ using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸany = Span<any>;
-using static checker_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class checker_package {
 
 public static ж<ast.Diagnostic> NewDiagnosticForNode(ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp;
 
     ж<ast.SourceFile> @file = default;
     core.TextRange loc = default;
@@ -35,7 +34,7 @@ public static ж<ast.Diagnostic> NewDiagnosticForNode(ж<ast.Node> node, ж<diag
 }
 
 public static ж<ast.Diagnostic> NewDiagnosticChainForNode(ж<ast.Diagnostic> chain, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     if (chain != nil) {
         return ast.NewDiagnosticChain(chain, message, args.ꓸꓸꓸ);
@@ -44,7 +43,9 @@ public static ж<ast.Diagnostic> NewDiagnosticChainForNode(ж<ast.Diagnostic> ch
 }
 
 internal static V findInMap<K, V>(map<K, V> m, Func<V, bool> predicate) {
-    foreach (var (_, value) in m) {
+    foreach (var (_, vᴛ1) in m) {
+        var value = vᴛ1.ΔCopy();
+
         if (predicate(value)) {
             return value;
         }
@@ -181,7 +182,7 @@ internal static bool isTypeReferenceIdentifier(ж<ast.Node> Ꮡnode) {
 }
 
 public static bool IsInTypeQuery(ж<ast.Node> node) {
-    return ast.FindAncestorOrQuit(node, (ж<ast.Node> n) => {
+    return ast.FindAncestorOrQuit(node, [GoFunc("IsInTypeQuery.func1")] (ж<ast.Node> n) => {
         switch (n.Kind) {
         case var ᴛ when ᴛ == ast.KindTypeQuery: {
             return ast.FindAncestorTrue;
@@ -327,9 +328,7 @@ internal static bool isOptionalDeclaration(ж<ast.Node> declaration) {
     return ast.HasQuestionToken(declaration);
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isOptionalParameter(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool isOptionalParameter⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsParameterDeclaration(Ꮡnode) && node.QuestionToken() != nil) {
@@ -340,19 +339,17 @@ internal static bool isOptionalParameter(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡ
     }
     if (node.Initializer() != nil) {
         var signature = Ꮡc.getSignatureFromDeclaration(node.Parent);
-        nint parameterIndex = core.FindIndex(node.Parent.Parameters(), (ж<astꓸParameterDeclarationNode> p) => p == Ꮡnode);
+        nint parameterIndex = core.FindIndex(node.Parent.Parameters(), [GoFunc("(*Checker).isOptionalParameter.func1")] (ж<astꓸParameterDeclarationNode> p) => p == Ꮡnode);
         debug.Assert(parameterIndex >= 0);
         return parameterIndex >= Ꮡc.getMinArgumentCountEx(signature, (MinArgumentCountFlags)(MinArgumentCountFlagsStrongArityForUntypedJS | MinArgumentCountFlagsVoidIsNonOptional));
     }
     var iife = ast.GetImmediatelyInvokedFunctionExpression(node.Parent);
     if (iife != nil) {
-        nint parameterIndex = core.FindIndex(node.Parent.Parameters(), (ж<astꓸParameterDeclarationNode> p) => p == Ꮡnode);
+        nint parameterIndex = core.FindIndex(node.Parent.Parameters(), [GoFunc("(*Checker).isOptionalParameter.func2")] (ж<astꓸParameterDeclarationNode> p) => p == Ꮡnode);
         return node.Type() == nil && node.AsParameterDeclaration().DotDotDotToken == nil && parameterIndex >= len(Ꮡc.getEffectiveCallArguments(iife));
     }
     return false;
 }
-
-} partial class checker_package {
 
 internal static bool isEmptyArrayLiteral(ж<ast.Node> Ꮡexpression) {
     ref var expression = ref Ꮡexpression.DerefOrNull();
@@ -390,13 +387,11 @@ internal static ast.SymbolTable createSymbolTable(slice<ж<ast.Symbol>> symbols)
     return result;
 }
 
-} partial class checkerᴛChecker {
-
-internal static void sortSymbols(this ref Checker c, slice<ж<ast.Symbol>> symbols) {
+internal static void sortSymbols⁔(/*this*/ ref Checker c, slice<ж<ast.Symbol>> symbols) {
     slices.SortFunc(symbols, c.compareSymbols);
 }
 
-internal static nint compareSymbolsWorker(this ref Checker c, ж<ast.Symbol> Ꮡs1, ж<ast.Symbol> Ꮡs2) {
+internal static nint compareSymbolsWorker⁔(/*this*/ ref Checker c, ж<ast.Symbol> Ꮡs1, ж<ast.Symbol> Ꮡs2) {
     ref var s1 = ref Ꮡs1.DerefOrNull();
     ref var s2 = ref Ꮡs2.DerefOrNull();
 
@@ -426,7 +421,7 @@ internal static nint compareSymbolsWorker(this ref Checker c, ж<ast.Symbol> Ꮡ
     return (nint)ast.GetSymbolId(Ꮡs1) - (nint)ast.GetSymbolId(Ꮡs2);
 }
 
-internal static nint compareNodes(this ref Checker c, ж<ast.Node> Ꮡn1, ж<ast.Node> Ꮡn2) {
+internal static nint compareNodes⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡn1, ж<ast.Node> Ꮡn2) {
     ref var n1 = ref Ꮡn1.DerefOrNull();
     ref var n2 = ref Ꮡn2.DerefOrNull();
 
@@ -448,8 +443,6 @@ internal static nint compareNodes(this ref Checker c, ж<ast.Node> Ꮡn1, ж<ast
     }
     return n1.Pos() - n2.Pos();
 }
-
-} partial class checker_package {
 
 public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     ref var t1 = ref Ꮡt1.DerefOrNull();
@@ -483,8 +476,7 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     }
     case {} when (TypeFlags)(t1.flags & TypeFlagsObject) != 0: {
         if ((ObjectFlags)(t1.objectFlags & (uint32)ObjectFlagsInstantiationExpressionType) != 0 && (ObjectFlags)(t2.objectFlags & (uint32)ObjectFlagsInstantiationExpressionType) != 0) {
-            ж<ast.Node> declaration1 = default;
-            ж<ast.Node> declaration2 = default;
+            ж<ast.Node> declaration1 = default, declaration2 = default;
             if (t1.symbol != nil && len(t1.symbol.Declarations) != 0) {
                 declaration1 = t1.symbol.Declarations[0];
             }
@@ -497,7 +489,9 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
                 }
             }
             {
-                nint c = t1.checker.compareNodes(t1.AsInstantiationExpressionType().node, t2.AsInstantiationExpressionType().node); if (c != 0) {
+                var evalᴛ1 = t1.AsInstantiationExpressionType();
+                var evalᴛ2 = t2.AsInstantiationExpressionType();
+                nint c = t1.checker.compareNodes(evalᴛ1.node, evalᴛ2.node); if (c != 0) {
                     return c;
                 }
             }
@@ -515,7 +509,9 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
                 }
             }
             if (r1.node == nil && r2.node == nil) {
-                nint c = compareTypeLists(t1.AsTypeReference().resolvedTypeArguments, t2.AsTypeReference().resolvedTypeArguments); if (c != 0) {
+                var evalᴛ3 = t1.AsTypeReference();
+                var evalᴛ4 = t2.AsTypeReference();
+                nint c = compareTypeLists(evalᴛ3.resolvedTypeArguments, evalᴛ4.resolvedTypeArguments); if (c != 0) {
                     return c;
                 }
             } else {
@@ -525,7 +521,9 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
                     }
                 }
                 {
-                    nint c = compareTypeMappers(t1.AsObjectType().mapper, t2.AsObjectType().mapper); if (c != 0) {
+                    var evalᴛ5 = t1.AsObjectType();
+                    var evalᴛ6 = t2.AsObjectType();
+                    nint c = compareTypeMappers(evalᴛ5.mapper, evalᴛ6.mapper); if (c != 0) {
                         return c;
                     }
                 }
@@ -656,12 +654,16 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     }
     case {} when (TypeFlags)(t1.flags & TypeFlagsIndex) != 0: {
         {
-            nint c = CompareTypes(t1.AsIndexType().target, t2.AsIndexType().target); if (c != 0) {
+            var evalᴛ7 = t1.AsIndexType();
+            var evalᴛ8 = t2.AsIndexType();
+            nint c = CompareTypes(evalᴛ7.target, evalᴛ8.target); if (c != 0) {
                 return c;
             }
         }
         {
-            nint c = (nint)t1.AsIndexType().indexFlags - (nint)t2.AsIndexType().indexFlags; if (c != 0) {
+            var evalᴛ9 = t1.AsIndexType();
+            var evalᴛ10 = t2.AsIndexType();
+            nint c = (nint)evalᴛ9.indexFlags - (nint)evalᴛ10.indexFlags; if (c != 0) {
                 return c;
             }
         }
@@ -669,12 +671,16 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     }
     case {} when (TypeFlags)(t1.flags & TypeFlagsIndexedAccess) != 0: {
         {
-            nint c = CompareTypes(t1.AsIndexedAccessType().objectType, t2.AsIndexedAccessType().objectType); if (c != 0) {
+            var evalᴛ11 = t1.AsIndexedAccessType();
+            var evalᴛ12 = t2.AsIndexedAccessType();
+            nint c = CompareTypes(evalᴛ11.objectType, evalᴛ12.objectType); if (c != 0) {
                 return c;
             }
         }
         {
-            nint c = CompareTypes(t1.AsIndexedAccessType().indexType, t2.AsIndexedAccessType().indexType); if (c != 0) {
+            var evalᴛ13 = t1.AsIndexedAccessType();
+            var evalᴛ14 = t2.AsIndexedAccessType();
+            nint c = CompareTypes(evalᴛ13.indexType, evalᴛ14.indexType); if (c != 0) {
                 return c;
             }
         }
@@ -682,12 +688,18 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     }
     case {} when (TypeFlags)(t1.flags & TypeFlagsConditional) != 0: {
         {
-            nint c = t1.checker.compareNodes(t1.AsConditionalType().root.node.of(ast.ConditionalTypeNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), t2.AsConditionalType().root.node.of(ast.ConditionalTypeNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()); if (c != 0) {
+            var evalᴛ15 = t1.AsConditionalType();
+            var evalᴛ16 = evalᴛ15.root.node.of(ast.ConditionalTypeNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            var evalᴛ17 = t2.AsConditionalType();
+            var evalᴛ18 = evalᴛ17.root.node.of(ast.ConditionalTypeNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            nint c = t1.checker.compareNodes(evalᴛ16, evalᴛ18); if (c != 0) {
                 return c;
             }
         }
         {
-            nint c = compareTypeMappers(t1.AsConditionalType().mapper, t2.AsConditionalType().mapper); if (c != 0) {
+            var evalᴛ19 = t1.AsConditionalType();
+            var evalᴛ20 = t2.AsConditionalType();
+            nint c = compareTypeMappers(evalᴛ19.mapper, evalᴛ20.mapper); if (c != 0) {
                 return c;
             }
         }
@@ -695,12 +707,16 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     }
     case {} when (TypeFlags)(t1.flags & TypeFlagsSubstitution) != 0: {
         {
-            nint c = CompareTypes(t1.AsSubstitutionType().baseType, t2.AsSubstitutionType().baseType); if (c != 0) {
+            var evalᴛ21 = t1.AsSubstitutionType();
+            var evalᴛ22 = t2.AsSubstitutionType();
+            nint c = CompareTypes(evalᴛ21.baseType, evalᴛ22.baseType); if (c != 0) {
                 return c;
             }
         }
         {
-            nint c = CompareTypes(t1.AsSubstitutionType().constraint, t2.AsSubstitutionType().constraint); if (c != 0) {
+            var evalᴛ23 = t1.AsSubstitutionType();
+            var evalᴛ24 = t2.AsSubstitutionType();
+            nint c = CompareTypes(evalᴛ23.constraint, evalᴛ24.constraint); if (c != 0) {
                 return c;
             }
         }
@@ -708,12 +724,16 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     }
     case {} when (TypeFlags)(t1.flags & TypeFlagsTemplateLiteral) != 0: {
         {
-            nint c = slices.Compare<slice<@string>, @string>(t1.AsTemplateLiteralType().texts, t2.AsTemplateLiteralType().texts); if (c != 0) {
+            var evalᴛ25 = t1.AsTemplateLiteralType();
+            var evalᴛ26 = t2.AsTemplateLiteralType();
+            nint c = slices.Compare<slice<@string>, @string>(evalᴛ25.texts, evalᴛ26.texts); if (c != 0) {
                 return c;
             }
         }
         {
-            nint c = compareTypeLists(t1.AsTemplateLiteralType().types, t2.AsTemplateLiteralType().types); if (c != 0) {
+            var evalᴛ27 = t1.AsTemplateLiteralType();
+            var evalᴛ28 = t2.AsTemplateLiteralType();
+            nint c = compareTypeLists(evalᴛ27.types, evalᴛ28.types); if (c != 0) {
                 return c;
             }
         }
@@ -721,7 +741,9 @@ public static nint CompareTypes(ж<Type> Ꮡt1, ж<Type> Ꮡt2) {
     }
     case {} when (TypeFlags)(t1.flags & TypeFlagsStringMapping) != 0: {
         {
-            nint c = CompareTypes(t1.AsStringMappingType().target, t2.AsStringMappingType().target); if (c != 0) {
+            var evalᴛ29 = t1.AsStringMappingType();
+            var evalᴛ30 = t2.AsStringMappingType();
+            nint c = CompareTypes(evalᴛ29.target, evalᴛ30.target); if (c != 0) {
                 return c;
             }
         }
@@ -738,7 +760,7 @@ internal static nint getSortOrderFlags(ref Type t) {
     return (nint)t.flags;
 }
 
-internal static nint compareTypeNames(ref Type t1, ref Type t2) {
+internal static partial nint compareTypeNames(ref Type t1, ref Type t2) {
     var s1 = getTypeNameSymbol(ref t1);
     var s2 = getTypeNameSymbol(ref t2);
     if (s1 == s2) {
@@ -1010,9 +1032,9 @@ partial struct orderedSet<T> {
     internal slice<T> values;
 }
 
-} partial class checkerᴛorderedSet {
+internal static bool contains⁔<T>(/*this*/ ref orderedSet<T> s, T value) {
+    value = value.ΔCopy();
 
-internal static bool contains<T>(this ref orderedSet<T> s, T value) {
     if (s.valuesByKey == nil) {
         return slices.Contains(s.values, value);
     }
@@ -1020,21 +1042,23 @@ internal static bool contains<T>(this ref orderedSet<T> s, T value) {
     return ok;
 }
 
-internal static void add<T>(this ref orderedSet<T> s, T value) {
-    s.values = append(s.values, value);
+internal static void add⁔<T>(/*this*/ ref orderedSet<T> s, T value) {
+    value = value.ΔCopy();
+
+    s.values = append(s.values, value.ΔCopy());
     if (s.valuesByKey == nil) {
         if (len(s.values) <= orderedSetMapThreshold) {
             return;
         }
         s.valuesByKey = new map<T, EmptyStruct>(len(s.values));
-        foreach (var (_, v) in range(s.values.slice(0, len(s.values) - 1))) {
+        foreach (var (_, vᴛ1) in range(s.values.slice(0, len(s.values) - 1))) {
+            var v = vᴛ1.ΔCopy();
+
             s.valuesByKey[v] = new EmptyStruct();
         }
     }
     s.valuesByKey[value] = new EmptyStruct();
 }
-
-} partial class checker_package {
 
 internal static ж<ast.Node> getContainingFunctionOrClassStaticBlock(ref ast.Node node) {
     return ast.FindAncestor(node.Parent, ast.IsFunctionLikeOrClassStaticBlockDeclaration);
@@ -1098,7 +1122,7 @@ internal static bool isValidBigIntString(@string s, bool roundTripOnly) {
     var scannerΔ1 = scanner.NewScanner();
     scannerΔ1.SetSkipTrivia(false);
     var success = true;
-    scannerΔ1.SetOnError((ж<diagnostics.Message> diagnostic, nint start, nint length, params ꓸꓸꓸany argsʗp) => {
+    scannerΔ1.SetOnError([GoFunc("isValidBigIntString.func1")] (ж<diagnostics.Message> diagnostic, nint start, nint length, params ꓸꓸꓸany argsʗp) => {
         var args = argsʗp.sslice();
         success = false;
     });
@@ -1156,7 +1180,7 @@ internal static bool isObjectOrArrayLiteralType(ж<Type> Ꮡt) {
 internal static ж<astꓸClassLikeDeclaration> getContainingClassExcludingClassDecorators(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var decorator = ast.FindAncestorOrQuit(node.Parent, (ж<ast.Node> n) => {
+    var decorator = ast.FindAncestorOrQuit(node.Parent, [GoFunc("getContainingClassExcludingClassDecorators.func1")] (ж<ast.Node> n) => {
         if (ast.IsClassLike(n)) {
             return ast.FindAncestorQuit;
         }
@@ -1206,15 +1230,13 @@ internal static bool isInfinityOrNaNString(@string name) {
     return name == "Infinity"u8 || name == "-Infinity"u8 || name == "NaN"u8;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isConstantVariable(this ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
+internal static bool isConstantVariable⁔(/*this*/ ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     return (ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsVariable) != 0 && ((ast.NodeFlags)(c.getDeclarationNodeFlagsFromSymbol(Ꮡsymbol) & ast.NodeFlagsConstant)) != 0;
 }
 
-internal static bool isParameterOrMutableLocalVariable(this ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
+internal static bool isParameterOrMutableLocalVariable⁔(/*this*/ ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if (symbol.ValueDeclaration != nil) {
@@ -1224,18 +1246,16 @@ internal static bool isParameterOrMutableLocalVariable(this ref Checker c, ж<as
     return false;
 }
 
-internal static bool isMutableLocalVariableDeclaration(this ref Checker c, ж<ast.Node> Ꮡdeclaration) {
+internal static bool isMutableLocalVariableDeclaration⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡdeclaration) {
     ref var declaration = ref Ꮡdeclaration.DerefOrNull();
 
     return (ast.NodeFlags)(declaration.Parent.Flags & ast.NodeFlagsLet) != 0 && !((ast.ModifierFlags)(ast.GetCombinedModifierFlags(Ꮡdeclaration) & ast.ModifierFlagsExport) != 0 || declaration.Parent.Parent.Kind == ast.KindVariableStatement && ast.IsGlobalSourceFile(declaration.Parent.Parent.Parent));
 }
 
-} partial class checker_package {
-
 internal static bool isInAmbientOrTypeNode(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) != 0 || ast.FindAncestor(Ꮡnode, (ж<ast.Node> n) => ast.IsInterfaceDeclaration(n) || ast.IsTypeOrJSTypeAliasDeclaration(n) || ast.IsTypeLiteralNode(n)) != nil;
+    return (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) != 0 || ast.FindAncestor(Ꮡnode, [GoFunc("isInAmbientOrTypeNode.func1")] (ж<ast.Node> n) => ast.IsInterfaceDeclaration(n) || ast.IsTypeOrJSTypeAliasDeclaration(n) || ast.IsTypeLiteralNode(n)) != nil;
 }
 
 internal static bool isLiteralExpressionOfObject(ref ast.Node node) {
@@ -1271,13 +1291,9 @@ internal static bool isCallChain(ж<ast.Node> Ꮡnode) {
     return ast.IsCallExpression(Ꮡnode) && (ast.NodeFlags)(node.Flags & ast.NodeFlagsOptionalChain) != 0;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool callLikeExpressionMayHaveTypeArguments(this ref Checker c, ж<ast.Node> node) {
+internal static bool callLikeExpressionMayHaveTypeArguments⁔(/*this*/ ref Checker c, ж<ast.Node> node) {
     return ast.IsCallOrNewExpression(node) || ast.IsTaggedTemplateExpression(node) || ast.IsJsxOpeningLikeElement(node);
 }
-
-} partial class checker_package {
 
 internal static bool isSuperCall(ж<ast.Node> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
@@ -1416,7 +1432,7 @@ internal static ж<ast.Node> getSuperContainer(ж<ast.Node> Ꮡnode, bool stopOn
 
 internal static bool forEachYieldExpression(ж<ast.Node> body, Func<ж<ast.Node>, bool> visitor) {
     ref var traverse = ref heap<Func<ж<ast.Node>, bool>>(out var Ꮡtraverse);
-    traverse = (ж<ast.Node> node) => {
+    traverse = [GoFunc("forEachYieldExpression.func1")] (ж<ast.Node> node) => {
         switch (node.Kind) {
         case var ᴛ when ᴛ == ast.KindYieldExpression: {
             if (visitor(node)) {
@@ -1437,7 +1453,7 @@ internal static bool forEachYieldExpression(ж<ast.Node> body, Func<ж<ast.Node>
                     return Ꮡtraverse.ValueSlot(node.Name().Expression());
                 }
             } else if (!ast.IsPartOfTypeNode(node)) {
-                return node.ForEachChild(Ꮡtraverse.ValueSlot);
+                return node.ForEachChild((Ꮡtraverse.ValueSlot is {} fnᴛ1 ? new ast.Visitor(fnᴛ1) : null));
             }
             break;
         }}
@@ -1448,11 +1464,11 @@ internal static bool forEachYieldExpression(ж<ast.Node> body, Func<ж<ast.Node>
 }
 
 internal static ж<ast.Node> getEnclosingContainer(ref ast.Node node) {
-    return ast.FindAncestor(node.Parent, (ж<ast.Node> n) => (binder.ContainerFlags)(binder.GetContainerFlags(n) & binder.ContainerFlagsIsContainer) != 0);
+    return ast.FindAncestor(node.Parent, [GoFunc("getEnclosingContainer.func1")] (ж<ast.Node> n) => (binder.ContainerFlags)(binder.GetContainerFlags(n) & binder.ContainerFlagsIsContainer) != 0);
 }
 
 internal static slice<ж<ast.Node>> getDeclarationsOfKind(ref ast.Symbol symbol, ast.Kind kind) {
-    return core.Filter(symbol.Declarations, (ж<ast.Node> d) => d.Kind == kind);
+    return core.Filter(symbol.Declarations, [GoFunc("getDeclarationsOfKind.func1")] (ж<ast.Node> d) => d.Kind == kind);
 }
 
 internal static bool hasType(ж<ast.Node> Ꮡnode) {
@@ -1468,8 +1484,7 @@ internal static nint getNonRestParameterCount(ж<Signature> Ꮡsig) {
 }
 
 internal static (nint, nint) minAndMax<T>(slice<T> Δslice, Func<T, nint> getValue) {
-    nint minValue = default;
-    nint maxValue = default;
+    nint minValue = default, maxValue = default;
     foreach (var (i, element) in range(Δslice)) {
         nint value = getValue(element);
         if (i == 0) {
@@ -1488,7 +1503,8 @@ partial struct FeatureMapEntry {
     internal slice<@string> props;
 }
 
-internal static Func<map<@string, slice<FeatureMapEntry>>> getFeatureMap = sync.OnceValue(map<@string, slice<FeatureMapEntry>> () => new map<@string, slice<FeatureMapEntry>>{
+internal static Func<map<@string, slice<FeatureMapEntry>>> getFeatureMap;
+internal static void initᴛgetFeatureMap() { getFeatureMap = sync.OnceValue([GoFunc("init.func2")] map<@string, slice<FeatureMapEntry>> () => new map<@string, slice<FeatureMapEntry>>{
         ["Array"] = [
             new(lib: "es2015", props: ["find", "findIndex", "fill", "copyWithin", "entries", "keys", "values"]),
             new(lib: "es2016", props: ["includes"]),
@@ -1692,7 +1708,7 @@ internal static Func<map<@string, slice<FeatureMapEntry>>> getFeatureMap = sync.
             new(lib: "esnext", props: [])],
         ["Date"] = [
             new(lib: "esnext", props: ["toTemporalInstant"])]
-    });
+    }); }
 
 internal static core.TextRange rangeOfTypeParameters(ж<ast.SourceFile> ᏑsourceFile, ж<ast.NodeList> ᏑtypeParameters) {
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
@@ -1821,19 +1837,17 @@ public static bool IsExternalModuleSymbol(ж<ast.Symbol> ᏑmoduleSymbol) {
     return moduleSymbol.IsExternalModule();
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isCanceled(this ref Checker c) {
+internal static partial bool isCanceled⁔(/*this*/ ref Checker c) {
     return c.ctx != nil && c.ctx.Err() != nil;
 }
 
-internal static void checkNotCanceled(this ref Checker c) {
+internal static void checkNotCanceled⁔(/*this*/ ref Checker c) {
     if (c.wasCanceled) {
         throw panic("Checker was previously cancelled");
     }
 }
 
-internal static map<@string, bool> getPackagesMap(this ref Checker c) {
+internal static map<@string, bool> getPackagesMap⁔(/*this*/ ref Checker c) {
     if (c.packagesMap == nil) {
         c.packagesMap = new map<@string, bool>();
         var resolvedModules = c.program.GetResolvedModules();
@@ -1848,23 +1862,17 @@ internal static map<@string, bool> getPackagesMap(this ref Checker c) {
     return c.packagesMap;
 }
 
-internal static bool typesPackageExists(this ref Checker c, @string packageName) {
+internal static bool typesPackageExists⁔(/*this*/ ref Checker c, @string packageName) {
     var packagesMap = c.getPackagesMap();
     var (_, ok) = packagesMap[module.GetTypesPackageName(packageName), ꟷ];
     return ok;
 }
 
-internal static bool packageBundlesTypes(this ref Checker c, @string packageName) {
+internal static bool packageBundlesTypes⁔(/*this*/ ref Checker c, @string packageName) {
     var packagesMap = c.getPackagesMap();
     var (hasTypes, _) = packagesMap[packageName, ꟷ];
     return hasTypes;
 }
-
-} partial class checker_package {
-
-// Hoisted @string literals (single allocation; Go keeps these in RODATA)
-internal static readonly @string trueˢ = "true"u8;
-internal static readonly @string falseˢ = "false"u8;
 
 public static @string ValueToString(any value) {
     switch (value.type()) {
@@ -1892,9 +1900,7 @@ internal static bool nodeStartsNewLexicalEnvironment(ref ast.Node node) {
     return false;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isUncheckedJSSuggestion(this ref Checker c, ж<ast.Node> Ꮡnode, ж<ast.Symbol> Ꮡsuggestion, bool excludeClasses) {
+internal static bool isUncheckedJSSuggestion⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode, ж<ast.Symbol> Ꮡsuggestion, bool excludeClasses) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var suggestion = ref Ꮡsuggestion.DerefOrNull();
 
@@ -1914,7 +1920,7 @@ internal static bool isUncheckedJSSuggestion(this ref Checker c, ж<ast.Node> �
     return false;
 }
 
-internal static bool isJSLiteralType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static bool isJSLiteralType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -1937,14 +1943,12 @@ internal static bool isJSLiteralType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     return false;
 }
 
-} partial class checker_package {
-
 partial struct DiagnosticDetails {
     public ж<diagnostics.Message> Message;
     public slice<any> Args;
 }
 
-public static DiagnosticDetails CreateModuleNotFoundChain(Program program, ж<ast.SourceFile> @file, @string moduleReference, coreꓸResolutionMode mode, @string packageName) {
+public static partial DiagnosticDetails CreateModuleNotFoundChain(Program program, ж<ast.SourceFile> @file, @string moduleReference, coreꓸResolutionMode mode, @string packageName) {
     var resolvedModule = program.GetResolvedModule(new ast.SourceFileжHasFileName(@file), moduleReference, mode);
 
     if (resolvedModule != nil && resolvedModule.AlternateResult != ""u8) {
@@ -1959,9 +1963,10 @@ public static DiagnosticDetails CreateModuleNotFoundChain(Program program, ж<as
 
     var packagesMap = program.GetPackagesMap();
     var (_, ok) = packagesMap[module.GetTypesPackageName(packageName), ꟷ]; if (ok) {
+        var evalᴛ1 = module.MangleScopedPackageName(packageName);
         return new DiagnosticDetails(
             Message: diagnostics.If_the_0_package_actually_exposes_this_module_consider_sending_a_pull_request_to_amend_https_Colon_Slash_Slashgithub_com_SlashDefinitelyTyped_SlashDefinitelyTyped_Slashtree_Slashmaster_Slashtypes_Slash_1,
-            Args: slice<any>([packageName, module.MangleScopedPackageName(packageName)])
+            Args: slice<any>([packageName, evalᴛ1])
         );
     }
     if (packagesMap[packageName]) {
@@ -1970,13 +1975,14 @@ public static DiagnosticDetails CreateModuleNotFoundChain(Program program, ж<as
             Args: [packageName, moduleReference]
         );
     }
+    var evalᴛ2 = module.MangleScopedPackageName(packageName);
     return new DiagnosticDetails(
         Message: diagnostics.Try_npm_i_save_dev_types_Slash_1_if_it_exists_or_add_a_new_declaration_d_ts_file_containing_declare_module_0,
-        Args: slice<any>([moduleReference, module.MangleScopedPackageName(packageName)])
+        Args: slice<any>([moduleReference, evalᴛ2])
     );
 }
 
-public static DiagnosticDetails CreateModeMismatchDetails(Program program, ж<ast.SourceFile> Ꮡfile) {
+public static partial DiagnosticDetails CreateModeMismatchDetails(Program program, ж<ast.SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
     @string ext = tspath.TryGetExtensionFromPath(@file.FileName());
@@ -1987,14 +1993,16 @@ public static DiagnosticDetails CreateModeMismatchDetails(Program program, ж<as
 
     if (packageJsonDirectory != ""u8 && packageJsonType == ""u8) {
         if (targetExt != ""u8) {
+            var evalᴛ1 = tspath.CombinePaths(packageJsonDirectory, "package.json");
             return new DiagnosticDetails(
                 Message: diagnostics.To_convert_this_file_to_an_ECMAScript_module_change_its_file_extension_to_0_or_add_the_field_type_Colon_module_to_1,
-                Args: slice<any>([targetExt, tspath.CombinePaths(packageJsonDirectory, "package.json")])
+                Args: slice<any>([targetExt, evalᴛ1])
             );
         }
+        var evalᴛ2 = tspath.CombinePaths(packageJsonDirectory, "package.json");
         return new DiagnosticDetails(
             Message: diagnostics.To_convert_this_file_to_an_ECMAScript_module_add_the_field_type_Colon_module_to_0,
-            Args: slice<any>([tspath.CombinePaths(packageJsonDirectory, "package.json")])
+            Args: slice<any>([evalᴛ2])
         );
     }
     if (targetExt != ""u8) {

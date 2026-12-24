@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.go_json_experiment.json.@internal.jsonwire_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -42,6 +45,11 @@ using static go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/go-json-experiment/json")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -50,13 +58,16 @@ using static go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonwire/decode.go", "decode.cs", "ABk4goK2pIKUqoSCgpSqhIKClKqEgoKUqoKCgqaClAACGKSCgoKUgoKmAAIQgqq0lLSktKiEhoKUgqiCgqaqtoKCgpSogrS0goKUgpSCgoKYlraCloKC6pSCgoKClIKCgoKCgIKClOiC2IKUgoKUtoKkxq6ilpKUpLSohIaClIKCqIKCgoKUpqq2loKUpIK0grSCtIK0grSCtIKClJSCgpSWgoKCgoKUgoKCgIKUyLSktoKCmIKCgraCpMaCqoKCpKSkpKS2AAIQhIKUgq6kgoKCgoKCppSCpgAMLLKCqqSCgpaClIKUtJS0tLTKgoKClJSkgrSCgpS0qIKCgoKUpLSkgpSogoKCgoKUlKS0pIKUpqyigpSCgpS0tLSklK6igoKClJSkpA==", "139-141:1;274-276:1")]
-[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonwire/encode.go", "encode.cs", "ABEqAAocgoKCgoKUlIKClKYAAhyCkoKCgoKEgoKWgoKCqIKCgpaUgoKCtIKC2IKCgpSmgpS0tLS0tLS0poKCgpSUpoKCrISCgoKshIKsgpKCgoKCgpSUgoKCgpSmroKCAAIcgoKmgoKChKaChIKCgqasgoKClIKCqIKCgoK6lLSCgsqCgoLKgpS0tLQ=", "", "", "152=IsCanonical/1/1/1,Get/2/2/1")]
-[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonwire/wire.go", "wire.cs", "ABIqhIKClKqEgpSClIKUqISohIKUqIKCgpSsiJiCgqiCgpSCqIKUgoKYuLSCqoKCprqUooKmooKUAAoSgoKGlLS0tMqCgpSCloCCpICCuKKUoqiClLS0tIKUgpSmgg==", "77-79:1;149-151:1")]
+[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonwire/decode.go", "decode.cs", "ABY4goKWpIKUqoSCgpSqhIKClKqEgoKUqoKCgqaClAACGKSCgoKUgoKmAAIQgqq0lLSktKiEhoKUgqiCgqaqtoKCgpSogrS0goKUgpSCgoKYlraCloKC6pSCgoKClIKCgoKCgIKClOiC2IKUgoKUtoKkxq6iloKUpLSohIaClIKCqIKCgoKUpqq2loKUpIK0grSCtIK0grSCtIKClJSCgpSWgoKCgoKUgoKCgIKUyLSktoKCmIKCgraCpMaCqoKCpKSkpKS2AAIQhIKUgq6kgoKCgoKCppSCpgAMLLKCqqSCgpaClIKUtJS0tLTKgoKClJSkgrSCgpS0qIKCgoKUpLSkgpSogoKCgoKUlKS0pIKUpqyigpSCgpS0tLSklK6igoKClJSkpA==", "139-141:1;274-276:1")]
+[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonwire/encode.go", "encode.cs", "ABEqAAocgoKCgoKUlIKClKYAAhyCgoKCgoKEgoKWgoKCqIKCgpaUgoKCtIKC2IKCgpSmgpS0tLS0tLS0poKCgpSUpoKCrISCgoKshIKsgoKCgoKCgpSUgoKCgpSmroKCAAIcgoKmgoKChKaChIKCgqasgoKClIKCqIKCgoK6lLSCgsqCgoLKgpS0tLQ=", "", "", "151=IsCanonical/1/1/1,Get/2/2/1")]
+[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonwire/wire.go", "wire.cs", "ABEqhIKClKqEgpSClIKUqISohIKUqIKCgpSsiJiCgqiCgpSCqIKUgoKYuLSCqoKCprqUooKmooKUAAgSgoKGlLS0tKqCgpSCloCCpICCuIKUgqiClLS0tIKUgpSmgg==", "77-79:1;149-151:1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.go_json_experiment.json.@internal;
 
+using static go.github.com.go_json_experiment.json.@internal.jsonwire_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("jsonwire", ImportPath = "github.com/go-json-experiment/json/internal/jsonwire")]
 public static partial class jsonwire_package
 {
@@ -98,6 +109,21 @@ public static partial class jsonwire_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(jsonwire_package.InvalidTextError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonwireᴛInvalidTextError;
-[GoMethodHost(typeof(jsonwire_package.ValueFlags)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonwireᴛValueFlags;
+[GoMethodHost(typeof(jsonwire_package.InvalidTextError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonwireᴛInvalidTextError;
+[GoMethodHost(typeof(jsonwire_package.ValueFlags)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonwireᴛValueFlags;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class jsonwireᴛInvalidTextError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref InvalidTextError e) => jsonwire_package.Error⁔(ref e);
+}
+partial class jsonwireᴛValueFlags {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Join(this ref ValueFlags f, ValueFlags f2) => jsonwire_package.Join⁔(ref f, f2);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsVerbatim(this ValueFlags f) => jsonwire_package.IsVerbatim⁔(f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsCanonical(this ValueFlags f) => jsonwire_package.IsCanonical⁔(f);
+}
+// </MethodForwarders>

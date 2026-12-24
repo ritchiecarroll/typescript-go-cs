@@ -11,8 +11,7 @@ using strings = strings_package;
 using language = go.golang.org.x.text.@internal.language_package;
 using compact = go.golang.org.x.text.@internal.language.compact_package;
 using go.golang.org.x.text.@internal;
-using ꓸꓸꓸany = Span<any>;
-using static language_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class language_package {
 
@@ -26,75 +25,51 @@ public static (Tag t, error err) Parse(@string s) {
     return Default.Parse(s);
 }
 
-} partial class languageᴛCanonType {
+internal static (Tag t, error err) Parse⁔(/*this*/ CanonType c, @string s) { Tag t = default; heap<error>(out var Ꮡerr); GoFrame ᒐ = default; try {
+    ref var err = ref Ꮡerr.ValueSlot;
 
-public static (Tag t, error err) Parse(this CanonType c, @string s) {
-    Tag t = default;
-    heap<error>(out var Ꮡerr);
-    GoFrame ᒐ = default;
-    try {
-        ref var err = ref Ꮡerr.ValueSlot;
-
-        defer(() => {
-            if (recover() != nil) {
-                t = new Tag(new compact.Tag());
-                Ꮡerr.ValueSlot = language.ErrSyntax;
-            }
-        }, ref ᒐ);
-
-        ref var tt = ref heap<language.Tag>(out var Ꮡtt);
-        (tt, err) = language.Parse(s);
-        if (err != nil) {
-            (t, err) = (makeTag(tt), err); goto ᒐdone;
+    defer([GoFunc("CanonType.Parse.func1")] () => {
+        if (recover() != nil) {
+            t = new Tag(new compact.Tag());
+            Ꮡerr.ValueSlot = language.ErrSyntax;
         }
-        (tt, var changed) = canonicalize(c, tt);
-        if (changed) {
-            Ꮡtt.RemakeString();
-        }
-        (t, err) = (makeTag(tt), default);
+    }, ref ᒐ);
+
+    ref var tt = ref heap<language.Tag>(out var Ꮡtt);
+    (tt, err) = language.Parse(s);
+    if (err != nil) {
+        (t, err) = (makeTag(tt), err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (t, Ꮡerr.ValueSlot);
-}
-
-} partial class language_package {
+    (tt, var changed) = canonicalize(c, tt);
+    if (changed) {
+        Ꮡtt.RemakeString();
+    }
+    (t, err) = (makeTag(tt), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (t, Ꮡerr.ValueSlot); }
 
 public static (Tag t, error err) Compose(params ꓸꓸꓸany partʗp) {
-    var part = partʗp.sslice();
+    var part = partʗp;
 
     return Default.Compose(part.ꓸꓸꓸ);
 }
 
-} partial class languageᴛCanonType {
+internal static (Tag t, error err) Compose⁔(/*this*/ CanonType c, params ꓸꓸꓸany partʗp) { Tag t = default; error err = default; GoFrame ᒐ = default; try {
+    var part = partʗp;
 
-public static (Tag t, error err) Compose(this CanonType c, params ꓸꓸꓸany partʗp) {
-    Tag t = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        var part = partʗp.sslice();
-
-        defer(() => {
-            if (recover() != nil) {
-                t = new Tag(new compact.Tag());
-                err = language.ErrSyntax;
-            }
-        }, ref ᒐ);
-
-        ref var b = ref heap(new language.Builder(), out var Ꮡb);
-        err = update(Ꮡb, part.ꓸꓸꓸ); if (err != nil) {
-            (t, err) = (und, err); goto ᒐdone;
+    defer([GoFunc("CanonType.Compose.func1")] () => {
+        if (recover() != nil) {
+            t = new Tag(new compact.Tag());
+            err = language.ErrSyntax;
         }
-        (b.Tag, _) = canonicalize(c, b.Tag);
-        (t, err) = (makeTag(b.Make()), err);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (t, err);
-}
+    }, ref ᒐ);
 
-} partial class language_package {
+    ref var b = ref heap(new language.Builder(), out var Ꮡb);
+    err = update(Ꮡb, part.ꓸꓸꓸ); if (err != nil) {
+        (t, err) = (und, err); goto ᒐdone;
+    }
+    (b.Tag, _) = canonicalize(c, b.Tag);
+    (t, err) = (makeTag(b.Make()), err);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (t, err); }
 
 internal static error errInvalidArgument = errors.New("invalid Extension or Variant");
 
@@ -165,63 +140,54 @@ internal static error /*err*/ update(ж<language.Builder> Ꮡb, params ꓸꓸꓸ
 internal static error errInvalidWeight = errors.New("ParseAcceptLanguage: invalid weight");
 internal static error errTagListTooLarge = errors.New("tag list exceeds max length");
 
-public static (slice<Tag> tag, slice<float32> q, error err) ParseAcceptLanguage(@string s) {
-    slice<Tag> tag = default;
-    slice<float32> q = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            if (recover() != nil) {
-                tag = default;
-                q = default;
-                err = language.ErrSyntax;
-            }
-        }, ref ᒐ);
+public static (slice<Tag> tag, slice<float32> q, error err) ParseAcceptLanguage(@string s) { slice<Tag> tag = default; slice<float32> q = default; error err = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("ParseAcceptLanguage.func1")] () => {
+        if (recover() != nil) {
+            tag = default;
+            q = default;
+            err = language.ErrSyntax;
+        }
+    }, ref ᒐ);
 
-        if (strings.Count(s, "-") > 1000) {
-            (tag, q, err) = (default, default, errTagListTooLarge); goto ᒐdone;
+    if (strings.Count(s, "-") > 1000) {
+        (tag, q, err) = (default, default, errTagListTooLarge); goto ᒐdone;
+    }
+
+    @string entry = default;
+    while (s != ""u8) {
+        (entry, s) = split(s, (byte)','); if (entry == ""u8) {
+            continue;
         }
 
-        @string entry = default;
-        while (s != ""u8) {
-            (entry, s) = split(s, (byte)','); if (entry == ""u8) {
+        var (entryΔ1, weight) = split(entry, (byte)';');
+
+        var (t, errΔ1) = Parse(entryΔ1);
+        if (errΔ1 != nil) {
+            var (id, ok) = acceptFallback[entryΔ1, ꟷ];
+            if (!ok) {
+                (tag, q, err) = (default, default, errΔ1); goto ᒐdone;
+            }
+            t = makeTag(new language.Tag(LangID: id));
+        }
+
+        var w = 1.0D;
+        if (weight != ""u8) {
+            weight = consume(weight, (byte)'q');
+            weight = consume(weight, (byte)'=');
+            (w, errΔ1) = strconv.ParseFloat(weight, 32); if (errΔ1 != nil) {
+                (tag, q, err) = (default, default, errInvalidWeight); goto ᒐdone;
+            }
+            if (w <= 0D) {
                 continue;
             }
-
-            var (entryΔ1, weight) = split(entry, (byte)';');
-
-            var (t, errΔ1) = Parse(entryΔ1);
-            if (errΔ1 != nil) {
-                var (id, ok) = acceptFallback[entryΔ1, ꟷ];
-                if (!ok) {
-                    (tag, q, err) = (default, default, errΔ1); goto ᒐdone;
-                }
-                t = makeTag(new language.Tag(LangID: id));
-            }
-
-            var w = 1.0D;
-            if (weight != ""u8) {
-                weight = consume(weight, (byte)'q');
-                weight = consume(weight, (byte)'=');
-                (w, errΔ1) = strconv.ParseFloat(weight, 32); if (errΔ1 != nil) {
-                    (tag, q, err) = (default, default, errInvalidWeight); goto ᒐdone;
-                }
-                if (w <= 0D) {
-                    continue;
-                }
-            }
-
-            tag = append(tag, t);
-            q = append(q, (float32)w);
         }
-        sort.Stable(new tagSortжInterface(Ꮡ(new tagSort(tag, q))));
-        (tag, q, err) = (tag, q, default);
+
+        tag = append(tag, t);
+        q = append(q, (float32)w);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (tag, q, err);
-}
+    sort.Stable(new tagSortжInterface(Ꮡ(new tagSort(tag, q))));
+    (tag, q, err) = (tag, q, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (tag, q, err); }
 
 internal static @string consume(@string s, byte c) {
     if (s == ""u8 || s[0] != c) {
@@ -250,19 +216,17 @@ partial struct tagSort {
     internal slice<float32> q;
 }
 
-} partial class languageᴛtagSort {
-
-internal static nint Len(this ref tagSort s) {
+internal static nint Len⁔(/*this*/ ref tagSort s) {
     return len(s.q);
 }
 
-internal static bool Less(this ref tagSort s, nint i, nint j) {
+internal static bool Less⁔(/*this*/ ref tagSort s, nint i, nint j) {
     return s.q[i] > s.q[j];
 }
 
-internal static void Swap(this ref tagSort s, nint i, nint j) {
+internal static void Swap⁔(/*this*/ ref tagSort s, nint i, nint j) {
     (s.tag[i], s.tag[j]) = (s.tag[j], s.tag[i]);
     (s.q[i], s.q[j]) = (s.q[j], s.q[i]);
 }
 
-} // end languageᴛtagSort
+} // end language_package

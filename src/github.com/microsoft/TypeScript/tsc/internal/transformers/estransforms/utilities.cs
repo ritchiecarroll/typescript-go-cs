@@ -6,7 +6,6 @@ using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -14,9 +13,12 @@ internal static ж<astꓸExpression> convertClassDeclarationToClassExpression(ж
     ref var emitContext = ref ᏑemitContext.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
+    var evalᴛ1 = Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
+    var evalᴛ2 = transformers.ExtractModifiers(ᏑemitContext, evalᴛ1, ~((ast.ModifierFlags)ast.ModifierFlagsExportDefault));
+    var evalᴛ3 = node.Name();
     var updated = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewClassExpression(
-        transformers.ExtractModifiers(ᏑemitContext, Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers(), ~((ast.ModifierFlags)ast.ModifierFlagsExportDefault)),
-        node.Name(),
+        evalᴛ2,
+        evalᴛ3,
         node.TypeParameters,
         node.HeritageClauses,
         node.Members);
@@ -33,22 +35,29 @@ internal static ж<ast.Node> createNotNullCondition(ref printer.EmitContext emit
         op = ast.KindBarBarToken;
     }
 
+    var evalᴛ1 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(token);
+    var evalᴛ2 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindNullKeyword);
+    var evalᴛ3 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
+        nil,
+        left,
+        nil,
+        evalᴛ1,
+        evalᴛ2);
+    var evalᴛ4 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(op);
+    var evalᴛ5 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(token);
+    var evalᴛ6 = emitContext.Factory.NewVoidZeroExpression();
+    var evalᴛ7 = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
+        nil,
+        right,
+        nil,
+        evalᴛ5,
+        evalᴛ6);
     return emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
         nil,
-        emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
-            nil,
-            left,
-            nil,
-            emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(token),
-            emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindNullKeyword)),
+        evalᴛ3,
         nil,
-        emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(op),
-        emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
-            nil,
-            right,
-            nil,
-            emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(token),
-            emitContext.Factory.NewVoidZeroExpression()));
+        evalᴛ4,
+        evalᴛ7);
 }
 
 partial struct superAccessState {
@@ -61,9 +70,7 @@ partial struct superAccessState {
     internal ж<ast.NodeVisitor> superAccessVisitor;
 }
 
-} partial class estransformsᴛsuperAccessState {
-
-internal static void initSuperAccessVisitor(this ж<superAccessState> Ꮡs, ж<printer.EmitContext> emitContext, ж<printer.NodeFactory> Ꮡfactory) {
+internal static void initSuperAccessVisitor⁔(/*this*/ ж<superAccessState> Ꮡs, ж<printer.EmitContext> emitContext, ж<printer.NodeFactory> Ꮡfactory) {
     ref var s = ref Ꮡs.DerefOrNull();
     ref var factory = ref Ꮡfactory.DerefOrNull();
 
@@ -71,7 +78,7 @@ internal static void initSuperAccessVisitor(this ж<superAccessState> Ꮡs, ж<p
     s.superAccessVisitor = emitContext.NewNodeVisitor(Ꮡs.visitSuperAccessNode);
 }
 
-internal static ж<ast.Node> visitSuperAccessNode(this ref superAccessState s, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitSuperAccessNode⁔(/*this*/ ref superAccessState s, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -84,8 +91,9 @@ internal static ж<ast.Node> visitSuperAccessNode(this ref superAccessState s, �
     }
     case var ᴛ when ᴛ == ast.KindPropertyAccessExpression: {
         if (node.Expression().Kind == ast.KindSuperKeyword) {
+            var evalᴛ1 = node.Name();
             return s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-                s.superBinding, nil, node.Name(), ast.NodeFlagsNone);
+                s.superBinding, nil, evalᴛ1, ast.NodeFlagsNone);
         }
         return s.superAccessVisitor.VisitEachChild(Ꮡnode);
     }
@@ -105,11 +113,11 @@ internal static ж<ast.Node> visitSuperAccessNode(this ref superAccessState s, �
 
 }
 
-internal static ж<ast.Node> substituteSuperAccessesInBody(this ref superAccessState s, ж<ast.Node> body) {
+internal static partial ж<ast.Node> substituteSuperAccessesInBody⁔(/*this*/ ref superAccessState s, ж<ast.Node> body) {
     return s.superAccessVisitor.VisitNode(body);
 }
 
-internal static ж<ast.Node> substituteCallExpressionWithSuperAccess(this ref superAccessState s, ж<ast.CallExpression> Ꮡcall, ж<ast.NodeVisitor> Ꮡvisitor) {
+internal static ж<ast.Node> substituteCallExpressionWithSuperAccess⁔(/*this*/ ref superAccessState s, ж<ast.CallExpression> Ꮡcall, ж<ast.NodeVisitor> Ꮡvisitor) {
     ref var call = ref Ꮡcall.DerefOrNull();
     ref var visitor = ref Ꮡvisitor.DerefOrNull();
 
@@ -117,9 +125,11 @@ internal static ж<ast.Node> substituteCallExpressionWithSuperAccess(this ref su
     ж<ast.Node> target = default;
 
     if (ast.IsPropertyAccessExpression(expression)) {
+        var evalᴛ1 = expression.AsPropertyAccessExpression();
+        var evalᴛ2 = evalᴛ1.Name();
         target = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
             s.superBinding, nil,
-            expression.AsPropertyAccessExpression().Name(), ast.NodeFlagsNone);
+            evalᴛ2, ast.NodeFlagsNone);
     } else if (ast.IsElementAccessExpression(expression)) {
         target = s.createSuperElementAccessInAsyncMethod(
             expression.AsElementAccessExpression().ArgumentExpression);
@@ -127,9 +137,10 @@ internal static ж<ast.Node> substituteCallExpressionWithSuperAccess(this ref su
         return Ꮡvisitor.VisitEachChild(Ꮡcall.of(ast.CallExpression.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     }
 
+    var evalᴛ3 = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("call");
     var callTarget = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
         target, nil,
-        s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("call"), ast.NodeFlagsNone);
+        evalᴛ3, ast.NodeFlagsNone);
 
     slice<ж<ast.Node>> allArgs = default;
     allArgs = append(allArgs, s.factory.NewThisExpression());
@@ -140,65 +151,77 @@ internal static ж<ast.Node> substituteCallExpressionWithSuperAccess(this ref su
         }
     }
 
+    var evalᴛ4 = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(allArgs);
     var result = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
         callTarget, nil, nil,
-        s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(allArgs), ast.NodeFlagsNone);
+        evalᴛ4, ast.NodeFlagsNone);
     result.Loc = call.Loc;
     return result;
 }
 
-internal static ж<ast.Node> createSuperElementAccessInAsyncMethod(this ref superAccessState s, ж<ast.Node> argumentExpression) {
+internal static ж<ast.Node> createSuperElementAccessInAsyncMethod⁔(/*this*/ ref superAccessState s, ж<ast.Node> argumentExpression) {
+    var evalᴛ1 = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([argumentExpression]);
     var superIndexCall = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
         s.superIndexBinding, nil, nil,
-        s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([argumentExpression]),
+        evalᴛ1,
         ast.NodeFlagsNone);
     if (s.hasSuperPropertyAssignment) {
+        var evalᴛ2 = s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value");
         return s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
             superIndexCall, nil,
-            s.factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value"), ast.NodeFlagsNone);
+            evalᴛ2, ast.NodeFlagsNone);
     }
     return superIndexCall;
 }
 
-internal static ж<ast.Node> createSuperAccessVariableStatement(this ref superAccessState s) {
-    var f = s.factory;
-    slice<ж<ast.Node>> accessors = default;
+internal static ж<ast.Node> createSuperAccessVariableStatement⁔(/*this*/ ж<superAccessState> Ꮡs) {
+    ref var s = ref Ꮡs.DerefOrNull();
 
-    foreach (var name in range<@string>(s.capturedSuperProperties.Values().Invoke)) {
+    var f = s.factory;
+    ref var accessors = ref heap<slice<ж<ast.Node>>>(out var Ꮡaccessors);
+
+    // for name := range s.capturedSuperProperties.Values()
+    var seqᴛ1 = s.capturedSuperProperties.Values();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    var fʗ1 = f;
+    seqᴛ1([GoFunc("(*superAccessState).createSuperAccessVariableStatement-range1")] (@string name) => {
+        rangeᴛ1.Enter();
         slice<ж<ast.Node>> descriptorProperties = default;
 
-        var getterBody = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword), nil,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), ast.NodeFlagsNone);
-        var getterArrow = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
+        var getterBody = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword), nil,
+            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), ast.NodeFlagsNone);
+        var getterArrow = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
             nil, nil,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]),
+            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]),
             nil, nil,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
+            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
             getterBody);
-        var getter = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("get"), nil, nil, getterArrow);
+        var getter = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("get"), nil, nil, getterArrow);
         descriptorProperties = append(descriptorProperties, getter);
 
-        if (s.hasSuperPropertyAssignment) {
-            var vParam = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(nil, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("v"), nil, nil, nil);
-            var superProp = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-                f.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword), nil,
-                f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), ast.NodeFlagsNone);
-            var assignExpr = f.NewAssignmentExpression(superProp, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("v"));
-            var setterArrow = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
+        if (Ꮡs.Value.hasSuperPropertyAssignment) {
+            var vParam = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(nil, nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("v"), nil, nil, nil);
+            var superProp = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword), nil,
+                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), ast.NodeFlagsNone);
+            var assignExpr = fʗ1.NewAssignmentExpression(superProp, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("v"));
+            var setterArrow = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
                 nil, nil,
-                f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([vParam]),
+                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([vParam]),
                 nil, nil,
-                f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
+                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
                 assignExpr);
-            var setter = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("set"), nil, nil, setterArrow);
+            var setter = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("set"), nil, nil, setterArrow);
             descriptorProperties = append(descriptorProperties, setter);
         }
 
-        var descriptor = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(descriptorProperties), false);
-        var accessor = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), nil, nil, descriptor);
-        accessors = append(accessors, accessor);
-    }
+        var descriptor = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(descriptorProperties), false);
+        var accessor = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), nil, nil, descriptor);
+        Ꮡaccessors.ValueSlot = append(Ꮡaccessors.ValueSlot, accessor);
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
 
     var descriptorsObject = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(accessors), true);
 
@@ -217,7 +240,7 @@ internal static ж<ast.Node> createSuperAccessVariableStatement(this ref superAc
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, declList);
 }
 
-internal static void trackSuperAccess(this ref superAccessState s, ж<ast.Node> Ꮡnode) {
+internal static void trackSuperAccess⁔(/*this*/ ref superAccessState s, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (s.capturedSuperProperties == nil) {
@@ -226,7 +249,9 @@ internal static void trackSuperAccess(this ref superAccessState s, ж<ast.Node> 
     switch (node.Kind) {
     case var ᴛ when ᴛ == ast.KindPropertyAccessExpression: {
         if (node.Expression().Kind == ast.KindSuperKeyword) {
-            s.capturedSuperProperties.Add(node.Name().Text());
+            var evalᴛ1 = node.Name();
+            var evalᴛ2 = evalᴛ1.Text();
+            s.capturedSuperProperties.Add(evalᴛ2);
         }
         break;
     }
@@ -256,8 +281,6 @@ internal static void trackSuperAccess(this ref superAccessState s, ж<ast.Node> 
     }}
 
 }
-
-} partial class estransforms_package {
 
 internal static ж<ast.Node> createAccessorPropertyBackingField(ж<printer.NodeFactory> Ꮡf, ж<ast.PropertyDeclaration> Ꮡnode, ж<ast.ModifierList> modifiers, ж<astꓸExpression> initializer) {
     ref var f = ref Ꮡf.DerefOrNull();

@@ -10,10 +10,14 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using @internal = go.github.com.go_json_experiment.json.internal_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.go_json_experiment.json.@internal.jsonopts_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -53,6 +57,11 @@ using static go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/go-json-experiment/json")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(Struct))]
@@ -65,12 +74,17 @@ using static go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonopts/options.go", "options.cs", "ACpqAAcQAAkOuIC0hIKCgoKogqSCgoKUpIKCpIKUpIKUpIKUpIKUtIK8gNSigpS0tIKUxoK0grSCtIK0goKClIKUgpSClIKUgpSC6NyCgpSClIKC2oIADB6ysrI=", "", "", "224=Get/3/7/1,Get/4/7/1,Get/5/7/2,Get/6/7/2,Get/7/7/3")]
-[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonopts/options_format.go", "options_format.cs", "AA8sksqCAASyAYKClA==")]
+[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonopts/options.go", "options.cs", "AClqAAcQ/piAtISCgoKCqIKkgoKClKSCgqSClKSClKSClKSClLSCvIC0ooKUtLSClMaCtIK0grSCtIKCgpSClIKUgpSClIKUgujcgoKUgpSCgrqCAAoegoKC", "", "", "215=Get/3/7/1,Get/4/7/1,Get/5/7/2,Get/6/7/2,Get/7/7/3")]
+[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonopts/options_format.go", "options_format.cs", "AA0skqqCAAKyAYKClA==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.go_json_experiment.json.@internal;
 
+using static go.github.com.go_json_experiment.json.@internal.jsonopts_package;
+using @internal = go.github.com.go_json_experiment.json.internal_package;
+using ꓸꓸꓸOptions = variadic<jsonopts_package.Options>;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("jsonopts", ImportPath = "github.com/go-json-experiment/json/internal/jsonopts")]
 public static partial class jsonopts_package
 {
@@ -90,7 +104,7 @@ public static partial class jsonopts_package
     public partial struct DepthLimit {}
     public partial struct Indent {}
     public partial struct IndentPrefix {}
-    public partial struct Struct {}
+    [GoBoxViews] public partial struct Struct {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -112,10 +126,37 @@ public static partial class jsonopts_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(jsonopts_package.ByteLimit)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonoptsᴛByteLimit;
-[GoMethodHost(typeof(jsonopts_package.DepthLimit)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonoptsᴛDepthLimit;
-[GoMethodHost(typeof(jsonopts_package.Indent)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonoptsᴛIndent;
-[GoMethodHost(typeof(jsonopts_package.IndentPrefix)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonoptsᴛIndentPrefix;
-[GoMethodHost(typeof(jsonopts_package.Struct)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonoptsᴛStruct;
-[GoMethodHost(typeof(jsonopts_package.supportFormatTag)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonoptsᴛsupportFormatTag;
+[GoMethodHost(typeof(jsonopts_package.ByteLimit)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonoptsᴛByteLimit;
+[GoMethodHost(typeof(jsonopts_package.DepthLimit)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonoptsᴛDepthLimit;
+[GoMethodHost(typeof(jsonopts_package.Indent)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonoptsᴛIndent;
+[GoMethodHost(typeof(jsonopts_package.IndentPrefix)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonoptsᴛIndentPrefix;
+[GoMethodHost(typeof(jsonopts_package.Struct)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonoptsᴛStruct;
+[GoMethodHost(typeof(jsonopts_package.supportFormatTag)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonoptsᴛsupportFormatTag;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class jsonoptsᴛByteLimit {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void JSONOptions(this ByteLimit _Δp0, @internal.NotForPublicUse _Δp1) => jsonopts_package.JSONOptions⁔(_Δp0, _Δp1);
+}
+partial class jsonoptsᴛDepthLimit {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void JSONOptions(this DepthLimit _Δp0, @internal.NotForPublicUse _Δp1) => jsonopts_package.JSONOptions⁔(_Δp0, _Δp1);
+}
+partial class jsonoptsᴛIndent {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void JSONOptions(this Indent _Δp0, @internal.NotForPublicUse _Δp1) => jsonopts_package.JSONOptions⁔(_Δp0, _Δp1);
+}
+partial class jsonoptsᴛIndentPrefix {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void JSONOptions(this IndentPrefix _Δp0, @internal.NotForPublicUse _Δp1) => jsonopts_package.JSONOptions⁔(_Δp0, _Δp1);
+}
+partial class jsonoptsᴛStruct {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void JSONOptions(this ref Struct _Δp0, @internal.NotForPublicUse _Δp1) => jsonopts_package.JSONOptions⁔(ref _Δp0, _Δp1);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Join(this ref Struct dst, params ꓸꓸꓸOptions srcsʗp) => jsonopts_package.Join⁔(ref dst, srcsʗp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void InitializeMultiline(this ref Struct s) => jsonopts_package.InitializeMultiline⁔(ref s);
+}
+partial class jsonoptsᴛsupportFormatTag {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool ExperimentalSupportFormatTag(this ref supportFormatTag o) => jsonopts_package.ExperimentalSupportFormatTag⁔(ref o);
+}
+// </MethodForwarders>

@@ -7,13 +7,10 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static parser_package;
 
 partial class parser_package {
 
-} partial class parserᴛParser {
-
-internal static void finishReparsedNode(this ref Parser p, ж<ast.Node> Ꮡnode, ж<ast.Node> ᏑlocationNode) {
+internal static void finishReparsedNode⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡnode, ж<ast.Node> ᏑlocationNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var locationNode = ref ᏑlocationNode.DerefOrNull();
 
@@ -22,11 +19,11 @@ internal static void finishReparsedNode(this ref Parser p, ж<ast.Node> Ꮡnode,
     p.overrideParentInImmediateChildren(Ꮡnode);
 }
 
-internal static void finishMutatedNode(this ref Parser p, ж<ast.Node> node) {
+internal static void finishMutatedNode⁔(/*this*/ ref Parser p, ж<ast.Node> node) {
     p.overrideParentInImmediateChildren(node);
 }
 
-internal static ж<ast.Node> addDeepCloneReparse(this ж<Parser> Ꮡp, ж<ast.Node> node) {
+internal static ж<ast.Node> addDeepCloneReparse⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> node) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var clone = Ꮡp.Ꮡfactory.DeepCloneReparse(node);
@@ -36,7 +33,7 @@ internal static ж<ast.Node> addDeepCloneReparse(this ж<Parser> Ꮡp, ж<ast.No
     return clone;
 }
 
-internal static ж<ast.Node> addTransformedReparse(this ref Parser p, ж<ast.Node> ᏑnewNode, ж<ast.Node> old) {
+internal static ж<ast.Node> addTransformedReparse⁔(/*this*/ ref Parser p, ж<ast.Node> ᏑnewNode, ж<ast.Node> old) {
     ref var newNode = ref ᏑnewNode.DerefOrNull();
 
     p.finishReparsedNode(ᏑnewNode, old);
@@ -45,7 +42,7 @@ internal static ж<ast.Node> addTransformedReparse(this ref Parser p, ж<ast.Nod
     return ᏑnewNode;
 }
 
-internal static ж<ast.Node> checkNonIdentifierName(this ref Parser p, ж<ast.Node> Ꮡname) {
+internal static ж<ast.Node> checkNonIdentifierName⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     if (Ꮡname == nil) {
@@ -61,7 +58,7 @@ internal static ж<ast.Node> checkNonIdentifierName(this ref Parser p, ж<ast.No
     return Ꮡname;
 }
 
-internal static void reparseTags(this ж<Parser> Ꮡp, ж<ast.Node> parent, slice<ж<ast.Node>> jsDoc) {
+internal static void reparseTags⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> parent, slice<ж<ast.Node>> jsDoc) {
     foreach (var (_, j) in range(jsDoc)) {
         var isLast = j == jsDoc[len(jsDoc) - 1];
         var tags = j.AsJSDoc().Tags;
@@ -77,7 +74,7 @@ internal static void reparseTags(this ж<Parser> Ꮡp, ж<ast.Node> parent, slic
     }
 }
 
-internal static void reparseUnhosted(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж<ast.Node> Ꮡparent, ж<ast.Node> jsDoc) {
+internal static void reparseUnhosted⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж<ast.Node> Ꮡparent, ж<ast.Node> jsDoc) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var tag = ref Ꮡtag.DerefOrNull();
     ref var parent = ref Ꮡparent.DerefOrNull();
@@ -158,14 +155,17 @@ internal static void reparseUnhosted(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, 
     }
     case var ᴛ when ᴛ == ast.KindJSDocOverloadTag: {
         if ((ast.IsFunctionDeclaration(Ꮡparent) || ast.IsMethodDeclaration(Ꮡparent) || ast.IsConstructorDeclaration(Ꮡparent)) && (ParsingContexts)(p.parsingContexts & ((ParsingContexts)(nint)(1 << (int)(PCObjectLiteralMembers)))) == 0) {
-            p.reparseList = append(p.reparseList, Ꮡp.reparseJSDocSignature((~tag.AsJSDocOverloadTag()).TypeExpression, Ꮡparent, jsDoc, Ꮡtag, parent.Modifiers()));
+            var evalᴛ1 = tag.AsJSDocOverloadTag();
+            var evalᴛ2 = parent.Modifiers();
+            var evalᴛ3 = Ꮡp.reparseJSDocSignature((~evalᴛ1).TypeExpression, Ꮡparent, jsDoc, Ꮡtag, evalᴛ2);
+            p.reparseList = append(p.reparseList, evalᴛ3);
         }
         break;
     }}
 
 }
 
-internal static ж<ast.Node> reparseJSDocSignature(this ж<Parser> Ꮡp, ж<ast.Node> ᏑjsSignature, ж<ast.Node> Ꮡfun, ж<ast.Node> jsDoc, ж<ast.Node> Ꮡtag, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> reparseJSDocSignature⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> ᏑjsSignature, ж<ast.Node> Ꮡfun, ж<ast.Node> jsDoc, ж<ast.Node> Ꮡtag, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var jsSignature = ref ᏑjsSignature.DerefOrNull();
     ref var fun = ref Ꮡfun.DerefOrNull();
@@ -274,7 +274,7 @@ internal static ж<ast.Node> reparseJSDocSignature(this ж<Parser> Ꮡp, ж<ast.
     return signature;
 }
 
-internal static ж<ast.Node> reparseJSDocTypeLiteral(this ж<Parser> Ꮡp, ж<astꓸTypeNode> Ꮡt) {
+internal static ж<ast.Node> reparseJSDocTypeLiteral⁔(/*this*/ ж<Parser> Ꮡp, ж<astꓸTypeNode> Ꮡt) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -318,7 +318,7 @@ internal static ж<ast.Node> reparseJSDocTypeLiteral(this ж<Parser> Ꮡp, ж<as
     return Ꮡp.addDeepCloneReparse(Ꮡt);
 }
 
-internal static void reparseJSDocComment(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡnode, ж<ast.Node> Ꮡtag) {
+internal static void reparseJSDocComment⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡnode, ж<ast.Node> Ꮡtag) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var tag = ref Ꮡtag.DerefOrNull();
@@ -336,7 +336,7 @@ internal static void reparseJSDocComment(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡn
     }
 }
 
-internal static ж<ast.NodeList> gatherTypeParameters(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡj, bool typedefOrCallback) {
+internal static ж<ast.NodeList> gatherTypeParameters⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡj, bool typedefOrCallback) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var j = ref Ꮡj.DerefOrNull();
 
@@ -385,7 +385,7 @@ internal static ж<ast.NodeList> gatherTypeParameters(this ж<Parser> Ꮡp, ж<a
     }
 }
 
-internal static void reparseHosted(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж<ast.Node> Ꮡparent, ж<ast.Node> jsDoc) {
+internal static void reparseHosted⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж<ast.Node> Ꮡparent, ж<ast.Node> jsDoc) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var tag = ref Ꮡtag.DerefOrNull();
     ref var parent = ref Ꮡparent.DerefOrNull();
@@ -446,7 +446,7 @@ internal static void reparseHosted(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж
 
         {
             var fun = getFunctionLikeHost(Ꮡparent); if (fun != nil) {
-                var noTypedParams = core.Every(fun.Parameters(), (ж<ast.Node> param) => param.Type() == nil);
+                var noTypedParams = core.Every(fun.Parameters(), [GoFunc("(*Parser).reparseHosted.func1")] (ж<ast.Node> param) => param.Type() == nil);
                 if (fun.TypeParameterList() == nil && fun.Type() == nil && noTypedParams && tag.TypeExpression() != nil) {
                     fun.FunctionLikeData().FullSignature = Ꮡp.addDeepCloneReparse(tag.TypeExpression().Type());
                     p.finishMutatedNode(fun);
@@ -664,20 +664,26 @@ internal static void reparseHosted(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж
 
                 if (@class.HeritageClauses != nil) {
                     {
-                        var implementsClause = core.Find(@class.HeritageClauses.Nodes, (ж<ast.Node> node) => node.AsHeritageClause().Token == ast.KindImplementsKeyword); if (implementsClause != nil) {
-                            implementsClause.AsHeritageClause().Types.Nodes = append(implementsClause.AsHeritageClause().Types.Nodes, Ꮡp.addDeepCloneReparse((~implementsTag).ClassName));
+                        var implementsClause = core.Find(@class.HeritageClauses.Nodes, [GoFunc("(*Parser).reparseHosted.func2")] (ж<ast.Node> node) => node.AsHeritageClause().Token == ast.KindImplementsKeyword); if (implementsClause != nil) {
+                            var evalᴛ1 = implementsClause.AsHeritageClause();
+                            var evalᴛ2 = implementsClause.AsHeritageClause();
+                            var evalᴛ3 = Ꮡp.addDeepCloneReparse((~implementsTag).ClassName);
+                            evalᴛ1.Types.Nodes = append(evalᴛ2.Types.Nodes, evalᴛ3);
                             p.finishMutatedNode(implementsClause);
                             return;
                         }
                     }
                 }
-                var typesList = p.newNodeList((~implementsTag).ClassName.Loc, p.nodeSliceArena.NewSlice1(Ꮡp.addDeepCloneReparse((~implementsTag).ClassName)));
+                var evalᴛ4 = Ꮡp.addDeepCloneReparse((~implementsTag).ClassName);
+                var evalᴛ5 = p.nodeSliceArena.NewSlice1(evalᴛ4);
+                var typesList = p.newNodeList((~implementsTag).ClassName.Loc, evalᴛ5);
 
                 var heritageClause = p.factory.NewHeritageClause(ast.KindImplementsKeyword, typesList);
                 p.finishReparsedNode(heritageClause, (~implementsTag).ClassName);
 
                 if (@class.HeritageClauses == nil) {
-                    var heritageClauses = p.newNodeList((~implementsTag).ClassName.Loc, p.nodeSliceArena.NewSlice1(heritageClause));
+                    var evalᴛ6 = p.nodeSliceArena.NewSlice1(heritageClause);
+                    var heritageClauses = p.newNodeList((~implementsTag).ClassName.Loc, evalᴛ6);
                     @class.HeritageClauses = heritageClauses;
                 } else {
                     @class.HeritageClauses.Nodes = append(@class.HeritageClauses.Nodes, heritageClause);
@@ -691,7 +697,7 @@ internal static void reparseHosted(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж
         {
             var @class = getClassLikeData(Ꮡparent); if (@class != nil && @class.HeritageClauses != nil) {
                 {
-                    var extendsClause = core.Find(@class.HeritageClauses.Nodes, (ж<ast.Node> node) => node.AsHeritageClause().Token == ast.KindExtendsKeyword); if (extendsClause != nil && len(extendsClause.AsHeritageClause().Types.Nodes) == 1) {
+                    var extendsClause = core.Find(@class.HeritageClauses.Nodes, [GoFunc("(*Parser).reparseHosted.func3")] (ж<ast.Node> node) => node.AsHeritageClause().Token == ast.KindExtendsKeyword); if (extendsClause != nil && len(extendsClause.AsHeritageClause().Types.Nodes) == 1) {
                         var target = extendsClause.AsHeritageClause().Types.Nodes[0].AsExpressionWithTypeArguments();
                         var source = tag.ClassName().AsExpressionWithTypeArguments();
                         if (ast.HasSamePropertyAccessName((~target).Expression, (~source).Expression)) {
@@ -713,7 +719,7 @@ internal static void reparseHosted(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡtag, ж
 
 }
 
-internal static ж<ast.Node> makeQuestionIfOptional(this ref Parser p, ж<ast.JSDocParameterOrPropertyTag> Ꮡparameter) {
+internal static ж<ast.Node> makeQuestionIfOptional⁔(/*this*/ ref Parser p, ж<ast.JSDocParameterOrPropertyTag> Ꮡparameter) {
     ref var parameter = ref Ꮡparameter.DerefOrNull();
 
     ж<ast.Node> questionToken = default;
@@ -724,8 +730,6 @@ internal static ж<ast.Node> makeQuestionIfOptional(this ref Parser p, ж<ast.JS
     }
     return questionToken;
 }
-
-} partial class parser_package {
 
 internal static (ж<ast.ParameterDeclaration>, bool) findMatchingParameter(ж<ast.Node> Ꮡfun, ж<ast.JSDocParameterOrPropertyTag> ᏑparameterTag, ж<ast.Node> ᏑjsDoc) {
     ref var fun = ref Ꮡfun.DerefOrNull();
@@ -795,9 +799,7 @@ internal static ж<ast.Node> getFunctionLikeHost(ж<ast.Node> Ꮡhost) {
     return default;
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.Node> makeNewCast(this ref Parser p, ж<astꓸTypeNode> t, ж<ast.Node> Ꮡe, bool isAssertion) {
+internal static ж<ast.Node> makeNewCast⁔(/*this*/ ref Parser p, ж<astꓸTypeNode> t, ж<ast.Node> Ꮡe, bool isAssertion) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     ж<ast.Node> assert = default;
@@ -809,8 +811,6 @@ internal static ж<ast.Node> makeNewCast(this ref Parser p, ж<astꓸTypeNode> t
     p.finishNodeWithEnd(assert, e.Pos(), e.End());
     return assert;
 }
-
-} partial class parser_package {
 
 internal static ж<ast.ClassLikeBase> getClassLikeData(ж<ast.Node> Ꮡparent) {
     ref var parent = ref Ꮡparent.DerefOrNull();
@@ -829,9 +829,7 @@ internal static ж<ast.ClassLikeBase> getClassLikeData(ж<ast.Node> Ꮡparent) {
     return @class;
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.ModifierList> createExportModifier(this ref Parser p, ж<ast.Node> ᏑlocationNode) {
+internal static ж<ast.ModifierList> createExportModifier⁔(/*this*/ ref Parser p, ж<ast.Node> ᏑlocationNode) {
     ref var locationNode = ref ᏑlocationNode.DerefOrNull();
 
     var exportModifier = p.factory.NewModifier(ast.KindExportKeyword);
@@ -841,7 +839,7 @@ internal static ж<ast.ModifierList> createExportModifier(this ref Parser p, ж<
     return p.newModifierList(locationNode.Loc, nodes);
 }
 
-internal static ж<ast.Node> getInnermostNameOfJSDocNamespace(this ref Parser p, ж<ast.Node> ᏑfullName) {
+internal static ж<ast.Node> getInnermostNameOfJSDocNamespace⁔(/*this*/ ref Parser p, ж<ast.Node> ᏑfullName) {
     ref var fullName = ref ᏑfullName.DerefOrNull();
 
     if (ᏑfullName == nil) {
@@ -857,7 +855,7 @@ internal static ж<ast.Node> getInnermostNameOfJSDocNamespace(this ref Parser p,
     return ᏑfullName;
 }
 
-internal static ж<ast.Node> wrapInJSDocNamespace(this ж<Parser> Ꮡp, ж<ast.Node> ᏑfullName, ж<ast.Node> statement, bool nested) {
+internal static ж<ast.Node> wrapInJSDocNamespace⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> ᏑfullName, ж<ast.Node> statement, bool nested) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var fullName = ref ᏑfullName.DerefOrNull();
 
@@ -865,7 +863,8 @@ internal static ж<ast.Node> wrapInJSDocNamespace(this ж<Parser> Ꮡp, ж<ast.N
         return statement;
     }
     var wrapped = Ꮡp.wrapInJSDocNamespace(fullName.Body(), statement, true);
-    var block = p.factory.NewModuleBlock(p.newNodeList(fullName.Loc, p.nodeSliceArena.NewSlice1(wrapped)));
+    var evalᴛ1 = p.nodeSliceArena.NewSlice1(wrapped);
+    var block = p.factory.NewModuleBlock(p.newNodeList(fullName.Loc, evalᴛ1));
     p.finishReparsedNode(block, ᏑfullName);
     ж<ast.ModifierList> modifiers = default;
     if (nested) {
@@ -877,4 +876,4 @@ internal static ж<ast.Node> wrapInJSDocNamespace(this ж<Parser> Ꮡp, ж<ast.N
     return result;
 }
 
-} // end parserᴛParser
+} // end parser_package

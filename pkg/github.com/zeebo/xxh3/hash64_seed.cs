@@ -111,10 +111,10 @@ internal static u64 /*acc*/ hashAnySeed(str s, uint64 seed) {
             initSecret(secret, seed);
         }
 
-        var accs = new u64[]{
+        var accs = array<u64>([
             prime32_3, prime64_1, prime64_2, prime64_3,
             prime64_4, prime32_2, prime64_5, prime32_1
-        }.array();
+        ]);
 
         if (hasAVX512 && l >= avx512Switch) {
             accumAVX512(ref accs, p, secret, (u64)l);
@@ -128,10 +128,18 @@ internal static u64 /*acc*/ hashAnySeed(str s, uint64 seed) {
             accumScalarSeed(ref accs, p, secret, (u64)l);
         }
 
-        acc += mulFold64((u64)(accs[0] ^ readU64(secret, 11)), (u64)(accs[1] ^ readU64(secret, 19)));
-        acc += mulFold64((u64)(accs[2] ^ readU64(secret, 27)), (u64)(accs[3] ^ readU64(secret, 35)));
-        acc += mulFold64((u64)(accs[4] ^ readU64(secret, 43)), (u64)(accs[5] ^ readU64(secret, 51)));
-        acc += mulFold64((u64)(accs[6] ^ readU64(secret, 59)), (u64)(accs[7] ^ readU64(secret, 67)));
+        var evalᴛ1 = readU64(secret, 11);
+        var evalᴛ2 = readU64(secret, 19);
+        acc += mulFold64((u64)(accs[0] ^ evalᴛ1), (u64)(accs[1] ^ evalᴛ2));
+        var evalᴛ3 = readU64(secret, 27);
+        var evalᴛ4 = readU64(secret, 35);
+        acc += mulFold64((u64)(accs[2] ^ evalᴛ3), (u64)(accs[3] ^ evalᴛ4));
+        var evalᴛ5 = readU64(secret, 43);
+        var evalᴛ6 = readU64(secret, 51);
+        acc += mulFold64((u64)(accs[4] ^ evalᴛ5), (u64)(accs[5] ^ evalᴛ6));
+        var evalᴛ7 = readU64(secret, 59);
+        var evalᴛ8 = readU64(secret, 67);
+        acc += mulFold64((u64)(accs[6] ^ evalᴛ7), (u64)(accs[7] ^ evalᴛ8));
 
         return xxh3Avalanche(acc);
     }}

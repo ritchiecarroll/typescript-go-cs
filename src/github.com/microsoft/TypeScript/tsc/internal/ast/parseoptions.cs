@@ -84,7 +84,7 @@ internal static ж<Node> getExternalModuleIndicator(ж<SourceFile> Ꮡfile, Exte
     }
 
     if (opts.Force) {
-        return Ꮡfile.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+        return Ꮡfile.of(SourceFile.ᏑNodeDefault).AsNode();
     }
 
     return default;
@@ -108,8 +108,8 @@ internal static bool isAnExternalModuleIndicatorNode(ж<Node> Ꮡnode) {
 }
 
 internal static ж<Node> getImportMetaIfNecessary(ж<SourceFile> sourceFile) {
-    if ((NodeFlags)(sourceFile.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode().Flags & NodeFlagsPossiblyContainsImportMeta) != 0) {
-        return findChildNode(sourceFile.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), IsImportMeta);
+    if ((NodeFlags)(sourceFile.of(SourceFile.ᏑNodeDefault).AsNode().Flags & NodeFlagsPossiblyContainsImportMeta) != 0) {
+        return findChildNode(sourceFile.of(SourceFile.ᏑNodeDefault).AsNode(), IsImportMeta);
     }
     return default;
 }
@@ -117,26 +117,26 @@ internal static ж<Node> getImportMetaIfNecessary(ж<SourceFile> sourceFile) {
 internal static ж<Node> findChildNode(ж<Node> root, Func<ж<Node>, bool> check) {
     ref var result = ref heap<ж<Node>>(out var Ꮡresult);
     ref var visit = ref heap<Func<ж<Node>, bool>>(out var Ꮡvisit);
-    visit = (ж<Node> node) => {
+    visit = [GoFunc("findChildNode.func1")] (ж<Node> node) => {
         if (check(node)) {
             Ꮡresult.ValueSlot = node;
             return true;
         }
-        return node.ForEachChild(Ꮡvisit.ValueSlot);
+        return node.ForEachChild((Ꮡvisit.ValueSlot is {} fnᴛ1 ? new Visitor(fnᴛ1) : null));
     };
     visit(root);
     return result;
 }
 
 internal static ж<Node> isFileModuleFromUsingJSXTag(ж<SourceFile> @file) {
-    return walkTreeForJSXTags(@file.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode());
+    return walkTreeForJSXTags(@file.of(SourceFile.ᏑNodeDefault).AsNode());
 }
 
 internal static ж<Node> walkTreeForJSXTags(ж<Node> node) {
     ref var found = ref heap<ж<Node>>(out var Ꮡfound);
 
     ref var visitor = ref heap<Func<ж<Node>, bool>>(out var Ꮡvisitor);
-    visitor = (ж<Node> nodeΔ1) => {
+    visitor = [GoFunc("walkTreeForJSXTags.func1")] (ж<Node> nodeΔ1) => {
         if (Ꮡfound.ValueSlot != nil) {
             return true;
         }
@@ -147,7 +147,7 @@ internal static ж<Node> walkTreeForJSXTags(ж<Node> node) {
             Ꮡfound.ValueSlot = nodeΔ1;
             return true;
         }
-        return nodeΔ1.ForEachChild(Ꮡvisitor.ValueSlot);
+        return nodeΔ1.ForEachChild((Ꮡvisitor.ValueSlot is {} fnᴛ1 ? new Visitor(fnᴛ1) : null));
     };
     visitor(node);
 

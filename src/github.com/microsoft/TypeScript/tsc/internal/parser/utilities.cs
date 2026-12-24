@@ -31,22 +31,40 @@ public static slice<ast.CommentRange> GetJSDocCommentRanges(ж<ast.NodeFactory> 
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == ast.KindParameter || ᴛ == ast.KindTypeParameter || ᴛ == ast.KindFunctionExpression || ᴛ == ast.KindArrowFunction || ᴛ == ast.KindParenthesizedExpression || ᴛ == ast.KindVariableDeclaration || ᴛ == ast.KindExportSpecifier: {
-        foreach (var commentRange in range<ast.CommentRange>(scanner.GetTrailingCommentRanges(f, text, node.Pos()).Invoke)) {
+        // for commentRange := range scanner.GetTrailingCommentRanges(f, text, node.Pos())
+        var seqᴛ1 = scanner.GetTrailingCommentRanges(f, text, node.Pos());
+        var rangeᴛ1 = new golib.RangeFuncState();
+        seqᴛ1([GoFunc("GetJSDocCommentRanges-range1")] (ast.CommentRange commentRange) => {
+            rangeᴛ1.Enter();
             commentRanges = append(commentRanges, commentRange);
-        }
-        foreach (var commentRange in range<ast.CommentRange>(scanner.GetLeadingCommentRanges(f, text, node.Pos()).Invoke)) {
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
+        // for commentRange := range scanner.GetLeadingCommentRanges(f, text, node.Pos())
+        var seqᴛ2 = scanner.GetLeadingCommentRanges(f, text, node.Pos());
+        var rangeᴛ2 = new golib.RangeFuncState();
+        seqᴛ2([GoFunc("GetJSDocCommentRanges-range2")] (ast.CommentRange commentRange) => {
+            rangeᴛ2.Enter();
             commentRanges = append(commentRanges, commentRange);
-        }
+            return rangeᴛ2.Continue();
+        });
+        rangeᴛ2.Exit();
         break;
     }
     default: {
-        foreach (var commentRange in range<ast.CommentRange>(scanner.GetLeadingCommentRanges(f, text, node.Pos()).Invoke)) {
+        // for commentRange := range scanner.GetLeadingCommentRanges(f, text, node.Pos())
+        var seqᴛ3 = scanner.GetLeadingCommentRanges(f, text, node.Pos());
+        var rangeᴛ3 = new golib.RangeFuncState();
+        seqᴛ3([GoFunc("GetJSDocCommentRanges-range3")] (ast.CommentRange commentRange) => {
+            rangeᴛ3.Enter();
             commentRanges = append(commentRanges, commentRange);
-        }
+            return rangeᴛ3.Continue();
+        });
+        rangeᴛ3.Exit();
         break;
     }}
 
-    return slices.DeleteFunc(commentRanges, (ast.CommentRange comment) => {
+    return slices.DeleteFunc(commentRanges, [GoFunc("GetJSDocCommentRanges.func1")] (ast.CommentRange comment) => {
         nint commentStart = comment.TextRange.Pos();
         nint commentLen = comment.TextRange.End() - commentStart;
         return comment.TextRange.End() > Ꮡnode.Value.End() || commentLen < 4 || text[commentStart + 1] != '*' || text[commentStart + 2] != '*' || text[commentStart + 3] == '/';

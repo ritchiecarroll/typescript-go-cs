@@ -10,7 +10,6 @@ using @internal = go.github.com.microsoft.TypeScript.tsc.@internal.vfs.internal_
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 using io;
-using static iovfs_package;
 
 partial class iovfs_package {
 
@@ -41,7 +40,7 @@ public static FsWithSys From(fs.FS fsys, bool useCaseSensitiveFileNames) {
     {
         var (fsysΔ1, ok) = fsys._<RealpathFS>(ᐧ); if (ok) {
             var fsysʗ1 = fsysΔ1;
-            realpath = (@string, error) (@string path) => {
+            realpath = [GoFunc("From.func1")] (@string, error) (@string path) => {
                 var (rest, hadSlash) = strings.CutPrefix(path, "/");
                 var (rp, err) = fsysʗ1.Realpath(rest);
                 if (err != nil) {
@@ -53,7 +52,7 @@ public static FsWithSys From(fs.FS fsys, bool useCaseSensitiveFileNames) {
                 return (rp, default);
             };
         } else {
-            realpath = (@string, error) (@string path) => (path, default);
+            realpath = [GoFunc("From.func2")] (@string, error) (@string path) => (path, default);
         }
     }
 
@@ -65,44 +64,44 @@ public static FsWithSys From(fs.FS fsys, bool useCaseSensitiveFileNames) {
     {
         var (fsysΔ2, ok) = fsys._<WritableFS>(ᐧ); if (ok) {
             var fsysʗ2 = fsysΔ2;
-            writeFile = (@string path, @string content) => {
+            writeFile = [GoFunc("From.func3")] (@string path, @string content) => {
                 var (rest, _) = strings.CutPrefix(path, "/");
                 return fsysʗ2.WriteFile(rest, content, 438);
             };
             var fsysʗ3 = fsysΔ2;
-            appendFile = (@string path, @string content) => {
+            appendFile = [GoFunc("From.func4")] (@string path, @string content) => {
                 var (rest, _) = strings.CutPrefix(path, "/");
                 return fsysʗ3.AppendFile(rest, content, 438);
             };
             var fsysʗ4 = fsysΔ2;
-            mkdirAll = (@string path) => {
+            mkdirAll = [GoFunc("From.func5")] (@string path) => {
                 var (rest, _) = strings.CutPrefix(path, "/");
                 return fsysʗ4.MkdirAll(rest, 511);
             };
             var fsysʗ5 = fsysΔ2;
-            remove = (@string path) => {
+            remove = [GoFunc("From.func6")] (@string path) => {
                 var (rest, _) = strings.CutPrefix(path, "/");
                 return fsysʗ5.Remove(rest);
             };
             var fsysʗ6 = fsysΔ2;
-            chtimes = (@string path, time.Time aTime, time.Time mTime) => {
+            chtimes = [GoFunc("From.func7")] (@string path, time.Time aTime, time.Time mTime) => {
                 var (rest, _) = strings.CutPrefix(path, "/");
                 return fsysʗ6.Chtimes(rest, aTime, mTime);
             };
         } else {
-            writeFile = error (@string _Δp0, @string _Δp1) => {
+            writeFile = [GoFunc("From.func8")] error (@string _Δp0, @string _Δp1) => {
                 throw panic("writeFile not supported");
             };
-            appendFile = error (@string _Δp0, @string _Δp1) => {
+            appendFile = [GoFunc("From.func9")] error (@string _Δp0, @string _Δp1) => {
                 throw panic("appendFile not supported");
             };
-            mkdirAll = error (@string _Δp0) => {
+            mkdirAll = [GoFunc("From.func10")] error (@string _Δp0) => {
                 throw panic("mkdirAll not supported");
             };
-            remove = error (@string _Δp0) => {
+            remove = [GoFunc("From.func11")] error (@string _Δp0) => {
                 throw panic("remove not supported");
             };
-            chtimes = error (@string _Δp0, time.Time _Δp1, time.Time _Δp2) => {
+            chtimes = [GoFunc("From.func12")] error (@string _Δp0, time.Time _Δp1, time.Time _Δp2) => {
                 throw panic("chtimes not supported");
             };
         }
@@ -110,7 +109,7 @@ public static FsWithSys From(fs.FS fsys, bool useCaseSensitiveFileNames) {
 
     return new ioFSжFsWithSys(Ꮡ(new ioFS(
         common: new @internal.Common(
-            RootFor: fs.FS (@string root) => {
+            RootFor: [GoFunc("From.func13")] fs.FS (@string root) => {
                 if (root == "/"u8) {
                     return fsys;
                 }
@@ -151,44 +150,42 @@ partial struct ioFS {
 
 internal static FsWithSys _ᴛ1ʗ = new ioFSжFsWithSys(((ж<ioFS>)nil));
 
-} partial class iovfsᴛioFS {
-
-internal static bool UseCaseSensitiveFileNames(this ref ioFS vfs) {
+internal static bool UseCaseSensitiveFileNames⁔(/*this*/ ref ioFS vfs) {
     return vfs.useCaseSensitiveFileNames;
 }
 
-internal static bool DirectoryExists(this ref ioFS vfs, @string path) {
+internal static partial bool DirectoryExists⁔(/*this*/ ref ioFS vfs, @string path) {
     return vfs.common.DirectoryExists(path);
 }
 
-internal static bool FileExists(this ref ioFS vfs, @string path) {
+internal static partial bool FileExists⁔(/*this*/ ref ioFS vfs, @string path) {
     return vfs.common.FileExists(path);
 }
 
-internal static vfs.Entries GetAccessibleEntries(this ref ioFS vfsΔ1, @string path) {
+internal static vfs.Entries GetAccessibleEntries⁔(/*this*/ ref ioFS vfsΔ1, @string path) {
     return vfsΔ1.common.GetAccessibleEntries(path);
 }
 
-internal static fs.FileInfo Stat(this ref ioFS vfsΔ1, @string path) {
+internal static fs.FileInfo Stat⁔(/*this*/ ref ioFS vfsΔ1, @string path) {
     _ = @internal.RootLength(path);
     return vfsΔ1.common.Stat(path);
 }
 
-internal static (@string contents, bool ok) ReadFile(this ref ioFS vfs, @string path) {
+internal static (@string contents, bool ok) ReadFile⁔(/*this*/ ref ioFS vfs, @string path) {
     return vfs.common.ReadFile(path);
 }
 
-internal static error Remove(this ref ioFS vfs, @string path) {
+internal static partial error Remove⁔(/*this*/ ref ioFS vfs, @string path) {
     _ = @internal.RootLength(path);
     return vfs.remove(path);
 }
 
-internal static error Chtimes(this ref ioFS vfs, @string path, time.Time aTime, time.Time mTime) {
+internal static partial error Chtimes⁔(/*this*/ ref ioFS vfs, @string path, time.Time aTime, time.Time mTime) {
     _ = @internal.RootLength(path);
     return vfs.chtimes(path, aTime, mTime);
 }
 
-internal static @string Realpath(this ref ioFS vfs, @string path) {
+internal static partial @string Realpath⁔(/*this*/ ref ioFS vfs, @string path) {
     var (root, rest) = @internal.SplitPath(path);
     var (realpath, err) = vfs.realpath(root + rest);
     if (err != nil) {
@@ -197,7 +194,7 @@ internal static @string Realpath(this ref ioFS vfs, @string path) {
     return realpath;
 }
 
-internal static error writeFileEnsuringDir(this ref ioFS vfs, @string path, @string content, Func<@string, @string, error> write) {
+internal static partial error writeFileEnsuringDir⁔(/*this*/ ref ioFS vfs, @string path, @string content, Func<@string, @string, error> write) {
     _ = @internal.RootLength(path);
     {
         var err = write(path, content); if (err == nil) {
@@ -212,16 +209,16 @@ internal static error writeFileEnsuringDir(this ref ioFS vfs, @string path, @str
     return write(path, content);
 }
 
-internal static error WriteFile(this ref ioFS vfs, @string path, @string content) {
+internal static partial error WriteFile⁔(/*this*/ ref ioFS vfs, @string path, @string content) {
     return vfs.writeFileEnsuringDir(path, content, vfs.writeFile);
 }
 
-internal static error AppendFile(this ref ioFS vfs, @string path, @string content) {
+internal static partial error AppendFile⁔(/*this*/ ref ioFS vfs, @string path, @string content) {
     return vfs.writeFileEnsuringDir(path, content, vfs.appendFile);
 }
 
-internal static fs.FS FSys(this ref ioFS vfs) {
+internal static fs.FS FSys⁔(/*this*/ ref ioFS vfs) {
     return vfs.fsys;
 }
 
-} // end iovfsᴛioFS
+} // end iovfs_package

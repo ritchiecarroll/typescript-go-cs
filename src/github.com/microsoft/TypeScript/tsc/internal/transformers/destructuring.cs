@@ -6,7 +6,6 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
-using static transformers_package;
 
 partial class transformers_package {
 
@@ -15,9 +14,9 @@ partial struct FlattenLevel /*num:nint*/;
 public static FlattenLevel FlattenLevelAll => /* iota */ 0;
 public static FlattenLevel FlattenLevelObjectRest => 1;
 
-// type CreateAssignmentCallback is a methodless func type — rendered inline as its base delegate
+public delegate ж<astꓸExpression> CreateAssignmentCallback(ж<astꓸIdentifierNode> name, ж<astꓸExpression> value, ж<core.TextRange> location);
 
-public static ж<astꓸExpression> FlattenDestructuringAssignment(ж<Transformer> tx, ж<ast.Node> node, bool needsValue, FlattenLevel level, Func<ж<astꓸIdentifierNode>, ж<astꓸExpression>, ж<core.TextRange>, ж<astꓸExpression>> createAssignmentCallback) {
+public static ж<astꓸExpression> FlattenDestructuringAssignment(ж<Transformer> tx, ж<ast.Node> node, bool needsValue, FlattenLevel level, CreateAssignmentCallback createAssignmentCallback) {
     var f = newFlattener(tx, level);
     f.createAssignmentCallback = createAssignmentCallback;
     f.hoistTempVariables = true;
@@ -49,7 +48,7 @@ public static ж<ast.Node> FlattenDestructuringBinding(ж<Transformer> tx, ж<as
 partial struct flattener {
     internal ж<Transformer> tx;
     internal FlattenLevel level;
-    internal Func<ж<astꓸIdentifierNode>, ж<astꓸExpression>, ж<core.TextRange>, ж<astꓸExpression>> createAssignmentCallback;
+    internal CreateAssignmentCallback createAssignmentCallback;
     internal slice<ж<ast.Node>> expressions;
     internal slice<pendingDecl> declarations;
     internal bool hasTransformedPriorElement;
@@ -67,21 +66,19 @@ internal static ж<flattener> newFlattener(ж<Transformer> tx, FlattenLevel leve
     ));
 }
 
-} partial class transformersᴛflattener {
-
-internal static ж<ast.Node> createArrayAssignmentPattern(this ref flattener f, slice<ж<ast.Node>> elements) {
+internal static ж<ast.Node> createArrayAssignmentPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
     return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements), false);
 }
 
-internal static ж<ast.Node> createObjectAssignmentPattern(this ref flattener f, slice<ж<ast.Node>> elements) {
+internal static ж<ast.Node> createObjectAssignmentPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
     return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements), false);
 }
 
-internal static ж<ast.Node> createArrayAssignmentElement(this ref flattener f, ж<ast.Node> expr) {
+internal static ж<ast.Node> createArrayAssignmentElement⁔(/*this*/ ref flattener f, ж<ast.Node> expr) {
     return expr;
 }
 
-internal static void emitAssignment(this ref flattener f, ж<ast.Node> target, ж<ast.Node> value, core.TextRange locationʗp, ж<ast.Node> original) {
+internal static partial void emitAssignment⁔(/*this*/ ref flattener f, ж<ast.Node> target, ж<ast.Node> value, core.TextRange locationʗp, ж<ast.Node> original) {
     ref var location = ref heap(locationʗp, out var Ꮡlocation);
 
     ж<astꓸExpression> expression = default;
@@ -95,19 +92,19 @@ internal static void emitAssignment(this ref flattener f, ж<ast.Node> target, �
     f.emitExpression(expression);
 }
 
-internal static ж<ast.Node> createArrayBindingPattern(this ref flattener f, slice<ж<ast.Node>> elements) {
+internal static ж<ast.Node> createArrayBindingPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
     return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindArrayBindingPattern, f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements));
 }
 
-internal static ж<ast.Node> createObjectBindingPattern(this ref flattener f, slice<ж<ast.Node>> elements) {
+internal static ж<ast.Node> createObjectBindingPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
     return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindObjectBindingPattern, f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements));
 }
 
-internal static ж<ast.Node> createArrayBindingElement(this ref flattener f, ж<ast.Node> expr) {
+internal static ж<ast.Node> createArrayBindingElement⁔(/*this*/ ref flattener f, ж<ast.Node> expr) {
     return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingElement(nil, nil, expr, nil);
 }
 
-internal static void emitBinding(this ref flattener f, ж<ast.Node> target, ж<ast.Node> Ꮡvalue, core.TextRange location, ж<ast.Node> original) {
+internal static void emitBinding⁔(/*this*/ ref flattener f, ж<ast.Node> target, ж<ast.Node> Ꮡvalue, core.TextRange location, ж<ast.Node> original) {
     ref var value = ref Ꮡvalue.DerefOrNull();
 
     if (len(f.expressions) > 0) {
@@ -122,11 +119,11 @@ internal static void emitBinding(this ref flattener f, ж<ast.Node> target, ж<a
     ));
 }
 
-internal static void emitExpression(this ref flattener f, ж<ast.Node> expr) {
+internal static void emitExpression⁔(/*this*/ ref flattener f, ж<ast.Node> expr) {
     f.expressions = append(f.expressions, expr);
 }
 
-internal static ж<ast.Node> ensureIdentifier(this ж<flattener> Ꮡf, ж<ast.Node> value, bool reuseIdentifierExpressions, core.TextRange location) {
+internal static partial ж<ast.Node> ensureIdentifier⁔(/*this*/ ж<flattener> Ꮡf, ж<ast.Node> value, bool reuseIdentifierExpressions, core.TextRange location) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     if (reuseIdentifierExpressions && ast.IsIdentifier(value)) {
@@ -144,7 +141,7 @@ internal static ж<ast.Node> ensureIdentifier(this ж<flattener> Ꮡf, ж<ast.No
     return temp;
 }
 
-internal static ж<ast.Node> createDefaultValueCheck(this ж<flattener> Ꮡf, ж<astꓸExpression> Ꮡvalue, ж<astꓸExpression> defaultValue, core.TextRange location) {
+internal static ж<ast.Node> createDefaultValueCheck⁔(/*this*/ ж<flattener> Ꮡf, ж<astꓸExpression> Ꮡvalue, ж<astꓸExpression> defaultValue, core.TextRange location) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var value = ref Ꮡvalue.DerefOrNull();
 
@@ -157,7 +154,7 @@ internal static ж<ast.Node> createDefaultValueCheck(this ж<flattener> Ꮡf, ж
         Ꮡvalue);
 }
 
-internal static ж<ast.Node> createDestructuringPropertyAccess(this ж<flattener> Ꮡf, ж<ast.Node> value, ж<ast.Node> ᏑpropertyName) {
+internal static ж<ast.Node> createDestructuringPropertyAccess⁔(/*this*/ ж<flattener> Ꮡf, ж<ast.Node> value, ж<ast.Node> ᏑpropertyName) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var propertyName = ref ᏑpropertyName.DerefOrNull();
 
@@ -173,7 +170,7 @@ internal static ж<ast.Node> createDestructuringPropertyAccess(this ж<flattener
     }
 }
 
-internal static ж<astꓸExpression> flattenDestructuringAssignment(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡnode, bool needsValue) {
+internal static ж<astꓸExpression> flattenDestructuringAssignment⁔(/*this*/ ж<flattener> Ꮡf, ж<ast.Node> Ꮡnode, bool needsValue) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -219,7 +216,7 @@ internal static ж<astꓸExpression> flattenDestructuringAssignment(this ж<flat
     return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewOmittedExpression();
 }
 
-internal static ж<ast.Node> flattenDestructuringBinding(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡnode, ж<ast.Node> rval, bool skipInitializer) {
+internal static ж<ast.Node> flattenDestructuringBinding⁔(/*this*/ ж<flattener> Ꮡf, ж<ast.Node> Ꮡnode, ж<ast.Node> rval, bool skipInitializer) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -242,7 +239,9 @@ internal static ж<ast.Node> flattenDestructuringBinding(this ж<flattener> Ꮡf
         } else {
             f.tx.EmitContext().AddVariableDeclaration(temp);
             var last = Ꮡ(f.declarations, len(f.declarations) - 1);
-            last.pendingExpressions = append(last.pendingExpressions, f.tx.Factory().NewAssignmentExpression(temp, last.value));
+            var evalᴛ1 = f.tx.Factory();
+            var evalᴛ2 = evalᴛ1.NewAssignmentExpression(temp, last.value);
+            last.pendingExpressions = append(last.pendingExpressions, evalᴛ2);
             last.pendingExpressions = appendꓸꓸꓸ(last.pendingExpressions, f.expressions);
             last.value = temp;
         }
@@ -271,7 +270,7 @@ internal static ж<ast.Node> flattenDestructuringBinding(this ж<flattener> Ꮡf
     return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(decls);
 }
 
-internal static void flattenBindingOrAssignmentElement(this ж<flattener> Ꮡf, ж<ast.Node> element, ж<ast.Node> Ꮡvalue, core.TextRange location, bool skipInitializer) {
+internal static partial void flattenBindingOrAssignmentElement⁔(/*this*/ ж<flattener> Ꮡf, ж<ast.Node> element, ж<ast.Node> Ꮡvalue, core.TextRange location, bool skipInitializer) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var value = ref Ꮡvalue.DerefOrNull();
 
@@ -304,11 +303,10 @@ internal static void flattenBindingOrAssignmentElement(this ж<flattener> Ꮡf, 
     }
 }
 
-internal static void flattenObjectBindingOrAssignmentPattern(this ж<flattener> Ꮡf, ж<ast.Node> parent, ж<ast.Node> Ꮡpattern, ж<ast.Node> Ꮡvalue, core.TextRange location) {
+internal static void flattenObjectBindingOrAssignmentPattern⁔(/*this*/ ж<flattener> Ꮡf, ж<ast.Node> parent, ж<ast.Node> Ꮡpattern, ж<ast.Node> Ꮡvalue, core.TextRange location) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var pattern = ref Ꮡpattern.DerefOrNull();
     ref var value = ref Ꮡvalue.DerefOrNull();
-    var computedTempVariablesᴷ = new stackAppend<ж<ast.Node>>();
 
     var elements = ast.GetElementsOfBindingOrAssignmentPattern(Ꮡpattern);
     nint numElements = len(elements);
@@ -330,7 +328,7 @@ internal static void flattenObjectBindingOrAssignmentPattern(this ж<flattener> 
                 }
                 var rhsValue = Ꮡf.createDestructuringPropertyAccess(Ꮡvalue, propertyName);
                 if (ast.IsComputedPropertyName(propertyName)) {
-                    computedTempVariables = append(computedTempVariablesᴷ, computedTempVariables, rhsValue.AsElementAccessExpression().ArgumentExpression);
+                    computedTempVariables = append(computedTempVariables, rhsValue.AsElementAccessExpression().ArgumentExpression);
                 }
                 Ꮡf.flattenBindingOrAssignmentElement(element, rhsValue, element.Loc, false);
             }
@@ -348,19 +346,14 @@ internal static void flattenObjectBindingOrAssignmentPattern(this ж<flattener> 
     }
 }
 
-} partial class transformers_package {
-
 partial struct restIdElemPair {
     internal ж<ast.Node> id;
     internal ж<ast.Node> element;
 }
 
-} partial class transformersᴛflattener {
-
-internal static void flattenArrayBindingOrAssignmentPattern(this ж<flattener> Ꮡf, ж<ast.Node> parent, ж<ast.Node> pattern, ж<ast.Node> Ꮡvalue, core.TextRange location) {
+internal static void flattenArrayBindingOrAssignmentPattern⁔(/*this*/ ж<flattener> Ꮡf, ж<ast.Node> parent, ж<ast.Node> pattern, ж<ast.Node> Ꮡvalue, core.TextRange location) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var value = ref Ꮡvalue.DerefOrNull();
-    var restContainingElementsᴷ = new stackAppend<restIdElemPair>(moves: true);
 
     var elements = ast.GetElementsOfBindingOrAssignmentPattern(pattern);
     nint numElements = len(elements);
@@ -378,7 +371,7 @@ internal static void flattenArrayBindingOrAssignmentPattern(this ж<flattener> �
                 if (f.hoistTempVariables) {
                     f.tx.EmitContext().AddVariableDeclaration(temp);
                 }
-                restContainingElements = append(restContainingElementsᴷ, restContainingElements, new restIdElemPair(temp, element));
+                restContainingElements = append(restContainingElements, new restIdElemPair(temp, element));
                 bindingElements = append(bindingElements, f.createArrayBindingOrAssignmentElement(Ꮡf, temp));
             } else {
                 bindingElements = append(bindingElements, element);
@@ -397,14 +390,11 @@ internal static void flattenArrayBindingOrAssignmentPattern(this ж<flattener> �
         f.emitBindingOrAssignment(Ꮡf, f.createArrayBindingOrAssignmentPattern(Ꮡf, bindingElements), Ꮡvalue, location, pattern);
     }
     if (len(restContainingElements) > 0) {
-        restContainingElements = move2heap(restContainingElementsᴷ, restContainingElements);
         foreach (var (_, pair) in range(restContainingElements)) {
             Ꮡf.flattenBindingOrAssignmentElement(pair.element, pair.id, pair.element.Loc, false);
         }
     }
 }
-
-} partial class transformers_package {
 
 public static bool BindingOrAssignmentElementAssignsToName(ж<ast.Node> element, @string name) {
     var target = ast.GetTargetOfBindingOrAssignmentElement(element);

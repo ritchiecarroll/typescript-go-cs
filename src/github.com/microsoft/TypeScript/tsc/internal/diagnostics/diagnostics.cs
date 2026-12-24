@@ -10,10 +10,8 @@ using locale = go.github.com.microsoft.TypeScript.tsc.@internal.locale_package;
 using language = golang.org.x.text.language_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using golang.org.x.text;
-using ꓸꓸꓸany = Span<any>;
-using ꓸꓸꓸstring = Span<@string>;
-using diagnostics = diagnostics_package;
-using static diagnostics_package;
+using ꓸꓸꓸany = variadic<any>;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class diagnostics_package {
 
@@ -24,9 +22,7 @@ public static Category CategoryError => 1;
 public static Category CategorySuggestion => 2;
 public static Category CategoryMessage => 3;
 
-} partial class diagnosticsᴛCategory {
-
-public static @string Name(this Category category) {
+internal static @string Name⁔(/*this*/ Category category) {
     switch (category) {
     case var ᴛ when ᴛ == CategoryWarning: {
         return "warning";
@@ -44,8 +40,6 @@ public static @string Name(this Category category) {
     throw panic("Unhandled diagnostic category");
 }
 
-} partial class diagnostics_package {
-
 partial struct Key /*@string*/;
 
 partial struct Message {
@@ -58,26 +52,22 @@ partial struct Message {
     internal bool reportsDeprecated;
 }
 
-} partial class diagnosticsᴛMessage {
+internal static int32 Code⁔(/*this*/ ref Message m) { return m.code; }
+internal static Category Category⁔(/*this*/ ref Message m) { return m.category; }
+internal static Key Key⁔(/*this*/ ref Message m) { return m.key; }
+internal static bool ReportsUnnecessary⁔(/*this*/ ref Message m) { return m.reportsUnnecessary; }
+internal static bool ElidedInCompatibilityPyramid⁔(/*this*/ ref Message m) { return m.elidedInCompatibilityPyramid; }
+internal static bool ReportsDeprecated⁔(/*this*/ ref Message m) { return m.reportsDeprecated; }
 
-public static int32 Code(this ref Message m) { return m.code; }
-public static Category Category(this ref Message m) { return m.category; }
-public static Key Key(this ref Message m) { return m.key; }
-public static bool ReportsUnnecessary(this ref Message m) { return m.reportsUnnecessary; }
-public static bool ElidedInCompatibilityPyramid(this ref Message m) { return m.elidedInCompatibilityPyramid; }
-public static bool ReportsDeprecated(this ref Message m) { return m.reportsDeprecated; }
-
-public static @string String(this ref Message m) {
+internal static @string String⁔(/*this*/ ref Message m) {
     return m.text;
 }
 
-public static @string Localize(this ж<Message> Ꮡm, locale.Locale localeΔ1, params ꓸꓸꓸany argsʗp) {
+internal static @string Localize⁔(/*this*/ ж<Message> Ꮡm, locale.Locale localeΔ1, params ꓸꓸꓸany argsʗp) {
     var args = argsʗp.slice();
 
-    return diagnostics.Localize(localeΔ1, Ꮡm, ""u8, StringifyArgs(args).ꓸꓸꓸ);
+    return Localize(localeΔ1, Ꮡm, ""u8, StringifyArgs(args).ꓸꓸꓸ);
 }
-
-} partial class diagnostics_package {
 
 public static @string Localize(locale.Locale localeΔ1, ж<Message> Ꮡmessage, Key key, params ꓸꓸꓸstring argsʗp) {
     var args = argsʗp.slice();
@@ -101,7 +91,7 @@ public static @string Localize(locale.Locale localeΔ1, ж<Message> Ꮡmessage, 
 internal static readonly ж<sync.Map> ᏑlocalizedMessagesCache = new StaticBox<sync.Map>(default(sync.Map));
 internal static ref sync.Map localizedMessagesCache => ref ((StaticBox<sync.Map>)ᏑlocalizedMessagesCache).ValueSlot;
 
-internal static map<Key, @string> getLocalizedMessages(language.Tag loc) {
+internal static partial map<Key, @string> getLocalizedMessages(language.Tag loc) {
     if (loc == language.Und) {
         return default;
     }
@@ -133,10 +123,10 @@ public static @string Format(@string text, slice<@string> args) {
         return text;
     }
 
-    args = core.SameMap(args, @string (@string arg) => strings.ToValidUTF8(arg, "\uFFFD"));
+    args = core.SameMap(args, [GoFunc("Format.func1")] @string (@string arg) => strings.ToValidUTF8(arg, "\uFFFD"));
 
     var argsʗ1 = args;
-    return placeholderRegexp.ReplaceAllStringFunc(text, (@string match) => {
+    return placeholderRegexp.ReplaceAllStringFunc(text, [GoFunc("Format.func2")] (@string match) => {
         var (index, err) = strconv.ParseInt(match.slice(1, len(match) - 1), 10, 0);
         if (err != nil || (nint)index >= len(argsʗ1)) {
             throw panic("Invalid formatting placeholder");

@@ -1,7 +1,5 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
-using static core_package;
-
 partial class core_package {
 
 partial struct Tristate /*num:byte*/;
@@ -10,36 +8,34 @@ public static Tristate TSUnknown => /* iota */ 0;
 public static Tristate TSFalse => 1;
 public static Tristate TSTrue => 2;
 
-} partial class coreᴛTristate {
-
-public static bool IsTrue(this Tristate t) {
+internal static bool IsTrue⁔(/*this*/ Tristate t) {
     return t == TSTrue;
 }
 
-public static bool IsTrueOrUnknown(this Tristate t) {
+internal static bool IsTrueOrUnknown⁔(/*this*/ Tristate t) {
     return t == TSTrue || t == TSUnknown;
 }
 
-public static bool IsFalse(this Tristate t) {
+internal static bool IsFalse⁔(/*this*/ Tristate t) {
     return t == TSFalse;
 }
 
-public static bool IsFalseOrUnknown(this Tristate t) {
+internal static bool IsFalseOrUnknown⁔(/*this*/ Tristate t) {
     return t == TSFalse || t == TSUnknown;
 }
 
-public static bool IsUnknown(this Tristate t) {
+internal static bool IsUnknown⁔(/*this*/ Tristate t) {
     return t == TSUnknown;
 }
 
-public static Tristate DefaultIfUnknown(this Tristate t, Tristate value) {
+internal static Tristate DefaultIfUnknown⁔(/*this*/ Tristate t, Tristate value) {
     if (t == TSUnknown) {
         return value;
     }
     return t;
 }
 
-public static error UnmarshalJSON(this ref Tristate t, slice<byte> data) {
+internal static error UnmarshalJSON⁔(/*this*/ ref Tristate t, slice<byte> data) {
     var exprᴛ1 = ((sstring)data);
     switch (ᐧ) {
     case {} when exprᴛ1 == "true"u8: {
@@ -58,7 +54,7 @@ public static error UnmarshalJSON(this ref Tristate t, slice<byte> data) {
     return default;
 }
 
-public static (slice<byte>, error) MarshalJSON(this Tristate t) {
+internal static (slice<byte>, error) MarshalJSON⁔(/*this*/ Tristate t) {
     switch (t) {
     case var ᴛ when ᴛ == TSTrue: {
         return (slice<byte>("true"u8), default);
@@ -71,8 +67,6 @@ public static (slice<byte>, error) MarshalJSON(this Tristate t) {
     }}
 
 }
-
-} partial class core_package {
 
 public static Tristate BoolToTristate(bool b) {
     if (b) {

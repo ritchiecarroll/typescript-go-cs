@@ -57,77 +57,72 @@ public static bool IsExcludedByRegex(@string moduleSpecifier, slice<@string> exc
     return false;
 }
 
-internal static ж<regexp.Regexp> stringToRegex(@string pattern) {
-    GoFrame ᒐ = default;
-    try {
-        var caseInsensitive = false;
+internal static ж<regexp.Regexp> stringToRegex(@string pattern) { GoFrame ᒐ = default; try {
+    var caseInsensitive = false;
 
-        if (len(pattern) > 2 && pattern[0] == '/') {
-            nint lastSlash = strings.LastIndex(pattern, "/");
-            if (lastSlash > 0) {
-                var hasUnescapedMiddleSlash = false;
-                for (nint i = 1; i < lastSlash; i++) {
-                    if (pattern[i] == '/' && (i == 0 || pattern[i - 1] != '\\')) {
-                        hasUnescapedMiddleSlash = true;
-                        break;
-                    }
+    if (len(pattern) > 2 && pattern[0] == '/') {
+        nint lastSlash = strings.LastIndex(pattern, "/");
+        if (lastSlash > 0) {
+            var hasUnescapedMiddleSlash = false;
+            for (nint i = 1; i < lastSlash; i++) {
+                if (pattern[i] == '/' && (i == 0 || pattern[i - 1] != '\\')) {
+                    hasUnescapedMiddleSlash = true;
+                    break;
                 }
+            }
 
-                if (!hasUnescapedMiddleSlash) {
-                    @string flags = pattern.slice(lastSlash + 1);
-                    pattern = pattern.slice(1, lastSlash);
+            if (!hasUnescapedMiddleSlash) {
+                @string flags = pattern.slice(lastSlash + 1);
+                pattern = pattern.slice(1, lastSlash);
 
-                    foreach (var (_, flag) in flags) {
-                        switch (flag) {
-                        case 'i': {
-                            caseInsensitive = true;
-                            break;
-                        }}
+                foreach (var (_, flag) in flags) {
+                    switch (flag) {
+                    case 'i': {
+                        caseInsensitive = true;
+                        break;
+                    }}
 
-                    }
                 }
             }
         }
-        var key = new regexPatternCacheKey(pattern, caseInsensitive);
-
-        ᏑregexPatternCacheMu.RLock();
-        var (re, ok) = regexPatternCache[key, ꟷ];
-        ᏑregexPatternCacheMu.RUnlock();
-        if (ok) {
-            return re;
-        }
-
-        ᏑregexPatternCacheMu.Lock();
-        defer(ᏑregexPatternCacheMu.Unlock, ref ᒐ);
-
-        (re, ok) = regexPatternCache[key, ꟷ];
-        if (ok) {
-            return re;
-        }
-
-        if (len(regexPatternCache) > 1000) {
-            clear(regexPatternCache);
-        }
-
-        pattern = strings.Clone(pattern);
-        key.pattern = pattern;
-
-        @string compilePattern = pattern;
-        if (caseInsensitive) {
-            compilePattern = "(?i:"u8 + pattern + ")"u8;
-        }
-
-        var (compiled, err) = regexp.Compile(compilePattern);
-        if (err != nil) {
-            regexPatternCache[key] = default;
-            return default;
-        }
-        regexPatternCache[key] = compiled;
-        return compiled;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var key = new regexPatternCacheKey(pattern, caseInsensitive);
+
+    ᏑregexPatternCacheMu.RLock();
+    var (re, ok) = regexPatternCache[key, ꟷ];
+    ᏑregexPatternCacheMu.RUnlock();
+    if (ok) {
+        return re;
+    }
+
+    ᏑregexPatternCacheMu.Lock();
+    defer(ᏑregexPatternCacheMu.Unlock, ref ᒐ);
+
+    (re, ok) = regexPatternCache[key, ꟷ];
+    if (ok) {
+        return re;
+    }
+
+    if (len(regexPatternCache) > 1000) {
+        clear(regexPatternCache);
+    }
+
+    pattern = strings.Clone(pattern);
+    key.pattern = pattern;
+
+    @string compilePattern = pattern;
+    if (caseInsensitive) {
+        compilePattern = "(?i:"u8 + pattern + ")"u8;
+    }
+
+    var (compiled, err) = regexp.Compile(compilePattern);
+    if (err != nil) {
+        regexPatternCache[key] = default;
+        return default;
+    }
+    regexPatternCache[key] = compiled;
+    return compiled;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static @string ensurePathIsNonModuleName(@string path) {
     if (PathIsBareSpecifier(path)) {
@@ -199,16 +194,13 @@ internal static bool tryGetAnyFileFromPath(ModuleSpecifierGenerationHost host, @
 }
 
 internal static slice<@string> getPathsRelativeToRootDirs(@string path, slice<@string> rootDirs, bool useCaseSensitiveFileNames) {
-    var resultsᴷ = new stackAppend<@string>(moves: true);
-
     slice<@string> results = default;
     foreach (var (_, rootDir) in range(rootDirs)) {
         @string relativePath = getRelativePathIfInSameVolume(path, rootDir, useCaseSensitiveFileNames);
         if (!isPathRelativeToParent(relativePath)) {
-            results = append(resultsᴷ, results, relativePath);
+            results = append(results, relativePath);
         }
     }
-    results = move2heap(resultsᴷ, results);
     return results;
 }
 
@@ -333,10 +325,23 @@ public static @string GetNodeModulesPackageName(ж<core.CompilerOptions> compile
 }
 
 internal static bool allKeysStartWithDot(ж<collections.OrderedMap<@string, packagejson.ExportsOrImports>> obj) {
-    foreach (var k in range<@string>(obj.Keys().Invoke)) {
+    bool retᴛ1 = default;
+    // for k := range obj.Keys()
+    var seqᴛ1 = obj.Keys();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    nint nextᴛ1 = default;
+    seqᴛ1([GoFunc("allKeysStartWithDot-range1")] (@string k) => {
+        rangeᴛ1.Enter();
         if (!strings.HasPrefix(k, ".")) {
-            return false;
+            retᴛ1 = false;
+            nextᴛ1 = -1;
+            return rangeᴛ1.Break();
         }
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    if (nextᴛ1 == -1) {
+        return retᴛ1;
     }
     return true;
 }

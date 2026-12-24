@@ -11,8 +11,7 @@ using jsonflags = go.github.com.go_json_experiment.json.@internal.jsonflags_pack
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 using go.github.com.go_json_experiment.json.@internal;
-using ꓸꓸꓸOptions = Span<Options>;
-using static jsontext_package;
+using ꓸꓸꓸOptions = variadic<Options>;
 
 partial class jsontext_package {
 
@@ -38,17 +37,15 @@ partial struct decodeBuffer {
 }
 
 public static ж<Decoder> NewDecoder(io.Reader r, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+    var opts = optsʗp;
 
     var d = @new<Decoder>();
     d.Reset(r, opts.ꓸꓸꓸ);
     return d;
 }
 
-} partial class jsontextᴛDecoder {
-
-public static void Reset(this ж<Decoder> Ꮡd, io.Reader r, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+internal static void Reset⁔(/*this*/ ж<Decoder> Ꮡd, io.Reader r, params ꓸꓸꓸOptions optsʗp) {
+    var opts = optsʗp;
     ref var d = ref Ꮡd.DerefOrNull();
 
     switch (ᐧ) {
@@ -72,10 +69,8 @@ public static void Reset(this ж<Decoder> Ꮡd, io.Reader r, params ꓸꓸꓸOpt
     d.s.reset(b, r, opts.ꓸꓸꓸ);
 }
 
-} partial class jsontextᴛdecoderState {
-
-internal static void reset(this ref decoderState d, slice<byte> b, io.Reader r, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+internal static void reset⁔(/*this*/ ref decoderState d, slice<byte> b, io.Reader r, params ꓸꓸꓸOptions optsʗp) {
+    var opts = optsʗp;
 
     d.state.reset();
     d.decodeBuffer = new decodeBuffer(buf: b, rd: r);
@@ -84,23 +79,15 @@ internal static void reset(this ref decoderState d, slice<byte> b, io.Reader r, 
     d.Struct = opts2;
 }
 
-} partial class jsontextᴛDecoder {
-
-public static Options Options(this ж<Decoder> Ꮡd) {
+internal static Options Options⁔(/*this*/ ж<Decoder> Ꮡd) {
     return new jsonopts.StructжOptions(Ꮡd.Ꮡs.ᏑStruct);
 }
 
-} partial class jsontextᴛdecoderState {
-
-internal static ж<jsonopts.Struct> options(this ж<decoderState> Ꮡd) { return Ꮡd.ᏑStruct; }
-
-} partial class jsontext_package {
+internal static ж<jsonopts.Struct> options⁔(/*this*/ ж<decoderState> Ꮡd) { return Ꮡd.ᏑStruct; }
 
 internal static error errBufferWriteAfterNext = errors.New("invalid bytes.Buffer.Write call after calling bytes.Buffer.Next");
 
-} partial class jsontextᴛdecoderState {
-
-internal static error fetch(this ref decoderState d) {
+internal static error fetch⁔(/*this*/ ref decoderState d) {
     if (d.rd == nil) {
         return io.ErrUnexpectedEOF;
     }
@@ -165,14 +152,10 @@ internal static error fetch(this ref decoderState d) {
     }
 }
 
-} partial class jsontext_package {
-
 internal static UntypedInt invalidateBufferByte => /* '#' */ 35;
 
-} partial class jsontextᴛdecodeBuffer {
-
-internal static void invalidatePreviousRead(this ref decodeBuffer d) {
-    bool isBytesBuffer(io.Reader r) {
+internal static void invalidatePreviousRead⁔(/*this*/ ref decodeBuffer d) {
+    [GoFunc("(*decodeBuffer).invalidatePreviousRead.func1")] bool isBytesBuffer(io.Reader r) {
         var (_, ok) = r._<ж<bytes.Buffer>>(ᐧ);
         return ok;
     }
@@ -182,17 +165,17 @@ internal static void invalidatePreviousRead(this ref decodeBuffer d) {
     }
 }
 
-internal static bool needMore(this ref decodeBuffer d, nint pos) {
+internal static bool needMore⁔(/*this*/ ref decodeBuffer d, nint pos) {
     return pos == len(d.buf);
 }
 
-internal static int64 offsetAt(this ref decodeBuffer d, nint pos) { return d.baseOffset + (int64)pos; }
-internal static int64 previousOffsetStart(this ref decodeBuffer d) { return d.baseOffset + (int64)d.prevStart; }
-internal static int64 previousOffsetEnd(this ref decodeBuffer d) { return d.baseOffset + (int64)d.prevEnd; }
-internal static slice<byte> previousBuffer(this ref decodeBuffer d) { return d.buf.slice(d.prevStart, d.prevEnd); }
-internal static slice<byte> unreadBuffer(this ref decodeBuffer d) { return d.buf.slice(d.prevEnd, len(d.buf)); }
+internal static int64 offsetAt⁔(/*this*/ ref decodeBuffer d, nint pos) { return d.baseOffset + (int64)pos; }
+internal static int64 previousOffsetStart⁔(/*this*/ ref decodeBuffer d) { return d.baseOffset + (int64)d.prevStart; }
+internal static int64 previousOffsetEnd⁔(/*this*/ ref decodeBuffer d) { return d.baseOffset + (int64)d.prevEnd; }
+internal static slice<byte> previousBuffer⁔(/*this*/ ref decodeBuffer d) { return d.buf.slice(d.prevStart, d.prevEnd); }
+internal static slice<byte> unreadBuffer⁔(/*this*/ ref decodeBuffer d) { return d.buf.slice(d.prevEnd, len(d.buf)); }
 
-internal static slice<byte> PreviousTokenOrValue(this ref decodeBuffer d) {
+internal static slice<byte> PreviousTokenOrValue⁔(/*this*/ ref decodeBuffer d) {
     var b = d.previousBuffer();
     if (d.peekPos > 0 || len(b) > 0 && b[0] == invalidateBufferByte) {
         return default;
@@ -208,15 +191,10 @@ internal static slice<byte> PreviousTokenOrValue(this ref decodeBuffer d) {
     return b;
 }
 
-} partial class jsontextᴛDecoder {
-
-public static Kind PeekKind(this ж<Decoder> Ꮡd) {
+internal static Kind PeekKind⁔(/*this*/ ж<Decoder> Ꮡd) {
     return Ꮡd.Ꮡs.PeekKind();
 }
-
-} partial class jsontextᴛdecoderState {
-
-public static Kind PeekKind(this ж<decoderState> Ꮡd) {
+internal static Kind PeekKind⁔(/*this*/ ж<decoderState> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     if (d.peekPos > 0) {
@@ -261,7 +239,7 @@ public static Kind PeekKind(this ж<decoderState> Ꮡd) {
     return next;
 }
 
-internal static error checkDelimBeforeIOError(this ж<decoderState> Ꮡd, byte delim, error err) {
+internal static error checkDelimBeforeIOError⁔(/*this*/ ж<decoderState> Ꮡd, byte delim, error err) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     Kind next = /* Kind('"') */ 34;
@@ -271,12 +249,12 @@ internal static error checkDelimBeforeIOError(this ж<decoderState> Ꮡd, byte d
     return err;
 }
 
-public static nint CountNextDelimWhitespace(this ж<decoderState> Ꮡd) {
+internal static nint CountNextDelimWhitespace⁔(/*this*/ ж<decoderState> Ꮡd) {
     Ꮡd.PeekKind();
     return len(Ꮡd.of(decoderState.ᏑdecodeBuffer).unreadBuffer()) - len(bytes.TrimLeft(Ꮡd.of(decoderState.ᏑdecodeBuffer).unreadBuffer(), ",: \n\r\t"));
 }
 
-internal static error checkDelim(this ж<decoderState> Ꮡd, byte delim, Kind next) {
+internal static error checkDelim⁔(/*this*/ ж<decoderState> Ꮡd, byte delim, Kind next) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     @string where = "at start of value";
@@ -303,15 +281,11 @@ internal static error checkDelim(this ж<decoderState> Ꮡd, byte delim, Kind ne
     return wrapSyntacticError(new decoderStateжwrapSyntacticError_state(Ꮡd), err, pos, 0);
 }
 
-} partial class jsontextᴛDecoder {
-
-public static error SkipValue(this ж<Decoder> Ꮡd) {
+internal static error SkipValue⁔(/*this*/ ж<Decoder> Ꮡd) {
     return Ꮡd.Ꮡs.SkipValue();
 }
 
-} partial class jsontextᴛdecoderState {
-
-public static error SkipValue(this ж<decoderState> Ꮡd) {
+internal static error SkipValue⁔(/*this*/ ж<decoderState> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     switch (Ꮡd.PeekKind()) {
@@ -339,7 +313,7 @@ public static error SkipValue(this ж<decoderState> Ꮡd) {
 
 }
 
-public static error SkipValueRemainder(this ж<decoderState> Ꮡd) {
+internal static error SkipValueRemainder⁔(/*this*/ ж<decoderState> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     if (d.Tokens.Depth() - 1 > 0 && d.Tokens.Last.Length() == 0) {
@@ -352,7 +326,7 @@ public static error SkipValueRemainder(this ж<decoderState> Ꮡd) {
     return default;
 }
 
-public static error SkipUntil(this ж<decoderState> Ꮡd, nint depth, int64 length) {
+internal static error SkipUntil⁔(/*this*/ ж<decoderState> Ꮡd, nint depth, int64 length) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     while (d.Tokens.Depth() > depth || (d.Tokens.Depth() == depth && d.Tokens.Last.Length() < length)) {
@@ -363,15 +337,10 @@ public static error SkipUntil(this ж<decoderState> Ꮡd, nint depth, int64 leng
     return default;
 }
 
-} partial class jsontextᴛDecoder {
-
-public static (Token, error) ReadToken(this ж<Decoder> Ꮡd) {
+internal static (Token, error) ReadToken⁔(/*this*/ ж<Decoder> Ꮡd) {
     return Ꮡd.Ꮡs.ReadToken();
 }
-
-} partial class jsontextᴛdecoderState {
-
-public static (Token, error) ReadToken(this ж<decoderState> Ꮡd) {
+internal static (Token, error) ReadToken⁔(/*this*/ ж<decoderState> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     error err = default;
@@ -562,16 +531,11 @@ public static (Token, error) ReadToken(this ж<decoderState> Ꮡd) {
 
 }
 
-} partial class jsontextᴛDecoder {
-
-public static (Value, error) ReadValue(this ж<Decoder> Ꮡd) {
+internal static (Value, error) ReadValue⁔(/*this*/ ж<Decoder> Ꮡd) {
     ref var flags = ref heap(new jsonwire.ValueFlags(), out var Ꮡflags);
     return Ꮡd.Ꮡs.ReadValue(Ꮡflags);
 }
-
-} partial class jsontextᴛdecoderState {
-
-public static (Value, error) ReadValue(this ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> flags) {
+internal static (Value, error) ReadValue⁔(/*this*/ ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> flags) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     error err = default;
@@ -677,7 +641,7 @@ public static (Value, error) ReadValue(this ж<decoderState> Ꮡd, ж<jsonwire.V
     return (d.buf.slice(pos - n, pos, pos), default);
 }
 
-public static error CheckNextValue(this ж<decoderState> Ꮡd, bool last) {
+internal static error CheckNextValue⁔(/*this*/ ж<decoderState> Ꮡd, bool last) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     Ꮡd.PeekKind();
@@ -697,17 +661,17 @@ public static error CheckNextValue(this ж<decoderState> Ꮡd, bool last) {
     return default;
 }
 
-public static bool AtEOF(this ref decoderState d) {
+internal static bool AtEOF⁔(/*this*/ ref decoderState d) {
     var (_, err) = d.consumeWhitespace(d.prevEnd);
     return AreEqual(err, io.ErrUnexpectedEOF);
 }
 
-public static error CheckEOF(this ж<decoderState> Ꮡd) {
+internal static error CheckEOF⁔(/*this*/ ж<decoderState> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     return Ꮡd.checkEOF(d.prevEnd);
 }
-internal static error checkEOF(this ж<decoderState> Ꮡd, nint pos) {
+internal static error checkEOF⁔(/*this*/ ж<decoderState> Ꮡd, nint pos) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     var (posΔ1, err) = d.consumeWhitespace(pos);
@@ -725,7 +689,7 @@ internal static error checkEOF(this ж<decoderState> Ꮡd, nint pos) {
 
 }
 
-internal static (nint newPos, error err) consumeWhitespace(this ref decoderState d, nint pos) {
+internal static (nint newPos, error err) consumeWhitespace⁔(/*this*/ ref decoderState d, nint pos) {
     error err = default;
 
     for (;;) {
@@ -743,7 +707,7 @@ internal static (nint newPos, error err) consumeWhitespace(this ref decoderState
     }
 }
 
-internal static (nint newPos, error err) consumeValue(this ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> flags, nint pos, nint depth) {
+internal static (nint newPos, error err) consumeValue⁔(/*this*/ ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> flags, nint pos, nint depth) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     for (;;) {
@@ -807,7 +771,7 @@ internal static (nint newPos, error err) consumeValue(this ж<decoderState> Ꮡd
     }
 }
 
-internal static (nint newPos, error err) consumeLiteral(this ref decoderState d, nint pos, @string lit) {
+internal static (nint newPos, error err) consumeLiteral⁔(/*this*/ ref decoderState d, nint pos, @string lit) {
     for (;;) {
         var (n, errΔ1) = jsonwire.ConsumeLiteral(d.buf.slice(pos), lit);
         if (AreEqual(errΔ1, io.ErrUnexpectedEOF)) {
@@ -823,7 +787,7 @@ internal static (nint newPos, error err) consumeLiteral(this ref decoderState d,
     }
 }
 
-internal static (nint newPos, error err) consumeString(this ref decoderState d, ж<jsonwire.ValueFlags> flags, nint pos) {
+internal static (nint newPos, error err) consumeString⁔(/*this*/ ref decoderState d, ж<jsonwire.ValueFlags> flags, nint pos) {
     error err = default;
 
     nint n = default;
@@ -842,7 +806,7 @@ internal static (nint newPos, error err) consumeString(this ref decoderState d, 
     }
 }
 
-internal static (nint newPos, error err) consumeNumber(this ref decoderState d, nint pos) {
+internal static (nint newPos, error err) consumeNumber⁔(/*this*/ ref decoderState d, nint pos) {
     error err = default;
 
     nint n = default;
@@ -866,28 +830,84 @@ internal static (nint newPos, error err) consumeNumber(this ref decoderState d, 
     }
 }
 
-internal static (nint newPos, error err) consumeObject(this ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> Ꮡflags, nint pos, nint depth) {
-    nint newPos = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var d = ref Ꮡd.DerefOrNull();
-        ref var flags = ref Ꮡflags.DerefOrNull();
+internal static (nint newPos, error err) consumeObject⁔(/*this*/ ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> Ꮡflags, nint pos, nint depth) { nint newPos = default; error err = default; GoFrame ᒐ = default; try {
+    ref var d = ref Ꮡd.DerefOrNull();
+    ref var flags = ref Ꮡflags.DerefOrNull();
 
-        nint n = default;
-        ж<objectNamespace> names = default;
-        if (!d.Flags.Get(jsonflags.AllowDuplicateNames)) {
-            Ꮡd.of(decoderState.ᏑNamespaces).push();
-            defer(Ꮡd.of(decoderState.ᏑNamespaces).pop, ref ᒐ);
-            names = d.Namespaces.Last();
+    nint n = default;
+    ж<objectNamespace> names = default;
+    if (!d.Flags.Get(jsonflags.AllowDuplicateNames)) {
+        Ꮡd.of(decoderState.ᏑNamespaces).push();
+        defer(Ꮡd.of(decoderState.ᏑNamespaces).pop, ref ᒐ);
+        names = d.Namespaces.Last();
+    }
+
+    if ((nuint)pos >= (nuint)len(d.buf) || d.buf[pos] != '{') {
+        throw panic("BUG: consumeObject must be called with a buffer that starts with '{'");
+    } else if (depth == (nint)(maxNestingDepth + 1)) {
+        (newPos, err) = (pos, errMaxDepth); goto ᒐdone;
+    }
+    pos++;
+
+    pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
+    if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
+        (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
+            (newPos, err) = (pos, err); goto ᒐdone;
+        }
+    }
+    if (d.buf[pos] == '}') {
+        pos++;
+        (newPos, err) = (pos, default); goto ᒐdone;
+    }
+
+    depth++;
+    for (;;) {
+        pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
+        if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
+            (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
+                (newPos, err) = (pos, err); goto ᒐdone;
+            }
+        }
+        ref var flags2 = ref heap(new jsonwire.ValueFlags(), out var Ꮡflags2);
+        n = jsonwire.ConsumeSimpleString(d.buf.slice(pos)); if (n == 0) {
+            var oldAbsPos = d.baseOffset + (int64)pos;
+            (pos, err) = d.consumeString(Ꮡflags2, pos);
+            var newAbsPos = d.baseOffset + (int64)pos;
+            n = (nint)(newAbsPos - oldAbsPos);
+            flags.Join(flags2);
+            if (err != nil) {
+                (newPos, err) = (pos, err); goto ᒐdone;
+            }
+        } else {
+            pos += n;
+        }
+        var quotedName = d.buf.slice(pos - n, pos);
+        if (!d.Flags.Get(jsonflags.AllowDuplicateNames) && !names.insertQuoted(quotedName, flags2.IsVerbatim())) {
+            (newPos, err) = (pos - n, wrapWithObjectName(ErrDuplicateName, quotedName)); goto ᒐdone;
         }
 
-        if ((nuint)pos >= (nuint)len(d.buf) || d.buf[pos] != '{') {
-            throw panic("BUG: consumeObject must be called with a buffer that starts with '{'");
-        } else if (depth == (nint)(maxNestingDepth + 1)) {
-            (newPos, err) = (pos, errMaxDepth); goto ᒐdone;
+        pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
+        if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
+            (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
+                (newPos, err) = (pos, wrapWithObjectName(err, quotedName)); goto ᒐdone;
+            }
+        }
+        if (d.buf[pos] != ':') {
+            var errΔ1 = jsonwire.NewInvalidCharacterError(d.buf.slice(pos), "after object name (expecting ':')");
+            (newPos, err) = (pos, wrapWithObjectName(errΔ1, quotedName)); goto ᒐdone;
         }
         pos++;
+
+        pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
+        if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
+            (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
+                (newPos, err) = (pos, wrapWithObjectName(err, quotedName)); goto ᒐdone;
+            }
+        }
+        (pos, err) = Ꮡd.consumeValue(Ꮡflags, pos, depth);
+        if (err != nil) {
+            (newPos, err) = (pos, wrapWithObjectName(err, quotedName)); goto ᒐdone;
+        }
 
         pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
         if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
@@ -895,88 +915,24 @@ internal static (nint newPos, error err) consumeObject(this ж<decoderState> Ꮡ
                 (newPos, err) = (pos, err); goto ᒐdone;
             }
         }
-        if (d.buf[pos] == '}') {
+        switch (d.buf[pos]) {
+        case (byte)',': {
+            pos++;
+            continue;
+            break;
+        }
+        case (byte)'}': {
             pos++;
             (newPos, err) = (pos, default); goto ᒐdone;
         }
+        default: {
+            (newPos, err) = (pos, jsonwire.NewInvalidCharacterError(d.buf.slice(pos), "after object value (expecting ',' or '}')")); goto ᒐdone;
+        }}
 
-        depth++;
-        for (;;) {
-            pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
-            if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
-                (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
-                    (newPos, err) = (pos, err); goto ᒐdone;
-                }
-            }
-            ref var flags2 = ref heap(new jsonwire.ValueFlags(), out var Ꮡflags2);
-            n = jsonwire.ConsumeSimpleString(d.buf.slice(pos)); if (n == 0) {
-                var oldAbsPos = d.baseOffset + (int64)pos;
-                (pos, err) = d.consumeString(Ꮡflags2, pos);
-                var newAbsPos = d.baseOffset + (int64)pos;
-                n = (nint)(newAbsPos - oldAbsPos);
-                flags.Join(flags2);
-                if (err != nil) {
-                    (newPos, err) = (pos, err); goto ᒐdone;
-                }
-            } else {
-                pos += n;
-            }
-            var quotedName = d.buf.slice(pos - n, pos);
-            if (!d.Flags.Get(jsonflags.AllowDuplicateNames) && !names.insertQuoted(quotedName, flags2.IsVerbatim())) {
-                (newPos, err) = (pos - n, wrapWithObjectName(ErrDuplicateName, quotedName)); goto ᒐdone;
-            }
-
-            pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
-            if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
-                (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
-                    (newPos, err) = (pos, wrapWithObjectName(err, quotedName)); goto ᒐdone;
-                }
-            }
-            if (d.buf[pos] != ':') {
-                var errΔ1 = jsonwire.NewInvalidCharacterError(d.buf.slice(pos), "after object name (expecting ':')");
-                (newPos, err) = (pos, wrapWithObjectName(errΔ1, quotedName)); goto ᒐdone;
-            }
-            pos++;
-
-            pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
-            if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
-                (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
-                    (newPos, err) = (pos, wrapWithObjectName(err, quotedName)); goto ᒐdone;
-                }
-            }
-            (pos, err) = Ꮡd.consumeValue(Ꮡflags, pos, depth);
-            if (err != nil) {
-                (newPos, err) = (pos, wrapWithObjectName(err, quotedName)); goto ᒐdone;
-            }
-
-            pos += jsonwire.ConsumeWhitespace(d.buf.slice(pos));
-            if (Ꮡd.of(decoderState.ᏑdecodeBuffer).needMore(pos)) {
-                (pos, err) = d.consumeWhitespace(pos); if (err != nil) {
-                    (newPos, err) = (pos, err); goto ᒐdone;
-                }
-            }
-            switch (d.buf[pos]) {
-            case (byte)',': {
-                pos++;
-                continue;
-                break;
-            }
-            case (byte)'}': {
-                pos++;
-                (newPos, err) = (pos, default); goto ᒐdone;
-            }
-            default: {
-                (newPos, err) = (pos, jsonwire.NewInvalidCharacterError(d.buf.slice(pos), "after object value (expecting ',' or '}')")); goto ᒐdone;
-            }}
-
-        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (newPos, err);
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (newPos, err); }
 
-internal static (nint newPos, error err) consumeArray(this ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> flags, nint pos, nint depth) {
+internal static (nint newPos, error err) consumeArray⁔(/*this*/ ж<decoderState> Ꮡd, ж<jsonwire.ValueFlags> flags, nint pos, nint depth) {
     error err = default;
     ref var d = ref Ꮡd.DerefOrNull();
 
@@ -1036,21 +992,19 @@ internal static (nint newPos, error err) consumeArray(this ж<decoderState> Ꮡd
     }
 }
 
-} partial class jsontextᴛDecoder {
-
-public static int64 InputOffset(this ref Decoder d) {
+internal static int64 InputOffset⁔(/*this*/ ref Decoder d) {
     return d.s.decodeBuffer.previousOffsetEnd();
 }
 
-public static slice<byte> UnreadBuffer(this ref Decoder d) {
+internal static slice<byte> UnreadBuffer⁔(/*this*/ ref Decoder d) {
     return d.s.decodeBuffer.unreadBuffer();
 }
 
-public static nint StackDepth(this ref Decoder d) {
+internal static nint StackDepth⁔(/*this*/ ref Decoder d) {
     return d.s.Tokens.Depth() - 1;
 }
 
-public static (Kind, int64) StackIndex(this ж<Decoder> Ꮡd, nint i) {
+internal static (Kind, int64) StackIndex⁔(/*this*/ ж<Decoder> Ꮡd, nint i) {
     var s = Ꮡd.Ꮡs.of(decoderState.ᏑTokens).index(i);
     switch (ᐧ) {
     case {} when i > 0 && s.isObject(): {
@@ -1065,15 +1019,13 @@ public static (Kind, int64) StackIndex(this ж<Decoder> Ꮡd, nint i) {
 
 }
 
-public static Pointer StackPointer(this ref Decoder d) {
+internal static Pointer StackPointer⁔(/*this*/ ref Decoder d) {
     return (Pointer)d.s.AppendStackPointer(default, -1);
 }
 
-} partial class jsontextᴛdecoderState {
-
-public static slice<byte> AppendStackPointer(this ref decoderState d, slice<byte> b, nint where) {
+internal static slice<byte> AppendStackPointer⁔(/*this*/ ref decoderState d, slice<byte> b, nint where) {
     d.Names.copyQuotedBuffer(d.buf);
     return d.state.appendStackPointer(b, where);
 }
 
-} // end jsontextᴛdecoderState
+} // end jsontext_package

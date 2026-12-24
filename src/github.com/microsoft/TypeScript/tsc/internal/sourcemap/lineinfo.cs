@@ -2,7 +2,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static sourcemap_package;
 
 partial class sourcemap_package {
 
@@ -18,13 +17,11 @@ public static ж<ECMALineInfo> CreateECMALineInfo(@string text, core.ECMALineSta
     ));
 }
 
-} partial class sourcemapᴛECMALineInfo {
-
-public static nint LineCount(this ref ECMALineInfo li) {
+internal static nint LineCount⁔(/*this*/ ref ECMALineInfo li) {
     return len(li.lineStarts);
 }
 
-public static @string LineText(this ref ECMALineInfo li, nint line) {
+internal static @string LineText⁔(/*this*/ ref ECMALineInfo li, nint line) {
     var pos = li.lineStarts[line];
     core.TextPos end = default;
     if (line + 1 < len(li.lineStarts)) {
@@ -35,4 +32,4 @@ public static @string LineText(this ref ECMALineInfo li, nint line) {
     return li.text.slice(pos, end);
 }
 
-} // end sourcemapᴛECMALineInfo
+} // end sourcemap_package

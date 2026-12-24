@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.semver_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -43,6 +46,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.semver_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(versionComparator))]
@@ -55,12 +63,15 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.semver_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/semver/version.go", "version.cs", "AA0mAAEQggABEIKaAAkU2ILKgtyCAA4aAAMalKSkpoKCpoKCpoKCpsaIgoKUgoKupoqCgqaClIaClIKqgoKGgoKCgpSmqsaCgoKClIKUAAoOgsaClIKCpoKCgoKUlIKCpoKCgriCgoK4goKmlIKCpqamgoKClKaCgg==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/semver/version_range.go", "version_range.cs", "AAgcggABGpoAARAAFCqCgoLGopSCgpSmgriCgoKUuIKCxoLGhIKmgoK4poKCgqamooKkpKSkpKTYgoKmopSCgqKCgqaUgoKUpoKCgqaClMqmtoKCgqaCgqaChNyCgpSWgraCtrbcAAkWgoKCpoKCgoKUgpSCpqKUgoKClIKCpoKClIKCpoKUgoLcgoKmgoKmAAwapoKUgoKmlIKUlIKClKaCtpSCgoKClJSCtoKClNqCgoKUpoKCgoKUpoKm2pSClIKUgoKUlJTK6saC3qaC")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/semver/version.go", "version.cs", "AAwmAAEQggABEIKaAAkUuILKgtyCAAoaAAMalKSkpoKCpoKCpoKCpqaIgoKUgoKupoqCgqaClIaClIKqgoKGgoKCgpSmqqaCgoKClIKU7oKmgpSCgqaCgoKClJSCgqaCgoK4goKCuIKCppSCgqampoKCgpSmgoI=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/semver/version_range.go", "version_range.cs", "AAccggABGpoAARAAEiqCgoKmopSCgpSmgriCgoKUuIKCpoKmhIKmgoK4poKCgqamooKkpKSkpKTYgoKmgpSCgqKCgqaUgoKUpoKSgqaClMqmpoKCgqaCgqaChNyCgpSWgraCtrbcAAkWgoKCpoKCgoKUgpSCpoKUgoKClIKCpoKClIKCpoKUgoLcgoKmgoKmAAwapoKUgoKmlIKUlIKClKaCtpSCgoKClJSCtoKClNqCgoKUpoKCgoKUpoKm2pSClIKUgoKUlJTK6saC3qaC")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.semver_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("semver", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/semver")]
 public static partial class semver_package
 {
@@ -73,7 +84,7 @@ public static partial class semver_package
     // <TypeAccessibility>
     internal partial struct comparatorOperator {}
     internal partial struct partialVersion {}
-    internal partial struct versionComparator {}
+    [GoBoxViews] internal partial struct versionComparator {}
     public partial struct SemverParseError {}
     public partial struct Version {}
     public partial struct VersionRange {}
@@ -101,7 +112,28 @@ public static partial class semver_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(semver_package.SemverParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class semverᴛSemverParseError;
-[GoMethodHost(typeof(semver_package.Version)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class semverᴛVersion;
-[GoMethodHost(typeof(semver_package.VersionRange)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class semverᴛVersionRange;
+[GoMethodHost(typeof(semver_package.SemverParseError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class semverᴛSemverParseError;
+[GoMethodHost(typeof(semver_package.Version)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class semverᴛVersion;
+[GoMethodHost(typeof(semver_package.VersionRange)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class semverᴛVersionRange;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class semverᴛSemverParseError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref SemverParseError e) => semver_package.Error⁔(ref e);
+}
+partial class semverᴛVersion {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Version incrementMajor(this ref Version v) => semver_package.incrementMajor⁔(ref v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Version incrementMinor(this ref Version v) => semver_package.incrementMinor⁔(ref v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Version incrementPatch(this ref Version v) => semver_package.incrementPatch⁔(ref v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Compare(this ж<Version> Ꮡa, ж<Version> Ꮡb) => semver_package.Compare⁔(Ꮡa, Ꮡb);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ref Version v) => semver_package.String⁔(ref v);
+}
+partial class semverᴛVersionRange {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ref VersionRange v) => semver_package.String⁔(ref v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Test(this ref VersionRange v, ж<Version> Ꮡversion) => semver_package.Test⁔(ref v, Ꮡversion);
+}
+// </MethodForwarders>

@@ -4,7 +4,6 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static outputpaths_package;
 
 partial class outputpaths_package {
 
@@ -22,25 +21,21 @@ partial struct OutputPaths {
     internal @string declarationMapPath;
 }
 
-} partial class outputpathsᴛOutputPaths {
-
-public static @string DeclarationFilePath(this ref OutputPaths o) {
+internal static @string DeclarationFilePath⁔(/*this*/ ref OutputPaths o) {
     return o.declarationFilePath;
 }
 
-public static @string JsFilePath(this ref OutputPaths o) {
+internal static @string JsFilePath⁔(/*this*/ ref OutputPaths o) {
     return o.jsFilePath;
 }
 
-public static @string SourceMapFilePath(this ref OutputPaths o) {
+internal static @string SourceMapFilePath⁔(/*this*/ ref OutputPaths o) {
     return o.sourceMapFilePath;
 }
 
-public static @string DeclarationMapPath(this ref OutputPaths o) {
+internal static @string DeclarationMapPath⁔(/*this*/ ref OutputPaths o) {
     return o.declarationMapPath;
 }
-
-} partial class outputpaths_package {
 
 partial struct ForceEmitPaths {
     public bool Dts;
@@ -48,7 +43,7 @@ partial struct ForceEmitPaths {
     public bool DeclarationMap;
 }
 
-public static ж<OutputPaths> GetOutputPathsFor(ж<ast.SourceFile> ᏑsourceFile, ж<core.CompilerOptions> Ꮡoptions, OutputPathsHost host, ForceEmitPaths force) {
+public static partial ж<OutputPaths> GetOutputPathsFor(ж<ast.SourceFile> ᏑsourceFile, ж<core.CompilerOptions> Ꮡoptions, OutputPathsHost host, ForceEmitPaths force) {
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
     ref var options = ref Ꮡoptions.DerefOrNull();
 
@@ -83,7 +78,7 @@ public static bool ForEachEmittedFile(OutputPathsHost host, ж<core.CompilerOpti
     return false;
 }
 
-public static @string GetOutputJSFileName(@string inputFileName, ж<core.CompilerOptions> Ꮡoptions, OutputPathsHost host) {
+public static partial @string GetOutputJSFileName(@string inputFileName, ж<core.CompilerOptions> Ꮡoptions, OutputPathsHost host) {
     ref var options = ref Ꮡoptions.DerefOrNull();
 
     if (options.EmitDeclarationOnly.IsTrue() || isContentMappedFileName(inputFileName, host)) {
@@ -100,7 +95,7 @@ public static @string GetOutputJSFileName(@string inputFileName, ж<core.Compile
     return "";
 }
 
-internal static bool isContentMappedFileName(@string fileName, OutputPathsHost host) {
+internal static partial bool isContentMappedFileName(@string fileName, OutputPathsHost host) {
     return tspath.GetLongestExtensionFromPath(fileName, host.ContentMapperExtensions(), !host.UseCaseSensitiveFileNames()) != ""u8;
 }
 
@@ -142,7 +137,7 @@ public static @string GetOutputExtension(@string fileName, core.JsxEmit jsx) {
 
 }
 
-public static @string GetDeclarationEmitOutputFilePath(@string @file, ж<core.CompilerOptions> Ꮡoptions, OutputPathsHost host) {
+public static partial @string GetDeclarationEmitOutputFilePath(@string @file, ж<core.CompilerOptions> Ꮡoptions, OutputPathsHost host) {
     ref var options = ref Ꮡoptions.DerefOrNull();
 
     ж<@string> outputDir = default;
@@ -154,14 +149,17 @@ public static @string GetDeclarationEmitOutputFilePath(@string @file, ж<core.Co
 
     @string path = default;
     if (outputDir != nil) {
-        path = GetSourceFilePathInNewDirWorker(@file, outputDir.Value, host.GetCurrentDirectory(), host.CommonSourceDirectory(), host.UseCaseSensitiveFileNames());
+        var evalᴛ1 = host.GetCurrentDirectory();
+        var evalᴛ2 = host.CommonSourceDirectory();
+        var evalᴛ3 = host.UseCaseSensitiveFileNames();
+        path = GetSourceFilePathInNewDirWorker(@file, outputDir.Value, evalᴛ1, evalᴛ2, evalᴛ3);
     } else {
         path = @file;
     }
     return ChangeToDeclarationExtension(path, host);
 }
 
-public static @string ChangeToDeclarationExtension(@string path, OutputPathsHost host) {
+public static partial @string ChangeToDeclarationExtension(@string path, OutputPathsHost host) {
     {
         @string extension = tspath.GetLongestExtensionFromPath(path, host.ContentMapperExtensions(), false); if (extension != ""u8) {
             return tspath.RemoveExtension(path, extension) + ".d"u8 + extension + ".ts"u8;
@@ -180,7 +178,7 @@ public static @string GetSourceFilePathInNewDir(@string fileName, @string newDir
     return GetSourceFilePathInNewDirWorker(fileName, newDirPath, currentDirectory, commonSourceDirectory, useCaseSensitiveFileNames);
 }
 
-internal static @string getOutputPathWithoutChangingExtension(@string inputFileName, @string outputDirectory, OutputPathsHost host) {
+internal static partial @string getOutputPathWithoutChangingExtension(@string inputFileName, @string outputDirectory, OutputPathsHost host) {
     if (len(outputDirectory) > 0) {
         return tspath.ResolvePath(outputDirectory, tspath.GetRelativePathFromDirectory(host.CommonSourceDirectory(), inputFileName, new tspath.ComparePathsOptions(
             UseCaseSensitiveFileNames: host.UseCaseSensitiveFileNames(),
@@ -198,16 +196,18 @@ public static @string GetSourceFilePathInNewDirWorker(@string fileName, @string 
     return tspath.CombinePaths(newDirPath, sourceFilePath);
 }
 
-internal static @string getOwnEmitOutputFilePath(@string fileName, ref core.CompilerOptions options, OutputPathsHost host, @string extension) {
+internal static partial @string getOwnEmitOutputFilePath(@string fileName, ref core.CompilerOptions options, OutputPathsHost host, @string extension) {
     @string emitOutputFilePathWithoutExtension = default;
     if (len(options.OutDir) > 0) {
         @string currentDirectory = host.GetCurrentDirectory();
+        var evalᴛ1 = host.CommonSourceDirectory();
+        var evalᴛ2 = host.UseCaseSensitiveFileNames();
         emitOutputFilePathWithoutExtension = tspath.RemoveFileExtension(GetSourceFilePathInNewDir(
             fileName,
             options.OutDir,
             currentDirectory,
-            host.CommonSourceDirectory(),
-            host.UseCaseSensitiveFileNames()));
+            evalᴛ1,
+            evalᴛ2));
     } else {
         emitOutputFilePathWithoutExtension = tspath.RemoveFileExtension(fileName);
     }
@@ -239,9 +239,11 @@ public static @string GetBuildInfoFileName(ж<core.CompilerOptions> Ꮡoptions, 
     @string buildInfoExtensionLess = default;
     if (options.OutDir != ""u8) {
         if (options.RootDir != ""u8) {
-            buildInfoExtensionLess = tspath.ResolvePath(options.OutDir, tspath.GetRelativePathFromDirectory(options.RootDir, configFileExtensionLess, opts));
+            var evalᴛ1 = tspath.GetRelativePathFromDirectory(options.RootDir, configFileExtensionLess, opts);
+            buildInfoExtensionLess = tspath.ResolvePath(options.OutDir, evalᴛ1);
         } else {
-            buildInfoExtensionLess = tspath.CombinePaths(options.OutDir, tspath.GetBaseFileName(configFileExtensionLess));
+            var evalᴛ2 = tspath.GetBaseFileName(configFileExtensionLess);
+            buildInfoExtensionLess = tspath.CombinePaths(options.OutDir, evalᴛ2);
         }
     } else {
         buildInfoExtensionLess = configFileExtensionLess;

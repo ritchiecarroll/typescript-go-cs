@@ -3,7 +3,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 using strings = strings_package;
 using atomic = go.sync.atomic_package;
 using go.sync;
-using static ast_package;
 
 partial class ast_package {
 
@@ -20,13 +19,11 @@ partial struct Symbol {
     public ж<Symbol> ExportSymbol;
 }
 
-} partial class astᴛSymbol {
-
-public static bool IsExternalModule(this ref Symbol s) {
+internal static bool IsExternalModule⁔(/*this*/ ref Symbol s) {
     return (SymbolFlags)(s.Flags & SymbolFlagsModule) != 0 && IsAmbientModuleSymbolName(s.Name);
 }
 
-public static bool IsStatic(this ref Symbol s) {
+internal static bool IsStatic⁔(/*this*/ ref Symbol s) {
     if (s.ValueDeclaration == nil) {
         return false;
     }
@@ -34,14 +31,12 @@ public static bool IsStatic(this ref Symbol s) {
     return (ModifierFlags)(modifierFlags & ModifierFlagsStatic) != 0;
 }
 
-public static SymbolFlags CombinedLocalAndExportSymbolFlags(this ref Symbol s) {
+internal static SymbolFlags CombinedLocalAndExportSymbolFlags⁔(/*this*/ ref Symbol s) {
     if (s.ExportSymbol != nil) {
         return (SymbolFlags)(s.Flags | s.ExportSymbol.Flags);
     }
     return s.Flags;
 }
-
-} partial class ast_package {
 
 partial struct SymbolTable /*map[@string, ж<Symbol>]*/;
 

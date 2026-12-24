@@ -3,7 +3,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 using slices = slices_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
@@ -18,13 +17,9 @@ partial struct TypeMapper {
     internal TypeMapperData data;
 }
 
-} partial class checkerᴛTypeMapper {
-
-public static ж<Type> Map(this ref TypeMapper m, ж<Type> t) { return m.data.Map(t); }
-public static TypeMapperKind Kind(this ref TypeMapper m) { return m.data.Kind(); }
-public static bool MapsThisOnly(this ref TypeMapper m) { return m.data.MapsThisOnly(); }
-
-} partial class checker_package {
+internal static partial ж<Type> Map⁔(/*this*/ ref TypeMapper m, ж<Type> t) { return m.data.Map(t); }
+internal static partial TypeMapperKind Kind⁔(/*this*/ ref TypeMapper m) { return m.data.Kind(); }
+internal static partial bool MapsThisOnly⁔(/*this*/ ref TypeMapper m) { return m.data.MapsThisOnly(); }
 
 partial interface TypeMapperData {
     ж<Type> Map(ж<Type> t);
@@ -32,7 +27,7 @@ partial interface TypeMapperData {
     bool MapsThisOnly();
 }
 
-internal static ж<Type> getMappedType(ж<Type> t, ж<TypeMapper> Ꮡmapper) {
+internal static partial ж<Type> getMappedType(ж<Type> t, ж<TypeMapper> Ꮡmapper) {
     ref var mapper = ref Ꮡmapper.DerefOrNull();
 
     return mapper.Map(getNonDistributedTypeParameter(t));
@@ -45,16 +40,14 @@ internal static ж<TypeMapper> newTypeMapper(slice<ж<Type>> sources, slice<ж<T
     return newArrayTypeMapper(sources, targets);
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<TypeMapper> combineTypeMappers(this ж<Checker> Ꮡc, ж<TypeMapper> m1, ж<TypeMapper> m2) {
+internal static ж<TypeMapper> combineTypeMappers⁔(/*this*/ ж<Checker> Ꮡc, ж<TypeMapper> m1, ж<TypeMapper> m2) {
     if (m1 != nil) {
         return newCompositeTypeMapper(Ꮡc, m1, m2);
     }
     return m2;
 }
 
-internal static ж<Type> mapTypeWithCompositeMapper(this ж<Checker> Ꮡc, ж<Type> t, ж<TypeMapper> m1, ж<TypeMapper> m2) {
+internal static ж<Type> mapTypeWithCompositeMapper⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<TypeMapper> m1, ж<TypeMapper> m2) {
     if (m1 == nil) {
         return getMappedType(t, m2);
     }
@@ -64,8 +57,6 @@ internal static ж<Type> mapTypeWithCompositeMapper(this ж<Checker> Ꮡc, ж<Ty
     }
     return getMappedType(t, m2);
 }
-
-} partial class checker_package {
 
 internal static ж<TypeMapper> mergeTypeMappers(ж<TypeMapper> m1, ж<TypeMapper> m2) {
     if (m1 != nil) {
@@ -88,29 +79,21 @@ internal static ж<TypeMapper> appendTypeMapping(ж<TypeMapper> mapper, ж<Type>
     return newMergedTypeMapper(mapper, newSimpleTypeMapper(getNonDistributedTypeParameter(source), target));
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<TypeMapper> newBackreferenceMapper(this ref Checker c, ж<InferenceContext> Ꮡcontext, nint index) {
+internal static ж<TypeMapper> newBackreferenceMapper⁔(/*this*/ ref Checker c, ж<InferenceContext> Ꮡcontext, nint index) {
     ref var context = ref Ꮡcontext.DerefOrNull();
 
     var forwardInferences = context.inferences.slice(index);
-    var typeParameters = core.Map(forwardInferences, ж<Type> (ж<InferenceInfo> i) => i.typeParameter);
+    var typeParameters = core.Map(forwardInferences, [GoFunc("(*Checker).newBackreferenceMapper.func1")] ж<Type> (ж<InferenceInfo> i) => i.typeParameter);
     return newArrayToSingleTypeMapper(typeParameters, c.unknownType);
 }
-
-} partial class checker_package {
 
 partial struct TypeMapperBase {
     /*embed*/ public TypeMapper TypeMapper;
 }
 
-} partial class checkerᴛTypeMapperBase {
-
-public static ж<Type> Map(this ref TypeMapperBase m, ж<Type> t) { return t; }
-public static TypeMapperKind Kind(this ref TypeMapperBase m) { return TypeMapperKindUnknown; }
-public static bool MapsThisOnly(this ref TypeMapperBase m) { return false; }
-
-} partial class checker_package {
+internal static ж<Type> Map⁔(/*this*/ ref TypeMapperBase m, ж<Type> t) { return t; }
+internal static TypeMapperKind Kind⁔(/*this*/ ref TypeMapperBase m) { return TypeMapperKindUnknown; }
+internal static bool MapsThisOnly⁔(/*this*/ ref TypeMapperBase m) { return false; }
 
 partial struct SimpleTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -129,24 +112,20 @@ internal static ж<TypeMapper> newSimpleTypeMapper(ж<Type> Ꮡsource, ж<Type> 
     return m.of(SimpleTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛSimpleTypeMapper {
-
-public static ж<Type> Map(this ref SimpleTypeMapper m, ж<Type> t) {
+internal static ж<Type> Map⁔(/*this*/ ref SimpleTypeMapper m, ж<Type> t) {
     if (t == m.source) {
         return m.target;
     }
     return t;
 }
 
-public static TypeMapperKind Kind(this ref SimpleTypeMapper m) {
+internal static TypeMapperKind Kind⁔(/*this*/ ref SimpleTypeMapper m) {
     return TypeMapperKindSimple;
 }
 
-public static bool MapsThisOnly(this ref SimpleTypeMapper m) {
+internal static bool MapsThisOnly⁔(/*this*/ ref SimpleTypeMapper m) {
     return isThisTypeParameter(m.source);
 }
-
-} partial class checker_package {
 
 partial struct ArrayTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -162,9 +141,7 @@ internal static ж<TypeMapper> newArrayTypeMapper(slice<ж<Type>> sources, slice
     return m.of(ArrayTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛArrayTypeMapper {
-
-public static ж<Type> Map(this ref ArrayTypeMapper m, ж<Type> t) {
+internal static ж<Type> Map⁔(/*this*/ ref ArrayTypeMapper m, ж<Type> t) {
     foreach (var (i, s) in range(m.sources)) {
         if (t == s) {
             return m.targets[i];
@@ -173,15 +150,13 @@ public static ж<Type> Map(this ref ArrayTypeMapper m, ж<Type> t) {
     return t;
 }
 
-public static TypeMapperKind Kind(this ref ArrayTypeMapper m) {
+internal static TypeMapperKind Kind⁔(/*this*/ ref ArrayTypeMapper m) {
     return TypeMapperKindArray;
 }
 
-public static bool MapsThisOnly(this ref ArrayTypeMapper m) {
+internal static bool MapsThisOnly⁔(/*this*/ ref ArrayTypeMapper m) {
     return len(m.sources) == 1 && isThisTypeParameter(m.sources[0]);
 }
-
-} partial class checker_package {
 
 partial struct ArrayToSingleTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -199,20 +174,16 @@ internal static ж<TypeMapper> newArrayToSingleTypeMapper(slice<ж<Type>> source
     return m.of(ArrayToSingleTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛArrayToSingleTypeMapper {
-
-public static ж<Type> Map(this ref ArrayToSingleTypeMapper m, ж<Type> t) {
+internal static ж<Type> Map⁔(/*this*/ ref ArrayToSingleTypeMapper m, ж<Type> t) {
     if (slices.Contains(m.sources, t)) {
         return m.target;
     }
     return t;
 }
 
-public static bool MapsThisOnly(this ref ArrayToSingleTypeMapper m) {
+internal static bool MapsThisOnly⁔(/*this*/ ref ArrayToSingleTypeMapper m) {
     return len(m.sources) == 1 && isThisTypeParameter(m.sources[0]);
 }
-
-} partial class checker_package {
 
 partial struct DeferredTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -228,9 +199,7 @@ internal static ж<TypeMapper> newDeferredTypeMapper(slice<ж<Type>> sources, sl
     return m.of(DeferredTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛDeferredTypeMapper {
-
-public static ж<Type> Map(this ref DeferredTypeMapper m, ж<Type> t) {
+internal static ж<Type> Map⁔(/*this*/ ref DeferredTypeMapper m, ж<Type> t) {
     foreach (var (i, s) in range(m.sources)) {
         if (t == s) {
             return m.targets[i]();
@@ -239,11 +208,9 @@ public static ж<Type> Map(this ref DeferredTypeMapper m, ж<Type> t) {
     return t;
 }
 
-public static bool MapsThisOnly(this ref DeferredTypeMapper m) {
+internal static bool MapsThisOnly⁔(/*this*/ ref DeferredTypeMapper m) {
     return len(m.sources) == 1 && isThisTypeParameter(m.sources[0]);
 }
-
-} partial class checker_package {
 
 partial struct FunctionTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -257,13 +224,9 @@ internal static ж<TypeMapper> newFunctionTypeMapper(Func<ж<Type>, ж<Type>> fn
     return m.of(FunctionTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛFunctionTypeMapper {
-
-public static ж<Type> Map(this ref FunctionTypeMapper m, ж<Type> t) {
+internal static partial ж<Type> Map⁔(/*this*/ ref FunctionTypeMapper m, ж<Type> t) {
     return m.fn(t);
 }
-
-} partial class checker_package {
 
 partial struct MergedTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -282,17 +245,14 @@ internal static ж<TypeMapper> newMergedTypeMapper(ж<TypeMapper> Ꮡm1, ж<Type
     return m.of(MergedTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛMergedTypeMapper {
-
-public static ж<Type> Map(this ref MergedTypeMapper m, ж<Type> t) {
-    return m.m2.Map(m.m1.Map(t));
+internal static partial ж<Type> Map⁔(/*this*/ ref MergedTypeMapper m, ж<Type> t) {
+    var evalᴛ1 = m.m1.Map(t);
+    return m.m2.Map(evalᴛ1);
 }
 
-public static TypeMapperKind Kind(this ref MergedTypeMapper m) {
+internal static TypeMapperKind Kind⁔(/*this*/ ref MergedTypeMapper m) {
     return TypeMapperKindMerged;
 }
-
-} partial class checker_package {
 
 partial struct CompositeTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -314,17 +274,13 @@ internal static ж<TypeMapper> newCompositeTypeMapper(ж<Checker> Ꮡc, ж<TypeM
     return m.of(CompositeTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛCompositeTypeMapper {
-
-public static ж<Type> Map(this ref CompositeTypeMapper m, ж<Type> t) {
+internal static ж<Type> Map⁔(/*this*/ ref CompositeTypeMapper m, ж<Type> t) {
     var t1 = m.m1.Map(t);
     if (t1 != t) {
         return m.c.instantiateType(t1, m.m2);
     }
     return m.m2.Map(t);
 }
-
-} partial class checker_package {
 
 partial struct InferenceTypeMapper {
     /*embed*/ public TypeMapperBase TypeMapperBase;
@@ -333,9 +289,7 @@ partial struct InferenceTypeMapper {
     internal bool fixing;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<TypeMapper> newInferenceTypeMapper(this ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn, bool fixing) {
+internal static ж<TypeMapper> newInferenceTypeMapper⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceContext> Ꮡn, bool fixing) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var n = ref Ꮡn.DerefOrNull();
 
@@ -347,9 +301,7 @@ internal static ж<TypeMapper> newInferenceTypeMapper(this ж<Checker> Ꮡc, ж<
     return m.of(InferenceTypeMapper.ᏑTypeMapper);
 }
 
-} partial class checkerᴛInferenceTypeMapper {
-
-public static ж<Type> Map(this ref InferenceTypeMapper m, ж<Type> t) {
+internal static ж<Type> Map⁔(/*this*/ ref InferenceTypeMapper m, ж<Type> t) {
     foreach (var (i, inference) in range(m.n.inferences)) {
         if (t == inference.typeParameter) {
             if (m.fixing && !inference.isFixed) {
@@ -363,4 +315,4 @@ public static ж<Type> Map(this ref InferenceTypeMapper m, ж<Type> t) {
     return t;
 }
 
-} // end checkerᴛInferenceTypeMapper
+} // end checker_package

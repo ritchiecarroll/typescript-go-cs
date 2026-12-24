@@ -11,7 +11,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using evaluator = go.github.com.microsoft.TypeScript.tsc.@internal.evaluator_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.math;
-using static checker_package;
 
 partial class checker_package {
 
@@ -415,7 +414,7 @@ partial struct typeFlagNamesᴛ1 /*dyn*/ {
     internal TypeFlags flag;
     internal @string name;
 }
-[GoLazy] partial class lazyᴛtypeFlagNames { internal static array<typeFlagNamesᴛ1> typeFlagNames = new typeFlagNamesᴛ1[]{
+[GoLazy] partial class lazyᴛtypeFlagNames { internal static array<typeFlagNamesᴛ1> typeFlagNames = array<typeFlagNamesᴛ1>([
     new(TypeFlagsAny, "Any"),
     new(TypeFlagsUnknown, "Unknown"),
     new(TypeFlagsUndefined, "Undefined"),
@@ -445,7 +444,7 @@ partial struct typeFlagNamesᴛ1 /*dyn*/ {
     new(TypeFlagsConditional, "Conditional"),
     new(TypeFlagsUnion, "Union"),
     new(TypeFlagsIntersection, "Intersection")
-}.array(); }
+]); }
 
 public static slice<@string> FormatTypeFlags(TypeFlags flags) {
     var result = new slice<@string>(0, bits.OnesCount32((uint32)flags));
@@ -460,15 +459,11 @@ public static slice<@string> FormatTypeFlags(TypeFlags flags) {
     return result;
 }
 
-} partial class checkerᴛTypeFlags {
-
-public static @string String(this TypeFlags f) {
+internal static @string String⁔(/*this*/ TypeFlags f) {
     return strings.Join(FormatTypeFlags(f), "|");
 }
 
-} partial class checkerᴛVarianceFlags {
-
-public static @string String(this VarianceFlags v) {
+internal static @string String⁔(/*this*/ VarianceFlags v) {
     var variance = (VarianceFlags)(v & VarianceFlagsVarianceMask);
     @string result = default;
     switch (variance) {
@@ -504,8 +499,6 @@ public static @string String(this VarianceFlags v) {
     }
     return result;
 }
-
-} partial class checker_package {
 
 partial struct ObjectFlags /*num:uint32*/;
 
@@ -564,9 +557,7 @@ partial struct TypeAlias {
     internal slice<ж<Type>> typeArguments;
 }
 
-} partial class checkerᴛTypeAlias {
-
-public static ж<ast.Symbol> Symbol(this ж<TypeAlias> Ꮡa) {
+internal static ж<ast.Symbol> Symbol⁔(/*this*/ ж<TypeAlias> Ꮡa) {
     ref var a = ref Ꮡa.DerefOrNull();
 
     if (Ꮡa == nil) {
@@ -575,7 +566,7 @@ public static ж<ast.Symbol> Symbol(this ж<TypeAlias> Ꮡa) {
     return a.symbol;
 }
 
-public static slice<ж<Type>> TypeArguments(this ж<TypeAlias> Ꮡa) {
+internal static slice<ж<Type>> TypeArguments⁔(/*this*/ ж<TypeAlias> Ꮡa) {
     ref var a = ref Ꮡa.DerefOrNull();
 
     if (Ꮡa == nil) {
@@ -583,8 +574,6 @@ public static slice<ж<Type>> TypeArguments(this ж<TypeAlias> Ꮡa) {
     }
     return a.typeArguments;
 }
-
-} partial class checker_package {
 
 partial struct Type {
     internal TypeFlags flags;
@@ -596,50 +585,48 @@ partial struct Type {
     internal TypeData data;
 }
 
-} partial class checkerᴛType {
-
-public static TypeId Id(this ref Type t) {
+internal static TypeId Id⁔(/*this*/ ref Type t) {
     return t.id;
 }
 
-public static TypeFlags Flags(this ref Type t) {
+internal static TypeFlags Flags⁔(/*this*/ ref Type t) {
     return t.flags;
 }
 
-public static ObjectFlags ObjectFlags(this ref Type t) {
+internal static ObjectFlags ObjectFlags⁔(/*this*/ ref Type t) {
     return t.objectFlags;
 }
 
-public static ж<IntrinsicType> AsIntrinsicType(this ref Type t) { return t.data._<ж<IntrinsicType>>(); }
-public static ж<LiteralType> AsLiteralType(this ref Type t) { return t.data._<ж<LiteralType>>(); }
-public static ж<UniqueESSymbolType> AsUniqueESSymbolType(this ref Type t) { return t.data._<ж<UniqueESSymbolType>>(); }
-public static ж<TupleType> AsTupleType(this ref Type t) { return t.data._<ж<TupleType>>(); }
-public static ж<InstantiationExpressionType> AsInstantiationExpressionType(this ref Type t) {
+internal static ж<IntrinsicType> AsIntrinsicType⁔(/*this*/ ref Type t) { return t.data._<ж<IntrinsicType>>(); }
+internal static ж<LiteralType> AsLiteralType⁔(/*this*/ ref Type t) { return t.data._<ж<LiteralType>>(); }
+internal static ж<UniqueESSymbolType> AsUniqueESSymbolType⁔(/*this*/ ref Type t) { return t.data._<ж<UniqueESSymbolType>>(); }
+internal static ж<TupleType> AsTupleType⁔(/*this*/ ref Type t) { return t.data._<ж<TupleType>>(); }
+internal static ж<InstantiationExpressionType> AsInstantiationExpressionType⁔(/*this*/ ref Type t) {
     return t.data._<ж<InstantiationExpressionType>>();
 }
-public static ж<MappedType> AsMappedType(this ref Type t) { return t.data._<ж<MappedType>>(); }
-public static ж<ReverseMappedType> AsReverseMappedType(this ref Type t) { return t.data._<ж<ReverseMappedType>>(); }
-public static ж<EvolvingArrayType> AsEvolvingArrayType(this ref Type t) { return t.data._<ж<EvolvingArrayType>>(); }
-public static ж<TypeParameter> AsTypeParameter(this ref Type t) { return t.data._<ж<TypeParameter>>(); }
-public static ж<UnionType> AsUnionType(this ref Type t) { return t.data._<ж<UnionType>>(); }
-public static ж<IntersectionType> AsIntersectionType(this ref Type t) { return t.data._<ж<IntersectionType>>(); }
-public static ж<IndexType> AsIndexType(this ref Type t) { return t.data._<ж<IndexType>>(); }
-public static ж<IndexedAccessType> AsIndexedAccessType(this ref Type t) { return t.data._<ж<IndexedAccessType>>(); }
-public static ж<TemplateLiteralType> AsTemplateLiteralType(this ref Type t) { return t.data._<ж<TemplateLiteralType>>(); }
-public static ж<StringMappingType> AsStringMappingType(this ref Type t) { return t.data._<ж<StringMappingType>>(); }
-public static ж<SubstitutionType> AsSubstitutionType(this ref Type t) { return t.data._<ж<SubstitutionType>>(); }
-public static ж<ConditionalType> AsConditionalType(this ref Type t) { return t.data._<ж<ConditionalType>>(); }
+internal static ж<MappedType> AsMappedType⁔(/*this*/ ref Type t) { return t.data._<ж<MappedType>>(); }
+internal static ж<ReverseMappedType> AsReverseMappedType⁔(/*this*/ ref Type t) { return t.data._<ж<ReverseMappedType>>(); }
+internal static ж<EvolvingArrayType> AsEvolvingArrayType⁔(/*this*/ ref Type t) { return t.data._<ж<EvolvingArrayType>>(); }
+internal static ж<TypeParameter> AsTypeParameter⁔(/*this*/ ref Type t) { return t.data._<ж<TypeParameter>>(); }
+internal static ж<UnionType> AsUnionType⁔(/*this*/ ref Type t) { return t.data._<ж<UnionType>>(); }
+internal static ж<IntersectionType> AsIntersectionType⁔(/*this*/ ref Type t) { return t.data._<ж<IntersectionType>>(); }
+internal static ж<IndexType> AsIndexType⁔(/*this*/ ref Type t) { return t.data._<ж<IndexType>>(); }
+internal static ж<IndexedAccessType> AsIndexedAccessType⁔(/*this*/ ref Type t) { return t.data._<ж<IndexedAccessType>>(); }
+internal static ж<TemplateLiteralType> AsTemplateLiteralType⁔(/*this*/ ref Type t) { return t.data._<ж<TemplateLiteralType>>(); }
+internal static ж<StringMappingType> AsStringMappingType⁔(/*this*/ ref Type t) { return t.data._<ж<StringMappingType>>(); }
+internal static ж<SubstitutionType> AsSubstitutionType⁔(/*this*/ ref Type t) { return t.data._<ж<SubstitutionType>>(); }
+internal static ж<ConditionalType> AsConditionalType⁔(/*this*/ ref Type t) { return t.data._<ж<ConditionalType>>(); }
 
-public static ж<ConstrainedType> AsConstrainedType(this ref Type t) { return t.data.AsConstrainedType(); }
-public static ж<StructuredType> AsStructuredType(this ref Type t) { return t.data.AsStructuredType(); }
-public static ж<ObjectType> AsObjectType(this ref Type t) { return t.data.AsObjectType(); }
-public static ж<TypeReference> AsTypeReference(this ref Type t) { return t.data.AsTypeReference(); }
-public static ж<InterfaceType> AsInterfaceType(this ref Type t) { return t.data.AsInterfaceType(); }
-public static ж<UnionOrIntersectionType> AsUnionOrIntersectionType(this ref Type t) {
+internal static partial ж<ConstrainedType> AsConstrainedType⁔(/*this*/ ref Type t) { return t.data.AsConstrainedType(); }
+internal static partial ж<StructuredType> AsStructuredType⁔(/*this*/ ref Type t) { return t.data.AsStructuredType(); }
+internal static partial ж<ObjectType> AsObjectType⁔(/*this*/ ref Type t) { return t.data.AsObjectType(); }
+internal static partial ж<TypeReference> AsTypeReference⁔(/*this*/ ref Type t) { return t.data.AsTypeReference(); }
+internal static partial ж<InterfaceType> AsInterfaceType⁔(/*this*/ ref Type t) { return t.data.AsInterfaceType(); }
+internal static partial ж<UnionOrIntersectionType> AsUnionOrIntersectionType⁔(/*this*/ ref Type t) {
     return t.data.AsUnionOrIntersectionType();
 }
 
-public static slice<ж<Type>> Distributed(this ж<Type> Ꮡt) {
+internal static slice<ж<Type>> Distributed⁔(/*this*/ ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     switch (ᐧ) {
@@ -653,7 +640,7 @@ public static slice<ж<Type>> Distributed(this ж<Type> Ꮡt) {
     return [Ꮡt];
 }
 
-public static ж<Type> Target(this ref Type t) {
+internal static ж<Type> Target⁔(/*this*/ ref Type t) {
     switch (ᐧ) {
     case {} when (TypeFlags)(t.flags & TypeFlagsObject) != 0: {
         return t.AsObjectType().target;
@@ -674,7 +661,7 @@ public static ж<Type> Target(this ref Type t) {
     throw panic("Unhandled case in Type.Target");
 }
 
-public static ж<TypeMapper> Mapper(this ref Type t) {
+internal static ж<TypeMapper> Mapper⁔(/*this*/ ref Type t) {
     switch (ᐧ) {
     case {} when (TypeFlags)(t.flags & TypeFlagsObject) != 0: {
         return t.AsObjectType().mapper;
@@ -689,7 +676,7 @@ public static ж<TypeMapper> Mapper(this ref Type t) {
     throw panic("Unhandled case in Type.Mapper");
 }
 
-public static slice<ж<Type>> Types(this ref Type t) {
+internal static slice<ж<Type>> Types⁔(/*this*/ ref Type t) {
     switch (ᐧ) {
     case {} when (TypeFlags)(t.flags & TypeFlagsUnionOrIntersection) != 0: {
         return t.AsUnionOrIntersectionType().types;
@@ -701,75 +688,73 @@ public static slice<ж<Type>> Types(this ref Type t) {
     throw panic("Unhandled case in Type.Types");
 }
 
-public static ж<InterfaceType> TargetInterfaceType(this ref Type t) {
+internal static partial ж<InterfaceType> TargetInterfaceType⁔(/*this*/ ref Type t) {
     return t.AsTypeReference().target.AsInterfaceType();
 }
 
-public static ж<TupleType> TargetTupleType(this ref Type t) {
+internal static ж<TupleType> TargetTupleType⁔(/*this*/ ref Type t) {
     return t.AsTypeReference().target.AsTupleType();
 }
 
-public static ж<ast.Symbol> Symbol(this ref Type t) {
+internal static ж<ast.Symbol> Symbol⁔(/*this*/ ref Type t) {
     return t.symbol;
 }
 
-public static ж<TypeAlias> Alias(this ref Type t) {
+internal static ж<TypeAlias> Alias⁔(/*this*/ ref Type t) {
     return t.alias;
 }
 
-public static bool IsUnion(this ref Type t) {
+internal static bool IsUnion⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsUnion) != 0;
 }
 
-public static bool IsString(this ref Type t) {
+internal static bool IsString⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsString) != 0;
 }
 
-public static bool IsIntersection(this ref Type t) {
+internal static bool IsIntersection⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsIntersection) != 0;
 }
 
-public static bool IsStringLiteral(this ref Type t) {
+internal static bool IsStringLiteral⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsStringLiteral) != 0;
 }
 
-public static bool IsNumberLiteral(this ref Type t) {
+internal static bool IsNumberLiteral⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsNumberLiteral) != 0;
 }
 
-public static bool IsBigIntLiteral(this ref Type t) {
+internal static bool IsBigIntLiteral⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsBigIntLiteral) != 0;
 }
 
-public static bool IsEnumLiteral(this ref Type t) {
+internal static bool IsEnumLiteral⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsEnumLiteral) != 0;
 }
 
-public static bool IsBooleanLike(this ref Type t) {
+internal static bool IsBooleanLike⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsBooleanLike) != 0;
 }
 
-public static bool IsStringLike(this ref Type t) {
+internal static bool IsStringLike⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsStringLike) != 0;
 }
 
-public static bool IsClass(this ref Type t) {
+internal static bool IsClass⁔(/*this*/ ref Type t) {
     return (ObjectFlags)(t.objectFlags & ObjectFlagsClass) != 0;
 }
 
-public static bool IsTypeParameter(this ref Type t) {
+internal static bool IsTypeParameter⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsTypeParameter) != 0;
 }
 
-public static bool IsIndex(this ref Type t) {
+internal static bool IsIndex⁔(/*this*/ ref Type t) {
     return (TypeFlags)(t.flags & TypeFlagsIndex) != 0;
 }
 
-public static bool IsTupleType(this ж<Type> Ꮡt) {
+internal static bool IsTupleType⁔(/*this*/ ж<Type> Ꮡt) {
     return isTupleType(Ꮡt);
 }
-
-} partial class checker_package {
 
 partial interface TypeData {
     ж<Type> AsType();
@@ -785,28 +770,20 @@ partial struct TypeBase {
     /*embed*/ public Type Type;
 }
 
-} partial class checkerᴛTypeBase {
-
-public static ж<Type> AsType(this ж<TypeBase> Ꮡt) { return Ꮡt.ᏑType; }
-public static ж<ConstrainedType> AsConstrainedType(this ref TypeBase t) { return default; }
-public static ж<StructuredType> AsStructuredType(this ref TypeBase t) { return default; }
-public static ж<ObjectType> AsObjectType(this ref TypeBase t) { return default; }
-public static ж<TypeReference> AsTypeReference(this ref TypeBase t) { return default; }
-public static ж<InterfaceType> AsInterfaceType(this ref TypeBase t) { return default; }
-public static ж<UnionOrIntersectionType> AsUnionOrIntersectionType(this ref TypeBase t) { return default; }
-
-} partial class checker_package {
+internal static ж<Type> AsType⁔(/*this*/ ж<TypeBase> Ꮡt) { return Ꮡt.ᏑType; }
+internal static ж<ConstrainedType> AsConstrainedType⁔(/*this*/ ref TypeBase t) { return default; }
+internal static ж<StructuredType> AsStructuredType⁔(/*this*/ ref TypeBase t) { return default; }
+internal static ж<ObjectType> AsObjectType⁔(/*this*/ ref TypeBase t) { return default; }
+internal static ж<TypeReference> AsTypeReference⁔(/*this*/ ref TypeBase t) { return default; }
+internal static ж<InterfaceType> AsInterfaceType⁔(/*this*/ ref TypeBase t) { return default; }
+internal static ж<UnionOrIntersectionType> AsUnionOrIntersectionType⁔(/*this*/ ref TypeBase t) { return default; }
 
 partial struct IntrinsicType {
     /*embed*/ public TypeBase TypeBase;
     internal @string intrinsicName;
 }
 
-} partial class checkerᴛIntrinsicType {
-
-public static @string IntrinsicName(this ref IntrinsicType t) { return t.intrinsicName; }
-
-} partial class checker_package {
+internal static @string IntrinsicName⁔(/*this*/ ref IntrinsicType t) { return t.intrinsicName; }
 
 partial struct LiteralType {
     /*embed*/ public TypeBase TypeBase;
@@ -815,25 +792,21 @@ partial struct LiteralType {
     internal ж<Type> regularType;
 }
 
-} partial class checkerᴛLiteralType {
-
-public static any Value(this ref LiteralType t) {
+internal static any Value⁔(/*this*/ ref LiteralType t) {
     return t.value;
 }
 
-public static ж<Type> FreshType(this ref LiteralType t) {
+internal static ж<Type> FreshType⁔(/*this*/ ref LiteralType t) {
     return t.freshType;
 }
 
-public static ж<Type> RegularType(this ref LiteralType t) {
+internal static ж<Type> RegularType⁔(/*this*/ ref LiteralType t) {
     return t.regularType;
 }
 
-public static @string String(this ref LiteralType t) {
+internal static @string String⁔(/*this*/ ref LiteralType t) {
     return ValueToString(t.value);
 }
-
-} partial class checker_package {
 
 partial struct UniqueESSymbolType {
     /*embed*/ public TypeBase TypeBase;
@@ -845,11 +818,7 @@ partial struct ConstrainedType {
     internal ж<Type> resolvedBaseConstraint;
 }
 
-} partial class checkerᴛConstrainedType {
-
-public static ж<ConstrainedType> AsConstrainedType(this ж<ConstrainedType> Ꮡt) { return Ꮡt; }
-
-} partial class checker_package {
+internal static ж<ConstrainedType> AsConstrainedType⁔(/*this*/ ж<ConstrainedType> Ꮡt) { return Ꮡt; }
 
 partial struct StructuredType {
     /*embed*/ public ConstrainedType ConstrainedType;
@@ -861,23 +830,19 @@ partial struct StructuredType {
     internal ж<Type> objectTypeWithoutAbstractConstructSignatures;
 }
 
-} partial class checkerᴛStructuredType {
+internal static ж<StructuredType> AsStructuredType⁔(/*this*/ ж<StructuredType> Ꮡt) { return Ꮡt; }
 
-public static ж<StructuredType> AsStructuredType(this ж<StructuredType> Ꮡt) { return Ꮡt; }
-
-public static slice<ж<Signature>> CallSignatures(this ref StructuredType t) {
+internal static slice<ж<Signature>> CallSignatures⁔(/*this*/ ref StructuredType t) {
     return slices.Clip<slice<ж<Signature>>, ж<Signature>>(t.signatures.slice(0, t.callSignatureCount));
 }
 
-public static slice<ж<Signature>> ConstructSignatures(this ref StructuredType t) {
+internal static slice<ж<Signature>> ConstructSignatures⁔(/*this*/ ref StructuredType t) {
     return slices.Clip<slice<ж<Signature>>, ж<Signature>>(t.signatures.slice(t.callSignatureCount));
 }
 
-public static slice<ж<ast.Symbol>> Properties(this ref StructuredType t) {
+internal static slice<ж<ast.Symbol>> Properties⁔(/*this*/ ref StructuredType t) {
     return t.properties;
 }
-
-} partial class checker_package {
 
 partial struct ObjectType {
     /*embed*/ public StructuredType StructuredType;
@@ -886,11 +851,7 @@ partial struct ObjectType {
     internal map<CacheHashKey, ж<Type>> instantiations;
 }
 
-} partial class checkerᴛObjectType {
-
-public static ж<ObjectType> AsObjectType(this ж<ObjectType> Ꮡt) { return Ꮡt; }
-
-} partial class checker_package {
+internal static ж<ObjectType> AsObjectType⁔(/*this*/ ж<ObjectType> Ꮡt) { return Ꮡt; }
 
 partial struct TypeReference {
     /*embed*/ public ObjectType ObjectType;
@@ -898,11 +859,7 @@ partial struct TypeReference {
     internal slice<ж<Type>> resolvedTypeArguments;
 }
 
-} partial class checkerᴛTypeReference {
-
-public static ж<TypeReference> AsTypeReference(this ж<TypeReference> Ꮡt) { return Ꮡt; }
-
-} partial class checker_package {
+internal static ж<TypeReference> AsTypeReference⁔(/*this*/ ж<TypeReference> Ꮡt) { return Ꮡt; }
 
 partial struct InterfaceType {
     /*embed*/ public TypeReference TypeReference;
@@ -919,36 +876,32 @@ partial struct InterfaceType {
     internal slice<ж<IndexInfo>> declaredIndexInfos;
 }
 
-} partial class checkerᴛInterfaceType {
+internal static ж<InterfaceType> AsInterfaceType⁔(/*this*/ ж<InterfaceType> Ꮡt) { return Ꮡt; }
 
-public static ж<InterfaceType> AsInterfaceType(this ж<InterfaceType> Ꮡt) { return Ꮡt; }
-
-public static slice<ж<Type>> OuterTypeParameters(this ref InterfaceType t) {
+internal static slice<ж<Type>> OuterTypeParameters⁔(/*this*/ ref InterfaceType t) {
     if (len(t.allTypeParameters) == 0) {
         return default;
     }
     return slices.Clip<slice<ж<Type>>, ж<Type>>(t.allTypeParameters.slice(0, t.outerTypeParameterCount));
 }
 
-public static slice<ж<Type>> LocalTypeParameters(this ref InterfaceType t) {
+internal static slice<ж<Type>> LocalTypeParameters⁔(/*this*/ ref InterfaceType t) {
     if (len(t.allTypeParameters) == 0) {
         return default;
     }
     return slices.Clip<slice<ж<Type>>, ж<Type>>(t.allTypeParameters.slice(t.outerTypeParameterCount, len(t.allTypeParameters) - 1));
 }
 
-public static slice<ж<Type>> TypeParameters(this ref InterfaceType t) {
+internal static slice<ж<Type>> TypeParameters⁔(/*this*/ ref InterfaceType t) {
     if (len(t.allTypeParameters) == 0) {
         return default;
     }
     return slices.Clip<slice<ж<Type>>, ж<Type>>(t.allTypeParameters.slice(0, len(t.allTypeParameters) - 1));
 }
 
-public static ж<Type> ThisType(this ref InterfaceType t) {
+internal static ж<Type> ThisType⁔(/*this*/ ref InterfaceType t) {
     return t.thisType;
 }
-
-} partial class checker_package {
 
 partial struct ElementFlags /*num:uint32*/;
 
@@ -967,12 +920,8 @@ partial struct TupleElementInfo {
     internal ж<ast.Node> labeledDeclaration;
 }
 
-} partial class checkerᴛTupleElementInfo {
-
-public static ElementFlags TupleElementFlags(this ref TupleElementInfo t) { return t.flags; }
-public static ж<ast.Node> LabeledDeclaration(this ref TupleElementInfo t) { return t.labeledDeclaration; }
-
-} partial class checker_package {
+internal static ElementFlags TupleElementFlags⁔(/*this*/ ref TupleElementInfo t) { return t.flags; }
+internal static ж<ast.Node> LabeledDeclaration⁔(/*this*/ ref TupleElementInfo t) { return t.labeledDeclaration; }
 
 partial struct TupleType {
     /*embed*/ public InterfaceType InterfaceType;
@@ -983,20 +932,16 @@ partial struct TupleType {
     internal bool @readonly;
 }
 
-} partial class checkerᴛTupleType {
-
-public static nint FixedLength(this ref TupleType t) { return t.fixedLength; }
-public static bool IsReadonly(this ref TupleType t) { return t.@readonly; }
-public static slice<ElementFlags> ElementFlags(this ref TupleType t) {
+internal static nint FixedLength⁔(/*this*/ ref TupleType t) { return t.fixedLength; }
+internal static bool IsReadonly⁔(/*this*/ ref TupleType t) { return t.@readonly; }
+internal static slice<ElementFlags> ElementFlags⁔(/*this*/ ref TupleType t) {
     var elementFlags = new slice<ElementFlags>(len(t.elementInfos));
     foreach (var (i, info) in range(t.elementInfos)) {
         elementFlags[i] = info.flags;
     }
     return elementFlags;
 }
-public static slice<TupleElementInfo> ElementInfos(this ref TupleType t) { return t.elementInfos; }
-
-} partial class checker_package {
+internal static slice<TupleElementInfo> ElementInfos⁔(/*this*/ ref TupleType t) { return t.elementInfos; }
 
 partial struct InstantiationExpressionType {
     /*embed*/ public ObjectType ObjectType;
@@ -1036,15 +981,11 @@ partial struct UnionOrIntersectionType {
     internal slice<ж<ast.Symbol>> resolvedProperties;
 }
 
-} partial class checkerᴛUnionOrIntersectionType {
+internal static ж<UnionOrIntersectionType> AsUnionOrIntersectionType⁔(/*this*/ ж<UnionOrIntersectionType> Ꮡt) { return Ꮡt; }
 
-public static ж<UnionOrIntersectionType> AsUnionOrIntersectionType(this ж<UnionOrIntersectionType> Ꮡt) { return Ꮡt; }
-
-public static slice<ж<Type>> Types(this ref UnionOrIntersectionType t) {
+internal static slice<ж<Type>> Types⁔(/*this*/ ref UnionOrIntersectionType t) {
     return t.types;
 }
-
-} partial class checker_package {
 
 partial struct UnionType {
     /*embed*/ public UnionOrIntersectionType UnionOrIntersectionType;
@@ -1072,11 +1013,7 @@ partial struct TypeParameter {
     internal ж<Type> distributedType;
 }
 
-} partial class checkerᴛTypeParameter {
-
-public static bool IsThisType(this ref TypeParameter t) { return t.isThisType; }
-
-} partial class checker_package {
+internal static bool IsThisType⁔(/*this*/ ref TypeParameter t) { return t.isThisType; }
 
 partial struct IndexFlags /*num:uint32*/;
 
@@ -1091,11 +1028,7 @@ partial struct IndexType {
     internal IndexFlags indexFlags;
 }
 
-} partial class checkerᴛIndexType {
-
-public static ж<Type> Target(this ref IndexType t) { return t.target; }
-
-} partial class checker_package {
+internal static ж<Type> Target⁔(/*this*/ ref IndexType t) { return t.target; }
 
 partial struct IndexedAccessType {
     /*embed*/ public ConstrainedType ConstrainedType;
@@ -1104,12 +1037,8 @@ partial struct IndexedAccessType {
     internal AccessFlags accessFlags;
 }
 
-} partial class checkerᴛIndexedAccessType {
-
-public static ж<Type> ObjectType(this ref IndexedAccessType t) { return t.objectType; }
-public static ж<Type> IndexType(this ref IndexedAccessType t) { return t.indexType; }
-
-} partial class checker_package {
+internal static ж<Type> ObjectType⁔(/*this*/ ref IndexedAccessType t) { return t.objectType; }
+internal static ж<Type> IndexType⁔(/*this*/ ref IndexedAccessType t) { return t.indexType; }
 
 partial struct TemplateLiteralType {
     /*embed*/ public ConstrainedType ConstrainedType;
@@ -1117,23 +1046,15 @@ partial struct TemplateLiteralType {
     internal slice<ж<Type>> types;
 }
 
-} partial class checkerᴛTemplateLiteralType {
-
-public static slice<@string> Texts(this ref TemplateLiteralType t) { return t.texts; }
-public static slice<ж<Type>> Types(this ref TemplateLiteralType t) { return t.types; }
-
-} partial class checker_package {
+internal static slice<@string> Texts⁔(/*this*/ ref TemplateLiteralType t) { return t.texts; }
+internal static slice<ж<Type>> Types⁔(/*this*/ ref TemplateLiteralType t) { return t.types; }
 
 partial struct StringMappingType {
     /*embed*/ public ConstrainedType ConstrainedType;
     internal ж<Type> target;
 }
 
-} partial class checkerᴛStringMappingType {
-
-public static ж<Type> Target(this ref StringMappingType t) { return t.target; }
-
-} partial class checker_package {
+internal static ж<Type> Target⁔(/*this*/ ref StringMappingType t) { return t.target; }
 
 partial struct SubstitutionType {
     /*embed*/ public ConstrainedType ConstrainedType;
@@ -1141,12 +1062,8 @@ partial struct SubstitutionType {
     internal ж<Type> constraint;
 }
 
-} partial class checkerᴛSubstitutionType {
-
-public static ж<Type> BaseType(this ref SubstitutionType t) { return t.baseType; }
-public static ж<Type> SubstConstraint(this ref SubstitutionType t) { return t.constraint; }
-
-} partial class checker_package {
+internal static ж<Type> BaseType⁔(/*this*/ ref SubstitutionType t) { return t.baseType; }
+internal static ж<Type> SubstConstraint⁔(/*this*/ ref SubstitutionType t) { return t.constraint; }
 
 partial struct ConditionalRoot {
     internal ж<ast.ConditionalTypeNode> node;
@@ -1173,12 +1090,8 @@ partial struct ConditionalType {
     internal ж<TypeMapper> combinedMapper;
 }
 
-} partial class checkerᴛConditionalType {
-
-public static ж<Type> CheckType(this ref ConditionalType t) { return t.checkType; }
-public static ж<Type> ExtendsType(this ref ConditionalType t) { return t.extendsType; }
-
-} partial class checker_package {
+internal static ж<Type> CheckType⁔(/*this*/ ref ConditionalType t) { return t.checkType; }
+internal static ж<Type> ExtendsType⁔(/*this*/ ref ConditionalType t) { return t.extendsType; }
 
 partial struct SignatureFlags /*num:uint32*/;
 
@@ -1212,45 +1125,41 @@ partial struct Signature {
     internal ж<CompositeSignature> composite;
 }
 
-} partial class checkerᴛSignature {
-
-public static SignatureId Id(this ref Signature s) {
+internal static SignatureId Id⁔(/*this*/ ref Signature s) {
     return s.id;
 }
 
-public static SignatureFlags Flags(this ref Signature s) {
+internal static SignatureFlags Flags⁔(/*this*/ ref Signature s) {
     return s.flags;
 }
 
-public static slice<ж<Type>> TypeParameters(this ref Signature s) {
+internal static slice<ж<Type>> TypeParameters⁔(/*this*/ ref Signature s) {
     return s.typeParameters;
 }
 
-public static ж<ast.Node> Declaration(this ref Signature s) {
+internal static ж<ast.Node> Declaration⁔(/*this*/ ref Signature s) {
     return s.declaration;
 }
 
-public static ж<Signature> Target(this ref Signature s) {
+internal static ж<Signature> Target⁔(/*this*/ ref Signature s) {
     return s.target;
 }
 
-public static ж<ast.Symbol> ThisParameter(this ref Signature s) {
+internal static ж<ast.Symbol> ThisParameter⁔(/*this*/ ref Signature s) {
     return s.thisParameter;
 }
 
-public static slice<ж<ast.Symbol>> Parameters(this ref Signature s) {
+internal static slice<ж<ast.Symbol>> Parameters⁔(/*this*/ ref Signature s) {
     return s.parameters;
 }
 
-public static bool HasRestParameter(this ref Signature s) {
+internal static bool HasRestParameter⁔(/*this*/ ref Signature s) {
     return (SignatureFlags)(s.flags & SignatureFlagsHasRestParameter) != 0;
 }
 
-public static nint MinArgumentCount(this ref Signature s) {
+internal static nint MinArgumentCount⁔(/*this*/ ref Signature s) {
     return (nint)s.minArgumentCount;
 }
-
-} partial class checker_package {
 
 partial struct CompositeSignature {
     internal bool isUnion;
@@ -1271,25 +1180,21 @@ partial struct TypePredicate {
     internal ж<Type> t;
 }
 
-} partial class checkerᴛTypePredicate {
-
-public static ж<Type> Type(this ref TypePredicate typePredicate) {
+internal static ж<Type> Type⁔(/*this*/ ref TypePredicate typePredicate) {
     return typePredicate.t;
 }
 
-public static TypePredicateKind Kind(this ref TypePredicate typePredicate) {
+internal static TypePredicateKind Kind⁔(/*this*/ ref TypePredicate typePredicate) {
     return typePredicate.kind;
 }
 
-public static int32 ParameterIndex(this ref TypePredicate typePredicate) {
+internal static int32 ParameterIndex⁔(/*this*/ ref TypePredicate typePredicate) {
     return typePredicate.parameterIndex;
 }
 
-public static @string ParameterName(this ref TypePredicate typePredicate) {
+internal static @string ParameterName⁔(/*this*/ ref TypePredicate typePredicate) {
     return typePredicate.parameterName;
 }
-
-} partial class checker_package {
 
 partial struct IndexInfo {
     internal ж<Type> keyType;
@@ -1300,25 +1205,21 @@ partial struct IndexInfo {
     internal slice<ж<ast.Node>> components;
 }
 
-} partial class checkerᴛIndexInfo {
-
-public static ж<Type> KeyType(this ref IndexInfo info) {
+internal static ж<Type> KeyType⁔(/*this*/ ref IndexInfo info) {
     return info.keyType;
 }
 
-public static ж<Type> ValueType(this ref IndexInfo info) {
+internal static ж<Type> ValueType⁔(/*this*/ ref IndexInfo info) {
     return info.valueType;
 }
 
-public static bool IsReadonly(this ref IndexInfo info) {
+internal static bool IsReadonly⁔(/*this*/ ref IndexInfo info) {
     return info.isReadonly;
 }
 
-public static ж<ast.Node> Declaration(this ref IndexInfo info) {
+internal static ж<ast.Node> Declaration⁔(/*this*/ ref IndexInfo info) {
     return info.declaration;
 }
-
-} partial class checker_package {
 
 partial struct Ternary /*num:int8*/;
 
@@ -1327,7 +1228,7 @@ public static Ternary TernaryUnknown => 1;
 public static Ternary TernaryMaybe => 3;
 public static Ternary TernaryTrue => -1;
 
-// type TypeComparer is a methodless func type — rendered inline as its base delegate
+public delegate Ternary TypeComparer(ж<Type> s, ж<Type> t, bool reportErrors);
 
 partial struct LanguageFeatureMinimumTargetMap {
     public core.ScriptTarget Exponentiation;

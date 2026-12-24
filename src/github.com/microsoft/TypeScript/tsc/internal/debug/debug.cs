@@ -1,7 +1,7 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using fmt = fmt_package;
-using ꓸꓸꓸany = Span<any>;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class debug_package {
 
@@ -18,8 +18,8 @@ public partial interface FailBadSyntaxKind_node /*dyn*/ {
     @string KindString();
 }
 
-public static void FailBadSyntaxKind(FailBadSyntaxKind_node node, params ꓸꓸꓸany messageʗp) {
-    var message = messageʗp.sslice();
+public static partial void FailBadSyntaxKind(FailBadSyntaxKind_node node, params ꓸꓸꓸany messageʗp) {
+    var message = messageʗp.slice();
 
     @string msg = default;
     if (len(message) == 0) {
@@ -30,8 +30,8 @@ public static void FailBadSyntaxKind(FailBadSyntaxKind_node node, params ꓸꓸ�
     Fail(fmt.Sprintf("%s\nNode %s was unexpected."u8, msg, node.KindString()));
 }
 
-public static void AssertNever(any member, params ꓸꓸꓸany messageʗp) {
-    var message = messageʗp.sslice();
+public static partial void AssertNever(any member, params ꓸꓸꓸany messageʗp) {
+    var message = messageʗp.slice();
 
     @string msg = default;
     if (len(message) == 0) {
@@ -51,7 +51,7 @@ public static void AssertNever(any member, params ꓸꓸꓸany messageʗp) {
 }
 
 public static void Assert(bool value, params ꓸꓸꓸany messageʗp) {
-    var message = messageʗp.sslice();
+    var message = messageʗp;
 
     if (value) {
         return;
@@ -60,7 +60,7 @@ public static void Assert(bool value, params ꓸꓸꓸany messageʗp) {
 }
 
 internal static void assertSlow(params ꓸꓸꓸany messageʗp) {
-    var message = messageʗp.sslice();
+    var message = messageʗp.slice();
 
     @string msg = default;
     if (len(message) > 0) {

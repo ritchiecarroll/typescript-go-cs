@@ -12,7 +12,7 @@ using iter = iter_package;
 partial class tsoptions_package {
 
 internal static Func<ж<core.CompilerOptions>, any> computeFn<T>(Func<ж<core.CompilerOptions>, T> fn) {
-    return (ж<core.CompilerOptions> opts) => (fn(opts)).OrTypedNilOf();
+    return [GoFunc("computeFn[...].func1")] (ж<core.CompilerOptions> opts) => (fn(opts)).OrTypedNilOf();
 }
 
 partial struct impliedOption {
@@ -21,7 +21,8 @@ partial struct impliedOption {
     internal Func<ж<core.CompilerOptions>, any> compute;
 }
 
-internal static slice<impliedOption> impliedOptions = slice<impliedOption>([
+internal static slice<impliedOption> impliedOptions;
+internal static void initᴛimpliedOptions() { impliedOptions = slice<impliedOption>([
     new(name: "Module", dependencies: ["Target"], compute: computeFn<core.ModuleKind>(((Func<ж<core.CompilerOptions>, core.ModuleKind>)(global::go.github.com.microsoft.TypeScript.tsc.@internal.coreᴛCompilerOptions.GetEmitModuleKind)))),
     new(name: "ModuleResolution", dependencies: ["Module", "Target"], compute: computeFn<core.ModuleResolutionKind>(((Func<ж<core.CompilerOptions>, core.ModuleResolutionKind>)(global::go.github.com.microsoft.TypeScript.tsc.@internal.coreᴛCompilerOptions.GetModuleResolutionKind)))),
     new(name: "ModuleDetection", dependencies: ["Module", "Target"], compute: computeFn<core.ModuleDetectionKind>(((Func<ж<core.CompilerOptions>, core.ModuleDetectionKind>)(global::go.github.com.microsoft.TypeScript.tsc.@internal.coreᴛCompilerOptions.GetEmitModuleDetectionKind)))),
@@ -36,7 +37,7 @@ internal static slice<impliedOption> impliedOptions = slice<impliedOption>([
     new(name: "ResolveJsonModule", dependencies: ["ModuleResolution", "Module", "Target"], compute: computeFn<bool>(((Func<ж<core.CompilerOptions>, bool>)(global::go.github.com.microsoft.TypeScript.tsc.@internal.coreᴛCompilerOptions.GetResolveJsonModule)))),
     new(name: "AllowJs", dependencies: ["CheckJs"], compute: computeFn<bool>(((Func<ж<core.CompilerOptions>, bool>)(global::go.github.com.microsoft.TypeScript.tsc.@internal.coreᴛCompilerOptions.GetAllowJS)))),
     new(name: "AllowImportingTsExtensions", dependencies: ["RewriteRelativeImportExtensions"], compute: computeFn<bool>(((Func<ж<core.CompilerOptions>, bool>)(global::go.github.com.microsoft.TypeScript.tsc.@internal.coreᴛCompilerOptions.GetAllowImportingTsExtensions))))
-]);
+]); }
 
 partial struct TSConfig {
     public ж<collections.OrderedMap<@string, any>> CompilerOptions; /*`json:"compilerOptions"`*/
@@ -49,8 +50,6 @@ partial struct TSConfig {
 
 public static ж<TSConfig> ConvertToTSConfig(ж<ParsedCommandLine> ᏑconfigParseResult, @string configFileName) {
     ref var configParseResult = ref ᏑconfigParseResult.DerefOrNull();
-    var filesᴷ = new stackAppend<@string>(moves: true);
-    var referencesᴷ = new stackAppend<any>(moves: true);
 
     if (configFileName == ""u8) {
         configFileName = "tsconfig.json";
@@ -65,7 +64,7 @@ public static ж<TSConfig> ConvertToTSConfig(ж<ParsedCommandLine> ᏑconfigPars
     foreach (var (_, f) in range(configParseResult.FileNames())) {
         @string normalizedFilePath = tspath.GetNormalizedAbsolutePath(f, configParseResult.GetCurrentDirectory());
         @string relativePath = tspath.GetRelativePathFromFile(normalizedConfigPath, normalizedFilePath, comparePathsOptions);
-        files = append(filesᴷ, files, relativePath);
+        files = append(files, relativePath);
     }
 
     var optionMap = serializeCompilerOptions(ᏑconfigParseResult.CompilerOptions(), normalizedConfigPath, comparePathsOptions);
@@ -91,14 +90,12 @@ public static ж<TSConfig> ConvertToTSConfig(ж<ParsedCommandLine> ᏑconfigPars
             if (r.Circular) {
                 @ref.Set(circularˢ, true);
             }
-            references = append(referencesᴷ, references, (any)(@ref.OrTypedNil()));
+            references = append(references, (any)(@ref.OrTypedNil()));
         }
-        references = move2heap(referencesᴷ, references);
         config.References = references;
     }
 
     if (len(files) > 0) {
-        files = move2heap(filesᴷ, files);
         config.Files = files;
     }
 
@@ -130,10 +127,23 @@ internal static slice<@string> filterSameAsDefaultInclude(slice<@string> specs) 
 }
 
 internal static @string getNameOfCompilerOptionValue(any value, ж<collections.OrderedMap<@string, any>> enumMap) {
-    foreach (var (k, v) in range<@string, any>(enumMap.Entries().Invoke)) {
+    @string retᴛ1 = default;
+    // for k, v := range enumMap.Entries()
+    var seqᴛ1 = enumMap.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    nint nextᴛ1 = default;
+    seqᴛ1([GoFunc("getNameOfCompilerOptionValue-range1")] (@string k, any v) => {
+        rangeᴛ1.Enter();
         if (AreEqual(v, value)) {
-            return k;
+            retᴛ1 = k;
+            nextᴛ1 = -1;
+            return rangeᴛ1.Break();
         }
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    if (nextᴛ1 == -1) {
+        return retᴛ1;
     }
     return "";
 }
@@ -254,14 +264,28 @@ internal static ж<collections.OrderedMap<@string, any>> serializeCompilerOption
 }
 
 internal static @string serializeEnumValue(any value, ж<collections.OrderedMap<@string, any>> enumMap) {
+    @string retᴛ1 = default;
+
     var rv = reflect.ValueOf(value);
     if (rv.CanInt()) {
         var intVal = rv.Int();
-        foreach (var (k, v) in range<@string, any>(enumMap.Entries().Invoke)) {
+        // for k, v := range enumMap.Entries()
+        var seqᴛ1 = enumMap.Entries();
+        var rangeᴛ1 = new golib.RangeFuncState();
+        nint nextᴛ1 = default;
+        seqᴛ1([GoFunc("serializeEnumValue-range1")] (@string k, any v) => {
+            rangeᴛ1.Enter();
             var ev = reflect.ValueOf(v);
             if (ev.CanInt() && ev.Int() == intVal) {
-                return k;
+                retᴛ1 = k;
+                nextᴛ1 = -1;
+                return rangeᴛ1.Break();
             }
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
+        if (nextᴛ1 == -1) {
+            return retᴛ1;
         }
     }
     return getNameOfCompilerOptionValue(value, enumMap);
@@ -271,9 +295,16 @@ internal static void addImpliedOptions(ж<collections.OrderedMap<@string, any>> 
     ref var optionMap = ref ᏑoptionMap.DerefOrNull();
 
     var provided = new map<@string, bool>(ᏑoptionMap.Size());
-    foreach (var k in range<@string>(ᏑoptionMap.Keys().Invoke)) {
-        provided[k] = true;
-    }
+    // for k := range optionMap.Keys()
+    var seqᴛ1 = ᏑoptionMap.Keys();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    var providedʗ1 = provided;
+    seqᴛ1([GoFunc("addImpliedOptions-range1")] (@string k) => {
+        rangeᴛ1.Enter();
+        providedʗ1[k] = true;
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
 
     var defaultOpts = Ꮡ(new core.CompilerOptions());
 

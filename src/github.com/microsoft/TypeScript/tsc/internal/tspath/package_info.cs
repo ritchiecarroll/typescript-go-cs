@@ -15,6 +15,9 @@ global using stringutilꓸComparison = nint;
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -43,6 +46,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -53,11 +61,14 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tspath/extension.go", "extension.cs", "ABUykpKCkpKSkpKSkpKmgqaUhIKCuKaCgpSClKaCgoKmpoKmgoKCpqaCgoKmpoKmgqaCpoKmgqaCpoKCgoKmgoKCpqaClKSkpIKClAAEEoKCgoKClIKUlKaCAAIQgoKCgoKUlKaCgpSCloKClA==")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tspath/ignoredpaths.go", "ignoredpaths.cs", "6tyCgoKm")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tspath/path.go", "path.cs", "ABY2gqiCqoKogoKqggACIIKmggACJqaUgoKClJSYgoaCgqaigpSChJSClKamgoKmgoKCgpSmgqaCgpSCgpSCgoKmpoKCgpSWgoKmgoKCpqiCgpSCgrqCqIKCgoKCmoKCgoKChpSEuJSopoKCgpSmgpaCgqqCxoLGgoKmgoKmpoKmooKUgoKCgpSClIKCgoKUgqaUAAMWooKClJSmgoKClKaCgqaChIKUhIKUgqaCgpSUgpSCgoKClIS4pqaCgoKmgoKClpSUgoKClIKUpoKGgoKCgoKChIKCgoKClKaEgoKUgpSWgoKUlIKEgoKUhIKCgpSmlIKClJSClIKClJSUgoKUgpSClJSClIKUgpSmhIKWgoKEgpSogoKCpoKogoKWgqiCgpSCvIKClIKChIKWgpSCgoKmgoKmlIKopoKCgpSCgpSmgoKUAAIagoKUgoKUqoKCgoKUgpQAAi6ClIKCgoKCgoKUgqaCgpSCgoKClAABGKaCgpS4goKClJSmgoKUxoLGgoKUpoKCpsaCyoKClIKCgoKCgoKCpoLKgqaClIKEgoKWgoKmpoKClIKmgqaCgqamgsyCgoKClJSmAAI6gpaCgqqCAAIchoKmgoKClKaCgoKCgoKCuKaCgoKCpqaCgpSCgoKmpoaCpoKmgqaqgoKUpogACRCCpoLGgoKUgpSClIKqgoKCgqqCgoKqgoKCgoKCpqaCpoKmgoKCgpSClIKCgqaCgoKClJSCuMyCgpTGgqqKgoKClJSmgoKCgqaCgoKmuIKqgqaCgpQAAha8gpSClIKClKaCgoKCgpS4goKCpvaigpaCgoK4goKCgoKEgoiCgoKUAAQQgoKCgoKCppTKpoKCpoKCgpSogg==", "108-110:1;111-114:2;715-720:1;1106-1112:1;1134-1136:1", "", "1077=HasPrefix/2/2/1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tspath/path.go", "path.cs", "ABQ2gqiCqoKogoKqggACIIKmggACJqaUgoKClJSYgoaCgqaigpSChJSClKamgoKmgoKCgpSmgqaCgpSCgpSCgoKmpoKCgpSWgoKmgoKCpqiCgpSCgrqCqIKCgoKCmoKCgoKChpSEuJSopoKCgpSmgpaCgqqCpoKmgoKmgoKmpoKmgoKUgoKCgpSClIKCgoKUgqaUAAIWooKClJSmgoKClKaCgqaChIKUhIKUgqaCgpSUgpSCgoKClIS4pqaCgoKmgoKClpSUgoKClIKUpoKGgoKCgoKChIKCgoKClKaEgoKUgpSWgoKUlIKEgoKUhIKCgpSmlIKClJSClIKClJSUgoKUgpSClJSClIKUgpSmhIKWgoKEgpSogoKCpoKogoKWgqiCgpSCvIKClIKChIKWgpSCgoKmgoKmlIKopoKCgpSCgpSmgoKUAAIagoKUgoKUqoKCgoKUgpQAAi6ClIKCgoKCgoKUgqaCgpSCgoKClAABGKaCgpS4goKClJSmgoKUpoKmgoKUpoKCpqaCqoKClIKCgoKCgoKCpoLKgqaClIKEgoKWgoKmpoKClIKmgqaCgqamgsyCgoKClJSmAAI6gpaCgqqCAAIchoKmgoKClKaCgoKCgoKCuKaCgoKCpqaCgpSCgoKmpoaCpoKmgqaqgoKUpogABxCCpoKmgoKUgpSClIKqgoKCgqqCgoKqgoKCgoKCpqaCpoKmgoKCgpSClIKCgqaCgoKClJSCuKyCgpSmgqqKgoKClJSmgoKCgqaCgoKmuIKqgqaCgpQAAhasgpSClIKClKaCgoKCgpS4goKCpvaCgpaCgoK4goKCgoKEgoiCgoKUAAQQgoKCgoKCppTKpoKCpoKCgpSogg==", "108-110:1;111-114:2;715-720:1;1106-1112:1;1134-1136:1", "", "1049=HasPrefix/2/2/1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("tspath", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/tspath")]
 public static partial class tspath_package
 {
@@ -72,6 +83,13 @@ public static partial class tspath_package
     public partial struct ComparePathsOptions {}
     public partial struct Path {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -95,6 +113,23 @@ public static partial class tspath_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(tspath_package.ComparePathsOptions)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tspathᴛComparePathsOptions;
-[GoMethodHost(typeof(tspath_package.Path)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tspathᴛPath;
+[GoMethodHost(typeof(tspath_package.ComparePathsOptions)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tspathᴛComparePathsOptions;
+[GoMethodHost(typeof(tspath_package.Path)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tspathᴛPath;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class tspathᴛComparePathsOptions {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Func<@string, @string, nint> GetComparer(this ComparePathsOptions o) => tspath_package.GetComparer⁔(o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Func<@string, @string, bool> getEqualityComparer(this ComparePathsOptions o) => tspath_package.getEqualityComparer⁔(o);
+}
+partial class tspathᴛPath {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Path GetDirectoryPath(this Path p) => tspath_package.GetDirectoryPath⁔(p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Path RemoveTrailingDirectorySeparator(this Path p) => tspath_package.RemoveTrailingDirectorySeparator⁔(p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Path EnsureTrailingDirectorySeparator(this Path p) => tspath_package.EnsureTrailingDirectorySeparator⁔(p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ContainsPath(this Path p, Path child) => tspath_package.ContainsPath⁔(p, child);
+}
+// </MethodForwarders>

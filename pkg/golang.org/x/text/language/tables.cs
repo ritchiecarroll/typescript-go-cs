@@ -89,9 +89,9 @@ internal static UntypedInt _Zzzz => 261;
 ]; }
 
 [GoLazy] partial class lazyᴛparadigmLocales { internal static slice<array<uint16>> paradigmLocales = GoReflect.WithElemDims(new slice<array<uint16>>(3){
-    [0] = new uint16[]{0x139, 0x0, 0x7c}.array(),
-    [1] = new uint16[]{0x13e, 0x0, 0x1f}.array(),
-    [2] = new uint16[]{0x3c0, 0x41, 0xef}.array()
+    [0] = array<uint16>([0x139, 0x0, 0x7c]),
+    [1] = array<uint16>([0x13e, 0x0, 0x1f]),
+    [2] = array<uint16>([0x3c0, 0x41, 0xef])
 }, 3); }
 
 partial struct mutualIntelligibility {

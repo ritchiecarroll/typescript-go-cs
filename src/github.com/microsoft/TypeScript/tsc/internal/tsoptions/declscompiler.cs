@@ -1034,7 +1034,8 @@ internal static void initᴛoptionsForCompiler() { optionsForCompiler = [
         DefaultValueDescription: core.TSUnknown))
 ]; }
 
-internal static reflect.Type optionsType = reflect.TypeFor<core.CompilerOptions>();
+internal static reflect.Type optionsType;
+internal static void initᴛoptionsType() { optionsType = reflect.TypeFor<core.CompilerOptions>(); }
 
 internal static bool optionsHaveChanges(ж<core.CompilerOptions> oldOptions, ж<core.CompilerOptions> newOptions, Func<ж<CommandLineOption>, bool> declFilter) {
     if (oldOptions == newOptions) {
@@ -1045,7 +1046,7 @@ internal static bool optionsHaveChanges(ж<core.CompilerOptions> oldOptions, ж<
     }
     ref var oldOptionsValue = ref heap<reflect.Value>(reflect.ValueOf(oldOptions.OrTypedNil()).Elem(), out var ᏑoldOptionsValue);
     var oldOptionsValueʗ1 = oldOptionsValue;
-    return ForEachCompilerOptionValue(newOptions, declFilter, (ж<CommandLineOption> option, reflect.Value value, nint i) => {
+    return ForEachCompilerOptionValue(newOptions, declFilter, [GoFunc("optionsHaveChanges.func1")] (ж<CommandLineOption> option, reflect.Value value, nint i) => {
         var newValue = value.Interface();
         var oldValue = oldOptionsValueʗ1.Field(i).Interface();
         if (option.strictFlag) {
@@ -1075,15 +1076,15 @@ public static bool ForEachCompilerOptionValue(ж<core.CompilerOptions> options, 
 }
 
 public static bool CompilerOptionsAffectSemanticDiagnostics(ж<core.CompilerOptions> oldOptions, ж<core.CompilerOptions> newOptions) {
-    return optionsHaveChanges(oldOptions, newOptions, (ж<CommandLineOption> option) => option.AffectsSemanticDiagnostics);
+    return optionsHaveChanges(oldOptions, newOptions, [GoFunc("CompilerOptionsAffectSemanticDiagnostics.func1")] (ж<CommandLineOption> option) => option.AffectsSemanticDiagnostics);
 }
 
 public static bool CompilerOptionsAffectDeclarationPath(ж<core.CompilerOptions> oldOptions, ж<core.CompilerOptions> newOptions) {
-    return optionsHaveChanges(oldOptions, newOptions, (ж<CommandLineOption> option) => option.AffectsDeclarationPath);
+    return optionsHaveChanges(oldOptions, newOptions, [GoFunc("CompilerOptionsAffectDeclarationPath.func1")] (ж<CommandLineOption> option) => option.AffectsDeclarationPath);
 }
 
 public static bool CompilerOptionsAffectEmit(ж<core.CompilerOptions> oldOptions, ж<core.CompilerOptions> newOptions) {
-    return optionsHaveChanges(oldOptions, newOptions, (ж<CommandLineOption> option) => option.AffectsEmit);
+    return optionsHaveChanges(oldOptions, newOptions, [GoFunc("CompilerOptionsAffectEmit.func1")] (ж<CommandLineOption> option) => option.AffectsEmit);
 }
 
 } // end tsoptions_package

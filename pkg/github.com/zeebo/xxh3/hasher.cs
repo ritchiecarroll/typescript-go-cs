@@ -3,7 +3,6 @@ namespace go.github.com.zeebo;
 using binary = encoding.binary_package;
 using hash = hash_package;
 using encoding;
-using static xxh3_package;
 
 partial class xxh3_package {
 
@@ -36,18 +35,16 @@ public static ж<Hasher> NewSeed(uint64 seed) {
     return Ꮡh;
 }
 
-} partial class xxh3ᴛHasher {
-
-public static void Reset(this ref Hasher h) {
-    h.acc.Assign(new u64[]{
+internal static void Reset⁔(/*this*/ ref Hasher h) {
+    h.acc.Assign(array<u64>([
         prime32_3, prime64_1, prime64_2, prime64_3,
         prime64_4, prime32_2, prime64_5, prime32_1
-    }.array());
+    ]));
     h.blk = 0;
     h.len = 0;
 }
 
-public static void ResetSeed(this ref Hasher h, uint64 seed) {
+internal static void ResetSeed⁔(/*this*/ ref Hasher h, uint64 seed) {
     h.Reset();
     if (h.seed == 0 && seed != 0) {
         h.key = new ptr(b: new slice<byte>(secretSize));
@@ -60,31 +57,33 @@ public static void ResetSeed(this ref Hasher h, uint64 seed) {
     h.seed = seed;
 }
 
-public static nint BlockSize(this ref Hasher h) { return _stripe; }
+internal static nint BlockSize⁔(/*this*/ ref Hasher h) { return _stripe; }
 
-public static nint Size(this ref Hasher h) { return 8; }
+internal static nint Size⁔(/*this*/ ref Hasher h) { return 8; }
 
-public static slice<byte> Sum(this ref Hasher h, slice<byte> b) {
+internal static slice<byte> Sum⁔(/*this*/ ref Hasher h, slice<byte> b) {
     array<byte> tmp = new(8);
-    binary.BigEndian.PutUint64(tmp[..], h.Sum64());
+    var evalᴛ1 = tmp[..];
+    var evalᴛ2 = h.Sum64();
+    binary.BigEndian.PutUint64(evalᴛ1, evalᴛ2);
     return appendꓸꓸꓸ(b, tmp[..]);
 }
 
-public static (nint, error) Write(this ж<Hasher> Ꮡh, slice<byte> buf) {
+internal static (nint, error) Write⁔(/*this*/ ж<Hasher> Ꮡh, slice<byte> buf) {
     Ꮡh.update(buf);
     return (len(buf), default);
 }
 
-public static (nint, error) WriteString(this ж<Hasher> Ꮡh, @string buf) {
+internal static (nint, error) WriteString⁔(/*this*/ ж<Hasher> Ꮡh, @string buf) {
     Ꮡh.updateString(buf);
     return (len(buf), default);
 }
 
-internal static void update(this ж<Hasher> Ꮡh, slice<byte> buf) {
+internal static void update⁔(/*this*/ ж<Hasher> Ꮡh, slice<byte> buf) {
     Ꮡh.updateString((@string)buf);
 }
 
-internal static void updateString(this ж<Hasher> Ꮡh, @string buf) {
+internal static void updateString⁔(/*this*/ ж<Hasher> Ꮡh, @string buf) {
     ref var h = ref Ꮡh.DerefOrNull();
 
     if (h.key.b == nil) {
@@ -94,15 +93,15 @@ internal static void updateString(this ж<Hasher> Ꮡh, @string buf) {
 
     while (h.len == 0 && len(buf) > len(h.buf)) {
         if (hasAVX512) {
-            accumBlockAVX512(ref nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
+            accumBlockAVX512(ref builtin.nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
         } else if (hasAVX2) {
-            accumBlockAVX2(ref nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
+            accumBlockAVX2(ref builtin.nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
         } else if (hasSSE2) {
-            accumBlockSSE(ref nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
+            accumBlockSSE(ref builtin.nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
         } else if (hasNEON) {
-            accumBlockNEON(ref nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
+            accumBlockNEON(ref builtin.nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
         } else {
-            accumBlockScalar(ref nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
+            accumBlockScalar(ref builtin.nonnil(ref h).acc, new ptr(b: slice<byte>(buf[..(int)(_block)])), h.key);
         }
         buf = buf[(int)(_block)..];
         h.blk++;
@@ -117,15 +116,15 @@ internal static void updateString(this ж<Hasher> Ꮡh, @string buf) {
         }
 
         if (hasAVX512) {
-            accumBlockAVX512(ref nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
+            accumBlockAVX512(ref builtin.nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
         } else if (hasAVX2) {
-            accumBlockAVX2(ref nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
+            accumBlockAVX2(ref builtin.nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
         } else if (hasSSE2) {
-            accumBlockSSE(ref nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
+            accumBlockSSE(ref builtin.nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
         } else if (hasNEON) {
-            accumBlockNEON(ref nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
+            accumBlockNEON(ref builtin.nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
         } else {
-            accumBlockScalar(ref nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
+            accumBlockScalar(ref builtin.nonnil(ref h).acc, new ptr(b: h.buf[..]), h.key);
         }
 
         h.blk++;
@@ -134,7 +133,7 @@ internal static void updateString(this ж<Hasher> Ꮡh, @string buf) {
     }
 }
 
-public static uint64 Sum64(this ref Hasher h) {
+internal static uint64 Sum64⁔(/*this*/ ref Hasher h) {
     if (h.key.b == nil) {
         h.key = key;
         h.Reset();
@@ -170,10 +169,18 @@ public static uint64 Sum64(this ref Hasher h) {
         acc += mulFold64((u64)(accs[6] ^ (uint64)key64_059), (u64)(accs[7] ^ (uint64)key64_067));
     } else {
         var secret = h.key;
-        acc += mulFold64((u64)(accs[0] ^ readU64(secret, 11)), (u64)(accs[1] ^ readU64(secret, 19)));
-        acc += mulFold64((u64)(accs[2] ^ readU64(secret, 27)), (u64)(accs[3] ^ readU64(secret, 35)));
-        acc += mulFold64((u64)(accs[4] ^ readU64(secret, 43)), (u64)(accs[5] ^ readU64(secret, 51)));
-        acc += mulFold64((u64)(accs[6] ^ readU64(secret, 59)), (u64)(accs[7] ^ readU64(secret, 67)));
+        var evalᴛ1 = readU64(secret, 11);
+        var evalᴛ2 = readU64(secret, 19);
+        acc += mulFold64((u64)(accs[0] ^ evalᴛ1), (u64)(accs[1] ^ evalᴛ2));
+        var evalᴛ3 = readU64(secret, 27);
+        var evalᴛ4 = readU64(secret, 35);
+        acc += mulFold64((u64)(accs[2] ^ evalᴛ3), (u64)(accs[3] ^ evalᴛ4));
+        var evalᴛ5 = readU64(secret, 43);
+        var evalᴛ6 = readU64(secret, 51);
+        acc += mulFold64((u64)(accs[4] ^ evalᴛ5), (u64)(accs[5] ^ evalᴛ6));
+        var evalᴛ7 = readU64(secret, 59);
+        var evalᴛ8 = readU64(secret, 67);
+        acc += mulFold64((u64)(accs[6] ^ evalᴛ7), (u64)(accs[7] ^ evalᴛ8));
     }
 
     acc = xxh3Avalanche(acc);
@@ -181,7 +188,7 @@ public static uint64 Sum64(this ref Hasher h) {
     return acc;
 }
 
-public static Uint128 Sum128(this ref Hasher h) {
+internal static Uint128 Sum128⁔(/*this*/ ref Hasher h) {
     if (h.key.b == nil) {
         h.key = key;
         h.Reset();
@@ -226,17 +233,33 @@ public static Uint128 Sum128(this ref Hasher h) {
         var secret = h.key;
         UntypedInt hi_off = /* 117 - 11 */ 106;
 
-        acc.Lo += mulFold64((u64)(accs[0] ^ readU64(secret, 11)), (u64)(accs[1] ^ readU64(secret, 19)));
-        acc.Hi += mulFold64((u64)(accs[0] ^ readU64(secret, 11 + hi_off)), (u64)(accs[1] ^ readU64(secret, 19 + hi_off)));
+        var evalᴛ1 = readU64(secret, 11);
+        var evalᴛ2 = readU64(secret, 19);
+        acc.Lo += mulFold64((u64)(accs[0] ^ evalᴛ1), (u64)(accs[1] ^ evalᴛ2));
+        var evalᴛ3 = readU64(secret, 11 + hi_off);
+        var evalᴛ4 = readU64(secret, 19 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[0] ^ evalᴛ3), (u64)(accs[1] ^ evalᴛ4));
 
-        acc.Lo += mulFold64((u64)(accs[2] ^ readU64(secret, 27)), (u64)(accs[3] ^ readU64(secret, 35)));
-        acc.Hi += mulFold64((u64)(accs[2] ^ readU64(secret, 27 + hi_off)), (u64)(accs[3] ^ readU64(secret, 35 + hi_off)));
+        var evalᴛ5 = readU64(secret, 27);
+        var evalᴛ6 = readU64(secret, 35);
+        acc.Lo += mulFold64((u64)(accs[2] ^ evalᴛ5), (u64)(accs[3] ^ evalᴛ6));
+        var evalᴛ7 = readU64(secret, 27 + hi_off);
+        var evalᴛ8 = readU64(secret, 35 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[2] ^ evalᴛ7), (u64)(accs[3] ^ evalᴛ8));
 
-        acc.Lo += mulFold64((u64)(accs[4] ^ readU64(secret, 43)), (u64)(accs[5] ^ readU64(secret, 51)));
-        acc.Hi += mulFold64((u64)(accs[4] ^ readU64(secret, 43 + hi_off)), (u64)(accs[5] ^ readU64(secret, 51 + hi_off)));
+        var evalᴛ9 = readU64(secret, 43);
+        var evalᴛ10 = readU64(secret, 51);
+        acc.Lo += mulFold64((u64)(accs[4] ^ evalᴛ9), (u64)(accs[5] ^ evalᴛ10));
+        var evalᴛ11 = readU64(secret, 43 + hi_off);
+        var evalᴛ12 = readU64(secret, 51 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[4] ^ evalᴛ11), (u64)(accs[5] ^ evalᴛ12));
 
-        acc.Lo += mulFold64((u64)(accs[6] ^ readU64(secret, 59)), (u64)(accs[7] ^ readU64(secret, 67)));
-        acc.Hi += mulFold64((u64)(accs[6] ^ readU64(secret, 59 + hi_off)), (u64)(accs[7] ^ readU64(secret, 67 + hi_off)));
+        var evalᴛ13 = readU64(secret, 59);
+        var evalᴛ14 = readU64(secret, 67);
+        acc.Lo += mulFold64((u64)(accs[6] ^ evalᴛ13), (u64)(accs[7] ^ evalᴛ14));
+        var evalᴛ15 = readU64(secret, 59 + hi_off);
+        var evalᴛ16 = readU64(secret, 67 + hi_off);
+        acc.Hi += mulFold64((u64)(accs[6] ^ evalᴛ15), (u64)(accs[7] ^ evalᴛ16));
     }
 
     acc.Lo = xxh3Avalanche(acc.Lo);
@@ -245,4 +268,4 @@ public static Uint128 Sum128(this ref Hasher h) {
     return acc;
 }
 
-} // end xxh3ᴛHasher
+} // end xxh3_package

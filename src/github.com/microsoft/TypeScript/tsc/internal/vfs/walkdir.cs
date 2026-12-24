@@ -7,11 +7,10 @@ using time = time_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using io;
-using static vfs_package;
 
 partial class vfs_package {
 
-public static error WalkDir(FS fileSystem, @string root, Func<@string, fs.DirEntry, error, error> walkFn) {
+public static error WalkDir(FS fileSystem, @string root, fs.WalkDirFunc walkFn) {
     var rootInfo = fileSystem.Stat(root);
     if (rootInfo == nil) {
         return normalizeWalkDirError(walkFn(root, default, ErrNotExist));
@@ -19,18 +18,18 @@ public static error WalkDir(FS fileSystem, @string root, Func<@string, fs.DirEnt
 
     var useCaseSensitiveFileNames = fileSystem.UseCaseSensitiveFileNames();
     @string rootPrefix = root.slice(0, tspath.GetRootLength(root));
-    bool sameRoot(@string path) {
+    [GoFunc("WalkDir.func1")] bool sameRoot(@string path) {
         nint pathRootLength = tspath.GetRootLength(path);
         return pathRootLength == len(rootPrefix) && tspath.ComparePaths(
             path.slice(0, pathRootLength),
             rootPrefix,
             new tspath.ComparePathsOptions(UseCaseSensitiveFileNames: useCaseSensitiveFileNames)) == 0;
     }
-    bool equivalent(@string left, @string right) => tspath.ComparePaths(
+    [GoFunc("WalkDir.func2")] bool equivalent(@string left, @string right) => tspath.ComparePaths(
             left,
             right,
             new tspath.ComparePathsOptions(UseCaseSensitiveFileNames: useCaseSensitiveFileNames)) == 0;
-    @string canonicalize(@string path) => tspath.GetCanonicalFileName(tspath.NormalizePath(path), useCaseSensitiveFileNames);
+    [GoFunc("WalkDir.func3")] @string canonicalize(@string path) => tspath.GetCanonicalFileName(tspath.NormalizePath(path), useCaseSensitiveFileNames);
 
     var visited = new map<@string, EmptyStruct>{};
     ref var visit = ref heap<Func<@string, fs.DirEntry, @string, error>>(out var Ꮡvisit);
@@ -38,7 +37,7 @@ public static error WalkDir(FS fileSystem, @string root, Func<@string, fs.DirEnt
     var equivalentʗ1 = equivalent;
     var sameRootʗ1 = sameRoot;
     var visitedʗ1 = visited;
-    visit = error (@string path, fs.DirEntry entry, @string realpath) => {
+    visit = [GoFunc("WalkDir.func4")] error (@string path, fs.DirEntry entry, @string realpath) => {
         if (entry.IsDir()) {
             @string canonicalRealpath = canonicalizeʗ1(realpath);
             var (_, ok) = visitedʗ1[canonicalRealpath, ꟷ]; if (ok) {
@@ -155,15 +154,13 @@ partial struct walkDirEntry {
     internal fs.FileMode mode;
 }
 
-} partial class vfsᴛwalkDirEntry {
+internal static @string Name⁔(/*this*/ ref walkDirEntry e) { return e.name; }
 
-internal static @string Name(this ref walkDirEntry e) { return e.name; }
+internal static bool IsDir⁔(/*this*/ ref walkDirEntry e) { return e.mode.IsDir(); }
 
-internal static bool IsDir(this ref walkDirEntry e) { return e.mode.IsDir(); }
+internal static fs.FileMode Type⁔(/*this*/ ref walkDirEntry e) { return e.mode.Type(); }
 
-internal static fs.FileMode Type(this ref walkDirEntry e) { return e.mode.Type(); }
-
-internal static (fs.FileInfo, error) Info(this ref walkDirEntry e) {
+internal static partial (fs.FileInfo, error) Info⁔(/*this*/ ref walkDirEntry e) {
     if ((fs.FileMode)(e.mode & fs.ModeSymlink) != 0) {
         return (new walkDirFileInfoжFileInfo(Ꮡ(new walkDirFileInfo(name: e.name, mode: e.mode))), default);
     }
@@ -174,20 +171,16 @@ internal static (fs.FileInfo, error) Info(this ref walkDirEntry e) {
     return (info, default);
 }
 
-} partial class vfs_package {
-
 partial struct walkDirFileInfo {
     internal @string name;
     internal fs.FileMode mode;
 }
 
-} partial class vfsᴛwalkDirFileInfo {
+internal static @string Name⁔(/*this*/ ref walkDirFileInfo i) { return i.name; }
+internal static int64 Size⁔(/*this*/ ref walkDirFileInfo i) { return 0; }
+internal static fs.FileMode Mode⁔(/*this*/ ref walkDirFileInfo i) { return i.mode; }
+internal static time.Time ModTime⁔(/*this*/ ref walkDirFileInfo i) { return new time.Time(); }
+internal static bool IsDir⁔(/*this*/ ref walkDirFileInfo i) { return i.mode.IsDir(); }
+internal static any Sys⁔(/*this*/ ref walkDirFileInfo i) { return default; }
 
-internal static @string Name(this ref walkDirFileInfo i) { return i.name; }
-internal static int64 Size(this ref walkDirFileInfo i) { return 0; }
-internal static fs.FileMode Mode(this ref walkDirFileInfo i) { return i.mode; }
-internal static time.Time ModTime(this ref walkDirFileInfo i) { return new time.Time(); }
-internal static bool IsDir(this ref walkDirFileInfo i) { return i.mode.IsDir(); }
-internal static any Sys(this ref walkDirFileInfo i) { return default; }
-
-} // end vfsᴛwalkDirFileInfo
+} // end vfs_package

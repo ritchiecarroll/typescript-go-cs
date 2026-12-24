@@ -123,28 +123,28 @@ public static nint ComparePatternKeys(@string a, @string b) {
 public static ж<diagnostics.Message> GetResolutionDiagnostic(ж<core.CompilerOptions> options, ж<ResolvedModule> ᏑresolvedModule, ж<ast.SourceFile> @file) {
     ref var resolvedModule = ref ᏑresolvedModule.DerefOrNull();
 
-    ж<diagnostics.Message> needJsx() {
+    [GoFunc("GetResolutionDiagnostic.func1")] ж<diagnostics.Message> needJsx() {
         if (options.Value.Jsx != core.JsxEmitNone) {
             return default;
         }
         return diagnostics.Module_0_was_resolved_to_1_but_jsx_is_not_set;
     }
 
-    ж<diagnostics.Message> needAllowJs() {
+    [GoFunc("GetResolutionDiagnostic.func2")] ж<diagnostics.Message> needAllowJs() {
         if (options.Value.GetAllowJS() || !options.Value.NoImplicitAny.DefaultIfUnknown(options.Value.Strict).IsTrue()) {
             return default;
         }
         return diagnostics.Could_not_find_a_declaration_file_for_module_0_1_implicitly_has_an_any_type;
     }
 
-    ж<diagnostics.Message> needResolveJsonModule() {
+    [GoFunc("GetResolutionDiagnostic.func3")] ж<diagnostics.Message> needResolveJsonModule() {
         if (options.Value.GetResolveJsonModule()) {
             return default;
         }
         return diagnostics.Module_0_was_resolved_to_1_but_resolveJsonModule_is_not_used;
     }
 
-    ж<diagnostics.Message> needAllowArbitraryExtensions() {
+    [GoFunc("GetResolutionDiagnostic.func4")] ж<diagnostics.Message> needAllowArbitraryExtensions() {
         if (@file.Value.IsDeclarationFile || options.Value.AllowArbitraryExtensions.IsTrue()) {
             return default;
         }

@@ -19,11 +19,11 @@ public static Result NewResult(any value, bool isSyntacticallyString, bool resol
     return new Result(value, isSyntacticallyString, resolvedOtherFiles, hasExternalReferences);
 }
 
-// type Evaluator is a methodless func type — rendered inline as its base delegate
+public delegate Result Evaluator(ж<ast.Node> expr, ж<ast.Node> location);
 
-public static Func<ж<ast.Node>, ж<ast.Node>, Result> NewEvaluator(Func<ж<ast.Node>, ж<ast.Node>, Result> evaluateEntity, ast.OuterExpressionKinds outerExpressionsToSkip) {
-    ref var evaluate = ref heap<Func<ж<ast.Node>, ж<ast.Node>, Result>>(out var Ꮡevaluate);
-    evaluate = (ж<ast.Node> expr, ж<ast.Node> location) => {
+public static Evaluator NewEvaluator(Evaluator evaluateEntity, ast.OuterExpressionKinds outerExpressionsToSkip) {
+    ref var evaluate = ref heap<Evaluator>(out var Ꮡevaluate);
+    evaluate = [GoFunc("NewEvaluator.func1")] (ж<ast.Node> expr, ж<ast.Node> location) => {
         var isSyntacticallyString = false;
         var resolvedOtherFiles = false;
         var hasExternalReferences = false;
@@ -134,7 +134,7 @@ public static Func<ж<ast.Node>, ж<ast.Node>, Result> NewEvaluator(Func<ж<ast.
     return evaluate;
 }
 
-internal static Result evaluateTemplateExpression(ж<ast.Node> Ꮡexpr, ж<ast.Node> location, Func<ж<ast.Node>, ж<ast.Node>, Result> evaluate) {
+internal static Result evaluateTemplateExpression(ж<ast.Node> Ꮡexpr, ж<ast.Node> location, Evaluator evaluate) {
     ref var expr = ref Ꮡexpr.DerefOrNull();
 
     ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);

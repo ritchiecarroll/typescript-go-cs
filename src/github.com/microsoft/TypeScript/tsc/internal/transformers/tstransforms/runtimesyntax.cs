@@ -9,7 +9,6 @@ using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using evaluator = go.github.com.microsoft.TypeScript.tsc.@internal.evaluator_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tstransforms_package;
 
 partial class tstransforms_package {
 
@@ -36,9 +35,7 @@ public static ж<transformers.Transformer> NewRuntimeSyntaxTransformer(ж<transf
     return tx.of(RuntimeSyntaxTransformer.ᏑTransformer).NewTransformer(tx.visit, emitContext);
 }
 
-} partial class tstransformsᴛRuntimeSyntaxTransformer {
-
-internal static ж<ast.Node> /*grandparentNode*/ pushNode(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> /*grandparentNode*/ pushNode⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> node) {
     ж<ast.Node> grandparentNode = default;
 
     grandparentNode = tx.parentNode;
@@ -47,12 +44,12 @@ internal static ж<ast.Node> /*grandparentNode*/ pushNode(this ref RuntimeSyntax
     return grandparentNode;
 }
 
-internal static void popNode(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> grandparentNode) {
+internal static void popNode⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> grandparentNode) {
     tx.currentNode = tx.parentNode;
     tx.parentNode = grandparentNode;
 }
 
-internal static (ж<ast.Node> savedCurrentScope, map<@string, ж<ast.Node>> savedCurrentScopeFirstDeclarationsOfName) pushScope(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static (ж<ast.Node> savedCurrentScope, map<@string, ж<ast.Node>> savedCurrentScopeFirstDeclarationsOfName) pushScope⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
     ж<ast.Node> savedCurrentScope = default;
     map<@string, ж<ast.Node>> savedCurrentScopeFirstDeclarationsOfName = default;
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -79,7 +76,7 @@ internal static (ж<ast.Node> savedCurrentScope, map<@string, ж<ast.Node>> save
     return (savedCurrentScope, savedCurrentScopeFirstDeclarationsOfName);
 }
 
-internal static void popScope(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> savedCurrentScope, map<@string, ж<ast.Node>> savedCurrentScopeFirstDeclarationsOfName) {
+internal static void popScope⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> savedCurrentScope, map<@string, ж<ast.Node>> savedCurrentScopeFirstDeclarationsOfName) {
     if (tx.currentScope != savedCurrentScope) {
         tx.currentScopeFirstDeclarationsOfName = savedCurrentScopeFirstDeclarationsOfName;
     }
@@ -87,93 +84,88 @@ internal static void popScope(this ref RuntimeSyntaxTransformer tx, ж<ast.Node>
     tx.currentScope = savedCurrentScope;
 }
 
-internal static ж<ast.Node> visit(this ж<RuntimeSyntaxTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> visit⁔(/*this*/ ж<RuntimeSyntaxTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(Ꮡnode);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    var grandparentNode = tx.pushNode(Ꮡnode);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
 
-        var (savedCurrentScope, savedCurrentScopeFirstDeclarationsOfName) = tx.pushScope(Ꮡnode);
-        defer(Ꮡtx.popScope, savedCurrentScope, savedCurrentScopeFirstDeclarationsOfName, ref ᒐ);
+    var (savedCurrentScope, savedCurrentScopeFirstDeclarationsOfName) = tx.pushScope(Ꮡnode);
+    defer(Ꮡtx.popScope, savedCurrentScope, savedCurrentScopeFirstDeclarationsOfName, ref ᒐ);
 
-        if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsTypeScript) == 0 && (tx.currentNamespace == nil && tx.currentEnum == nil || (ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsIdentifier) == 0)) {
-            return Ꮡnode;
-        }
-
-        switch (node.Kind) {
-        case var ᴛ when ᴛ == ast.KindPublicKeyword || ᴛ == ast.KindPrivateKeyword || ᴛ == ast.KindProtectedKeyword || ᴛ == ast.KindReadonlyKeyword || ᴛ == ast.KindOverrideKeyword: {
-            Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindEnumDeclaration: {
-            Ꮡnode = tx.visitEnumDeclaration(node.AsEnumDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindModuleDeclaration: {
-            Ꮡnode = tx.visitModuleDeclaration(node.AsModuleDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindClassDeclaration: {
-            Ꮡnode = tx.visitClassDeclaration(node.AsClassDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindClassExpression: {
-            Ꮡnode = tx.visitClassExpression(node.AsClassExpression()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindConstructor: {
-            Ꮡnode = tx.visitConstructorDeclaration(node.AsConstructorDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindFunctionDeclaration: {
-            Ꮡnode = tx.visitFunctionDeclaration(node.AsFunctionDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindVariableStatement: {
-            Ꮡnode = Ꮡtx.visitVariableStatement(node.AsVariableStatement()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindExportDeclaration || ᴛ == ast.KindImportDeclaration || ᴛ == ast.KindImportClause: {
-            if (tx.currentNamespace != nil && tx.currentScope != nil && tx.currentScope.Kind != ast.KindBlock) {
-                Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
-            } else {
-                Ꮡnode = Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
-            }
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindImportEqualsDeclaration: {
-            if (tx.currentNamespace != nil && tx.currentScope != nil && tx.currentScope.Kind != ast.KindBlock && node.AsImportEqualsDeclaration().ModuleReference.Kind == ast.KindExternalModuleReference) {
-                Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
-            } else if (tx.currentNamespace != nil && tx.currentScope != nil && tx.currentScope.Kind == ast.KindBlock && node.AsImportEqualsDeclaration().ModuleReference.Kind != ast.KindExternalModuleReference) {
-                Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
-            } else {
-                Ꮡnode = tx.visitImportEqualsDeclaration(node.AsImportEqualsDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            }
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindIdentifier: {
-            Ꮡnode = tx.visitIdentifier(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindShorthandPropertyAssignment: {
-            Ꮡnode = tx.visitShorthandPropertyAssignment(node.AsShorthandPropertyAssignment()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        default: {
-            Ꮡnode = Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }}
-
+    if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsTypeScript) == 0 && (tx.currentNamespace == nil && tx.currentEnum == nil || (ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsIdentifier) == 0)) {
         return Ꮡnode;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static void recordDeclarationInScope(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
+    switch (node.Kind) {
+    case var ᴛ when ᴛ == ast.KindPublicKeyword || ᴛ == ast.KindPrivateKeyword || ᴛ == ast.KindProtectedKeyword || ᴛ == ast.KindReadonlyKeyword || ᴛ == ast.KindOverrideKeyword: {
+        Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindEnumDeclaration: {
+        Ꮡnode = tx.visitEnumDeclaration(node.AsEnumDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindModuleDeclaration: {
+        Ꮡnode = tx.visitModuleDeclaration(node.AsModuleDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindClassDeclaration: {
+        Ꮡnode = tx.visitClassDeclaration(node.AsClassDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindClassExpression: {
+        Ꮡnode = tx.visitClassExpression(node.AsClassExpression()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindConstructor: {
+        Ꮡnode = tx.visitConstructorDeclaration(node.AsConstructorDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindFunctionDeclaration: {
+        Ꮡnode = tx.visitFunctionDeclaration(node.AsFunctionDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindVariableStatement: {
+        Ꮡnode = Ꮡtx.visitVariableStatement(node.AsVariableStatement()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindExportDeclaration || ᴛ == ast.KindImportDeclaration || ᴛ == ast.KindImportClause: {
+        if (tx.currentNamespace != nil && tx.currentScope != nil && tx.currentScope.Kind != ast.KindBlock) {
+            Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
+        } else {
+            Ꮡnode = Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
+        }
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindImportEqualsDeclaration: {
+        if (tx.currentNamespace != nil && tx.currentScope != nil && tx.currentScope.Kind != ast.KindBlock && node.AsImportEqualsDeclaration().ModuleReference.Kind == ast.KindExternalModuleReference) {
+            Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
+        } else if (tx.currentNamespace != nil && tx.currentScope != nil && tx.currentScope.Kind == ast.KindBlock && node.AsImportEqualsDeclaration().ModuleReference.Kind != ast.KindExternalModuleReference) {
+            Ꮡnode = default; node = ref Ꮡnode.DerefOrNull();
+        } else {
+            Ꮡnode = tx.visitImportEqualsDeclaration(node.AsImportEqualsDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        }
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindIdentifier: {
+        Ꮡnode = tx.visitIdentifier(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindShorthandPropertyAssignment: {
+        Ꮡnode = tx.visitShorthandPropertyAssignment(node.AsShorthandPropertyAssignment()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    default: {
+        Ꮡnode = Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }}
+
+    return Ꮡnode;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static void recordDeclarationInScope⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -210,7 +202,7 @@ internal static void recordDeclarationInScope(this ref RuntimeSyntaxTransformer 
     }
 }
 
-internal static bool isFirstDeclarationInScope(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool isFirstDeclarationInScope⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var name = node.Name();
@@ -223,13 +215,13 @@ internal static bool isFirstDeclarationInScope(this ref RuntimeSyntaxTransformer
     return false;
 }
 
-internal static bool isExportOfNamespace(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool isExportOfNamespace⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.currentNamespace != nil && (tx.currentScope == nil || tx.currentScope.Kind != ast.KindBlock) && (ast.ModifierFlags)(node.ModifierFlags() & ast.ModifierFlagsExport) != 0;
 }
 
-internal static ж<astꓸExpression> getExpressionForPropertyName(this ref RuntimeSyntaxTransformer tx, ж<ast.EnumMember> Ꮡmember) {
+internal static ж<astꓸExpression> getExpressionForPropertyName⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.EnumMember> Ꮡmember) {
     ref var member = ref Ꮡmember.DerefOrNull();
 
     var name = member.Name();
@@ -256,34 +248,34 @@ internal static ж<astꓸExpression> getExpressionForPropertyName(this ref Runti
 
 }
 
-internal static ж<astꓸExpression> getEnumQualifiedElement(this ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> @enum, ж<ast.EnumMember> member) {
+internal static ж<astꓸExpression> getEnumQualifiedElement⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> @enum, ж<ast.EnumMember> member) {
     var prop = tx.getNamespaceQualifiedElement(tx.getNamespaceContainerName(@enum.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()), tx.getExpressionForPropertyName(member));
     tx.Transformer.EmitContext().AddEmitFlags(prop, (printer.EmitFlags)((printer.EmitFlags)((printer.EmitFlags)(printer.EFNoComments | printer.EFNoNestedComments) | printer.EFNoSourceMap) | printer.EFNoNestedSourceMaps));
     return prop;
 }
 
-internal static ж<astꓸIdentifierNode> getNamespaceContainerName(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> node) {
+internal static ж<astꓸIdentifierNode> getNamespaceContainerName⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> node) {
     return tx.Transformer.Factory().NewGeneratedNameForNode(node);
 }
 
-internal static ж<astꓸExpression> getNamespaceQualifiedProperty(this ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> ns, ж<astꓸIdentifierNode> name) {
+internal static ж<astꓸExpression> getNamespaceQualifiedProperty⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> ns, ж<astꓸIdentifierNode> name) {
     return tx.Transformer.Factory().GetNamespaceMemberName(ns, name, new printer.NameOptions(AllowSourceMaps: true));
 }
 
-internal static ж<astꓸExpression> getNamespaceQualifiedElement(this ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> ns, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> getNamespaceQualifiedElement⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> ns, ж<astꓸExpression> expression) {
     var qualifiedName = tx.Transformer.EmitContext().Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(ns, nil, expression, ast.NodeFlagsNone);
     tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(qualifiedName, expression);
     return qualifiedName;
 }
 
-internal static ж<astꓸExpression> getExportQualifiedReferenceToDeclaration(this ref RuntimeSyntaxTransformer tx, ж<astꓸDeclaration> node) {
+internal static ж<astꓸExpression> getExportQualifiedReferenceToDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸDeclaration> node) {
     if (tx.isExportOfNamespace(node.AsNode())) {
         return tx.Transformer.Factory().GetExternalModuleOrNamespaceExportName(tx.getNamespaceContainerName(tx.currentNamespace), node, false, true);
     }
     return tx.Transformer.Factory().GetDeclarationNameEx(node.AsNode(), new printer.NameOptions(AllowSourceMaps: true));
 }
 
-internal static (slice<ж<astꓸStatement>>, bool) addVarForDeclaration(this ref RuntimeSyntaxTransformer tx, slice<ж<astꓸStatement>> statements, ж<astꓸDeclaration> Ꮡnode) {
+internal static (slice<ж<astꓸStatement>>, bool) addVarForDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, slice<ж<astꓸStatement>> statements, ж<astꓸDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     tx.recordDeclarationInScope(Ꮡnode);
@@ -318,7 +310,7 @@ internal static (slice<ж<astꓸStatement>>, bool) addVarForDeclaration(this ref
     return (statements, true);
 }
 
-internal static ж<ast.Node> visitEnumDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitEnumDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!tx.shouldEmitEnumDeclaration(Ꮡnode)) {
@@ -360,7 +352,7 @@ internal static ж<ast.Node> visitEnumDeclaration(this ref RuntimeSyntaxTransfor
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(append(statements, enumStatement));
 }
 
-internal static ж<astꓸBlockNode> transformEnumBody(this ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> Ꮡnode) {
+internal static ж<astꓸBlockNode> transformEnumBody⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var savedCurrentEnum = tx.currentEnum;
@@ -383,7 +375,7 @@ internal static ж<astꓸBlockNode> transformEnumBody(this ref RuntimeSyntaxTran
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(statementList, true);
 }
 
-internal static slice<ж<astꓸStatement>> transformEnumMember(this ref RuntimeSyntaxTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.EnumDeclaration> Ꮡenum, nint index) {
+internal static slice<ж<astꓸStatement>> transformEnumMember⁔(/*this*/ ref RuntimeSyntaxTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.EnumDeclaration> Ꮡenum, nint index) {
     ref var @enum = ref Ꮡenum.DerefOrNull();
 
     var memberNode = @enum.Members.Nodes[index];
@@ -442,7 +434,7 @@ internal static slice<ж<astꓸStatement>> transformEnumMember(this ref RuntimeS
     return statements;
 }
 
-internal static ж<ast.Node> visitModuleDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.ModuleDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitModuleDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ModuleDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!tx.shouldEmitModuleDeclaration(Ꮡnode)) {
@@ -484,7 +476,7 @@ internal static ж<ast.Node> visitModuleDeclaration(this ref RuntimeSyntaxTransf
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(append(statements, moduleStatement));
 }
 
-internal static ж<astꓸBlockNode> transformModuleBody(this ref RuntimeSyntaxTransformer tx, ж<ast.ModuleDeclaration> Ꮡnode, ж<astꓸIdentifierNode> namespaceLocalName) {
+internal static ж<astꓸBlockNode> transformModuleBody⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ModuleDeclaration> Ꮡnode, ж<astꓸIdentifierNode> namespaceLocalName) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var savedCurrentNamespace = tx.currentNamespace;
@@ -529,7 +521,7 @@ internal static ж<astꓸBlockNode> transformModuleBody(this ref RuntimeSyntaxTr
     return block;
 }
 
-internal static ж<ast.Node> visitImportEqualsDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitImportEqualsDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.ModuleReference.Kind == ast.KindExternalModuleReference) {
@@ -548,16 +540,17 @@ internal static ж<ast.Node> visitImportEqualsDeclaration(this ref RuntimeSyntax
         tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(varStatement, Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return varStatement;
     } else {
-        var statement = tx.createExportStatement(node.Name(), moduleReference, node.Loc, node.Loc, Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+        var evalᴛ1 = node.Name();
+        var evalᴛ2 = Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var statement = tx.createExportStatement(evalᴛ1, moduleReference, node.Loc, node.Loc, evalᴛ2);
         statement.Loc = node.Loc;
         return statement;
     }
 }
 
-internal static ж<ast.Node> visitVariableStatement(this ж<RuntimeSyntaxTransformer> Ꮡtx, ж<ast.VariableStatement> Ꮡnode) {
+internal static ж<ast.Node> visitVariableStatement⁔(/*this*/ ж<RuntimeSyntaxTransformer> Ꮡtx, ж<ast.VariableStatement> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
-    var expressionsᴷ = new stackAppend<ж<astꓸExpression>>();
 
     if (tx.isExportOfNamespace(Ꮡnode.of(ast.VariableStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
         var expressions = slice<ж<astꓸExpression>>([]);
@@ -572,9 +565,9 @@ internal static ж<ast.Node> visitVariableStatement(this ж<RuntimeSyntaxTransfo
                     Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor().VisitNode(declaration),
                     false,
                     transformers.FlattenLevelAll,
-                    new Func<ж<astꓸIdentifierNode>, ж<astꓸExpression>, ж<core.TextRange>, ж<astꓸExpression>>(Ꮡtx.createNamespaceExportExpression));
+                    new transformers.CreateAssignmentCallback(Ꮡtx.createNamespaceExportExpression));
                 if (expressionΔ1 != nil) {
-                    expressions = append(expressionsᴷ, expressions, expressionΔ1);
+                    expressions = append(expressions, expressionΔ1);
                 }
             } else {
                 var expressionΔ2 = transformers.ConvertVariableDeclarationToAssignmentExpression(Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).EmitContext(), v);
@@ -600,7 +593,7 @@ internal static ж<ast.Node> visitVariableStatement(this ж<RuntimeSyntaxTransfo
     return Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.VariableStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<astꓸExpression> createNamespaceExportExpression(this ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> exportName, ж<astꓸExpression> exportValue, ж<core.TextRange> Ꮡlocation) {
+internal static ж<astꓸExpression> createNamespaceExportExpression⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> exportName, ж<astꓸExpression> exportValue, ж<core.TextRange> Ꮡlocation) {
     ref var location = ref Ꮡlocation.DerefOrNull();
 
     var memberName = tx.getNamespaceQualifiedProperty(tx.getNamespaceContainerName(tx.currentNamespace), exportName);
@@ -611,20 +604,33 @@ internal static ж<astꓸExpression> createNamespaceExportExpression(this ref Ru
     return expression;
 }
 
-internal static ж<ast.Node> visitFunctionDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.FunctionDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitFunctionDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.FunctionDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.isExportOfNamespace(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-        var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Visitor();
+        var evalᴛ3 = tx.Transformer.EmitContext();
+        var evalᴛ4 = Ꮡnode.of(ast.FunctionDeclaration.ᏑModifiersBase).Modifiers();
+        var evalᴛ5 = transformers.ExtractModifiers(evalᴛ3, evalᴛ4, ~((ast.ModifierFlags)ast.ModifierFlagsExport));
+        var evalᴛ6 = evalᴛ2.VisitModifiers(evalᴛ5);
+        var evalᴛ7 = tx.Transformer.Visitor();
+        var evalᴛ8 = node.Name();
+        var evalᴛ9 = evalᴛ7.VisitNode(evalᴛ8);
+        var evalᴛ10 = tx.Transformer.Visitor();
+        var evalᴛ11 = evalᴛ10.VisitNodes(node.Parameters);
+        var evalᴛ12 = tx.Transformer.Visitor();
+        var evalᴛ13 = evalᴛ12.VisitNode(node.Body);
+        var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
             Ꮡnode,
-            tx.Transformer.Visitor().VisitModifiers(transformers.ExtractModifiers(tx.Transformer.EmitContext(), Ꮡnode.of(ast.FunctionDeclaration.ᏑModifiersBase).Modifiers(), ~((ast.ModifierFlags)ast.ModifierFlagsExport))),
+            evalᴛ6,
             node.AsteriskToken,
-            tx.Transformer.Visitor().VisitNode(node.Name()),
+            evalᴛ9,
             nil,
-            tx.Transformer.Visitor().VisitNodes(node.Parameters),
+            evalᴛ11,
             nil,
             nil,
-            tx.Transformer.Visitor().VisitNode(node.Body));
+            evalᴛ13);
         var export = tx.createExportStatementForDeclaration(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         if (export != nil) {
             return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList([updated, export]);
@@ -634,23 +640,21 @@ internal static ж<ast.Node> visitFunctionDeclaration(this ref RuntimeSyntaxTran
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static slice<ж<ast.ParameterDeclaration>> getParameterProperties(this ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡconstructor) {
+internal static slice<ж<ast.ParameterDeclaration>> getParameterProperties⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Node> Ꮡconstructor) {
     ref var constructor = ref Ꮡconstructor.DerefOrNull();
-    var parameterPropertiesᴷ = new stackAppend<ж<ast.ParameterDeclaration>>(moves: true);
 
     slice<ж<ast.ParameterDeclaration>> parameterProperties = default;
     if (Ꮡconstructor != nil) {
         foreach (var (_, parameter) in range(constructor.Parameters())) {
             if (ast.IsParameterPropertyDeclaration(parameter, Ꮡconstructor)) {
-                parameterProperties = append(parameterPropertiesᴷ, parameterProperties, parameter.AsParameterDeclaration());
+                parameterProperties = append(parameterProperties, parameter.AsParameterDeclaration());
             }
         }
     }
-    parameterProperties = move2heap(parameterPropertiesᴷ, parameterProperties);
     return parameterProperties;
 }
 
-internal static ж<ast.Node> visitClassDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.ClassDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ClassDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var exported = tx.isExportOfNamespace(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -700,7 +704,7 @@ internal static ж<ast.Node> visitClassDeclaration(this ref RuntimeSyntaxTransfo
     return updated;
 }
 
-internal static ж<ast.Node> visitClassExpression(this ref RuntimeSyntaxTransformer tx, ж<ast.ClassExpression> Ꮡnode) {
+internal static ж<ast.Node> visitClassExpression⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ClassExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var modifiers = tx.Transformer.Visitor().VisitModifiers(transformers.ExtractModifiers(tx.Transformer.EmitContext(), Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers(), ~((ast.ModifierFlags)ast.ModifierFlagsExportDefault)));
@@ -733,7 +737,7 @@ internal static ж<ast.Node> visitClassExpression(this ref RuntimeSyntaxTransfor
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(Ꮡnode, modifiers, name, nil, heritageClauses, members);
 }
 
-internal static ж<ast.Node> visitConstructorDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.ConstructorDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitConstructorDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ConstructorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var modifiers = tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers());
@@ -742,9 +746,8 @@ internal static ж<ast.Node> visitConstructorDeclaration(this ref RuntimeSyntaxT
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(Ꮡnode, modifiers, nil, parameters, nil, nil, body);
 }
 
-internal static ж<ast.Node> visitConstructorBody(this ref RuntimeSyntaxTransformer tx, ж<ast.Block> Ꮡbody, ж<ast.Node> constructor) {
+internal static ж<ast.Node> visitConstructorBody⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.Block> Ꮡbody, ж<ast.Node> constructor) {
     ref var body = ref Ꮡbody.DerefOrNull();
-    var parameterPropertyAssignmentsᴷ = new stackAppend<ж<astꓸStatement>>();
 
     var parameterProperties = tx.getParameterProperties(constructor);
     if (len(parameterProperties) == 0) {
@@ -779,7 +782,7 @@ internal static ж<ast.Node> visitConstructorBody(this ref RuntimeSyntaxTransfor
                     localName));
             tx.Transformer.EmitContext().SetOriginal(parameterProperty, parameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
             tx.Transformer.EmitContext().AddEmitFlags(parameterProperty, printer.EFStartOnNewLine);
-            parameterPropertyAssignments = append(parameterPropertyAssignmentsᴷ, parameterPropertyAssignments, parameterProperty);
+            parameterPropertyAssignments = append(parameterPropertyAssignments, parameterProperty);
         }
     }
 
@@ -805,9 +808,7 @@ internal static ж<ast.Node> visitConstructorBody(this ref RuntimeSyntaxTransfor
     return updated;
 }
 
-internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this ref RuntimeSyntaxTransformer tx, slice<ж<astꓸStatement>> statementsIn, slice<nint> superPath, slice<ж<astꓸStatement>> initializerStatements) {
-    var statementsOutᴷ = new stackAppend<ж<astꓸStatement>>(moves: true);
-
+internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker⁔(/*this*/ ref RuntimeSyntaxTransformer tx, slice<ж<astꓸStatement>> statementsIn, slice<nint> superPath, slice<ж<astꓸStatement>> initializerStatements) {
     slice<ж<astꓸStatement>> statementsOut = default;
     nint superStatementIndex = superPath[0];
     var superStatement = statementsIn[superStatementIndex];
@@ -833,7 +834,7 @@ internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this r
 
         var tryBlockStatementList = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tryBlockStatements);
         tryBlockStatementList.Loc = tryBlock.Value.Statements.Loc;
-        statementsOut = append(statementsOutᴷ, statementsOut, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTryStatement(
+        statementsOut = append(statementsOut, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTryStatement(
             tryStatement,
             tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(tryBlock, tryBlockStatementList, tryBlock.MultiLine),
             tx.Transformer.Visitor().VisitNode(tryStatement.CatchClause),
@@ -849,11 +850,10 @@ internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker(this r
 
     var (ᴛ7, ᴛ8) = tx.Transformer.Visitor().VisitSlice(statementsIn.slice(superStatementIndex + 1));
     statementsOut = appendꓸꓸꓸ(statementsOut, core.FirstResult(ᴛ7, ᴛ8));
-    statementsOut = move2heap(statementsOutᴷ, statementsOut);
     return statementsOut;
 }
 
-internal static ж<ast.Node> visitShorthandPropertyAssignment(this ref RuntimeSyntaxTransformer tx, ж<ast.ShorthandPropertyAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitShorthandPropertyAssignment⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ShorthandPropertyAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var name = node.Name();
@@ -879,24 +879,27 @@ internal static ж<ast.Node> visitShorthandPropertyAssignment(this ref RuntimeSy
         tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(updated, Ꮡnode.of(ast.ShorthandPropertyAssignment.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return updated;
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.VisitNode(node.ObjectAssignmentInitializer);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
         Ꮡnode,
         nil,
         exportedOrImportedName,
         nil,
         nil,
         node.EqualsToken,
-        tx.Transformer.Visitor().VisitNode(node.ObjectAssignmentInitializer));
+        evalᴛ3);
 }
 
-internal static ж<ast.Node> visitIdentifier(this ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> node) {
+internal static ж<ast.Node> visitIdentifier⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> node) {
     if (transformers.IsIdentifierReference(node, tx.parentNode)) {
         return tx.visitExpressionIdentifier(node);
     }
     return node;
 }
 
-internal static ж<ast.Node> visitExpressionIdentifier(this ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> Ꮡnode) {
+internal static partial ж<ast.Node> visitExpressionIdentifier⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((tx.currentEnum != nil || tx.currentNamespace != nil) && !transformers.IsGeneratedIdentifier(tx.Transformer.EmitContext(), Ꮡnode) && !transformers.IsLocalName(tx.Transformer.EmitContext(), Ꮡnode)) {
@@ -916,7 +919,7 @@ internal static ж<ast.Node> visitExpressionIdentifier(this ref RuntimeSyntaxTra
     return Ꮡnode;
 }
 
-internal static ж<astꓸStatement> createExportStatementForDeclaration(this ref RuntimeSyntaxTransformer tx, ж<astꓸDeclaration> Ꮡnode) {
+internal static ж<astꓸStatement> createExportStatementForDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var exportName = tx.Transformer.Factory().GetExternalModuleOrNamespaceExportName(tx.getNamespaceContainerName(tx.currentNamespace), Ꮡnode, false, true);
@@ -934,7 +937,7 @@ internal static ж<astꓸStatement> createExportStatementForDeclaration(this ref
     return statement;
 }
 
-internal static ж<astꓸExpression> createExportAssignment(this ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸExpression> expression, core.TextRange exportAssignmentSourceMapRange, ж<ast.Node> original) {
+internal static ж<astꓸExpression> createExportAssignment⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸExpression> expression, core.TextRange exportAssignmentSourceMapRange, ж<ast.Node> original) {
     var exportName = tx.getNamespaceQualifiedProperty(tx.getNamespaceContainerName(tx.currentNamespace), name);
     var exportAssignment = tx.Transformer.Factory().NewAssignmentExpression(exportName, expression);
     tx.Transformer.EmitContext().SetOriginal(exportAssignment, original);
@@ -942,26 +945,24 @@ internal static ж<astꓸExpression> createExportAssignment(this ref RuntimeSynt
     return exportAssignment;
 }
 
-internal static ж<astꓸStatement> createExportStatement(this ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸExpression> expression, core.TextRange exportAssignmentSourceMapRange, core.TextRange exportStatementSourceMapRange, ж<ast.Node> original) {
+internal static ж<astꓸStatement> createExportStatement⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸExpression> expression, core.TextRange exportAssignmentSourceMapRange, core.TextRange exportStatementSourceMapRange, ж<ast.Node> original) {
     var exportStatement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(tx.createExportAssignment(name, expression, exportAssignmentSourceMapRange, original));
     tx.Transformer.EmitContext().SetOriginal(exportStatement, original);
     tx.Transformer.EmitContext().SetSourceMapRange(exportStatement, exportStatementSourceMapRange);
     return exportStatement;
 }
 
-internal static bool shouldEmitEnumDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> node) {
+internal static bool shouldEmitEnumDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.EnumDeclaration> node) {
     return !ast.IsEnumConst(node.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) || tx.compilerOptions.ShouldPreserveConstEnums();
 }
 
-internal static bool shouldEmitModuleDeclaration(this ref RuntimeSyntaxTransformer tx, ж<ast.ModuleDeclaration> node) {
+internal static bool shouldEmitModuleDeclaration⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<ast.ModuleDeclaration> node) {
     var pn = tx.Transformer.EmitContext().ParseNode(node.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     if (pn == nil) {
         return true;
     }
     return ast.IsInstantiatedModule(pn, tx.compilerOptions.ShouldPreserveConstEnums());
 }
-
-} partial class tstransforms_package {
 
 internal static ж<ast.ModuleDeclaration> getInnermostModuleDeclarationFromDottedModule(ж<ast.ModuleDeclaration> ᏑmoduleDeclaration) {
     ref var moduleDeclaration = ref ᏑmoduleDeclaration.DerefOrNull();

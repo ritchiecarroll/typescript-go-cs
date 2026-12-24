@@ -8,7 +8,6 @@ using locale = go.github.com.microsoft.TypeScript.tsc.@internal.locale_package;
 using spanmap = go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using io = io_package;
-using static contentmapper_package;
 
 partial class contentmapper_package {
 
@@ -30,15 +29,11 @@ public static ж<TransformError> NewTransformError(TransformErrorKind kind, erro
     return Ꮡ(new TransformError(Kind: kind, err: err));
 }
 
-} partial class contentmapperᴛTransformError {
-
-public static @string Error(this ref TransformError e) {
+internal static @string Error⁔(/*this*/ ref TransformError e) {
     return fmt.Sprintf("content mapper transform failed: %v"u8, e.err);
 }
 
-public static error Unwrap(this ref TransformError e) { return e.err; }
-
-} partial class contentmapper_package {
+internal static error Unwrap⁔(/*this*/ ref TransformError e) { return e.err; }
 
 partial struct DiagnosticDirectiveErrorKind /*num:uint8*/;
 
@@ -55,25 +50,17 @@ partial struct DiagnosticDirectiveError {
     public DiagnosticDirectivePolicy Policy;
 }
 
-} partial class contentmapperᴛDiagnosticDirectiveError {
-
-public static @string Error(this ref DiagnosticDirectiveError e) {
+internal static @string Error⁔(/*this*/ ref DiagnosticDirectiveError e) {
     return fmt.Sprintf("invalid content mapper diagnostic directive %d"u8, e.Index);
 }
-
-} partial class contentmapper_package {
 
 partial struct InvalidVirtualExtensionError {
     public @string Extension;
 }
 
-} partial class contentmapperᴛInvalidVirtualExtensionError {
-
-public static @string Error(this ref InvalidVirtualExtensionError e) {
+internal static @string Error⁔(/*this*/ ref InvalidVirtualExtensionError e) {
     return fmt.Sprintf("invalid virtual extension %q"u8, e.Extension);
 }
-
-} partial class contentmapper_package {
 
 partial struct ProjectErrorKind /*num:uint8*/;
 
@@ -87,9 +74,7 @@ partial struct ProjectError {
     public ProjectErrorKind Kind;
 }
 
-} partial class contentmapperᴛProjectError {
-
-public static @string Error(this ref ProjectError e) {
+internal static @string Error⁔(/*this*/ ref ProjectError e) {
     switch (e.Kind) {
     case var ᴛ when ᴛ == ProjectErrorKindMalformedResponse: {
         return "content mapper returned a malformed project response";
@@ -111,8 +96,6 @@ public static @string Error(this ref ProjectError e) {
     }}
 
 }
-
-} partial class contentmapper_package {
 
 partial struct InitializeErrorKind /*num:uint8*/;
 
@@ -140,15 +123,11 @@ partial struct SupplementalFileCollisionError {
     public @string FileName;
 }
 
-} partial class contentmapperᴛSupplementalFileCollisionError {
-
-public static @string Error(this ref SupplementalFileCollisionError e) {
+internal static @string Error⁔(/*this*/ ref SupplementalFileCollisionError e) {
     return fmt.Sprintf("content mapper supplemental output file %q already exists"u8, e.FileName);
 }
 
-} partial class contentmapperᴛInitializeError {
-
-public static @string Error(this ref InitializeError e) {
+internal static @string Error⁔(/*this*/ ref InitializeError e) {
     switch (e.Kind) {
     case var ᴛ when ᴛ == InitializeErrorKindProcessStart: {
         return fmt.Sprintf("could not start content mapper command %q: %s"u8, e.Command, e.Detail);
@@ -179,8 +158,6 @@ public static @string Error(this ref InitializeError e) {
     }}
 
 }
-
-} partial class contentmapper_package {
 
 partial struct Result {
     public @string Text;
@@ -241,9 +218,7 @@ partial struct Timings {
     public time.Duration RequestWait;
 }
 
-} partial class contentmapperᴛTimings {
-
-public static Timings Since(this Timings t, Timings previous) {
+internal static Timings Since⁔(/*this*/ Timings t, Timings previous) {
     var result = new Timings(
         Mappers: new map<@string, MapperTimings>(len(t.Mappers)),
         RequestWait: max(t.RequestWait - previous.RequestWait, (time.Duration)0)
@@ -260,8 +235,6 @@ public static Timings Since(this Timings t, Timings previous) {
     }
     return result;
 }
-
-} partial class contentmapper_package {
 
 internal static OperationTiming operationTimingSince(OperationTiming current, OperationTiming previous) {
     return new OperationTiming(

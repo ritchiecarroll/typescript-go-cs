@@ -7,11 +7,11 @@ using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static estransforms_package;
 
 partial class estransforms_package {
 
-internal static ж<strings.Replacer> newlineNormalizer = strings.NewReplacer("\r\n", "\n", "\r", "\n");
+internal static ж<strings.Replacer> newlineNormalizer;
+internal static void initᴛnewlineNormalizer() { newlineNormalizer = strings.NewReplacer("\r\n", "\n", "\r", "\n"); }
 
 partial struct taggedTemplateTransformer {
     /*embed*/ public go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package.Transformer Transformer;
@@ -26,9 +26,7 @@ internal static ж<transformers.Transformer> newTaggedTemplateLiftRestrictionTra
     return tx.of(taggedTemplateTransformer.ᏑTransformer).NewTransformer(tx.visit, opts.Context);
 }
 
-} partial class estransformsᴛtaggedTemplateTransformer {
-
-internal static ж<ast.Node> visit(this ref taggedTemplateTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref taggedTemplateTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsInvalidTemplateEscape) == 0) {
@@ -47,7 +45,7 @@ internal static ж<ast.Node> visit(this ref taggedTemplateTransformer tx, ж<ast
 
 }
 
-internal static ж<ast.Node> visitSourceFile(this ref taggedTemplateTransformer tx, ж<ast.SourceFile> Ꮡnode) {
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ref taggedTemplateTransformer tx, ж<ast.SourceFile> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     tx.currentSourceFile = Ꮡnode;
@@ -72,11 +70,11 @@ internal static ж<ast.Node> visitSourceFile(this ref taggedTemplateTransformer 
     return visited;
 }
 
-internal static ж<ast.Node> visitTaggedTemplateExpression(this ref taggedTemplateTransformer tx, ж<ast.TaggedTemplateExpression> node) {
+internal static ж<ast.Node> visitTaggedTemplateExpression⁔(/*this*/ ref taggedTemplateTransformer tx, ж<ast.TaggedTemplateExpression> node) {
     return tx.processTaggedTemplateExpression(node);
 }
 
-internal static ж<ast.Node> processTaggedTemplateExpression(this ref taggedTemplateTransformer tx, ж<ast.TaggedTemplateExpression> Ꮡnode) {
+internal static ж<ast.Node> processTaggedTemplateExpression⁔(/*this*/ ref taggedTemplateTransformer tx, ж<ast.TaggedTemplateExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var tag = tx.Transformer.Visitor().VisitNode(node.Tag);
@@ -113,9 +111,10 @@ internal static ж<ast.Node> processTaggedTemplateExpression(this ref taggedTemp
 
     if (ast.IsExternalModule(tx.currentSourceFile)) {
         var tempVar = f.NewUniqueName("templateObject");
+        var evalᴛ1 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(tempVar, nil, nil, nil);
         tx.taggedTemplateStringDeclarations = append(
             tx.taggedTemplateStringDeclarations,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(tempVar, nil, nil, nil));
+            evalᴛ1);
         templateArguments[0] = f.NewLogicalORExpression(
             tempVar,
             f.NewAssignmentExpression(tempVar, helperCall));
@@ -127,8 +126,6 @@ internal static ж<ast.Node> processTaggedTemplateExpression(this ref taggedTemp
     call.Loc = node.Loc;
     return call;
 }
-
-} partial class estransforms_package {
 
 internal static ж<ast.Node> createTemplateCooked(ж<printer.NodeFactory> Ꮡf, ref ast.TemplateLiteralLikeNodeBase template) {
     ref var f = ref Ꮡf.DerefOrNull();

@@ -10,10 +10,18 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using context = go.context_package;
+using io = go.io_package;
+using jsonrpc = go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package;
+using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
+using time = go.time_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.ipc_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -43,6 +51,7 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.ipc_package;
 [assembly: GoImplement<StdioTransport, Transport>(Pointer = true)]
 [assembly: GoImplement<SyncConn, Conn>(Pointer = true)]
 [assembly: GoImplement<io_package.ReadWriteCloser, io_package.ReadWriter>]
+[assembly: GoImplement<net_package.Conn, io_package.ReadWriteCloser>]
 [assembly: GoImplement<stdioConn, io_package.ReadWriteCloser>(Pointer = true)]
 [assembly: GoImplement<stdioConn, io_package.Reader>(Promoted = true)]
 [assembly: GoImplement<stdioConn, io_package.Writer>(Promoted = true)]
@@ -50,6 +59,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.ipc_package;
 
 // <ImplicitConversions>
 // </ImplicitConversions>
+
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
 
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
@@ -67,16 +81,24 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.ipc_package;
 
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/conn.go", "conn.cs", "AAsWggAMMoKClIKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/conn_async.go", "conn_async.cs", "ACRSgqiCAAkWgoKUvNKCgqKCgoKk6oKCpoKCgpSmgoKCsoKCgsqCogAJDtKCgoKipNKCgoKUgoLWgoKCgoKClIKCgpSmgoKCurKCgoKUlIKCuuakgoKCgpSkgpSCgoKClKaClIKCqIKCgpSCuJSCypSCpoKUgoLKpoKU6KKoxJaCgoKCgpSClLKCgoKCtKaCgpSCprSkgoKCgpSClPrSgoKCgpSCgoI=", "71-81:1;98-106:2;108-110:3;207-223:1;271-278:1", "", "245=Error/1/1/2;268=Error/1/1/2", "", "70:21,71:13,239:64,240:13,310:21,311:13")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/conn_sync.go", "conn_sync.cs", "ABxEggAIFIKClLyigoKmgoKUgoKUpoKClIKWzOakgoKCgpSkgpSCgoKClKaClIKCqIKCgpSCuJSCypSCpoKUgoLKpoKU6KKq3IKUlIKmgqiCgqaCgpSo2NKCgg==", "120-136:1", "", "123=Error/1/1/2;146=Error/1/1/2", "", "117:64,118:13")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/protocol_jsonrpc.go", "protocol_jsonrpc.cs", "ABEiloL+goKCpoKCpqiCyoKClKiCuIKClKiCgpS4goKUqIK4goKU", "", "", "21=NewReader/1/1/1,NewWriter/1/1/2")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/timing.go", "timing.cs", "ACV+gsjSlIKUgpTKgpSCtKjSgpSCgpQACRDSgpSCgqLIgoKUqoIABRKCgpQ=", "", "", "58=Now/1/1/3,UnixMilli/1/1/3")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/transport.go", "transport.cs", "ABIugoKClMiCqIKoggAKGIL+goKUggAHEoIADRSCgoKClA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/conn_async.go", "conn_async.cs", "ACJSgqiCAAcWgoKUvKKCgqKCgoKk6oKCpoKCgpSmgoKCsoKCgsqCot6igoKCgpSigoKClIKCpoKCgoKCgpSCgoKUpoKCgrqygoKClJSCgrq2pIKSgoKUpIKUgoKCgpSmgpSCgqiCgoKUgsiUgsqUgraClIKC2qaClKiiqKSWgoKCgoKUgpSSgoKCgpSWgoKUgqa0pIKCgoKUgpTKooKCgoKUgoKC", "71-81:1;98-106:2;108-110:3;207-223:1;271-278:1", "", "220=Error/1/1/2;245=Error/1/1/2", "", "63:52,64:9,214:104,215:9,282:53,283:9")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/conn_sync.go", "conn_sync.cs", "ABpEggAGFIKClLyigoKmgoKUgoKUpoKClIKWzLakgpKCgpSkgpSCgoKClKaClIKCqIKCgpSCyJSCypSCtoKUgoLapoKUqKKqrIKUlIKmgqiCgqaCgpSoqKKCgg==", "120-136:1", "", "117=Error/1/1/2;142=Error/1/1/2", "", "111:103,112:9")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/protocol_jsonrpc.go", "protocol_jsonrpc.cs", "ABAiloLegoKCpoKCpqiCyoKClKiCuIKClKiCgpS4goKUqIK4goKU", "", "", "20=NewReader/1/1/1,NewWriter/1/1/2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/timing.go", "timing.cs", "ACR+gqiilIKUgpTKgpSClJiigpSCgpQABhCigpSCgoKYgoKUqoIABRKCgpQ=", "", "", "52=Now/1/1/3,UnixMilli/1/1/3")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/transport.go", "transport.cs", "ABEugoKClKiCuIKoggAIGILegoKUggAHEoIACRSCgoKClA==")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ipc/transport_unix.go", "transport_unix.cs", "AAgYhIKohA==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.ipc_package;
+using context = go.context_package;
+using io = go.io_package;
+using jsonrpc = go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package;
+using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
+using time = go.time_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("ipc", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/ipc")]
 public static partial class ipc_package
 {
@@ -94,11 +116,11 @@ public static partial class ipc_package
     public partial interface Handler {}
     public partial interface Protocol {}
     public partial interface Transport {}
-    public partial struct AsyncConn {}
+    [GoBoxViews] public partial struct AsyncConn {}
     public partial struct JSONRPCProtocol {}
     public partial struct PipeTransport {}
     public partial struct StdioTransport {}
-    public partial struct SyncConn {}
+    [GoBoxViews] public partial struct SyncConn {}
     public partial struct serverRequestTiming {}
     public partial struct serverTimingTotals {}
     // </TypeAccessibility>
@@ -133,11 +155,63 @@ public static partial class ipc_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(ipc_package.AsyncConn)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class ipcᴛAsyncConn;
-[GoMethodHost(typeof(ipc_package.JSONRPCProtocol)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class ipcᴛJSONRPCProtocol;
-[GoMethodHost(typeof(ipc_package.PipeTransport)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class ipcᴛPipeTransport;
-[GoMethodHost(typeof(ipc_package.StdioTransport)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class ipcᴛStdioTransport;
-[GoMethodHost(typeof(ipc_package.SyncConn)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class ipcᴛSyncConn;
-[GoMethodHost(typeof(ipc_package.stdioConn)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class ipcᴛstdioConn;
-[GoMethodHost(typeof(ipc_package.timingCollector)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class ipcᴛtimingCollector;
+[GoMethodHost(typeof(ipc_package.AsyncConn)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class ipcᴛAsyncConn;
+[GoMethodHost(typeof(ipc_package.JSONRPCProtocol)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class ipcᴛJSONRPCProtocol;
+[GoMethodHost(typeof(ipc_package.PipeTransport)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class ipcᴛPipeTransport;
+[GoMethodHost(typeof(ipc_package.StdioTransport)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class ipcᴛStdioTransport;
+[GoMethodHost(typeof(ipc_package.SyncConn)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class ipcᴛSyncConn;
+[GoMethodHost(typeof(ipc_package.stdioConn)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class ipcᴛstdioConn;
+[GoMethodHost(typeof(ipc_package.timingCollector)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class ipcᴛtimingCollector;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class ipcᴛAsyncConn {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetCollectTiming(this ref AsyncConn c, bool enabled) => ipc_package.SetCollectTiming⁔(ref c, enabled);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ Run(this ж<AsyncConn> Ꮡc, context.Context ctx) => ipc_package.Run⁔(Ꮡc, ctx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void closePendingCalls(this ж<AsyncConn> Ꮡc, error runErr) => ipc_package.closePendingCalls⁔(Ꮡc, runErr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool recordRequestError(this ж<AsyncConn> Ꮡc, error requestErr, channel/*<-*/<error> requestErrors) => ipc_package.recordRequestError⁔(Ꮡc, requestErr, requestErrors);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool recordTerminalErrorLocked(this ref AsyncConn c, error terminalErr) => ipc_package.recordTerminalErrorLocked⁔(ref c, terminalErr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void closePendingCallsLocked(this ref AsyncConn c) => ipc_package.closePendingCallsLocked⁔(ref c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void handleResponse(this ж<AsyncConn> Ꮡc, ж<Message> Ꮡmsg) => ipc_package.handleResponse⁔(Ꮡc, Ꮡmsg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*retErr*/ handleRequest(this ж<AsyncConn> Ꮡc, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleRequest⁔(Ꮡc, ctx, Ꮡmsg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void handleNotification(this ref AsyncConn c, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleNotification⁔(ref c, ctx, Ꮡmsg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (jsontext.Value, error) Call(this ж<AsyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Call⁔(Ꮡc, ctx, method, @params);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Notify(this ж<AsyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Notify⁔(Ꮡc, ctx, method, @params);
+}
+partial class ipcᴛJSONRPCProtocol {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Message>, error) ReadMessage(this ref JSONRPCProtocol p) => ipc_package.ReadMessage⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error WriteRequest(this ref JSONRPCProtocol p, ж<jsonrpc.ID> Ꮡid, @string method, any @params) => ipc_package.WriteRequest⁔(ref p, Ꮡid, method, @params);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error WriteNotification(this ref JSONRPCProtocol p, @string method, any @params) => ipc_package.WriteNotification⁔(ref p, method, @params);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error WriteResponse(this ref JSONRPCProtocol p, ж<jsonrpc.ID> Ꮡid, any result) => ipc_package.WriteResponse⁔(ref p, Ꮡid, result);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error WriteError(this ref JSONRPCProtocol p, ж<jsonrpc.ID> Ꮡid, ж<jsonrpc.ResponseError> ᏑrespErr) => ipc_package.WriteError⁔(ref p, Ꮡid, ᏑrespErr);
+}
+partial class ipcᴛPipeTransport {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (io.ReadWriteCloser, error) Accept(this ref PipeTransport t) => ipc_package.Accept⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Close(this ref PipeTransport t) => ipc_package.Close⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Path(this ref PipeTransport t) => ipc_package.Path⁔(ref t);
+}
+partial class ipcᴛStdioTransport {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (io.ReadWriteCloser, error) Accept(this ref StdioTransport t) => ipc_package.Accept⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Close(this ref StdioTransport t) => ipc_package.Close⁔(ref t);
+}
+partial class ipcᴛSyncConn {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetCollectTiming(this ref SyncConn c, bool enabled) => ipc_package.SetCollectTiming⁔(ref c, enabled);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Run(this ж<SyncConn> Ꮡc, context.Context ctx) => ipc_package.Run⁔(Ꮡc, ctx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*retErr*/ handleRequest(this ж<SyncConn> Ꮡc, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleRequest⁔(Ꮡc, ctx, Ꮡmsg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void handleNotification(this ref SyncConn c, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleNotification⁔(ref c, ctx, Ꮡmsg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (jsontext.Value, error) Call(this ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Call⁔(Ꮡc, ctx, method, @params);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Notify(this ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Notify⁔(Ꮡc, ctx, method, @params);
+}
+partial class ipcᴛstdioConn {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref stdioConn c) => ipc_package.Close⁔(ref c);
+}
+partial class ipcᴛtimingCollector {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void record(this ж<timingCollector> Ꮡc, @string method, time.Duration d) => ipc_package.record⁔(Ꮡc, method, d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static serverTimingInfo snapshot(this ж<timingCollector> Ꮡc) => ipc_package.snapshot⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void reset(this ж<timingCollector> Ꮡc) => ipc_package.reset⁔(Ꮡc);
+}
+// </MethodForwarders>

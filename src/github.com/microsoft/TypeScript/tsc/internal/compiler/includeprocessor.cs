@@ -9,8 +9,7 @@ using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics
 using tsoptions = go.github.com.microsoft.TypeScript.tsc.@internal.tsoptions_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸжprocessingDiagnostic = Span<ж<compiler_package.processingDiagnostic>>;
-using static compiler_package;
+using ꓸꓸꓸжprocessingDiagnostic = variadic<ж<compiler_package.processingDiagnostic>>;
 
 partial class compiler_package {
 
@@ -33,15 +32,14 @@ internal static void updateFileIncludeProcessor(ref Program p) {
     ));
 }
 
-} partial class compilerᴛincludeProcessor {
-
-internal static ж<ast.DiagnosticsCollection> getDiagnostics(this ж<includeProcessor> Ꮡi, ж<Program> p) {
+internal static ж<ast.DiagnosticsCollection> getDiagnostics⁔(/*this*/ ж<includeProcessor> Ꮡi, ж<Program> p) {
     ref var i = ref Ꮡi.DerefOrNull();
 
-    Ꮡi.ᏑcomputedDiagnosticsOnce.Do(() => {
+    Ꮡi.ᏑcomputedDiagnosticsOnce.Do([GoFunc("(*includeProcessor).getDiagnostics.func1")] () => {
         Ꮡi.Value.computedDiagnostics = Ꮡ(new ast.DiagnosticsCollection());
         foreach (var (_, d) in range(Ꮡi.Value.processingDiagnostics)) {
-            Ꮡi.Value.computedDiagnostics.Add(d.toDiagnostic(p));
+            var evalᴛ1 = d.toDiagnostic(p);
+            Ꮡi.Value.computedDiagnostics.Add(evalᴛ1);
         }
         foreach (var (_, resolutions) in p.Value.resolvedModules) {
             foreach (var (_, resolvedModule) in resolutions) {
@@ -61,14 +59,14 @@ internal static ж<ast.DiagnosticsCollection> getDiagnostics(this ж<includeProc
     return i.computedDiagnostics;
 }
 
-internal static void addProcessingDiagnostic(this ref includeProcessor i, params ꓸꓸꓸжprocessingDiagnostic dʗp) {
+internal static void addProcessingDiagnostic⁔(/*this*/ ref includeProcessor i, params ꓸꓸꓸжprocessingDiagnostic dʗp) {
     var d = dʗp.sslice();
 
     i.processingDiagnostics = appendꓸꓸꓸ(i.processingDiagnostics, d);
 }
 
-internal static void addProcessingDiagnosticsForFileCasing(this ref includeProcessor i, tspath.Path @file, @string existingCasing, @string currentCasing, ж<FileIncludeReason> reason) {
-    if (!reason.isReferencedFile() && slices.ContainsFunc(i.fileIncludeReasons[@file], (ж<FileIncludeReason> r) => r.isReferencedFile())) {
+internal static void addProcessingDiagnosticsForFileCasing⁔(/*this*/ ref includeProcessor i, tspath.Path @file, @string existingCasing, @string currentCasing, ж<FileIncludeReason> reason) {
+    if (!reason.isReferencedFile() && slices.ContainsFunc(i.fileIncludeReasons[@file], [GoFunc("(*includeProcessor).addProcessingDiagnosticsForFileCasing.func1")] (ж<FileIncludeReason> r) => r.isReferencedFile())) {
         i.addProcessingDiagnostic(Ꮡ(new processingDiagnostic(
             kind: processingDiagnosticKindExplainingFileInclude,
             data: Ꮡ(new includeExplainingDiagnostic(
@@ -91,7 +89,7 @@ internal static void addProcessingDiagnosticsForFileCasing(this ref includeProce
     }
 }
 
-internal static ж<referenceFileLocation> getReferenceLocation(this ж<includeProcessor> Ꮡi, ж<FileIncludeReason> Ꮡr, ж<Program> program) {
+internal static ж<referenceFileLocation> getReferenceLocation⁔(/*this*/ ж<includeProcessor> Ꮡi, ж<FileIncludeReason> Ꮡr, ж<Program> program) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     var (existing, ok) = Ꮡi.ᏑreasonToReferenceLocation.Load(Ꮡr); if (ok) {
@@ -102,10 +100,10 @@ internal static ж<referenceFileLocation> getReferenceLocation(this ж<includePr
     return loc;
 }
 
-internal static ж<ast.ObjectLiteralExpression> getCompilerOptionsObjectLiteralSyntax(this ж<includeProcessor> Ꮡi, ж<Program> program) {
+internal static ж<ast.ObjectLiteralExpression> getCompilerOptionsObjectLiteralSyntax⁔(/*this*/ ж<includeProcessor> Ꮡi, ж<Program> program) {
     ref var i = ref Ꮡi.DerefOrNull();
 
-    Ꮡi.ᏑcompilerOptionsSyntaxOnce.Do(() => {
+    Ꮡi.ᏑcompilerOptionsSyntaxOnce.Do([GoFunc("(*includeProcessor).getCompilerOptionsObjectLiteralSyntax.func1")] () => {
         var configFile = program.Value.opts.Config.ConfigFile;
         if (configFile != nil) {
             var compilerOptionsProperty = tsoptions.ForEachTsConfigPropArray<ast.PropertyAssignment>(configFile.SourceFile, "compilerOptions", core.Identity<ж<ast.PropertyAssignment>>); if (compilerOptionsProperty != nil && (~compilerOptionsProperty).Initializer != nil && ast.IsObjectLiteralExpression((~compilerOptionsProperty).Initializer)) {
@@ -118,7 +116,7 @@ internal static ж<ast.ObjectLiteralExpression> getCompilerOptionsObjectLiteralS
     return i.compilerOptionsSyntax;
 }
 
-internal static ж<ast.Diagnostic> getRelatedInfo(this ж<includeProcessor> Ꮡi, ж<FileIncludeReason> r, ж<Program> program) {
+internal static ж<ast.Diagnostic> getRelatedInfo⁔(/*this*/ ж<includeProcessor> Ꮡi, ж<FileIncludeReason> r, ж<Program> program) {
     var (existing, ok) = Ꮡi.ᏑincludeReasonToRelatedInfo.Load(r); if (ok) {
         return existing;
     }
@@ -127,7 +125,7 @@ internal static ж<ast.Diagnostic> getRelatedInfo(this ж<includeProcessor> Ꮡi
     return relatedInfo;
 }
 
-internal static slice<ж<ast.Diagnostic>> explainRedirectAndImpliedFormat(this ж<includeProcessor> Ꮡi, ж<Program> Ꮡprogram, tspath.Path filePath, Func<@string, @string> toFileName) {
+internal static slice<ж<ast.Diagnostic>> explainRedirectAndImpliedFormat⁔(/*this*/ ж<includeProcessor> Ꮡi, ж<Program> Ꮡprogram, tspath.Path filePath, Func<@string, @string> toFileName) {
     ref var program = ref Ꮡprogram.DerefOrNull();
 
     var (existing, ok) = Ꮡi.ᏑredirectAndFileFormat.Load(filePath); if (ok) {
@@ -147,16 +145,19 @@ internal static slice<ж<ast.Diagnostic>> explainRedirectAndImpliedFormat(this �
     }
     slice<ж<ast.Diagnostic>> result = default;
     @string source = program.GetSourceOfProjectReferenceIfOutputIncluded(@file); if (source != @file.FileName()) {
+        var evalᴛ1 = toFileName(source);
         result = append(result, ast.NewCompilerDiagnostic(
             diagnostics.File_is_output_of_project_reference_source_0,
-            toFileName(source)));
+            evalᴛ1));
     }
 
     if (redirectsFile != nil) {
         var targetFile = program.GetSourceFileByPath(redirectsFile.target);
+        var evalᴛ2 = targetFile.FileName();
+        var evalᴛ3 = toFileName(evalᴛ2);
         result = append(result, ast.NewCompilerDiagnostic(
             diagnostics.File_redirects_to_file_0,
-            toFileName(targetFile.FileName())));
+            evalᴛ3));
     }
 
     if (sourceFile != nil && ast.IsExternalOrCommonJSModule(sourceFile)) {
@@ -164,18 +165,21 @@ internal static slice<ж<ast.Diagnostic>> explainRedirectAndImpliedFormat(this �
         switch (program.GetImpliedNodeFormatForEmit(@file)) {
         case var ᴛ when ᴛ == core.ModuleKindESNext: {
             if (metaData.PackageJsonType == "module"u8) {
+                var evalᴛ4 = toFileName(metaData.PackageJsonDirectory + "/package.json"u8);
                 result = append(result, ast.NewCompilerDiagnostic(
                     diagnostics.File_is_ECMAScript_module_because_0_has_field_type_with_value_module,
-                    toFileName(metaData.PackageJsonDirectory + "/package.json"u8)));
+                    evalᴛ4));
             }
             break;
         }
         case var ᴛ when ᴛ == core.ModuleKindCommonJS: {
             if (metaData.PackageJsonType != ""u8) {
-                result = append(result, ast.NewCompilerDiagnostic(diagnostics.File_is_CommonJS_module_because_0_has_field_type_whose_value_is_not_module, toFileName(metaData.PackageJsonDirectory + "/package.json"u8)));
+                var evalᴛ5 = toFileName(metaData.PackageJsonDirectory + "/package.json"u8);
+                result = append(result, ast.NewCompilerDiagnostic(diagnostics.File_is_CommonJS_module_because_0_has_field_type_whose_value_is_not_module, evalᴛ5));
             } else if (metaData.PackageJsonDirectory != ""u8) {
                 if (metaData.PackageJsonType == ""u8) {
-                    result = append(result, ast.NewCompilerDiagnostic(diagnostics.File_is_CommonJS_module_because_0_does_not_have_field_type, toFileName(metaData.PackageJsonDirectory + "/package.json"u8)));
+                    var evalᴛ6 = toFileName(metaData.PackageJsonDirectory + "/package.json"u8);
+                    result = append(result, ast.NewCompilerDiagnostic(diagnostics.File_is_CommonJS_module_because_0_does_not_have_field_type, evalᴛ6));
                 }
             } else {
                 result = append(result, ast.NewCompilerDiagnostic(diagnostics.File_is_CommonJS_module_because_package_json_was_not_found));
@@ -189,4 +193,4 @@ internal static slice<ж<ast.Diagnostic>> explainRedirectAndImpliedFormat(this �
     return result;
 }
 
-} // end compilerᴛincludeProcessor
+} // end compiler_package

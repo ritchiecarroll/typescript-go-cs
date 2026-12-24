@@ -6,8 +6,7 @@ namespace go.golang.org.x.text.@internal;
 
 using sort = sort_package;
 using strings = strings_package;
-using ꓸꓸꓸstring = Span<@string>;
-using static language_package;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class language_package {
 
@@ -18,9 +17,7 @@ partial struct Builder {
     internal slice<@string> extensions;
 }
 
-} partial class languageᴛBuilder {
-
-public static Tag Make(this ref Builder b) {
+internal static Tag Make⁔(/*this*/ ref Builder b) {
     ref var t = ref heap<Tag>(b.Tag, out var Ꮡt);
 
     if (len(b.extensions) > 0 || len(b.variants) > 0) {
@@ -48,7 +45,7 @@ public static Tag Make(this ref Builder b) {
     return t;
 }
 
-public static void SetTag(this ref Builder b, Tag t) {
+internal static void SetTag⁔(/*this*/ ref Builder b, Tag t) {
     b.Tag.LangID = t.LangID;
     b.Tag.RegionID = t.RegionID;
     b.Tag.ScriptID = t.ScriptID;
@@ -64,7 +61,7 @@ public static void SetTag(this ref Builder b, Tag t) {
     }
 }
 
-public static void AddExt(this ref Builder b, @string e) {
+internal static void AddExt⁔(/*this*/ ref Builder b, @string e) {
     if (e[0] == 'x') {
         if (b.@private == ""u8) {
             b.@private = e;
@@ -82,7 +79,7 @@ public static void AddExt(this ref Builder b, @string e) {
     b.extensions = append(b.extensions, e);
 }
 
-public static void SetExt(this ref Builder b, @string e) {
+internal static void SetExt⁔(/*this*/ ref Builder b, @string e) {
     if (e[0] == 'x') {
         b.@private = e;
         return;
@@ -100,7 +97,7 @@ public static void SetExt(this ref Builder b, @string e) {
     b.extensions = append(b.extensions, e);
 }
 
-public static void AddVariant(this ref Builder b, params ꓸꓸꓸstring vʗp) {
+internal static void AddVariant⁔(/*this*/ ref Builder b, params ꓸꓸꓸstring vʗp) {
     var v = vʗp.sslice();
 
     foreach (var (_, vΔ1) in range(v)) {
@@ -110,16 +107,14 @@ public static void AddVariant(this ref Builder b, params ꓸꓸꓸstring vʗp) {
     }
 }
 
-public static void ClearVariants(this ref Builder b) {
+internal static void ClearVariants⁔(/*this*/ ref Builder b) {
     b.variants = b.variants[..0];
 }
 
-public static void ClearExtensions(this ref Builder b) {
+internal static void ClearExtensions⁔(/*this*/ ref Builder b) {
     b.@private = "";
     b.extensions = b.extensions[..0];
 }
-
-} partial class language_package {
 
 internal static nint /*n*/ tokenLen(params ꓸꓸꓸstring tokenʗp) {
     nint n = default;
@@ -145,18 +140,16 @@ internal static nint appendTokens(slice<byte> b, params ꓸꓸꓸstring tokenʗp
 
 partial struct sortVariants /*[]@string*/;
 
-} partial class languageᴛsortVariants {
-
-internal static nint Len(this sortVariants s) {
+internal static nint Len⁔(/*this*/ sortVariants s) {
     return len(s);
 }
 
-internal static void Swap(this sortVariants s, nint i, nint j) {
+internal static void Swap⁔(/*this*/ sortVariants s, nint i, nint j) {
     (s[j], s[i]) = (s[i], s[j]);
 }
 
-internal static bool Less(this sortVariants s, nint i, nint j) {
+internal static bool Less⁔(/*this*/ sortVariants s, nint i, nint j) {
     return variantIndex[s[i]] < variantIndex[s[j]];
 }
 
-} // end languageᴛsortVariants
+} // end language_package

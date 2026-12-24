@@ -16,7 +16,7 @@ internal static void collectExternalModuleReferences(ж<ast.SourceFile> Ꮡfile)
     }
 
     if ((ast.NodeFlags)(@file.Flags & ast.NodeFlagsPossiblyContainsDynamicImport) != 0 || ast.IsInJSFile(Ꮡfile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-        ast.ForEachDynamicImportOrRequireCall(Ꮡfile, true, true, (ж<ast.Node> node, ж<astꓸExpression> moduleSpecifier) => {
+        ast.ForEachDynamicImportOrRequireCall(Ꮡfile, true, true, [GoFunc("collectExternalModuleReferences.func1")] (ж<ast.Node> node, ж<astꓸExpression> moduleSpecifier) => {
             ast.SetImportsOfSourceFile(Ꮡfile, append(Ꮡfile.Value.Imports(), moduleSpecifier));
             return false;
         });
@@ -47,7 +47,9 @@ internal static void collectModuleReferences(ж<ast.SourceFile> Ꮡfile, ж<ast�
     if (ast.IsModuleDeclaration(Ꮡnode) && ast.IsAmbientModule(Ꮡnode) && (inAmbientModule || ast.HasSyntacticModifier(Ꮡnode, ast.ModifierFlagsAmbient) || @file.IsDeclarationFile)) {
         @string nameText = node.AsModuleDeclaration().Name().Text();
         if (ast.IsExternalModule(Ꮡfile) || (inAmbientModule && !tspath.IsExternalModuleNameRelative(nameText))) {
-            @file.ModuleAugmentations = append(@file.ModuleAugmentations, node.AsModuleDeclaration().Name());
+            var evalᴛ1 = node.AsModuleDeclaration();
+            var evalᴛ2 = evalᴛ1.Name();
+            @file.ModuleAugmentations = append(@file.ModuleAugmentations, evalᴛ2);
         } else if (!inAmbientModule) {
             @file.AmbientModuleNames = append(@file.AmbientModuleNames, nameText);
             if (node.Body() != nil) {

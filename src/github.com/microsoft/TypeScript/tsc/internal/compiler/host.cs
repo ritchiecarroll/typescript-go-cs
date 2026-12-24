@@ -13,9 +13,7 @@ using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 using module = go.github.com.microsoft.TypeScript.tsc.@internal.module_package;
-using time = time_package;
-using ꓸꓸꓸany = Span<any>;
-using static compiler_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class compiler_package {
 
@@ -47,7 +45,7 @@ public static CompilerHost NewCachedFSCompilerHost(@string currentDirectory, Δv
 
 public static CompilerHost NewCompilerHost(@string currentDirectory, Δvfs.FS fs, @string defaultLibraryPath, tsoptions.ExtendedConfigCache extendedConfigCache, Actionꓸꓸꓸ<ж<diagnostics.Message>, any> trace, contentmapper.Project contentMapperProject) {
     if (trace == nil) {
-        trace = (ж<diagnostics.Message> msg, params ꓸꓸꓸany argsʗp) => {
+        trace = [GoFunc("NewCompilerHost.func1")] (ж<diagnostics.Message> msg, params ꓸꓸꓸany argsʗp) => {
             var args = argsʗp.sslice();
         };
     }
@@ -61,27 +59,25 @@ public static CompilerHost NewCompilerHost(@string currentDirectory, Δvfs.FS fs
     )));
 }
 
-} partial class compilerᴛcompilerHost {
-
-internal static Δvfs.FS FS(this ref compilerHost h) {
+internal static Δvfs.FS FS⁔(/*this*/ ref compilerHost h) {
     return h.fs;
 }
 
-internal static @string DefaultLibraryPath(this ref compilerHost h) {
+internal static @string DefaultLibraryPath⁔(/*this*/ ref compilerHost h) {
     return h.defaultLibraryPath;
 }
 
-internal static @string GetCurrentDirectory(this ref compilerHost h) {
+internal static @string GetCurrentDirectory⁔(/*this*/ ref compilerHost h) {
     return h.currentDirectory;
 }
 
-internal static void Trace(this ref compilerHost h, ж<diagnostics.Message> msg, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static partial void Trace⁔(/*this*/ ref compilerHost h, ж<diagnostics.Message> msg, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     h.trace(msg, args.ꓸꓸꓸ);
 }
 
-internal static ж<ast.SourceFile> GetSourceFile(this ref compilerHost h, ast.SourceFileParseOptions opts) {
+internal static partial ж<ast.SourceFile> GetSourceFile⁔(/*this*/ ref compilerHost h, ast.SourceFileParseOptions opts) {
     var (text, ok) = h.FS().ReadFile(opts.FileName);
     if (!ok) {
         return default;
@@ -89,7 +85,7 @@ internal static ж<ast.SourceFile> GetSourceFile(this ref compilerHost h, ast.So
     return parser.ParseSourceFile(opts, text, core.EnsureScriptKindFromFileName(opts.FileName));
 }
 
-internal static (contentmapper.SourceFiles, error) GetContentMappedSourceFiles(this ref compilerHost h, ast.SourceFileParseOptions parseOptions, ж<contentmapper.Mapper> mapper) {
+internal static partial (contentmapper.SourceFiles, error) GetContentMappedSourceFiles⁔(/*this*/ ref compilerHost h, ast.SourceFileParseOptions parseOptions, ж<contentmapper.Mapper> mapper) {
     if (h.contentMapperProject == nil) {
         return (new contentmapper.SourceFiles(), contentmapper.ErrProjectUnavailable);
     }
@@ -104,15 +100,15 @@ internal static (contentmapper.SourceFiles, error) GetContentMappedSourceFiles(t
     return (files, err);
 }
 
-internal static contentmapper.Project ContentMapperProject(this ref compilerHost h) {
+internal static contentmapper.Project ContentMapperProject⁔(/*this*/ ref compilerHost h) {
     return h.contentMapperProject;
 }
 
-internal static ж<tsoptions.ParsedCommandLine> GetResolvedProjectReference(this ж<compilerHost> Ꮡh, @string fileName, tspath.Path path) {
+internal static ж<tsoptions.ParsedCommandLine> GetResolvedProjectReference⁔(/*this*/ ж<compilerHost> Ꮡh, @string fileName, tspath.Path path) {
     ref var h = ref Ꮡh.DerefOrNull();
 
     var (commandLine, _) = tsoptions.GetParsedCommandLineOfConfigFilePath(fileName, path, nil, nil, new compilerHostжParseConfigHost(Ꮡh), h.extendedConfigCache);
     return commandLine;
 }
 
-} // end compilerᴛcompilerHost
+} // end compiler_package

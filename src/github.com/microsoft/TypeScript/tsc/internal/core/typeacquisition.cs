@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using slices = slices_package;
-using static core_package;
 
 partial class core_package {
 
@@ -12,9 +11,7 @@ partial struct TypeAcquisition {
     public Tristate DisableFilenameBasedTypeAcquisition; /*`json:"disableFilenameBasedTypeAcquisition,omitzero"`*/
 }
 
-} partial class coreᴛTypeAcquisition {
-
-public static bool ΔEquals(this ж<TypeAcquisition> Ꮡta, ж<TypeAcquisition> Ꮡother) {
+internal static bool ΔEquals⁔(/*this*/ ж<TypeAcquisition> Ꮡta, ж<TypeAcquisition> Ꮡother) {
     ref var ta = ref Ꮡta.DerefOrNull();
     ref var other = ref Ꮡother.DerefOrNull();
 
@@ -28,4 +25,4 @@ public static bool ΔEquals(this ж<TypeAcquisition> Ꮡta, ж<TypeAcquisition> 
     return (ta.Enable == other.Enable && slices.Equal<slice<@string>, @string>(ta.Include, other.Include) && slices.Equal<slice<@string>, @string>(ta.Exclude, other.Exclude) && ta.DisableFilenameBasedTypeAcquisition == other.DisableFilenameBasedTypeAcquisition);
 }
 
-} // end coreᴛTypeAcquisition
+} // end core_package

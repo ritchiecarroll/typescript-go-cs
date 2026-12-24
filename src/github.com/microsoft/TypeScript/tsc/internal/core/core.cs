@@ -19,7 +19,7 @@ using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_p
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.unicode;
-using ꓸꓸꓸany = Span<any>;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class core_package {
 
@@ -38,14 +38,14 @@ public static void ApplyDebugStackLimit() {
 public static slice<T> Filter<T>(slice<T> Δslice, Func<T, bool> f) {
     foreach (var (iᴛ1, vᴛ1) in range(Δslice)) {
         var i = iᴛ1;
-        var value = vᴛ1;
+        var value = vᴛ1.ΔCopy();
 
         if (!f(value)) {
             var result = slices.Clone<slice<T>, T>(Δslice.slice(0, i));
             for (i++; i < len(Δslice); i++) {
-                value = Δslice[i];
+                value = Δslice[i].ΔCopy();
                 if (f(value)) {
-                    result = append(result, value);
+                    result = append(result, value.ΔCopy());
                 }
             }
             return result;
@@ -56,8 +56,10 @@ public static slice<T> Filter<T>(slice<T> Δslice, Func<T, bool> f) {
 
 public static iter.Seq<T> FilterSeq<T>(slice<T> Δslice, Func<T, bool> f) {
     var sliceʗ1 = Δslice;
-    return (Func<T, bool> yield) => {
-        foreach (var (_, value) in range(sliceʗ1)) {
+    return [GoFunc("FilterSeq[...].func1")] (Func<T, bool> yield) => {
+        foreach (var (_, vᴛ1) in range(sliceʗ1)) {
+            var value = vᴛ1.ΔCopy();
+
             if (f(value)) {
                 if (!yield(value)) {
                     return;
@@ -70,14 +72,14 @@ public static iter.Seq<T> FilterSeq<T>(slice<T> Δslice, Func<T, bool> f) {
 public static slice<T> FilterIndex<T>(slice<T> Δslice, Func<T, nint, slice<T>, bool> f) {
     foreach (var (iᴛ1, vᴛ1) in range(Δslice)) {
         var i = iᴛ1;
-        var value = vᴛ1;
+        var value = vᴛ1.ΔCopy();
 
         if (!f(value, i, Δslice)) {
             var result = slices.Clone<slice<T>, T>(Δslice.slice(0, i));
             for (i++; i < len(Δslice); i++) {
-                value = Δslice[i];
+                value = Δslice[i].ΔCopy();
                 if (f(value, i, Δslice)) {
-                    result = append(result, value);
+                    result = append(result, value.ΔCopy());
                 }
             }
             return result;
@@ -107,7 +109,7 @@ public static (slice<U>, error) TryMap<T, U>(slice<T> Δslice, Func<T, (U, error
         if (err != nil) {
             return (default, err);
         }
-        result[i] = mapped;
+        result[i] = mapped.ΔCopy();
     }
     return (result, default);
 }
@@ -128,7 +130,7 @@ public static slice<U> MapNonNil<T, U>(slice<T> Δslice, Func<T, U> f) {
     foreach (var (_, value) in range(Δslice)) {
         var mapped = f(value);
         if (!AreEqual(mapped, @new<U>().ValueSlot)) {
-            result = append(result, mapped);
+            result = append(result, mapped.ΔCopy());
         }
     }
     return result;
@@ -141,7 +143,7 @@ public static slice<U> MapFiltered<T, U>(slice<T> Δslice, Func<T, (U, bool)> f)
         if (!ok) {
             continue;
         }
-        result = append(result, mapped);
+        result = append(result, mapped.ΔCopy());
     }
     return result;
 }
@@ -158,12 +160,14 @@ public static slice<U> FlatMap<T, U>(slice<T> Δslice, Func<T, slice<U>> f) {
 }
 
 public static slice<T> SameMap<T>(slice<T> Δslice, Func<T, T> f) {
-    foreach (var (i, value) in range(Δslice)) {
+    foreach (var (i, vᴛ1) in range(Δslice)) {
+        var value = vᴛ1.ΔCopy();
+
         var mapped = f(value);
         if (!AreEqual(mapped, value)) {
             var result = new slice<T>(len(Δslice));
             copy(result, Δslice.slice(0, i));
-            result[i] = mapped;
+            result[i] = mapped.ΔCopy();
             for (nint j = i + 1; j < len(Δslice); j++) {
                 result[j] = f(Δslice[j]);
             }
@@ -174,12 +178,14 @@ public static slice<T> SameMap<T>(slice<T> Δslice, Func<T, T> f) {
 }
 
 public static slice<T> SameMapIndex<T>(slice<T> Δslice, Func<T, nint, T> f) {
-    foreach (var (i, value) in range(Δslice)) {
+    foreach (var (i, vᴛ1) in range(Δslice)) {
+        var value = vᴛ1.ΔCopy();
+
         var mapped = f(value, i);
         if (!AreEqual(mapped, value)) {
             var result = new slice<T>(len(Δslice));
             copy(result, Δslice.slice(0, i));
-            result[i] = mapped;
+            result[i] = mapped.ΔCopy();
             for (nint j = i + 1; j < len(Δslice); j++) {
                 result[j] = f(Δslice[j], j);
             }
@@ -214,11 +220,12 @@ public static bool Every<T>(slice<T> Δslice, Func<T, bool> f) {
     return true;
 }
 
-public static Func<T, bool> Or<T>(params Span<Func<T, bool>> funcsʗp) {
+public static Func<T, bool> Or<T>(params variadic<Func<T, bool>> funcsʗp) {
     var funcs = funcsʗp.slice();
 
     var funcsʗ1 = funcs;
-    return (T input) => {
+    return [GoFunc("Or[...].func1")] (T input) => {
+        input = input.ΔCopy();
         foreach (var (_, f) in range(funcsʗ1)) {
             if (f(input)) {
                 return true;
@@ -229,7 +236,9 @@ public static Func<T, bool> Or<T>(params Span<Func<T, bool>> funcsʗp) {
 }
 
 public static T Find<T>(slice<T> Δslice, Func<T, bool> f) {
-    foreach (var (_, value) in range(Δslice)) {
+    foreach (var (_, vᴛ1) in range(Δslice)) {
+        var value = vᴛ1.ΔCopy();
+
         if (f(value)) {
             return value;
         }
@@ -239,7 +248,7 @@ public static T Find<T>(slice<T> Δslice, Func<T, bool> f) {
 
 public static T FindLast<T>(slice<T> Δslice, Func<T, bool> f) {
     for (nint i = len(Δslice) - 1; i >= 0; i--) {
-        var value = Δslice[i];
+        var value = Δslice[i].ΔCopy();
         if (f(value)) {
             return value;
         }
@@ -268,29 +277,40 @@ public static nint FindLastIndex<T>(slice<T> Δslice, Func<T, bool> f) {
 
 public static T FirstOrNil<T>(slice<T> Δslice) {
     if (len(Δslice) != 0) {
-        return Δslice[0];
+        return Δslice[0].ΔCopy();
     }
     return @new<T>().ValueSlot;
 }
 
 public static T LastOrNil<T>(slice<T> Δslice) {
     if (len(Δslice) != 0) {
-        return Δslice[len(Δslice) - 1];
+        return Δslice[len(Δslice) - 1].ΔCopy();
     }
     return @new<T>().ValueSlot;
 }
 
 public static T ElementOrNil<T>(slice<T> Δslice, nint index) {
     if (index < len(Δslice)) {
-        return Δslice[index];
+        return Δslice[index].ΔCopy();
     }
     return @new<T>().ValueSlot;
 }
 
 public static T FirstOrNilSeq<T>(iter.Seq<T> seq) {
+    ref var retᴛ1 = ref heap(builtin.GoZero<T>(), out var Ꮡretᴛ1);
     if (seq != nil) {
-        foreach (var value in range<T>(seq.Invoke)) {
-            return value;
+        // for value := range seq
+        var rangeᴛ1 = new golib.RangeFuncState();
+        nint nextᴛ1 = default;
+        seq([GoFunc("FirstOrNilSeq[...]-range1")] (T value) => {
+            rangeᴛ1.Enter();
+            Ꮡretᴛ1.ValueSlot = value.ΔCopy();
+            nextᴛ1 = -1;
+            return rangeᴛ1.Break();
+        });
+        rangeᴛ1.Exit();
+        if (nextᴛ1 == -1) {
+            return retᴛ1.ΔCopy();
         }
     }
     return @new<T>().ValueSlot;
@@ -306,11 +326,13 @@ public static U FirstNonNil<T, U>(slice<T> Δslice, Func<T, U> f) {
     return @new<U>().ValueSlot;
 }
 
-public static T FirstNonZero<T>(params Span<T> valuesʗp) {
+public static T FirstNonZero<T>(params variadic<T> valuesʗp) {
     var values = valuesʗp.sslice();
 
-    T zero = GoZero<T>();
-    foreach (var (_, value) in range(values)) {
+    T zero = builtin.GoZero<T>();
+    foreach (var (_, vᴛ1) in range(values)) {
+        var value = vᴛ1.ΔCopy();
+
         if (!AreEqual(value, zero)) {
             return value;
         }
@@ -328,7 +350,7 @@ public static slice<T> Concatenate<T>(slice<T> s1, slice<T> s2) {
     return slices.Concat<slice<T>, T>(s1, s2);
 }
 
-public static slice<T> Splice<T>(slice<T> s1, nint start, nint deleteCount, params Span<T> itemsʗp) {
+public static slice<T> Splice<T>(slice<T> s1, nint start, nint deleteCount, params variadic<T> itemsʗp) {
     var items = itemsʗp.slice();
 
     if (start < 0) {
@@ -361,12 +383,16 @@ public static nint CountWhere<T>(slice<T> Δslice, Func<T, bool> f) {
 }
 
 public static slice<T> ReplaceElement<T>(slice<T> Δslice, nint i, T t) {
+    t = t.ΔCopy();
+
     var result = slices.Clone<slice<T>, T>(Δslice);
-    result[i] = t;
+    result[i] = t.ΔCopy();
     return result;
 }
 
 public static slice<T> InsertSorted<T>(slice<T> Δslice, T element, Func<T, T, nint> cmp) {
+    element = element.ΔCopy();
+
     var (i, _) = slices.BinarySearchFunc(Δslice, element, cmp);
     return slices.Insert(Δslice, i, element);
 }
@@ -376,20 +402,22 @@ public static slice<T> MinAllFunc<T>(slice<T> xs, Func<T, T, nint> cmp) {
         return default;
     }
 
-    var m = xs[0];
-    var mins = slice<T>([m]);
+    var m = xs[0].ΔCopy();
+    var mins = slice<T>([m.ΔCopy()]);
 
-    foreach (var (_, x) in range(xs[1..])) {
+    foreach (var (_, vᴛ1) in range(xs[1..])) {
+        var x = vᴛ1.ΔCopy();
+
         nint c = cmp(x, m);
         switch (ᐧ) {
         case {} when c is < 0: {
-            m = x;
+            m = x.ΔCopy();
             mins = mins[..0];
-            mins = append(mins, x);
+            mins = append(mins, x.ΔCopy());
             break;
         }
         case {} when c is 0: {
-            mins = append(mins, x);
+            mins = append(mins, x.ΔCopy());
             break;
         }}
 
@@ -399,24 +427,29 @@ public static slice<T> MinAllFunc<T>(slice<T> xs, Func<T, T, nint> cmp) {
 }
 
 public static slice<T> AppendIfUnique<T>(slice<T> Δslice, T element) {
+    element = element.ΔCopy();
+
     if (slices.Contains(Δslice, element)) {
         return Δslice;
     }
-    return append(Δslice, element);
+    return append(Δslice, element.ΔCopy());
 }
 
 public static Func<T> Memoize<T>(Func<T> create) {
-    ref var value = ref heap<T>(out var Ꮡvalue);
-    return () => {
+    ref var value = ref heap(builtin.GoZero<T>(), out var Ꮡvalue);
+    return [GoFunc("Memoize[...].func1")] () => {
         if (create != nil) {
             Ꮡvalue.ValueSlot = create();
             create = default;
         }
-        return Ꮡvalue.ValueSlot;
+        return Ꮡvalue.ValueSlot.ΔCopy();
     };
 }
 
 public static T IfElse<T>(bool b, T whenTrue, T whenFalse) {
+    whenTrue = whenTrue.ΔCopy();
+    whenFalse = whenFalse.ΔCopy();
+
     if (b) {
         return whenTrue;
     }
@@ -424,6 +457,9 @@ public static T IfElse<T>(bool b, T whenTrue, T whenFalse) {
 }
 
 public static T OrElse<T>(T value, T defaultValue) {
+    value = value.ΔCopy();
+    defaultValue = defaultValue.ΔCopy();
+
     if (!AreEqual(value, @new<T>().ValueSlot)) {
         return value;
     }
@@ -448,7 +484,7 @@ public static ECMALineStarts ComputeECMALineStarts(@string text) {
 }
 
 public static iter.Seq<TextPos> ComputeECMALineStartsSeq(@string text) {
-    return (Func<TextPos, bool> yield) => {
+    return [GoFunc("ComputeECMALineStartsSeq.func1")] (Func<TextPos, bool> yield) => {
         var textLen = (TextPos)(int32)len(text);
         TextPos pos = default;
         TextPos lineStart = default;
@@ -489,7 +525,7 @@ public static (nint line, nint byteOffset) PositionToLineAndByteOffset(nint posi
     nint line = default;
 
     var lineStartsʗ1 = lineStarts;
-    line = max(sort.Search(len(lineStarts), (nint i) => (nint)lineStartsʗ1[i] > position) - 1, 0);
+    line = max(sort.Search(len(lineStarts), [GoFunc("PositionToLineAndByteOffset.func1")] (nint i) => (nint)lineStartsʗ1[i] > position) - 1, 0);
     return (line, position - (nint)lineStarts[line]);
 }
 
@@ -517,6 +553,8 @@ public static slice<T> Flatten<T>(slice<slice<T>> Δarray) {
 }
 
 public static T Must<T>(T v, error err) {
+    v = v.ΔCopy();
+
     if (err != nil) {
         throw panic(err);
     }
@@ -524,6 +562,8 @@ public static T Must<T>(T v, error err) {
 }
 
 public static T1 FirstResult<T1>(T1 t1, params ꓸꓸꓸany _ʗp) {
+    t1 = t1.ΔCopy();
+
     return t1;
 }
 
@@ -592,53 +632,62 @@ public static T GetSpellingSuggestionWithMaxCandidateCount<T>(@string name, iter
     return getSpellingSuggestion(name, candidates, getName, compare, maxCandidates);
 }
 
-internal static T getSpellingSuggestion<T>(@string name, iter.Seq<T> candidates, Func<T, @string> getName, Func<T, T, nint> compare, nint maxCandidates) {
-    GoFrame ᒐ = default;
-    try {
-        var runeName = slice<rune>(name);
-        nint maximumLengthDifference = max(2, (nint)((float64)len(runeName) * 0.34D));
-        var bestDistance = math.Floor((float64)len(runeName) * 0.4D) + 0.9D;
-        var buffers = ᏑlevenshteinBuffersPool.Get()._<ж<levenshteinBuffers>>();
-        defer(ᏑlevenshteinBuffersPool.Put, buffers.OrTypedNil(), ref ᒐ);
-        T bestCandidate = GoZero<T>();
-        var hasBest = false;
-        nint checkedCandidates = 0;
-        foreach (var candidate in range<T>(candidates.Invoke)) {
-            checkedCandidates++;
-            if (maxCandidates > 0 && checkedCandidates > maxCandidates) {
-                T zero = GoZero<T>();
-                return zero;
+internal static T getSpellingSuggestion<T>(@string name, iter.Seq<T> candidates, Func<T, @string> getName, Func<T, T, nint> compare, nint maxCandidates) { ref var retᴛ1 = ref heap(builtin.GoZero<T>(), out var Ꮡretᴛ1); GoFrame ᒐ = default; try {
+    var runeName = slice<rune>(name);
+    nint maximumLengthDifference = max(2, (nint)((float64)len(runeName) * 0.34D));
+    var bestDistance = math.Floor((float64)len(runeName) * 0.4D) + 0.9D;
+    var buffers = ᏑlevenshteinBuffersPool.Get()._<ж<levenshteinBuffers>>();
+    defer(ᏑlevenshteinBuffersPool.Put, buffers.OrTypedNil(), ref ᒐ);
+    ref var bestCandidate = ref heap(builtin.GoZero<T>(), out var ᏑbestCandidate);
+    var hasBest = false;
+    nint checkedCandidates = 0;
+    // for candidate := range candidates
+    var rangeᴛ1 = new golib.RangeFuncState();
+    nint nextᴛ1 = default;
+    var buffersʗ1 = buffers;
+    var runeNameʗ1 = runeName;
+    candidates([GoFunc("getSpellingSuggestion[...]-range1")] (T candidate) => {
+        candidate = candidate.ΔCopy();
+        rangeᴛ1.Enter();
+        checkedCandidates++;
+        if (maxCandidates > 0 && checkedCandidates > maxCandidates) {
+            T zero = builtin.GoZero<T>();
+            Ꮡretᴛ1.ValueSlot = zero.ΔCopy();
+            nextᴛ1 = -1;
+            return rangeᴛ1.Break();
+        }
+        @string candidateName = getName(candidate);
+        nint maxLen = max(len(candidateName), len(runeNameʗ1));
+        nint minLen = min(len(candidateName), len(runeNameʗ1));
+        if (candidateName != ""u8 && maxLen - minLen <= maximumLengthDifference) {
+            if (candidateName == name) {
+                return rangeᴛ1.Continue();
             }
-            @string candidateName = getName(candidate);
-            nint maxLen = max(len(candidateName), len(runeName));
-            nint minLen = min(len(candidateName), len(runeName));
-            if (candidateName != ""u8 && maxLen - minLen <= maximumLengthDifference) {
-                if (candidateName == name) {
-                    continue;
-                }
-                if (len(candidateName) < 3 && !strings.EqualFold(candidateName, name)) {
-                    continue;
-                }
-                var distance = levenshteinWithMax(ref (buffers).DerefOrNull(), runeName, slice<rune>(candidateName), bestDistance);
-                if (distance < 0D) {
-                    continue;
-                }
-                debug.Assert(distance <= bestDistance);
-                if (distance < bestDistance) {
-                    bestDistance = distance;
-                    bestCandidate = candidate;
-                    hasBest = true;
-                } else if (!hasBest || compare(candidate, bestCandidate) < 0) {
-                    bestCandidate = candidate;
-                    hasBest = true;
-                }
+            if (len(candidateName) < 3 && !strings.EqualFold(candidateName, name)) {
+                return rangeᴛ1.Continue();
+            }
+            var distance = levenshteinWithMax(ref (buffersʗ1).DerefOrNull(), runeNameʗ1, slice<rune>(candidateName), bestDistance);
+            if (distance < 0D) {
+                return rangeᴛ1.Continue();
+            }
+            debug.Assert(distance <= bestDistance);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                ᏑbestCandidate.ValueSlot = candidate.ΔCopy();
+                hasBest = true;
+            } else if (!hasBest || compare(candidate, ᏑbestCandidate.ValueSlot) < 0) {
+                ᏑbestCandidate.ValueSlot = candidate.ΔCopy();
+                hasBest = true;
             }
         }
-        return bestCandidate;
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    if (nextᴛ1 == -1) {
+        return retᴛ1.ΔCopy();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return bestCandidate.ΔCopy();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return retᴛ1; } finally { ᒐ.Run(); } }
 
 public static @string GetSpellingSuggestionForStrings(@string name, iter.Seq<@string> candidates) {
     return GetSpellingSuggestion<@string>(name, candidates, Identity<@string>, strings.Compare);
@@ -650,7 +699,7 @@ partial struct levenshteinBuffers {
 }
 
 internal static readonly ж<sync.Pool> ᏑlevenshteinBuffersPool = new StaticBox<sync.Pool>(new sync.Pool(
-    New: () => Ꮡ(new levenshteinBuffers())
+    New: [GoFunc("init.func1")] () => Ꮡ(new levenshteinBuffers())
 ));
 internal static ref sync.Pool levenshteinBuffersPool => ref ((StaticBox<sync.Pool>)ᏑlevenshteinBuffersPool).ValueSlot;
 
@@ -676,8 +725,7 @@ internal static float64 levenshteinWithMax(ref levenshteinBuffers buffers, slice
             current[j] = big;
         }
         for (nint j = minJ; j <= maxJ; j++) {
-            float64 substitutionDistance = default;
-            float64 dist = default;
+            float64 substitutionDistance = default, dist = default;
             if (unicode.ToLower(s1[i - 1]) == unicode.ToLower(s2[j - 1])) {
                 substitutionDistance = previous[j - 1] + 0.1D;
             } else {
@@ -686,7 +734,8 @@ internal static float64 levenshteinWithMax(ref levenshteinBuffers buffers, slice
             if (c1 == s2[j - 1]) {
                 dist = previous[j - 1];
             } else {
-                dist = math.Min(previous[j] + 1D, math.Min(current[j - 1] + 1D, substitutionDistance));
+                var evalᴛ1 = math.Min(current[j - 1] + 1D, substitutionDistance);
+                dist = math.Min(previous[j] + 1D, evalᴛ1);
             }
             current[j] = dist;
             colMin = math.Min(colMin, dist);
@@ -707,6 +756,8 @@ internal static float64 levenshteinWithMax(ref levenshteinBuffers buffers, slice
 }
 
 public static T Identity<T>(T t) {
+    t = t.ΔCopy();
+
     return t;
 }
 
@@ -741,32 +792,52 @@ public static slice<ж<T>> SingleElementSlice<T>(ж<T> element) {
     return [element];
 }
 
-public static iter.Seq<T> ConcatenateSeq<T>(params Span<iter.Seq<T>> seqsʗp) {
+public static iter.Seq<T> ConcatenateSeq<T>(params variadic<iter.Seq<T>> seqsʗp) {
     var seqs = seqsʗp.slice();
 
     var seqsʗ1 = seqs;
-    return (Func<T, bool> yield) => {
+    return [GoFunc("ConcatenateSeq[...].func1")] (Func<T, bool> yield) => {
         foreach (var (_, seq) in range(seqsʗ1)) {
             if (seq == nil) {
                 continue;
             }
-            foreach (var e in range<T>(seq.Invoke)) {
+            // for e := range seq
+            var rangeᴛ1 = new golib.RangeFuncState();
+            nint nextᴛ1 = default;
+            seq([GoFunc("ConcatenateSeq[...].func1-range1")] (T e) => {
+                rangeᴛ1.Enter();
                 if (!yield(e)) {
-                    return;
+                    nextᴛ1 = -1;
+                    return rangeᴛ1.Break();
                 }
+                return rangeᴛ1.Continue();
+            });
+            rangeᴛ1.Exit();
+            if (nextᴛ1 == -1) {
+                return;
             }
         }
     };
 }
 
 public static iter.Seq2<nint, T> Enumerate<T>(iter.Seq<T> seq) {
-    return (Func<nint, T, bool> yield) => {
+    return [GoFunc("Enumerate[...].func1")] (Func<nint, T, bool> yield) => {
         nint i = 0;
-        foreach (var v in range<T>(seq.Invoke)) {
+        // for v := range seq
+        var rangeᴛ1 = new golib.RangeFuncState();
+        nint nextᴛ1 = default;
+        seq([GoFunc("Enumerate[...].func1-range1")] (T v) => {
+            rangeᴛ1.Enter();
             if (!yield(i, v)) {
-                return;
+                nextᴛ1 = -1;
+                return rangeᴛ1.Break();
             }
             i++;
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
+        if (nextᴛ1 == -1) {
+            return;
         }
     };
 }
@@ -790,8 +861,11 @@ public static void DiffMapsFunc<K, V1, V2>(map<K, V1> m1, map<K, V2> m2, Func<V1
     if (onChanged == nil && onRemoved == nil) {
         return;
     }
-    foreach (var (k, v1) in m1) {
-        var (v2, ok) = m2[k, ꟷ]; if (ok) {
+    foreach (var (kᴛ1, vᴛ1) in m1) {
+        var k = kᴛ1.ΔCopy();
+        var v1 = vᴛ1.ΔCopy();
+
+        var (v2, ok) = m2[k, ꟷ].ΔCopy(); if (ok) {
             if (onChanged != nil && !equalValues(v1, v2)) {
                 onChanged(k, v1, v2);
             }
@@ -817,10 +891,14 @@ public static bool UnorderedEqual<T>(slice<T> s1, slice<T> s2) {
         return false;
     }
     var counts = new map<T, nint>();
-    foreach (var (_, v) in range(s1)) {
+    foreach (var (_, vᴛ1) in range(s1)) {
+        var v = vᴛ1.ΔCopy();
+
         counts[v]++;
     }
-    foreach (var (_, v) in range(s2)) {
+    foreach (var (_, vᴛ2) in range(s2)) {
+        var v = vᴛ2.ΔCopy();
+
         counts[v]--;
         if (counts[v] < 0) {
             return false;
@@ -833,14 +911,14 @@ public static slice<T> Deduplicate<T>(slice<T> Δslice) {
     if (len(Δslice) > 1) {
         foreach (var (iᴛ1, vᴛ1) in range(Δslice)) {
             var i = iᴛ1;
-            var value = vᴛ1;
+            var value = vᴛ1.ΔCopy();
 
             if (slices.Contains(Δslice.slice(0, i), value)) {
                 var result = slices.Clone<slice<T>, T>(Δslice.slice(0, i));
                 for (i++; i < len(Δslice); i++) {
-                    value = Δslice[i];
+                    value = Δslice[i].ΔCopy();
                     if (!slices.Contains(result, value)) {
-                        result = append(result, value);
+                        result = append(result, value.ΔCopy());
                     }
                 }
                 return result;
@@ -854,15 +932,15 @@ public static slice<T> DeduplicateSorted<T>(slice<T> Δslice, Func<T, T, bool> i
     if (len(Δslice) == 0) {
         return Δslice;
     }
-    var last = Δslice[0];
+    var last = Δslice[0].ΔCopy();
     var deduplicated = Δslice[..1];
     for (nint i = 1; i < len(Δslice); i++) {
-        var next = Δslice[i];
+        var next = Δslice[i].ΔCopy();
         if (isEqual(last, next)) {
             continue;
         }
 
-        deduplicated = append(deduplicated, next);
+        deduplicated = append(deduplicated, next.ΔCopy());
         last = next;
     }
 

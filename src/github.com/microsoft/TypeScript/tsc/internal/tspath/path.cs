@@ -9,9 +9,7 @@ using @unsafe = unsafe_package;
 using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.unicode;
-using ꓸꓸꓸstring = Span<@string>;
-using tspath = tspath_package;
-using static tspath_package;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class tspath_package {
 
@@ -64,8 +62,8 @@ public static @string CombinePaths(@string firstPath, params ꓸꓸꓸstring pat
     Ꮡb.WriteString(firstPath);
 
     nint start = 0;
-    @string result() => Ꮡb.Value.String().slice(start);
-    void setResult(@string value) {
+    [GoFunc("CombinePaths.func1")] @string result() => Ꮡb.Value.String().slice(start);
+    [GoFunc("CombinePaths.func2")] void setResult(@string value) {
         start = Ꮡb.Value.Len();
         Ꮡb.WriteString(value);
     }
@@ -207,13 +205,9 @@ public static @string GetDirectoryPath(@string path) {
     return path.slice(0, max(rootLength, strings.LastIndex(path, "/")));
 }
 
-} partial class tspathᴛPath {
-
-public static Path GetDirectoryPath(this Path p) {
-    return (Path)tspath.GetDirectoryPath((@string)p);
+internal static Path GetDirectoryPath⁔(/*this*/ Path p) {
+    return (Path)GetDirectoryPath((@string)p);
 }
-
-} partial class tspath_package {
 
 public static @string GetPathFromPathComponents(slice<@string> pathComponents) {
     if (len(pathComponents) == 0) {
@@ -233,8 +227,6 @@ public static @string NormalizeSlashes(@string path) {
 }
 
 internal static slice<@string> reducePathComponents(slice<@string> components) {
-    var reducedᴷ = new stackAppend<@string>(moves: true, capacityUsed: true);
-
     if (len(components) == 0) {
         return [];
     }
@@ -257,14 +249,13 @@ internal static slice<@string> reducePathComponents(slice<@string> components) {
                 continue;
             }
         }
-        reduced = append(reducedᴷ, reduced, component);
+        reduced = append(reduced, component);
     }
-    reduced = move2heap(reducedᴷ, reduced);
     return reduced;
 }
 
 public static @string ResolvePath(@string path, params ꓸꓸꓸstring pathsʗp) {
-    var paths = pathsʗp.sslice();
+    var paths = pathsʗp.slice();
 
     @string combinedPath = default;
     if (len(paths) > 0) {
@@ -592,7 +583,7 @@ public static @string ToFileNameLowerCase(@string fileName) {
         return @unsafe.String(Ꮡ(b, 0), len(b));
     }
 
-    return strings.Map((rune r) => {
+    return strings.Map([GoFunc("ToFileNameLowerCase.func1")] (rune r) => {
         if (r == IWithDot) {
             return r;
         }
@@ -617,13 +608,9 @@ public static @string RemoveTrailingDirectorySeparator(@string path) {
     return path;
 }
 
-} partial class tspathᴛPath {
-
-public static Path RemoveTrailingDirectorySeparator(this Path p) {
-    return (Path)tspath.RemoveTrailingDirectorySeparator((@string)p);
+internal static Path RemoveTrailingDirectorySeparator⁔(/*this*/ Path p) {
+    return (Path)RemoveTrailingDirectorySeparator((@string)p);
 }
-
-} partial class tspath_package {
 
 public static @string RemoveTrailingDirectorySeparators(@string path) {
     while (HasTrailingDirectorySeparator(path)) {
@@ -640,13 +627,9 @@ public static @string EnsureTrailingDirectorySeparator(@string path) {
     return path;
 }
 
-} partial class tspathᴛPath {
-
-public static Path EnsureTrailingDirectorySeparator(this Path p) {
-    return (Path)tspath.EnsureTrailingDirectorySeparator((@string)p);
+internal static Path EnsureTrailingDirectorySeparator⁔(/*this*/ Path p) {
+    return (Path)EnsureTrailingDirectorySeparator((@string)p);
 }
-
-} partial class tspath_package {
 
 public static slice<@string> GetPathComponentsRelativeTo(@string from, @string to, ComparePathsOptions options) {
     var fromComponents = reducePathComponents(GetPathComponents(from, options.CurrentDirectory));
@@ -779,7 +762,7 @@ internal static @string getAnyExtensionFromPathWorker(@string path, slice<@strin
     return "";
 }
 
-internal static @string tryGetExtensionFromPath(@string path, @string extension, Func<@string, @string, bool> stringEqualityComparer) {
+internal static partial @string tryGetExtensionFromPath(@string path, @string extension, Func<@string, @string, bool> stringEqualityComparer) {
     if (!strings.HasPrefix(extension, ".")) {
         extension = "."u8 + extension;
     }
@@ -824,17 +807,13 @@ partial struct ComparePathsOptions {
     public @string CurrentDirectory;
 }
 
-} partial class tspathᴛComparePathsOptions {
-
-public static Func<@string, @string, nint> GetComparer(this ComparePathsOptions o) {
+internal static Func<@string, @string, nint> GetComparer⁔(/*this*/ ComparePathsOptions o) {
     return stringutil.GetStringComparer(!o.UseCaseSensitiveFileNames);
 }
 
-internal static Func<@string, @string, bool> getEqualityComparer(this ComparePathsOptions o) {
+internal static Func<@string, @string, bool> getEqualityComparer⁔(/*this*/ ComparePathsOptions o) {
     return stringutil.GetStringEqualityComparer(!o.UseCaseSensitiveFileNames);
 }
-
-} partial class tspath_package {
 
 public static nint ComparePaths(@string a, @string b, ComparePathsOptions options) {
     a = CombinePaths(options.CurrentDirectory, a);
@@ -914,23 +893,19 @@ public static bool ContainsPath(@string parent, @string child, ComparePathsOptio
     return true;
 }
 
-} partial class tspathᴛPath {
-
-public static bool ContainsPath(this Path p, Path child) {
+internal static bool ContainsPath⁔(/*this*/ Path p, Path child) {
     if (len(p) == 0) {
         return false;
     }
     return p == child || len(child) > len(p) && strings.HasPrefix((@string)child, (@string)p) && (p[len(p) - 1] == '/' || child[len(p)] == '/');
 }
 
-} partial class tspath_package {
-
 public static bool FileExtensionIs(@string path, @string extension) {
     return len(path) > len(extension) && strings.HasSuffix(path, extension);
 }
 
 public static T ForEachAncestorDirectoryStoppingAtGlobalCache<T>(@string globalCacheLocation, @string directory, Func<@string, (T, bool)> callback) {
-    var (result, _) = ForEachAncestorDirectory(directory, (T, bool) (@string ancestorDirectory) => {
+    var (result, _) = ForEachAncestorDirectory(directory, [GoFunc("ForEachAncestorDirectoryStoppingAtGlobalCache[...].func1")] (T, bool) (@string ancestorDirectory) => {
         var (resultΔ1, stop) = callback(ancestorDirectory);
         if (stop || ancestorDirectory == globalCacheLocation) {
             return (resultΔ1, true);
@@ -949,7 +924,7 @@ public static (T result, bool ok) ForEachAncestorDirectory<T>(@string directory,
 
         @string parentPath = GetDirectoryPath(directory);
         if (parentPath == directory) {
-            T zero = GoZero<T>();
+            T zero = builtin.GoZero<T>();
             return (zero, false);
         }
 
@@ -958,7 +933,7 @@ public static (T result, bool ok) ForEachAncestorDirectory<T>(@string directory,
 }
 
 public static (T result, bool ok) ForEachAncestorDirectoryPath<T>(Path directory, Func<Path, (T, bool)> callback) {
-    return ForEachAncestorDirectory((@string)directory, (T, bool) (@string directoryΔ1) => callback((Path)directoryΔ1));
+    return ForEachAncestorDirectory((@string)directory, [GoFunc("ForEachAncestorDirectoryPath[...].func1")] (T, bool) (@string directoryΔ1) => callback((Path)directoryΔ1));
 }
 
 public static bool HasExtension(@string fileName) {
@@ -974,7 +949,6 @@ public static (@string volume, @string rest, bool ok) SplitVolumePath(@string pa
 
 public static (slice<@string> parents, map<@string, EmptyStruct> ignored) GetCommonParents(slice<@string> paths, nint minComponents, Func<@string, @string, slice<@string>> getPathComponents, ComparePathsOptions options) {
     map<@string, EmptyStruct> ignored = default;
-    var pathComponentsᴷ = new stackAppend<slice<@string>>();
 
     if (minComponents < 1) {
         throw panic("minComponents must be at least 1");
@@ -996,7 +970,7 @@ public static (slice<@string> parents, map<@string, EmptyStruct> ignored) GetCom
         if (len(components) < minComponents) {
             ignored[path] = new EmptyStruct();
         } else {
-            pathComponents = append(pathComponentsᴷ, pathComponents, components);
+            pathComponents = append(pathComponents, components);
         }
     }
 
@@ -1015,8 +989,6 @@ internal partial struct getCommonParentsWorker_type /*dyn*/ {
 }
 
 internal static slice<slice<@string>> getCommonParentsWorker(slice<slice<@string>> componentGroups, nint minComponents, ComparePathsOptions options) {
-    var orderedGroupsᴷ = new stackAppend<Path>();
-
     if (len(componentGroups) == 0) {
         return default;
     }
@@ -1038,7 +1010,7 @@ internal static slice<slice<@string>> getCommonParentsWorker(slice<slice<@string
                     foreach (var (_, g) in range(componentGroups)) {
                         Path key = ToPath(g[lastCommonIndex], options.CurrentDirectory, options.UseCaseSensitiveFileNames);
                         var (_, ok) = newGroups[key, ꟷ]; if (!ok) {
-                            orderedGroups = append(orderedGroupsᴷ, orderedGroups, key);
+                            orderedGroups = append(orderedGroups, key);
                         }
                         newGroups[key] = new getCommonParentsWorker_type(
                             head: g.slice(0, lastCommonIndex + 1),

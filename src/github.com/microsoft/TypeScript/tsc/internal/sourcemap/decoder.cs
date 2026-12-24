@@ -4,7 +4,6 @@ using errors = errors_package;
 using iter = iter_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static sourcemap_package;
 
 partial class sourcemap_package {
 
@@ -17,20 +16,16 @@ partial struct Mapping {
     public NameIndex NameIndex;
 }
 
-} partial class sourcemapᴛMapping {
-
-public static bool ΔEquals(this ж<Mapping> Ꮡm, ж<Mapping> Ꮡother) {
+internal static bool ΔEquals⁔(/*this*/ ж<Mapping> Ꮡm, ж<Mapping> Ꮡother) {
     ref var m = ref Ꮡm.DerefOrNull();
     ref var other = ref Ꮡother.DerefOrNull();
 
     return Ꮡm == Ꮡother || m.GeneratedLine == other.GeneratedLine && m.GeneratedCharacter == other.GeneratedCharacter && m.SourceIndex == other.SourceIndex && m.SourceLine == other.SourceLine && m.SourceCharacter == other.SourceCharacter && m.NameIndex == other.NameIndex;
 }
 
-public static bool IsSourceMapping(this ref Mapping m) {
+internal static bool IsSourceMapping⁔(/*this*/ ref Mapping m) {
     return m.SourceIndex != MissingSource && m.SourceLine != MissingLineOrColumn && m.SourceCharacter != MissingUTF16Column;
 }
-
-} partial class sourcemap_package {
 
 public static SourceIndex MissingSource => -1;
 public static NameIndex MissingName => -1;
@@ -55,26 +50,24 @@ public static ж<MappingsDecoder> DecodeMappings(@string mappings) {
     return Ꮡ(new MappingsDecoder(mappings: mappings));
 }
 
-} partial class sourcemapᴛMappingsDecoder {
-
-public static @string MappingsString(this ref MappingsDecoder d) {
+internal static @string MappingsString⁔(/*this*/ ref MappingsDecoder d) {
     return d.mappings;
 }
 
-public static nint Pos(this ref MappingsDecoder d) {
+internal static nint Pos⁔(/*this*/ ref MappingsDecoder d) {
     return d.pos;
 }
 
-public static error Error(this ref MappingsDecoder d) {
+internal static error Error⁔(/*this*/ ref MappingsDecoder d) {
     return d.error;
 }
 
-public static ж<Mapping> State(this ref MappingsDecoder d) {
+internal static ж<Mapping> State⁔(/*this*/ ref MappingsDecoder d) {
     return d.captureMapping(true, true);
 }
 
-public static iter.Seq<ж<Mapping>> Values(this ж<MappingsDecoder> Ꮡd) {
-    return (Func<ж<Mapping>, bool> yield) => {
+internal static iter.Seq<ж<Mapping>> Values⁔(/*this*/ ж<MappingsDecoder> Ꮡd) {
+    return [GoFunc("(*MappingsDecoder).Values.func1")] (Func<ж<Mapping>, bool> yield) => {
         for (var (value, done) = Ꮡd.Value.Next(); !done; (value, done) = Ꮡd.Value.Next()) {
             if (!yield(value)) {
                 break;
@@ -83,7 +76,7 @@ public static iter.Seq<ж<Mapping>> Values(this ж<MappingsDecoder> Ꮡd) {
     };
 }
 
-public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) {
+internal static (ж<Mapping> value, bool done) Next⁔(/*this*/ ref MappingsDecoder d) {
     while (!d.done && d.pos < len(d.mappings)) {
         var ch = d.mappings[d.pos];
         if (ch == ';') {
@@ -100,7 +93,8 @@ public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) {
 
         var hasSource = false;
         var hasName = false;
-        d.generatedCharacter += ((core.UTF16Offset)d.base64VLQFormatDecode());
+        var evalᴛ1 = d.base64VLQFormatDecode();
+        d.generatedCharacter += ((core.UTF16Offset)evalᴛ1);
         if (d.hasReportedError()) {
             return d.stopIterating();
         }
@@ -111,7 +105,8 @@ public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) {
         if (!d.isSourceMappingSegmentEnd()) {
             hasSource = true;
 
-            d.sourceIndex += ((SourceIndex)d.base64VLQFormatDecode());
+            var evalᴛ2 = d.base64VLQFormatDecode();
+            d.sourceIndex += ((SourceIndex)evalᴛ2);
             if (d.hasReportedError()) {
                 return d.stopIterating();
             }
@@ -122,7 +117,8 @@ public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) {
                 return d.setErrorAndStopIterating("Unsupported Format: No entries after sourceIndex");
             }
 
-            d.sourceLine += d.base64VLQFormatDecode();
+            var evalᴛ3 = d.base64VLQFormatDecode();
+            d.sourceLine += evalᴛ3;
             if (d.hasReportedError()) {
                 return d.stopIterating();
             }
@@ -133,7 +129,8 @@ public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) {
                 return d.setErrorAndStopIterating("Unsupported Format: No entries after sourceLine");
             }
 
-            d.sourceCharacter += ((core.UTF16Offset)d.base64VLQFormatDecode());
+            var evalᴛ4 = d.base64VLQFormatDecode();
+            d.sourceCharacter += ((core.UTF16Offset)evalᴛ4);
             if (d.hasReportedError()) {
                 return d.stopIterating();
             }
@@ -143,7 +140,8 @@ public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) {
 
             if (!d.isSourceMappingSegmentEnd()) {
                 hasName = true;
-                d.nameIndex += ((NameIndex)d.base64VLQFormatDecode());
+                var evalᴛ5 = d.base64VLQFormatDecode();
+                d.nameIndex += ((NameIndex)evalᴛ5);
                 if (d.hasReportedError()) {
                     return d.stopIterating();
                 }
@@ -163,7 +161,7 @@ public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) {
     return d.stopIterating();
 }
 
-internal static ж<Mapping> captureMapping(this ref MappingsDecoder d, bool hasSource, bool hasName) {
+internal static ж<Mapping> captureMapping⁔(/*this*/ ref MappingsDecoder d, bool hasSource, bool hasName) {
     var mapping = d.mappingArena.New();
     mapping.GeneratedLine = d.generatedLine;
     mapping.GeneratedCharacter = d.generatedCharacter;
@@ -174,29 +172,29 @@ internal static ж<Mapping> captureMapping(this ref MappingsDecoder d, bool hasS
     return mapping;
 }
 
-internal static (ж<Mapping>, bool) stopIterating(this ref MappingsDecoder d) {
+internal static (ж<Mapping>, bool) stopIterating⁔(/*this*/ ref MappingsDecoder d) {
     d.done = true;
     return (default, true);
 }
 
-internal static void setError(this ref MappingsDecoder d, @string err) {
+internal static void setError⁔(/*this*/ ref MappingsDecoder d, @string err) {
     d.error = errors.New(err);
 }
 
-internal static (ж<Mapping>, bool) setErrorAndStopIterating(this ref MappingsDecoder d, @string err) {
+internal static (ж<Mapping>, bool) setErrorAndStopIterating⁔(/*this*/ ref MappingsDecoder d, @string err) {
     d.setError(err);
     return d.stopIterating();
 }
 
-internal static bool hasReportedError(this ref MappingsDecoder d) {
+internal static bool hasReportedError⁔(/*this*/ ref MappingsDecoder d) {
     return d.error != nil;
 }
 
-internal static bool isSourceMappingSegmentEnd(this ref MappingsDecoder d) {
+internal static bool isSourceMappingSegmentEnd⁔(/*this*/ ref MappingsDecoder d) {
     return d.pos == len(d.mappings) || d.mappings[d.pos] == ',' || d.mappings[d.pos] == ';';
 }
 
-internal static nint base64VLQFormatDecode(this ref MappingsDecoder d) {
+internal static nint base64VLQFormatDecode⁔(/*this*/ ref MappingsDecoder d) {
     var moreDigits = true;
     nint shiftCount = 0;
     nint value = 0;
@@ -227,8 +225,6 @@ internal static nint base64VLQFormatDecode(this ref MappingsDecoder d) {
 
     return value;
 }
-
-} partial class sourcemap_package {
 
 internal static nint base64FormatDecode(byte ch) {
     switch (ᐧ) {

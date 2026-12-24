@@ -10,10 +10,17 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using fs = go.io.fs_package;
+using fstest = go.testing.fstest_package;
+using iter = go.iter_package;
+using time = go.time_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfstest_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -43,13 +50,17 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfstest_packag
 [assembly: GoImplement<brokenSymlinkError, error>(Pointer = true)]
 [assembly: GoImplement<clockImpl, Clock>(Pointer = true)]
 [assembly: GoImplement<fileInfo, go.io.fs_package.FileInfo>(Pointer = true)]
-[assembly: GoImplement<go.github.com.microsoft.TypeScript.tsc.@internal.vfs.iovfs_package.FsWithSys, go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package.FS>]
 [assembly: GoImplement<readDirFile, go.io.fs_package.File>(Pointer = true)]
 [assembly: GoImplement<readDirFile, go.io.fs_package.ReadDirFile>(Pointer = true)]
 // </InterfaceImplementations>
 
 // <ImplicitConversions>
 // </ImplicitConversions>
+
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
 
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
@@ -65,11 +76,18 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfstest_packag
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/vfstest/vfstest.go", "vfstest.cs", "ACxcgqaCyIIABhyCAAISgoKUgoKmgqaClLiEgoKigpSCpLS0goLEtoKClIKCgqaCpoKmpoKClN6CooKEgpSqgpSCmoKCpqamgoKClIKmgqb8gqaCpoKCgoKElIKUgoKCgoK4xoL8ggAKDoLGgoLGgoCCtoCCuIKCuIKClKaCpqKCpriUgoKU2IKCgpSmgoKmgoLGooKogIKClLaCgoKCgoKCgpSUgpSEgoKCpoKUppLcABwSgqaCABMQggATEIKmgoKCpoKCkoKClKbG0oKUgoKCpqSChIKmAAkUgtwACAzSgpSCgpT2goKClAAKEtKClNbSgpSC2KTSgpSCgoKClIK4goKEpoK43NbSgpSCgoKClIK4goKCgoSmgpSCpoKClIKCptzW0oKU1tKCgoKCgoSUgtbSgoKCgoKCgqbW0oKCgoKCgpTWoqKCgoKUgoKCgpSCxrbSgoKCgoL2goKU", "84-98:1;646-662:1", "", "385=Now/1/1/2;516=Sys/1/1/4;644=Now/1/1/2;700=Now/1/1/2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/vfstest/vfstest.go", "vfstest.cs", "AClcgqaCqIIABhyCAAISgoKUgoKmgqaClLiEgoKigpSCpLS0goLEtoKClIKCgqaCpoKmpoKClN6CooKEgpSqgpSCmoKCpqamgoKClIKmgqbcgqaCpoKCgoKElIKUgoKCgoK4poLcgu6CpoKCpoKAgraAgriCgriCgpSmgqaigqa4lIKClMiCgoKUpoKCpoKCpoKCqICCgpS2goKCgoKCgoKUlIKUhIKCgqaClKaC3AAYEoKmggAPEIIADxCCpoKCgqaCgpKCgpSmpqKClIKCgqakgoSCpgAJFILc3KKClIKClKaCgoKUAAgSooKUpqKClIK4lKKClIKCgoKUgriCgoSmgrjcpqKClIKCgoKUgriCgoKChKaClIKmgoKUgoKm3KaigpSmooKCgoKChJSCpqKCgoKCgoKCpqaigoKCgoKClKaigoKCgpSCgoKClIKmpqKCgoKCgqaigpQ=", "84-98:1;646-662:1", "", "360=Now/1/1/2;474=Sys/1/1/4;574=Now/1/1/2;624=Now/1/1/2")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfstest_package;
+using fs = go.io.fs_package;
+using fstest = go.testing.fstest_package;
+using iter = go.iter_package;
+using time = go.time_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("vfstest", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/vfs/vfstest")]
 public static partial class vfstest_package
 {
@@ -88,7 +106,7 @@ public static partial class vfstest_package
     internal partial struct readDirFile {}
     internal partial struct sys {}
     public partial interface Clock {}
-    public partial struct MapFS {}
+    [GoBoxViews] public partial struct MapFS {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -122,10 +140,65 @@ public static partial class vfstest_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(vfstest_package.MapFS)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfstestᴛMapFS;
-[GoMethodHost(typeof(vfstest_package.brokenSymlinkError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfstestᴛbrokenSymlinkError;
-[GoMethodHost(typeof(vfstest_package.clockImpl)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfstestᴛclockImpl;
-[GoMethodHost(typeof(vfstest_package.@file)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfstestᴛfile;
-[GoMethodHost(typeof(vfstest_package.fileInfo)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfstestᴛfileInfo;
-[GoMethodHost(typeof(vfstest_package.readDirFile)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfstestᴛreadDirFile;
+[GoMethodHost(typeof(vfstest_package.MapFS)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfstestᴛMapFS;
+[GoMethodHost(typeof(vfstest_package.brokenSymlinkError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfstestᴛbrokenSymlinkError;
+[GoMethodHost(typeof(vfstest_package.clockImpl)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfstestᴛclockImpl;
+[GoMethodHost(typeof(vfstest_package.@file)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfstestᴛfile;
+[GoMethodHost(typeof(vfstest_package.fileInfo)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfstestᴛfileInfo;
+[GoMethodHost(typeof(vfstest_package.readDirFile)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfstestᴛreadDirFile;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class vfstestᴛMapFS {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static canonicalPath getCanonicalPath(this ref MapFS m, @string p) => vfstest_package.getCanonicalPath⁔(ref m, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (fs.File, error) open(this ref MapFS m, canonicalPath p) => vfstest_package.open⁔(ref m, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error remove(this ref MapFS m, @string path) => vfstest_package.remove⁔(ref m, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<fstest.MapFile>, canonicalPath, error) getFollowingSymlinks(this ref MapFS m, canonicalPath p) => vfstest_package.getFollowingSymlinks⁔(ref m, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<fstest.MapFile>, canonicalPath, error) getFollowingSymlinksWorker(this ref MapFS m, canonicalPath p, canonicalPath symlinkFrom, canonicalPath symlinkTo) => vfstest_package.getFollowingSymlinksWorker⁔(ref m, p, symlinkFrom, symlinkTo);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void set(this ref MapFS m, canonicalPath p, ж<fstest.MapFile> Ꮡfile) => vfstest_package.set⁔(ref m, p, Ꮡfile);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void setEntry(this ref MapFS m, @string realpath, canonicalPath canonical, fstest.MapFile @fileʗp) => vfstest_package.setEntry⁔(ref m, realpath, canonical, @fileʗp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error mkdirAll(this ref MapFS m, @string p, fs.FileMode perm) => vfstest_package.mkdirAll⁔(ref m, p, perm);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (fs.File, error) Open(this ж<MapFS> Ꮡm, @string name) => vfstest_package.Open⁔(Ꮡm, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) Realpath(this ж<MapFS> Ꮡm, @string name) => vfstest_package.Realpath⁔(Ꮡm, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error MkdirAll(this ж<MapFS> Ꮡm, @string path, fs.FileMode perm) => vfstest_package.MkdirAll⁔(Ꮡm, path, perm);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void AddSymlink(this ж<MapFS> Ꮡm, @string path, @string target) => vfstest_package.AddSymlink⁔(Ꮡm, path, target);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error WriteFile(this ж<MapFS> Ꮡm, @string path, @string data, fs.FileMode perm) => vfstest_package.WriteFile⁔(Ꮡm, path, data, perm);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error AppendFile(this ж<MapFS> Ꮡm, @string path, @string data, fs.FileMode perm) => vfstest_package.AppendFile⁔(Ꮡm, path, data, perm);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Remove(this ж<MapFS> Ꮡm, @string path) => vfstest_package.Remove⁔(Ꮡm, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Chtimes(this ж<MapFS> Ꮡm, @string path, time.Time aTime, time.Time mTime) => vfstest_package.Chtimes⁔(Ꮡm, path, aTime, mTime);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, bool) GetTargetOfSymlink(this ж<MapFS> Ꮡm, @string path) => vfstest_package.GetTargetOfSymlink⁔(Ꮡm, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static time.Time GetModTime(this ж<MapFS> Ꮡm, @string path) => vfstest_package.GetModTime⁔(Ꮡm, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static iter.Seq2<@string, ж<fstest.MapFile>> Entries(this ж<MapFS> Ꮡm) => vfstest_package.Entries⁔(Ꮡm);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<fstest.MapFile> GetFileInfo(this ж<MapFS> Ꮡm, @string path) => vfstest_package.GetFileInfo⁔(Ꮡm, path);
+}
+partial class vfstestᴛbrokenSymlinkError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref brokenSymlinkError e) => vfstest_package.Error⁔(ref e);
+}
+partial class vfstestᴛclockImpl {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static time.Time Now(this ref clockImpl c) => vfstest_package.Now⁔(ref c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static time.Duration SinceStart(this ref clockImpl c) => vfstest_package.SinceStart⁔(ref c);
+}
+partial class vfstestᴛfile {
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this @file recvᴛ) => vfstest_package.Close⁔(recvᴛ);
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) Read(this @file recvᴛ, slice<byte> arg1ᴛ) => vfstest_package.Read⁔(recvᴛ, arg1ᴛ);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (fs.FileInfo, error) Stat(this ref @file f) => vfstest_package.Stat⁔(ref f);
+}
+partial class vfstestᴛfileInfo {
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool IsDir(this fileInfo recvᴛ) => vfstest_package.IsDir⁔(recvᴛ);
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static time.Time ModTime(this fileInfo recvᴛ) => vfstest_package.ModTime⁔(recvᴛ);
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fs.FileMode Mode(this fileInfo recvᴛ) => vfstest_package.Mode⁔(recvᴛ);
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static int64 Size(this fileInfo recvᴛ) => vfstest_package.Size⁔(recvᴛ);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref fileInfo fi) => vfstest_package.Name⁔(ref fi);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any Sys(this ref fileInfo fi) => vfstest_package.Sys⁔(ref fi);
+}
+partial class vfstestᴛreadDirFile {
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this readDirFile recvᴛ) => vfstest_package.Close⁔(recvᴛ);
+    [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) Read(this readDirFile recvᴛ, slice<byte> arg1ᴛ) => vfstest_package.Read⁔(recvᴛ, arg1ᴛ);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (fs.FileInfo, error) Stat(this ref readDirFile f) => vfstest_package.Stat⁔(ref f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<fs.DirEntry>, error) ReadDir(this ref readDirFile f, nint n) => vfstest_package.ReadDir⁔(ref f, n);
+}
+// </MethodForwarders>

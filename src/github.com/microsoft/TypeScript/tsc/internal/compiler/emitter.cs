@@ -21,7 +21,6 @@ using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.microsoft.TypeScript.tsc.@internal.transformers;
 using spanmap = go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
-using static compiler_package;
 
 partial class compiler_package {
 
@@ -45,78 +44,63 @@ partial struct emitter {
     internal ж<tracing.Tracing> tr;
 }
 
-} partial class compilerᴛemitter {
+internal static void emit⁔(/*this*/ ж<emitter> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var e = ref Ꮡe.DerefOrNull();
 
-internal static void emit(this ж<emitter> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var e = ref Ꮡe.DerefOrNull();
-
-        if (e.tr != nil) {
-            defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "emit", new map<@string, any>{["path"] = ((@string)Ꮡe.Value.sourceFile.Path())}, true), ref ᒐ);
-        }
-        Ꮡe.emitJSFile(e.sourceFile, e.paths.JsFilePath(), e.paths.SourceMapFilePath());
-        Ꮡe.emitDeclarationFile(e.sourceFile, e.paths.DeclarationFilePath(), e.paths.DeclarationMapPath());
-        e.emitResult.Diagnostics = Ꮡe.ᏑemitterDiagnostics.GetDiagnostics();
+    if (e.tr != nil) {
+        var evalᴛ1 = new map<@string, any>{["path"] = ((@string)Ꮡe.Value.sourceFile.Path())};
+        defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "emit", evalᴛ1, true), ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
-
-} partial class compiler_package {
+    var evalᴛ2 = e.paths.JsFilePath();
+    var evalᴛ3 = e.paths.SourceMapFilePath();
+    Ꮡe.emitJSFile(e.sourceFile, evalᴛ2, evalᴛ3);
+    var evalᴛ4 = e.paths.DeclarationFilePath();
+    var evalᴛ5 = e.paths.DeclarationMapPath();
+    Ꮡe.emitDeclarationFile(e.sourceFile, evalᴛ4, evalᴛ5);
+    e.emitResult.Diagnostics = Ꮡe.ᏑemitterDiagnostics.GetDiagnostics();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 partial interface declarationTransformer {
     ж<ast.SourceFile> TransformSourceFile(ж<ast.SourceFile> sourceFile);
     slice<ж<ast.Diagnostic>> GetDiagnostics();
 }
 
-} partial class compilerᴛemitter {
-
-internal static slice<declarationTransformer> getDeclarationTransformers(this ref emitter e, ж<printer.EmitContext> emitContext, ж<ast.SourceFile> sourceFile, @string declarationFilePath, @string declarationMapPath) {
+internal static partial slice<declarationTransformer> getDeclarationTransformers⁔(/*this*/ ref emitter e, ж<printer.EmitContext> emitContext, ж<ast.SourceFile> sourceFile, @string declarationFilePath, @string declarationMapPath) {
     var forceDtsEmit = e.emitOnly == EmitOnlyBuilderSignature || e.forceEmit && e.emitOnly == EmitOnlyDts;
-    return slice<declarationTransformer>([new declarations_DeclarationTransformerжdeclarationTransformer(declarations.NewDeclarationTransformer(e.host, emitContext, e.host.Options(), declarationFilePath, declarationMapPath)), new declarations_SupplementalReferencesTransformerжdeclarationTransformer(declarations.NewSupplementalReferencesTransformer(e.host, sourceFile, declarationFilePath, forceDtsEmit))
+    var evalᴛ1 = e.host.Options();
+    return slice<declarationTransformer>([new declarations_DeclarationTransformerжdeclarationTransformer(declarations.NewDeclarationTransformer(e.host, emitContext, evalᴛ1, declarationFilePath, declarationMapPath)), new declarations_SupplementalReferencesTransformerжdeclarationTransformer(declarations.NewSupplementalReferencesTransformer(e.host, sourceFile, declarationFilePath, forceDtsEmit))
     ]);
 }
 
-internal static ж<ast.SourceFile> runScriptTransformers(this ж<emitter> Ꮡe, ж<printer.EmitContext> emitContext, ж<ast.SourceFile> ᏑsourceFile) {
-    GoFrame ᒐ = default;
-    try {
-        ref var e = ref Ꮡe.DerefOrNull();
-        ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
+internal static ж<ast.SourceFile> runScriptTransformers⁔(/*this*/ ж<emitter> Ꮡe, ж<printer.EmitContext> emitContext, ж<ast.SourceFile> ᏑsourceFile) { GoFrame ᒐ = default; try {
+    ref var e = ref Ꮡe.DerefOrNull();
+    ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
-        if (e.tr != nil) {
-            defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "transformNodes", new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Value.Path())}, false), ref ᒐ);
-        }
-        foreach (var (_, transformer) in range(getScriptTransformers(emitContext, e.host, ᏑsourceFile))) {
-            ᏑsourceFile = transformer.TransformSourceFile(ᏑsourceFile); sourceFile = ref ᏑsourceFile.DerefOrNull();
-        }
-        return ᏑsourceFile;
+    if (e.tr != nil) {
+        var evalᴛ1 = new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Value.Path())};
+        defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "transformNodes", evalᴛ1, false), ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static (ж<ast.SourceFile>, slice<ж<ast.Diagnostic>>) runDeclarationTransformers(this ж<emitter> Ꮡe, ж<printer.EmitContext> emitContext, ж<ast.SourceFile> ᏑsourceFile, @string declarationFilePath, @string declarationMapPath) {
-    GoFrame ᒐ = default;
-    try {
-        ref var e = ref Ꮡe.DerefOrNull();
-        ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
-
-        if (e.tr != nil) {
-            defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "transformNodes", new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Value.Path())}, false), ref ᒐ);
-        }
-        slice<ж<ast.Diagnostic>> diags = default;
-        foreach (var (_, transformer) in range(e.getDeclarationTransformers(emitContext, ᏑsourceFile, declarationFilePath, declarationMapPath))) {
-            ᏑsourceFile = transformer.TransformSourceFile(ᏑsourceFile); sourceFile = ref ᏑsourceFile.DerefOrNull();
-            diags = appendꓸꓸꓸ(diags, transformer.GetDiagnostics());
-        }
-        return (ᏑsourceFile, diags);
+    foreach (var (_, transformer) in range(getScriptTransformers(emitContext, e.host, ᏑsourceFile))) {
+        ᏑsourceFile = transformer.TransformSourceFile(ᏑsourceFile); sourceFile = ref ᏑsourceFile.DerefOrNull();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return ᏑsourceFile;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-} partial class compiler_package {
+internal static (ж<ast.SourceFile>, slice<ж<ast.Diagnostic>>) runDeclarationTransformers⁔(/*this*/ ж<emitter> Ꮡe, ж<printer.EmitContext> emitContext, ж<ast.SourceFile> ᏑsourceFile, @string declarationFilePath, @string declarationMapPath) { GoFrame ᒐ = default; try {
+    ref var e = ref Ꮡe.DerefOrNull();
+    ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
+
+    if (e.tr != nil) {
+        var evalᴛ1 = new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Value.Path())};
+        defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "transformNodes", evalᴛ1, false), ref ᒐ);
+    }
+    slice<ж<ast.Diagnostic>> diags = default;
+    foreach (var (_, transformer) in range(e.getDeclarationTransformers(emitContext, ᏑsourceFile, declarationFilePath, declarationMapPath))) {
+        ᏑsourceFile = transformer.TransformSourceFile(ᏑsourceFile); sourceFile = ref ᏑsourceFile.DerefOrNull();
+        diags = appendꓸꓸꓸ(diags, transformer.GetDiagnostics());
+    }
+    return (ᏑsourceFile, diags);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static ж<Δtransformers.Transformer> getModuleTransformer(ж<Δtransformers.TransformOptions> Ꮡopts) {
     ref var opts = ref Ꮡopts.DerefOrNull();
@@ -134,7 +118,7 @@ internal static ж<Δtransformers.Transformer> getModuleTransformer(ж<Δtransfo
 
 }
 
-internal static slice<ж<Δtransformers.Transformer>> getScriptTransformers(ж<printer.EmitContext> emitContext, printer.EmitHost host, ж<ast.SourceFile> ᏑsourceFile) {
+internal static partial slice<ж<Δtransformers.Transformer>> getScriptTransformers(ж<printer.EmitContext> emitContext, printer.EmitHost host, ж<ast.SourceFile> ᏑsourceFile) {
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
     slice<ж<Δtransformers.Transformer>> tx = default;
@@ -197,135 +181,129 @@ internal static slice<ж<Δtransformers.Transformer>> getScriptTransformers(ж<p
     return tx;
 }
 
-} partial class compilerᴛemitter {
+internal static void emitJSFile⁔(/*this*/ ж<emitter> Ꮡe, ж<ast.SourceFile> ᏑsourceFile, @string jsFilePath, @string sourceMapFilePath) { GoFrame ᒐ = default; try {
+    ref var e = ref Ꮡe.DerefOrNull();
+    ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
-internal static void emitJSFile(this ж<emitter> Ꮡe, ж<ast.SourceFile> ᏑsourceFile, @string jsFilePath, @string sourceMapFilePath) {
-    GoFrame ᒐ = default;
-    try {
-        ref var e = ref Ꮡe.DerefOrNull();
-        ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
+    var options = e.host.Options();
 
-        var options = e.host.Options();
-
-        if (ᏑsourceFile == nil || e.emitOnly != EmitAll && e.emitOnly != EmitOnlyJs || len(jsFilePath) == 0) {
-            return;
-        }
-
-        if (!e.forceEmit && (options.NoEmit == core.TSTrue || e.host.IsEmitBlocked(jsFilePath))) {
-            e.emitResult.EmitSkipped = true;
-            return;
-        }
-
-        if (e.tr != nil) {
-            defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "emitJsFileOrBundle", new map<@string, any>{["jsFilePath"] = jsFilePath}, true), ref ᒐ);
-        }
-
-        var (emitContext, putEmitContext) = printer.GetEmitContext();
-        var putEmitContextʗ1 = putEmitContext;
-        defer(putEmitContextʗ1, ref ᒐ);
-
-        ᏑsourceFile = Ꮡe.runScriptTransformers(emitContext, ᏑsourceFile); sourceFile = ref ᏑsourceFile.DerefOrNull();
-
-        var printerOptions = new printer.PrinterOptions(
-            RemoveComments: options.RemoveComments.IsTrue(),
-            NewLine: options.NewLine,
-            NoEmitHelpers: options.NoEmitHelpers.IsTrue(),
-            SourceMap: options.SourceMap.IsTrue(),
-            InlineSourceMap: options.InlineSourceMap.IsTrue(),
-            InlineSources: options.InlineSources.IsTrue(),
-            Target: options.Target
-        );
-
-        var printerΔ1 = printer.NewPrinter(printerOptions, new printer.PrintHandlers(), emitContext);
-
-        Ꮡe.printSourceFile(jsFilePath, sourceMapFilePath, ᏑsourceFile, printerΔ1, options, shouldEmitSourceMaps(ref (options).DerefOrNull(), ᏑsourceFile));
+    if (ᏑsourceFile == nil || e.emitOnly != EmitAll && e.emitOnly != EmitOnlyJs || len(jsFilePath) == 0) {
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
 
-internal static void emitDeclarationFile(this ж<emitter> Ꮡe, ж<ast.SourceFile> ᏑsourceFile, @string declarationFilePath, @string declarationMapPath) {
-    GoFrame ᒐ = default;
-    try {
-        ref var e = ref Ꮡe.DerefOrNull();
-        ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
-
-        var options = e.host.Options();
-
-        if (ᏑsourceFile == nil || e.emitOnly == EmitOnlyJs || len(declarationFilePath) == 0) {
-            return;
-        }
-        var emitDeclarationMap = e.emitOnly != EmitOnlyBuilderSignature && options.DeclarationMap.IsTrue();
-        var contentMappedSource = ᏑsourceFile;
-
-        if (e.tr != nil) {
-            defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "emitDeclarationFileOrBundle", new map<@string, any>{["declarationFilePath"] = declarationFilePath}, true), ref ᒐ);
-        }
-
-        var (emitContext, putEmitContext) = printer.GetEmitContext();
-        var putEmitContextʗ1 = putEmitContext;
-        defer(putEmitContextʗ1, ref ᒐ);
-        (ᏑsourceFile, var diags) = Ꮡe.runDeclarationTransformers(emitContext, ᏑsourceFile, declarationFilePath, declarationMapPath); sourceFile = ref ᏑsourceFile.DerefOrNull();
-
-        foreach (var (_, elem) in range(diags)) {
-            Ꮡe.ᏑemitterDiagnostics.Add(elem);
-        }
-
-        if (!e.forceEmit && e.emitOnly != EmitOnlyBuilderSignature && (options.NoEmit == core.TSTrue || e.host.IsEmitBlocked(declarationFilePath))) {
-            e.emitResult.EmitSkipped = true;
-            return;
-        }
-
-        var declBlocked = len(diags) > 0 && !e.forceEmit && e.emitOnly != EmitOnlyBuilderSignature;
-        if (declBlocked) {
-            e.emitResult.EmitSkipped = true;
-            return;
-        }
-
-        var printerOptions = new printer.PrinterOptions(
-            RemoveComments: options.RemoveComments.IsTrue(),
-            NewLine: options.NewLine,
-            NoEmitHelpers: true,
-            Target: options.GetEmitScriptTarget(),
-            SourceMap: emitDeclarationMap,
-            InlineSourceMap: options.InlineSourceMap.IsTrue(),
-            OnlyPrintJSDocStyle: true,
-            OmitBraceSourceMapPositions: true
-        );
-
-        var printHandlers = new printer.PrintHandlers();
-        {
-            var spanMap = contentMappedSource.SpanMap(); if (emitDeclarationMap && spanMap != nil) {
-                var originalSource = newDeclarationMapSource(contentMappedSource);
-                var contentMappedSourceʗ1 = contentMappedSource;
-                var originalSourceʗ1 = originalSource;
-                var spanMapʗ1 = spanMap;
-                printHandlers.MapSourcePosition = (sourcemap.Source, nint, bool) (sourcemap.Source source, nint pos) => {
-                    if (source.FileName() != contentMappedSourceʗ1.FileName()) {
-                        return (source, pos, true);
-                    }
-                    var (mapped, ok) = spanMapʗ1.VirtualToOriginalPositionExact((core.TextPos)(int32)pos);
-                    if (!ok) {
-                        return (default, 0, false);
-                    }
-                    return (new declarationMapSourceжSource(originalSourceʗ1), (nint)mapped, true);
-                };
-            }
-        }
-        var printerΔ1 = printer.NewPrinter(printerOptions, printHandlers, emitContext);
-
-        var declarationMapOptions = Ꮡ(new core.CompilerOptions(
-            SourceMap: core.IfElse(emitDeclarationMap, core.TSTrue, core.TSFalse),
-            SourceRoot: options.SourceRoot,
-            MapRoot: options.MapRoot
-        ));
-        Ꮡe.printSourceFile(declarationFilePath, declarationMapPath, ᏑsourceFile, printerΔ1, declarationMapOptions, shouldEmitSourceMaps(ref (declarationMapOptions).DerefOrNull(), ᏑsourceFile));
+    if (!e.forceEmit && (options.NoEmit == core.TSTrue || e.host.IsEmitBlocked(jsFilePath))) {
+        e.emitResult.EmitSkipped = true;
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
 
-} partial class compiler_package {
+    if (e.tr != nil) {
+        defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "emitJsFileOrBundle", new map<@string, any>{["jsFilePath"] = jsFilePath}, true), ref ᒐ);
+    }
+
+    var (emitContext, putEmitContext) = printer.GetEmitContext();
+    var putEmitContextʗ1 = putEmitContext;
+    defer(putEmitContextʗ1, ref ᒐ);
+
+    ᏑsourceFile = Ꮡe.runScriptTransformers(emitContext, ᏑsourceFile); sourceFile = ref ᏑsourceFile.DerefOrNull();
+
+    var evalᴛ1 = options.RemoveComments.IsTrue();
+    var evalᴛ2 = options.NoEmitHelpers.IsTrue();
+    var evalᴛ3 = options.SourceMap.IsTrue();
+    var evalᴛ4 = options.InlineSourceMap.IsTrue();
+    var evalᴛ5 = options.InlineSources.IsTrue();
+    var printerOptions = new printer.PrinterOptions(
+        RemoveComments: evalᴛ1,
+        NewLine: options.NewLine,
+        NoEmitHelpers: evalᴛ2,
+        SourceMap: evalᴛ3,
+        InlineSourceMap: evalᴛ4,
+        InlineSources: evalᴛ5,
+        Target: options.Target
+    );
+
+    var printerΔ1 = printer.NewPrinter(printerOptions, new printer.PrintHandlers(), emitContext);
+
+    Ꮡe.printSourceFile(jsFilePath, sourceMapFilePath, ᏑsourceFile, printerΔ1, options, shouldEmitSourceMaps(ref (options).DerefOrNull(), ᏑsourceFile));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
+
+internal static void emitDeclarationFile⁔(/*this*/ ж<emitter> Ꮡe, ж<ast.SourceFile> ᏑsourceFile, @string declarationFilePath, @string declarationMapPath) { GoFrame ᒐ = default; try {
+    ref var e = ref Ꮡe.DerefOrNull();
+    ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
+
+    var options = e.host.Options();
+
+    if (ᏑsourceFile == nil || e.emitOnly == EmitOnlyJs || len(declarationFilePath) == 0) {
+        return;
+    }
+    var emitDeclarationMap = e.emitOnly != EmitOnlyBuilderSignature && options.DeclarationMap.IsTrue();
+    var contentMappedSource = ᏑsourceFile;
+
+    if (e.tr != nil) {
+        defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "emitDeclarationFileOrBundle", new map<@string, any>{["declarationFilePath"] = declarationFilePath}, true), ref ᒐ);
+    }
+
+    var (emitContext, putEmitContext) = printer.GetEmitContext();
+    var putEmitContextʗ1 = putEmitContext;
+    defer(putEmitContextʗ1, ref ᒐ);
+    (ᏑsourceFile, var diags) = Ꮡe.runDeclarationTransformers(emitContext, ᏑsourceFile, declarationFilePath, declarationMapPath); sourceFile = ref ᏑsourceFile.DerefOrNull();
+
+    foreach (var (_, elem) in range(diags)) {
+        Ꮡe.ᏑemitterDiagnostics.Add(elem);
+    }
+
+    if (!e.forceEmit && e.emitOnly != EmitOnlyBuilderSignature && (options.NoEmit == core.TSTrue || e.host.IsEmitBlocked(declarationFilePath))) {
+        e.emitResult.EmitSkipped = true;
+        return;
+    }
+
+    var declBlocked = len(diags) > 0 && !e.forceEmit && e.emitOnly != EmitOnlyBuilderSignature;
+    if (declBlocked) {
+        e.emitResult.EmitSkipped = true;
+        return;
+    }
+
+    var evalᴛ1 = options.RemoveComments.IsTrue();
+    var evalᴛ2 = options.GetEmitScriptTarget();
+    var evalᴛ3 = options.InlineSourceMap.IsTrue();
+    var printerOptions = new printer.PrinterOptions(
+        RemoveComments: evalᴛ1,
+        NewLine: options.NewLine,
+        NoEmitHelpers: true,
+        Target: evalᴛ2,
+        SourceMap: emitDeclarationMap,
+        InlineSourceMap: evalᴛ3,
+        OnlyPrintJSDocStyle: true,
+        OmitBraceSourceMapPositions: true
+    );
+
+    var printHandlers = new printer.PrintHandlers();
+    {
+        var spanMap = contentMappedSource.SpanMap(); if (emitDeclarationMap && spanMap != nil) {
+            var originalSource = newDeclarationMapSource(contentMappedSource);
+            var contentMappedSourceʗ1 = contentMappedSource;
+            var originalSourceʗ1 = originalSource;
+            var spanMapʗ1 = spanMap;
+            printHandlers.MapSourcePosition = [GoFunc("(*emitter).emitDeclarationFile.func1")] (sourcemap.Source, nint, bool) (sourcemap.Source source, nint pos) => {
+                if (source.FileName() != contentMappedSourceʗ1.FileName()) {
+                    return (source, pos, true);
+                }
+                var (mapped, ok) = spanMapʗ1.VirtualToOriginalPositionExact((core.TextPos)(int32)pos);
+                if (!ok) {
+                    return (default, 0, false);
+                }
+                return (new declarationMapSourceжSource(originalSourceʗ1), (nint)mapped, true);
+            };
+        }
+    }
+    var printerΔ1 = printer.NewPrinter(printerOptions, printHandlers, emitContext);
+
+    var declarationMapOptions = Ꮡ(new core.CompilerOptions(
+        SourceMap: core.IfElse(emitDeclarationMap, core.TSTrue, core.TSFalse),
+        SourceRoot: options.SourceRoot,
+        MapRoot: options.MapRoot
+    ));
+    Ꮡe.printSourceFile(declarationFilePath, declarationMapPath, ᏑsourceFile, printerΔ1, declarationMapOptions, shouldEmitSourceMaps(ref (declarationMapOptions).DerefOrNull(), ᏑsourceFile));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 partial struct declarationMapSource {
     internal @string fileName;
@@ -344,15 +322,11 @@ internal static ж<declarationMapSource> newDeclarationMapSource(ж<ast.SourceFi
     ));
 }
 
-} partial class compilerᴛdeclarationMapSource {
+internal static @string FileName⁔(/*this*/ ref declarationMapSource s) { return s.fileName; }
+internal static @string Text⁔(/*this*/ ref declarationMapSource s) { return s.text; }
+internal static slice<core.TextPos> ECMALineMap⁔(/*this*/ ref declarationMapSource s) { return s.lineMap; }
 
-internal static @string FileName(this ref declarationMapSource s) { return s.fileName; }
-internal static @string Text(this ref declarationMapSource s) { return s.text; }
-internal static slice<core.TextPos> ECMALineMap(this ref declarationMapSource s) { return s.lineMap; }
-
-} partial class compilerᴛemitter {
-
-internal static void printSourceFile(this ж<emitter> Ꮡe, @string jsFilePath, @string sourceMapFilePath, ж<ast.SourceFile> ᏑsourceFile, ж<printer.Printer> printer_, ж<core.CompilerOptions> ᏑmapOptions, bool shouldEmitSourceMaps) {
+internal static partial void printSourceFile⁔(/*this*/ ж<emitter> Ꮡe, @string jsFilePath, @string sourceMapFilePath, ж<ast.SourceFile> ᏑsourceFile, ж<printer.Printer> printer_, ж<core.CompilerOptions> ᏑmapOptions, bool shouldEmitSourceMaps) {
     ref var e = ref Ꮡe.DerefOrNull();
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
     ref var mapOptions = ref ᏑmapOptions.DerefOrNull();
@@ -375,9 +349,11 @@ internal static void printSourceFile(this ж<emitter> Ꮡe, @string jsFilePath, 
     ref var sourceMapUrlPos = ref heap<nint>(-1, out var ᏑsourceMapUrlPos);
     if (sourceMapGenerator != nil) {
         if (mapOptions.SourceMap.IsTrue() || mapOptions.InlineSourceMap.IsTrue()) {
+            var evalᴛ1 = sourceMapGenerator.Sources();
+            var evalᴛ2 = sourceMapGenerator.RawSourceMap();
             e.emitResult.SourceMaps = append(e.emitResult.SourceMaps, Ꮡ(new SourceMapEmitResult(
-                InputSourceFileNames: sourceMapGenerator.Sources(),
-                SourceMap: sourceMapGenerator.RawSourceMap(),
+                InputSourceFileNames: evalᴛ1,
+                SourceMap: evalᴛ2,
                 GeneratedFile: jsFilePath
             )));
         }
@@ -391,7 +367,8 @@ internal static void printSourceFile(this ж<emitter> Ꮡe, @string jsFilePath, 
 
         if (len(sourceMappingURL) > 0) {
             if (!e.writer.IsAtStartOfLine()) {
-                e.writer.RawWrite(core.IfElse(options.NewLine == core.NewLineKindCRLF, (@string)"\r\n", (@string)"\n"));
+                var evalᴛ3 = core.IfElse(options.NewLine == core.NewLineKindCRLF, (@string)"\r\n", (@string)"\n");
+                e.writer.RawWrite(evalᴛ3);
             }
             sourceMapUrlPos = e.writer.GetTextPos();
             e.writer.WriteComment("//# sourceMappingURL=");
@@ -402,7 +379,8 @@ internal static void printSourceFile(this ж<emitter> Ꮡe, @string jsFilePath, 
             @string sourceMap = sourceMapGenerator.String();
             var errΔ1 = e.writeText(sourceMapFilePath, sourceMap, Ꮡ(new WriteFileData(SourceFile: e.sourceFile)));
             if (errΔ1 != nil) {
-                Ꮡe.ᏑemitterDiagnostics.Add(ast.NewCompilerDiagnostic(diagnostics.Could_not_write_file_0_Colon_1, jsFilePath, errΔ1.Error()));
+                var evalᴛ4 = errΔ1.Error();
+                Ꮡe.ᏑemitterDiagnostics.Add(ast.NewCompilerDiagnostic(diagnostics.Could_not_write_file_0_Colon_1, jsFilePath, evalᴛ4));
             } else {
                 e.emitResult.EmittedFiles = append(e.emitResult.EmittedFiles, sourceMapFilePath);
             }
@@ -423,7 +401,8 @@ internal static void printSourceFile(this ж<emitter> Ꮡe, @string jsFilePath, 
     var err = e.writeText(jsFilePath, text, data);
     var skippedDtsWrite = data.SkippedDtsWrite;
     if (err != nil) {
-        Ꮡe.ᏑemitterDiagnostics.Add(ast.NewCompilerDiagnostic(diagnostics.Could_not_write_file_0_Colon_1, jsFilePath, err.Error()));
+        var evalᴛ5 = err.Error();
+        Ꮡe.ᏑemitterDiagnostics.Add(ast.NewCompilerDiagnostic(diagnostics.Could_not_write_file_0_Colon_1, jsFilePath, evalᴛ5));
     } else if (!skippedDtsWrite) {
         e.emitResult.EmittedFiles = append(e.emitResult.EmittedFiles, jsFilePath);
     }
@@ -431,14 +410,12 @@ internal static void printSourceFile(this ж<emitter> Ꮡe, @string jsFilePath, 
     e.writer.Clear();
 }
 
-internal static error writeText(this ref emitter e, @string fileName, @string text, ж<WriteFileData> data) {
+internal static partial error writeText⁔(/*this*/ ref emitter e, @string fileName, @string text, ж<WriteFileData> data) {
     if (e.writeFile != nil) {
         return e.writeFile(fileName, text, data);
     }
     return e.host.WriteFile(fileName, text);
 }
-
-} partial class compiler_package {
 
 internal static bool shouldEmitSourceMaps(ref core.CompilerOptions mapOptions, ж<ast.SourceFile> ᏑsourceFile) {
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
@@ -454,9 +431,7 @@ internal static @string getSourceRoot(ref core.CompilerOptions mapOptions) {
     return sourceRoot;
 }
 
-} partial class compilerᴛemitter {
-
-internal static @string getSourceMapDirectory(this ref emitter e, ж<core.CompilerOptions> ᏑmapOptions, @string filePath, ж<ast.SourceFile> ᏑsourceFile) {
+internal static partial @string getSourceMapDirectory⁔(/*this*/ ref emitter e, ж<core.CompilerOptions> ᏑmapOptions, @string filePath, ж<ast.SourceFile> ᏑsourceFile) {
     ref var mapOptions = ref ᏑmapOptions.DerefOrNull();
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
@@ -481,7 +456,7 @@ internal static @string getSourceMapDirectory(this ref emitter e, ж<core.Compil
     return tspath.GetDirectoryPath(tspath.NormalizePath(filePath));
 }
 
-internal static @string getSourceMappingURL(this ref emitter e, ж<core.CompilerOptions> ᏑmapOptions, ж<sourcemap.Generator> sourceMapGenerator, @string filePath, @string sourceMapFilePath, ж<ast.SourceFile> ᏑsourceFile) {
+internal static partial @string getSourceMappingURL⁔(/*this*/ ref emitter e, ж<core.CompilerOptions> ᏑmapOptions, ж<sourcemap.Generator> sourceMapGenerator, @string filePath, @string sourceMapFilePath, ж<ast.SourceFile> ᏑsourceFile) {
     ref var mapOptions = ref ᏑmapOptions.DerefOrNull();
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
@@ -517,8 +492,6 @@ internal static @string getSourceMappingURL(this ref emitter e, ж<core.Compiler
     }
     return stringutil.EncodeURI(sourceMapFile);
 }
-
-} partial class compiler_package {
 
 partial interface SourceFileMayBeEmittedHost {
     ж<core.CompilerOptions> Options();
@@ -566,8 +539,11 @@ internal static bool sourceFileMayBeEmitted(ж<ast.SourceFile> ᏑsourceFile, So
     }
 
     if (options.RootDir != ""u8 || options.ConfigFilePath != ""u8) {
-        @string commonDir = tspath.GetNormalizedAbsolutePath(outputpaths.GetCommonSourceDirectory(options, () => default, host.GetCurrentDirectory(), host.UseCaseSensitiveFileNames(), default), host.GetCurrentDirectory());
-        @string outputPath = outputpaths.GetSourceFilePathInNewDirWorker(sourceFile.FileName(), options.OutDir, host.GetCurrentDirectory(), commonDir, host.UseCaseSensitiveFileNames());
+        @string commonDir = tspath.GetNormalizedAbsolutePath(outputpaths.GetCommonSourceDirectory(options, [GoFunc("sourceFileMayBeEmitted.func1")] () => default, host.GetCurrentDirectory(), host.UseCaseSensitiveFileNames(), default), host.GetCurrentDirectory());
+        var evalᴛ1 = sourceFile.FileName();
+        var evalᴛ2 = host.GetCurrentDirectory();
+        var evalᴛ3 = host.UseCaseSensitiveFileNames();
+        @string outputPath = outputpaths.GetSourceFilePathInNewDirWorker(evalᴛ1, options.OutDir, evalᴛ2, commonDir, evalᴛ3);
         if (tspath.ComparePaths(sourceFile.FileName(), outputPath, new tspath.ComparePathsOptions(
             UseCaseSensitiveFileNames: host.UseCaseSensitiveFileNames(),
             CurrentDirectory: host.GetCurrentDirectory()
@@ -583,7 +559,7 @@ internal static slice<ж<ast.SourceFile>> getSourceFilesToEmit(SourceFileMayBeEm
     if (targetSourceFiles == nil) {
         targetSourceFiles = host.SourceFiles();
     }
-    return core.Filter(targetSourceFiles, (ж<ast.SourceFile> sourceFile) => sourceFileMayBeEmitted(sourceFile, host, forceDtsEmit, forceJsEmit));
+    return core.Filter(targetSourceFiles, [GoFunc("getSourceFilesToEmit.func1")] (ж<ast.SourceFile> sourceFile) => sourceFileMayBeEmitted(sourceFile, host, forceDtsEmit, forceJsEmit));
 }
 
 internal static bool isSourceFileNotJson(ж<ast.SourceFile> @file) {
@@ -591,8 +567,8 @@ internal static bool isSourceFileNotJson(ж<ast.SourceFile> @file) {
 }
 
 internal static slice<ж<ast.Diagnostic>> getDeclarationDiagnostics(EmitHost host, ж<ast.SourceFile> @file) {
-    var fullFiles = core.Filter<ж<ast.SourceFile>>(getSourceFilesToEmit(new EmitHostᴠSourceFileMayBeEmittedHost(host), core.SingleElementSlice(@file), false, false), isSourceFileNotJson);
-    if (!core.Some(fullFiles, (ж<ast.SourceFile> f) => f == @file)) {
+    var fullFiles = core.Filter<ж<ast.SourceFile>>(getSourceFilesToEmit(EmitHostᴠSourceFileMayBeEmittedHost.ᐧFrom(host), core.SingleElementSlice(@file), false, false), isSourceFileNotJson);
+    if (!core.Some(fullFiles, [GoFunc("getDeclarationDiagnostics.func1")] (ж<ast.SourceFile> f) => f == @file)) {
         return [];
     }
     var options = host.Options();

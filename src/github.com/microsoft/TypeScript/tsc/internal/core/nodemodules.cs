@@ -72,7 +72,9 @@ public static readonly ж<map<@string, bool>> ᏑExclusivelyPrefixedNodeCoreModu
 });
 public static ref map<@string, bool> ExclusivelyPrefixedNodeCoreModules => ref ((StaticBox<map<@string, bool>>)ᏑExclusivelyPrefixedNodeCoreModules).ValueSlot;
 
-public static readonly ж<Func<map<@string, bool>>> ᏑNodeCoreModules = new StaticBox<Func<map<@string, bool>>>(sync.OnceValue(map<@string, bool> () => {
+public static readonly ж<Func<map<@string, bool>>> ᏑNodeCoreModules = new StaticBox<Func<map<@string, bool>>>(default(Func<map<@string, bool>>));
+public static ref Func<map<@string, bool>> NodeCoreModules => ref ((StaticBox<Func<map<@string, bool>>>)ᏑNodeCoreModules).ValueSlot;
+internal static void initᴛNodeCoreModules() { NodeCoreModules = sync.OnceValue([GoFunc("init.func2")] map<@string, bool> () => {
     var nodeCoreModules = new map<@string, bool>(len(UnprefixedNodeCoreModules) * 2 + len(ExclusivelyPrefixedNodeCoreModules));
     foreach (var (unprefixed, _) in UnprefixedNodeCoreModules) {
         nodeCoreModules[unprefixed] = true;
@@ -80,10 +82,9 @@ public static readonly ж<Func<map<@string, bool>>> ᏑNodeCoreModules = new Sta
     }
     maps.Copy<map<@string, bool>, map<@string, bool>, @string, bool>(nodeCoreModules, ExclusivelyPrefixedNodeCoreModules);
     return nodeCoreModules;
-}));
-public static ref Func<map<@string, bool>> NodeCoreModules => ref ((StaticBox<Func<map<@string, bool>>>)ᏑNodeCoreModules).ValueSlot;
+}); }
 
-public static @string NonRelativeModuleNameForTypingCache(@string moduleName) {
+public static partial @string NonRelativeModuleNameForTypingCache(@string moduleName) {
     if (NodeCoreModules()[moduleName]) {
         return "node";
     }

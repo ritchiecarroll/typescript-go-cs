@@ -6,7 +6,6 @@ using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -32,9 +31,7 @@ internal static usingKind usingKindNone => /* iota */ 0;
 internal static usingKind usingKindSync => 1;
 internal static usingKind usingKindAsync => 2;
 
-} partial class estransformsᴛusingDeclarationTransformer {
-
-internal static ж<ast.Node> visit(this ж<usingDeclarationTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ж<usingDeclarationTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -67,7 +64,7 @@ internal static ж<ast.Node> visit(this ж<usingDeclarationTransformer> Ꮡtx, �
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> visitSourceFile(this ж<usingDeclarationTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<usingDeclarationTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -85,16 +82,21 @@ internal static ж<ast.Node> visitSourceFile(this ж<usingDeclarationTransformer
 
         var (prologue, rest) = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().SplitStandardPrologue(node.Statements.Nodes);
         ref var topLevelStatements = ref heap<slice<ж<astꓸStatement>>>(out var ᏑtopLevelStatements);
-        var (ᴛ1, ᴛ2) = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Visitor().VisitSlice(prologue);
-        topLevelStatements = appendꓸꓸꓸ(topLevelStatements, core.FirstResult(ᴛ1, ᴛ2));
+        var evalᴛ1 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Visitor();
+        var (ᴛ1, ᴛ2) = evalᴛ1.VisitSlice(prologue);
+        var evalᴛ2 = core.FirstResult(ᴛ1, ᴛ2);
+        topLevelStatements = appendꓸꓸꓸ(topLevelStatements, evalᴛ2);
 
         nint pos = 0;
         while (pos < len(rest)) {
             var statement = rest[pos];
             if (getUsingKind(statement) != usingKindNone) {
                 if (pos > 0) {
-                    var (ᴛ3, ᴛ4) = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Visitor().VisitSlice(rest.slice(0, pos));
-                    topLevelStatements = appendꓸꓸꓸ(topLevelStatements, core.FirstResult(ᴛ3, ᴛ4));
+                    var evalᴛ3 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Visitor();
+                    var evalᴛ4 = rest.slice(0, pos);
+                    var (ᴛ3, ᴛ4) = evalᴛ3.VisitSlice(evalᴛ4);
+                    var evalᴛ5 = core.FirstResult(ᴛ3, ᴛ4);
+                    topLevelStatements = appendꓸꓸꓸ(topLevelStatements, evalᴛ5);
                 }
                 break;
             }
@@ -115,36 +117,57 @@ internal static ж<ast.Node> visitSourceFile(this ж<usingDeclarationTransformer
                 debug.Assert(specifier != nil, "Missing export binding for hoisted export name");
                 exportSpecifiers = append(exportSpecifiers, specifier);
             }
+            var evalᴛ6 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ7 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ8 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ9 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(
+                exportSpecifiers);
+            var evalᴛ10 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(
+                evalᴛ9);
+            var evalᴛ11 = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(
+                nil,
+                false,
+                evalᴛ10,
+                nil,
+                nil);
             topLevelStatements = append(
                 topLevelStatements,
-                Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(
-                    nil,
-                    false,
-                    Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(
-                        Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(
-                            exportSpecifiers)),
-                    nil,
-                    nil));
+                evalᴛ11);
         }
 
-        topLevelStatements = appendꓸꓸꓸ(topLevelStatements, Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).EmitContext().EndVariableEnvironment());
+        var evalᴛ12 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).EmitContext();
+        var evalᴛ13 = evalᴛ12.EndVariableEnvironment();
+        topLevelStatements = appendꓸꓸꓸ(topLevelStatements, evalᴛ13);
         if (len(tx.exportVars) > 0) {
-            topLevelStatements = append(topLevelStatements, Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
-                Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([
-                    Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindExportKeyword)
-                ])),
-                Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
-                    Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tx.exportVars),
-                    ast.NodeFlagsLet)));
+            var evalᴛ14 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ15 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ16 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ17 = evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindExportKeyword);
+            var evalᴛ18 = evalᴛ15.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([
+                evalᴛ17
+            ]));
+            var evalᴛ19 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ20 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ21 = evalᴛ20.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tx.exportVars);
+            var evalᴛ22 = evalᴛ19.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
+                evalᴛ21,
+                ast.NodeFlagsLet);
+            var evalᴛ23 = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
+                evalᴛ18,
+                evalᴛ22);
+            topLevelStatements = append(topLevelStatements, evalᴛ23);
         }
-        topLevelStatements = appendꓸꓸꓸ(topLevelStatements, tx.createDownlevelUsingStatements(bodyStatements, envBinding, usingKind == usingKindAsync));
+        var evalᴛ24 = tx.createDownlevelUsingStatements(bodyStatements, envBinding, usingKind == usingKindAsync);
+        topLevelStatements = appendꓸꓸꓸ(topLevelStatements, evalᴛ24);
 
         if (tx.exportEqualsBinding != nil) {
-            topLevelStatements = append(topLevelStatements, Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportAssignment(
+            var evalᴛ25 = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ26 = evalᴛ25.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportAssignment(
                 nil,
                 true,
                 nil,
-                tx.exportEqualsBinding));
+                tx.exportEqualsBinding);
+            topLevelStatements = append(topLevelStatements, evalᴛ26);
         }
 
         visited = Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSourceFile(Ꮡnode, Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(topLevelStatements), node.EndOfFileToken);
@@ -160,7 +183,7 @@ internal static ж<ast.Node> visitSourceFile(this ж<usingDeclarationTransformer
     return visited;
 }
 
-internal static ж<ast.Node> visitBlock(this ж<usingDeclarationTransformer> Ꮡtx, ж<ast.Block> Ꮡnode) {
+internal static ж<ast.Node> visitBlock⁔(/*this*/ ж<usingDeclarationTransformer> Ꮡtx, ж<ast.Block> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -182,7 +205,7 @@ internal static ж<ast.Node> visitBlock(this ж<usingDeclarationTransformer> Ꮡ
     return Ꮡtx.of(usingDeclarationTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.Block.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitForStatement(this ref usingDeclarationTransformer tx, ж<ast.ForStatement> Ꮡnode) {
+internal static partial ж<ast.Node> visitForStatement⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.ForStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Initializer != nil && isUsingVariableDeclarationList(node.Initializer)) {
@@ -200,7 +223,7 @@ internal static ж<ast.Node> visitForStatement(this ref usingDeclarationTransfor
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ForStatement.ᏑIterationStatementBase).of(ast.IterationStatementBase.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitForOfStatement(this ref usingDeclarationTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode) {
+internal static ж<ast.Node> visitForOfStatement⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isUsingVariableDeclarationList(node.Initializer)) {
@@ -234,25 +257,33 @@ internal static ж<ast.Node> visitForOfStatement(this ref usingDeclarationTransf
                 ]),
                 true);
         }
-        return tx.Transformer.Visitor().VisitNode(
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForInOrOfStatement(
+        var evalᴛ1 = tx.Transformer.Visitor();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = tx.Transformer.Factory();
+        var evalᴛ4 = tx.Transformer.Factory();
+        var evalᴛ5 = tx.Transformer.Factory();
+        var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(temp, nil, nil, nil);
+        var evalᴛ7 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<astꓸVariableDeclarationNode>>([
+            evalᴛ6
+        ]));
+        var evalᴛ8 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
+            evalᴛ7,
+            ast.NodeFlagsConst);
+        return evalᴛ1.VisitNode(
+            evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForInOrOfStatement(
                 Ꮡnode,
                 node.AwaitModifier,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
-                    tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<astꓸVariableDeclarationNode>>([
-                        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(temp, nil, nil, nil)
-                    ])),
-                    ast.NodeFlagsConst),
+                evalᴛ8,
                 node.Expression,
                 statement));
     }
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ForInOrOfStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static slice<ж<ast.Node>> transformUsingDeclarations(this ж<usingDeclarationTransformer> Ꮡtx, slice<ж<astꓸStatement>> statementsIn, ж<astꓸIdentifierNode> envBinding, ж<slice<ж<astꓸStatement>>> topLevelStatements) {
+internal static slice<ж<ast.Node>> transformUsingDeclarations⁔(/*this*/ ж<usingDeclarationTransformer> Ꮡtx, slice<ж<astꓸStatement>> statementsIn, ж<astꓸIdentifierNode> envBinding, ж<slice<ж<astꓸStatement>>> topLevelStatements) {
     ref var statements = ref heap<slice<ж<astꓸStatement>>>(out var Ꮡstatements);
 
-    ж<astꓸStatement> hoist(ж<astꓸStatement> node) {
+    [GoFunc("(*usingDeclarationTransformer).transformUsingDeclarations.func1")] ж<astꓸStatement> hoist(ж<astꓸStatement> node) {
         if (topLevelStatements == nil) {
             return node;
         }
@@ -276,7 +307,7 @@ internal static slice<ж<ast.Node>> transformUsingDeclarations(this ж<usingDecl
     }
 
     var hoistʗ1 = hoist;
-    void hoistOrAppendNode(ж<ast.Node> node) {
+    [GoFunc("(*usingDeclarationTransformer).transformUsingDeclarations.func2")] void hoistOrAppendNode(ж<ast.Node> node) {
         node = hoistʗ1(node);
         if (node != nil) {
             Ꮡstatements.ValueSlot = append(Ꮡstatements.ValueSlot, node);
@@ -338,13 +369,13 @@ internal static slice<ж<ast.Node>> transformUsingDeclarations(this ж<usingDecl
     return statements;
 }
 
-internal static void hoistImportOrExportOrHoistedDeclaration(this ref usingDeclarationTransformer tx, ж<astꓸStatement> node, ж<slice<ж<astꓸStatement>>> ᏑtopLevelStatements) {
+internal static void hoistImportOrExportOrHoistedDeclaration⁔(/*this*/ ref usingDeclarationTransformer tx, ж<astꓸStatement> node, ж<slice<ж<astꓸStatement>>> ᏑtopLevelStatements) {
     ref var topLevelStatements = ref ᏑtopLevelStatements.DerefOrNull();
 
     topLevelStatements = append(topLevelStatements, node);
 }
 
-internal static ж<astꓸStatement> hoistExportAssignment(this ref usingDeclarationTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
+internal static ж<astꓸStatement> hoistExportAssignment⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.IsExportEquals) {
@@ -354,7 +385,7 @@ internal static ж<astꓸStatement> hoistExportAssignment(this ref usingDeclarat
     }
 }
 
-internal static ж<astꓸStatement> hoistExportDefault(this ref usingDeclarationTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
+internal static ж<astꓸStatement> hoistExportDefault⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.defaultExportBinding != nil) {
@@ -362,7 +393,10 @@ internal static ж<astꓸStatement> hoistExportDefault(this ref usingDeclaration
     }
 
     tx.defaultExportBinding = tx.Transformer.Factory().NewUniqueNameEx("_default", new printer.AutoGenerateOptions(Flags: (printer.GeneratedIdentifierFlags)((UntypedInt)(printer.GeneratedIdentifierFlagsReservedInNestedScopes | printer.GeneratedIdentifierFlagsFileLevel) | (nint)printer.GeneratedIdentifierFlagsOptimistic)));
-    tx.hoistBindingIdentifier(tx.defaultExportBinding, true, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("default"), Ꮡnode.of(ast.ExportAssignment.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("default");
+    var evalᴛ3 = Ꮡnode.of(ast.ExportAssignment.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    tx.hoistBindingIdentifier(tx.defaultExportBinding, true, evalᴛ2, evalᴛ3);
 
     var expression = node.Expression;
     var innerExpression = ast.SkipOuterExpressions(expression, ast.OEKAll);
@@ -375,7 +409,7 @@ internal static ж<astꓸStatement> hoistExportDefault(this ref usingDeclaration
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(assignment);
 }
 
-internal static ж<astꓸStatement> hoistExportEquals(this ref usingDeclarationTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
+internal static ж<astꓸStatement> hoistExportEquals⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.exportEqualsBinding != nil) {
@@ -389,7 +423,7 @@ internal static ж<astꓸStatement> hoistExportEquals(this ref usingDeclarationT
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(assignment);
 }
 
-internal static ж<astꓸStatement> hoistClassDeclaration(this ref usingDeclarationTransformer tx, ж<ast.ClassDeclaration> Ꮡnode) {
+internal static ж<astꓸStatement> hoistClassDeclaration⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.ClassDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Name() == nil && tx.defaultExportBinding != nil) {
@@ -413,7 +447,10 @@ internal static ж<astꓸStatement> hoistClassDeclaration(this ref usingDeclarat
 
     if (isDefault && tx.defaultExportBinding == nil) {
         tx.defaultExportBinding = tx.Transformer.Factory().NewUniqueNameEx("_default", new printer.AutoGenerateOptions(Flags: (printer.GeneratedIdentifierFlags)((UntypedInt)(printer.GeneratedIdentifierFlagsReservedInNestedScopes | printer.GeneratedIdentifierFlagsFileLevel) | (nint)printer.GeneratedIdentifierFlagsOptimistic)));
-        tx.hoistBindingIdentifier(tx.defaultExportBinding, true, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("default"), Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("default");
+        var evalᴛ3 = Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        tx.hoistBindingIdentifier(tx.defaultExportBinding, true, evalᴛ2, evalᴛ3);
         expression = tx.Transformer.Factory().NewAssignmentExpression(tx.defaultExportBinding, expression);
         tx.Transformer.EmitContext().SetOriginal(expression, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         if (isNamedEvaluation(tx.Transformer.EmitContext(), expression)) {
@@ -424,16 +461,15 @@ internal static ж<astꓸStatement> hoistClassDeclaration(this ref usingDeclarat
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(expression);
 }
 
-internal static ж<astꓸStatement> hoistVariableStatement(this ref usingDeclarationTransformer tx, ж<ast.VariableStatement> Ꮡnode) {
+internal static ж<astꓸStatement> hoistVariableStatement⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.VariableStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
-    var expressionsᴷ = new stackAppend<ж<astꓸExpression>>();
 
     slice<ж<astꓸExpression>> expressions = default;
     var isExported = ast.HasSyntacticModifier(Ꮡnode.of(ast.VariableStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsExport);
     foreach (var (_, variable) in range(node.DeclarationList.AsVariableDeclarationList().Declarations.Nodes)) {
         tx.hoistBindingElement(variable, isExported, variable);
         if (variable.Initializer() != nil) {
-            expressions = append(expressionsᴷ, expressions, tx.hoistInitializedVariable(variable.AsVariableDeclaration()));
+            expressions = append(expressions, tx.hoistInitializedVariable(variable.AsVariableDeclaration()));
         }
     }
     if (len(expressions) > 0) {
@@ -446,7 +482,7 @@ internal static ж<astꓸStatement> hoistVariableStatement(this ref usingDeclara
     return default;
 }
 
-internal static ж<astꓸExpression> hoistInitializedVariable(this ref usingDeclarationTransformer tx, ж<ast.VariableDeclaration> Ꮡnode) {
+internal static ж<astꓸExpression> hoistInitializedVariable⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.VariableDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Initializer == nil) {
@@ -467,7 +503,7 @@ internal static ж<astꓸExpression> hoistInitializedVariable(this ref usingDecl
     return assignment;
 }
 
-internal static void hoistBindingElement(this ref usingDeclarationTransformer tx, ж<ast.Node> Ꮡnode, bool isExportedDeclaration, ж<ast.Node> original) {
+internal static void hoistBindingElement⁔(/*this*/ ref usingDeclarationTransformer tx, ж<ast.Node> Ꮡnode, bool isExportedDeclaration, ж<ast.Node> original) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsBindingPattern(node.Name())) {
@@ -481,7 +517,7 @@ internal static void hoistBindingElement(this ref usingDeclarationTransformer tx
     }
 }
 
-internal static void hoistBindingIdentifier(this ref usingDeclarationTransformer tx, ж<astꓸIdentifierNode> node, bool isExport, ж<astꓸIdentifierNode> exportAlias, ж<ast.Node> original) {
+internal static void hoistBindingIdentifier⁔(/*this*/ ref usingDeclarationTransformer tx, ж<astꓸIdentifierNode> node, bool isExport, ж<astꓸIdentifierNode> exportAlias, ж<ast.Node> original) {
     var name = node;
     if (!transformers.IsGeneratedIdentifier(tx.Transformer.EmitContext(), node)) {
         name = name.Clone(new printer.NodeFactoryжNodeFactoryCoercible(tx.Transformer.Factory()));
@@ -511,19 +547,22 @@ internal static void hoistBindingIdentifier(this ref usingDeclarationTransformer
         if (tx.exportBindings == nil) {
             tx.exportBindings = new map<@string, ж<astꓸExportSpecifierNode>>();
         }
-        var (_, ok) = tx.exportBindings[name.Text(), ꟷ]; if (!ok) {
-            tx.exportBindingNames = append(tx.exportBindingNames, name.Text());
+        var evalᴛ1 = name.Text();
+        var (_, ok) = tx.exportBindings[evalᴛ1, ꟷ]; if (!ok) {
+            var evalᴛ2 = name.Text();
+            tx.exportBindingNames = append(tx.exportBindingNames, evalᴛ2);
         }
-        tx.exportBindings[name.Text()] = specifier;
+        var evalᴛ3 = name.Text();
+        tx.exportBindings[evalᴛ3] = specifier;
     }
     tx.Transformer.EmitContext().AddVariableDeclaration(name);
 }
 
-internal static ж<astꓸIdentifierNode> createEnvBinding(this ref usingDeclarationTransformer tx) {
+internal static ж<astꓸIdentifierNode> createEnvBinding⁔(/*this*/ ref usingDeclarationTransformer tx) {
     return tx.Transformer.Factory().NewUniqueName("env");
 }
 
-internal static slice<ж<astꓸStatement>> createDownlevelUsingStatements(this ref usingDeclarationTransformer tx, slice<ж<ast.Node>> bodyStatements, ж<astꓸIdentifierNode> envBinding, bool async) {
+internal static slice<ж<astꓸStatement>> createDownlevelUsingStatements⁔(/*this*/ ref usingDeclarationTransformer tx, slice<ж<ast.Node>> bodyStatements, ж<astꓸIdentifierNode> envBinding, bool async) {
     var statements = new slice<ж<astꓸStatement>>(0, 2);
 
     var envObject = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<astꓸExpression>>([
@@ -581,8 +620,6 @@ internal static slice<ж<astꓸStatement>> createDownlevelUsingStatements(this r
     statements = append(statements, tryStatement);
     return statements;
 }
-
-} partial class estransforms_package {
 
 internal static bool isUsingVariableDeclarationList(ж<astꓸForInitializer> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();

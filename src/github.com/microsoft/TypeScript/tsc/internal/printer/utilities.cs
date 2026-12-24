@@ -13,8 +13,7 @@ using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_p
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using unicode;
-using ꓸꓸꓸtryGetEnd_node = Span<printer_package.tryGetEnd_node>;
-using static printer_package;
+using ꓸꓸꓸtryGetEnd_node = variadic<printer_package.tryGetEnd_node>;
 
 partial class printer_package {
 
@@ -935,16 +934,14 @@ partial struct lineCharacterCache {
     internal bool hasCached;
 }
 
-internal static ж<lineCharacterCache> newLineCharacterCache(sourcemap.Source source) {
+internal static partial ж<lineCharacterCache> newLineCharacterCache(sourcemap.Source source) {
     return Ꮡ(new lineCharacterCache(
         lineMap: source.ECMALineMap(),
         text: source.Text()
     ));
 }
 
-} partial class printerᴛlineCharacterCache {
-
-internal static (nint line, core.UTF16Offset character) getLineAndCharacter(this ref lineCharacterCache c, nint pos) {
+internal static (nint line, core.UTF16Offset character) getLineAndCharacter⁔(/*this*/ ref lineCharacterCache c, nint pos) {
     nint line = default;
     core.UTF16Offset character = default;
 
@@ -952,7 +949,9 @@ internal static (nint line, core.UTF16Offset character) getLineAndCharacter(this
     nint lineStart = (nint)c.lineMap[line];
     nint endPos = min(pos, len(c.text));
     if (c.hasCached && line == c.cachedLine && endPos >= c.cachedPos) {
-        character = c.cachedChar + core.UTF16Len(c.text.slice(c.cachedPos, endPos));
+        var evalᴛ1 = c.text.slice(c.cachedPos, endPos);
+        var evalᴛ2 = core.UTF16Len(evalᴛ1);
+        character = c.cachedChar + evalᴛ2;
     } else {
         character = core.UTF16Len(c.text.slice(lineStart, endPos));
     }
@@ -965,4 +964,4 @@ internal static (nint line, core.UTF16Offset character) getLineAndCharacter(this
     return (line, character);
 }
 
-} // end printerᴛlineCharacterCache
+} // end printer_package

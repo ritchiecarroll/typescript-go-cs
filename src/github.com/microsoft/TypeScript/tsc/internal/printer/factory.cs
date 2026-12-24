@@ -8,7 +8,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.sync;
-using static printer_package;
 
 partial class printer_package {
 
@@ -28,9 +27,7 @@ public static ж<NodeFactory> NewNodeFactory(ж<EmitContext> context) {
     ));
 }
 
-} partial class printerᴛNodeFactory {
-
-internal static ж<astꓸIdentifierNode> newGeneratedIdentifier(this ref NodeFactory f, GeneratedIdentifierFlags kind, @string text, ж<ast.Node> Ꮡnode, AutoGenerateOptions options) {
+internal static ж<astꓸIdentifierNode> newGeneratedIdentifier⁔(/*this*/ ref NodeFactory f, GeneratedIdentifierFlags kind, @string text, ж<ast.Node> Ꮡnode, AutoGenerateOptions options) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     ref var id = ref heap<AutoGenerateId>((AutoGenerateId)ᏑnextAutoGenerateId.Add(1), out var Ꮡid);
@@ -68,35 +65,35 @@ internal static ж<astꓸIdentifierNode> newGeneratedIdentifier(this ref NodeFac
     return name;
 }
 
-public static ж<astꓸIdentifierNode> NewTempVariable(this ref NodeFactory f) {
+internal static ж<astꓸIdentifierNode> NewTempVariable⁔(/*this*/ ref NodeFactory f) {
     return f.NewTempVariableEx(new AutoGenerateOptions());
 }
 
-public static ж<astꓸIdentifierNode> NewTempVariableEx(this ref NodeFactory f, AutoGenerateOptions options) {
+internal static ж<astꓸIdentifierNode> NewTempVariableEx⁔(/*this*/ ref NodeFactory f, AutoGenerateOptions options) {
     return f.newGeneratedIdentifier(GeneratedIdentifierFlagsAuto, "", nil, options);
 }
 
-public static ж<astꓸIdentifierNode> NewLoopVariable(this ref NodeFactory f) {
+internal static ж<astꓸIdentifierNode> NewLoopVariable⁔(/*this*/ ref NodeFactory f) {
     return f.NewLoopVariableEx(new AutoGenerateOptions());
 }
 
-public static ж<astꓸIdentifierNode> NewLoopVariableEx(this ref NodeFactory f, AutoGenerateOptions options) {
+internal static ж<astꓸIdentifierNode> NewLoopVariableEx⁔(/*this*/ ref NodeFactory f, AutoGenerateOptions options) {
     return f.newGeneratedIdentifier(GeneratedIdentifierFlagsLoop, "", nil, options);
 }
 
-public static ж<astꓸIdentifierNode> NewUniqueName(this ref NodeFactory f, @string text) {
+internal static ж<astꓸIdentifierNode> NewUniqueName⁔(/*this*/ ref NodeFactory f, @string text) {
     return f.NewUniqueNameEx(text, new AutoGenerateOptions());
 }
 
-public static ж<astꓸIdentifierNode> NewUniqueNameEx(this ref NodeFactory f, @string text, AutoGenerateOptions options) {
+internal static ж<astꓸIdentifierNode> NewUniqueNameEx⁔(/*this*/ ref NodeFactory f, @string text, AutoGenerateOptions options) {
     return f.newGeneratedIdentifier(GeneratedIdentifierFlagsUnique, text, nil, options);
 }
 
-public static ж<astꓸIdentifierNode> NewGeneratedNameForNode(this ref NodeFactory f, ж<ast.Node> node) {
+internal static ж<astꓸIdentifierNode> NewGeneratedNameForNode⁔(/*this*/ ref NodeFactory f, ж<ast.Node> node) {
     return f.NewGeneratedNameForNodeEx(node, new AutoGenerateOptions());
 }
 
-public static ж<astꓸIdentifierNode> NewGeneratedNameForNodeEx(this ref NodeFactory f, ж<ast.Node> node, AutoGenerateOptions options) {
+internal static ж<astꓸIdentifierNode> NewGeneratedNameForNodeEx⁔(/*this*/ ref NodeFactory f, ж<ast.Node> node, AutoGenerateOptions options) {
     if (len(options.Prefix) > 0 || len(options.Suffix) > 0) {
         options.Flags |= (GeneratedIdentifierFlags)(GeneratedIdentifierFlagsOptimistic);
     }
@@ -104,7 +101,7 @@ public static ж<astꓸIdentifierNode> NewGeneratedNameForNodeEx(this ref NodeFa
     return f.newGeneratedIdentifier(GeneratedIdentifierFlagsNode, "", node, options);
 }
 
-internal static ж<astꓸPrivateIdentifierNode> newGeneratedPrivateIdentifier(this ref NodeFactory f, GeneratedIdentifierFlags kind, @string text, ж<ast.Node> Ꮡnode, AutoGenerateOptions options) {
+internal static ж<astꓸPrivateIdentifierNode> newGeneratedPrivateIdentifier⁔(/*this*/ ref NodeFactory f, GeneratedIdentifierFlags kind, @string text, ж<ast.Node> Ꮡnode, AutoGenerateOptions options) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     ref var id = ref heap<AutoGenerateId>((AutoGenerateId)ᏑnextAutoGenerateId.Add(1), out var Ꮡid);
@@ -144,19 +141,19 @@ internal static ж<astꓸPrivateIdentifierNode> newGeneratedPrivateIdentifier(th
     return name;
 }
 
-public static ж<astꓸPrivateIdentifierNode> NewUniquePrivateName(this ref NodeFactory f, @string text) {
+internal static ж<astꓸPrivateIdentifierNode> NewUniquePrivateName⁔(/*this*/ ref NodeFactory f, @string text) {
     return f.NewUniquePrivateNameEx(text, new AutoGenerateOptions());
 }
 
-public static ж<astꓸPrivateIdentifierNode> NewUniquePrivateNameEx(this ref NodeFactory f, @string text, AutoGenerateOptions options) {
+internal static ж<astꓸPrivateIdentifierNode> NewUniquePrivateNameEx⁔(/*this*/ ref NodeFactory f, @string text, AutoGenerateOptions options) {
     return f.newGeneratedPrivateIdentifier(GeneratedIdentifierFlagsUnique, text, nil, options);
 }
 
-public static ж<astꓸPrivateIdentifierNode> NewGeneratedPrivateNameForNode(this ref NodeFactory f, ж<ast.Node> node) {
+internal static ж<astꓸPrivateIdentifierNode> NewGeneratedPrivateNameForNode⁔(/*this*/ ref NodeFactory f, ж<ast.Node> node) {
     return f.NewGeneratedPrivateNameForNodeEx(node, new AutoGenerateOptions());
 }
 
-public static ж<astꓸPrivateIdentifierNode> NewGeneratedPrivateNameForNodeEx(this ref NodeFactory f, ж<ast.Node> node, AutoGenerateOptions options) {
+internal static ж<astꓸPrivateIdentifierNode> NewGeneratedPrivateNameForNodeEx⁔(/*this*/ ref NodeFactory f, ж<ast.Node> node, AutoGenerateOptions options) {
     if (len(options.Prefix) > 0 || len(options.Suffix) > 0) {
         options.Flags |= (GeneratedIdentifierFlags)(GeneratedIdentifierFlagsOptimistic);
     }
@@ -164,7 +161,7 @@ public static ж<astꓸPrivateIdentifierNode> NewGeneratedPrivateNameForNodeEx(t
     return f.newGeneratedPrivateIdentifier(GeneratedIdentifierFlagsNode, "", node, options);
 }
 
-public static ж<ast.Node> NewStringLiteralFromNode(this ref NodeFactory f, ж<ast.Node> ᏑtextSourceNode) {
+internal static ж<ast.Node> NewStringLiteralFromNode⁔(/*this*/ ref NodeFactory f, ж<ast.Node> ᏑtextSourceNode) {
     ref var textSourceNode = ref ᏑtextSourceNode.DerefOrNull();
 
     @string text = default;
@@ -182,47 +179,45 @@ public static ж<ast.Node> NewStringLiteralFromNode(this ref NodeFactory f, ж<a
     return node;
 }
 
-public static ж<astꓸExpression> NewThisExpression(this ref NodeFactory f) {
+internal static ж<astꓸExpression> NewThisExpression⁔(/*this*/ ref NodeFactory f) {
     return f.ΔNodeFactory.NewKeywordExpression(ast.KindThisKeyword);
 }
 
-public static ж<astꓸExpression> NewTrueExpression(this ref NodeFactory f) {
+internal static ж<astꓸExpression> NewTrueExpression⁔(/*this*/ ref NodeFactory f) {
     return f.ΔNodeFactory.NewKeywordExpression(ast.KindTrueKeyword);
 }
 
-public static ж<astꓸExpression> NewFalseExpression(this ref NodeFactory f) {
+internal static ж<astꓸExpression> NewFalseExpression⁔(/*this*/ ref NodeFactory f) {
     return f.ΔNodeFactory.NewKeywordExpression(ast.KindFalseKeyword);
 }
 
-public static ж<astꓸExpression> NewCommaExpression(this ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
+internal static ж<astꓸExpression> NewCommaExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
     return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindCommaToken), right);
 }
 
-public static ж<astꓸExpression> NewAssignmentExpression(this ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
+internal static ж<astꓸExpression> NewAssignmentExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
     return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindEqualsToken), right);
 }
 
-public static ж<astꓸExpression> NewLogicalORExpression(this ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
+internal static ж<astꓸExpression> NewLogicalORExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
     return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindBarBarToken), right);
 }
 
-public static ж<astꓸExpression> NewLogicalANDExpression(this ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
+internal static ж<astꓸExpression> NewLogicalANDExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
     return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindAmpersandAmpersandToken), right);
 }
 
-public static ж<astꓸExpression> NewStrictEqualityExpression(this ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
+internal static ж<astꓸExpression> NewStrictEqualityExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
     return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindEqualsEqualsEqualsToken), right);
 }
 
-public static ж<astꓸExpression> NewStrictInequalityExpression(this ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
+internal static ж<astꓸExpression> NewStrictInequalityExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
     return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindExclamationEqualsEqualsToken), right);
 }
 
-public static ж<astꓸExpression> NewVoidZeroExpression(this ref NodeFactory f) {
+internal static ж<astꓸExpression> NewVoidZeroExpression⁔(/*this*/ ref NodeFactory f) {
     return f.ΔNodeFactory.NewVoidExpression(f.ΔNodeFactory.NewNumericLiteral("0", ast.TokenFlagsNone));
 }
-
-} partial class printer_package {
 
 internal static slice<ж<astꓸExpression>> flattenCommaElement(ж<astꓸExpression> Ꮡnode, slice<ж<astꓸExpression>> expressions) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -244,9 +239,7 @@ internal static slice<ж<astꓸExpression>> flattenCommaElements(slice<ж<astꓸ
     return result;
 }
 
-} partial class printerᴛNodeFactory {
-
-public static ж<astꓸExpression> InlineExpressions(this ref NodeFactory f, slice<ж<astꓸExpression>> expressions) {
+internal static ж<astꓸExpression> InlineExpressions⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸExpression>> expressions) {
     if (len(expressions) == 0) {
         return default;
     }
@@ -261,12 +254,14 @@ public static ж<astꓸExpression> InlineExpressions(this ref NodeFactory f, sli
     return expression;
 }
 
-public static ж<astꓸExpression> CreateExpressionFromEntityName(this ж<NodeFactory> Ꮡf, ж<ast.Node> Ꮡnode) {
+internal static ж<astꓸExpression> CreateExpressionFromEntityName⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsQualifiedName(Ꮡnode)) {
         var left = Ꮡf.CreateExpressionFromEntityName(node.AsQualifiedName().Left);
-        var right = node.AsQualifiedName().Right.Clone(new ast.NodeFactoryжNodeFactoryCoercible(Ꮡf.of(NodeFactory.ᏑΔNodeFactory).AsNodeFactory()));
+        var evalᴛ1 = node.AsQualifiedName();
+        var evalᴛ2 = Ꮡf.of(NodeFactory.ᏑΔNodeFactory).AsNodeFactory();
+        var right = evalᴛ1.Right.Clone(new ast.NodeFactoryжNodeFactoryCoercible(evalᴛ2));
         right.Loc = node.AsQualifiedName().Right.Loc;
         right.Parent = node.AsQualifiedName().Right.Parent;
         var propAccess = Ꮡf.of(NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(left, nil, right, ast.NodeFlagsNone);
@@ -279,7 +274,7 @@ public static ж<astꓸExpression> CreateExpressionFromEntityName(this ж<NodeFa
     return res;
 }
 
-public static ж<ast.Node> RestoreEnclosingLabel(this ref NodeFactory f, ж<ast.Node> node, ж<ast.LabeledStatement> ᏑoutermostLabeledStatement) {
+internal static ж<ast.Node> RestoreEnclosingLabel⁔(/*this*/ ref NodeFactory f, ж<ast.Node> node, ж<ast.LabeledStatement> ᏑoutermostLabeledStatement) {
     ref var outermostLabeledStatement = ref ᏑoutermostLabeledStatement.DerefOrNull();
 
     if (ᏑoutermostLabeledStatement == nil) {
@@ -295,7 +290,7 @@ public static ж<ast.Node> RestoreEnclosingLabel(this ref NodeFactory f, ж<ast.
         innerLabel);
 }
 
-public static ж<ast.Node> CreateForOfBindingStatement(this ref NodeFactory f, ж<ast.Node> Ꮡnode, ж<ast.Node> boundValue) {
+internal static ж<ast.Node> CreateForOfBindingStatement⁔(/*this*/ ref NodeFactory f, ж<ast.Node> Ꮡnode, ж<ast.Node> boundValue) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsVariableDeclarationList(Ꮡnode)) {
@@ -322,7 +317,7 @@ public static ж<ast.Node> CreateForOfBindingStatement(this ref NodeFactory f, �
     return statement;
 }
 
-public static ж<ast.Node> NewTypeCheck(this ref NodeFactory f, ж<ast.Node> value, @string tag) {
+internal static ж<ast.Node> NewTypeCheck⁔(/*this*/ ref NodeFactory f, ж<ast.Node> value, @string tag) {
     if (tag == "null"u8) {
         return f.NewStrictEqualityExpression(value, f.ΔNodeFactory.NewKeywordExpression(ast.KindNullKeyword));
     } else if (tag == "undefined"u8) {
@@ -332,7 +327,7 @@ public static ж<ast.Node> NewTypeCheck(this ref NodeFactory f, ж<ast.Node> val
     }
 }
 
-public static ж<ast.Node> NewMethodCall(this ref NodeFactory f, ж<ast.Node> Ꮡobject, ж<ast.Node> methodName, slice<ж<ast.Node>> argumentsList) {
+internal static ж<ast.Node> NewMethodCall⁔(/*this*/ ref NodeFactory f, ж<ast.Node> Ꮡobject, ж<ast.Node> methodName, slice<ж<ast.Node>> argumentsList) {
     ref var @object = ref Ꮡobject.DerefOrNull();
 
     if (ast.IsCallExpression(Ꮡobject) && ((ast.NodeFlags)(@object.Flags & ast.NodeFlagsOptionalChain) != 0)) {
@@ -351,11 +346,11 @@ public static ж<ast.Node> NewMethodCall(this ref NodeFactory f, ж<ast.Node> �
         ast.NodeFlagsNone);
 }
 
-public static ж<ast.Node> NewGlobalMethodCall(this ref NodeFactory f, @string globalObjectName, @string methodName, slice<ж<ast.Node>> argumentsList) {
+internal static ж<ast.Node> NewGlobalMethodCall⁔(/*this*/ ref NodeFactory f, @string globalObjectName, @string methodName, slice<ж<ast.Node>> argumentsList) {
     return f.NewMethodCall(f.ΔNodeFactory.NewIdentifier(globalObjectName), f.ΔNodeFactory.NewIdentifier(methodName), argumentsList);
 }
 
-public static ж<ast.Node> NewFunctionCallCall(this ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> thisArg, slice<ж<ast.Node>> argumentsList) {
+internal static ж<ast.Node> NewFunctionCallCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> thisArg, slice<ж<ast.Node>> argumentsList) {
     if (thisArg == nil) {
         throw panic("Attempted to construct function call call without this argument expression");
     }
@@ -363,7 +358,7 @@ public static ж<ast.Node> NewFunctionCallCall(this ref NodeFactory f, ж<astꓸ
     return f.NewMethodCall(target, f.ΔNodeFactory.NewIdentifier("call"), args);
 }
 
-public static ж<ast.Node> NewArraySliceCall(this ref NodeFactory f, ж<astꓸExpression> Δarray, nint start) {
+internal static ж<ast.Node> NewArraySliceCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> Δarray, nint start) {
     slice<ж<ast.Node>> args = default;
     if (start != 0) {
         args = append(args, f.ΔNodeFactory.NewNumericLiteral(strconv.Itoa(start), ast.TokenFlagsNone));
@@ -371,11 +366,11 @@ public static ж<ast.Node> NewArraySliceCall(this ref NodeFactory f, ж<astꓸEx
     return f.NewMethodCall(Δarray, f.ΔNodeFactory.NewIdentifier("slice"), args);
 }
 
-internal static bool isIgnorableParen(this ref NodeFactory f, ж<astꓸExpression> node) {
+internal static bool isIgnorableParen⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> node) {
     return ast.IsParenthesizedExpression(node) && ast.NodeIsSynthesized(node) && ast.RangeIsSynthesized(f.emitContext.SourceMapRange(node)) && ast.RangeIsSynthesized(f.emitContext.CommentRange(node));
 }
 
-internal static ж<astꓸExpression> updateOuterExpression(this ref NodeFactory f, ж<astꓸExpression> ᏑouterExpression, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> updateOuterExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> ᏑouterExpression, ж<astꓸExpression> expression) {
     ref var outerExpression = ref ᏑouterExpression.DerefOrNull();
 
     switch (outerExpression.Kind) {
@@ -407,7 +402,7 @@ internal static ж<astꓸExpression> updateOuterExpression(this ref NodeFactory 
 
 }
 
-public static ж<astꓸExpression> RestoreOuterExpressions(this ref NodeFactory f, ж<astꓸExpression> ᏑouterExpression, ж<astꓸExpression> innerExpression, ast.OuterExpressionKinds kinds) {
+internal static ж<astꓸExpression> RestoreOuterExpressions⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> ᏑouterExpression, ж<astꓸExpression> innerExpression, ast.OuterExpressionKinds kinds) {
     ref var outerExpression = ref ᏑouterExpression.DerefOrNull();
 
     if (ᏑouterExpression != nil && ast.IsOuterExpression(ᏑouterExpression, kinds) && !f.isIgnorableParen(ᏑouterExpression)) {
@@ -418,7 +413,7 @@ public static ж<astꓸExpression> RestoreOuterExpressions(this ref NodeFactory 
     return innerExpression;
 }
 
-public static slice<ж<astꓸStatement>> EnsureUseStrict(this ref NodeFactory f, slice<ж<astꓸStatement>> statements) {
+internal static slice<ж<astꓸStatement>> EnsureUseStrict⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸStatement>> statements) {
     foreach (var (_, statement) in range(statements)) {
         if (ast.IsPrologueDirective(statement) && statement.Expression().Text() == "use strict"u8) {
             return statements;
@@ -431,7 +426,7 @@ public static slice<ж<astꓸStatement>> EnsureUseStrict(this ref NodeFactory f,
     return statements;
 }
 
-public static (slice<ж<astꓸStatement>> prologue, slice<ж<astꓸStatement>> rest) SplitStandardPrologue(this ref NodeFactory f, slice<ж<astꓸStatement>> source) {
+internal static (slice<ж<astꓸStatement>> prologue, slice<ж<astꓸStatement>> rest) SplitStandardPrologue⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸStatement>> source) {
     foreach (var (i, statement) in range(source)) {
         if (!ast.IsPrologueDirective(statement)) {
             return (source.slice(0, i), source.slice(i));
@@ -440,7 +435,7 @@ public static (slice<ж<astꓸStatement>> prologue, slice<ж<astꓸStatement>> r
     return (source, default);
 }
 
-public static (slice<ж<astꓸStatement>> prologue, slice<ж<astꓸStatement>> rest) SplitCustomPrologue(this ref NodeFactory f, slice<ж<astꓸStatement>> source) {
+internal static (slice<ж<astꓸStatement>> prologue, slice<ж<astꓸStatement>> rest) SplitCustomPrologue⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸStatement>> source) {
     foreach (var (i, statement) in range(source)) {
         if (ast.IsPrologueDirective(statement) || (EmitFlags)(f.emitContext.EmitFlags(statement) & EFCustomPrologue) == 0) {
             return (source.slice(0, i), source.slice(i));
@@ -448,8 +443,6 @@ public static (slice<ж<astꓸStatement>> prologue, slice<ж<astꓸStatement>> r
     }
     return (default, source);
 }
-
-} partial class printer_package {
 
 partial struct NameOptions {
     public bool AllowComments;
@@ -462,9 +455,7 @@ partial struct AssignedNameOptions {
     public bool IgnoreAssignedName;
 }
 
-} partial class printerᴛNodeFactory {
-
-internal static ж<astꓸIdentifierNode> getName(this ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, EmitFlags emitFlags, AssignedNameOptions opts) {
+internal static ж<astꓸIdentifierNode> getName⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, EmitFlags emitFlags, AssignedNameOptions opts) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     ж<astꓸIdentifierNode> nodeName = default;
@@ -491,31 +482,31 @@ internal static ж<astꓸIdentifierNode> getName(this ж<NodeFactory> Ꮡf, ж<a
     return f.NewGeneratedNameForNode(node);
 }
 
-public static ж<astꓸIdentifierNode> GetLocalName(this ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node) {
+internal static ж<astꓸIdentifierNode> GetLocalName⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node) {
     return Ꮡf.GetLocalNameEx(node, new AssignedNameOptions());
 }
 
-public static ж<astꓸIdentifierNode> GetLocalNameEx(this ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, AssignedNameOptions opts) {
+internal static ж<astꓸIdentifierNode> GetLocalNameEx⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, AssignedNameOptions opts) {
     return Ꮡf.getName(node, EFLocalName, opts);
 }
 
-public static ж<astꓸIdentifierNode> GetExportName(this ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node) {
+internal static ж<astꓸIdentifierNode> GetExportName⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node) {
     return Ꮡf.GetExportNameEx(node, new AssignedNameOptions());
 }
 
-public static ж<astꓸIdentifierNode> GetExportNameEx(this ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, AssignedNameOptions opts) {
+internal static ж<astꓸIdentifierNode> GetExportNameEx⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, AssignedNameOptions opts) {
     return Ꮡf.getName(node, EFExportName, opts);
 }
 
-public static ж<astꓸIdentifierNode> GetDeclarationName(this ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node) {
+internal static ж<astꓸIdentifierNode> GetDeclarationName⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node) {
     return Ꮡf.GetDeclarationNameEx(node, new NameOptions());
 }
 
-public static ж<astꓸIdentifierNode> GetDeclarationNameEx(this ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, NameOptions opts) {
+internal static ж<astꓸIdentifierNode> GetDeclarationNameEx⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸDeclaration> node, NameOptions opts) {
     return Ꮡf.getName(node, EFNone, new AssignedNameOptions(AllowComments: opts.AllowComments, AllowSourceMaps: opts.AllowSourceMaps));
 }
 
-public static ж<astꓸIdentifierNode> GetNamespaceMemberName(this ж<NodeFactory> Ꮡf, ж<astꓸIdentifierNode> ns, ж<astꓸIdentifierNode> Ꮡname, NameOptions opts) {
+internal static ж<astꓸIdentifierNode> GetNamespaceMemberName⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸIdentifierNode> ns, ж<astꓸIdentifierNode> Ꮡname, NameOptions opts) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -533,7 +524,7 @@ public static ж<astꓸIdentifierNode> GetNamespaceMemberName(this ж<NodeFactor
     return qualifiedName;
 }
 
-public static ж<ast.Node> GetExternalModuleOrNamespaceExportName(this ж<NodeFactory> Ꮡf, ж<astꓸIdentifierNode> ns, ж<astꓸDeclaration> node, bool allowComments, bool allowSourceMaps) {
+internal static ж<ast.Node> GetExternalModuleOrNamespaceExportName⁔(/*this*/ ж<NodeFactory> Ꮡf, ж<astꓸIdentifierNode> ns, ж<astꓸDeclaration> node, bool allowComments, bool allowSourceMaps) {
     if (ns != nil && ast.HasSyntacticModifier(node, ast.ModifierFlagsExport)) {
         var nameOpts = new NameOptions(AllowComments: allowComments, AllowSourceMaps: allowSourceMaps);
         return Ꮡf.GetNamespaceMemberName(ns, Ꮡf.GetDeclarationNameEx(node, nameOpts), nameOpts);
@@ -541,13 +532,13 @@ public static ж<ast.Node> GetExternalModuleOrNamespaceExportName(this ж<NodeFa
     return Ꮡf.GetExportNameEx(node, new AssignedNameOptions(AllowComments: allowComments, AllowSourceMaps: allowSourceMaps));
 }
 
-public static ж<astꓸIdentifierNode> NewUnscopedHelperName(this ref NodeFactory f, @string name) {
+internal static ж<astꓸIdentifierNode> NewUnscopedHelperName⁔(/*this*/ ref NodeFactory f, @string name) {
     var node = f.ΔNodeFactory.NewIdentifier(name);
     f.emitContext.SetEmitFlags(node, EFHelperName);
     return node;
 }
 
-public static ж<astꓸExpression> NewDecorateHelper(this ref NodeFactory f, slice<ж<ast.Node>> decoratorExpressions, ж<ast.Node> target, ж<ast.Node> memberName, ж<ast.Node> descriptor) {
+internal static ж<astꓸExpression> NewDecorateHelper⁔(/*this*/ ref NodeFactory f, slice<ж<ast.Node>> decoratorExpressions, ж<ast.Node> target, ж<ast.Node> memberName, ж<ast.Node> descriptor) {
     f.emitContext.RequestEmitHelper(decorateHelper);
 
     slice<ж<ast.Node>> argumentsArray = default;
@@ -568,7 +559,7 @@ public static ж<astꓸExpression> NewDecorateHelper(this ref NodeFactory f, sli
         ast.NodeFlagsNone);
 }
 
-public static ж<ast.Node> NewMetadataHelper(this ref NodeFactory f, @string metadataKey, ж<ast.Node> metadataValue) {
+internal static ж<ast.Node> NewMetadataHelper⁔(/*this*/ ref NodeFactory f, @string metadataKey, ж<ast.Node> metadataValue) {
     f.emitContext.RequestEmitHelper(metadataHelper);
 
     return f.ΔNodeFactory.NewCallExpression(
@@ -582,7 +573,7 @@ public static ж<ast.Node> NewMetadataHelper(this ref NodeFactory f, @string met
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewParamHelper(this ref NodeFactory f, ж<ast.Node> expression, nint parameterOffset, core.TextRange location) {
+internal static ж<astꓸExpression> NewParamHelper⁔(/*this*/ ref NodeFactory f, ж<ast.Node> expression, nint parameterOffset, core.TextRange location) {
     f.emitContext.RequestEmitHelper(paramHelper);
     var helper = f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__param"),
@@ -594,7 +585,7 @@ public static ж<astꓸExpression> NewParamHelper(this ref NodeFactory f, ж<ast
     return helper;
 }
 
-public static ж<astꓸExpression> NewAddDisposableResourceHelper(this ref NodeFactory f, ж<astꓸExpression> envBinding, ж<astꓸExpression> value, bool async) {
+internal static ж<astꓸExpression> NewAddDisposableResourceHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> envBinding, ж<astꓸExpression> value, bool async) {
     f.emitContext.RequestEmitHelper(addDisposableResourceHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__addDisposableResource"),
@@ -604,7 +595,7 @@ public static ж<astꓸExpression> NewAddDisposableResourceHelper(this ref NodeF
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewDisposeResourcesHelper(this ref NodeFactory f, ж<astꓸExpression> envBinding) {
+internal static ж<astꓸExpression> NewDisposeResourcesHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> envBinding) {
     f.emitContext.RequestEmitHelper(disposeResourcesHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__disposeResources"),
@@ -614,8 +605,6 @@ public static ж<astꓸExpression> NewDisposeResourcesHelper(this ref NodeFactor
         ast.NodeFlagsNone);
 }
 
-} partial class printer_package {
-
 partial struct PrivateIdentifierKind /*@string*/;
 
 public static readonly PrivateIdentifierKind PrivateIdentifierKindField = "f"u8;
@@ -623,9 +612,7 @@ public static readonly PrivateIdentifierKind PrivateIdentifierKindMethod = "m"u8
 public static readonly PrivateIdentifierKind PrivateIdentifierKindAccessor = "a"u8;
 public static readonly PrivateIdentifierKind PrivateIdentifierKindUntransformed = "untransformed"u8;
 
-} partial class printerᴛNodeFactory {
-
-public static ж<astꓸExpression> NewClassPrivateFieldGetHelper(this ref NodeFactory f, ж<astꓸExpression> receiver, ж<astꓸIdentifierNode> state, PrivateIdentifierKind kind, ж<astꓸIdentifierNode> fn) {
+internal static ж<astꓸExpression> NewClassPrivateFieldGetHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> receiver, ж<astꓸIdentifierNode> state, PrivateIdentifierKind kind, ж<astꓸIdentifierNode> fn) {
     f.emitContext.RequestEmitHelper(classPrivateFieldGetHelper);
     slice<ж<ast.Node>> args = default;
     if (fn == nil) {
@@ -641,7 +628,7 @@ public static ж<astꓸExpression> NewClassPrivateFieldGetHelper(this ref NodeFa
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewClassPrivateFieldSetHelper(this ref NodeFactory f, ж<astꓸExpression> receiver, ж<astꓸIdentifierNode> state, ж<astꓸExpression> value, PrivateIdentifierKind kind, ж<astꓸIdentifierNode> fn) {
+internal static ж<astꓸExpression> NewClassPrivateFieldSetHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> receiver, ж<astꓸIdentifierNode> state, ж<astꓸExpression> value, PrivateIdentifierKind kind, ж<astꓸIdentifierNode> fn) {
     f.emitContext.RequestEmitHelper(classPrivateFieldSetHelper);
     slice<ж<ast.Node>> args = default;
     if (fn == nil) {
@@ -657,7 +644,7 @@ public static ж<astꓸExpression> NewClassPrivateFieldSetHelper(this ref NodeFa
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewClassPrivateFieldInHelper(this ref NodeFactory f, ж<astꓸIdentifierNode> state, ж<astꓸExpression> receiver) {
+internal static ж<astꓸExpression> NewClassPrivateFieldInHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸIdentifierNode> state, ж<astꓸExpression> receiver) {
     f.emitContext.RequestEmitHelper(classPrivateFieldInHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__classPrivateFieldIn"),
@@ -667,7 +654,7 @@ public static ж<astꓸExpression> NewClassPrivateFieldInHelper(this ref NodeFac
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewObjectDefinePropertyCall(this ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> name, ж<astꓸExpression> descriptor) {
+internal static ж<astꓸExpression> NewObjectDefinePropertyCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> name, ж<astꓸExpression> descriptor) {
     return f.ΔNodeFactory.NewCallExpression(
         f.ΔNodeFactory.NewPropertyAccessExpression(
             f.ΔNodeFactory.NewIdentifier("Object"),
@@ -680,7 +667,7 @@ public static ж<astꓸExpression> NewObjectDefinePropertyCall(this ref NodeFact
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewReflectGetCall(this ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> propertyKey, ж<astꓸExpression> receiver) {
+internal static ж<astꓸExpression> NewReflectGetCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> propertyKey, ж<astꓸExpression> receiver) {
     return f.ΔNodeFactory.NewCallExpression(
         f.ΔNodeFactory.NewPropertyAccessExpression(
             f.ΔNodeFactory.NewIdentifier("Reflect"),
@@ -693,7 +680,7 @@ public static ж<astꓸExpression> NewReflectGetCall(this ref NodeFactory f, ж<
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewReflectSetCall(this ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> propertyKey, ж<astꓸExpression> value, ж<astꓸExpression> receiver) {
+internal static ж<astꓸExpression> NewReflectSetCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> propertyKey, ж<astꓸExpression> value, ж<astꓸExpression> receiver) {
     return f.ΔNodeFactory.NewCallExpression(
         f.ΔNodeFactory.NewPropertyAccessExpression(
             f.ΔNodeFactory.NewIdentifier("Reflect"),
@@ -706,14 +693,14 @@ public static ж<astꓸExpression> NewReflectSetCall(this ref NodeFactory f, ж<
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewFunctionBindCall(this ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> thisArg, slice<ж<ast.Node>> argumentsList) {
+internal static ж<astꓸExpression> NewFunctionBindCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> thisArg, slice<ж<ast.Node>> argumentsList) {
     var args = new slice<ж<ast.Node>>(0, 1 + len(argumentsList));
     args = append(args, thisArg);
     args = appendꓸꓸꓸ(args, argumentsList);
     return f.NewMethodCall(target, f.ΔNodeFactory.NewIdentifier("bind"), args);
 }
 
-public static ж<astꓸExpression> NewImmediatelyInvokedArrowFunction(this ref NodeFactory f, slice<ж<astꓸStatement>> statements) {
+internal static ж<astꓸExpression> NewImmediatelyInvokedArrowFunction⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸStatement>> statements) {
     var arrow = f.ΔNodeFactory.NewArrowFunction(
         nil,
         nil,
@@ -730,21 +717,21 @@ public static ж<astꓸExpression> NewImmediatelyInvokedArrowFunction(this ref N
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸStatement> NewExportDefault(this ref NodeFactory f, ж<astꓸExpression> expression) {
+internal static ж<astꓸStatement> NewExportDefault⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> expression) {
     return f.ΔNodeFactory.NewExportAssignment(nil, false, nil, expression);
 }
 
-public static ж<astꓸStatement> NewExternalModuleExport(this ref NodeFactory f, ж<astꓸIdentifierNode> name) {
+internal static ж<astꓸStatement> NewExternalModuleExport⁔(/*this*/ ref NodeFactory f, ж<astꓸIdentifierNode> name) {
     var specifier = f.ΔNodeFactory.NewExportSpecifier(false, nil, name);
     var namedExports = f.ΔNodeFactory.NewNamedExports(f.ΔNodeFactory.NewNodeList([specifier]));
     return f.ΔNodeFactory.NewExportDeclaration(nil, false, namedExports, nil, nil);
 }
 
-public static ж<astꓸExpression> NewAssignHelper(this ref NodeFactory f, slice<ж<astꓸExpression>> attributesSegments, core.ScriptTarget scriptTarget) {
+internal static ж<astꓸExpression> NewAssignHelper⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸExpression>> attributesSegments, core.ScriptTarget scriptTarget) {
     return f.ΔNodeFactory.NewCallExpression(f.ΔNodeFactory.NewPropertyAccessExpression(f.ΔNodeFactory.NewIdentifier("Object"), nil, f.ΔNodeFactory.NewIdentifier("assign"), ast.NodeFlagsNone), nil, nil, f.ΔNodeFactory.NewNodeList(attributesSegments), ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewRestHelper(this ref NodeFactory f, ж<astꓸExpression> value, slice<ж<ast.Node>> elements, slice<ж<ast.Node>> computedTempVariables, core.TextRange location) {
+internal static ж<astꓸExpression> NewRestHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> value, slice<ж<ast.Node>> elements, slice<ж<ast.Node>> computedTempVariables, core.TextRange location) {
     f.emitContext.RequestEmitHelper(restHelper);
     slice<ж<ast.Node>> propertyNames = default;
     nint computedTempVariableOffset = 0;
@@ -782,7 +769,7 @@ public static ж<astꓸExpression> NewRestHelper(this ref NodeFactory f, ж<ast�
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewAwaitHelper(this ref NodeFactory f, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> NewAwaitHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> expression) {
     f.emitContext.RequestEmitHelper(awaitHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__await"),
@@ -792,7 +779,7 @@ public static ж<astꓸExpression> NewAwaitHelper(this ref NodeFactory f, ж<ast
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewAsyncGeneratorHelper(this ref NodeFactory f, ж<astꓸExpression> generatorFunc, bool hasLexicalThis) {
+internal static ж<astꓸExpression> NewAsyncGeneratorHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> generatorFunc, bool hasLexicalThis) {
     f.emitContext.RequestEmitHelper(awaitHelper);
     f.emitContext.RequestEmitHelper(asyncGeneratorHelper);
 
@@ -817,7 +804,7 @@ public static ж<astꓸExpression> NewAsyncGeneratorHelper(this ref NodeFactory 
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewAsyncDelegatorHelper(this ref NodeFactory f, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> NewAsyncDelegatorHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> expression) {
     f.emitContext.RequestEmitHelper(awaitHelper);
     f.emitContext.RequestEmitHelper(asyncDelegatorHelper);
     return f.ΔNodeFactory.NewCallExpression(
@@ -828,7 +815,7 @@ public static ж<astꓸExpression> NewAsyncDelegatorHelper(this ref NodeFactory 
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewAsyncValuesHelper(this ref NodeFactory f, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> NewAsyncValuesHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> expression) {
     f.emitContext.RequestEmitHelper(asyncValuesHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__asyncValues"),
@@ -838,7 +825,7 @@ public static ж<astꓸExpression> NewAsyncValuesHelper(this ref NodeFactory f, 
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewAwaiterHelper(this ref NodeFactory f, bool hasLexicalThis, ж<astꓸExpression> argumentsExpression, ж<ast.NodeList> parameters, ж<astꓸBlockNode> body) {
+internal static ж<astꓸExpression> NewAwaiterHelper⁔(/*this*/ ref NodeFactory f, bool hasLexicalThis, ж<astꓸExpression> argumentsExpression, ж<ast.NodeList> parameters, ж<astꓸBlockNode> body) {
     f.emitContext.RequestEmitHelper(awaiterHelper);
 
     ж<ast.NodeList> @params = default;
@@ -887,7 +874,7 @@ public static ж<astꓸExpression> NewAwaiterHelper(this ref NodeFactory f, bool
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewESDecorateClassContextObject(this ref NodeFactory f, ж<astꓸExpression> nameExpr, ж<astꓸIdentifierNode> metadata) {
+internal static ж<astꓸExpression> NewESDecorateClassContextObject⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> nameExpr, ж<astꓸIdentifierNode> metadata) {
     var props = slice<ж<ast.Node>>([
         f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("kind"), nil, nil, f.ΔNodeFactory.NewStringLiteral("class", 0)),
         f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("name"), nil, nil, nameExpr),
@@ -896,7 +883,7 @@ public static ж<astꓸExpression> NewESDecorateClassContextObject(this ref Node
     return f.ΔNodeFactory.NewObjectLiteralExpression(f.ΔNodeFactory.NewNodeList(props), false);
 }
 
-public static ж<ast.Node> NewESDecorateClassElementAccessGetMethod(this ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
+internal static ж<ast.Node> NewESDecorateClassElementAccessGetMethod⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
     ж<astꓸExpression> accessor = default;
     if (nameComputed) {
         accessor = f.ΔNodeFactory.NewElementAccessExpression(f.ΔNodeFactory.NewIdentifier("obj"), nil, nameExpr, ast.NodeFlagsNone);
@@ -916,7 +903,7 @@ public static ж<ast.Node> NewESDecorateClassElementAccessGetMethod(this ref Nod
     return f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("get"), nil, nil, arrow);
 }
 
-public static ж<ast.Node> NewESDecorateClassElementAccessSetMethod(this ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
+internal static ж<ast.Node> NewESDecorateClassElementAccessSetMethod⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
     ж<astꓸExpression> accessor = default;
     if (nameComputed) {
         accessor = f.ΔNodeFactory.NewElementAccessExpression(f.ΔNodeFactory.NewIdentifier("obj"), nil, nameExpr, ast.NodeFlagsNone);
@@ -941,7 +928,7 @@ public static ж<ast.Node> NewESDecorateClassElementAccessSetMethod(this ref Nod
     return f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("set"), nil, nil, arrow);
 }
 
-public static ж<ast.Node> NewESDecorateClassElementAccessHasMethod(this ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
+internal static ж<ast.Node> NewESDecorateClassElementAccessHasMethod⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
     ж<astꓸExpression> propertyName = default;
     if (!nameComputed && nameExpr != nil && ast.IsIdentifier(nameExpr)) {
         propertyName = f.NewStringLiteralFromNode(nameExpr);
@@ -962,7 +949,7 @@ public static ж<ast.Node> NewESDecorateClassElementAccessHasMethod(this ref Nod
     return f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("has"), nil, nil, arrow);
 }
 
-public static ж<astꓸExpression> NewESDecorateClassElementAccessObject(this ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr, bool hasGet, bool hasSet) {
+internal static ж<astꓸExpression> NewESDecorateClassElementAccessObject⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr, bool hasGet, bool hasSet) {
     var accessProps = slice<ж<ast.Node>>([]);
 
     accessProps = append(accessProps, f.NewESDecorateClassElementAccessHasMethod(nameComputed, nameExpr));
@@ -978,7 +965,7 @@ public static ж<astꓸExpression> NewESDecorateClassElementAccessObject(this re
     return f.ΔNodeFactory.NewObjectLiteralExpression(f.ΔNodeFactory.NewNodeList(accessProps), false);
 }
 
-public static ж<astꓸExpression> NewESDecorateClassElementContextObject(this ref NodeFactory f, @string kind, bool nameComputed, ж<astꓸExpression> nameExpr, bool isStatic, bool isPrivate, bool hasGet, bool hasSet, ж<astꓸIdentifierNode> metadata) {
+internal static ж<astꓸExpression> NewESDecorateClassElementContextObject⁔(/*this*/ ref NodeFactory f, @string kind, bool nameComputed, ж<astꓸExpression> nameExpr, bool isStatic, bool isPrivate, bool hasGet, bool hasSet, ж<astꓸIdentifierNode> metadata) {
     ж<astꓸExpression> nameValue = default;
     if (!nameComputed && nameExpr != nil && (ast.IsPrivateIdentifier(nameExpr) || ast.IsIdentifier(nameExpr))) {
         nameValue = f.NewStringLiteralFromNode(nameExpr);
@@ -1013,7 +1000,7 @@ public static ж<astꓸExpression> NewESDecorateClassElementContextObject(this r
     return f.ΔNodeFactory.NewObjectLiteralExpression(f.ΔNodeFactory.NewNodeList(props), false);
 }
 
-public static ж<astꓸExpression> NewESDecorateHelper(this ref NodeFactory f, ж<astꓸExpression> ctor, ж<astꓸExpression> descriptorIn, ж<astꓸExpression> decorators, ж<astꓸExpression> contextIn, ж<astꓸExpression> initializers, ж<astꓸExpression> extraInitializers) {
+internal static ж<astꓸExpression> NewESDecorateHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> ctor, ж<astꓸExpression> descriptorIn, ж<astꓸExpression> decorators, ж<astꓸExpression> contextIn, ж<astꓸExpression> initializers, ж<astꓸExpression> extraInitializers) {
     f.emitContext.RequestEmitHelper(esDecorateHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__esDecorate"),
@@ -1023,7 +1010,7 @@ public static ж<astꓸExpression> NewESDecorateHelper(this ref NodeFactory f, �
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewRunInitializersHelper(this ref NodeFactory f, ж<astꓸExpression> thisArg, ж<astꓸExpression> initializers, ж<astꓸExpression> value) {
+internal static ж<astꓸExpression> NewRunInitializersHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> thisArg, ж<astꓸExpression> initializers, ж<astꓸExpression> value) {
     f.emitContext.RequestEmitHelper(runInitializersHelper);
     slice<ж<astꓸExpression>> arguments = default;
     if (value != nil) {
@@ -1039,7 +1026,7 @@ public static ж<astꓸExpression> NewRunInitializersHelper(this ref NodeFactory
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewTemplateObjectHelper(this ref NodeFactory f, ж<astꓸExpression> cookedArray, ж<astꓸExpression> rawArray) {
+internal static ж<astꓸExpression> NewTemplateObjectHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> cookedArray, ж<astꓸExpression> rawArray) {
     f.emitContext.RequestEmitHelper(makeTemplateObjectHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__makeTemplateObject"),
@@ -1049,7 +1036,7 @@ public static ж<astꓸExpression> NewTemplateObjectHelper(this ref NodeFactory 
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewPropKeyHelper(this ref NodeFactory f, ж<astꓸExpression> expr) {
+internal static ж<astꓸExpression> NewPropKeyHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> expr) {
     f.emitContext.RequestEmitHelper(propKeyHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__propKey"),
@@ -1059,7 +1046,7 @@ public static ж<astꓸExpression> NewPropKeyHelper(this ref NodeFactory f, ж<a
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewSetFunctionNameHelper(this ref NodeFactory f, ж<astꓸExpression> fn, ж<astꓸExpression> name, @string prefix) {
+internal static ж<astꓸExpression> NewSetFunctionNameHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> fn, ж<astꓸExpression> name, @string prefix) {
     f.emitContext.RequestEmitHelper(setFunctionNameHelper);
     slice<ж<astꓸExpression>> arguments = default;
     if (len(prefix) > 0) {
@@ -1075,7 +1062,7 @@ public static ж<astꓸExpression> NewSetFunctionNameHelper(this ref NodeFactory
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewImportDefaultHelper(this ref NodeFactory f, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> NewImportDefaultHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> expression) {
     f.emitContext.RequestEmitHelper(importDefaultHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__importDefault"),
@@ -1085,7 +1072,7 @@ public static ж<astꓸExpression> NewImportDefaultHelper(this ref NodeFactory f
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewImportStarHelper(this ref NodeFactory f, ж<astꓸExpression> expression) {
+internal static ж<astꓸExpression> NewImportStarHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> expression) {
     f.emitContext.RequestEmitHelper(importStarHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__importStar"),
@@ -1095,7 +1082,7 @@ public static ж<astꓸExpression> NewImportStarHelper(this ref NodeFactory f, �
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewExportStarHelper(this ref NodeFactory f, ж<astꓸExpression> moduleExpression, ж<astꓸExpression> exportsExpression) {
+internal static ж<astꓸExpression> NewExportStarHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> moduleExpression, ж<astꓸExpression> exportsExpression) {
     f.emitContext.RequestEmitHelper(exportStarHelper);
     return f.ΔNodeFactory.NewCallExpression(
         f.NewUnscopedHelperName("__exportStar"),
@@ -1105,7 +1092,7 @@ public static ж<astꓸExpression> NewExportStarHelper(this ref NodeFactory f, �
         ast.NodeFlagsNone);
 }
 
-public static ж<ast.Node> NewAssignmentTargetWrapper(this ref NodeFactory f, ж<astꓸIdentifierNode> paramName, ж<astꓸExpression> expression) {
+internal static ж<ast.Node> NewAssignmentTargetWrapper⁔(/*this*/ ref NodeFactory f, ж<astꓸIdentifierNode> paramName, ж<astꓸExpression> expression) {
     var setAccessor = f.ΔNodeFactory.NewSetAccessorDeclaration(
         nil,
         f.ΔNodeFactory.NewIdentifier("value"),
@@ -1126,7 +1113,7 @@ public static ж<ast.Node> NewAssignmentTargetWrapper(this ref NodeFactory f, ж
         ast.NodeFlagsNone);
 }
 
-public static ж<astꓸExpression> NewRewriteRelativeImportExtensionsHelper(this ref NodeFactory f, ж<ast.Node> firstArgument, bool preserveJsx) {
+internal static ж<astꓸExpression> NewRewriteRelativeImportExtensionsHelper⁔(/*this*/ ref NodeFactory f, ж<ast.Node> firstArgument, bool preserveJsx) {
     f.emitContext.RequestEmitHelper(rewriteRelativeImportExtensionsHelper);
     slice<ж<astꓸExpression>> arguments = default;
     if (preserveJsx) {
@@ -1142,4 +1129,4 @@ public static ж<astꓸExpression> NewRewriteRelativeImportExtensionsHelper(this
         ast.NodeFlagsNone);
 }
 
-} // end printerᴛNodeFactory
+} // end printer_package

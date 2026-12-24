@@ -11,10 +11,16 @@
 
 // <ImportedTypeAliases>
 global using vfsꓸFileInfo = go.io.fs_package.FileInfo;
+using fs = go.io.fs_package;
+using time = go.time_package;
+using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.cachedvfs_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -43,6 +49,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.cachedvfs_pack
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(FS))]
@@ -55,11 +66,17 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.cachedvfs_pack
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/cachedvfs/cachedvfs.go", "cachedvfs.cs", "ABcslIKCgsaCgriCpoKCgoKCpqKCgriUgqamooKCuJSCpqaigoK4lIKmpoKmooKCuJSCpqaCpoKmooKCuJSCpqaCpoKmgg==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/cachedvfs/cachedvfs.go", "cachedvfs.cs", "ABYslIKCgqaCgriCpoKCgoKCpqKCgriUgqamooKCuJSCpqaigoK4lIKmpoKmooKCuJSCpqaCpoKmooKCuJSCpqaCpoKmgg==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.cachedvfs_package;
+using fs = go.io.fs_package;
+using time = go.time_package;
+using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("cachedvfs", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/vfs/cachedvfs")]
 public static partial class cachedvfs_package
 {
@@ -70,7 +87,7 @@ public static partial class cachedvfs_package
     // via declarations below.
 
     // <TypeAccessibility>
-    public partial struct FS {}
+    [GoBoxViews] public partial struct FS {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -94,5 +111,28 @@ public static partial class cachedvfs_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(cachedvfs_package.FS)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cachedvfsᴛFS;
+[GoMethodHost(typeof(cachedvfs_package.FS)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cachedvfsᴛFS;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class cachedvfsᴛFS {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void DisableAndClearCache(this ж<FS> Ꮡfsys) => cachedvfs_package.DisableAndClearCache⁔(Ꮡfsys);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Enable(this ж<FS> Ꮡfsys) => cachedvfs_package.Enable⁔(Ꮡfsys);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void ClearCache(this ж<FS> Ꮡfsys) => cachedvfs_package.ClearCache⁔(Ꮡfsys);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool DirectoryExists(this ж<FS> Ꮡfsys, @string path) => cachedvfs_package.DirectoryExists⁔(Ꮡfsys, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool FileExists(this ж<FS> Ꮡfsys, @string path) => cachedvfs_package.FileExists⁔(Ꮡfsys, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static vfs.Entries GetAccessibleEntries(this ж<FS> Ꮡfsys, @string path) => cachedvfs_package.GetAccessibleEntries⁔(Ꮡfsys, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string contents, bool ok) ReadFile(this ref FS fsys, @string path) => cachedvfs_package.ReadFile⁔(ref fsys, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Realpath(this ж<FS> Ꮡfsys, @string path) => cachedvfs_package.Realpath⁔(Ꮡfsys, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Remove(this ref FS fsys, @string path) => cachedvfs_package.Remove⁔(ref fsys, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Chtimes(this ref FS fsys, @string path, time.Time aTime, time.Time mTime) => cachedvfs_package.Chtimes⁔(ref fsys, path, aTime, mTime);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static fs.FileInfo Stat(this ж<FS> Ꮡfsys, @string path) => cachedvfs_package.Stat⁔(Ꮡfsys, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool UseCaseSensitiveFileNames(this ref FS fsys) => cachedvfs_package.UseCaseSensitiveFileNames⁔(ref fsys);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error WriteFile(this ref FS fsys, @string path, @string data) => cachedvfs_package.WriteFile⁔(ref fsys, path, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error AppendFile(this ref FS fsys, @string path, @string data) => cachedvfs_package.AppendFile⁔(ref fsys, path, data);
+}
+// </MethodForwarders>

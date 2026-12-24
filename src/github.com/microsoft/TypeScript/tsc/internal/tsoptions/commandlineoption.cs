@@ -6,7 +6,6 @@ using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tsoptions_package;
 
 partial class tsoptions_package {
 
@@ -54,34 +53,30 @@ internal static readonly extraValidation extraValidationNone = ""u8;
 internal static readonly extraValidation extraValidationSpec = "spec"u8;
 internal static readonly extraValidation extraValidationLocale = "locale"u8;
 
-} partial class tsoptionsᴛCommandLineOption {
-
-public static ж<collections.Set<@string>> DeprecatedKeys(this ref CommandLineOption o) {
+internal static ж<collections.Set<@string>> DeprecatedKeys⁔(/*this*/ ref CommandLineOption o) {
     if (o.Kind != CommandLineOptionTypeEnum) {
         return default;
     }
     return commandLineOptionDeprecated[o.Name];
 }
 
-public static ж<collections.OrderedMap<@string, any>> EnumMap(this ref CommandLineOption o) {
+internal static ж<collections.OrderedMap<@string, any>> EnumMap⁔(/*this*/ ref CommandLineOption o) {
     if (o.Kind != CommandLineOptionTypeEnum) {
         return default;
     }
     return commandLineOptionEnumMap[o.Name];
 }
 
-public static ж<CommandLineOption> Elements(this ref CommandLineOption o) {
+internal static ж<CommandLineOption> Elements⁔(/*this*/ ref CommandLineOption o) {
     if (o.Kind != CommandLineOptionTypeList && o.Kind != CommandLineOptionTypeListOrElement) {
         return default;
     }
     return commandLineOptionElements[o.Name];
 }
 
-public static bool DisallowNullOrUndefined(this ref CommandLineOption o) {
+internal static bool DisallowNullOrUndefined⁔(/*this*/ ref CommandLineOption o) {
     return o.Name == "extends"u8;
 }
-
-} partial class tsoptions_package {
 
 [GoLazy] partial class lazyᴛcommandLineOptionElements { internal static map<@string, ж<CommandLineOption>> commandLineOptionElements = new map<@string, ж<CommandLineOption>>{
     ["lib"] = Ꮡ(new CommandLineOption(

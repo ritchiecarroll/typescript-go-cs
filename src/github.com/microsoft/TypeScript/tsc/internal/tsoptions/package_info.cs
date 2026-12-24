@@ -15,10 +15,23 @@ global using astꓸPropertyName = go.github.com.microsoft.TypeScript.tsc.@intern
 global using astꓸTokenNode = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Node;
 global using astꓸTokenSyntaxKind = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Kind;
 global using coreꓸResolutionMode = go.github.com.microsoft.TypeScript.tsc.@internal.core_package.ModuleKind;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
+using contentmapper = go.github.com.microsoft.TypeScript.tsc.@internal.contentmapper_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
+using glob = go.github.com.microsoft.TypeScript.tsc.@internal.glob_package;
+using iter = go.iter_package;
+using locale = go.github.com.microsoft.TypeScript.tsc.@internal.locale_package;
+using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
+using Δvfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.tsoptions_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -56,6 +69,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.tsoptions_package;
 
 // <ImplicitConversions>
 // </ImplicitConversions>
+
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
 
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
@@ -96,27 +114,40 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.tsoptions_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/commandlineoption.go", "commandlineoption.cs", "ADqeAYKClKaCgpSmgoKUpoLIADqcAQAMHA==", "", "", "158=NewSetFromItems/1/3/1,NewSetFromItems/2/3/2,NewSetFromItems/3/3/3")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/commandlineparser.go", "commandlineparser.cs", "ABQggqaCpoKmggAPHIiClIKCgoK4goKCpoiClIKCgoKCpgANHISogpSClIKUgqamjAAHEIKCxqKCgoKCgpSUtIKCgpSCgpTYAAgKhMbSgoKClIKUgoKUgpSUgqaCgoKCgoKUgpSCgoKClIKClKaClKaixISUhoKUxqyCgoKUgoKCgoKClIKUpoKCuoKCgoKCgqaUlIKmgoKClKaUtpaClJaCxoKClJS0goKCgsi0goKCxoKmpoLGooKCgpSCgoKUlIKUgqSCgoKUgpSotIKCgpSClMisgpSCgoKUgoKU", "178-184:1;366-373:1;380-387:2", "", "58=FS/1/1/1,UseCaseSensitiveFileNames/1/1/1,GetCurrentDirectory/1/1/2;80=convertMapToOptions/1/2/1,convertMapToOptions/2/2/3,FS/1/1/9,UseCaseSensitiveFileNames/1/1/9,GetCurrentDirectory/1/1/10")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/commandlineoption.go", "commandlineoption.cs", "ADeeAYKClKaCgpSmgoKUpoKoADqcAQAMHA==", "", "", "153=NewSetFromItems/1/3/1,NewSetFromItems/2/3/2,NewSetFromItems/3/3/3")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/commandlineparser.go", "commandlineparser.cs", "ABAggqaCpoKmggANHIiClKKigoLogoKCpoiClKKCgICAkIKCgpSQggASHISogqSCpIKkgramjAAHEIKCpqKCgoKCgpSUtIKCgpSCgpTo6oSmooKSgpSClIKClIKUlIKmgoKCgoKClIKUgoKCgpSCgpS2gpSmgpSElIaClKasgoKClIKCgoKCgpSClLaSgrqCgqKCgoK2lJSCpoKCgpTGpLaWgpSWgsaCgpSUtIKCgoLItIKCgsaCpqaCpqKCgoKUgoKClJSClIKkgoKClIKUqLSCgoKUgpTIrIKUgoKClIKClA==", "73-78:1;178-184:1;366-373:1;380-387:2", "", "56=FS/1/1/1,UseCaseSensitiveFileNames/1/1/1,GetCurrentDirectory/1/1/2;90=convertMapToOptions/1/2/1,convertMapToOptions/2/2/3,FS/1/1/9,UseCaseSensitiveFileNames/1/1/9,GetCurrentDirectory/1/1/10")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/contentmappers.go", "contentmappers.cs", "AA4igoKCgpSUgoKClIKClIKClJiCgpSCgpSCgg==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/declsbuild.go", "declsbuild.cs", "AAgSAAwUAC1k")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/declscompiler.go", "declscompiler.cs", "AAwWpADWAfQDAKUG6A6UgoKUgpSCkoKCgpSClLiCgoKCgpSCgrimiKqIqoI=", "1221-1231:1;1254-1256:1;1263-1265:1;1269-1271:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/declsbuild.go", "declsbuild.cs", "AAoSAAsUAC1k")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/declscompiler.go", "declscompiler.cs", "AAwWpADWAfQDAKYG6A6UgoKUgpSCkoKCgpSClLiCgoKCgpSCgrimiKqIqoI=", "1221-1231:1;1254-1256:1;1263-1265:1;1269-1271:1")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/declstypeacquisition.go", "declstypeacquisition.cs", "1t4=", "", "", "6=commandLineOptionsToMap/1/1/3")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/declswatch.go", "declswatch.cs", "AAoQ")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/diagnostics.go", "diagnostics.cs", "ABw4lIQADhwACRQ=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/enummaps.go", "enummaps.cs", "AAsWAG3qAZKWhIKClIKClKYACBIAECIAECLcAAcQygAOHoKmooKClKYACBLu")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/errors.go", "errors.cs", "ABIcooKCgqaigpSmoqSkpOiMAAweAAIUgoKEgoKUpoKUgoKmpsKmooKUpoKUpKSkpMiClKSkpKQ=", "23-23:1", "", "57=UnknownOptionDiagnostic/1/1/2,AlternateMode/1/1/6,UnknownDidYouMeanDiagnostic/1/1/7,commandLineOptionsToMap/1/1/8")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/namemap.go", "namemap.cs", "AAoUkpKWgoKCgoKCpgAMFoKmhIKClKaChIKCgqY=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/parsedbuildcommandline.go", "parsedbuildcommandline.cs", "ABw6ooKspqKClA==", "30-36:1;31-35:1.1;41-43:1")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/parsedcommandline.go", "parsedcommandline.cs", "AB4+soKClIKCgpSCAB1GjAALFIKCggAUKIK2ooKUpoKmgqaCgoKU0oLKgpSUgriigpwABhCmgoKCgoKCuKaCpoKmgoKCgoKUgtyCgoKClIKCgoKUgoKCgsqClIKCgoKUgoKCAAgSoqiigqaCggAGEKaigoKmkoKCgoKCprioooKUpoKmgqaigpSmgqaCqIKmooKCgoKmpoKmooKUqoKuooKCgoampqKClKaigpSmgoSUqqKCgqaCgoKCuIKCgqaCgoK4pqKCgoKCpoK4poKmgoKmgqamooLeggAKFqaigpQ=", "136-154:1;158-172:1;159-163:1.1;160-162:1.1.1;198-208:1;212-250:1;263-271:1;282-293:1;335-341:1;359-361:1;370-372:1;380-382:1;490-492:1", "", "167=GetCurrentDirectory/1/1/3,UseCaseSensitiveFileNames/1/1/4;480=GetCurrentDirectory/1/1/2,CompilerOptions/1/1/3,ContentMapperExtensions/1/1/5")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/parsinghelpers.go", "parsinghelpers.cs", "ABIggoKUgpSClLiCgoKUgoKCppSmgoCCgoKUpKaCgpSmgoCSpICCgqQADhaCgoKAgoKCgraAgoKCgraU9oKCgpSCgoKClKaUgoKUppSCgpSmgpSqgoKClIKCgoKUlAANBoKCgoCCpICCpICCpICCpICCpICCgpSkgIKkgIKkgIK2AA4agqaCpoIACg6CpoKmggAKDoKmgqaCAAoOgqaCpoLGgoKUgpSCpoKCgpSUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSClMa0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLakpqKClKaigpSUtILGgsaCxrS0tKaigpSClJS0tLS0pqKClIKUgoKUlLS0tLS0tK6CgqiCgoCEgIKAgoKCAAoSgoKUgoKWgoKCuoK4pqaClIKCgqamgoKClIKCgIKogIKCgpTIgoKm", "719-721:1;724-729:2")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/showconfig.go", "showconfig.cs", "AA0eggAIJgAZOsKClILMgoKCgqiWuKyUuoKCgoKCgpSUuIK4goKCgpSogoKmqIKClIKUqoKCgqasgoKUgpSCgoKmgoKogqaWgqaClIKEgoKUpqS0goSCgoKClIKmhIKCgoSCgpSmgqa2hIKCgqa2goKCgqbIttiqhoKCgoKCgrqsroKCppSEgoKogqqCqIKWgqiCgpS8goKCgqasooKUgoKCgpSUlKSCgoKUlA==", "16-18:1", "", "24=computeFn/1/14/1,computeFn/2/14/2,computeFn/3/14/3,computeFn/4/14/4,computeFn/5/14/5,computeFn/6/14/6,computeFn/7/14/7,computeFn/8/14/8,computeFn/9/14/9,computeFn/10/14/10,computeFn/11/14/11,computeFn/12/14/12,computeFn/13/14/13,computeFn/14/14/14;59=GetCurrentDirectory/1/1/1,UseCaseSensitiveFileNames/1/1/2")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/tsconfigparsing.go", "tsconfigparsing.cs", "ACpI7OwACRIAJ2aCgpSCgpSClIKCpqaCgpSCgoKmpoKClIKCgqYAEBqCgpQACxasgoKCgoIAAhCCgpSCgoKktLSCgoKCgoKUggAGEAAMHoKCgoKCgoKUgrim3oKC3gAOHKKClKaCuAAJFKiCgpSCgoKUiIKCgqaUppSigoKUgpSCgpSmgpSClIKUgpSCpqaMgqaUpILGgsiClKYAAhCCgoCCgoKUgoKUgoKYpMqCgoKUpoKCgoKUgqamAAMQgoKClIKUpoKktIKkxoKUpoKClKa4AAISgoKClIKClIKCgpSUgoKCgoKUgoKClJSCuJSmjoKCgoKUgoKCgoKCppaCgpSClJQADBaCgoKUpoIACBCCgoKClMaUpIKUpqKClIKElIKCgoSClIKCpoKCgpSmjIKClJaGlIKCgoKCgqamhqyCuIKClAANGLQAABaEpr6CgpSCgoKCpoKUgoKUgoKCgoKmgoKCgpaCgrisrIKClKaCgpSmgqaylKSkpoKUpqSClKSOtMymgoKUlK6CgoKClIKmgpSClKSCgoKUpIKClLSCgpSClIKClLqigoKUpoKCgoLupoKCgpSmgoKCgpSmgoKC1qyCgpSCgoKCgoKUgoKClNymgoKC7oKmgrgAAhCClIqClKaCpoKCgoK4po6CuIKCpoKCpoKCgqoAAhKCgoKCgoKClIKClKaCgoKUlIKKppKCgoKCgqKAgqSCgIKAgoKCgpSClIK4lKaCgoKCggAIDoKCgoCCpICCgra4hIKmgoKCgqaClIKUgpSClIKUgoKmlAAJFIKCAAISAAQWlIKClKaCgoKCgoKUkoKCgoKCgqaCgoKmlIKCgoKClIKCgoKClJSCgpS4goKCgoKCgoKClIKUpoKClIKCgoKIgoKCgoKmgoKCgoKmgoKCgqaCpgALGIKmgoKUgoKCgoKClIKCpoKClIKCgoaCgoKCgpTItIKUgoLYlIKGgoKGgoKUgoKCgoKClIKUgqrCgoKCgoKClIKUxKaSgoKCgoKCgpSCgpSCgpSClO6mkoKCkqYAFCqigoKmgqaygoKCgpSUgoKCgoKUgoKUpsaCgpSClKaGgqaMgoKUlIKUgoKUlKaCgpKClLiCgpSmspKCgoKmuLKCgoKCgoKAhqSmpqaCgoKYuIKugoKUgoKUgoKUgoKAhra4ooKUgoKCgpSCgpSCgsa4gpSUgpSCqoKClK6CgoKAhraswoKClKaygoKClIKCyqaigoKCpqaCpoKCgoKClKaClKaigqqCgoKCgpS4gpSClIKUgpSClIKUgpSClIKUgryCgoKCpoKUiIKUgoiUpqqigoKCpoKUgoKClIIAAxaOgoiIiIKCgoaChoKCpoKCgoKCgoKUgoKUgoKCpgABEJKClJyCgoK4goKUgpSClKaygoKClJSClIKCgoKmgpSmooKUgpSClKiOgqYAABCCgoSmhg==", "189-257:1;251-251:1.1;415-422:1;425-427:2;610-610:1;611-611:2;1123-1179:1;1129-1164:1.1;1136-1153:1.1.1;1265-1282:1;1283-1283:2;1300-1300:3;1385-1385:4;1403-1405:5;1414-1416:6;1455-1457:7;1460-1475:8;1477-1506:9;1479-1479:9.1;1547-1554:1;1615-1620:1;1631-1639:1;1645-1658:1;1649-1651:1.1;1664-1671:1;1666-1668:1.1;1686-1703:1;1696-1698:1.1;1725-1727:1;1747-1749:1;1757-1759:1;1942-1942:1;1975-1975:2;1996-1999:3", "", "57=commandLineOptionsToMap/1/1/4;67=commandLineOptionsToMap/1/1/3;220=Name/1/1/2,extraKeyDidYouMeanDiagnostics/1/1/3;227=Name/1/1/4;265=GetTextOfPropertyName/1/1/4;589=Values/1/1/2;809=Elements/1/1/2;958=ParseSourceFile/1/1/1;966=NewNodeList/1/1/1,NewToken/1/1/1,NewSourceFile/1/1/1,AsSourceFile/1/1/1;1084=FS/1/1/1,UseCaseSensitiveFileNames/1/1/1;1433=GetNormalizedAbsolutePath/1/1/1;1452=Invoke/1/1/5,FS/1/1/14,UseCaseSensitiveFileNames/1/1/14;1981=GetDirectoryPath/1/1/3")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/wildcarddirectories.go", "wildcarddirectories.cs", "AAoUAAIcgqaUgpSUgoKCpoKCgoKUgpSCpoKCgpSUgqaCzIKCgoLcpoKClAAIFISChIKCgpiUAAcQgoKCggAHEA==", "", "", "97=toCanonicalKey/1/1/1;109=toCanonicalKey/1/1/1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/enummaps.go", "enummaps.cs", "AAwWAG/qAZKWhIKClIKClLYACRIAESIAESLsAAgQygAOHoKmopKClLYACRL+")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/errors.go", "errors.cs", "ABAcooKCgqaigpSmoqSkpMiMAAoeAAIUgpKEgoKUpoKUgoKmpsKmooKUpoKUpKSkpMiClKSkpKQ=", "23-23:1", "", "53=UnknownOptionDiagnostic/1/1/2,AlternateMode/1/1/6,UnknownDidYouMeanDiagnostic/1/1/7,commandLineOptionsToMap/1/1/8")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/namemap.go", "namemap.cs", "AAkUkpKWgoKCgoKCpgAKFoK2hIKClKaChIKCgqY=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/parsedbuildcommandline.go", "parsedbuildcommandline.cs", "ABk6ooKspqKClA==", "30-36:1;31-35:1.1;41-43:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/parsedcommandline.go", "parsedcommandline.cs", "ABo+ooKClIKCgpSCABtGjAAJFIKCggASKIKWooKUpoKmgqaCgoKUgICAoIKCyoKUgpCCgriigpwACBCmgoKCgoKSuKaCpoKmgoKCgoKUgtyCgoKClIKCgoKUgoKCgsqClIKCgoKUgoKCAAgSoqiigqaCggAGEKaigoKmkoKCgoKCprioooKUpoKmgqaigpSmgqaCqIKmooKCgoKmpoKmooKUqoKuooKCgoampqKClKaigpSmgoSUqqKCgqaCgoKCuIKCgqaCgoK4pqKCgoKCpoK4poKmgoKmgqamooIACA6CAAoWpqKClA==", "136-154:1;140-151:1.1;158-172:1;159-163:1.1;160-162:1.1.1;198-208:1;212-250:1;263-271:1;282-293:1;335-341:1;359-361:1;370-372:1;380-382:1;490-492:1", "", "157=GetCurrentDirectory/1/1/3,UseCaseSensitiveFileNames/1/1/4;473=GetCurrentDirectory/1/1/2,CompilerOptions/1/1/3,ContentMapperExtensions/1/1/5")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/parsinghelpers.go", "parsinghelpers.cs", "ABEggoKUgpSClLiCgoKUgoKCppSmgoCCgoCAgJCCgpCCpKaCgpSmgoCSpICCgqQADhaCgoKAgoKCgraAgoKCgraU9oKCgpSCgoKClKaUgoKUppSCgpSmgpSqgoKClIKCgoKUlAANBoKCgoCCpICCpICCpICCpICCpICCgpSkgIKkgIKkgIK2AAwagqaCpoLugqaCpoLugqaCpoLugqaCpoKmgoKUgpSCpoKCgpSUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSClMa0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLakpqKClKaigpSUtILGgsaCxrS0tKaigpSClJS0tLS0pqKClIKUgoKUlLS0tLS0tK6CgqiCgoCEgIKAgoCAgICCgpSQAAgOgoKUgoKWgoKCuoK4poaClICAgJCCgoKUkIKmgoKClIKCgIKogIKCgpTIgoKm", "49-51:1;660-664:1;702-707:1;719-721:1;724-729:2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/showconfig.go", "showconfig.cs", "AA0eggAJJgAZOqKClILMgoKCgqiWuKyUuoKCgoKCgpSUqIKogoKCgpSogoKmqIKClIKUqoCCgICAgICCgoCAlJCAgJKsgoKUgpSCgoKmgoKogqaWgqaClIKEgoKUpqS0goSCgoKClIKmhIKCgoSCgpSmgqa2hIKCgqa2goKCgqbIttiqgJaCgoKAgICAgIKCgoCAlJCAgKasroKAgICQgoKQlJSEgoKogqqCqIKWgqiCgpS8goKCgqasooKUgoKCgpSUlKSCgoKUlA==", "16-18:1;154-158:1;286-291:1;308-310:1", "", "25=computeFn/1/14/1,computeFn/2/14/2,computeFn/3/14/3,computeFn/4/14/4,computeFn/5/14/5,computeFn/6/14/6,computeFn/7/14/7,computeFn/8/14/8,computeFn/9/14/9,computeFn/10/14/10,computeFn/11/14/11,computeFn/12/14/12,computeFn/13/14/13,computeFn/14/14/14;58=GetCurrentDirectory/1/1/1,UseCaseSensitiveFileNames/1/1/2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/tsconfigparsing.go", "tsconfigparsing.cs", "AChI7OwACRIAJWaCgpSCgpSClIKCpqaCgpSCgoKmpoKClIKCgqYADBqCgpQACRaMgoKCgoIAAhCCgpSCgoKktLSCgoKCgoKUggAGEAAMHoKCgoKCgoKUgsim3oKC7gANHKKClKaCuAAJFKiCgpSCgoKUiIKCgqaUtpSigoKUgpSCgpSmgpSClIKUgpSCpqaMgqaUpILGgsiClKYAAhCCgoCCgoKUgoKUgoKYpMqCgoKUpoKCgoKUgqamAAMQgoKClIKUpoKktIKkxoKUpoKClKbIAAISgoKClIKClIKCgpSUgoKCgoKUgoKClJSCuJSmjoKCgoKUgoKCgoKCppaCgpSClJQAChaCgoKUpoIABhCCgoKClMaUxICAgICCgpCCpsKClIKElIKAgICQgoKEopSCsqaCgoKCkIKmjIKClJaGlIKCgoKCgqamhqyCuIKClAALGJQAABaEpr6CgpSCgoKCpoKUgoKUgoKCgoKmgoKCgpaCgrisrIKClKaCgpSmgqaylKSkpoKUpqSClKSOtMymgoKklK6CgoKClIKmgpSAgICAgoKQgqSCgoKUpIKClLSCgpSClIKClLqigoKUpoKCgoLupoKCgpSmgoKCgpSmgoKC1qyCgpSCgoKCgoKUgoKClNymgoKC7oKmgrgAAhCClIqClKaCpoKCgoK4po6CuIKCpoKCpoKCgqoAAhKCooKCgpKClIKClKaCgoKUlIKKppKCgoKCgqKAgqSCgIKAgoKCgpSClIK4lKaCgoKCggAIDoKCgoCCpICCgra4hIKmgoKCgqaClIKUgpSClIKUgoKmpAAJFIKCAAISAAIWlIKClKaCgoKCgoKkkoKCgoKCgraCgpKmlIKCgoKClIKCgoKClJSCgqTIgoKCgoKCgoKClIKUpoKClIKCgoKIgoKCgoKmgoKCgoKmgoKCgqaCpgALGIKmgoKUgoKCgoKCtIKCpoKClIKCgoaCgoKCgpTY1IK0goLYlIK2goKGgoKUgoKCgoKilIKUgqrCgpKCgoKClIKU5KaSgoKCgoKCgpSCkpSCkpSCpO6mkoKCkqYAFyqigoKmgqaCgoKCgpSUgoKCgoKUgoKUpqaCgpSClKaGgqaMgoKUlIKUgoKUlKaCgpKClLiCgpSmspKCgoKmuLKCgoKCgoKAhqSmpqaCgoKYuIKugoKUgoKUgoKUgoKAhra4ooKUgoKCgpSCgpSCgsa4gpSUgpSCqoKClK6CgoKAhraswoKClKaygoKClIKCyqaigoKCpqaCpoKCgoKClKaClKaigqqCgICAgIKCgoKUlJCUgpSClIKUgpSClIKUgpSClIKUgryCgoKCpoKUiIKUgoiUpqqigoKCpoKUgoKClIIAAxaOgoiIiIKCgoaChoKCpoKCgoKCgoKUgoKUgoKCpgABEJKClJyCgoK4goCAgICCgpCCgICAgIKCkIKAgICAgoKQgraigoKClJSClIKCgoKmgpSmooKUgpSClKiOgqYAABCCgoSmhg==", "189-257:1;251-251:1.1;415-422:1;425-427:2;610-610:1;611-611:2;628-630:1;644-660:1;885-887:1;1123-1179:1;1129-1164:1.1;1136-1153:1.1.1;1265-1282:1;1283-1283:2;1300-1300:3;1385-1385:4;1403-1405:5;1414-1416:6;1455-1457:7;1460-1475:8;1477-1506:9;1479-1479:9.1;1547-1554:1;1615-1620:1;1631-1639:1;1645-1658:1;1649-1651:1.1;1664-1671:1;1666-1668:1.1;1686-1703:1;1696-1698:1.1;1725-1727:1;1747-1749:1;1757-1759:1;1831-1839:1;1942-1942:1;1975-1975:2;1996-1999:3;2014-2016:4;2017-2019:5;2020-2022:6", "", "55=commandLineOptionsToMap/1/1/4;65=commandLineOptionsToMap/1/1/3;208=Name/1/1/2,extraKeyDidYouMeanDiagnostics/1/1/3;215=Name/1/1/4;254=GetTextOfPropertyName/1/1/4;578=Values/1/1/2;814=Elements/1/1/2;970=ParseSourceFile/1/1/1;978=NewNodeList/1/1/1,NewToken/1/1/1,NewSourceFile/1/1/1,AsSourceFile/1/1/1;1099=FS/1/1/1,UseCaseSensitiveFileNames/1/1/1;1470=GetNormalizedAbsolutePath/1/1/1;1489=Invoke/1/1/5,FS/1/1/14,UseCaseSensitiveFileNames/1/1/14;2040=GetDirectoryPath/1/1/3")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/tsoptions/wildcarddirectories.go", "wildcarddirectories.cs", "AAoUAAAcgqaUgpSUgoKCpoKCgoKUgpSCpoKCgpSUgqaCzIKCgoLcpoKClAAIFISChIKCgpiUAAcQgoKCggAHEA==", "", "", "95=toCanonicalKey/1/1/1;107=toCanonicalKey/1/1/1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.tsoptions_package;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
+using contentmapper = go.github.com.microsoft.TypeScript.tsc.@internal.contentmapper_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
+using glob = go.github.com.microsoft.TypeScript.tsc.@internal.glob_package;
+using iter = go.iter_package;
+using locale = go.github.com.microsoft.TypeScript.tsc.@internal.locale_package;
+using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
+using Δvfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("tsoptions", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/tsoptions")]
 public static partial class tsoptions_package
 {
@@ -129,10 +160,10 @@ public static partial class tsoptions_package
     // <TypeAccessibility>
     internal partial interface optionParser {}
     internal partial struct buildOptionsParser {}
-    internal partial struct commandLineParser {}
+    [GoBoxViews] internal partial struct commandLineParser {}
     internal partial struct compilerOptionsParser {}
     internal partial struct configFileSpecs {}
-    internal partial struct extendsResult {}
+    [GoBoxViews] internal partial struct extendsResult {}
     internal partial struct extraValidation {}
     internal partial struct impliedOption {}
     internal partial struct jsonConversionNotifier {}
@@ -155,13 +186,20 @@ public static partial class tsoptions_package
     public partial struct ExtendedConfigCacheEntry {}
     public partial struct NameMap {}
     public partial struct ParseCommandLineWorkerDiagnostics {}
-    public partial struct ParsedBuildCommandLine {}
-    public partial struct ParsedCommandLine {}
+    [GoBoxViews] public partial struct ParsedBuildCommandLine {}
+    [GoBoxViews] public partial struct ParsedCommandLine {}
     public partial struct ParsedOptions {}
     public partial struct SourceOutputAndProjectReference {}
     public partial struct TSConfig {}
     public partial struct TsConfigSourceFile {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -207,17 +245,123 @@ public static partial class tsoptions_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(tsoptions_package.CommandLineOption)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛCommandLineOption;
-[GoMethodHost(typeof(tsoptions_package.CommandLineOptionNameMap)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛCommandLineOptionNameMap;
-[GoMethodHost(typeof(tsoptions_package.ExtendedConfigCacheEntry)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛExtendedConfigCacheEntry;
-[GoMethodHost(typeof(tsoptions_package.NameMap)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛNameMap;
-[GoMethodHost(typeof(tsoptions_package.ParsedBuildCommandLine)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛParsedBuildCommandLine;
-[GoMethodHost(typeof(tsoptions_package.ParsedCommandLine)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛParsedCommandLine;
-[GoMethodHost(typeof(tsoptions_package.buildOptionsParser)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛbuildOptionsParser;
-[GoMethodHost(typeof(tsoptions_package.commandLineParser)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛcommandLineParser;
-[GoMethodHost(typeof(tsoptions_package.compilerOptionsParser)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛcompilerOptionsParser;
-[GoMethodHost(typeof(tsoptions_package.configFileSpecs)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛconfigFileSpecs;
-[GoMethodHost(typeof(tsoptions_package.resolverHost)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛresolverHost;
-[GoMethodHost(typeof(tsoptions_package.typeAcquisitionParser)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛtypeAcquisitionParser;
-[GoMethodHost(typeof(tsoptions_package.watchOptionsParser)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class tsoptionsᴛwatchOptionsParser;
+[GoMethodHost(typeof(tsoptions_package.CommandLineOption)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛCommandLineOption;
+[GoMethodHost(typeof(tsoptions_package.CommandLineOptionNameMap)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛCommandLineOptionNameMap;
+[GoMethodHost(typeof(tsoptions_package.ExtendedConfigCacheEntry)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛExtendedConfigCacheEntry;
+[GoMethodHost(typeof(tsoptions_package.NameMap)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛNameMap;
+[GoMethodHost(typeof(tsoptions_package.ParsedBuildCommandLine)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛParsedBuildCommandLine;
+[GoMethodHost(typeof(tsoptions_package.ParsedCommandLine)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛParsedCommandLine;
+[GoMethodHost(typeof(tsoptions_package.buildOptionsParser)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛbuildOptionsParser;
+[GoMethodHost(typeof(tsoptions_package.commandLineParser)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛcommandLineParser;
+[GoMethodHost(typeof(tsoptions_package.compilerOptionsParser)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛcompilerOptionsParser;
+[GoMethodHost(typeof(tsoptions_package.configFileSpecs)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛconfigFileSpecs;
+[GoMethodHost(typeof(tsoptions_package.resolverHost)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛresolverHost;
+[GoMethodHost(typeof(tsoptions_package.typeAcquisitionParser)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛtypeAcquisitionParser;
+[GoMethodHost(typeof(tsoptions_package.watchOptionsParser)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class tsoptionsᴛwatchOptionsParser;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class tsoptionsᴛCommandLineOption {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<collections.Set<@string>> DeprecatedKeys(this ref CommandLineOption o) => tsoptions_package.DeprecatedKeys⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<collections.OrderedMap<@string, any>> EnumMap(this ref CommandLineOption o) => tsoptions_package.EnumMap⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<CommandLineOption> Elements(this ref CommandLineOption o) => tsoptions_package.Elements⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool DisallowNullOrUndefined(this ref CommandLineOption o) => tsoptions_package.DisallowNullOrUndefined⁔(ref o);
+}
+partial class tsoptionsᴛCommandLineOptionNameMap {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<CommandLineOption> Get(this CommandLineOptionNameMap m, @string name) => tsoptions_package.Get⁔(m, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<CommandLineOption> GetSpellingSuggestion(this CommandLineOptionNameMap m, @string name) => tsoptions_package.GetSpellingSuggestion⁔(m, name);
+}
+partial class tsoptionsᴛExtendedConfigCacheEntry {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> ExtendedFileNames(this ref ExtendedConfigCacheEntry e) => tsoptions_package.ExtendedFileNames⁔(ref e);
+}
+partial class tsoptionsᴛNameMap {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<CommandLineOption> Get(this ref NameMap nm, @string name) => tsoptions_package.Get⁔(ref nm, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<CommandLineOption> GetFromShort(this ref NameMap nm, @string shortName) => tsoptions_package.GetFromShort⁔(ref nm, shortName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<CommandLineOption> GetOptionDeclarationFromName(this ref NameMap nm, @string optionName, bool allowShort) => tsoptions_package.GetOptionDeclarationFromName⁔(ref nm, optionName, allowShort);
+}
+partial class tsoptionsᴛParsedBuildCommandLine {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> ResolvedProjectPaths(this ж<ParsedBuildCommandLine> Ꮡp) => tsoptions_package.ResolvedProjectPaths⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static locale.Locale Locale(this ж<ParsedBuildCommandLine> Ꮡp) => tsoptions_package.Locale⁔(Ꮡp);
+}
+partial class tsoptionsᴛParsedCommandLine {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string fileGlob, @string recursiveFileGlob) fileGlobPatterns(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.fileGlobPatterns⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ParsedCommandLine> WithFileNames(this ref ParsedCommandLine p, slice<@string> fileNames) => tsoptions_package.WithFileNames⁔(ref p, fileNames);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string ConfigName(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.ConfigName⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static map<tspath.Path, ж<SourceOutputAndProjectReference>> SourceToProjectReference(this ref ParsedCommandLine p) => tsoptions_package.SourceToProjectReference⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static map<tspath.Path, ж<SourceOutputAndProjectReference>> OutputDtsToProjectReference(this ref ParsedCommandLine p) => tsoptions_package.OutputDtsToProjectReference⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void ParseInputOutputNames(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.ParseInputOutputNames⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string CommonSourceDirectory(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.CommonSourceDirectory⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool checkSourceFilesBelongToPath(this ref ParsedCommandLine p, slice<@string> sourceFiles, @string rootDirectory) => tsoptions_package.checkSourceFilesBelongToPath⁔(ref p, sourceFiles, rootDirectory);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string GetCurrentDirectory(this ref ParsedCommandLine p) => tsoptions_package.GetCurrentDirectory⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool UseCaseSensitiveFileNames(this ref ParsedCommandLine p) => tsoptions_package.UseCaseSensitiveFileNames⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static iter.Seq2<@string, @string> getOutputDeclarationAndSourceFileNames(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.getOutputDeclarationAndSourceFileNames⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static iter.Seq<@string> GetOutputFileNames(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.GetOutputFileNames⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string GetBuildInfoFileName(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.GetBuildInfoFileName⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static map<@string, bool> WildcardDirectories(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.WildcardDirectories⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<ж<glob.Glob>> WildcardDirectoryGlobs(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.WildcardDirectoryGlobs⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> LiteralFileNames(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.LiteralFileNames⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetParsedOptions(this ref ParsedCommandLine p, ж<ParsedOptions> Ꮡo) => tsoptions_package.SetParsedOptions⁔(ref p, Ꮡo);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetCompilerOptions(this ref ParsedCommandLine p, ж<core.CompilerOptions> Ꮡo) => tsoptions_package.SetCompilerOptions⁔(ref p, Ꮡo);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<core.CompilerOptions> CompilerOptions(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.CompilerOptions⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetTypeAcquisition(this ref ParsedCommandLine p, ж<core.TypeAcquisition> Ꮡo) => tsoptions_package.SetTypeAcquisition⁔(ref p, Ꮡo);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<core.TypeAcquisition> TypeAcquisition(this ref ParsedCommandLine p) => tsoptions_package.TypeAcquisition⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> FileNames(this ref ParsedCommandLine p) => tsoptions_package.FileNames⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static map<tspath.Path, @string> FileNamesByPath(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.FileNamesByPath⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<ж<core.ProjectReference>> ProjectReferences(this ref ParsedCommandLine p) => tsoptions_package.ProjectReferences⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<ж<contentmapper.Mapper>> ContentMappers(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.ContentMappers⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> ContentMapperExtensions(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.ContentMapperExtensions⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<contentmapper.Mapper> GetContentMapperForFileName(this ж<ParsedCommandLine> Ꮡp, @string fileName) => tsoptions_package.GetContentMapperForFileName⁔(Ꮡp, fileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> ResolvedProjectReferencePaths(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.ResolvedProjectReferencePaths⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> ExtendedSourceFiles(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.ExtendedSourceFiles⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<ж<ast.Diagnostic>> GetConfigFileParsingDiagnostics(this ref ParsedCommandLine p) => tsoptions_package.GetConfigFileParsingDiagnostics⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool PossiblyMatchesFileName(this ж<ParsedCommandLine> Ꮡp, @string fileName) => tsoptions_package.PossiblyMatchesFileName⁔(Ꮡp, fileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool PossiblyMatchesDirectoryName(this ж<ParsedCommandLine> Ꮡp, tspath.Path directoryPath) => tsoptions_package.PossiblyMatchesDirectoryName⁔(Ꮡp, directoryPath);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string GetMatchedFileSpec(this ref ParsedCommandLine p, @string fileName) => tsoptions_package.GetMatchedFileSpec⁔(ref p, fileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, bool) GetMatchedIncludeSpec(this ref ParsedCommandLine p, @string fileName) => tsoptions_package.GetMatchedIncludeSpec⁔(ref p, fileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ParsedCommandLine> ReloadFileNamesOfParsedCommandLine(this ж<ParsedCommandLine> Ꮡp, Δvfs.FS fs) => tsoptions_package.ReloadFileNamesOfParsedCommandLine⁔(Ꮡp, fs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static locale.Locale Locale(this ж<ParsedCommandLine> Ꮡp) => tsoptions_package.Locale⁔(Ꮡp);
+}
+partial class tsoptionsᴛbuildOptionsParser {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Diagnostic>> ParseOption(this ref buildOptionsParser o, @string key, any value) => tsoptions_package.ParseOption⁔(ref o, key, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref buildOptionsParser o) => tsoptions_package.UnknownOptionDiagnostic⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref buildOptionsParser o) => tsoptions_package.UnknownDidYouMeanDiagnostic⁔(ref o);
+}
+partial class tsoptionsᴛcommandLineParser {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<AlternateModeDiagnostics> AlternateMode(this ref commandLineParser p) => tsoptions_package.AlternateMode⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<CommandLineOption>> OptionsDeclarations(this ref commandLineParser p) => tsoptions_package.OptionsDeclarations⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref commandLineParser p) => tsoptions_package.UnknownOptionDiagnostic⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref commandLineParser p) => tsoptions_package.UnknownDidYouMeanDiagnostic⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void parseStrings(this ж<commandLineParser> Ꮡp, slice<@string> args) => tsoptions_package.parseStrings⁔(Ꮡp, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void parseResponseFile(this ж<commandLineParser> Ꮡp, @string fileName) => tsoptions_package.parseResponseFile⁔(Ꮡp, fileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint parseOptionValue(this ref commandLineParser p, slice<@string> args, nint i, ж<CommandLineOption> Ꮡopt, ж<diagnostics.Message> Ꮡdiag) => tsoptions_package.parseOptionValue⁔(ref p, args, i, Ꮡopt, Ꮡdiag);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<any>, slice<ж<ast.Diagnostic>>) parseListTypeOption(this ref commandLineParser p, ж<CommandLineOption> Ꮡopt, @string value) => tsoptions_package.parseListTypeOption⁔(ref p, Ꮡopt, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Diagnostic> createUnknownOptionError(this ref commandLineParser parser, @string unknownOption, @string unknownOptionErrorText, ж<ast.Node> Ꮡnode, ж<ast.SourceFile> ᏑsourceFile) => tsoptions_package.createUnknownOptionError⁔(ref parser, unknownOption, unknownOptionErrorText, Ꮡnode, ᏑsourceFile);
+}
+partial class tsoptionsᴛcompilerOptionsParser {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Diagnostic>> ParseOption(this ref compilerOptionsParser o, @string key, any value) => tsoptions_package.ParseOption⁔(ref o, key, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref compilerOptionsParser o) => tsoptions_package.UnknownOptionDiagnostic⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref compilerOptionsParser o) => tsoptions_package.UnknownDidYouMeanDiagnostic⁔(ref o);
+}
+partial class tsoptionsᴛconfigFileSpecs {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matchesExclude(this ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) => tsoptions_package.matchesExclude⁔(ref c, fileName, comparePathsOptions);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string getMatchedIncludeSpec(this ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) => tsoptions_package.getMatchedIncludeSpec⁔(ref c, fileName, comparePathsOptions);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string getMatchedFileSpec(this ref configFileSpecs c, @string fileName, tspath.ComparePathsOptions comparePathsOptions) => tsoptions_package.getMatchedFileSpec⁔(ref c, fileName, comparePathsOptions);
+}
+partial class tsoptionsᴛresolverHost {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Trace(this ref resolverHost r, @string msg) => tsoptions_package.Trace⁔(ref r, msg);
+}
+partial class tsoptionsᴛtypeAcquisitionParser {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Diagnostic>> ParseOption(this ref typeAcquisitionParser o, @string key, any value) => tsoptions_package.ParseOption⁔(ref o, key, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref typeAcquisitionParser o) => tsoptions_package.UnknownOptionDiagnostic⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref typeAcquisitionParser o) => tsoptions_package.UnknownDidYouMeanDiagnostic⁔(ref o);
+}
+partial class tsoptionsᴛwatchOptionsParser {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Diagnostic>> ParseOption(this ref watchOptionsParser o, @string key, any value) => tsoptions_package.ParseOption⁔(ref o, key, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownOptionDiagnostic(this ref watchOptionsParser o) => tsoptions_package.UnknownOptionDiagnostic⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<diagnostics.Message> UnknownDidYouMeanDiagnostic(this ref watchOptionsParser o) => tsoptions_package.UnknownDidYouMeanDiagnostic⁔(ref o);
+}
+// </MethodForwarders>

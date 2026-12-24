@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using maps = maps_package;
-using static collections_package;
 
 partial class collections_package {
 
@@ -15,9 +14,7 @@ public static ж<Set<T>> NewSetWithSizeHint<T>(nint hint) {
     ));
 }
 
-} partial class collectionsᴛSet {
-
-public static bool Has<T>(this ж<Set<T>> Ꮡs, T key) {
+internal static bool Has⁔<T>(/*this*/ ж<Set<T>> Ꮡs, T key) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs == nil) {
@@ -27,18 +24,22 @@ public static bool Has<T>(this ж<Set<T>> Ꮡs, T key) {
     return ok;
 }
 
-public static void Add<T>(this ref Set<T> s, T key) {
+internal static void Add⁔<T>(/*this*/ ref Set<T> s, T key) {
+    key = key.ΔCopy();
+
     if (s.M == nil) {
         s.M = new map<T, EmptyStruct>();
     }
     s.M[key] = new EmptyStruct();
 }
 
-public static void Delete<T>(this ref Set<T> s, T key) {
+internal static void Delete⁔<T>(/*this*/ ref Set<T> s, T key) {
+    key = key.ΔCopy();
+
     delete(s.M, key);
 }
 
-public static nint Len<T>(this ж<Set<T>> Ꮡs) {
+internal static nint Len⁔<T>(/*this*/ ж<Set<T>> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs == nil) {
@@ -47,7 +48,7 @@ public static nint Len<T>(this ж<Set<T>> Ꮡs) {
     return len(s.M);
 }
 
-public static map<T, EmptyStruct> Keys<T>(this ж<Set<T>> Ꮡs) {
+internal static map<T, EmptyStruct> Keys⁔<T>(/*this*/ ж<Set<T>> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs == nil) {
@@ -56,7 +57,7 @@ public static map<T, EmptyStruct> Keys<T>(this ж<Set<T>> Ꮡs) {
     return s.M;
 }
 
-public static void Clear<T>(this ж<Set<T>> Ꮡs) {
+internal static void Clear⁔<T>(/*this*/ ж<Set<T>> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs == nil) {
@@ -65,7 +66,8 @@ public static void Clear<T>(this ж<Set<T>> Ꮡs) {
     clear(s.M);
 }
 
-public static bool AddIfAbsent<T>(this ж<Set<T>> Ꮡs, T key) {
+internal static bool AddIfAbsent⁔<T>(/*this*/ ж<Set<T>> Ꮡs, T key) {
+    key = key.ΔCopy();
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs.Has(key)) {
@@ -75,7 +77,7 @@ public static bool AddIfAbsent<T>(this ж<Set<T>> Ꮡs, T key) {
     return true;
 }
 
-public static ж<Set<T>> Clone<T>(this ж<Set<T>> Ꮡs) {
+internal static ж<Set<T>> Clone⁔<T>(/*this*/ ж<Set<T>> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs == nil) {
@@ -85,7 +87,7 @@ public static ж<Set<T>> Clone<T>(this ж<Set<T>> Ꮡs) {
     return clone;
 }
 
-public static void Union<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
+internal static void Union⁔<T>(/*this*/ ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
     ref var s = ref Ꮡs.DerefOrNull();
     ref var other = ref Ꮡother.DerefOrNull();
 
@@ -102,7 +104,7 @@ public static void Union<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
     maps.Copy<map<T, EmptyStruct>, map<T, EmptyStruct>, T, EmptyStruct>(s.M, other.M);
 }
 
-public static ж<Set<T>> UnionedWith<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
+internal static ж<Set<T>> UnionedWith⁔<T>(/*this*/ ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
     ref var other = ref Ꮡother.DerefOrNull();
 
     if (Ꮡs == nil && Ꮡother == nil) {
@@ -121,7 +123,7 @@ public static ж<Set<T>> UnionedWith<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡothe
     return result;
 }
 
-public static bool ΔEquals<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
+internal static bool ΔEquals⁔<T>(/*this*/ ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
     ref var s = ref Ꮡs.DerefOrNull();
     ref var other = ref Ꮡother.DerefOrNull();
 
@@ -134,7 +136,7 @@ public static bool ΔEquals<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> Ꮡother) {
     return maps.Equal<map<T, EmptyStruct>, map<T, EmptyStruct>, T, EmptyStruct>(s.M, other.M);
 }
 
-public static bool IsSubsetOf<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> other) {
+internal static bool IsSubsetOf⁔<T>(/*this*/ ж<Set<T>> Ꮡs, ж<Set<T>> other) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs == nil) {
@@ -148,7 +150,7 @@ public static bool IsSubsetOf<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> other) {
     return true;
 }
 
-public static bool Intersects<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> other) {
+internal static bool Intersects⁔<T>(/*this*/ ж<Set<T>> Ꮡs, ж<Set<T>> other) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     if (Ꮡs == nil || other == nil) {
@@ -162,9 +164,7 @@ public static bool Intersects<T>(this ж<Set<T>> Ꮡs, ж<Set<T>> other) {
     return false;
 }
 
-} partial class collections_package {
-
-public static ж<Set<T>> NewSetFromItems<T>(params Span<T> itemsʗp) {
+public static ж<Set<T>> NewSetFromItems<T>(params variadic<T> itemsʗp) {
     var items = itemsʗp.sslice();
 
     var s = Ꮡ(new Set<T>());

@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.outputpaths_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -41,6 +44,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.outputpaths_packag
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(OutputPaths))]
@@ -55,11 +63,14 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.outputpaths_packag
 
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/outputpaths/commonsourcedirectory.go", "commonsourcedirectory.cs", "AAgQgoKElpSEgqaCgoKEqIK6griEpqaCgoKUpqKChIKClISCgqamiKY=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/outputpaths/outputpaths.go", "outputpaths.cs", "ABowgqiCpoKmggAKErKChLqCgoKCpoKCgqamgoKCpqaigpSCuqamgqaizKKCgpSmgpSkpKSkyKKCgoKCpoKClJSmgoCCpIKCgqamgqaCgsqmgoKClKaCgoKCAAYQlKaigpSmooKUgpSClIKCgoKUppQ=", "", "", "57=FileName/1/1/1,GetCurrentDirectory/1/1/2,UseCaseSensitiveFileNames/1/1/3,ComparePaths/1/1/1;93=GetCurrentDirectory/1/1/2,UseCaseSensitiveFileNames/1/1/3,ComparePaths/1/1/1;110=getOutputPathWithoutChangingExtension/1/1/1,GetOutputExtension/1/1/2;185=UseCaseSensitiveFileNames/1/1/1,GetCurrentDirectory/1/1/2;205=CommonSourceDirectory/1/1/4,UseCaseSensitiveFileNames/1/1/5")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/outputpaths/outputpaths.go", "outputpaths.cs", "ABcwgqiCpoKmggAIErKChLqCgoKCpoKCgqamgoKCpqaigpSCuqamgqaizKKCgpSmgpSkpKSkyKKCgoKCpoKCxJSmgoCCpIKCgqamgqaCgsqmgoKClKaCgoKCAAgQlKaigpSmooKUgpSClIKCgoKktpQ=", "", "", "52=FileName/1/1/1,GetCurrentDirectory/1/1/2,UseCaseSensitiveFileNames/1/1/3,ComparePaths/1/1/1;88=GetCurrentDirectory/1/1/2,UseCaseSensitiveFileNames/1/1/3,ComparePaths/1/1/1;105=getOutputPathWithoutChangingExtension/1/1/1,GetOutputExtension/1/1/2;183=UseCaseSensitiveFileNames/1/1/1,GetCurrentDirectory/1/1/2;203=CommonSourceDirectory/1/1/4,UseCaseSensitiveFileNames/1/1/5")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.outputpaths_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("outputpaths", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/outputpaths")]
 public static partial class outputpaths_package
 {
@@ -95,5 +106,18 @@ public static partial class outputpaths_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(outputpaths_package.OutputPaths)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class outputpathsᴛOutputPaths;
+[GoMethodHost(typeof(outputpaths_package.OutputPaths)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class outputpathsᴛOutputPaths;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class outputpathsᴛOutputPaths {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string DeclarationFilePath(this ref OutputPaths o) => outputpaths_package.DeclarationFilePath⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string JsFilePath(this ref OutputPaths o) => outputpaths_package.JsFilePath⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string SourceMapFilePath(this ref OutputPaths o) => outputpaths_package.SourceMapFilePath⁔(ref o);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string DeclarationMapPath(this ref OutputPaths o) => outputpaths_package.DeclarationMapPath⁔(ref o);
+}
+// </MethodForwarders>

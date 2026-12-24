@@ -20,7 +20,7 @@ using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_packag
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
-using ꓸꓸꓸOptions = Span<Options>;
+using ꓸꓸꓸOptions = variadic<Options>;
 
 partial class json_package {
 
@@ -36,94 +36,72 @@ internal static error errChangingWhitespace = errors.New("cannot change whitespa
 
 internal static jsontext.export export = jsontext.Internal.Export(@internal.ᏑAllowInternalUse);
 
-public static (slice<byte> @out, error err) Marshal(any @in, params ꓸꓸꓸOptions optsʗp) {
-    slice<byte> @out = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        var opts = optsʗp.slice();
+public static (slice<byte> @out, error err) Marshal(any @in, params ꓸꓸꓸOptions optsʗp) { slice<byte> @out = default; error err = default; GoFrame ᒐ = default; try {
+    var opts = optsʗp.slice();
 
-        opts = mayAppendSupportFormatTag(opts);
-        var enc = export.GetBufferedEncoder(opts.ꓸꓸꓸ);
-        defer((ᴛ0, ᴛ1) => ᴛ0.PutBufferedEncoder(ᴛ1), export, enc, ref ᒐ);
-        var xe = export.Encoder(enc);
-        xe.of(jsontext.encoderState.ᏑFlags).Set((jsonflags.Bools)(jsonflags.OmitTopLevelNewline | 1));
-        err = marshalEncode(enc, @in, xe.ᏑStruct);
-        if (err != nil && xe.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-            (@out, err) = (default, @internal.TransformMarshalError(@in, err)); goto ᒐdone;
-        }
-        (@out, err) = (bytes.Clone(xe.Buf), err);
+    opts = mayAppendSupportFormatTag(opts);
+    var enc = export.GetBufferedEncoder(opts.ꓸꓸꓸ);
+    defer((ᴛ0, ᴛ1) => ᴛ0.PutBufferedEncoder(ᴛ1), export, enc, ref ᒐ);
+    var xe = export.Encoder(enc);
+    xe.of(jsontext.encoderState.ᏑFlags).Set((jsonflags.Bools)(jsonflags.OmitTopLevelNewline | 1));
+    err = marshalEncode(enc, @in, xe.ᏑStruct);
+    if (err != nil && xe.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+        (@out, err) = (default, @internal.TransformMarshalError(@in, err)); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (@out, err);
-}
+    (@out, err) = (bytes.Clone(xe.Buf), err);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (@out, err); }
 
-public static error /*err*/ MarshalWrite(io.Writer @out, any @in, params ꓸꓸꓸOptions optsʗp) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        var opts = optsʗp.slice();
+public static error /*err*/ MarshalWrite(io.Writer @out, any @in, params ꓸꓸꓸOptions optsʗp) { error err = default; GoFrame ᒐ = default; try {
+    var opts = optsʗp.slice();
 
-        opts = mayAppendSupportFormatTag(opts);
-        var enc = export.GetStreamingEncoder(@out, opts.ꓸꓸꓸ);
-        defer((ᴛ0, ᴛ1) => ᴛ0.PutStreamingEncoder(ᴛ1), export, enc, ref ᒐ);
-        var xe = export.Encoder(enc);
-        xe.of(jsontext.encoderState.ᏑFlags).Set((jsonflags.Bools)(jsonflags.OmitTopLevelNewline | 1));
-        err = marshalEncode(enc, @in, xe.ᏑStruct);
-        if (err != nil && xe.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-            err = @internal.TransformMarshalError(@in, err); goto ᒐdone;
-        }
+    opts = mayAppendSupportFormatTag(opts);
+    var enc = export.GetStreamingEncoder(@out, opts.ꓸꓸꓸ);
+    defer((ᴛ0, ᴛ1) => ᴛ0.PutStreamingEncoder(ᴛ1), export, enc, ref ᒐ);
+    var xe = export.Encoder(enc);
+    xe.of(jsontext.encoderState.ᏑFlags).Set((jsonflags.Bools)(jsonflags.OmitTopLevelNewline | 1));
+    err = marshalEncode(enc, @in, xe.ᏑStruct);
+    if (err != nil && xe.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+        err = @internal.TransformMarshalError(@in, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
-public static error /*err*/ MarshalEncode(ж<jsontext.Encoder> @out, any @in, params ꓸꓸꓸOptions optsʗp) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        var opts = optsʗp.slice();
+public static error /*err*/ MarshalEncode(ж<jsontext.Encoder> @out, any @in, params ꓸꓸꓸOptions optsʗp) { error err = default; GoFrame ᒐ = default; try {
+    var opts = optsʗp.slice();
 
-        opts = mayAppendSupportFormatTag(opts);
-        var xe = export.Encoder(@out);
-        if (len(opts) > 0) {
-            ref var optsOriginal = ref heap<jsonopts.Struct>(xe.Struct, out var ᏑoptsOriginal);
-            var optsOriginalʗ1 = optsOriginal;
-            var xeʗ1 = xe;
-            defer(() => {
-                xeʗ1.Struct = optsOriginalʗ1;
-            }, ref ᒐ);
-            xe.ᏑStruct.Join(opts.ꓸꓸꓸ);
-            if (xe.Tokens.Last.NeedObjectName()) {
-                if (optsOriginal.Flags.Get(jsonflags.AllowDuplicateNames) != xe.Struct.Flags.Get(jsonflags.AllowDuplicateNames)) {
-                    err = newMarshalErrorBefore(@out, reflect.TypeOf(@in), errChangingDuplicateNames); goto ᒐdone;
-                }
-                if (optsOriginal.Flags.Get(jsonflags.AllowInvalidUTF8) != xe.Struct.Flags.Get(jsonflags.AllowInvalidUTF8)) {
-                    err = newMarshalErrorBefore(@out, reflect.TypeOf(@in), errChangingInvalidUTF8); goto ᒐdone;
-                }
+    opts = mayAppendSupportFormatTag(opts);
+    var xe = export.Encoder(@out);
+    if (len(opts) > 0) {
+        ref var optsOriginal = ref heap<jsonopts.Struct>(xe.Struct, out var ᏑoptsOriginal);
+        var optsOriginalʗ1 = optsOriginal;
+        var xeʗ1 = xe;
+        defer([GoFunc("MarshalEncode.func1")] () => {
+            xeʗ1.Struct = optsOriginalʗ1;
+        }, ref ᒐ);
+        xe.ᏑStruct.Join(opts.ꓸꓸꓸ);
+        if (xe.Tokens.Last.NeedObjectName()) {
+            if (optsOriginal.Flags.Get(jsonflags.AllowDuplicateNames) != xe.Struct.Flags.Get(jsonflags.AllowDuplicateNames)) {
+                err = newMarshalErrorBefore(@out, reflect.TypeOf(@in), errChangingDuplicateNames); goto ᒐdone;
             }
-            if (xe.Struct.Flags.Has(jsonflags.AnyWhitespace)) {
-                if (xe.Struct.Flags.Get(jsonflags.Multiline)) {
-                    xe.ᏑStruct.InitializeMultiline();
-                }
-                if (jsonopts.ChangedWhitespace(optsOriginal, xe.Struct)) {
-                    err = newMarshalErrorBefore(@out, reflect.TypeOf(@in), errChangingWhitespace); goto ᒐdone;
-                }
+            if (optsOriginal.Flags.Get(jsonflags.AllowInvalidUTF8) != xe.Struct.Flags.Get(jsonflags.AllowInvalidUTF8)) {
+                err = newMarshalErrorBefore(@out, reflect.TypeOf(@in), errChangingInvalidUTF8); goto ᒐdone;
             }
         }
-        err = marshalEncode(@out, @in, xe.ᏑStruct);
-        if (err != nil && xe.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-            err = @internal.TransformMarshalError(@in, err); goto ᒐdone;
+        if (xe.Struct.Flags.Has(jsonflags.AnyWhitespace)) {
+            if (xe.Struct.Flags.Get(jsonflags.Multiline)) {
+                xe.ᏑStruct.InitializeMultiline();
+            }
+            if (jsonopts.ChangedWhitespace(optsOriginal, xe.Struct)) {
+                err = newMarshalErrorBefore(@out, reflect.TypeOf(@in), errChangingWhitespace); goto ᒐdone;
+            }
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+    err = marshalEncode(@out, @in, xe.ᏑStruct);
+    if (err != nil && xe.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+        err = @internal.TransformMarshalError(@in, err); goto ᒐdone;
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
-internal static error /*err*/ marshalEncode(ж<jsontext.Encoder> @out, any @in, ж<jsonopts.Struct> Ꮡmo) {
+internal static partial error /*err*/ marshalEncode(ж<jsontext.Encoder> @out, any @in, ж<jsonopts.Struct> Ꮡmo) {
     ref var mo = ref Ꮡmo.DerefOrNull();
 
     var v = reflect.ValueOf(@in);
@@ -152,82 +130,61 @@ internal static error /*err*/ marshalEncode(ж<jsontext.Encoder> @out, any @in, 
     return default;
 }
 
-public static error /*err*/ Unmarshal(slice<byte> @in, any @out, params ꓸꓸꓸOptions optsʗp) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        var opts = optsʗp.slice();
+public static error /*err*/ Unmarshal(slice<byte> @in, any @out, params ꓸꓸꓸOptions optsʗp) { error err = default; GoFrame ᒐ = default; try {
+    var opts = optsʗp.slice();
 
-        opts = mayAppendSupportFormatTag(opts);
-        var dec = export.GetBufferedDecoder(@in, opts.ꓸꓸꓸ);
-        defer((ᴛ0, ᴛ1) => ᴛ0.PutBufferedDecoder(ᴛ1), export, dec, ref ᒐ);
-        var xd = export.Decoder(dec);
-        err = unmarshalDecode(dec, @out, xd.ᏑStruct, true);
-        if (err != nil && xd.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-            err = @internal.TransformUnmarshalError(@out, err); goto ᒐdone;
-        }
+    opts = mayAppendSupportFormatTag(opts);
+    var dec = export.GetBufferedDecoder(@in, opts.ꓸꓸꓸ);
+    defer((ᴛ0, ᴛ1) => ᴛ0.PutBufferedDecoder(ᴛ1), export, dec, ref ᒐ);
+    var xd = export.Decoder(dec);
+    err = unmarshalDecode(dec, @out, xd.ᏑStruct, true);
+    if (err != nil && xd.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+        err = @internal.TransformUnmarshalError(@out, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
-public static error /*err*/ UnmarshalRead(io.Reader @in, any @out, params ꓸꓸꓸOptions optsʗp) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        var opts = optsʗp.slice();
+public static error /*err*/ UnmarshalRead(io.Reader @in, any @out, params ꓸꓸꓸOptions optsʗp) { error err = default; GoFrame ᒐ = default; try {
+    var opts = optsʗp.slice();
 
-        opts = mayAppendSupportFormatTag(opts);
-        var dec = export.GetStreamingDecoder(@in, opts.ꓸꓸꓸ);
-        defer((ᴛ0, ᴛ1) => ᴛ0.PutStreamingDecoder(ᴛ1), export, dec, ref ᒐ);
-        var xd = export.Decoder(dec);
-        err = unmarshalDecode(dec, @out, xd.ᏑStruct, true);
-        if (err != nil && xd.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-            err = @internal.TransformUnmarshalError(@out, err); goto ᒐdone;
-        }
+    opts = mayAppendSupportFormatTag(opts);
+    var dec = export.GetStreamingDecoder(@in, opts.ꓸꓸꓸ);
+    defer((ᴛ0, ᴛ1) => ᴛ0.PutStreamingDecoder(ᴛ1), export, dec, ref ᒐ);
+    var xd = export.Decoder(dec);
+    err = unmarshalDecode(dec, @out, xd.ᏑStruct, true);
+    if (err != nil && xd.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+        err = @internal.TransformUnmarshalError(@out, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
-public static error /*err*/ UnmarshalDecode(ж<jsontext.Decoder> @in, any @out, params ꓸꓸꓸOptions optsʗp) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        var opts = optsʗp.slice();
+public static error /*err*/ UnmarshalDecode(ж<jsontext.Decoder> @in, any @out, params ꓸꓸꓸOptions optsʗp) { error err = default; GoFrame ᒐ = default; try {
+    var opts = optsʗp.slice();
 
-        opts = mayAppendSupportFormatTag(opts);
-        var xd = export.Decoder(@in);
-        if (len(opts) > 0) {
-            ref var optsOriginal = ref heap<jsonopts.Struct>(xd.Struct, out var ᏑoptsOriginal);
-            var optsOriginalʗ1 = optsOriginal;
-            var xdʗ1 = xd;
-            defer(() => {
-                xdʗ1.Struct = optsOriginalʗ1;
-            }, ref ᒐ);
-            xd.ᏑStruct.Join(opts.ꓸꓸꓸ);
-            if (xd.Tokens.Last.NeedObjectName()) {
-                if (optsOriginal.Flags.Get(jsonflags.AllowDuplicateNames) != xd.Struct.Flags.Get(jsonflags.AllowDuplicateNames)) {
-                    err = newUnmarshalErrorBefore(@in, reflect.TypeOf(@out), errChangingDuplicateNames); goto ᒐdone;
-                }
-                if (optsOriginal.Flags.Get(jsonflags.AllowInvalidUTF8) != xd.Struct.Flags.Get(jsonflags.AllowInvalidUTF8)) {
-                    err = newUnmarshalErrorBefore(@in, reflect.TypeOf(@out), errChangingInvalidUTF8); goto ᒐdone;
-                }
+    opts = mayAppendSupportFormatTag(opts);
+    var xd = export.Decoder(@in);
+    if (len(opts) > 0) {
+        ref var optsOriginal = ref heap<jsonopts.Struct>(xd.Struct, out var ᏑoptsOriginal);
+        var optsOriginalʗ1 = optsOriginal;
+        var xdʗ1 = xd;
+        defer([GoFunc("UnmarshalDecode.func1")] () => {
+            xdʗ1.Struct = optsOriginalʗ1;
+        }, ref ᒐ);
+        xd.ᏑStruct.Join(opts.ꓸꓸꓸ);
+        if (xd.Tokens.Last.NeedObjectName()) {
+            if (optsOriginal.Flags.Get(jsonflags.AllowDuplicateNames) != xd.Struct.Flags.Get(jsonflags.AllowDuplicateNames)) {
+                err = newUnmarshalErrorBefore(@in, reflect.TypeOf(@out), errChangingDuplicateNames); goto ᒐdone;
+            }
+            if (optsOriginal.Flags.Get(jsonflags.AllowInvalidUTF8) != xd.Struct.Flags.Get(jsonflags.AllowInvalidUTF8)) {
+                err = newUnmarshalErrorBefore(@in, reflect.TypeOf(@out), errChangingInvalidUTF8); goto ᒐdone;
             }
         }
-        err = unmarshalDecode(@in, @out, xd.ᏑStruct, false);
-        if (err != nil && xd.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-            err = @internal.TransformUnmarshalError(@out, err); goto ᒐdone;
-        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+    err = unmarshalDecode(@in, @out, xd.ᏑStruct, false);
+    if (err != nil && xd.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
+        err = @internal.TransformUnmarshalError(@out, err); goto ᒐdone;
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
-internal static error /*err*/ unmarshalDecode(ж<jsontext.Decoder> Ꮡin, any @out, ж<jsonopts.Struct> Ꮡuo, bool last) {
+internal static partial error /*err*/ unmarshalDecode(ж<jsontext.Decoder> Ꮡin, any @out, ж<jsonopts.Struct> Ꮡuo, bool last) {
     ref var @in = ref Ꮡin.DerefOrNull();
     ref var uo = ref Ꮡuo.DerefOrNull();
 
@@ -299,7 +256,7 @@ internal static ж<arshaler> lookupArshaler(reflect.Type t) {
     return v._<ж<arshaler>>();
 }
 
-internal static ж<sync.Pool> stringsPools = Ꮡ(new sync.Pool(New: () => @new<stringSlice>()));
+internal static ж<sync.Pool> stringsPools = Ꮡ(new sync.Pool(New: [GoFunc("init.func1")] () => @new<stringSlice>()));
 
 partial struct stringSlice /*[]@string*/;
 

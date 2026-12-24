@@ -6,15 +6,20 @@ using go.github.com.microsoft.TypeScript.tsc.@internal;
 
 partial class estransforms_package {
 
-internal static transformersꓸTransformerFactory esDecoratorAndClassFields = transformers.Chain(newESDecoratorTransformer, newClassFieldsTransformer);
-public static readonly ж<transformersꓸTransformerFactory> ᏑNewESNextTransformer = new StaticBox<transformersꓸTransformerFactory>(transformers.Chain(newUsingDeclarationTransformer, esDecoratorAndClassFields));
+internal static transformersꓸTransformerFactory esDecoratorAndClassFields;
+internal static void initᴛesDecoratorAndClassFields() { esDecoratorAndClassFields = transformers.Chain(newESDecoratorTransformer, newClassFieldsTransformer); }
+public static readonly ж<transformersꓸTransformerFactory> ᏑNewESNextTransformer = new StaticBox<transformersꓸTransformerFactory>(default(transformersꓸTransformerFactory));
 public static ref transformersꓸTransformerFactory NewESNextTransformer => ref ((StaticBox<transformersꓸTransformerFactory>)ᏑNewESNextTransformer).ValueSlot;
-public static readonly ж<transformersꓸTransformerFactory> ᏑNewES2021Transformer = new StaticBox<transformersꓸTransformerFactory>(transformers.Chain(NewESNextTransformer, newLogicalAssignmentTransformer));
+internal static void initᴛNewESNextTransformer() { NewESNextTransformer = transformers.Chain(newUsingDeclarationTransformer, esDecoratorAndClassFields); }
+public static readonly ж<transformersꓸTransformerFactory> ᏑNewES2021Transformer = new StaticBox<transformersꓸTransformerFactory>(default(transformersꓸTransformerFactory));
 public static ref transformersꓸTransformerFactory NewES2021Transformer => ref ((StaticBox<transformersꓸTransformerFactory>)ᏑNewES2021Transformer).ValueSlot;
-public static readonly ж<transformersꓸTransformerFactory> ᏑNewES2020Transformer = new StaticBox<transformersꓸTransformerFactory>(transformers.Chain(NewES2021Transformer, newNullishCoalescingTransformer, newOptionalChainTransformer));
+internal static void initᴛNewES2021Transformer() { NewES2021Transformer = transformers.Chain(NewESNextTransformer, newLogicalAssignmentTransformer); }
+public static readonly ж<transformersꓸTransformerFactory> ᏑNewES2020Transformer = new StaticBox<transformersꓸTransformerFactory>(default(transformersꓸTransformerFactory));
 public static ref transformersꓸTransformerFactory NewES2020Transformer => ref ((StaticBox<transformersꓸTransformerFactory>)ᏑNewES2020Transformer).ValueSlot;
-public static readonly ж<transformersꓸTransformerFactory> ᏑNewES2019Transformer = new StaticBox<transformersꓸTransformerFactory>(transformers.Chain(NewES2020Transformer, newOptionalCatchTransformer));
+internal static void initᴛNewES2020Transformer() { NewES2020Transformer = transformers.Chain(NewES2021Transformer, newNullishCoalescingTransformer, newOptionalChainTransformer); }
+public static readonly ж<transformersꓸTransformerFactory> ᏑNewES2019Transformer = new StaticBox<transformersꓸTransformerFactory>(default(transformersꓸTransformerFactory));
 public static ref transformersꓸTransformerFactory NewES2019Transformer => ref ((StaticBox<transformersꓸTransformerFactory>)ᏑNewES2019Transformer).ValueSlot;
+internal static void initᴛNewES2019Transformer() { NewES2019Transformer = transformers.Chain(NewES2020Transformer, newOptionalCatchTransformer); }
 public static readonly ж<transformersꓸTransformerFactory> ᏑNewES2018Transformer = new StaticBox<transformersꓸTransformerFactory>(default(transformersꓸTransformerFactory));
 public static ref transformersꓸTransformerFactory NewES2018Transformer => ref ((StaticBox<transformersꓸTransformerFactory>)ᏑNewES2018Transformer).ValueSlot;
 internal static void initᴛNewES2018Transformer() { NewES2018Transformer = transformers.Chain(NewES2019Transformer, newObjectRestSpreadTransformer, newforawaitTransformer, newTaggedTemplateLiftRestrictionTransformer); }

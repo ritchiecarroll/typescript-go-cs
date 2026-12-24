@@ -15,14 +15,12 @@ using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 using xxh3 = go.github.com.zeebo.xxh3_package;
-using @internal = go.github.com.go_json_experiment.json.internal_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.zeebo;
 using go.sync;
 using io = io_package;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static tracing_package;
 
 partial class tracing_package {
 
@@ -92,7 +90,7 @@ internal static UntypedInt firstSyntheticThreadID => 2;
 internal static UntypedInt firstFileThreadID => 1_000_000;
 internal static UntypedInt fileThreadIDHashRange => 1_000_000_000;
 
-internal static array<@string> traceThreadArgKeys = new @string[]{"path", "fileName", "containingFileName", "jsFilePath", "declarationFilePath"}.array();
+internal static array<@string> traceThreadArgKeys = array<@string>(["path", "fileName", "containingFileName", "jsFilePath", "declarationFilePath"]);
 
 internal static UntypedInt flushThreshold => /* 256 * 1024 */ 262144;
 
@@ -129,7 +127,7 @@ public static readonly Phase PhaseSession = "session"u8;
 internal static readonly object tsgoˢ = (@string)"tsgo"u8;
 internal static readonly object mainˢ = (@string)"Main"u8;
 
-public static (ж<Tracing>, error) StartTracing(vfs.FS fs, @string traceDir, @string configFilePath, bool deterministic) {
+public static partial (ж<Tracing>, error) StartTracing(vfs.FS fs, @string traceDir, @string configFilePath, bool deterministic) {
     var tr = Ꮡ(new Tracing(
         fs: fs,
         traceDir: traceDir,
@@ -154,7 +152,8 @@ public static (ж<Tracing>, error) StartTracing(vfs.FS fs, @string traceDir, @st
     tr.ᏑtraceContent.WriteString(",\n");
     tr.writeEvent(new traceEvent(PID: 1, TID: mainThreadID, PH: "M", Cat: "disabled-by-default-devtools.timeline", TS: metaTs, Name: "TracingStartedInBrowser"));
 
-    var err = tr.fs.WriteFile(tr.tracePath, tr.ᏑtraceContent.String()); if (err != nil) {
+    var evalᴛ1 = tr.ᏑtraceContent.String();
+    var err = tr.fs.WriteFile(tr.tracePath, evalᴛ1); if (err != nil) {
         return (default, fmt.Errorf("failed to write trace file header: %w"u8, err));
     }
     tr.ᏑtraceContent.Reset();
@@ -162,9 +161,7 @@ public static (ж<Tracing>, error) StartTracing(vfs.FS fs, @string traceDir, @st
     return (tr, default);
 }
 
-} partial class tracingᴛTracing {
-
-internal static float64 timestamp(this ref Tracing tr) {
+internal static float64 timestamp⁔(/*this*/ ref Tracing tr) {
     if (tr.deterministic) {
         tr.timestampCounter++;
         return (float64)tr.timestampCounter;
@@ -172,21 +169,17 @@ internal static float64 timestamp(this ref Tracing tr) {
     return (float64)time.Since(tr.startTime).Nanoseconds() / 1000.0D;
 }
 
-} partial class tracing_package {
-
 internal static void writeEventTo(ж<strings.Builder> buf, traceEvent @event) {
     var err = json.MarshalWrite(new strings_BuilderжWriter(buf), @event, json.Deterministic(true)); if (err != nil) {
         throw panic(fmt.Sprintf("failed to marshal trace event: %v"u8, err));
     }
 }
 
-} partial class tracingᴛTracing {
-
-internal static void writeEvent(this ж<Tracing> Ꮡtr, traceEvent @event) {
+internal static void writeEvent⁔(/*this*/ ж<Tracing> Ꮡtr, traceEvent @event) {
     writeEventTo(Ꮡtr.ᏑtraceContent, @event);
 }
 
-internal static void maybeFlushLocked(this ref Tracing tr) {
+internal static partial void maybeFlushLocked⁔(/*this*/ ref Tracing tr) {
     if (tr.flushErr != nil) {
         tr.traceContent.Reset();
         return;
@@ -194,44 +187,39 @@ internal static void maybeFlushLocked(this ref Tracing tr) {
     if (tr.traceContent.Len() < flushThreshold) {
         return;
     }
-    var err = tr.fs.AppendFile(tr.tracePath, tr.traceContent.String()); if (err != nil) {
+    var evalᴛ1 = tr.traceContent.String();
+    var err = tr.fs.AppendFile(tr.tracePath, evalᴛ1); if (err != nil) {
         tr.flushErr = fmt.Errorf("failed to flush trace file: %w"u8, err);
     }
     tr.traceContent.Reset();
 }
 
-public static void Instant(this ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var tr = ref Ꮡtr.DerefOrNull();
-
-        if (Ꮡtr == nil || !Ꮡtr.ᏑtraceStarted.Load()) {
-            return;
-        }
-
-        tr.mu.Lock();
-        ᒐd1 = true;
-
-        if (!Ꮡtr.ᏑtraceStarted.Load()) {
-            return;
-        }
-
-        var ts = tr.timestamp();
-        nint tid = Ꮡtr.threadIDLocked(args);
-        Ꮡtr.ᏑtraceContent.WriteString(",\n");
-        Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "I", Cat: ((@string)phase), TS: ts, Name: name, S: "g", Args: args));
-        tr.maybeFlushLocked();
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡtr.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
-
-public static Action Push(this ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args, bool separateBeginAndEnd) {
+internal static void Instant⁔(/*this*/ ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
     ref var tr = ref Ꮡtr.DerefOrNull();
 
     if (Ꮡtr == nil || !Ꮡtr.ᏑtraceStarted.Load()) {
-        return () => {
+        return;
+    }
+
+    tr.mu.Lock();
+    /* defer tr.mu.Unlock() */ ᒐd1 = true;
+
+    if (!Ꮡtr.ᏑtraceStarted.Load()) {
+        return;
+    }
+
+    var ts = tr.timestamp();
+    nint tid = Ꮡtr.threadIDLocked(args);
+    Ꮡtr.ᏑtraceContent.WriteString(",\n");
+    Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "I", Cat: ((@string)phase), TS: ts, Name: name, S: "g", Args: args));
+    tr.maybeFlushLocked();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡtr.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
+
+internal static Action Push⁔(/*this*/ ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args, bool separateBeginAndEnd) {
+    ref var tr = ref Ꮡtr.DerefOrNull();
+
+    if (Ꮡtr == nil || !Ꮡtr.ᏑtraceStarted.Load()) {
+        return [GoFunc("(*Tracing).Push.func1")] () => {
         };
     }
 
@@ -239,7 +227,7 @@ public static Action Push(this ж<Tracing> Ꮡtr, Phase phase, @string name, map
         tr.mu.Lock();
         if (!Ꮡtr.ᏑtraceStarted.Load()) {
             tr.mu.Unlock();
-            return () => {
+            return [GoFunc("(*Tracing).Push.func2")] () => {
             };
         }
         var ts = tr.timestamp();
@@ -249,56 +237,46 @@ public static Action Push(this ж<Tracing> Ꮡtr, Phase phase, @string name, map
         tr.maybeFlushLocked();
         tr.mu.Unlock();
 
-        return () => {
-            GoFrame ᒐ = default;
-            try {
-                Ꮡtr.Value.mu.Lock();
-                defer(Ꮡtr.Ꮡmu.Unlock, ref ᒐ);
-                if (!Ꮡtr.ᏑtraceStarted.Load()) {
-                    return;
-                }
-                var endTs = Ꮡtr.Value.timestamp();
-                Ꮡtr.ᏑtraceContent.WriteString(",\n");
-                Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "E", Cat: ((@string)phase), TS: endTs, Name: name, Args: args));
-                Ꮡtr.Value.maybeFlushLocked();
-            }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
-        };
-    }
-
-    if (tr.deterministic) {
-        return () => {
-        };
-    }
-    ref var startTime = ref heap<time.Time>(time.Now(), out var ᏑstartTime);
-    args = maps.Clone<map<@string, any>, @string, any>(args);
-    var startTimeʗ1 = startTime;
-    return () => {
-        GoFrame ᒐ = default;
-        try {
-            ref var dur = ref heap<float64>((float64)time.Since(startTimeʗ1).Nanoseconds() / 1000.0D, out var Ꮡdur);
-            var startMicros = (float64)startTimeʗ1.Sub(Ꮡtr.Value.startTime).Nanoseconds() / 1000.0D;
-            var intervalMicros = (float64)sampleInterval.Nanoseconds() / 1000.0D;
-            if (intervalMicros - math.Mod(startMicros, intervalMicros) > dur) {
-                return;
-            }
+        return [GoFunc("(*Tracing).Push.func3")] () => { GoFrame ᒐ = default; try {
             Ꮡtr.Value.mu.Lock();
             defer(Ꮡtr.Ꮡmu.Unlock, ref ᒐ);
             if (!Ꮡtr.ᏑtraceStarted.Load()) {
                 return;
             }
-            nint tid = Ꮡtr.threadIDLocked(args);
+            var endTs = Ꮡtr.Value.timestamp();
             Ꮡtr.ᏑtraceContent.WriteString(",\n");
-            Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "X", Cat: ((@string)phase), TS: startMicros, Name: name, Dur: Ꮡdur, Args: args));
+            Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "E", Cat: ((@string)phase), TS: endTs, Name: name, Args: args));
             Ꮡtr.Value.maybeFlushLocked();
+        } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } };
+    }
+
+    if (tr.deterministic) {
+        return [GoFunc("(*Tracing).Push.func4")] () => {
+        };
+    }
+    ref var startTime = ref heap<time.Time>(time.Now(), out var ᏑstartTime);
+    args = maps.Clone<map<@string, any>, @string, any>(args);
+    var startTimeʗ1 = startTime;
+    return [GoFunc("(*Tracing).Push.func5")] () => { GoFrame ᒐ = default; try {
+        ref var dur = ref heap<float64>((float64)time.Since(startTimeʗ1).Nanoseconds() / 1000.0D, out var Ꮡdur);
+        var startMicros = (float64)startTimeʗ1.Sub(Ꮡtr.Value.startTime).Nanoseconds() / 1000.0D;
+        var intervalMicros = (float64)sampleInterval.Nanoseconds() / 1000.0D;
+        if (intervalMicros - math.Mod(startMicros, intervalMicros) > dur) {
+            return;
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-        finally { ᒐ.Run(); }
-    };
+        Ꮡtr.Value.mu.Lock();
+        defer(Ꮡtr.Ꮡmu.Unlock, ref ᒐ);
+        if (!Ꮡtr.ᏑtraceStarted.Load()) {
+            return;
+        }
+        nint tid = Ꮡtr.threadIDLocked(args);
+        Ꮡtr.ᏑtraceContent.WriteString(",\n");
+        Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "X", Cat: ((@string)phase), TS: startMicros, Name: name, Dur: Ꮡdur, Args: args));
+        Ꮡtr.Value.maybeFlushLocked();
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } };
 }
 
-internal static nint threadIDLocked(this ж<Tracing> Ꮡtr, map<@string, any> args) {
+internal static nint threadIDLocked⁔(/*this*/ ж<Tracing> Ꮡtr, map<@string, any> args) {
     ref var tr = ref Ꮡtr.DerefOrNull();
 
     var (key, ok) = traceThreadKeyFromArgs(args);
@@ -323,14 +301,12 @@ internal static nint threadIDLocked(this ж<Tracing> Ꮡtr, map<@string, any> ar
     return tid;
 }
 
-internal static void writeThreadNameEventLocked(this ж<Tracing> Ꮡtr, nint tid, @string name) {
+internal static void writeThreadNameEventLocked⁔(/*this*/ ж<Tracing> Ꮡtr, nint tid, @string name) {
     ref var tr = ref Ꮡtr.DerefOrNull();
 
     Ꮡtr.ᏑtraceContent.WriteString(",\n");
     Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "M", Cat: "__metadata", TS: tr.metadataTS, Name: "thread_name", Args: new map<@string, any>{["name"] = name}));
 }
-
-} partial class tracing_package {
 
 partial struct traceThreadKind /*@string*/;
 
@@ -364,23 +340,19 @@ internal static (traceThreadKey, bool) traceThreadKeyFromArgs(map<@string, any> 
     return (new traceThreadKey(), false);
 }
 
-} partial class tracingᴛtraceThreadKey {
-
-internal static nint defaultThreadID(this traceThreadKey key) {
+internal static nint defaultThreadID⁔(/*this*/ traceThreadKey key) {
     if (key.kind == traceThreadKindChecker && key.hasIndex && key.index >= 0) {
         return (nint)firstSyntheticThreadID + key.index;
     }
     return stableTraceThreadID(key);
 }
 
-internal static @string displayName(this traceThreadKey key) {
+internal static @string displayName⁔(/*this*/ traceThreadKey key) {
     if (key.hasIndex) {
         return ((@string)key.kind) + ":"u8 + strconv.Itoa(key.index);
     }
     return ((@string)key.kind) + ":"u8 + key.text;
 }
-
-} partial class tracing_package {
 
 internal static nint stableTraceThreadID(traceThreadKey key) {
     var hash = xxh3.New();
@@ -394,83 +366,69 @@ internal static nint stableTraceThreadID(traceThreadKey key) {
     return (nint)firstFileThreadID + (nint)(hash.Sum64() % (uint64)fileThreadIDHashRange);
 }
 
-} partial class tracingᴛTracing {
+internal static Tracer NewTypeTracer⁔(/*this*/ ж<Tracing> Ꮡtr, nint checkerIndex) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var tr = ref Ꮡtr.DerefOrNull();
 
-public static Tracer NewTypeTracer(this ж<Tracing> Ꮡtr, nint checkerIndex) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var tr = ref Ꮡtr.DerefOrNull();
+    tr.mu.Lock();
+    /* defer tr.mu.Unlock() */ ᒐd1 = true;
 
-        tr.mu.Lock();
-        ᒐd1 = true;
+    var evalᴛ1 = fmt.Sprintf("types_%d.json"u8, checkerIndex);
+    ref var typesPath = ref heap<@string>(tspath.CombinePaths(tr.traceDir, evalᴛ1), out var ᏑtypesPath);
+    var tracer = Ꮡ(new typeTracer(
+        fs: tr.fs,
+        checkerIndex: checkerIndex,
+        typesPath: typesPath,
+        types: []
+    ));
+    tr.tracers = append(tr.tracers, tracer);
+    tr.legend = append(tr.legend, new TraceRecord(
+        ConfigFilePath: tr.configFilePath,
+        TracePath: tr.tracePath,
+        TypesPath: typesPath,
+        CheckerID: checkerIndex
+    ));
+    return new typeTracerжTracer(tracer);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡtr.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-        ref var typesPath = ref heap<@string>(tspath.CombinePaths(tr.traceDir, fmt.Sprintf("types_%d.json"u8, checkerIndex)), out var ᏑtypesPath);
-        var tracer = Ꮡ(new typeTracer(
-            fs: tr.fs,
-            checkerIndex: checkerIndex,
-            typesPath: typesPath,
-            types: []
-        ));
-        tr.tracers = append(tr.tracers, tracer);
-        tr.legend = append(tr.legend, new TraceRecord(
-            ConfigFilePath: tr.configFilePath,
-            TracePath: tr.tracePath,
-            TypesPath: typesPath,
-            CheckerID: checkerIndex
-        ));
-        return new typeTracerжTracer(tracer);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡtr.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+internal static error StopTracing⁔(/*this*/ ж<Tracing> Ꮡtr) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var tr = ref Ꮡtr.DerefOrNull();
 
-public static error StopTracing(this ж<Tracing> Ꮡtr) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var tr = ref Ꮡtr.DerefOrNull();
-
-        foreach (var (_, tracer) in range(tr.tracers)) {
-            var errΔ1 = tracer.DumpTypes(); if (errΔ1 != nil) {
-                return fmt.Errorf("failed to dump types for checker %d: %w"u8, tracer.checkerIndex, errΔ1);
-            }
+    foreach (var (_, tracer) in range(tr.tracers)) {
+        var errΔ1 = tracer.DumpTypes(); if (errΔ1 != nil) {
+            return fmt.Errorf("failed to dump types for checker %d: %w"u8, tracer.checkerIndex, errΔ1);
         }
+    }
 
-        tr.mu.Lock();
-        ᒐd1 = true;
+    tr.mu.Lock();
+    /* defer tr.mu.Unlock() */ ᒐd1 = true;
 
-        if (Ꮡtr.ᏑtraceStarted.Load()) {
-            if (tr.flushErr != nil) {
-                tr.traceContent.Reset();
-                Ꮡtr.ᏑtraceStarted.Store(false);
-                return tr.flushErr;
-            }
-            var errΔ2 = tr.fs.AppendFile(tr.tracePath, tr.traceContent.String() + "\n]\n"u8); if (errΔ2 != nil) {
-                return fmt.Errorf("failed to write trace file: %w"u8, errΔ2);
-            }
+    if (Ꮡtr.ᏑtraceStarted.Load()) {
+        if (tr.flushErr != nil) {
             tr.traceContent.Reset();
             Ꮡtr.ᏑtraceStarted.Store(false);
+            return tr.flushErr;
         }
-
-        slices.SortFunc(tr.legend, (TraceRecord a, TraceRecord b) => strings.Compare(a.TypesPath, b.TypesPath));
-
-        @string legendPath = tspath.CombinePaths(tr.traceDir, "legend.json");
-        var (legendData, err) = json.MarshalIndent(tr.legend, "", "  ");
-        if (err != nil) {
-            return fmt.Errorf("failed to marshal legend file: %w"u8, err);
+        var evalᴛ1 = tr.traceContent.String();
+        var errΔ2 = tr.fs.AppendFile(tr.tracePath, evalᴛ1 + "\n]\n"u8); if (errΔ2 != nil) {
+            return fmt.Errorf("failed to write trace file: %w"u8, errΔ2);
         }
-        var errΔ3 = tr.fs.WriteFile(legendPath, (@string)legendData); if (errΔ3 != nil) {
-            return fmt.Errorf("failed to write legend file: %w"u8, errΔ3);
-        }
-
-        return default;
+        tr.traceContent.Reset();
+        Ꮡtr.ᏑtraceStarted.Store(false);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡtr.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
 
-} partial class tracing_package {
+    slices.SortFunc(tr.legend, [GoFunc("(*Tracing).StopTracing.func1")] (TraceRecord a, TraceRecord b) => strings.Compare(a.TypesPath, b.TypesPath));
+
+    @string legendPath = tspath.CombinePaths(tr.traceDir, "legend.json");
+    var (legendData, err) = json.MarshalIndent(tr.legend, "", "  ");
+    if (err != nil) {
+        return fmt.Errorf("failed to marshal legend file: %w"u8, err);
+    }
+    var errΔ3 = tr.fs.WriteFile(legendPath, (@string)legendData); if (errΔ3 != nil) {
+        return fmt.Errorf("failed to write legend file: %w"u8, errΔ3);
+    }
+
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡtr.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
 partial struct typeTracer {
     internal vfs.FS fs;
@@ -480,23 +438,15 @@ partial struct typeTracer {
     internal sync.Mutex mu;
 }
 
-} partial class tracingᴛtypeTracer {
+internal static void RecordType⁔(/*this*/ ж<typeTracer> Ꮡt, TracedType typ) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var t = ref Ꮡt.DerefOrNull();
 
-internal static void RecordType(this ж<typeTracer> Ꮡt, TracedType typ) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
+    t.mu.Lock();
+    /* defer t.mu.Unlock() */ ᒐd1 = true;
+    t.types = append(t.types, typ);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡt.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-        t.mu.Lock();
-        ᒐd1 = true;
-        t.types = append(t.types, typ);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡt.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
-
-internal static error DumpTypes(this ж<typeTracer> Ꮡt) {
+internal static error DumpTypes⁔(/*this*/ ж<typeTracer> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     t.mu.Lock();
@@ -526,10 +476,9 @@ internal static error DumpTypes(this ж<typeTracer> Ꮡt) {
 
     Ꮡsb.WriteString("]\n");
 
-    return t.fs.WriteFile(t.typesPath, sb.String());
+    var evalᴛ1 = sb.String();
+    return t.fs.WriteFile(t.typesPath, evalᴛ1);
 }
-
-} partial class tracing_package {
 
 partial struct TypeDescriptor {
     public uint32 ID; /*`json:"id"`*/
@@ -574,9 +523,7 @@ partial struct LineAndChar {
     public nint Character; /*`json:"character"`*/
 }
 
-} partial class tracingᴛtypeTracer {
-
-internal static TypeDescriptor buildTypeDescriptor(this ref typeTracer t, TracedType typ, map<any, nint> recursionIdentityMap) {
+internal static partial TypeDescriptor buildTypeDescriptor⁔(/*this*/ ref typeTracer t, TracedType typ, map<any, nint> recursionIdentityMap) {
     var symbol = typ.Symbol();
     var aliasSymbol = typ.AliasSymbol();
 
@@ -711,8 +658,6 @@ internal static TypeDescriptor buildTypeDescriptor(this ref typeTracer t, Traced
 
     return desc;
 }
-
-} partial class tracing_package {
 
 internal static slice<uint32> mapTypeIds(slice<TracedType> types) {
     if (len(types) == 0) {

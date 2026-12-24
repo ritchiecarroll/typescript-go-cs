@@ -9,9 +9,7 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using time = time_package;
 using unicode;
-using static vfsmatch_package;
 
 partial class vfsmatch_package {
 
@@ -23,7 +21,7 @@ public static Usage UsageExclude => 2;
 
 public static UntypedInt UnlimitedDepth => /* math.MaxInt */ 9223372036854775807;
 
-public static slice<@string> ReadDirectory(vfs.FS host, @string currentDir, @string path, slice<@string> extensions, slice<@string> excludes, slice<@string> includes, nint depth) {
+public static partial slice<@string> ReadDirectory(vfs.FS host, @string currentDir, @string path, slice<@string> extensions, slice<@string> excludes, slice<@string> includes, nint depth) {
     return matchFiles(path, extensions, excludes, includes, host.UseCaseSensitiveFileNames(), currentDir, depth, host);
 }
 
@@ -46,8 +44,6 @@ internal static @string getIncludeBasePath(@string absolute) {
 }
 
 internal static slice<@string> getBasePaths(@string path, slice<@string> includes, bool useCaseSensitiveFileNames) {
-    var includeBasePathsᴷ = new stackAppend<@string>();
-
     var basePaths = slice<@string>([path]);
 
     if (len(includes) > 0) {
@@ -62,14 +58,14 @@ internal static slice<@string> getBasePaths(@string path, slice<@string> include
             } else {
                 absolute = tspath.NormalizePath(tspath.CombinePaths(path, include));
             }
-            includeBasePaths = append(includeBasePathsᴷ, includeBasePaths, getIncludeBasePath(absolute));
+            includeBasePaths = append(includeBasePaths, getIncludeBasePath(absolute));
         }
 
         slices.SortStableFunc(includeBasePaths, stringComparer);
 
         foreach (var (_, includeBasePath) in range(includeBasePaths)) {
             var comparePathsOptionsʗ1 = comparePathsOptions;
-            if (core.Every(basePaths, (@string basepath) => !tspath.ContainsPath(basepath, includeBasePath, comparePathsOptionsʗ1))) {
+            if (core.Every(basePaths, [GoFunc("getBasePaths.func1")] (@string basepath) => !tspath.ContainsPath(basepath, includeBasePath, comparePathsOptionsʗ1))) {
                 basePaths = append(basePaths, includeBasePath);
             }
         }
@@ -110,8 +106,6 @@ internal static segmentKind segStar => 1;
 internal static segmentKind segQuestion => 2;
 
 internal static (globPattern, bool) compileGlobPattern(@string spec, @string basePath, Usage usage, bool caseSensitive) {
-    var partsᴷ = new stackAppend<@string>();
-
     var parts = tspath.GetNormalizedPathComponents(spec, basePath);
 
     if (usage != UsageExclude && core.LastOrNil(parts) == "**"u8) {
@@ -121,7 +115,7 @@ internal static (globPattern, bool) compileGlobPattern(@string spec, @string bas
     parts[0] = tspath.RemoveTrailingDirectorySeparator(parts[0]);
 
     if (IsImplicitGlob(core.LastOrNil(parts))) {
-        parts = append(partsᴷ, parts, (@string)"**", (@string)"*");
+        parts = append(parts, (@string)"**", (@string)"*");
     }
 
     var p = new globPattern(
@@ -182,21 +176,19 @@ internal static slice<segment> parseSegments(@string s) {
     return result;
 }
 
-} partial class vfsmatchᴛglobPattern {
-
-internal static bool matches(this ref globPattern p, @string path) {
+internal static bool matches⁔(/*this*/ ref globPattern p, @string path) {
     return p.matchPathParts(path, "", 0, 0, false);
 }
 
-internal static bool matchesParts(this ref globPattern p, @string prefix, @string suffix) {
+internal static bool matchesParts⁔(/*this*/ ref globPattern p, @string prefix, @string suffix) {
     return p.matchPathParts(prefix, suffix, 0, 0, false);
 }
 
-internal static bool matchesPrefixParts(this ref globPattern p, @string prefix, @string suffix) {
+internal static bool matchesPrefixParts⁔(/*this*/ ref globPattern p, @string prefix, @string suffix) {
     return p.matchPathParts(prefix, suffix, 0, 0, true);
 }
 
-internal static bool matchPathParts(this ref globPattern p, @string prefix, @string suffix, nint pathOffset, nint compIdx, bool prefixOnly) {
+internal static bool matchPathParts⁔(/*this*/ ref globPattern p, @string prefix, @string suffix, nint pathOffset, nint compIdx, bool prefixOnly) {
     for (;;) {
         var (pathPart, nextOffset, ok) = nextPathPartParts(prefix, suffix, pathOffset);
         if (!ok) {
@@ -247,7 +239,7 @@ internal static bool matchPathParts(this ref globPattern p, @string prefix, @str
     }
 }
 
-internal static bool patternSatisfied(this ref globPattern p, nint compIdx) {
+internal static bool patternSatisfied⁔(/*this*/ ref globPattern p, nint compIdx) {
     foreach (var (_, c) in range(p.components.slice(compIdx))) {
         if (c.kind != kindDoubleAsterisk) {
             return false;
@@ -255,8 +247,6 @@ internal static bool patternSatisfied(this ref globPattern p, nint compIdx) {
     }
     return true;
 }
-
-} partial class vfsmatch_package {
 
 internal static (@string part, nint nextOffset, bool ok) nextPathPartSingle(@string s, nint offset) {
     if (offset >= len(s)) {
@@ -313,9 +303,7 @@ internal static (@string part, nint nextOffset, bool ok) nextPathPartParts(@stri
     return (suffix.slice(sOff), totalLen, true);
 }
 
-} partial class vfsmatchᴛglobPattern {
-
-internal static bool matchWildcard(this ref globPattern p, slice<segment> segs, @string s) {
+internal static bool matchWildcard⁔(/*this*/ ref globPattern p, slice<segment> segs, @string s) {
     if (!p.isExclude && len(segs) > 0 && isHiddenPath(s) && (segs[0].kind == segStar || segs[0].kind == segQuestion)) {
         return false;
     }
@@ -331,7 +319,7 @@ internal static bool matchWildcard(this ref globPattern p, slice<segment> segs, 
     return p.matchSegments(segs, s) && p.shouldIncludeMinJs(s, segs);
 }
 
-internal static bool matchSegments(this ref globPattern p, slice<segment> segs, @string s) {
+internal static bool matchSegments⁔(/*this*/ ref globPattern p, slice<segment> segs, @string s) {
     nint segIdx = 0;
     nint sIdx = 0;
     nint starSegIdx = -1;
@@ -386,7 +374,7 @@ internal static bool matchSegments(this ref globPattern p, slice<segment> segs, 
     return segIdx >= len(segs);
 }
 
-internal static bool shouldIncludeMinJs(this ref globPattern p, @string filename, slice<segment> segs) {
+internal static bool shouldIncludeMinJs⁔(/*this*/ ref globPattern p, @string filename, slice<segment> segs) {
     if (!p.excludeMinJs) {
         return true;
     }
@@ -400,7 +388,7 @@ internal static bool shouldIncludeMinJs(this ref globPattern p, @string filename
     return false;
 }
 
-internal static bool hasMinJsSuffix(this ref globPattern p, @string filename) {
+internal static bool hasMinJsSuffix⁔(/*this*/ ref globPattern p, @string filename) {
     if (p.caseSensitive) {
         return strings.HasSuffix(filename, ".min.js");
     }
@@ -411,7 +399,7 @@ internal static bool hasMinJsSuffix(this ref globPattern p, @string filename) {
     return strings.EqualFold(filename.slice(len(filename) - len(minJs)), minJs);
 }
 
-internal static bool patternMentionsMinSuffix(this ref globPattern p, slice<segment> segs) {
+internal static bool patternMentionsMinSuffix⁔(/*this*/ ref globPattern p, slice<segment> segs) {
     foreach (var (_, seg) in range(segs)) {
         if (seg.kind != segLiteral) {
             continue;
@@ -427,14 +415,12 @@ internal static bool patternMentionsMinSuffix(this ref globPattern p, slice<segm
     return false;
 }
 
-internal static bool stringsEqual(this ref globPattern p, @string a, @string b) {
+internal static bool stringsEqual⁔(/*this*/ ref globPattern p, @string a, @string b) {
     if (p.caseSensitive) {
         return a == b;
     }
     return strings.EqualFold(a, b);
 }
-
-} partial class vfsmatch_package {
 
 internal static bool isHiddenPath(@string name) {
     return len(name) > 0 && name[0] == '.';
@@ -488,9 +474,7 @@ internal static ж<globMatcher> newGlobMatcher(slice<@string> includeSpecs, slic
     return m;
 }
 
-} partial class vfsmatchᴛglobMatcher {
-
-internal static (nint, bool) matchesFileParts(this ref globMatcher m, @string prefix, @string suffix) {
+internal static (nint, bool) matchesFileParts⁔(/*this*/ ref globMatcher m, @string prefix, @string suffix) {
     foreach (var i in range(len(m.excludes))) {
         if (m.excludes[i].matchesParts(prefix, suffix)) {
             return (0, false);
@@ -510,7 +494,7 @@ internal static (nint, bool) matchesFileParts(this ref globMatcher m, @string pr
     return (0, false);
 }
 
-internal static bool matchesDirectoryParts(this ref globMatcher m, @string prefix, @string suffix) {
+internal static bool matchesDirectoryParts⁔(/*this*/ ref globMatcher m, @string prefix, @string suffix) {
     foreach (var i in range(len(m.excludes))) {
         if (m.excludes[i].matchesParts(prefix, suffix)) {
             return false;
@@ -527,8 +511,6 @@ internal static bool matchesDirectoryParts(this ref globMatcher m, @string prefi
     return false;
 }
 
-} partial class vfsmatch_package {
-
 partial struct globVisitor {
     internal vfs.FS host;
     internal ж<globMatcher> fileMatcher;
@@ -539,9 +521,7 @@ partial struct globVisitor {
     internal slice<slice<@string>> results;
 }
 
-} partial class vfsmatchᴛglobVisitor {
-
-internal static void visit(this ж<globVisitor> Ꮡv, @string path, @string absolutePath, nint depth, @string resolvedRealPath) {
+internal static void visit⁔(/*this*/ ж<globVisitor> Ꮡv, @string path, @string absolutePath, nint depth, @string resolvedRealPath) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     @string realPath = default;
@@ -592,8 +572,6 @@ internal static void visit(this ж<globVisitor> Ꮡv, @string path, @string abso
     }
 }
 
-} partial class vfsmatch_package {
-
 internal static slice<@string> matchFiles(@string path, slice<@string> extensions, slice<@string> excludes, slice<@string> includes, bool useCaseSensitiveFileNames, @string currentDirectory, nint depth, vfs.FS host) {
     path = tspath.NormalizePath(path);
     currentDirectory = tspath.NormalizePath(currentDirectory);
@@ -625,9 +603,7 @@ partial struct SpecMatcher {
     internal slice<globPattern> patterns;
 }
 
-} partial class vfsmatchᴛSpecMatcher {
-
-public static bool MatchString(this ref SpecMatcher m, @string path) {
+internal static bool MatchString⁔(/*this*/ ref SpecMatcher m, @string path) {
     foreach (var i in range(len(m.patterns))) {
         if (m.patterns[i].matches(path)) {
             return true;
@@ -636,7 +612,7 @@ public static bool MatchString(this ref SpecMatcher m, @string path) {
     return false;
 }
 
-public static nint MatchIndex(this ref SpecMatcher m, @string path) {
+internal static nint MatchIndex⁔(/*this*/ ref SpecMatcher m, @string path) {
     foreach (var i in range(len(m.patterns))) {
         if (m.patterns[i].matches(path)) {
             return i;
@@ -644,8 +620,6 @@ public static nint MatchIndex(this ref SpecMatcher m, @string path) {
     }
     return -1;
 }
-
-} partial class vfsmatch_package {
 
 public static ж<SpecMatcher> NewSpecMatcher(slice<@string> specs, @string basePath, Usage usage, bool useCaseSensitiveFileNames) {
     if (len(specs) == 0) {

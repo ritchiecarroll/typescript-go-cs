@@ -15,7 +15,6 @@ using encoding;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static sourcemap_package;
 
 partial class sourcemap_package {
 
@@ -34,13 +33,9 @@ partial struct MappedPosition {
 
 internal static UntypedInt missingPosition => -1;
 
-} partial class sourcemapᴛMappedPosition {
-
-internal static bool isSourceMappedPosition(this ref MappedPosition m) {
+internal static bool isSourceMappedPosition⁔(/*this*/ ref MappedPosition m) {
     return m.sourceIndex != MissingSource && m.sourcePosition != missingPosition;
 }
-
-} partial class sourcemap_package {
 
 partial struct DocumentPositionMapper {
     internal bool useCaseSensitiveFileNames;
@@ -60,21 +55,27 @@ internal static ж<DocumentPositionMapper> createDocumentPositionMapper(Host hos
         sourceRoot = mapDirectory;
     }
     ref var generatedAbsoluteFilePath = ref heap<@string>(tspath.GetNormalizedAbsolutePath(sourceMap.File, mapDirectory), out var ᏑgeneratedAbsoluteFilePath);
-    var sourceFileAbsolutePaths = core.Map(sourceMap.Sources, @string (@string source) => tspath.GetNormalizedAbsolutePath(source, sourceRoot));
+    var sourceFileAbsolutePaths = core.Map(sourceMap.Sources, [GoFunc("createDocumentPositionMapper.func1")] @string (@string source) => tspath.GetNormalizedAbsolutePath(source, sourceRoot));
     ref var useCaseSensitiveFileNames = ref heap<bool>(host.UseCaseSensitiveFileNames(), out var ᏑuseCaseSensitiveFileNames);
     var sourceToSourceIndexMap = new map<@string, SourceIndex>(len(sourceFileAbsolutePaths));
     foreach (var (i, source) in range(sourceFileAbsolutePaths)) {
         sourceToSourceIndexMap[tspath.GetCanonicalFileName(source, useCaseSensitiveFileNames)] = (SourceIndex)i;
     }
 
-    slice<ж<MappedPosition>> decodedMappings = default;
+    ref var decodedMappings = ref heap<slice<ж<MappedPosition>>>(out var ᏑdecodedMappings);
     slice<ж<MappedPosition>> generatedMappings = default;
     var sourceMappings = new map<SourceIndex, slice<ж<SourceMappedPosition>>>();
 
     var decoder = DecodeMappings(sourceMap.Mappings);
-    foreach (var mapping in range<ж<Mapping>>(decoder.Values().Invoke)) {
+    // for mapping := range decoder.Values()
+    var seqᴛ1 = decoder.Values();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    var generatedAbsoluteFilePathʗ1 = generatedAbsoluteFilePath;
+    var sourceFileAbsolutePathsʗ1 = sourceFileAbsolutePaths;
+    seqᴛ1([GoFunc("createDocumentPositionMapper-range1")] (ж<Mapping> mapping) => {
+        rangeᴛ1.Enter();
         ref var generatedPosition = ref heap<nint>(-1, out var ᏑgeneratedPosition);
-        var lineInfo = host.GetECMALineInfo(generatedAbsoluteFilePath);
+        var lineInfo = host.GetECMALineInfo(generatedAbsoluteFilePathʗ1);
         if (lineInfo != nil) {
             generatedPosition = scanner.ComputePositionOfLineAndUTF16Character(
                 lineInfo.lineStarts,
@@ -86,7 +87,7 @@ internal static ж<DocumentPositionMapper> createDocumentPositionMapper(Host hos
 
         ref var sourcePosition = ref heap<nint>(-1, out var ᏑsourcePosition);
         if (mapping.IsSourceMapping()) {
-            var lineInfoΔ1 = host.GetECMALineInfo(sourceFileAbsolutePaths[mapping.SourceIndex]);
+            var lineInfoΔ1 = host.GetECMALineInfo(sourceFileAbsolutePathsʗ1[mapping.SourceIndex]);
             if (lineInfoΔ1 != nil) {
                 nint pos = scanner.ComputePositionOfLineAndUTF16Character(
                     lineInfoΔ1.lineStarts,
@@ -98,13 +99,15 @@ internal static ж<DocumentPositionMapper> createDocumentPositionMapper(Host hos
             }
         }
 
-        decodedMappings = append(decodedMappings, Ꮡ(new MappedPosition(
+        ᏑdecodedMappings.ValueSlot = append(ᏑdecodedMappings.ValueSlot, Ꮡ(new MappedPosition(
             generatedPosition: generatedPosition,
             sourceIndex: mapping.SourceIndex,
             sourcePosition: sourcePosition,
             nameIndex: mapping.NameIndex
         )));
-    }
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
     if (decoder.Error() != nil) {
         decodedMappings = default;
     }
@@ -124,16 +127,16 @@ internal static ж<DocumentPositionMapper> createDocumentPositionMapper(Host hos
         sourceMappings[sourceIndex] = list;
     }
     foreach (var (i, list) in sourceMappings) {
-        slices.SortFunc(list, (ж<SourceMappedPosition> a, ж<SourceMappedPosition> b) => {
+        slices.SortFunc(list, [GoFunc("createDocumentPositionMapper.func2")] (ж<SourceMappedPosition> a, ж<SourceMappedPosition> b) => {
             debug.Assert(a.sourceIndex == b.sourceIndex, "All source mappings should have the same source index");
             return a.sourcePosition - b.sourcePosition;
         });
-        sourceMappings[i] = core.DeduplicateSorted(list, (ж<SourceMappedPosition> a, ж<SourceMappedPosition> b) => a.generatedPosition == b.generatedPosition && a.sourceIndex == b.sourceIndex && a.sourcePosition == b.sourcePosition);
+        sourceMappings[i] = core.DeduplicateSorted(list, [GoFunc("createDocumentPositionMapper.func3")] (ж<SourceMappedPosition> a, ж<SourceMappedPosition> b) => a.generatedPosition == b.generatedPosition && a.sourceIndex == b.sourceIndex && a.sourcePosition == b.sourcePosition);
     }
 
     generatedMappings = decodedMappings;
-    slices.SortFunc(generatedMappings, (ж<MappedPosition> a, ж<MappedPosition> b) => a.generatedPosition - b.generatedPosition);
-    generatedMappings = core.DeduplicateSorted(generatedMappings, (ж<MappedPosition> a, ж<MappedPosition> b) => a.generatedPosition == b.generatedPosition && a.sourceIndex == b.sourceIndex && a.sourcePosition == b.sourcePosition);
+    slices.SortFunc(generatedMappings, [GoFunc("createDocumentPositionMapper.func4")] (ж<MappedPosition> a, ж<MappedPosition> b) => a.generatedPosition - b.generatedPosition);
+    generatedMappings = core.DeduplicateSorted(generatedMappings, [GoFunc("createDocumentPositionMapper.func5")] (ж<MappedPosition> a, ж<MappedPosition> b) => a.generatedPosition == b.generatedPosition && a.sourceIndex == b.sourceIndex && a.sourcePosition == b.sourcePosition);
 
     return Ꮡ(new DocumentPositionMapper(
         useCaseSensitiveFileNames: useCaseSensitiveFileNames,
@@ -150,9 +153,7 @@ partial struct DocumentPosition {
     public nint Pos;
 }
 
-} partial class sourcemapᴛDocumentPositionMapper {
-
-public static ж<DocumentPosition> GetSourcePosition(this ж<DocumentPositionMapper> Ꮡd, ж<DocumentPosition> Ꮡloc) {
+internal static ж<DocumentPosition> GetSourcePosition⁔(/*this*/ ж<DocumentPositionMapper> Ꮡd, ж<DocumentPosition> Ꮡloc) {
     ref var d = ref Ꮡd.DerefOrNull();
     ref var loc = ref Ꮡloc.DerefOrNull();
 
@@ -163,7 +164,7 @@ public static ж<DocumentPosition> GetSourcePosition(this ж<DocumentPositionMap
         return default;
     }
 
-    var (targetIndex, _) = slices.BinarySearchFunc(d.generatedMappings, loc.Pos, (ж<MappedPosition> m, nint pos) => m.generatedPosition - pos);
+    var (targetIndex, _) = slices.BinarySearchFunc(d.generatedMappings, loc.Pos, [GoFunc("(*DocumentPositionMapper).GetSourcePosition.func1")] (ж<MappedPosition> m, nint pos) => m.generatedPosition - pos);
 
     if (targetIndex < 0 || targetIndex >= len(d.generatedMappings)) {
         return default;
@@ -180,14 +181,15 @@ public static ж<DocumentPosition> GetSourcePosition(this ж<DocumentPositionMap
     ));
 }
 
-public static ж<DocumentPosition> GetGeneratedPosition(this ж<DocumentPositionMapper> Ꮡd, ж<DocumentPosition> Ꮡloc) {
+internal static ж<DocumentPosition> GetGeneratedPosition⁔(/*this*/ ж<DocumentPositionMapper> Ꮡd, ж<DocumentPosition> Ꮡloc) {
     ref var d = ref Ꮡd.DerefOrNull();
     ref var loc = ref Ꮡloc.DerefOrNull();
 
     if (Ꮡd == nil) {
         return default;
     }
-    var (sourceIndex, ok) = d.sourceToSourceIndexMap[tspath.GetCanonicalFileName(loc.FileName, d.useCaseSensitiveFileNames), ꟷ];
+    var evalᴛ1 = tspath.GetCanonicalFileName(loc.FileName, d.useCaseSensitiveFileNames);
+    var (sourceIndex, ok) = d.sourceToSourceIndexMap[evalᴛ1, ꟷ];
     if (!ok) {
         return default;
     }
@@ -195,7 +197,7 @@ public static ж<DocumentPosition> GetGeneratedPosition(this ж<DocumentPosition
         return default;
     }
     var sourceMappings = d.sourceMappings[sourceIndex];
-    var (targetIndex, _) = slices.BinarySearchFunc(sourceMappings, loc.Pos, (ж<SourceMappedPosition> m, nint pos) => m.sourcePosition - pos);
+    var (targetIndex, _) = slices.BinarySearchFunc(sourceMappings, loc.Pos, [GoFunc("(*DocumentPositionMapper).GetGeneratedPosition.func1")] (ж<SourceMappedPosition> m, nint pos) => m.sourcePosition - pos);
 
     if (targetIndex < 0 || targetIndex >= len(sourceMappings)) {
         return default;
@@ -212,11 +214,7 @@ public static ж<DocumentPosition> GetGeneratedPosition(this ж<DocumentPosition
     ));
 }
 
-} partial class sourcemap_package {
-
 public static ж<DocumentPositionMapper> GetDocumentPositionMapper(Host host, @string generatedFileName) {
-    var possibleMapLocationsᴷ = new stackAppend<@string>();
-
     @string mapFileName = tryGetSourceMappingURL(host, generatedFileName);
     if (mapFileName != ""u8) {
         var (base64Object, matched) = tryParseBase64Url(mapFileName); if (matched) {
@@ -231,7 +229,7 @@ public static ж<DocumentPositionMapper> GetDocumentPositionMapper(Host host, @s
 
     slice<@string> possibleMapLocations = default;
     if (mapFileName != ""u8) {
-        possibleMapLocations = append(possibleMapLocationsᴷ, possibleMapLocations, mapFileName);
+        possibleMapLocations = append(possibleMapLocations, mapFileName);
     }
     possibleMapLocations = append(possibleMapLocations, generatedFileName + ".map"u8);
     foreach (var (_, location) in range(possibleMapLocations)) {
@@ -249,7 +247,7 @@ internal static ж<DocumentPositionMapper> convertDocumentToSourceMapper(Host ho
         return default;
     }
 
-    if (core.Some(sourceMap.SourcesContent, (ж<@string> s) => s != nil)) {
+    if (core.Some(sourceMap.SourcesContent, [GoFunc("convertDocumentToSourceMapper.func1")] (ж<@string> s) => s != nil)) {
         return default;
     }
 
@@ -268,7 +266,7 @@ internal static ж<RawSourceMap> tryParseRawSourceMap(@string contents) {
     return sourceMap;
 }
 
-internal static @string tryGetSourceMappingURL(Host host, @string fileName) {
+internal static partial @string tryGetSourceMappingURL(Host host, @string fileName) {
     var lineInfo = host.GetECMALineInfo(fileName);
     return TryGetSourceMappingURL(lineInfo);
 }

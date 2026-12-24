@@ -86,7 +86,7 @@ internal static SubtreeFacts propagateBindingElementSubtreeFacts(ж<BindingEleme
     return (SubtreeFacts)(propagateSubtreeFacts(child) & ~((SubtreeFacts)SubtreeContainsRestOrSpread));
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(ж<Node> Ꮡchild) {
+internal static partial SubtreeFacts propagateSubtreeFacts(ж<Node> Ꮡchild) {
     ref var child = ref Ꮡchild.DerefOrNull();
 
     if (Ꮡchild == nil) {

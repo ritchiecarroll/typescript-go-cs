@@ -18,7 +18,6 @@ using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_packag
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
-using static json_package;
 
 partial class json_package {
 
@@ -116,10 +115,14 @@ internal static error newUnmarshalErrorAfter(ж<jsontext.Decoder> Ꮡd, reflect.
             byteOffset += (int64)len(tokOrVal);
         }
     }
-    return new SemanticErrorжerror(Ꮡ(new SemanticError(action: "unmarshal", ΔGoType: t, Err: toUnexpectedEOF(err),
+    var evalᴛ1 = toUnexpectedEOF(err);
+    var evalᴛ2 = export.Decoder(Ꮡd);
+    var evalᴛ3 = evalᴛ2.AppendStackPointer(default, -1);
+    var evalᴛ4 = ((jsontext.Value)tokOrVal).Kind();
+    return new SemanticErrorжerror(Ꮡ(new SemanticError(action: "unmarshal", ΔGoType: t, Err: evalᴛ1,
         ByteOffset: byteOffset,
-        JSONPointer: ((jsontext.Pointer)export.Decoder(Ꮡd).AppendStackPointer(default, -1)),
-        JSONKind: ((jsontext.Value)tokOrVal).Kind())));
+        JSONPointer: ((jsontext.Pointer)evalᴛ3),
+        JSONKind: evalᴛ4)));
 }
 
 internal static error newUnmarshalErrorAfterWithValue(ж<jsontext.Decoder> d, reflect.Type t, error err) {
@@ -216,16 +219,15 @@ internal static error wrapErrUnsupported(error err, @string what) {
     return err;
 }
 
-internal static Func<@string> errorModalVerb = sync.OnceValue(@string () => {
+internal static Func<@string> errorModalVerb;
+internal static void initᴛerrorModalVerb() { errorModalVerb = sync.OnceValue([GoFunc("init.func2")] @string () => {
     foreach (var (phrase, _) in new map<@string, EmptyStruct>{["cannot"] = new(), ["unable to"] = new()}) {
         return phrase;
     }
     return "";
-});
+}); }
 
-} partial class jsonᴛSemanticError {
-
-public static @string Error(this ref SemanticError e) {
+internal static @string Error⁔(/*this*/ ref SemanticError e) {
     ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);
     Ꮡsb.WriteString(errorPrefix);
     Ꮡsb.WriteString(errorModalVerb());
@@ -345,11 +347,9 @@ public static @string Error(this ref SemanticError e) {
     return sb.String();
 }
 
-public static error Unwrap(this ref SemanticError e) {
+internal static error Unwrap⁔(/*this*/ ref SemanticError e) {
     return e.Err;
 }
-
-} partial class json_package {
 
 internal static error newDuplicateNameError(jsontext.Pointer ptr, slice<byte> quotedName, int64 offset) {
     if (quotedName != nil) {

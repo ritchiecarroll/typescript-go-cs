@@ -44,6 +44,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.evaluator_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(astꓸBinaryOperatorToken))]
@@ -67,6 +72,7 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.evaluator_package;
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("evaluator", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/evaluator")]
 public static partial class evaluator_package
 {

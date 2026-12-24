@@ -12,7 +12,6 @@ using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.zeebo;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
-using static contentmapper_package;
 
 partial class contentmapper_package {
 
@@ -46,9 +45,7 @@ public static bool IsSupportedVirtualExtension(@string extension) {
     return supportedVirtualExtensions.Has(extension);
 }
 
-} partial class contentmapperᴛMapper {
-
-public static @string DiagnosticName(this ref Mapper m) {
+internal static @string DiagnosticName⁔(/*this*/ ref Mapper m) {
     switch (ᐧ) {
     case {} when m.Name != ""u8: {
         return m.Name;
@@ -62,14 +59,15 @@ public static @string DiagnosticName(this ref Mapper m) {
 
 }
 
-public static @string Identity(this ref Mapper m) {
+internal static @string Identity⁔(/*this*/ ref Mapper m) {
     if (m.ContributionID != ""u8) {
-        return m.ContributionID + " ("u8 + m.manifestIdentity() + ")"u8;
+        var evalᴛ1 = m.manifestIdentity();
+        return m.ContributionID + " ("u8 + evalᴛ1 + ")"u8;
     }
     return m.manifestIdentity();
 }
 
-internal static @string manifestIdentity(this ref Mapper m) {
+internal static @string manifestIdentity⁔(/*this*/ ref Mapper m) {
     switch (ᐧ) {
     case {} when m.Name == ""u8: {
         return "";
@@ -83,21 +81,19 @@ internal static @string manifestIdentity(this ref Mapper m) {
 
 }
 
-public static xxh3.Uint128 TransformIdentity(this ref Mapper m, ж<core.CompilerOptions> options) {
-    var bufᴷ = new stackAppend<byte>();
-
+internal static xxh3.Uint128 TransformIdentity⁔(/*this*/ ref Mapper m, ж<core.CompilerOptions> options) {
     var (declared, _) = m.MarshalDeclaredOptions(options);
     var (optionsJSON, _) = json.Marshal(declared.OrTypedNil());
     var buf = new slice<byte>(0, len(m.Identity()) + 2 + len(m.Options) + len(optionsJSON));
     buf = append(buf, m.Identity().ꓸꓸꓸ);
-    buf = append(bufᴷ, buf, (byte)0);
+    buf = append(buf, (byte)0);
     buf = appendꓸꓸꓸ(buf, m.Options);
     buf = append(buf, (byte)0);
     buf = appendꓸꓸꓸ(buf, optionsJSON);
     return xxh3.Hash128(buf);
 }
 
-public static (ж<collections.OrderedMap<@string, jsontext.Value>>, error) MarshalDeclaredOptions(this ref Mapper m, ж<core.CompilerOptions> options) {
+internal static (ж<collections.OrderedMap<@string, jsontext.Value>>, error) MarshalDeclaredOptions⁔(/*this*/ ref Mapper m, ж<core.CompilerOptions> options) {
     var @out = collections.NewOrderedMapWithSizeHint<@string, jsontext.Value>(len(m.CompilerOptions));
     if (options == nil || len(m.CompilerOptions) == 0) {
         return (@out, default);
@@ -122,9 +118,7 @@ public static (ж<collections.OrderedMap<@string, jsontext.Value>>, error) Marsh
     return (@out, default);
 }
 
-} partial class contentmapper_package {
-
-internal static Func<map<@string, nint>> compilerOptionFields = sync.OnceValue(map<@string, nint> () => {
+internal static Func<map<@string, nint>> compilerOptionFields = sync.OnceValue([GoFunc("init.func1")] map<@string, nint> () => {
     var t = reflect.TypeFor<core.CompilerOptions>();
     var fields = new map<@string, nint>(t.NumField());
     foreach (var i in range(t.NumField())) {

@@ -53,7 +53,7 @@ using static go.main_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/cmd/emitdemo/main.go", "main.cs", "ABsygoKCgoKUgoKCgpSCgoKUgqaCgoKUgg==", "42-45:1;47-47:2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/cmd/emitdemo/main.go", "main.cs", "ABoygoKCgoKUgoKCgpSCgoKUgqaCgoKUgg==", "42-45:1;47-47:2")]
 // </GoSourcePositionMaps>
 
 namespace go;
@@ -70,6 +70,14 @@ public static partial class main_package
     // <TypeAccessibility>
     internal partial struct output {}
     // </TypeAccessibility>
+
+    // Go initializes the packages of a program, then runs main. This program's packages initialize from
+    // ᴛᴛinit (package_init.cs), which the entry point runs before main, outside every
+    // module initializer. Registering it here, first, tells the imported packages that it will.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛprogram() => builtin.initProgram(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched

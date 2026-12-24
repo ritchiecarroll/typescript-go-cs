@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using strconv = strconv_package;
-using static core_package;
 
 partial class core_package {
 
@@ -27,13 +26,11 @@ internal static readonly @string _ModuleKind_name_0 = "NoneCommonJSAMDUMDSystemE
 internal static readonly @string _ModuleKind_name_1 = "ESNextNode16Node18Node20"u8;
 internal static readonly @string _ModuleKind_name_2 = "NodeNextPreserve"u8;
 
-internal static array<uint8> _ModuleKind_index_0 = new uint8[]{0, 4, 12, 15, 18, 24, 30, 36, 42}.array();
-internal static array<uint8> _ModuleKind_index_1 = new uint8[]{0, 6, 12, 18, 24}.array();
-internal static array<uint8> _ModuleKind_index_2 = new uint8[]{0, 8, 16}.array();
+internal static array<uint8> _ModuleKind_index_0 = array<uint8>([0, 4, 12, 15, 18, 24, 30, 36, 42]);
+internal static array<uint8> _ModuleKind_index_1 = array<uint8>([0, 6, 12, 18, 24]);
+internal static array<uint8> _ModuleKind_index_2 = array<uint8>([0, 8, 16]);
 
-} partial class coreᴛModuleKind {
-
-public static @string String(this ModuleKind i) {
+internal static @string String⁔(/*this*/ ModuleKind i) {
     switch (ᐧ) {
     case {} when 0 <= i && i <= 7: {
         return _ModuleKind_name_0.slice(_ModuleKind_index_0[i], _ModuleKind_index_0[i + 1]);
@@ -52,4 +49,4 @@ public static @string String(this ModuleKind i) {
 
 }
 
-} // end coreᴛModuleKind
+} // end core_package

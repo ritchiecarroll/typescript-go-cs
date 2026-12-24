@@ -12,7 +12,6 @@ using strings = strings_package;
 using utf8 = unicode.utf8_package;
 using io = io_package;
 using unicode;
-using static glob_package;
 
 partial class glob_package {
 
@@ -138,9 +137,7 @@ internal static (rune, nint, error) readRangeRune(@string input) {
 internal static error errBadRange = errors.New("'[' patterns must be of the form [x-y]");
 internal static error errInvalidUTF8 = errors.New("invalid UTF-8 encoding");
 
-} partial class globᴛGlob {
-
-internal static @string parseLiteral(this ref Glob g, @string pattern, bool nested) {
+internal static @string parseLiteral⁔(/*this*/ ref Glob g, @string pattern, bool nested) {
     @string specialChars = default;
     if (nested) {
         specialChars = "*?{[/},";
@@ -155,15 +152,13 @@ internal static @string parseLiteral(this ref Glob g, @string pattern, bool nest
     return pattern.slice(end);
 }
 
-public static @string String(this ref Glob g) {
+internal static @string String⁔(/*this*/ ref Glob g) {
     ref var b = ref heap(new strings.Builder(), out var Ꮡb);
     foreach (var (_, e) in range(g.elems)) {
         fmt.Fprint(new strings_BuilderжWriter(Ꮡb), e);
     }
     return b.String();
 }
-
-} partial class glob_package {
 
 partial struct slash {
 }
@@ -186,51 +181,26 @@ partial struct charRange {
     internal rune low, high;
 }
 
-} partial class globᴛslash {
-
-internal static @string String(this slash s) { return "/"; }
-
-} partial class globᴛliteral {
-
-internal static @string String(this literal l) { return (@string)l; }
-
-} partial class globᴛstar {
-
-internal static @string String(this star s) { return "*"; }
-
-} partial class globᴛanyChar {
-
-internal static @string String(this anyChar a) { return "?"; }
-
-} partial class globᴛstarStar {
-
-internal static @string String(this starStar s) { return "**"; }
-
-} partial class globᴛgroup {
-
-internal static @string String(this group g) {
-    var partsᴷ = new stackAppend<@string>();
-
+internal static @string String⁔(/*this*/ slash s) { return "/"; }
+internal static @string String⁔(/*this*/ literal l) { return (@string)l; }
+internal static @string String⁔(/*this*/ star s) { return "*"; }
+internal static @string String⁔(/*this*/ anyChar a) { return "?"; }
+internal static @string String⁔(/*this*/ starStar s) { return "**"; }
+internal static @string String⁔(/*this*/ group g) {
     slice<@string> parts = default;
     foreach (var (_, gΔ1) in range<ж<Glob>>(g)) {
-        parts = append(partsᴷ, parts, gΔ1.String());
+        parts = append(parts, gΔ1.String());
     }
     return "{"u8 + strings.Join(parts, ",") + "}"u8;
 }
 
-} partial class globᴛcharRange {
-
-internal static @string String(this charRange r) {
+internal static @string String⁔(/*this*/ charRange r) {
     return "["u8 + ((@string)r.low) + "-"u8 + ((@string)r.high) + "]"u8;
 }
 
-} partial class globᴛGlob {
-
-public static bool Match(this ref Glob g, @string input) {
+internal static bool Match⁔(/*this*/ ref Glob g, @string input) {
     return match(g.elems, input);
 }
-
-} partial class glob_package {
 
 internal static bool /*ok*/ match(slice<element> elems, @string input) {
     any elem = default;

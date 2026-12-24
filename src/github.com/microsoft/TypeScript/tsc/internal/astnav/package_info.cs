@@ -41,6 +41,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.astnav_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.ModifierList))]
@@ -56,11 +61,12 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.astnav_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/astnav/tokens.go", "tokens.cs", "AAoWgqaigoKUpoKqgqaCpgAAKJKGhpSCgoKUppKEgpSshpSCgpSsloKUgpSCgpSKlLTGppKClIKCgoK4goKCgoKCgqaCgoKCgpKClIKCgoKCgoK4lISGkoKCgoKUpqaCuKaCiIKGlKyCgpSCAAAegpSCgoKCgoKClIKCgpSUlIKCgqaClJSCgoK4ooKUpoKCgoKClJSCgoKmlJSCgoKUgrisgoKClKYABhqCpoKCgoKqkoSClIKUgpSUlIKClIKClIKUgoKUlKaCpoKCgpSCuJSUjIKEgoSCgoKCgqaCgpSmlKi8gpS4goKUlIKClKaigpSCgqaCqqKClIKSgpSCpoKCgoqSgpSCgpSCgoKUlJKCgoKClJSCgoKUgoKCpoKClKaUAAEQgoKClJSCgoSCgoKClIKCgoKClIKCloKCgoKUgoKCgoKmhIKCzIKClJaClKamgoKChJaCgoSUlIKCgoKClIKUgpSUgqaUnoKUhIKCgoKCiIKUlpSmiIKCgoKClLiCgoKUuNqClMqiAAIUooKUgpKCloKCgoKCgoKClIKmgoKmgoKmlIKogoKCgoKCgoKUgpQ=", "24-26:1;66-72:1;74-96:2;101-127:3;129-197:4;156-172:4.1;175-177:4.2;178-189:4.3;285-290:1;291-298:2;344-449:1;352-366:1.1;367-402:1.2;373-385:1.2.1;484-616:1;495-499:1.1;500-514:1.2;515-543:1.3;518-523:1.3.1;623-686:1;630-636:1.1;637-657:1.2;640-651:1.2.1;697-702:1;706-711:2;718-723:3;743-770:1", "", "61=IsJSDocKind/1/1/2,End/3/4/2,End/4/4/2;345=isValidPrecedingNode/1/1/1;547=Pos/1/1/1,End/1/3/1,End/2/3/1,End/3/3/1;633=IsJSDocLinkLike/1/1/4,IsJSDocTag/1/1/5")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/astnav/tokens.go", "tokens.cs", "AAoWgqaigoKUpoKqgqaCpgAAKJKGhpSCgoKUppKEgpSshpSCgpSsloKUgpSCgpSKlLTGppKClIKCgoK4goKCgoKCgqaCgoKCgpKClIKCgoKCgoK4lISGkoKCgoKUpqaCuKaCiIKGlKyCgpSCAAAegpSCgoKCgoKClIKCgpSUlIKCgqaClJSCgoK4ooKUpoKCgoKClJSCgoKmlJSCgoKUgrisgoKClKYABhqCpoKCgoKqkoSClIKUgpSUlIKClIKClIKUgoKUlKaCpoKCgpSCuJSUjIKEgoSCgoKCgqaCgpSmlKi8gpS4goKUlIKClKaigpSCgqaCqqKClIKCgpSCpoKCgoqSgpSCgpSCgoKUlJKCgoKClJSCgoKUgoKCpoKClKaUAAEQgoKClJSCgoSCgoKClIKCgoKClIKCloKCgoKUgoKCgoKmhIKCzIKClJaClKamgoKChJaCgoSUlIKCgoKClIKUgpSUgqaUnoKUhIKCgoKCiIKUlpSmiIKCgoKClLiCgoKUuNqClMqiAAIUooKUgpKCloKCgoKCgoKClIKmgoKmgoKmlIKogoKCgoKCgoKUgpQ=", "24-26:1;66-72:1;74-96:2;101-127:3;129-197:4;156-172:4.1;175-177:4.2;178-189:4.3;285-290:1;291-298:2;344-449:1;352-366:1.1;367-402:1.2;373-385:1.2.1;484-616:1;495-499:1.1;500-514:1.2;515-543:1.3;518-523:1.3.1;623-686:1;630-636:1.1;637-657:1.2;640-651:1.2.1;697-702:1;706-711:2;718-723:3;743-770:1", "", "61=IsJSDocKind/1/1/2,End/3/4/2,End/4/4/2;345=isValidPrecedingNode/1/1/1;546=Pos/1/1/1,End/1/3/1,End/2/3/1,End/3/3/1;632=IsJSDocLinkLike/1/1/4,IsJSDocTag/1/1/5")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("astnav", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/astnav")]
 public static partial class astnav_package
 {

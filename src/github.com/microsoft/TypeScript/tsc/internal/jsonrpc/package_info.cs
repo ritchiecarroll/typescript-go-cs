@@ -15,6 +15,9 @@ global using jsonꓸValue = go.github.com.go_json_experiment.json.jsontext_packa
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -44,6 +47,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(ID))]
@@ -56,12 +64,15 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsonrpc/baseproto.go", "baseproto.cs", "AAwggoIABRKC7IKUgoKCgpSmgqaCgqaCgoKUgsqCpoKAgrYACBKC7IKAgqSAgqQ=", "", "", "22=NewReader/1/1/1;82=NewWriter/1/1/1")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsonrpc/jsonrpc.go", "jsonrpc.cs", "ABQkgsa0goKUAAkUgoKUqIKogsaCgpSmgoKUpqKCgpSmooKUpoKClAARIKKClIKClKaCABtCgoKUgpSogqiCqII=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsonrpc/baseproto.go", "baseproto.cs", "AAsggoIABRKCzIKUgoKCgpSmgqaCgqaCgoKUgsqCpoKAgrYABhKCzIKAgqSAgqQ=", "", "", "21=NewReader/1/1/1;77=NewWriter/1/1/1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsonrpc/jsonrpc.go", "jsonrpc.cs", "ABEkgqaUgoKUAAcUgoKUqIKogqaCgpSmgoKUpqKCgpSmooKUpoKClAANIKKClIKClKaCABdCgoKUgpSogqiCqII=")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.jsonrpc_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("jsonrpc", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/jsonrpc")]
 public static partial class jsonrpc_package
 {
@@ -72,7 +83,7 @@ public static partial class jsonrpc_package
     // via declarations below.
 
     // <TypeAccessibility>
-    public partial struct ID {}
+    [GoBoxViews] public partial struct ID {}
     public partial struct IntegerOrString {}
     public partial struct JSONRPCVersion {}
     public partial struct Message {}
@@ -108,10 +119,44 @@ public static partial class jsonrpc_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(jsonrpc_package.ID)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonrpcᴛID;
-[GoMethodHost(typeof(jsonrpc_package.JSONRPCVersion)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonrpcᴛJSONRPCVersion;
-[GoMethodHost(typeof(jsonrpc_package.Message)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonrpcᴛMessage;
-[GoMethodHost(typeof(jsonrpc_package.Reader)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonrpcᴛReader;
-[GoMethodHost(typeof(jsonrpc_package.ResponseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonrpcᴛResponseError;
-[GoMethodHost(typeof(jsonrpc_package.Writer)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonrpcᴛWriter;
+[GoMethodHost(typeof(jsonrpc_package.ID)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonrpcᴛID;
+[GoMethodHost(typeof(jsonrpc_package.JSONRPCVersion)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonrpcᴛJSONRPCVersion;
+[GoMethodHost(typeof(jsonrpc_package.Message)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonrpcᴛMessage;
+[GoMethodHost(typeof(jsonrpc_package.Reader)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonrpcᴛReader;
+[GoMethodHost(typeof(jsonrpc_package.ResponseError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonrpcᴛResponseError;
+[GoMethodHost(typeof(jsonrpc_package.Writer)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonrpcᴛWriter;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class jsonrpcᴛID {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ref ID id) => jsonrpc_package.String⁔(ref id);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalJSON(this ref ID id) => jsonrpc_package.MarshalJSON⁔(ref id);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalJSON(this ж<ID> Ꮡid, slice<byte> data) => jsonrpc_package.UnmarshalJSON⁔(Ꮡid, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (int32, bool) TryInt(this ж<ID> Ꮡid) => jsonrpc_package.TryInt⁔(Ꮡid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static int32 MustInt(this ref ID id) => jsonrpc_package.MustInt⁔(ref id);
+}
+partial class jsonrpcᴛJSONRPCVersion {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalJSON(this JSONRPCVersion _) => jsonrpc_package.MarshalJSON⁔(_);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalJSON(this ref JSONRPCVersion _, slice<byte> data) => jsonrpc_package.UnmarshalJSON⁔(ref _, data);
+}
+partial class jsonrpcᴛMessage {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static MessageKind Kind(this ref Message m) => jsonrpc_package.Kind⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsRequest(this ref Message m) => jsonrpc_package.IsRequest⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsNotification(this ref Message m) => jsonrpc_package.IsNotification⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsResponse(this ref Message m) => jsonrpc_package.IsResponse⁔(ref m);
+}
+partial class jsonrpcᴛReader {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Read(this ref Reader r) => jsonrpc_package.Read⁔(ref r);
+}
+partial class jsonrpcᴛResponseError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ж<ResponseError> Ꮡr) => jsonrpc_package.String⁔(Ꮡr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ж<ResponseError> Ꮡr) => jsonrpc_package.Error⁔(Ꮡr);
+}
+partial class jsonrpcᴛWriter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Write(this ref Writer w, slice<byte> data) => jsonrpc_package.Write⁔(ref w, data);
+}
+// </MethodForwarders>

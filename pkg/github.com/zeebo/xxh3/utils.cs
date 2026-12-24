@@ -10,7 +10,6 @@ using binary = encoding.binary_package;
 using bits = math.bits_package;
 using encoding;
 using math;
-using static xxh3_package;
 
 partial class xxh3_package {
 
@@ -18,18 +17,14 @@ partial struct Uint128 {
     public uint64 Hi, Lo;
 }
 
-} partial class xxh3ᴛUint128 {
-
-public static array<byte> Bytes(this Uint128 u) {
-    return new byte[]{
+internal static /*[16]*/ array<byte> Bytes⁔(/*this*/ Uint128 u) {
+    return array<byte>([
         (byte)(u.Hi >> 0x38), (byte)(u.Hi >> 0x30), (byte)(u.Hi >> 0x28), (byte)(u.Hi >> 0x20),
         (byte)(u.Hi >> 0x18), (byte)(u.Hi >> 0x10), (byte)(u.Hi >> 0x08), (byte)u.Hi,
         (byte)(u.Lo >> 0x38), (byte)(u.Lo >> 0x30), (byte)(u.Lo >> 0x28), (byte)(u.Lo >> 0x20),
         (byte)(u.Lo >> 0x18), (byte)(u.Lo >> 0x10), (byte)(u.Lo >> 0x08), (byte)u.Lo
-    }.array();
+    ]);
 }
-
-} partial class xxh3_package {
 
 partial struct ptr {
     internal slice<byte> b;
@@ -37,12 +32,8 @@ partial struct ptr {
     internal bool def;
 }
 
-} partial class xxh3ᴛptr {
-
-internal static ptr add(this ptr p, ui n) { return new ptr(p.b, p.o + n, p.def); }
-internal static ptr sub(this ptr p, ui n) { return new ptr(p.b, p.o - n, p.def); }
-
-} partial class xxh3_package {
+internal static ptr add⁔(/*this*/ ptr p, ui n) { return new ptr(p.b, p.o + n, p.def); }
+internal static ptr sub⁔(/*this*/ ptr p, ui n) { return new ptr(p.b, p.o - n, p.def); }
 
 partial struct str {
     internal ptr p;

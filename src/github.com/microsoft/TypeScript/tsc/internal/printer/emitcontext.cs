@@ -10,8 +10,7 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.sync;
 using iter = iter_package;
-using ꓸꓸꓸжEmitHelper = Span<ж<printer_package.EmitHelper>>;
-using static printer_package;
+using ꓸꓸꓸжEmitHelper = variadic<ж<printer_package.EmitHelper>>;
 
 partial class printer_package {
 
@@ -48,38 +47,36 @@ public static ж<EmitContext> NewEmitContext() {
 }
 
 internal static readonly ж<sync.Pool> ᏑemitContextPool = new StaticBox<sync.Pool>(new sync.Pool(
-    New: () => NewEmitContext().OrTypedNil()
+    New: [GoFunc("init.func1")] () => NewEmitContext().OrTypedNil()
 ));
 internal static ref sync.Pool emitContextPool => ref ((StaticBox<sync.Pool>)ᏑemitContextPool).ValueSlot;
 
 public static (ж<EmitContext>, Action) GetEmitContext() {
     var c = ᏑemitContextPool.Get()._<ж<EmitContext>>();
     var cʗ1 = c;
-    return (c, () => {
+    return (c, [GoFunc("GetEmitContext.func1")] () => {
         cʗ1.Reset();
         ᏑemitContextPool.Put(cʗ1.OrTypedNil());
     });
 }
 
-} partial class printerᴛEmitContext {
-
-public static void Reset(this ref EmitContext c) {
+internal static void Reset⁔(/*this*/ ref EmitContext c) {
     c = new EmitContext(
         Factory: c.Factory
     );
 }
 
-internal static void onCreate(this ref EmitContext c, ж<ast.Node> Ꮡnode) {
+internal static void onCreate⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     node.Flags |= (ast.NodeFlags)(ast.NodeFlagsSynthesized);
 }
 
-internal static void onUpdate(this ref EmitContext c, ж<ast.Node> updated, ж<ast.Node> original) {
+internal static void onUpdate⁔(/*this*/ ref EmitContext c, ж<ast.Node> updated, ж<ast.Node> original) {
     c.SetOriginal(updated, original);
 }
 
-internal static void onClone(this ref EmitContext c, ж<ast.Node> updated, ж<ast.Node> original) {
+internal static void onClone⁔(/*this*/ ref EmitContext c, ж<ast.Node> updated, ж<ast.Node> original) {
     c.SetOriginal(updated, original);
     if (ast.IsIdentifier(updated) || ast.IsPrivateIdentifier(updated)) {
         var autoGenerate = c.autoGenerate[original]; if (autoGenerate != nil) {
@@ -89,7 +86,7 @@ internal static void onClone(this ref EmitContext c, ж<ast.Node> updated, ж<as
     }
 }
 
-public static ж<ast.NodeVisitor> NewNodeVisitor(this ж<EmitContext> Ꮡc, Func<ж<ast.Node>, ж<ast.Node>> visit) {
+internal static ж<ast.NodeVisitor> NewNodeVisitor⁔(/*this*/ ж<EmitContext> Ꮡc, Func<ж<ast.Node>, ж<ast.Node>> visit) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return ast.NewNodeVisitor(visit, c.Factory.of(NodeFactory.ᏑΔNodeFactory).AsNodeFactory(), new ast.NodeVisitorHooks(
@@ -101,19 +98,20 @@ public static ж<ast.NodeVisitor> NewNodeVisitor(this ж<EmitContext> Ꮡc, Func
     ));
 }
 
-public static void StartVariableEnvironment(this ref EmitContext c) {
+internal static void StartVariableEnvironment⁔(/*this*/ ref EmitContext c) {
     c.varScopeStack.Push(Ꮡ(new varScope()));
     c.StartLexicalEnvironment();
 }
 
-public static slice<ж<astꓸStatement>> EndVariableEnvironment(this ref EmitContext c) {
+internal static slice<ж<astꓸStatement>> EndVariableEnvironment⁔(/*this*/ ref EmitContext c) {
     var scope = c.varScopeStack.Pop();
     slice<ж<astꓸStatement>> statements = default;
     if (len(scope.functions) > 0) {
         statements = slices.Clone<slice<ж<astꓸFunctionDeclarationNode>>, ж<astꓸFunctionDeclarationNode>>(scope.functions);
     }
     if (len(scope.variables) > 0) {
-        var varDeclList = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(scope.variables), ast.NodeFlagsNone);
+        var evalᴛ1 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(scope.variables);
+        var varDeclList = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ1, ast.NodeFlagsNone);
         var varStatement = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, varDeclList);
         c.SetEmitFlags(varStatement, EFCustomPrologue);
         statements = append(statements, varStatement);
@@ -124,7 +122,7 @@ public static slice<ж<astꓸStatement>> EndVariableEnvironment(this ref EmitCon
     return appendꓸꓸꓸ(statements, c.EndLexicalEnvironment());
 }
 
-public static ж<astꓸStatementList> EndAndMergeVariableEnvironmentList(this ж<EmitContext> Ꮡc, ж<astꓸStatementList> Ꮡstatements) {
+internal static ж<astꓸStatementList> EndAndMergeVariableEnvironmentList⁔(/*this*/ ж<EmitContext> Ꮡc, ж<astꓸStatementList> Ꮡstatements) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var statements = ref Ꮡstatements.DerefOrNull();
 
@@ -142,18 +140,18 @@ public static ж<astꓸStatementList> EndAndMergeVariableEnvironmentList(this ж
     return Ꮡstatements;
 }
 
-public static slice<ж<astꓸStatement>> EndAndMergeVariableEnvironment(this ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
+internal static slice<ж<astꓸStatement>> EndAndMergeVariableEnvironment⁔(/*this*/ ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
     var (result, _) = Ꮡc.endAndMergeVariableEnvironment(statements);
     return result;
 }
 
-internal static (slice<ж<astꓸStatement>>, bool) endAndMergeVariableEnvironment(this ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
+internal static (slice<ж<astꓸStatement>>, bool) endAndMergeVariableEnvironment⁔(/*this*/ ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.mergeEnvironment(statements, c.EndVariableEnvironment());
 }
 
-public static void AddVariableDeclaration(this ref EmitContext c, ж<astꓸIdentifierNode> name) {
+internal static void AddVariableDeclaration⁔(/*this*/ ref EmitContext c, ж<astꓸIdentifierNode> name) {
     var varDecl = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(name, nil, nil, nil);
     c.SetEmitFlags(varDecl, EFNoNestedSourceMaps);
     var scope = c.varScopeStack.Peek();
@@ -163,21 +161,22 @@ public static void AddVariableDeclaration(this ref EmitContext c, ж<astꓸIdent
     }
 }
 
-public static void AddHoistedFunctionDeclaration(this ref EmitContext c, ж<astꓸFunctionDeclarationNode> node) {
+internal static void AddHoistedFunctionDeclaration⁔(/*this*/ ref EmitContext c, ж<astꓸFunctionDeclarationNode> node) {
     c.SetEmitFlags(node, EFCustomPrologue);
     var scope = c.varScopeStack.Peek();
     scope.functions = append(scope.functions, node);
 }
 
-public static void StartLexicalEnvironment(this ref EmitContext c) {
+internal static void StartLexicalEnvironment⁔(/*this*/ ref EmitContext c) {
     c.letScopeStack.Push(Ꮡ(new varScope()));
 }
 
-public static slice<ж<astꓸStatement>> EndLexicalEnvironment(this ref EmitContext c) {
+internal static slice<ж<astꓸStatement>> EndLexicalEnvironment⁔(/*this*/ ref EmitContext c) {
     var scope = c.letScopeStack.Pop();
     slice<ж<astꓸStatement>> statements = default;
     if (len(scope.variables) > 0) {
-        var varDeclList = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(scope.variables), ast.NodeFlagsLet);
+        var evalᴛ1 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(scope.variables);
+        var varDeclList = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ1, ast.NodeFlagsLet);
         var varStatement = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, varDeclList);
         c.SetEmitFlags(varStatement, EFCustomPrologue);
         statements = append(statements, varStatement);
@@ -185,7 +184,7 @@ public static slice<ж<astꓸStatement>> EndLexicalEnvironment(this ref EmitCont
     return statements;
 }
 
-public static ж<astꓸStatementList> EndAndMergeLexicalEnvironmentList(this ж<EmitContext> Ꮡc, ж<astꓸStatementList> Ꮡstatements) {
+internal static ж<astꓸStatementList> EndAndMergeLexicalEnvironmentList⁔(/*this*/ ж<EmitContext> Ꮡc, ж<astꓸStatementList> Ꮡstatements) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var statements = ref Ꮡstatements.DerefOrNull();
 
@@ -203,25 +202,25 @@ public static ж<astꓸStatementList> EndAndMergeLexicalEnvironmentList(this ж<
     return Ꮡstatements;
 }
 
-public static slice<ж<astꓸStatement>> EndAndMergeLexicalEnvironment(this ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
+internal static slice<ж<astꓸStatement>> EndAndMergeLexicalEnvironment⁔(/*this*/ ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
     var (result, _) = Ꮡc.endAndMergeLexicalEnvironment(statements);
     return result;
 }
 
-internal static (slice<ж<astꓸStatement>>, bool) endAndMergeLexicalEnvironment(this ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
+internal static (slice<ж<astꓸStatement>>, bool) endAndMergeLexicalEnvironment⁔(/*this*/ ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.mergeEnvironment(statements, c.EndLexicalEnvironment());
 }
 
-public static void AddLexicalDeclaration(this ref EmitContext c, ж<astꓸIdentifierNode> name) {
+internal static void AddLexicalDeclaration⁔(/*this*/ ref EmitContext c, ж<astꓸIdentifierNode> name) {
     var varDecl = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(name, nil, nil, nil);
     c.SetEmitFlags(varDecl, EFNoNestedSourceMaps);
     var scope = c.letScopeStack.Peek();
     scope.variables = append(scope.variables, varDecl);
 }
 
-public static ж<astꓸStatementList> MergeEnvironmentList(this ж<EmitContext> Ꮡc, ж<astꓸStatementList> Ꮡstatements, slice<ж<astꓸStatement>> declarations) {
+internal static ж<astꓸStatementList> MergeEnvironmentList⁔(/*this*/ ж<EmitContext> Ꮡc, ж<astꓸStatementList> Ꮡstatements, slice<ж<astꓸStatement>> declarations) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var statements = ref Ꮡstatements.DerefOrNull();
 
@@ -233,12 +232,12 @@ public static ж<astꓸStatementList> MergeEnvironmentList(this ж<EmitContext> 
     return Ꮡstatements;
 }
 
-public static slice<ж<astꓸStatement>> MergeEnvironment(this ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements, slice<ж<astꓸStatement>> declarations) {
+internal static slice<ж<astꓸStatement>> MergeEnvironment⁔(/*this*/ ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements, slice<ж<astꓸStatement>> declarations) {
     var (result, _) = Ꮡc.mergeEnvironment(statements, declarations);
     return result;
 }
 
-internal static (slice<ж<astꓸStatement>>, bool) mergeEnvironment(this ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements, slice<ж<astꓸStatement>> declarations) {
+internal static (slice<ж<astꓸStatement>>, bool) mergeEnvironment⁔(/*this*/ ж<EmitContext> Ꮡc, slice<ж<astꓸStatement>> statements, slice<ж<astꓸStatement>> declarations) {
     if (len(declarations) == 0) {
         return (statements, false);
     }
@@ -297,15 +296,13 @@ internal static (slice<ж<astꓸStatement>>, bool) mergeEnvironment(this ж<Emit
     return (left, changed);
 }
 
-internal static bool isCustomPrologue(this ref EmitContext c, ж<astꓸStatement> node) {
+internal static bool isCustomPrologue⁔(/*this*/ ref EmitContext c, ж<astꓸStatement> node) {
     return (EmitFlags)(c.EmitFlags(node) & EFCustomPrologue) != 0;
 }
 
-internal static bool isHoistedFunction(this ref EmitContext c, ж<astꓸStatement> node) {
+internal static bool isHoistedFunction⁔(/*this*/ ref EmitContext c, ж<astꓸStatement> node) {
     return c.isCustomPrologue(node) && ast.IsFunctionDeclaration(node);
 }
-
-} partial class printer_package {
 
 internal static bool isHoistedVariable(ж<astꓸVariableDeclarationNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -313,15 +310,13 @@ internal static bool isHoistedVariable(ж<astꓸVariableDeclarationNode> Ꮡnode
     return ast.IsIdentifier(node.Name()) && node.Initializer() == nil;
 }
 
-} partial class printerᴛEmitContext {
-
-internal static bool isHoistedVariableStatement(this ref EmitContext c, ж<astꓸStatement> Ꮡnode) {
+internal static bool isHoistedVariableStatement⁔(/*this*/ ref EmitContext c, ж<astꓸStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return c.isCustomPrologue(Ꮡnode) && ast.IsVariableStatement(Ꮡnode) && core.Every<ж<ast.Node>>(node.AsVariableStatement().DeclarationList.AsVariableDeclarationList().Declarations.Nodes, isHoistedVariable);
 }
 
-public static bool HasAutoGenerateInfo(this ref EmitContext c, ж<astꓸMemberName> node) {
+internal static bool HasAutoGenerateInfo⁔(/*this*/ ref EmitContext c, ж<astꓸMemberName> node) {
     if (node != nil) {
         var (_, ok) = c.autoGenerate[node, ꟷ];
         return ok;
@@ -329,21 +324,21 @@ public static bool HasAutoGenerateInfo(this ref EmitContext c, ж<astꓸMemberNa
     return false;
 }
 
-public static ж<AutoGenerateInfo> GetAutoGenerateInfo(this ref EmitContext c, ж<astꓸMemberName> name) {
+internal static ж<AutoGenerateInfo> GetAutoGenerateInfo⁔(/*this*/ ref EmitContext c, ж<astꓸMemberName> name) {
     if (name == nil) {
         return default;
     }
     return c.autoGenerate[name];
 }
 
-public static ж<ast.Node> GetNodeForGeneratedName(this ref EmitContext c, ж<astꓸMemberName> name) {
+internal static ж<ast.Node> GetNodeForGeneratedName⁔(/*this*/ ref EmitContext c, ж<astꓸMemberName> name) {
     var autoGenerate = c.autoGenerate[name]; if (autoGenerate != nil && autoGenerate.Flags.IsNode()) {
         return c.getNodeForGeneratedNameWorker(autoGenerate.Node, autoGenerate.Id);
     }
     return name;
 }
 
-internal static ж<ast.Node> getNodeForGeneratedNameWorker(this ref EmitContext c, ж<ast.Node> Ꮡnode, AutoGenerateId autoGenerateId) {
+internal static ж<ast.Node> getNodeForGeneratedNameWorker⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode, AutoGenerateId autoGenerateId) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var original = c.Original(Ꮡnode);
@@ -364,8 +359,6 @@ internal static ж<ast.Node> getNodeForGeneratedNameWorker(this ref EmitContext 
     return Ꮡnode;
 }
 
-} partial class printer_package {
-
 partial struct AutoGenerateOptions {
     public GeneratedIdentifierFlags Flags;
     public @string Prefix;
@@ -385,17 +378,15 @@ partial struct AutoGenerateInfo {
     public ж<ast.Node> Node;
 }
 
-} partial class printerᴛEmitContext {
-
-public static void SetOriginal(this ref EmitContext c, ж<ast.Node> node, ж<ast.Node> original) {
+internal static void SetOriginal⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ж<ast.Node> original) {
     c.SetOriginalEx(node, original, false);
 }
 
-public static void UnsetOriginal(this ref EmitContext c, ж<ast.Node> node) {
+internal static void UnsetOriginal⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     delete(c.original, node);
 }
 
-public static void SetOriginalEx(this ref EmitContext c, ж<ast.Node> node, ж<ast.Node> Ꮡoriginal, bool allowOverwrite) {
+internal static void SetOriginalEx⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ж<ast.Node> Ꮡoriginal, bool allowOverwrite) {
     ref var original = ref Ꮡoriginal.DerefOrNull();
 
     if (Ꮡoriginal == nil) {
@@ -419,11 +410,11 @@ public static void SetOriginalEx(this ref EmitContext c, ж<ast.Node> node, ж<a
     }
 }
 
-public static ж<ast.Node> Original(this ref EmitContext c, ж<ast.Node> node) {
+internal static ж<ast.Node> Original⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     return c.original[node];
 }
 
-public static ж<ast.Node> MostOriginal(this ref EmitContext c, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> MostOriginal⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (Ꮡnode != nil) {
@@ -436,7 +427,7 @@ public static ж<ast.Node> MostOriginal(this ref EmitContext c, ж<ast.Node> Ꮡ
     return Ꮡnode;
 }
 
-public static ж<ast.Node> ParseNode(this ref EmitContext c, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> ParseNode⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡnode = c.MostOriginal(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
@@ -446,7 +437,7 @@ public static ж<ast.Node> ParseNode(this ref EmitContext c, ж<ast.Node> Ꮡnod
     return default;
 }
 
-public static bool IsFileLevelUniqueName(this ref EmitContext c, ж<ast.SourceFile> ᏑsourceFile, @string name, Func<@string, bool> hasGlobalName) {
+internal static partial bool IsFileLevelUniqueName⁔(/*this*/ ref EmitContext c, ж<ast.SourceFile> ᏑsourceFile, @string name, Func<@string, bool> hasGlobalName) {
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
     if (hasGlobalName != nil && hasGlobalName(name)) {
@@ -455,8 +446,6 @@ public static bool IsFileLevelUniqueName(this ref EmitContext c, ж<ast.SourceFi
     ᏑsourceFile = c.MostOriginal(ᏑsourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()).AsSourceFile(); sourceFile = ref ᏑsourceFile.DerefOrNull();
     return !ᏑsourceFile.HasIdentifier(name);
 }
-
-} partial class printer_package {
 
 partial struct emitNodeFlags /*num:uint32*/;
 
@@ -494,9 +483,7 @@ partial struct emitNode {
     internal ж<SnippetElement> snippetElement;
 }
 
-} partial class printerᴛemitNode {
-
-internal static void copyFrom(this ref emitNode e, ж<emitNode> Ꮡsource) {
+internal static void copyFrom⁔(/*this*/ ref emitNode e, ж<emitNode> Ꮡsource) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     e.flags = source.flags;
@@ -512,37 +499,35 @@ internal static void copyFrom(this ref emitNode e, ж<emitNode> Ꮡsource) {
     }
 }
 
-} partial class printerᴛEmitContext {
-
-public static EmitFlags EmitFlags(this ref EmitContext c, ж<ast.Node> node) {
+internal static EmitFlags EmitFlags⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     var emitNode = c.emitNodes.TryGet(node); if (emitNode != nil) {
         return emitNode.emitFlags;
     }
     return EFNone;
 }
 
-public static void SetEmitFlags(this ref EmitContext c, ж<ast.Node> node, EmitFlags flags) {
+internal static void SetEmitFlags⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, EmitFlags flags) {
     c.emitNodes.Get(node).emitFlags = flags;
 }
 
-public static void AddEmitFlags(this ref EmitContext c, ж<ast.Node> node, EmitFlags flags) {
+internal static void AddEmitFlags⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, EmitFlags flags) {
     c.emitNodes.Get(node).emitFlags |= (EmitFlags)(flags);
 }
 
-public static ж<SnippetElement> SnippetElement(this ref EmitContext c, ж<ast.Node> node) {
+internal static ж<SnippetElement> SnippetElement⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     var emitNode = c.emitNodes.TryGet(node); if (emitNode != nil) {
         return emitNode.snippetElement;
     }
     return default;
 }
 
-public static void SetSnippetElement(this ref EmitContext c, ж<ast.Node> node, SnippetElement snippetElementʗp) {
+internal static void SetSnippetElement⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, SnippetElement snippetElementʗp) {
     ref var snippetElement = ref heap(snippetElementʗp, out var ᏑsnippetElement);
 
     c.emitNodes.Get(node).snippetElement = ᏑsnippetElement;
 }
 
-public static core.TextRange CommentRange(this ref EmitContext c, ж<ast.Node> Ꮡnode) {
+internal static core.TextRange CommentRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var emitNode = c.emitNodes.TryGet(Ꮡnode); if (emitNode != nil && (emitNodeFlags)(emitNode.flags & hasCommentRange) != 0) {
@@ -551,17 +536,17 @@ public static core.TextRange CommentRange(this ref EmitContext c, ж<ast.Node> �
     return node.Loc;
 }
 
-public static void SetCommentRange(this ref EmitContext c, ж<ast.Node> node, core.TextRange loc) {
+internal static void SetCommentRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, core.TextRange loc) {
     var emitNode = c.emitNodes.Get(node);
     emitNode.commentRange = loc;
     emitNode.flags |= (emitNodeFlags)(hasCommentRange);
 }
 
-public static void AssignCommentRange(this ref EmitContext c, ж<ast.Node> to, ж<ast.Node> from) {
+internal static void AssignCommentRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> to, ж<ast.Node> from) {
     c.SetCommentRange(to, c.CommentRange(from));
 }
 
-public static core.TextRange SourceMapRange(this ref EmitContext c, ж<ast.Node> Ꮡnode) {
+internal static core.TextRange SourceMapRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var emitNode = c.emitNodes.TryGet(Ꮡnode); if (emitNode != nil && (emitNodeFlags)(emitNode.flags & hasSourceMapRange) != 0) {
@@ -570,17 +555,17 @@ public static core.TextRange SourceMapRange(this ref EmitContext c, ж<ast.Node>
     return node.Loc;
 }
 
-public static void SetSourceMapRange(this ref EmitContext c, ж<ast.Node> node, core.TextRange loc) {
+internal static void SetSourceMapRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, core.TextRange loc) {
     var emitNode = c.emitNodes.Get(node);
     emitNode.sourceMapRange = loc;
     emitNode.flags |= (emitNodeFlags)(hasSourceMapRange);
 }
 
-public static void AssignSourceMapRange(this ref EmitContext c, ж<ast.Node> to, ж<ast.Node> from) {
+internal static void AssignSourceMapRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> to, ж<ast.Node> from) {
     c.SetSourceMapRange(to, c.SourceMapRange(from));
 }
 
-public static void AssignCommentAndSourceMapRanges(this ref EmitContext c, ж<ast.Node> to, ж<ast.Node> from) {
+internal static void AssignCommentAndSourceMapRanges⁔(/*this*/ ref EmitContext c, ж<ast.Node> to, ж<ast.Node> from) {
     var emitNode = c.emitNodes.Get(to);
     var commentRange = c.CommentRange(from);
     var sourceMapRange = c.SourceMapRange(from);
@@ -589,7 +574,7 @@ public static void AssignCommentAndSourceMapRanges(this ref EmitContext c, ж<as
     emitNode.flags |= (emitNodeFlags)((emitNodeFlags)(hasCommentRange | hasSourceMapRange));
 }
 
-public static (core.TextRange, bool) TokenSourceMapRange(this ref EmitContext c, ж<ast.Node> node, ast.Kind kind) {
+internal static (core.TextRange, bool) TokenSourceMapRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ast.Kind kind) {
     var emitNode = c.emitNodes.TryGet(node); if (emitNode != nil && emitNode.tokenSourceMapRanges != nil) {
         var (loc, ok) = emitNode.tokenSourceMapRanges[kind, ꟷ]; if (ok) {
             return (loc, true);
@@ -598,7 +583,7 @@ public static (core.TextRange, bool) TokenSourceMapRange(this ref EmitContext c,
     return (new core.TextRange(), false);
 }
 
-public static void SetTokenSourceMapRange(this ref EmitContext c, ж<ast.Node> node, ast.Kind kind, core.TextRange loc) {
+internal static void SetTokenSourceMapRange⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ast.Kind kind, core.TextRange loc) {
     var emitNode = c.emitNodes.Get(node);
     if (emitNode.tokenSourceMapRanges == nil) {
         emitNode.tokenSourceMapRanges = new map<ast.Kind, core.TextRange>();
@@ -606,26 +591,26 @@ public static void SetTokenSourceMapRange(this ref EmitContext c, ж<ast.Node> n
     emitNode.tokenSourceMapRanges[kind] = loc;
 }
 
-public static ж<astꓸExpression> AssignedName(this ref EmitContext c, ж<ast.Node> node) {
+internal static ж<astꓸExpression> AssignedName⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     return c.assignedName[node];
 }
 
-public static ж<ast.Node> TextSource(this ref EmitContext c, ж<astꓸStringLiteralNode> node) {
+internal static ж<ast.Node> TextSource⁔(/*this*/ ref EmitContext c, ж<astꓸStringLiteralNode> node) {
     return c.textSource[node];
 }
 
-public static void SetAssignedName(this ref EmitContext c, ж<ast.Node> node, ж<astꓸExpression> name) {
+internal static void SetAssignedName⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ж<astꓸExpression> name) {
     if (c.assignedName == nil) {
         c.assignedName = new map<ж<ast.Node>, ж<astꓸExpression>>();
     }
     c.assignedName[node] = name;
 }
 
-public static ж<astꓸExpression> ClassThis(this ref EmitContext c, ж<ast.Node> node) {
+internal static ж<astꓸExpression> ClassThis⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     return c.classThis[node];
 }
 
-public static void SetClassThis(this ref EmitContext c, ж<ast.Node> node, ж<astꓸIdentifierNode> ᏑclassThis) {
+internal static void SetClassThis⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ж<astꓸIdentifierNode> ᏑclassThis) {
     ref var classThis = ref ᏑclassThis.DerefOrNull();
 
     if (c.classThis == nil) {
@@ -634,7 +619,7 @@ public static void SetClassThis(this ref EmitContext c, ж<ast.Node> node, ж<as
     c.classThis[node] = ᏑclassThis;
 }
 
-public static void RequestEmitHelper(this ref EmitContext c, ж<EmitHelper> Ꮡhelper) {
+internal static void RequestEmitHelper⁔(/*this*/ ref EmitContext c, ж<EmitHelper> Ꮡhelper) {
     ref var helper = ref Ꮡhelper.DerefOrNull();
 
     if (helper.Scoped) {
@@ -646,7 +631,7 @@ public static void RequestEmitHelper(this ref EmitContext c, ж<EmitHelper> Ꮡh
     c.emitHelpers.Add(Ꮡhelper);
 }
 
-public static slice<ж<EmitHelper>> ReadEmitHelpers(this ж<EmitContext> Ꮡc) {
+internal static slice<ж<EmitHelper>> ReadEmitHelpers⁔(/*this*/ ж<EmitContext> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var helpers = slices.Collect(Ꮡc.ᏑemitHelpers.Values());
@@ -654,7 +639,7 @@ public static slice<ж<EmitHelper>> ReadEmitHelpers(this ж<EmitContext> Ꮡc) {
     return helpers;
 }
 
-public static void AddEmitHelper(this ref EmitContext c, ж<ast.Node> node, params ꓸꓸꓸжEmitHelper helperʗp) {
+internal static void AddEmitHelper⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, params ꓸꓸꓸжEmitHelper helperʗp) {
     var helper = helperʗp.sslice();
 
     var emitNode = c.emitNodes.Get(node);
@@ -663,7 +648,7 @@ public static void AddEmitHelper(this ref EmitContext c, ж<ast.Node> node, para
     }
 }
 
-public static void MoveEmitHelpers(this ref EmitContext c, ж<ast.Node> source, ж<ast.Node> target, Func<ж<EmitHelper>, bool> predicate) {
+internal static void MoveEmitHelpers⁔(/*this*/ ref EmitContext c, ж<ast.Node> source, ж<ast.Node> target, Func<ж<EmitHelper>, bool> predicate) {
     var sourceEmitNode = c.emitNodes.TryGet(source);
     if (sourceEmitNode == nil) {
         return;
@@ -691,7 +676,7 @@ public static void MoveEmitHelpers(this ref EmitContext c, ж<ast.Node> source, 
     }
 }
 
-public static slice<ж<EmitHelper>> GetEmitHelpers(this ref EmitContext c, ж<ast.Node> node) {
+internal static slice<ж<EmitHelper>> GetEmitHelpers⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     var emitNode = c.emitNodes.TryGet(node);
     if (emitNode != nil) {
         return emitNode.helpers;
@@ -699,7 +684,7 @@ public static slice<ж<EmitHelper>> GetEmitHelpers(this ref EmitContext c, ж<as
     return default;
 }
 
-public static ж<astꓸIdentifierNode> GetExternalHelpersModuleName(this ref EmitContext c, ж<ast.SourceFile> node) {
+internal static ж<astꓸIdentifierNode> GetExternalHelpersModuleName⁔(/*this*/ ref EmitContext c, ж<ast.SourceFile> node) {
     var parseNode = c.ParseNode(node.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()); if (parseNode != nil) {
         var emitNode = c.emitNodes.TryGet(parseNode); if (emitNode != nil) {
             return emitNode.externalHelpersModuleName;
@@ -708,7 +693,7 @@ public static ж<astꓸIdentifierNode> GetExternalHelpersModuleName(this ref Emi
     return default;
 }
 
-public static void SetExternalHelpersModuleName(this ref EmitContext c, ж<ast.SourceFile> node, ж<astꓸIdentifierNode> name) {
+internal static void SetExternalHelpersModuleName⁔(/*this*/ ref EmitContext c, ж<ast.SourceFile> node, ж<astꓸIdentifierNode> name) {
     var parseNode = c.ParseNode(node.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     if (parseNode == nil) {
         throw panic("Node must be a parse tree node or have an Original pointer to a parse tree node.");
@@ -718,7 +703,7 @@ public static void SetExternalHelpersModuleName(this ref EmitContext c, ж<ast.S
     emitNode.externalHelpersModuleName = name;
 }
 
-public static bool HasRecordedExternalHelpers(this ref EmitContext c, ж<ast.SourceFile> node) {
+internal static bool HasRecordedExternalHelpers⁔(/*this*/ ref EmitContext c, ж<ast.SourceFile> node) {
     var parseNode = c.ParseNode(node.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()); if (parseNode != nil) {
         var emitNode = c.emitNodes.TryGet(parseNode);
         return emitNode != nil && (emitNode.externalHelpersModuleName != nil || (EmitFlags)(emitNode.emitFlags & EFExternalHelpers) != 0);
@@ -726,13 +711,13 @@ public static bool HasRecordedExternalHelpers(this ref EmitContext c, ж<ast.Sou
     return false;
 }
 
-public static bool IsCallToHelper(this ref EmitContext c, ж<astꓸExpression> ᏑfirstSegment, @string helperName) {
+internal static bool IsCallToHelper⁔(/*this*/ ref EmitContext c, ж<astꓸExpression> ᏑfirstSegment, @string helperName) {
     ref var firstSegment = ref ᏑfirstSegment.DerefOrNull();
 
     return ast.IsCallExpression(ᏑfirstSegment) && ast.IsIdentifier(firstSegment.Expression()) && ((EmitFlags)(c.EmitFlags(firstSegment.Expression()) & EFHelperName)) != 0 && firstSegment.Expression().Text() == helperName;
 }
 
-public static ж<astꓸStatementList> VisitVariableEnvironment(this ж<EmitContext> Ꮡc, ж<astꓸStatementList> nodes, ж<ast.NodeVisitor> Ꮡvisitor) {
+internal static ж<astꓸStatementList> VisitVariableEnvironment⁔(/*this*/ ж<EmitContext> Ꮡc, ж<astꓸStatementList> nodes, ж<ast.NodeVisitor> Ꮡvisitor) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var visitor = ref Ꮡvisitor.DerefOrNull();
 
@@ -740,7 +725,7 @@ public static ж<astꓸStatementList> VisitVariableEnvironment(this ж<EmitConte
     return Ꮡc.EndAndMergeVariableEnvironmentList(visitor.VisitNodes(nodes));
 }
 
-public static ж<astꓸParameterList> VisitParameters(this ref EmitContext c, ж<astꓸParameterList> Ꮡnodes, ж<ast.NodeVisitor> Ꮡvisitor) {
+internal static ж<astꓸParameterList> VisitParameters⁔(/*this*/ ref EmitContext c, ж<astꓸParameterList> Ꮡnodes, ж<ast.NodeVisitor> Ꮡvisitor) {
     ref var nodes = ref Ꮡnodes.DerefOrNull();
     ref var visitor = ref Ꮡvisitor.DerefOrNull();
 
@@ -757,7 +742,7 @@ public static ж<astꓸParameterList> VisitParameters(this ref EmitContext c, ж
     return Ꮡnodes;
 }
 
-internal static ж<astꓸParameterList> addDefaultValueAssignmentsIfNeeded(this ref EmitContext c, ж<astꓸParameterList> ᏑnodeList) {
+internal static ж<astꓸParameterList> addDefaultValueAssignmentsIfNeeded⁔(/*this*/ ref EmitContext c, ж<astꓸParameterList> ᏑnodeList) {
     ref var nodeList = ref ᏑnodeList.DerefOrNull();
 
     if (ᏑnodeList == nil) {
@@ -782,7 +767,7 @@ internal static ж<astꓸParameterList> addDefaultValueAssignmentsIfNeeded(this 
     return ᏑnodeList;
 }
 
-internal static ж<ast.Node> addDefaultValueAssignmentIfNeeded(this ref EmitContext c, ж<ast.ParameterDeclaration> Ꮡparameter) {
+internal static ж<ast.Node> addDefaultValueAssignmentIfNeeded⁔(/*this*/ ref EmitContext c, ж<ast.ParameterDeclaration> Ꮡparameter) {
     ref var parameter = ref Ꮡparameter.DerefOrNull();
 
     if (parameter.DotDotDotToken != nil) {
@@ -795,41 +780,57 @@ internal static ж<ast.Node> addDefaultValueAssignmentIfNeeded(this ref EmitCont
     return Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-internal static ж<ast.Node> addDefaultValueAssignmentForBindingPattern(this ref EmitContext c, ж<ast.ParameterDeclaration> Ꮡparameter) {
+internal static ж<ast.Node> addDefaultValueAssignmentForBindingPattern⁔(/*this*/ ref EmitContext c, ж<ast.ParameterDeclaration> Ꮡparameter) {
     ref var parameter = ref Ꮡparameter.DerefOrNull();
 
     ж<ast.Node> initNode = default;
     if (parameter.Initializer != nil) {
+        var evalᴛ1 = Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ2 = c.Factory.NewGeneratedNameForNode(evalᴛ1);
+        var evalᴛ3 = c.Factory.NewVoidZeroExpression();
+        var evalᴛ4 = c.Factory.NewStrictEqualityExpression(
+            evalᴛ2,
+            evalᴛ3);
+        var evalᴛ5 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken);
+        var evalᴛ6 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken);
+        var evalᴛ7 = Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ8 = c.Factory.NewGeneratedNameForNode(evalᴛ7);
         initNode = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
-            c.Factory.NewStrictEqualityExpression(
-                c.Factory.NewGeneratedNameForNode(Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-                c.Factory.NewVoidZeroExpression()),
-            c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken),
+            evalᴛ4,
+            evalᴛ5,
             parameter.Initializer,
-            c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken),
-            c.Factory.NewGeneratedNameForNode(Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+            evalᴛ6,
+            evalᴛ8);
     } else {
-        initNode = c.Factory.NewGeneratedNameForNode(Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+        var evalᴛ9 = Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        initNode = c.Factory.NewGeneratedNameForNode(evalᴛ9);
     }
+    var evalᴛ10 = parameter.Name();
+    var evalᴛ11 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
+        evalᴛ10,
+        nil,
+        parameter.Type,
+        initNode);
+    var evalᴛ12 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ11
+    ]));
+    var evalᴛ13 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ12, ast.NodeFlagsNone);
     c.AddInitializationStatement(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
         nil,
-        c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
-            parameter.Name(),
-            nil,
-            parameter.Type,
-            initNode)
-        ])), ast.NodeFlagsNone)));
+        evalᴛ13));
+    var evalᴛ14 = Ꮡparameter.of(ast.ParameterDeclaration.ᏑModifiersBase).Modifiers();
+    var evalᴛ15 = Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ16 = c.Factory.NewGeneratedNameForNode(evalᴛ15);
     return c.Factory.of(NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
         Ꮡparameter,
-        Ꮡparameter.of(ast.ParameterDeclaration.ᏑModifiersBase).Modifiers(),
+        evalᴛ14,
         parameter.DotDotDotToken,
-        c.Factory.NewGeneratedNameForNode(Ꮡparameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+        evalᴛ16,
         parameter.QuestionToken,
         parameter.Type,
         nil);
 }
 
-internal static ж<ast.Node> addDefaultValueAssignmentForInitializer(this ref EmitContext c, ж<ast.ParameterDeclaration> Ꮡparameter, ж<ast.Node> Ꮡname, ж<ast.Node> initializer) {
+internal static ж<ast.Node> addDefaultValueAssignmentForInitializer⁔(/*this*/ ref EmitContext c, ж<ast.ParameterDeclaration> Ꮡparameter, ж<ast.Node> Ꮡname, ж<ast.Node> initializer) {
     ref var parameter = ref Ꮡparameter.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -841,24 +842,30 @@ internal static ж<ast.Node> addDefaultValueAssignmentForInitializer(this ref Em
         initializer);
     initAssignment.Loc = parameter.Loc;
     c.AddEmitFlags(initAssignment, EFNoComments);
-    var initBlock = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewBlock(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(initAssignment)])), false);
+    var evalᴛ1 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(initAssignment);
+    var evalᴛ2 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ1]));
+    var initBlock = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ2, false);
     initBlock.Loc = parameter.Loc;
     c.AddEmitFlags(initBlock, (EmitFlags)((EmitFlags)((EmitFlags)(EFSingleLine | EFNoTrailingSourceMap) | EFNoTokenSourceMaps) | EFNoComments));
+    var evalᴛ3 = name.Clone(new NodeFactoryжNodeFactoryCoercible(c.Factory));
+    var evalᴛ4 = c.Factory.NewTypeCheck(evalᴛ3, "undefined");
     c.AddInitializationStatement(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewIfStatement(
-        c.Factory.NewTypeCheck(name.Clone(new NodeFactoryжNodeFactoryCoercible(c.Factory)), "undefined"),
+        evalᴛ4,
         initBlock,
         nil));
+    var evalᴛ5 = Ꮡparameter.of(ast.ParameterDeclaration.ᏑModifiersBase).Modifiers();
+    var evalᴛ6 = parameter.Name();
     return c.Factory.of(NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
         Ꮡparameter,
-        Ꮡparameter.of(ast.ParameterDeclaration.ᏑModifiersBase).Modifiers(),
+        evalᴛ5,
         parameter.DotDotDotToken,
-        parameter.Name(),
+        evalᴛ6,
         parameter.QuestionToken,
         parameter.Type,
         nil);
 }
 
-public static void AddInitializationStatement(this ref EmitContext c, ж<ast.Node> node) {
+internal static void AddInitializationStatement⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     var scope = c.varScopeStack.Peek();
     if (scope == nil) {
         throw panic("Tried to add an initialization statement without a surrounding variable scope");
@@ -867,7 +874,7 @@ public static void AddInitializationStatement(this ref EmitContext c, ж<ast.Nod
     scope.initializationStatements = append(scope.initializationStatements, node);
 }
 
-public static ж<ast.Node> ConvertToFunctionBlock(this ref EmitContext c, ж<ast.Node> Ꮡnode, bool multiLine) {
+internal static ж<ast.Node> ConvertToFunctionBlock⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode, bool multiLine) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsBlock(Ꮡnode)) {
@@ -882,7 +889,7 @@ public static ж<ast.Node> ConvertToFunctionBlock(this ref EmitContext c, ж<ast
     return block;
 }
 
-public static ж<astꓸBlockOrExpression> VisitFunctionBody(this ж<EmitContext> Ꮡc, ж<astꓸBlockOrExpression> node, ж<ast.NodeVisitor> Ꮡvisitor) {
+internal static ж<astꓸBlockOrExpression> VisitFunctionBody⁔(/*this*/ ж<EmitContext> Ꮡc, ж<astꓸBlockOrExpression> node, ж<ast.NodeVisitor> Ꮡvisitor) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var visitor = ref Ꮡvisitor.DerefOrNull();
 
@@ -893,25 +900,34 @@ public static ж<astꓸBlockOrExpression> VisitFunctionBody(this ж<EmitContext>
     }
 
     if (updated == nil) {
-        return c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewBlock(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(declarations), true);
+        var evalᴛ1 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(declarations);
+        return c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ1, true);
     }
 
     if (!ast.IsBlock(updated)) {
         c.AddEmitFlags(updated, EFNoComments);
         var block = c.ConvertToFunctionBlock(updated, false);
+        var evalᴛ2 = block.AsBlock();
+        var evalᴛ3 = block.StatementList();
+        var evalᴛ4 = Ꮡc.MergeEnvironmentList(evalᴛ3, declarations);
+        var evalᴛ5 = block.AsBlock();
         return c.Factory.of(NodeFactory.ᏑΔNodeFactory).UpdateBlock(
-            block.AsBlock(),
-            Ꮡc.MergeEnvironmentList(block.StatementList(), declarations),
-            block.AsBlock().MultiLine);
+            evalᴛ2,
+            evalᴛ4,
+            evalᴛ5.MultiLine);
     }
 
+    var evalᴛ6 = updated.AsBlock();
+    var evalᴛ7 = updated.StatementList();
+    var evalᴛ8 = Ꮡc.MergeEnvironmentList(evalᴛ7, declarations);
+    var evalᴛ9 = updated.AsBlock();
     return c.Factory.of(NodeFactory.ᏑΔNodeFactory).UpdateBlock(
-        updated.AsBlock(),
-        Ꮡc.MergeEnvironmentList(updated.StatementList(), declarations),
-        updated.AsBlock().MultiLine);
+        evalᴛ6,
+        evalᴛ8,
+        evalᴛ9.MultiLine);
 }
 
-public static ж<astꓸStatement> VisitIterationBody(this ref EmitContext c, ж<astꓸStatement> body, ж<ast.NodeVisitor> visitor) {
+internal static ж<astꓸStatement> VisitIterationBody⁔(/*this*/ ref EmitContext c, ж<astꓸStatement> body, ж<ast.NodeVisitor> visitor) {
     if (body == nil) {
         return default;
     }
@@ -928,16 +944,19 @@ public static ж<astꓸStatement> VisitIterationBody(this ref EmitContext c, ж<
             statements = appendꓸꓸꓸ(statements, updated.Statements());
             var statementsList = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(statements);
             statementsList.Loc = updated.StatementList().Loc;
-            return c.Factory.of(NodeFactory.ᏑΔNodeFactory).UpdateBlock(updated.AsBlock(), statementsList, updated.AsBlock().MultiLine);
+            var evalᴛ1 = updated.AsBlock();
+            var evalᴛ2 = updated.AsBlock();
+            return c.Factory.of(NodeFactory.ᏑΔNodeFactory).UpdateBlock(evalᴛ1, statementsList, evalᴛ2.MultiLine);
         }
         statements = append(statements, updated);
-        return c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewBlock(c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(statements), true);
+        var evalᴛ3 = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNodeList(statements);
+        return c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ3, true);
     }
 
     return updated;
 }
 
-public static ж<astꓸStatement> VisitEmbeddedStatement(this ref EmitContext c, ж<astꓸStatement> Ꮡnode, ж<ast.NodeVisitor> Ꮡvisitor) {
+internal static ж<astꓸStatement> VisitEmbeddedStatement⁔(/*this*/ ref EmitContext c, ж<astꓸStatement> Ꮡnode, ж<ast.NodeVisitor> Ꮡvisitor) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var visitor = ref Ꮡvisitor.DerefOrNull();
 
@@ -955,54 +974,60 @@ public static ж<astꓸStatement> VisitEmbeddedStatement(this ref EmitContext c,
     return embeddedStatement;
 }
 
-public static ж<ast.Node> SetSyntheticLeadingComments(this ref EmitContext c, ж<ast.Node> node, slice<SynthesizedComment> comments) {
+internal static ж<ast.Node> SetSyntheticLeadingComments⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, slice<SynthesizedComment> comments) {
     c.emitNodes.Get(node).leadingComments = comments;
     return node;
 }
 
-public static ж<ast.Node> AddSyntheticLeadingComment(this ref EmitContext c, ж<ast.Node> node, ast.Kind kind, @string text, bool hasTrailingNewLine) {
-    c.emitNodes.Get(node).leadingComments = append(c.emitNodes.Get(node).leadingComments, new SynthesizedComment(Kind: kind, Loc: core.NewTextRange(-1, -1), HasTrailingNewLine: hasTrailingNewLine, Text: text));
+internal static ж<ast.Node> AddSyntheticLeadingComment⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ast.Kind kind, @string text, bool hasTrailingNewLine) {
+    var evalᴛ1 = c.emitNodes.Get(node);
+    var evalᴛ2 = c.emitNodes.Get(node);
+    var evalᴛ3 = core.NewTextRange(-1, -1);
+    evalᴛ1.leadingComments = append(evalᴛ2.leadingComments, new SynthesizedComment(Kind: kind, Loc: evalᴛ3, HasTrailingNewLine: hasTrailingNewLine, Text: text));
     return node;
 }
 
-public static slice<SynthesizedComment> GetSyntheticLeadingComments(this ref EmitContext c, ж<ast.Node> node) {
+internal static slice<SynthesizedComment> GetSyntheticLeadingComments⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     if (c.emitNodes.Has(node)) {
         return c.emitNodes.Get(node).leadingComments;
     }
     return default;
 }
 
-public static ж<ast.Node> SetSyntheticTrailingComments(this ref EmitContext c, ж<ast.Node> node, slice<SynthesizedComment> comments) {
+internal static ж<ast.Node> SetSyntheticTrailingComments⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, slice<SynthesizedComment> comments) {
     c.emitNodes.Get(node).trailingComments = comments;
     return node;
 }
 
-public static ж<ast.Node> AddSyntheticTrailingComment(this ref EmitContext c, ж<ast.Node> node, ast.Kind kind, @string text, bool hasTrailingNewLine) {
-    c.emitNodes.Get(node).trailingComments = append(c.emitNodes.Get(node).trailingComments, new SynthesizedComment(Kind: kind, Loc: core.NewTextRange(-1, -1), HasTrailingNewLine: hasTrailingNewLine, Text: text));
+internal static ж<ast.Node> AddSyntheticTrailingComment⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ast.Kind kind, @string text, bool hasTrailingNewLine) {
+    var evalᴛ1 = c.emitNodes.Get(node);
+    var evalᴛ2 = c.emitNodes.Get(node);
+    var evalᴛ3 = core.NewTextRange(-1, -1);
+    evalᴛ1.trailingComments = append(evalᴛ2.trailingComments, new SynthesizedComment(Kind: kind, Loc: evalᴛ3, HasTrailingNewLine: hasTrailingNewLine, Text: text));
     return node;
 }
 
-public static slice<SynthesizedComment> GetSyntheticTrailingComments(this ref EmitContext c, ж<ast.Node> node) {
+internal static slice<SynthesizedComment> GetSyntheticTrailingComments⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     if (c.emitNodes.Has(node)) {
         return c.emitNodes.Get(node).trailingComments;
     }
     return default;
 }
 
-public static void SetTypeNode(this ref EmitContext c, ж<ast.Node> node, ж<astꓸTypeNode> ᏑtypeNode) {
+internal static void SetTypeNode⁔(/*this*/ ref EmitContext c, ж<ast.Node> node, ж<astꓸTypeNode> ᏑtypeNode) {
     ref var typeNode = ref ᏑtypeNode.DerefOrNull();
 
     c.emitNodes.Get(node).typeNode = ᏑtypeNode;
 }
 
-public static ж<astꓸTypeNode> GetTypeNode(this ref EmitContext c, ж<ast.Node> node) {
+internal static ж<astꓸTypeNode> GetTypeNode⁔(/*this*/ ref EmitContext c, ж<ast.Node> node) {
     var emitNode = c.emitNodes.TryGet(node); if (emitNode != nil) {
         return emitNode.typeNode;
     }
     return default;
 }
 
-public static ж<astꓸStatement> NewNotEmittedStatement(this ref EmitContext c, ж<ast.Node> Ꮡnode) {
+internal static ж<astꓸStatement> NewNotEmittedStatement⁔(/*this*/ ref EmitContext c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var statement = c.Factory.of(NodeFactory.ᏑΔNodeFactory).NewNotEmittedStatement();
@@ -1012,4 +1037,4 @@ public static ж<astꓸStatement> NewNotEmittedStatement(this ref EmitContext c,
     return statement;
 }
 
-} // end printerᴛEmitContext
+} // end printer_package

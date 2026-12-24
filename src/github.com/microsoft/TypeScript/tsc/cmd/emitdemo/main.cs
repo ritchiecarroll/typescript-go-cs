@@ -16,7 +16,6 @@ using contentmapper = github.com.microsoft.TypeScript.tsc.@internal.contentmappe
 using diagnostics = github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using github.com.microsoft.TypeScript.tsc.@internal;
 using github.com.microsoft.TypeScript.tsc.@internal.vfs;
-using time = time_package;
 using vfs = github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 
 partial class main_package {
@@ -42,12 +41,12 @@ internal static void main() {
         var program = compiler.NewProgram(new compiler.ProgramOptions(Config: config, Host: host, SingleThreaded: core.TSTrue));
         ref var outs = ref heap<slice<output>>(out var Ꮡouts);
         var res = program.Emit(context.Background(), new compiler.EmitOptions(
-            WriteFile: (@string fileName, @string textΔ1, ж<compiler.WriteFileData> _) => {
+            WriteFile: [GoFunc("main.func1")] (@string fileName, @string textΔ1, ж<compiler.WriteFileData> _) => {
                 Ꮡouts.ValueSlot = append(Ꮡouts.ValueSlot, new output(fileName, textΔ1));
                 return default;
             }
         ));
-        sort.Slice(outs, (nint i, nint j) => Ꮡouts.ValueSlot[i].name < Ꮡouts.ValueSlot[j].name);
+        sort.Slice(outs, [GoFunc("main.func2")] (nint i, nint j) => Ꮡouts.ValueSlot[i].name < Ꮡouts.ValueSlot[j].name);
         fmt.Printf("skipped %v, diagnostics %d, outputs %d\n"u8, res.EmitSkipped, len(res.Diagnostics), len(outs));
         foreach (var (_, d) in range(res.Diagnostics)) {
             fmt.Printf("diag TS%d [%d,+%d] %s\n"u8, d.Code(), d.Pos(), d.Len(), d.String());

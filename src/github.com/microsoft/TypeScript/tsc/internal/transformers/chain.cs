@@ -7,8 +7,7 @@ using binder = go.github.com.microsoft.TypeScript.tsc.@internal.binder_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using ꓸꓸꓸTransformerFactory = Span<TransformerFactory>;
-using static transformers_package;
+using ꓸꓸꓸTransformerFactory = variadic<TransformerFactory>;
 
 partial class transformers_package {
 
@@ -17,9 +16,7 @@ partial struct chainedTransformer {
     internal slice<ж<Transformer>> components;
 }
 
-} partial class transformersᴛchainedTransformer {
-
-internal static ж<ast.Node> visit(this ref chainedTransformer ch, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref chainedTransformer ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind != ast.KindSourceFile) {
@@ -31,8 +28,6 @@ internal static ж<ast.Node> visit(this ref chainedTransformer ch, ж<ast.Node> 
     }
     return result.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
-
-} partial class transformers_package {
 
 partial struct TransformOptions {
     public ж<printer.EmitContext> Context;
@@ -52,7 +47,7 @@ public static TransformerFactory Chain(params ꓸꓸꓸTransformerFactory transf
         return transforms[0];
     }
     var transformsʗ1 = transforms;
-    return (ж<TransformOptions> opt) => {
+    return [GoFunc("Chain.func1")] (ж<TransformOptions> opt) => {
         var constructed = new slice<ж<Transformer>>(0, len(transformsʗ1));
         foreach (var (_, t) in range(transformsʗ1)) {
             var result = t(opt); if (result != nil) {

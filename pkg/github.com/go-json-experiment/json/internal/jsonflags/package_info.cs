@@ -10,10 +10,14 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using @internal = go.github.com.go_json_experiment.json.internal_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.go_json_experiment.json.@internal.jsonflags_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -41,6 +45,11 @@ using static go.github.com.go_json_experiment.json.@internal.jsonflags_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/go-json-experiment/json")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -49,11 +58,15 @@ using static go.github.com.go_json_experiment.json.@internal.jsonflags_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonflags/flags.go", "flags.cs", "ABAsAGi0AoyCgqiOgoKCrIKqgqqIgoI=")]
+[assembly: GoPositionMap("github.com/go-json-experiment/json@v0.0.0-20260820222146-c27c302e5fc3/internal/jsonflags/flags.go", "flags.cs", "AA0sAGS0AoyCgqiOgoKCrIKqgqqIgoI=")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.go_json_experiment.json.@internal;
 
+using static go.github.com.go_json_experiment.json.@internal.jsonflags_package;
+using @internal = go.github.com.go_json_experiment.json.internal_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("jsonflags", ImportPath = "github.com/go-json-experiment/json/internal/jsonflags")]
 public static partial class jsonflags_package
 {
@@ -86,6 +99,23 @@ public static partial class jsonflags_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(jsonflags_package.Bools)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonflagsᴛBools;
-[GoMethodHost(typeof(jsonflags_package.Flags)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsonflagsᴛFlags;
+[GoMethodHost(typeof(jsonflags_package.Bools)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonflagsᴛBools;
+[GoMethodHost(typeof(jsonflags_package.Flags)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsonflagsᴛFlags;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class jsonflagsᴛBools {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void JSONOptions(this Bools _Δp0, @internal.NotForPublicUse _Δp1) => jsonflags_package.JSONOptions⁔(_Δp0, _Δp1);
+}
+partial class jsonflagsᴛFlags {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Join(this ref Flags dst, Flags src) => jsonflags_package.Join⁔(ref dst, src);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Set(this ref Flags fs, Bools f) => jsonflags_package.Set⁔(ref fs, f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Get(this Flags fs, Bools f) => jsonflags_package.Get⁔(fs, f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Has(this Flags fs, Bools f) => jsonflags_package.Has⁔(fs, f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Clear(this ref Flags fs, Bools f) => jsonflags_package.Clear⁔(ref fs, f);
+}
+// </MethodForwarders>

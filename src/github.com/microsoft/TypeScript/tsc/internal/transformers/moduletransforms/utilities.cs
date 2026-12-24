@@ -33,7 +33,8 @@ internal static ж<astꓸExpression> rewriteModuleSpecifier(ж<printer.EmitConte
     }
     @string updatedText = tspath.ChangeExtension(node.Text(), outputpaths.GetOutputExtension(node.Text(), compilerOptions.Jsx));
     if (updatedText != node.Text()) {
-        var updated = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(updatedText, node.AsStringLiteral().TokenFlags);
+        var evalᴛ1 = node.AsStringLiteral();
+        var updated = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(updatedText, evalᴛ1.TokenFlags);
         emitContext.SetOriginal(updated, Ꮡnode);
         emitContext.AssignCommentAndSourceMapRanges(updated, Ꮡnode);
         return updated;
@@ -72,7 +73,7 @@ internal static ж<astꓸStringLiteralNode> tryGetModuleNameFromFile(ref printer
     return default;
 }
 
-internal static ж<astꓸStringLiteralNode> tryGetModuleNameFromDeclaration(ж<ast.Node> declaration, any host, ref printer.NodeFactory factory, printer.EmitResolver resolver, ref core.CompilerOptions compilerOptions) {
+internal static partial ж<astꓸStringLiteralNode> tryGetModuleNameFromDeclaration(ж<ast.Node> declaration, any host, ref printer.NodeFactory factory, printer.EmitResolver resolver, ref core.CompilerOptions compilerOptions) {
     if (resolver == nil) {
         return default;
     }

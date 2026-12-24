@@ -278,13 +278,13 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 [GoLazy] partial class lazyᴛAsyncSuperHelper { public static ж<EmitHelper> AsyncSuperHelper = Ꮡ(new EmitHelper(
     Name: "typescript:async-super",
     Scoped: true,
-    TextCallback: (Func<@string, @string> makeUniqueName) => "\nconst "u8 + makeUniqueName("_superIndex") + " = name => super[name];"u8
+    TextCallback: [GoFunc("init.func2")] (Func<@string, @string> makeUniqueName) => "\nconst "u8 + makeUniqueName("_superIndex") + " = name => super[name];"u8
 )); }
 
 [GoLazy] partial class lazyᴛAdvancedAsyncSuperHelper { public static ж<EmitHelper> AdvancedAsyncSuperHelper = Ꮡ(new EmitHelper(
     Name: "typescript:advanced-async-super",
     Scoped: true,
-    TextCallback: (Func<@string, @string> makeUniqueName) => "\nconst "u8 + makeUniqueName("_superIndex") + " = (function (geti, seti) {\n"u8 + "    const cache = Object.create(null);\n"u8 + "    return name => cache[name] || (cache[name] = { get value() { return geti(name); }, set value(v) { seti(name, v); } });\n"u8 + "})(name => super[name], (name, value) => super[name] = value);"u8
+    TextCallback: [GoFunc("init.func3")] (Func<@string, @string> makeUniqueName) => "\nconst "u8 + makeUniqueName("_superIndex") + " = (function (geti, seti) {\n"u8 + "    const cache = Object.create(null);\n"u8 + "    return name => cache[name] || (cache[name] = { get value() { return geti(name); }, set value(v) { seti(name, v); } });\n"u8 + "})(name => super[name], (name, value) => super[name] = value);"u8
 )); }
 
 [GoLazy] partial class lazyᴛesDecorateHelper { internal static ж<EmitHelper> esDecorateHelper = Ꮡ(new EmitHelper(

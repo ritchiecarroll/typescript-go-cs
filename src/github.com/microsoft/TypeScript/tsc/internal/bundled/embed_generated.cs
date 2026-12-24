@@ -1,6 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
-// blank import: embed_package (side effects only; no using emitted — a `using _` alias hijacks C# discards)
+// import _ "embed" (init forced in ImportInitializers)
 
 partial class bundled_package {
 

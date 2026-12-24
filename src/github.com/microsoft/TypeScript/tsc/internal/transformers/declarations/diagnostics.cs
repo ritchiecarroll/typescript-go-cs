@@ -17,7 +17,7 @@ partial struct SymbolAccessibilityDiagnostic {
 }
 
 internal static GetSymbolAccessibilityDiagnostic wrapSimpleDiagnosticSelector(ж<ast.Node> node, Func<ж<ast.Node>, printer.SymbolAccessibilityResult, ж<diagnostics.Message>> selector) {
-    return (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
+    return [GoFunc("wrapSimpleDiagnosticSelector.func1")] (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
         var diagnosticMessage = selector(node, symbolAccessibilityResult);
         if (diagnosticMessage == nil) {
             return default;
@@ -31,7 +31,7 @@ internal static GetSymbolAccessibilityDiagnostic wrapSimpleDiagnosticSelector(ж
 }
 
 internal static GetSymbolAccessibilityDiagnostic wrapNamedDiagnosticSelector(ж<ast.Node> node, Func<ж<ast.Node>, printer.SymbolAccessibilityResult, ж<diagnostics.Message>> selector) {
-    return (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
+    return [GoFunc("wrapNamedDiagnosticSelector.func1")] (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
         var diagnosticMessage = selector(node, symbolAccessibilityResult);
         if (diagnosticMessage == nil) {
             return default;
@@ -46,7 +46,7 @@ internal static GetSymbolAccessibilityDiagnostic wrapNamedDiagnosticSelector(ж<
 }
 
 internal static GetSymbolAccessibilityDiagnostic wrapFallbackErrorDiagnosticSelector(ж<ast.Node> node, Func<ж<ast.Node>, printer.SymbolAccessibilityResult, ж<diagnostics.Message>> selector) {
-    return (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
+    return [GoFunc("wrapFallbackErrorDiagnosticSelector.func1")] (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
         var diagnosticMessage = selector(node, symbolAccessibilityResult);
         if (diagnosticMessage == nil) {
             return default;
@@ -152,7 +152,7 @@ internal static GetSymbolAccessibilityDiagnostic createGetSymbolAccessibilityDia
     } else if (ast.IsTypeParameterDeclaration(Ꮡnode)) {
         return wrapSimpleDiagnosticSelector(Ꮡnode, getTypeParameterConstraintVisibilityDiagnosticMessage);
     } else if (ast.IsExpressionWithTypeArguments(Ꮡnode)) {
-        return (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
+        return [GoFunc("createGetSymbolAccessibilityDiagnosticForNode.func1")] (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
             ж<diagnostics.Message> diagnosticMessage = default;
             if (ast.IsClassDeclaration(Ꮡnode.Value.Parent.Parent)) {
                 if (ast.IsHeritageClause(Ꮡnode.Value.Parent) && Ꮡnode.Value.Parent.AsHeritageClause().Token == ast.KindImplementsKeyword) {
@@ -175,9 +175,9 @@ internal static GetSymbolAccessibilityDiagnostic createGetSymbolAccessibilityDia
             ));
         };
     } else if (ast.IsImportEqualsDeclaration(Ꮡnode)) {
-        return wrapSimpleDiagnosticSelector(Ꮡnode, (ж<ast.Node> _Δp0, printer.SymbolAccessibilityResult _Δp1) => diagnostics.Import_declaration_0_is_using_private_name_1);
+        return wrapSimpleDiagnosticSelector(Ꮡnode, [GoFunc("createGetSymbolAccessibilityDiagnosticForNode.func2")] (ж<ast.Node> _Δp0, printer.SymbolAccessibilityResult _Δp1) => diagnostics.Import_declaration_0_is_using_private_name_1);
     } else if (ast.IsTypeAliasDeclaration(Ꮡnode) || ast.IsJSTypeAliasDeclaration(Ꮡnode)) {
-        return (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
+        return [GoFunc("createGetSymbolAccessibilityDiagnosticForNode.func3")] (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
             var diagnosticMessage = selectDiagnosticBasedOnModuleNameNoNameCheck(
                 symbolAccessibilityResult,
                 diagnostics.Exported_type_alias_0_has_or_is_using_private_name_1_from_module_2,
@@ -191,7 +191,7 @@ internal static GetSymbolAccessibilityDiagnostic createGetSymbolAccessibilityDia
             ));
         };
     } else if (ast.IsCallExpression(Ꮡnode)) {
-        return (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
+        return [GoFunc("createGetSymbolAccessibilityDiagnosticForNode.func4")] (printer.SymbolAccessibilityResult symbolAccessibilityResult) => {
             var diagnosticMessage = selectDiagnosticBasedOnModuleName(
                 symbolAccessibilityResult,
                 diagnostics.Exported_variable_0_has_or_is_using_name_1_from_external_module_2_but_cannot_be_named,
@@ -576,7 +576,8 @@ internal static ж<ast.Node> findNearestDeclaration(ж<ast.Node> node) {
 }
 
 internal static ж<ast.Diagnostic> createEntityInTypeNodeError(ж<ast.Node> node) {
-    var diag = createDiagnosticForNode(node, diagnostics.Type_containing_private_name_0_can_t_be_used_with_isolatedDeclarations, scanner.GetTextOfNode(node));
+    var evalᴛ1 = scanner.GetTextOfNode(node);
+    var diag = createDiagnosticForNode(node, diagnostics.Type_containing_private_name_0_can_t_be_used_with_isolatedDeclarations, evalᴛ1);
     addParentDeclarationRelatedInfo(node, diag);
     return diag;
 }
@@ -704,7 +705,7 @@ internal static ж<ast.Diagnostic> createExpressionErrorEx(ж<ast.Node> Ꮡnode,
 }
 
 internal static Func<ж<ast.Node>, ж<ast.Diagnostic>> createGetIsolatedDeclarationErrors(printer.EmitResolver resolver) {
-    ж<ast.Diagnostic> createParameterError(ж<ast.Node> node) {
+    [GoFunc("createGetIsolatedDeclarationErrors.func1")] ж<ast.Diagnostic> createParameterError(ж<ast.Node> node) {
         if (ast.IsSetAccessorDeclaration(node.Parent)) {
             return createAccessorTypeError(node.Parent);
         }
@@ -723,7 +724,7 @@ internal static Func<ж<ast.Node>, ж<ast.Diagnostic>> createGetIsolatedDeclarat
     }
 
     var createParameterErrorʗ1 = createParameterError;
-    return (ж<ast.Node> node) => {
+    return [GoFunc("createGetIsolatedDeclarationErrors.func2")] (ж<ast.Node> node) => {
         var heritageClause = ast.FindAncestor(node, ast.IsHeritageClause);
         if (heritageClause != nil) {
             return createDiagnosticForNode(node, diagnostics.Extends_clause_can_t_contain_an_expression_with_isolatedDeclarations);

@@ -10,7 +10,6 @@ using fmt = fmt_package;
 using sort = sort_package;
 using tag = go.golang.org.x.text.@internal.tag_package;
 using go.golang.org.x.text.@internal;
-using static language_package;
 
 partial class language_package {
 
@@ -41,9 +40,7 @@ public static ValueError NewValueError(slice<byte> tag) {
     return e.ΔClone();
 }
 
-} partial class languageᴛValueError {
-
-internal static slice<byte> tag(this ValueError e) {
+internal static slice<byte> tag⁔(/*this*/ ValueError e) {
     e = e.ΔClone();
 
     nint n = bytes.IndexByte(e.v[..], 0);
@@ -53,19 +50,17 @@ internal static slice<byte> tag(this ValueError e) {
     return e.v.slice(0, n);
 }
 
-public static @string Error(this ValueError e) {
+internal static @string Error⁔(/*this*/ ValueError e) {
     e = e.ΔClone();
 
     return fmt.Sprintf("language: subtag %q is well-formed but unknown"u8, e.tag());
 }
 
-public static @string Subtag(this ValueError e) {
+internal static @string Subtag⁔(/*this*/ ValueError e) {
     e = e.ΔClone();
 
     return (@string)e.tag();
 }
-
-} partial class language_package {
 
 partial struct scanner {
     internal slice<byte> b;
@@ -95,9 +90,7 @@ internal static scanner makeScanner(slice<byte> b) {
     return scan.ΔClone();
 }
 
-} partial class languageᴛscanner {
-
-internal static void init(this ref scanner s) {
+internal static void init⁔(/*this*/ ref scanner s) {
     foreach (var (i, c) in range(s.b)) {
         if (c == '_') {
             s.b[i] = (byte)'-';
@@ -106,7 +99,7 @@ internal static void init(this ref scanner s) {
     s.scan();
 }
 
-internal static void toLower(this ref scanner s, nint start, nint end) {
+internal static void toLower⁔(/*this*/ ref scanner s, nint start, nint end) {
     for (nint i = start; i < end; i++) {
         var c = s.b[i];
         if ('A' <= c && c <= 'Z') {
@@ -115,13 +108,13 @@ internal static void toLower(this ref scanner s, nint start, nint end) {
     }
 }
 
-internal static void setError(this ref scanner s, error e) {
+internal static void setError⁔(/*this*/ ref scanner s, error e) {
     if (s.err == nil || (AreEqual(e, ErrSyntax) && !AreEqual(s.err, ErrSyntax))) {
         s.err = e;
     }
 }
 
-internal static void resizeRange(this ref scanner s, nint oldStart, nint oldEnd, nint newSize) {
+internal static void resizeRange⁔(/*this*/ ref scanner s, nint oldStart, nint oldEnd, nint newSize) {
     s.start = oldStart;
     nint end = oldStart + newSize; if (end != oldEnd) {
         nint diff = end - oldEnd;
@@ -139,12 +132,12 @@ internal static void resizeRange(this ref scanner s, nint oldStart, nint oldEnd,
     }
 }
 
-internal static void replace(this ref scanner s, @string repl) {
+internal static void replace⁔(/*this*/ ref scanner s, @string repl) {
     s.resizeRange(s.start, s.end, len(repl));
     copy(s.b.slice(s.start), repl);
 }
 
-internal static void gobble(this ref scanner s, error e) {
+internal static void gobble⁔(/*this*/ ref scanner s, error e) {
     s.setError(e);
     if (s.start == 0) {
         s.b = s.b.slice(0, +copy(s.b, s.b.slice(s.next)));
@@ -156,7 +149,7 @@ internal static void gobble(this ref scanner s, error e) {
     s.next = s.start;
 }
 
-internal static void deleteRange(this ref scanner s, nint start, nint end) {
+internal static void deleteRange⁔(/*this*/ ref scanner s, nint start, nint end) {
     s.b = s.b.slice(0, start + copy(s.b.slice(start), s.b.slice(end)));
     nint diff = end - start;
     s.next -= diff;
@@ -164,7 +157,7 @@ internal static void deleteRange(this ref scanner s, nint start, nint end) {
     s.end -= diff;
 }
 
-internal static nint /*end*/ scan(this ref scanner s) {
+internal static nint /*end*/ scan⁔(/*this*/ ref scanner s) {
     nint end = default;
 
     end = s.end;
@@ -195,7 +188,7 @@ internal static nint /*end*/ scan(this ref scanner s) {
     return end;
 }
 
-internal static nint /*end*/ acceptMinSize(this ref scanner s, nint min) {
+internal static nint /*end*/ acceptMinSize⁔(/*this*/ ref scanner s, nint min) {
     nint end = default;
 
     end = s.end;
@@ -206,46 +199,36 @@ internal static nint /*end*/ acceptMinSize(this ref scanner s, nint min) {
     return end;
 }
 
-} partial class language_package {
-
-public static (Tag t, error err) Parse(@string s) {
-    Tag t = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (s == ""u8) {
-            (t, err) = (Und, ErrSyntax); goto ᒐdone;
-        }
-        defer(() => {
-            if (recover() != nil) {
-                t = Und;
-                err = ErrSyntax;
-                return;
-            }
-        }, ref ᒐ);
-        if (len(s) <= maxAltTaglen) {
-            var b = new byte[]{}.array(11);
-            foreach (var (i, rᴛ1) in s) {
-                var c = rᴛ1;
-
-                if ('A' <= c && c <= 'Z') {
-                    c += (rune)'a' - (rune)'A';
-                } else if (c == '_') {
-                    c = '-';
-                }
-                b[i] = (byte)c;
-            }
-            var (tΔ1, ok) = grandfathered(b); if (ok) {
-                (t, err) = (tΔ1, default); goto ᒐdone;
-            }
-        }
-        ref var scan = ref heap<scanner>(makeScannerString(s), out var Ꮡscan);
-        (t, err) = parse(Ꮡscan, s);
+public static (Tag t, error err) Parse(@string s) { Tag t = default; error err = default; GoFrame ᒐ = default; try {
+    if (s == ""u8) {
+        (t, err) = (Und, ErrSyntax); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (t, err);
-}
+    defer([GoFunc("Parse.func1")] () => {
+        if (recover() != nil) {
+            t = Und;
+            err = ErrSyntax;
+            return;
+        }
+    }, ref ᒐ);
+    if (len(s) <= maxAltTaglen) {
+        var b = new byte[]{}.array(11);
+        foreach (var (i, rᴛ1) in s) {
+            var c = rᴛ1;
+
+            if ('A' <= c && c <= 'Z') {
+                c += (rune)'a' - (rune)'A';
+            } else if (c == '_') {
+                c = '-';
+            }
+            b[i] = (byte)c;
+        }
+        var (tΔ1, ok) = grandfathered(b); if (ok) {
+            (t, err) = (tΔ1, default); goto ᒐdone;
+        }
+    }
+    ref var scan = ref heap<scanner>(makeScannerString(s), out var Ꮡscan);
+    (t, err) = parse(Ꮡscan, s);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (t, err); }
 
 internal static (Tag t, error err) parse(ж<scanner> Ꮡscan, @string s) {
     Tag t = default;
@@ -347,7 +330,7 @@ internal static nint parseVariants(ж<scanner> Ꮡscan, nint end, Tag t) {
     nint last = -1;
     var needSort = false;
     for (; len(scan.token) >= 4; scan.scan()) {
-        var (v, ok) = variantIndex[tmpstring(scan.token), ꟷ];
+        var (v, ok) = variantIndex[builtin.tmpstring(scan.token), ꟷ];
         if (!ok) {
             scan.gobble(NewValueError(scan.token));
             continue;
@@ -397,39 +380,33 @@ partial struct variantsSort {
     internal slice<slice<byte>> v;
 }
 
-} partial class languageᴛvariantsSort {
-
-internal static nint Len(this variantsSort s) {
+internal static nint Len⁔(/*this*/ variantsSort s) {
     return len(s.i);
 }
 
-internal static void Swap(this variantsSort s, nint i, nint j) {
+internal static void Swap⁔(/*this*/ variantsSort s, nint i, nint j) {
     (s.i[i], s.i[j]) = (s.i[j], s.i[i]);
     (s.v[i], s.v[j]) = (s.v[j], s.v[i]);
 }
 
-internal static bool Less(this variantsSort s, nint i, nint j) {
+internal static bool Less⁔(/*this*/ variantsSort s, nint i, nint j) {
     return s.i[i] < s.i[j];
 }
-
-} partial class language_package {
 
 partial struct bytesSort {
     internal slice<slice<byte>> b;
     internal nint n;
 }
 
-} partial class languageᴛbytesSort {
-
-internal static nint Len(this bytesSort b) {
+internal static nint Len⁔(/*this*/ bytesSort b) {
     return len(b.b);
 }
 
-internal static void Swap(this bytesSort b, nint i, nint j) {
+internal static void Swap⁔(/*this*/ bytesSort b, nint i, nint j) {
     (b.b[i], b.b[j]) = (b.b[j], b.b[i]);
 }
 
-internal static bool Less(this bytesSort b, nint i, nint j) {
+internal static bool Less⁔(/*this*/ bytesSort b, nint i, nint j) {
     for (nint k = 0; k < b.n; k++) {
         if (b.b[i][k] == b.b[j][k]) {
             continue;
@@ -438,8 +415,6 @@ internal static bool Less(this bytesSort b, nint i, nint j) {
     }
     return false;
 }
-
-} partial class language_package {
 
 internal static nint parseExtensions(ж<scanner> Ꮡscan) {
     ref var scan = ref Ꮡscan.DerefOrNull();
@@ -472,7 +447,8 @@ internal static nint parseExtensions(ж<scanner> Ꮡscan) {
     }
     scan.b = scan.b.slice(0, start);
     if (len(exts) > 0) {
-        scan.b = appendꓸꓸꓸ(scan.b, bytes.Join(exts, separator));
+        var evalᴛ1 = bytes.Join(exts, separator);
+        scan.b = appendꓸꓸꓸ(scan.b, evalᴛ1);
     } else if (start > 0) {
         scan.b = scan.b.slice(0, start - 1);
     }
@@ -504,8 +480,7 @@ internal static nint parseExtension(ж<scanner> Ꮡscan) {
             lastΔ1 = scan.token;
             end = scan.end;
         }
-        slice<byte> last = default;
-        slice<byte> key = default;
+        slice<byte> last = default, key = default;
         for (nint attrEnd = end; len(scan.token) == 2; last = key) {
             key = scan.token;
             end = scan.end;

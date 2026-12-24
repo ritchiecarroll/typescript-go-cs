@@ -12,7 +12,6 @@ using unicode = unicode_package;
 using utf16 = go.unicode.utf16_package;
 using utf8 = go.unicode.utf8_package;
 using go.unicode;
-using static jsonwire_package;
 
 partial class jsonwire_package {
 
@@ -57,7 +56,7 @@ public static @string QuoteRune(slice<byte> b) {
 }
 
 public static nint CompareUTF16(slice<byte> x, slice<byte> y) {
-    bool isUTF16Self(rune r) => ('\u0000' <= r && r <= '\uD7FF') || ('\uE000' <= r && r <= '\uFFFF');
+    [GoFunc("CompareUTF16.func1")] bool isUTF16Self(rune r) => ('\u0000' <= r && r <= '\uD7FF') || ('\uE000' <= r && r <= '\uFFFF');
 
     for (;;) {
         if (len(x) == 0 || len(y) == 0) {
@@ -124,11 +123,9 @@ partial struct InvalidTextError {
     public @string Where;
 }
 
-} partial class jsonwireᴛInvalidTextError {
-
-public static @string Error(this ref InvalidTextError e) {
+internal static @string Error⁔(/*this*/ ref InvalidTextError e) {
     @string what = default;
-    var needEscape = strings.ContainsFunc(e.What, (rune r) => r == '`' || r == utf8.RuneError || unicode.IsSpace(r) || !unicode.IsPrint(r));
+    var needEscape = strings.ContainsFunc(e.What, [GoFunc("(*InvalidTextError).Error.func1")] (rune r) => r == '`' || r == utf8.RuneError || unicode.IsSpace(r) || !unicode.IsPrint(r));
     switch (ᐧ) {
     case {} when utf8.RuneCount(slice<byte>(e.What)) is 1: {
         what = QuoteRune(slice<byte>(e.What));
@@ -145,8 +142,6 @@ public static @string Error(this ref InvalidTextError e) {
 
     return strings.TrimSuffix("invalid "u8 + e.Label + " "u8 + what + " "u8 + e.Where, " ");
 }
-
-} partial class jsonwire_package {
 
 public static @string TruncatePointer(@string s, nint n) {
     if (len(s) <= n) {
@@ -166,14 +161,10 @@ public static @string TruncatePointer(@string s, nint n) {
         }
     }
 
-    for (;;) {
-        var (ᴛ1, ᴛ2) = utf8.DecodeLastRuneInString(s.slice(0, i));
-        if (!(i > 0 && isInvalidUTF8(ᴛ1, ᴛ2))) break;
+    while (i > 0 && (utf8.DecodeLastRuneInString(s.slice(0, i)) is var (ᴛ1, ᴛ2) && isInvalidUTF8(ᴛ1, ᴛ2))) {
         i--;
     }
-    for (;;) {
-        var (ᴛ3, ᴛ4) = utf8.DecodeRuneInString(s.slice(j));
-        if (!(j < len(s) && isInvalidUTF8(ᴛ3, ᴛ4))) break;
+    while (j < len(s) && (utf8.DecodeRuneInString(s.slice(j)) is var (ᴛ3, ᴛ4) && isInvalidUTF8(ᴛ3, ᴛ4))) {
         j++;
     }
 

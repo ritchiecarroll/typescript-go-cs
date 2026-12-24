@@ -14,8 +14,6 @@ using tracing = go.github.com.microsoft.TypeScript.tsc.@internal.tracing_package
 using xxh3 = go.github.com.zeebo.xxh3_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.zeebo;
-using checker = checker_package;
-using static checker_package;
 
 partial class checker_package {
 
@@ -24,15 +22,11 @@ partial struct FlowType {
     internal bool incomplete;
 }
 
-} partial class checkerᴛFlowType {
-
-internal static bool isNil(this ref FlowType ft) {
+internal static bool isNil⁔(/*this*/ ref FlowType ft) {
     return ft.t == nil;
 }
 
-} partial class checkerᴛChecker {
-
-internal static FlowType newFlowType(this ref Checker c, ж<Type> Ꮡt, bool incomplete) {
+internal static FlowType newFlowType⁔(/*this*/ ref Checker c, ж<Type> Ꮡt, bool incomplete) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if (incomplete && (TypeFlags)(t.flags & TypeFlagsNever) != 0) {
@@ -40,8 +34,6 @@ internal static FlowType newFlowType(this ref Checker c, ж<Type> Ꮡt, bool inc
     }
     return new FlowType(t: Ꮡt, incomplete: incomplete);
 }
-
-} partial class checker_package {
 
 partial struct SharedFlow {
     internal ж<ast.FlowNode> flow;
@@ -60,9 +52,7 @@ partial struct FlowState {
     internal ж<FlowState> next;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<FlowState> getFlowState(this ref Checker c) {
+internal static ж<FlowState> getFlowState⁔(/*this*/ ref Checker c) {
     var f = c.freeFlowState;
     if (f == nil) {
         f = Ꮡ(new FlowState());
@@ -71,7 +61,7 @@ internal static ж<FlowState> getFlowState(this ref Checker c) {
     return f;
 }
 
-internal static void putFlowState(this ref Checker c, ж<FlowState> Ꮡf) {
+internal static void putFlowState⁔(/*this*/ ref Checker c, ж<FlowState> Ꮡf) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     f = new FlowState(
@@ -80,8 +70,6 @@ internal static void putFlowState(this ref Checker c, ж<FlowState> Ꮡf) {
     );
     c.freeFlowState = Ꮡf;
 }
-
-} partial class checker_package {
 
 internal static ж<ast.FlowNode> getFlowNodeOfNode(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -93,13 +81,11 @@ internal static ж<ast.FlowNode> getFlowNodeOfNode(ж<ast.Node> Ꮡnode) {
     return default;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> getFlowTypeOfReference(this ж<Checker> Ꮡc, ж<ast.Node> reference, ж<Type> declaredType) {
+internal static ж<Type> getFlowTypeOfReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> reference, ж<Type> declaredType) {
     return Ꮡc.getFlowTypeOfReferenceEx(reference, declaredType, declaredType, nil, nil);
 }
 
-internal static ж<Type> getFlowTypeOfReferenceEx(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡreference, ж<Type> ᏑdeclaredType, ж<Type> ᏑinitialType, ж<ast.Node> ᏑflowContainer, ж<ast.FlowNode> ᏑflowNode) {
+internal static ж<Type> getFlowTypeOfReferenceEx⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡreference, ж<Type> ᏑdeclaredType, ж<Type> ᏑinitialType, ж<ast.Node> ᏑflowContainer, ж<ast.FlowNode> ᏑflowNode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var reference = ref Ꮡreference.DerefOrNull();
     ref var declaredType = ref ᏑdeclaredType.DerefOrNull();
@@ -138,7 +124,7 @@ internal static ж<Type> getFlowTypeOfReferenceEx(this ж<Checker> Ꮡc, ж<ast.
     return resultType;
 }
 
-internal static FlowType getTypeAtFlowNode(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
+internal static FlowType getTypeAtFlowNode⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
@@ -216,7 +202,8 @@ internal static FlowType getTypeAtFlowNode(this ж<Checker> Ꮡc, ж<FlowState> 
             break;
         }
         case {} when (ast.FlowFlags)(flags & ast.FlowFlagsReduceLabel) != 0: {
-            f.reduceLabels = append(f.reduceLabels, flow.Node.AsFlowReduceLabelData());
+            var evalᴛ1 = flow.Node.AsFlowReduceLabelData();
+            f.reduceLabels = append(f.reduceLabels, evalᴛ1);
             t = Ꮡc.getTypeAtFlowNode(Ꮡf, flow.Antecedent);
             f.reduceLabels = f.reduceLabels.slice(0, len(f.reduceLabels) - 1);
             break;
@@ -243,8 +230,6 @@ internal static FlowType getTypeAtFlowNode(this ж<Checker> Ꮡc, ж<FlowState> 
     }
 }
 
-} partial class checker_package {
-
 internal static ж<ast.FlowList> getBranchLabelAntecedents(ж<ast.FlowNode> Ꮡflow, slice<ж<ast.FlowReduceLabelData>> reduceLabels) {
     ref var flow = ref Ꮡflow.DerefOrNull();
 
@@ -259,9 +244,7 @@ internal static ж<ast.FlowList> getBranchLabelAntecedents(ж<ast.FlowNode> Ꮡf
     return flow.Antecedents;
 }
 
-} partial class checkerᴛChecker {
-
-internal static FlowType getTypeAtFlowAssignment(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
+internal static FlowType getTypeAtFlowAssignment⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
@@ -311,7 +294,7 @@ internal static FlowType getTypeAtFlowAssignment(this ж<Checker> Ꮡc, ж<FlowS
     return new FlowType();
 }
 
-internal static ж<Type> getInitialOrAssignedType(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
+internal static ж<Type> getInitialOrAssignedType⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
 
@@ -321,13 +304,13 @@ internal static ж<Type> getInitialOrAssignedType(this ж<Checker> Ꮡc, ж<Flow
     return Ꮡc.getNarrowableTypeForReference(Ꮡc.getAssignedType(flow.Node), f.reference, CheckModeNormal);
 }
 
-internal static bool isEmptyArrayAssignment(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static bool isEmptyArrayAssignment⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return ast.IsVariableDeclaration(Ꮡnode) && node.Initializer() != nil && isEmptyArrayLiteral(node.Initializer()) || !ast.IsBindingElement(Ꮡnode) && ast.IsBinaryExpression(node.Parent) && isEmptyArrayLiteral(node.Parent.AsBinaryExpression().Right);
 }
 
-internal static FlowType getTypeAtFlowCall(this ж<Checker> Ꮡc, ж<FlowState> f, ж<ast.FlowNode> Ꮡflow) {
+internal static FlowType getTypeAtFlowCall⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> f, ж<ast.FlowNode> Ꮡflow) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
 
@@ -364,7 +347,7 @@ internal static FlowType getTypeAtFlowCall(this ж<Checker> Ꮡc, ж<FlowState> 
     return new FlowType();
 }
 
-internal static ж<Type> narrowTypeByTypePredicate(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<TypePredicate> Ꮡpredicate, ж<ast.Node> callExpression, bool assumeTrue) {
+internal static ж<Type> narrowTypeByTypePredicate⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<TypePredicate> Ꮡpredicate, ж<ast.Node> callExpression, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
@@ -381,14 +364,14 @@ internal static ж<Type> narrowTypeByTypePredicate(this ж<Checker> Ꮡc, ж<Flo
             }
             var access = Ꮡc.getDiscriminantPropertyAccess(Ꮡf, predicateArgument, Ꮡt);
             if (access != nil) {
-                return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, (ж<Type> tΔ1) => Ꮡc.getNarrowedType(tΔ1, Ꮡpredicate.Value.t, assumeTrue, false));
+                return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, [GoFunc("(*Checker).narrowTypeByTypePredicate.func1")] (ж<Type> tΔ1) => Ꮡc.getNarrowedType(tΔ1, Ꮡpredicate.Value.t, assumeTrue, false));
             }
         }
     }
     return Ꮡt;
 }
 
-internal static ж<Type> narrowTypeByAssertion(this ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ж<ast.Node> expr) {
+internal static ж<Type> narrowTypeByAssertion⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ж<ast.Node> expr) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var node = ast.SkipParentheses(expr);
@@ -406,7 +389,7 @@ internal static ж<Type> narrowTypeByAssertion(this ж<Checker> Ꮡc, ж<FlowSta
     return Ꮡc.narrowType(f, t, node, true);
 }
 
-internal static FlowType getTypeAtFlowCondition(this ж<Checker> Ꮡc, ж<FlowState> f, ж<ast.FlowNode> Ꮡflow) {
+internal static FlowType getTypeAtFlowCondition⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> f, ж<ast.FlowNode> Ꮡflow) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
 
@@ -423,7 +406,7 @@ internal static FlowType getTypeAtFlowCondition(this ж<Checker> Ꮡc, ж<FlowSt
     return c.newFlowType(narrowedType, flowType.incomplete);
 }
 
-internal static ж<Type> narrowType(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.Node> Ꮡexpr, bool assumeTrue) {
+internal static ж<Type> narrowType⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.Node> Ꮡexpr, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var expr = ref Ꮡexpr.DerefOrNull();
@@ -469,7 +452,7 @@ internal static ж<Type> narrowType(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, �
     return t;
 }
 
-internal static ж<Type> narrowTypeByOptionality(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.Node> expr, bool assumePresent) {
+internal static ж<Type> narrowTypeByOptionality⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.Node> expr, bool assumePresent) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     if (Ꮡc.isMatchingReference(f.reference, expr)) {
@@ -477,12 +460,12 @@ internal static ж<Type> narrowTypeByOptionality(this ж<Checker> Ꮡc, ж<FlowS
     }
     var access = Ꮡc.getDiscriminantPropertyAccess(Ꮡf, expr, t);
     if (access != nil) {
-        return Ꮡc.narrowTypeByDiscriminant(t, access, (ж<Type> tΔ1) => Ꮡc.getTypeWithFacts(tΔ1, core.IfElse(assumePresent, TypeFactsNEUndefinedOrNull, TypeFactsEQUndefinedOrNull)));
+        return Ꮡc.narrowTypeByDiscriminant(t, access, [GoFunc("(*Checker).narrowTypeByOptionality.func1")] (ж<Type> tΔ1) => Ꮡc.getTypeWithFacts(tΔ1, core.IfElse(assumePresent, TypeFactsNEUndefinedOrNull, TypeFactsEQUndefinedOrNull)));
     }
     return t;
 }
 
-internal static ж<Type> narrowTypeByTruthiness(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.Node> expr, bool assumeTrue) {
+internal static ж<Type> narrowTypeByTruthiness⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.Node> expr, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
@@ -495,12 +478,12 @@ internal static ж<Type> narrowTypeByTruthiness(this ж<Checker> Ꮡc, ж<FlowSt
     }
     var access = Ꮡc.getDiscriminantPropertyAccess(Ꮡf, expr, Ꮡt);
     if (access != nil) {
-        return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, (ж<Type> tΔ1) => Ꮡc.getTypeWithFacts(tΔ1, core.IfElse(assumeTrue, TypeFactsTruthy, TypeFactsFalsy)));
+        return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, [GoFunc("(*Checker).narrowTypeByTruthiness.func1")] (ж<Type> tΔ1) => Ꮡc.getTypeWithFacts(tΔ1, core.IfElse(assumeTrue, TypeFactsTruthy, TypeFactsFalsy)));
     }
     return Ꮡt;
 }
 
-internal static ж<Type> narrowTypeByCallExpression(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.Node> ᏑcallExpression, bool assumeTrue) {
+internal static partial ж<Type> narrowTypeByCallExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.Node> ᏑcallExpression, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var callExpression = ref ᏑcallExpression.DerefOrNull();
@@ -529,7 +512,7 @@ internal static ж<Type> narrowTypeByCallExpression(this ж<Checker> Ꮡc, ж<Fl
     return t;
 }
 
-internal static ж<Type> narrowTypeByBinaryExpression(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.BinaryExpression> Ꮡexpr, bool assumeTrue) {
+internal static ж<Type> narrowTypeByBinaryExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.BinaryExpression> Ꮡexpr, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
@@ -627,7 +610,7 @@ internal static ж<Type> narrowTypeByBinaryExpression(this ж<Checker> Ꮡc, ж<
     return Ꮡt;
 }
 
-internal static ж<Type> narrowTypeByEquality(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ast.Kind @operator, ж<ast.Node> value, bool assumeTrue) {
+internal static ж<Type> narrowTypeByEquality⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ast.Kind @operator, ж<ast.Node> value, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -676,7 +659,7 @@ internal static ж<Type> narrowTypeByEquality(this ж<Checker> Ꮡc, ж<Type> �
             }
         }
         var valueTypeʗ1 = valueType;
-        var filteredType = Ꮡc.filterType(Ꮡt, (ж<Type> tΔ1) => Ꮡc.areTypesComparable(tΔ1, valueTypeʗ1) || doubleEquals && isCoercibleUnderDoubleEquals(ref (tΔ1).DerefOrNull(), ref (valueTypeʗ1).DerefOrNull()));
+        var filteredType = Ꮡc.filterType(Ꮡt, [GoFunc("(*Checker).narrowTypeByEquality.func1")] (ж<Type> tΔ1) => Ꮡc.areTypesComparable(tΔ1, valueTypeʗ1) || doubleEquals && isCoercibleUnderDoubleEquals(ref (tΔ1).DerefOrNull(), ref (valueTypeʗ1).DerefOrNull()));
         return Ꮡc.replacePrimitivesWithLiterals(filteredType, valueType);
     }
     if (isUnitType(valueType)) {
@@ -687,12 +670,12 @@ internal static ж<Type> narrowTypeByEquality(this ж<Checker> Ꮡc, ж<Type> �
             }
         }
         var valueTypeʗ2 = valueType;
-        return Ꮡc.filterType(Ꮡt, (ж<Type> tΔ2) => !(Ꮡc.isUnitLikeType(tΔ2) && Ꮡc.areTypesComparable(tΔ2, valueTypeʗ2)));
+        return Ꮡc.filterType(Ꮡt, [GoFunc("(*Checker).narrowTypeByEquality.func2")] (ж<Type> tΔ2) => !(Ꮡc.isUnitLikeType(tΔ2) && Ꮡc.areTypesComparable(tΔ2, valueTypeʗ2)));
     }
     return Ꮡt;
 }
 
-internal static ж<Type> narrowTypeByTypeof(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.TypeOfExpression> ᏑtypeOfExpr, ast.Kind @operator, ж<ast.Node> Ꮡliteral, bool assumeTrue) {
+internal static ж<Type> narrowTypeByTypeof⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.TypeOfExpression> ᏑtypeOfExpr, ast.Kind @operator, ж<ast.Node> Ꮡliteral, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
@@ -709,14 +692,12 @@ internal static ж<Type> narrowTypeByTypeof(this ж<Checker> Ꮡc, ж<FlowState>
         }
         var propertyAccess = Ꮡc.getDiscriminantPropertyAccess(Ꮡf, target, Ꮡt);
         if (propertyAccess != nil) {
-            return Ꮡc.narrowTypeByDiscriminant(Ꮡt, propertyAccess, (ж<Type> tΔ1) => Ꮡc.narrowTypeByLiteralExpression(tΔ1, Ꮡliteral, assumeTrue));
+            return Ꮡc.narrowTypeByDiscriminant(Ꮡt, propertyAccess, [GoFunc("(*Checker).narrowTypeByTypeof.func1")] (ж<Type> tΔ1) => Ꮡc.narrowTypeByLiteralExpression(tΔ1, Ꮡliteral, assumeTrue));
         }
         return Ꮡt;
     }
     return Ꮡc.narrowTypeByLiteralExpression(Ꮡt, Ꮡliteral, assumeTrue);
 }
-
-} partial class checker_package {
 
 [GoLazy] partial class lazyᴛtypeofNEFacts { internal static map<@string, TypeFacts> typeofNEFacts = new map<@string, TypeFacts>{
     ["string"] = TypeFactsTypeofNEString,
@@ -729,22 +710,21 @@ internal static ж<Type> narrowTypeByTypeof(this ж<Checker> Ꮡc, ж<FlowState>
     ["function"] = TypeFactsTypeofNEFunction
 }; }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> narrowTypeByLiteralExpression(this ж<Checker> Ꮡc, ж<Type> t, ж<astꓸLiteralExpression> Ꮡliteral, bool assumeTrue) {
+internal static ж<Type> narrowTypeByLiteralExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<astꓸLiteralExpression> Ꮡliteral, bool assumeTrue) {
     ref var literal = ref Ꮡliteral.DerefOrNull();
 
     if (assumeTrue) {
         return Ꮡc.narrowTypeByTypeName(t, literal.Text());
     }
-    var (facts, ok) = typeofNEFacts[literal.Text(), ꟷ];
+    var evalᴛ1 = literal.Text();
+    var (facts, ok) = typeofNEFacts[evalᴛ1, ꟷ];
     if (!ok) {
         facts = TypeFactsTypeofNEHostObject;
     }
     return Ꮡc.getAdjustedTypeWithFacts(t, facts);
 }
 
-internal static ж<Type> narrowTypeByTypeName(this ж<Checker> Ꮡc, ж<Type> Ꮡt, @string typeName) {
+internal static ж<Type> narrowTypeByTypeName⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, @string typeName) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -783,8 +763,8 @@ internal static ж<Type> narrowTypeByTypeName(this ж<Checker> Ꮡc, ж<Type> �
     return Ꮡc.narrowTypeByTypeFacts(Ꮡt, c.nonPrimitiveType, TypeFactsTypeofEQHostObject);
 }
 
-internal static ж<Type> narrowTypeByTypeFacts(this ж<Checker> Ꮡc, ж<Type> t, ж<Type> impliedType, TypeFacts facts) {
-    return Ꮡc.mapType(t, (ж<Type> tΔ1) => {
+internal static ж<Type> narrowTypeByTypeFacts⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<Type> impliedType, TypeFacts facts) {
+    return Ꮡc.mapType(t, [GoFunc("(*Checker).narrowTypeByTypeFacts.func1")] (ж<Type> tΔ1) => {
         switch (ᐧ) {
         case {} when Ꮡc.isTypeRelatedTo(tΔ1, impliedType, Ꮡc.Value.strictSubtypeRelation): {
             if (Ꮡc.hasTypeFacts(tΔ1, facts)) {
@@ -803,7 +783,7 @@ internal static ж<Type> narrowTypeByTypeFacts(this ж<Checker> Ꮡc, ж<Type> t
     });
 }
 
-internal static ж<Type> narrowTypeByDiscriminantProperty(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<ast.Node> access, ast.Kind @operator, ж<ast.Node> value, bool assumeTrue) {
+internal static ж<Type> narrowTypeByDiscriminantProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<ast.Node> access, ast.Kind @operator, ж<ast.Node> value, bool assumeTrue) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if ((@operator == ast.KindEqualsEqualsEqualsToken || @operator == ast.KindExclamationEqualsEqualsToken) && (TypeFlags)(t.flags & TypeFlagsUnion) != 0) {
@@ -823,10 +803,10 @@ internal static ж<Type> narrowTypeByDiscriminantProperty(this ж<Checker> Ꮡc,
             }
         }
     }
-    return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, (ж<Type> tΔ1) => Ꮡc.narrowTypeByEquality(tΔ1, @operator, value, assumeTrue));
+    return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, [GoFunc("(*Checker).narrowTypeByDiscriminantProperty.func1")] (ж<Type> tΔ1) => Ꮡc.narrowTypeByEquality(tΔ1, @operator, value, assumeTrue));
 }
 
-internal static ж<Type> narrowTypeByDiscriminant(this ж<Checker> Ꮡc, ж<Type> t, ж<ast.Node> access, Func<ж<Type>, ж<Type>> narrowType) {
+internal static ж<Type> narrowTypeByDiscriminant⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<ast.Node> access, Func<ж<Type>, ж<Type>> narrowType) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var (propName, ok) = Ꮡc.getAccessedPropertyName(access);
@@ -848,13 +828,13 @@ internal static ж<Type> narrowTypeByDiscriminant(this ж<Checker> Ꮡc, ж<Type
     }
     var narrowedPropType = narrowType(propType);
     var narrowedPropTypeʗ1 = narrowedPropType;
-    return Ꮡc.filterType(t, (ж<Type> tΔ1) => {
+    return Ꮡc.filterType(t, [GoFunc("(*Checker).narrowTypeByDiscriminant.func1")] (ж<Type> tΔ1) => {
         var discriminantType = core.OrElse(Ꮡc.getTypeOfPropertyOrIndexSignatureOfType(tΔ1, propName), Ꮡc.Value.unknownType);
         return (TypeFlags)(discriminantType.flags & TypeFlagsNever) == 0 && (TypeFlags)(narrowedPropTypeʗ1.flags & TypeFlagsNever) == 0 && Ꮡc.areTypesComparable(narrowedPropTypeʗ1, discriminantType);
     });
 }
 
-internal static bool isMatchingConstructorReference(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.Node> Ꮡexpr) {
+internal static bool isMatchingConstructorReference⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.Node> Ꮡexpr) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var expr = ref Ꮡexpr.DerefOrNull();
 
@@ -867,7 +847,7 @@ internal static bool isMatchingConstructorReference(this ж<Checker> Ꮡc, ж<Fl
     return name != nil && name.Text() == "constructor"u8 && Ꮡc.isMatchingReference(f.reference, expr.Expression());
 }
 
-internal static ж<Type> narrowTypeByConstructor(this ж<Checker> Ꮡc, ж<Type> t, ast.Kind @operator, ж<ast.Node> identifier, bool assumeTrue) {
+internal static ж<Type> narrowTypeByConstructor⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ast.Kind @operator, ж<ast.Node> identifier, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (assumeTrue && @operator != ast.KindEqualsEqualsToken && @operator != ast.KindEqualsEqualsEqualsToken || !assumeTrue && @operator != ast.KindExclamationEqualsToken && @operator != ast.KindExclamationEqualsEqualsToken) {
@@ -893,10 +873,10 @@ internal static ж<Type> narrowTypeByConstructor(this ж<Checker> Ꮡc, ж<Type>
         return candidate;
     }
     var candidateʗ1 = candidate;
-    return Ꮡc.filterType(t, (ж<Type> tΔ1) => Ꮡc.isConstructedBy(tΔ1, candidateʗ1));
+    return Ꮡc.filterType(t, [GoFunc("(*Checker).narrowTypeByConstructor.func1")] (ж<Type> tΔ1) => Ꮡc.isConstructedBy(tΔ1, candidateʗ1));
 }
 
-internal static bool isConstructedBy(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
+internal static bool isConstructedBy⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> Ꮡtarget) {
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
 
@@ -906,14 +886,14 @@ internal static bool isConstructedBy(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, 
     return Ꮡc.isTypeSubtypeOf(Ꮡsource, Ꮡtarget);
 }
 
-internal static ж<Type> narrowTypeByBooleanComparison(this ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ж<ast.Node> expr, ж<ast.Node> ᏑboolValue, ast.Kind @operator, bool assumeTrue) {
+internal static ж<Type> narrowTypeByBooleanComparison⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ж<ast.Node> expr, ж<ast.Node> ᏑboolValue, ast.Kind @operator, bool assumeTrue) {
     ref var boolValue = ref ᏑboolValue.DerefOrNull();
 
     assumeTrue = (assumeTrue != (boolValue.Kind == ast.KindTrueKeyword)) != (@operator != ast.KindExclamationEqualsEqualsToken && @operator != ast.KindExclamationEqualsToken);
     return Ꮡc.narrowType(f, t, expr, assumeTrue);
 }
 
-internal static ж<Type> narrowTypeByInstanceof(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.BinaryExpression> Ꮡexpr, bool assumeTrue) {
+internal static ж<Type> narrowTypeByInstanceof⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> Ꮡt, ж<ast.BinaryExpression> Ꮡexpr, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
@@ -948,7 +928,7 @@ internal static ж<Type> narrowTypeByInstanceof(this ж<Checker> Ꮡc, ж<FlowSt
     return Ꮡc.getNarrowedType(Ꮡt, instanceType, assumeTrue, true);
 }
 
-internal static ж<Type> getNarrowedType(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> candidate, bool assumeTrue, bool checkDerived) {
+internal static ж<Type> getNarrowedType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> candidate, bool assumeTrue, bool checkDerived) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -964,7 +944,7 @@ internal static ж<Type> getNarrowedType(this ж<Checker> Ꮡc, ж<Type> Ꮡt, �
     return narrowedType;
 }
 
-internal static ж<Type> getNarrowedTypeWorker(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> candidate, bool assumeTrue, bool checkDerived) {
+internal static ж<Type> getNarrowedTypeWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<Type> candidate, bool assumeTrue, bool checkDerived) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -973,14 +953,14 @@ internal static ж<Type> getNarrowedTypeWorker(this ж<Checker> Ꮡc, ж<Type> �
             return c.neverType;
         }
         if (checkDerived) {
-            return Ꮡc.filterType(Ꮡt, (ж<Type> tΔ1) => !Ꮡc.isTypeDerivedFrom(tΔ1, candidate));
+            return Ꮡc.filterType(Ꮡt, [GoFunc("(*Checker).getNarrowedTypeWorker.func1")] (ж<Type> tΔ1) => !Ꮡc.isTypeDerivedFrom(tΔ1, candidate));
         }
         if ((TypeFlags)(t.flags & TypeFlagsUnknown) != 0) {
             Ꮡt = c.unknownUnionType; t = ref Ꮡt.DerefOrNull();
         }
         var trueType = Ꮡc.getNarrowedType(Ꮡt, candidate, true, false);
         var trueTypeʗ1 = trueType;
-        return c.recombineUnknownType(Ꮡc.filterType(Ꮡt, (ж<Type> tΔ2) => !Ꮡc.isTypeSubsetOf(tΔ2, trueTypeʗ1)));
+        return c.recombineUnknownType(Ꮡc.filterType(Ꮡt, [GoFunc("(*Checker).getNarrowedTypeWorker.func2")] (ж<Type> tΔ2) => !Ꮡc.isTypeSubsetOf(tΔ2, trueTypeʗ1)));
     }
     if ((TypeFlags)(t.flags & TypeFlagsAnyOrUnknown) != 0) {
         return candidate;
@@ -992,7 +972,7 @@ internal static ж<Type> getNarrowedTypeWorker(this ж<Checker> Ꮡc, ж<Type> �
     if ((TypeFlags)(t.flags & TypeFlagsUnion) != 0) {
         keyPropertyName = Ꮡc.getKeyPropertyName(Ꮡt);
     }
-    var narrowedType = Ꮡc.mapType(candidate, (ж<Type> n) => {
+    var narrowedType = Ꮡc.mapType(candidate, [GoFunc("(*Checker).getNarrowedTypeWorker.func3")] (ж<Type> n) => {
         var matching = Ꮡt;
         if (keyPropertyName != ""u8) {
             var discriminant = Ꮡc.getTypeOfPropertyOfType(n, keyPropertyName); if (discriminant != nil) {
@@ -1003,7 +983,7 @@ internal static ж<Type> getNarrowedTypeWorker(this ж<Checker> Ꮡc, ж<Type> �
         }
         Func<ж<Type>, ж<Type>> mapType = default;
         if (checkDerived) {
-            mapType = (ж<Type> tΔ3) => {
+            mapType = [GoFunc("(*Checker).getNarrowedTypeWorker.func3.1")] (ж<Type> tΔ3) => {
                 switch (ᐧ) {
                 case {} when Ꮡc.isTypeDerivedFrom(tΔ3, n): {
                     return tΔ3;
@@ -1015,7 +995,7 @@ internal static ж<Type> getNarrowedTypeWorker(this ж<Checker> Ꮡc, ж<Type> �
                 return Ꮡc.Value.neverType;
             };
         } else {
-            mapType = (ж<Type> tΔ4) => {
+            mapType = [GoFunc("(*Checker).getNarrowedTypeWorker.func3.2")] (ж<Type> tΔ4) => {
                 switch (ᐧ) {
                 case {} when Ꮡc.isTypeStrictSubtypeOf(tΔ4, n): {
                     return tΔ4;
@@ -1037,16 +1017,17 @@ internal static ж<Type> getNarrowedTypeWorker(this ж<Checker> Ꮡc, ж<Type> �
         if ((TypeFlags)(directlyRelated.flags & TypeFlagsNever) == 0) {
             return directlyRelated;
         }
-        ref var isRelated = ref heap<Func<ж<Type>, ж<Type>, bool>>(out var ᏑisRelated);
+        Func<ж<Type>, ж<Type>, bool> isRelated = default;
         if (checkDerived) {
-                        ᏑisRelated.ValueSlot = (ж<Type> p1, ж<Type> p2) => Ꮡc.isTypeDerivedFrom(p1, p2);
+                        isRelated = (ж<Type> p1, ж<Type> p2) => Ꮡc.isTypeDerivedFrom(p1, p2);
         } else {
-                        ᏑisRelated.ValueSlot = (ж<Type> p1, ж<Type> p2) => Ꮡc.isTypeSubtypeOf(p1, p2);
+                        isRelated = (ж<Type> p1, ж<Type> p2) => Ꮡc.isTypeSubtypeOf(p1, p2);
         }
-        return Ꮡc.mapType(Ꮡt, (ж<Type> tΔ5) => {
+        var isRelatedʗ1 = isRelated;
+        return Ꮡc.mapType(Ꮡt, [GoFunc("(*Checker).getNarrowedTypeWorker.func3.3")] (ж<Type> tΔ5) => {
             if (Ꮡc.Value.maybeTypeOfKind(tΔ5, TypeFlagsInstantiable)) {
                 var constraint = Ꮡc.getBaseConstraintOfType(tΔ5);
-                if (constraint == nil || ᏑisRelated.ValueSlot(n, constraint)) {
+                if (constraint == nil || isRelatedʗ1(n, constraint)) {
                     return Ꮡc.getIntersectionType([tΔ5, n]);
                 }
             }
@@ -1070,7 +1051,7 @@ internal static ж<Type> getNarrowedTypeWorker(this ж<Checker> Ꮡc, ж<Type> �
     return Ꮡc.getIntersectionType([Ꮡt, candidate]);
 }
 
-internal static ж<Type> getInstanceType(this ж<Checker> Ꮡc, ж<Type> constructorType) {
+internal static ж<Type> getInstanceType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> constructorType) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var prototypePropertyType = Ꮡc.getTypeOfPropertyOfType(constructorType, "prototype");
@@ -1079,12 +1060,12 @@ internal static ж<Type> getInstanceType(this ж<Checker> Ꮡc, ж<Type> constru
     }
     var constructSignatures = Ꮡc.getSignaturesOfType(constructorType, SignatureKindConstruct);
     if (len(constructSignatures) != 0) {
-        return Ꮡc.getUnionType(core.Map(constructSignatures, ж<Type> (ж<Signature> signature) => Ꮡc.getReturnTypeOfSignature(Ꮡc.getErasedSignature(signature))));
+        return Ꮡc.getUnionType(core.Map(constructSignatures, [GoFunc("(*Checker).getInstanceType.func1")] ж<Type> (ж<Signature> signature) => Ꮡc.getReturnTypeOfSignature(Ꮡc.getErasedSignature(signature))));
     }
     return c.emptyObjectType;
 }
 
-internal static ж<Type> narrowTypeByPrivateIdentifierInInExpression(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.BinaryExpression> Ꮡexpr, bool assumeTrue) {
+internal static ж<Type> narrowTypeByPrivateIdentifierInInExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<Type> t, ж<ast.BinaryExpression> Ꮡexpr, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var expr = ref Ꮡexpr.DerefOrNull();
@@ -1107,13 +1088,13 @@ internal static ж<Type> narrowTypeByPrivateIdentifierInInExpression(this ж<Che
     return Ꮡc.getNarrowedType(t, targetType, assumeTrue, true);
 }
 
-internal static ж<Type> narrowTypeByInKeyword(this ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ж<Type> nameType, bool assumeTrue) {
+internal static ж<Type> narrowTypeByInKeyword⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ж<Type> nameType, bool assumeTrue) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     @string name = getPropertyNameFromType(nameType);
-    var isKnownProperty = someType(t, (ж<Type> tΔ1) => Ꮡc.isTypePresencePossible(tΔ1, name, true));
+    var isKnownProperty = someType(t, [GoFunc("(*Checker).narrowTypeByInKeyword.func1")] (ж<Type> tΔ1) => Ꮡc.isTypePresencePossible(tΔ1, name, true));
     if (isKnownProperty) {
-        return Ꮡc.filterType(t, (ж<Type> tΔ2) => Ꮡc.isTypePresencePossible(tΔ2, name, assumeTrue));
+        return Ꮡc.filterType(t, [GoFunc("(*Checker).narrowTypeByInKeyword.func2")] (ж<Type> tΔ2) => Ꮡc.isTypePresencePossible(tΔ2, name, assumeTrue));
     }
     if (assumeTrue) {
         var recordSymbol = c.getGlobalRecordSymbol();
@@ -1124,7 +1105,7 @@ internal static ж<Type> narrowTypeByInKeyword(this ж<Checker> Ꮡc, ж<FlowSta
     return t;
 }
 
-internal static bool isTypePresencePossible(this ж<Checker> Ꮡc, ж<Type> t, @string propName, bool assumeTrue) {
+internal static bool isTypePresencePossible⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, @string propName, bool assumeTrue) {
     var prop = Ꮡc.getPropertyOfType(t, propName);
     if (prop != nil) {
         return (ast.SymbolFlags)(prop.Flags & ast.SymbolFlagsOptional) != 0 || (ast.CheckFlags)(prop.CheckFlags & ast.CheckFlagsPartial) != 0 || assumeTrue;
@@ -1132,7 +1113,7 @@ internal static bool isTypePresencePossible(this ж<Checker> Ꮡc, ж<Type> t, @
     return Ꮡc.getApplicableIndexInfoForName(t, propName) != nil || !assumeTrue;
 }
 
-internal static ж<Type> narrowTypeByOptionalChainContainment(this ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ast.Kind @operator, ж<ast.Node> value, bool assumeTrue) {
+internal static ж<Type> narrowTypeByOptionalChainContainment⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> t, ast.Kind @operator, ж<ast.Node> value, bool assumeTrue) {
     var equalsOperator = @operator == ast.KindEqualsEqualsToken || @operator == ast.KindEqualsEqualsEqualsToken;
     TypeFlags nullableFlags = default;
     if (@operator == ast.KindEqualsEqualsToken || @operator == ast.KindExclamationEqualsToken) {
@@ -1141,14 +1122,14 @@ internal static ж<Type> narrowTypeByOptionalChainContainment(this ж<Checker> �
         nullableFlags = TypeFlagsUndefined;
     }
     var valueType = Ꮡc.getTypeOfExpression(value);
-    var removeNullable = equalsOperator != assumeTrue && everyType(valueType, (ж<Type> tΔ1) => (TypeFlags)(tΔ1.flags & nullableFlags) != 0) || equalsOperator == assumeTrue && everyType(valueType, (ж<Type> tΔ2) => (TypeFlags)(tΔ2.flags & ((TypeFlags)(TypeFlagsAnyOrUnknown | nullableFlags))) == 0);
+    var removeNullable = equalsOperator != assumeTrue && everyType(valueType, [GoFunc("(*Checker).narrowTypeByOptionalChainContainment.func1")] (ж<Type> tΔ1) => (TypeFlags)(tΔ1.flags & nullableFlags) != 0) || equalsOperator == assumeTrue && everyType(valueType, [GoFunc("(*Checker).narrowTypeByOptionalChainContainment.func2")] (ж<Type> tΔ2) => (TypeFlags)(tΔ2.flags & ((TypeFlags)(TypeFlagsAnyOrUnknown | nullableFlags))) == 0);
     if (removeNullable) {
         return Ꮡc.getAdjustedTypeWithFacts(t, TypeFactsNEUndefinedOrNull);
     }
     return t;
 }
 
-internal static FlowType getTypeAtSwitchClause(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
+internal static FlowType getTypeAtSwitchClause⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
@@ -1173,9 +1154,9 @@ internal static FlowType getTypeAtSwitchClause(this ж<Checker> Ꮡc, ж<FlowSta
     default: {
         if (c.strictNullChecks) {
             if (Ꮡc.optionalChainContainsReference(expr, f.reference)) {
-                t = Ꮡc.narrowTypeBySwitchOptionalChainContainment(t, data, (ж<Type> tΔ3) => (TypeFlags)(tΔ3.flags & ((TypeFlags)(TypeFlagsUndefined | TypeFlagsNever))) == 0);
+                t = Ꮡc.narrowTypeBySwitchOptionalChainContainment(t, data, [GoFunc("(*Checker).getTypeAtSwitchClause.func1")] (ж<Type> tΔ3) => (TypeFlags)(tΔ3.flags & ((TypeFlags)(TypeFlagsUndefined | TypeFlagsNever))) == 0);
             } else if (ast.IsTypeOfExpression(expr) && Ꮡc.optionalChainContainsReference(expr.Expression(), f.reference)) {
-                t = Ꮡc.narrowTypeBySwitchOptionalChainContainment(t, data, (ж<Type> tΔ4) => !((TypeFlags)(tΔ4.flags & TypeFlagsNever) != 0 || (TypeFlags)(tΔ4.flags & TypeFlagsStringLiteral) != 0 && getStringLiteralValue(tΔ4) == "undefined"u8));
+                t = Ꮡc.narrowTypeBySwitchOptionalChainContainment(t, data, [GoFunc("(*Checker).getTypeAtSwitchClause.func2")] (ж<Type> tΔ4) => !((TypeFlags)(tΔ4.flags & TypeFlagsNever) != 0 || (TypeFlags)(tΔ4.flags & TypeFlagsStringLiteral) != 0 && getStringLiteralValue(tΔ4) == "undefined"u8));
             }
         }
         var access = Ꮡc.getDiscriminantPropertyAccess(Ꮡf, expr, t);
@@ -1188,11 +1169,10 @@ internal static FlowType getTypeAtSwitchClause(this ж<Checker> Ꮡc, ж<FlowSta
     return c.newFlowType(t, flowType.incomplete);
 }
 
-internal static ж<Type> narrowTypeBySwitchOnDiscriminant(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<ast.FlowSwitchClauseData> Ꮡdata) {
+internal static ж<Type> narrowTypeBySwitchOnDiscriminant⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<ast.FlowSwitchClauseData> Ꮡdata) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
     ref var data = ref Ꮡdata.DerefOrNull();
-    var groundClauseTypesᴷ = new stackAppend<ж<Type>>();
 
     var switchTypes = Ꮡc.getSwitchClauseTypes(data.SwitchStatement);
     if (len(switchTypes) == 0) {
@@ -1205,7 +1185,7 @@ internal static ж<Type> narrowTypeBySwitchOnDiscriminant(this ж<Checker> Ꮡc,
         foreach (var (i, s) in range(clauseTypes)) {
             if ((TypeFlags)(s.flags & ((TypeFlags)(TypeFlagsPrimitive | TypeFlagsNonPrimitive))) != 0) {
                 if (groundClauseTypes != nil) {
-                    groundClauseTypes = append(groundClauseTypesᴷ, groundClauseTypes, s);
+                    groundClauseTypes = append(groundClauseTypes, s);
                 }
             } else if ((TypeFlags)(s.flags & TypeFlagsObject) != 0) {
                 if (groundClauseTypes == nil) {
@@ -1231,7 +1211,7 @@ internal static ж<Type> narrowTypeBySwitchOnDiscriminant(this ж<Checker> Ꮡc,
         }
         if (caseType == nil) {
             var discriminantTypeʗ1 = discriminantType;
-            var filtered = Ꮡc.filterType(Ꮡt, (ж<Type> tΔ1) => Ꮡc.areTypesComparable(discriminantTypeʗ1, tΔ1));
+            var filtered = Ꮡc.filterType(Ꮡt, [GoFunc("(*Checker).narrowTypeBySwitchOnDiscriminant.func1")] (ж<Type> tΔ1) => Ꮡc.areTypesComparable(discriminantTypeʗ1, tΔ1));
             caseType = Ꮡc.replacePrimitivesWithLiterals(filtered, discriminantType);
         }
     }
@@ -1239,15 +1219,16 @@ internal static ж<Type> narrowTypeBySwitchOnDiscriminant(this ж<Checker> Ꮡc,
         return caseType;
     }
     var switchTypesʗ1 = switchTypes;
-    var defaultType = Ꮡc.filterType(Ꮡt, (ж<Type> tΔ2) => {
+    var defaultType = Ꮡc.filterType(Ꮡt, [GoFunc("(*Checker).narrowTypeBySwitchOnDiscriminant.func2")] (ж<Type> tΔ2) => {
         if (!Ꮡc.isUnitLikeType(tΔ2)) {
             return true;
         }
-        ref var u = ref heap<ж<Type>>(Ꮡc.Value.undefinedType, out var Ꮡu);
+        var u = Ꮡc.Value.undefinedType;
         if ((TypeFlags)(tΔ2.flags & TypeFlagsUndefined) == 0) {
-            Ꮡu.ValueSlot = Ꮡc.getRegularTypeOfLiteralType(Ꮡc.Value.extractUnitType(tΔ2));
+            u = Ꮡc.getRegularTypeOfLiteralType(Ꮡc.Value.extractUnitType(tΔ2));
         }
-        return !slices.ContainsFunc(switchTypesʗ1, (ж<Type> st) => isUnitType(st) && Ꮡc.areTypesComparable(st, Ꮡu.ValueSlot));
+        var uʗ1 = u;
+        return !slices.ContainsFunc(switchTypesʗ1, [GoFunc("(*Checker).narrowTypeBySwitchOnDiscriminant.func2.1")] (ж<Type> st) => isUnitType(st) && Ꮡc.areTypesComparable(st, uʗ1));
     });
     if ((TypeFlags)(caseType.flags & TypeFlagsNever) != 0) {
         return defaultType;
@@ -1255,7 +1236,7 @@ internal static ж<Type> narrowTypeBySwitchOnDiscriminant(this ж<Checker> Ꮡc,
     return Ꮡc.getUnionType([caseType, defaultType]);
 }
 
-internal static ж<Type> narrowTypeBySwitchOnTypeOf(this ж<Checker> Ꮡc, ж<Type> t, ж<ast.FlowSwitchClauseData> Ꮡdata) {
+internal static ж<Type> narrowTypeBySwitchOnTypeOf⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<ast.FlowSwitchClauseData> Ꮡdata) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var data = ref Ꮡdata.DerefOrNull();
 
@@ -1264,16 +1245,16 @@ internal static ж<Type> narrowTypeBySwitchOnTypeOf(this ж<Checker> Ꮡc, ж<Ty
         return t;
     }
     var clauses = data.SwitchStatement.AsSwitchStatement().CaseBlock.AsCaseBlock().Clauses.Nodes;
-    nint defaultIndex = core.FindIndex(clauses, (ж<ast.Node> clause) => clause.Kind == ast.KindDefaultClause);
+    nint defaultIndex = core.FindIndex(clauses, [GoFunc("(*Checker).narrowTypeBySwitchOnTypeOf.func1")] (ж<ast.Node> clause) => clause.Kind == ast.KindDefaultClause);
     nint clauseStart = (nint)data.ClauseStart;
     nint clauseEnd = (nint)data.ClauseEnd;
     var hasDefaultClause = clauseStart == clauseEnd || (defaultIndex >= clauseStart && defaultIndex < clauseEnd);
     if (hasDefaultClause) {
         var notEqualFacts = c.getNotEqualFactsFromTypeofSwitch(clauseStart, clauseEnd, witnesses);
-        return Ꮡc.filterType(t, (ж<Type> tΔ1) => Ꮡc.getTypeFacts(tΔ1, notEqualFacts) == notEqualFacts);
+        return Ꮡc.filterType(t, [GoFunc("(*Checker).narrowTypeBySwitchOnTypeOf.func2")] (ж<Type> tΔ1) => Ꮡc.getTypeFacts(tΔ1, notEqualFacts) == notEqualFacts);
     }
     var clauseWitnesses = witnesses.slice(clauseStart, clauseEnd);
-    return Ꮡc.getUnionType(core.Map(clauseWitnesses, ж<Type> (@string text) => {
+    return Ꮡc.getUnionType(core.Map(clauseWitnesses, [GoFunc("(*Checker).narrowTypeBySwitchOnTypeOf.func3")] ж<Type> (@string text) => {
         if (text != ""u8) {
             return Ꮡc.narrowTypeByTypeName(t, text);
         }
@@ -1281,39 +1262,42 @@ internal static ж<Type> narrowTypeBySwitchOnTypeOf(this ж<Checker> Ꮡc, ж<Ty
     }));
 }
 
-internal static ж<Type> narrowTypeBySwitchOnTrue(this ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> Ꮡt, ж<ast.FlowSwitchClauseData> Ꮡdata) {
+internal static ж<Type> narrowTypeBySwitchOnTrue⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> f, ж<Type> Ꮡt, ж<ast.FlowSwitchClauseData> Ꮡdata) {
     ref var t = ref Ꮡt.DerefOrNull();
     ref var data = ref Ꮡdata.DerefOrNull();
 
     var clauses = data.SwitchStatement.AsSwitchStatement().CaseBlock.AsCaseBlock().Clauses.Nodes;
-    nint defaultIndex = core.FindIndex(clauses, (ж<ast.Node> clause) => clause.Kind == ast.KindDefaultClause);
+    nint defaultIndex = core.FindIndex(clauses, [GoFunc("(*Checker).narrowTypeBySwitchOnTrue.func1")] (ж<ast.Node> clause) => clause.Kind == ast.KindDefaultClause);
     nint clauseStart = (nint)data.ClauseStart;
     nint clauseEnd = (nint)data.ClauseEnd;
     var hasDefaultClause = clauseStart == clauseEnd || (defaultIndex >= clauseStart && defaultIndex < clauseEnd);
     foreach (var i in range(clauseStart)) {
         var clause = clauses[i];
         if (clause.Kind == ast.KindCaseClause) {
-            Ꮡt = Ꮡc.narrowType(f, Ꮡt, clause.Expression(), false); t = ref Ꮡt.DerefOrNull();
+            var evalᴛ1 = clause.Expression();
+            Ꮡt = Ꮡc.narrowType(f, Ꮡt, evalᴛ1, false); t = ref Ꮡt.DerefOrNull();
         }
     }
     if (hasDefaultClause) {
         for (nint i = clauseEnd; i < len(clauses); i++) {
             var clause = clauses[i];
             if (clause.Kind == ast.KindCaseClause) {
-                Ꮡt = Ꮡc.narrowType(f, Ꮡt, clause.Expression(), false); t = ref Ꮡt.DerefOrNull();
+                var evalᴛ2 = clause.Expression();
+                Ꮡt = Ꮡc.narrowType(f, Ꮡt, evalᴛ2, false); t = ref Ꮡt.DerefOrNull();
             }
         }
         return Ꮡt;
     }
-    return Ꮡc.getUnionType(core.Map(clauses.slice(clauseStart, clauseEnd), ж<Type> (ж<ast.Node> clause) => {
+    return Ꮡc.getUnionType(core.Map(clauses.slice(clauseStart, clauseEnd), [GoFunc("(*Checker).narrowTypeBySwitchOnTrue.func2")] ж<Type> (ж<ast.Node> clause) => {
         if (clause.Kind == ast.KindCaseClause) {
-            return Ꮡc.narrowType(f, Ꮡt, clause.Expression(), true);
+            var evalᴛ3 = clause.Expression();
+            return Ꮡc.narrowType(f, Ꮡt, evalᴛ3, true);
         }
         return Ꮡc.Value.neverType;
     }));
 }
 
-internal static ж<Type> narrowTypeBySwitchOptionalChainContainment(this ж<Checker> Ꮡc, ж<Type> t, ж<ast.FlowSwitchClauseData> Ꮡdata, Func<ж<Type>, bool> clauseCheck) {
+internal static ж<Type> narrowTypeBySwitchOptionalChainContainment⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<ast.FlowSwitchClauseData> Ꮡdata, Func<ж<Type>, bool> clauseCheck) {
     ref var data = ref Ꮡdata.DerefOrNull();
 
     var everyClauseChecks = data.ClauseStart != data.ClauseEnd && core.Every(Ꮡc.getSwitchClauseTypes(data.SwitchStatement).slice(data.ClauseStart, data.ClauseEnd), clauseCheck);
@@ -1323,7 +1307,7 @@ internal static ж<Type> narrowTypeBySwitchOptionalChainContainment(this ж<Chec
     return t;
 }
 
-internal static ж<Type> narrowTypeBySwitchOnDiscriminantProperty(this ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<ast.Node> access, ж<ast.FlowSwitchClauseData> Ꮡdata) {
+internal static ж<Type> narrowTypeBySwitchOnDiscriminantProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt, ж<ast.Node> access, ж<ast.FlowSwitchClauseData> Ꮡdata) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
     ref var data = ref Ꮡdata.DerefOrNull();
@@ -1332,7 +1316,7 @@ internal static ж<Type> narrowTypeBySwitchOnDiscriminantProperty(this ж<Checke
         var (accessedName, _) = Ꮡc.getAccessedPropertyName(access);
         if (accessedName != ""u8 && Ꮡc.getKeyPropertyName(Ꮡt) == accessedName) {
             var clauseTypes = Ꮡc.getSwitchClauseTypes(data.SwitchStatement).slice(data.ClauseStart, data.ClauseEnd);
-            var candidate = Ꮡc.getUnionType(core.Map(clauseTypes, ж<Type> (ж<Type> s) => {
+            var candidate = Ꮡc.getUnionType(core.Map(clauseTypes, [GoFunc("(*Checker).narrowTypeBySwitchOnDiscriminantProperty.func1")] ж<Type> (ж<Type> s) => {
                 var result = Ꮡc.getConstituentTypeForKeyType(Ꮡt, s);
                 if (result != nil) {
                     return result;
@@ -1344,10 +1328,10 @@ internal static ж<Type> narrowTypeBySwitchOnDiscriminantProperty(this ж<Checke
             }
         }
     }
-    return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, (ж<Type> tΔ1) => Ꮡc.narrowTypeBySwitchOnDiscriminant(tΔ1, Ꮡdata));
+    return Ꮡc.narrowTypeByDiscriminant(Ꮡt, access, [GoFunc("(*Checker).narrowTypeBySwitchOnDiscriminantProperty.func2")] (ж<Type> tΔ1) => Ꮡc.narrowTypeBySwitchOnDiscriminant(tΔ1, Ꮡdata));
 }
 
-internal static FlowType getTypeAtFlowBranchLabel(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> flow, ж<ast.FlowList> antecedents) {
+internal static FlowType getTypeAtFlowBranchLabel⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> flow, ж<ast.FlowList> antecedents) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
 
@@ -1397,7 +1381,7 @@ internal static FlowType getTypeAtFlowBranchLabel(this ж<Checker> Ꮡc, ж<Flow
     return result;
 }
 
-internal static ж<Type> getUnionOrEvolvingArrayType(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, slice<ж<Type>> types, UnionReduction subtypeReduction) {
+internal static ж<Type> getUnionOrEvolvingArrayType⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, slice<ж<Type>> types, UnionReduction subtypeReduction) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
 
@@ -1411,7 +1395,7 @@ internal static ж<Type> getUnionOrEvolvingArrayType(this ж<Checker> Ꮡc, ж<F
     return result;
 }
 
-internal static FlowType getTypeAtFlowLoopLabel(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
+internal static FlowType getTypeAtFlowLoopLabel⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
@@ -1468,7 +1452,7 @@ internal static FlowType getTypeAtFlowLoopLabel(this ж<Checker> Ꮡc, ж<FlowSt
     return new FlowType(t: result);
 }
 
-internal static FlowType getTypeAtFlowArrayMutation(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
+internal static FlowType getTypeAtFlowArrayMutation⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
@@ -1481,7 +1465,8 @@ internal static FlowType getTypeAtFlowArrayMutation(this ж<Checker> Ꮡc, ж<Fl
         } else {
             expr = node.AsBinaryExpression().Left.Expression();
         }
-        if (Ꮡc.isMatchingReference(f.reference, c.getReferenceCandidate(expr))) {
+        var evalᴛ1 = c.getReferenceCandidate(expr);
+        if (Ꮡc.isMatchingReference(f.reference, evalᴛ1)) {
             var flowType = Ꮡc.getTypeAtFlowNode(Ꮡf, flow.Antecedent);
             if ((ObjectFlags)(flowType.t.objectFlags & ObjectFlagsEvolvingArray) != 0) {
                 var evolvedType = flowType.t;
@@ -1503,7 +1488,7 @@ internal static FlowType getTypeAtFlowArrayMutation(this ж<Checker> Ꮡc, ж<Fl
     return new FlowType();
 }
 
-internal static ж<ast.Node> getDiscriminantPropertyAccess(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.Node> expr, ж<Type> ᏑcomputedType) {
+internal static ж<ast.Node> getDiscriminantPropertyAccess⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.Node> expr, ж<Type> ᏑcomputedType) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var computedType = ref ᏑcomputedType.DerefOrNull();
 
@@ -1524,7 +1509,7 @@ internal static ж<ast.Node> getDiscriminantPropertyAccess(this ж<Checker> Ꮡc
     return default;
 }
 
-internal static ж<ast.Node> getCandidateDiscriminantPropertyAccess(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.Node> Ꮡexpr) {
+internal static ж<ast.Node> getCandidateDiscriminantPropertyAccess⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.Node> Ꮡexpr) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var expr = ref Ꮡexpr.DerefOrNull();
@@ -1541,7 +1526,8 @@ internal static ж<ast.Node> getCandidateDiscriminantPropertyAccess(this ж<Chec
         break;
     }
     case {} when ast.IsAccessExpression(Ꮡexpr): {
-        if (Ꮡc.isMatchingReference(f.reference, expr.Expression())) {
+        var evalᴛ1 = expr.Expression();
+        if (Ꮡc.isMatchingReference(f.reference, evalᴛ1)) {
             return Ꮡexpr;
         }
         break;
@@ -1567,8 +1553,6 @@ internal static ж<ast.Node> getCandidateDiscriminantPropertyAccess(this ж<Chec
     return default;
 }
 
-} partial class checker_package {
-
 internal static ж<ast.Node> getCandidateVariableDeclarationInitializer(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1580,9 +1564,7 @@ internal static ж<ast.Node> getCandidateVariableDeclarationInitializer(ж<ast.N
     return default;
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<Type> getEvolvingArrayType(this ж<Checker> Ꮡc, ж<Type> ᏑelementType) {
+internal static ж<Type> getEvolvingArrayType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> ᏑelementType) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var elementType = ref ᏑelementType.DerefOrNull();
 
@@ -1596,7 +1578,7 @@ internal static ж<Type> getEvolvingArrayType(this ж<Checker> Ꮡc, ж<Type> �
     return result;
 }
 
-internal static ж<Type> getElementTypeOfEvolvingArrayType(this ref Checker c, ж<Type> Ꮡt) {
+internal static ж<Type> getElementTypeOfEvolvingArrayType⁔(/*this*/ ref Checker c, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if ((ObjectFlags)(t.objectFlags & ObjectFlagsEvolvingArray) != 0) {
@@ -1604,8 +1586,6 @@ internal static ж<Type> getElementTypeOfEvolvingArrayType(this ref Checker c, �
     }
     return c.neverType;
 }
-
-} partial class checker_package {
 
 internal static bool isEvolvingArrayTypeList(slice<ж<Type>> types) {
     var hasEvolvingArrayType = false;
@@ -1620,9 +1600,7 @@ internal static bool isEvolvingArrayTypeList(slice<ж<Type>> types) {
     return hasEvolvingArrayType;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isEvolvingArrayOperationTarget(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static bool isEvolvingArrayOperationTarget⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var root = c.getReferenceRoot(node);
@@ -1632,7 +1610,7 @@ internal static bool isEvolvingArrayOperationTarget(this ж<Checker> Ꮡc, ж<as
     return isLengthPushOrUnshift || isElementAssignment;
 }
 
-internal static ж<Type> addEvolvingArrayElementType(this ж<Checker> Ꮡc, ж<Type> ᏑevolvingArrayType, ж<ast.Node> node) {
+internal static ж<Type> addEvolvingArrayElementType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> ᏑevolvingArrayType, ж<ast.Node> node) {
     ref var evolvingArrayType = ref ᏑevolvingArrayType.DerefOrNull();
 
     var newElementType = Ꮡc.getRegularTypeOfObjectLiteral(Ꮡc.getBaseTypeOfLiteralType(Ꮡc.getContextFreeTypeOfExpression(node)));
@@ -1643,7 +1621,7 @@ internal static ж<Type> addEvolvingArrayElementType(this ж<Checker> Ꮡc, ж<T
     return Ꮡc.getEvolvingArrayType(Ꮡc.getUnionType([elementType, newElementType]));
 }
 
-internal static ж<Type> finalizeEvolvingArrayType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static ж<Type> finalizeEvolvingArrayType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if ((ObjectFlags)(t.objectFlags & ObjectFlagsEvolvingArray) != 0) {
@@ -1652,7 +1630,7 @@ internal static ж<Type> finalizeEvolvingArrayType(this ж<Checker> Ꮡc, ж<Typ
     return Ꮡt;
 }
 
-internal static ж<Type> getFinalArrayType(this ж<Checker> Ꮡc, ж<EvolvingArrayType> Ꮡt) {
+internal static ж<Type> getFinalArrayType⁔(/*this*/ ж<Checker> Ꮡc, ж<EvolvingArrayType> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     if (t.finalArrayType == nil) {
@@ -1661,7 +1639,7 @@ internal static ж<Type> getFinalArrayType(this ж<Checker> Ꮡc, ж<EvolvingArr
     return t.finalArrayType;
 }
 
-internal static ж<Type> createFinalArrayType(this ж<Checker> Ꮡc, ж<Type> ᏑelementType) {
+internal static ж<Type> createFinalArrayType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> ᏑelementType) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var elementType = ref ᏑelementType.DerefOrNull();
 
@@ -1676,14 +1654,14 @@ internal static ж<Type> createFinalArrayType(this ж<Checker> Ꮡc, ж<Type> �
     return Ꮡc.createArrayType(ᏑelementType);
 }
 
-internal static void reportFlowControlError(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static void reportFlowControlError⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     var block = ast.FindAncestor(node, ast.IsFunctionOrModuleBlock);
     var sourceFile = ast.GetSourceFileOfNode(node);
     var span = scanner.GetRangeOfTokenAtPosition(sourceFile, block.StatementList().Pos());
     Ꮡc.addDiagnostic(ast.NewDiagnostic(sourceFile, span, diagnostics.The_containing_function_or_module_body_is_too_large_for_control_flow_analysis));
 }
 
-internal static bool isMatchingReference(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡsource, ж<ast.Node> Ꮡtarget) {
+internal static bool isMatchingReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡsource, ж<ast.Node> Ꮡtarget) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
     ref var target = ref Ꮡtarget.DerefOrNull();
@@ -1752,13 +1730,10 @@ internal static bool isMatchingReference(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡ
     return false;
 }
 
-} partial class checker_package {
+internal static CacheHashKey nonDottedNameCacheKey;
+internal static void initᴛnonDottedNameCacheKey() { nonDottedNameCacheKey = ((CacheHashKey)xxh3.HashString128("?")); }
 
-internal static CacheHashKey nonDottedNameCacheKey = ((CacheHashKey)xxh3.HashString128("?"));
-
-} partial class checkerᴛChecker {
-
-internal static CacheHashKey getFlowReferenceKey(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf) {
+internal static CacheHashKey getFlowReferenceKey⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     ref var b = ref heap(new keyBuilder(), out var Ꮡb);
@@ -1768,7 +1743,7 @@ internal static CacheHashKey getFlowReferenceKey(this ж<Checker> Ꮡc, ж<FlowS
     return nonDottedNameCacheKey;
 }
 
-internal static bool writeFlowCacheKey(this ж<Checker> Ꮡc, ж<keyBuilder> Ꮡb, ж<ast.Node> Ꮡnode, ж<Type> declaredType, ж<Type> initialType, ж<ast.Node> flowContainer) {
+internal static bool writeFlowCacheKey⁔(/*this*/ ж<Checker> Ꮡc, ж<keyBuilder> Ꮡb, ж<ast.Node> Ꮡnode, ж<Type> declaredType, ж<Type> initialType, ж<ast.Node> flowContainer) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1840,7 +1815,7 @@ internal static bool writeFlowCacheKey(this ж<Checker> Ꮡc, ж<keyBuilder> Ꮡ
     return false;
 }
 
-internal static (@string, bool) getAccessedPropertyName(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡaccess) {
+internal static (@string, bool) getAccessedPropertyName⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡaccess) {
     ref var access = ref Ꮡaccess.DerefOrNull();
 
     if (ast.IsPropertyAccessExpression(Ꮡaccess)) {
@@ -1858,7 +1833,7 @@ internal static (@string, bool) getAccessedPropertyName(this ж<Checker> Ꮡc, �
     return ("", false);
 }
 
-internal static (@string, bool) tryGetElementAccessExpressionName(this ж<Checker> Ꮡc, ж<ast.ElementAccessExpression> Ꮡnode) {
+internal static (@string, bool) tryGetElementAccessExpressionName⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.ElementAccessExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (ᐧ) {
@@ -1872,7 +1847,7 @@ internal static (@string, bool) tryGetElementAccessExpressionName(this ж<Checke
     return ("", false);
 }
 
-internal static (@string, bool) tryGetNameFromEntityNameExpression(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static (@string, bool) tryGetNameFromEntityNameExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var symbol = Ꮡc.resolveEntityName(node, ast.SymbolFlagsValue, true, false, nil);
@@ -1885,14 +1860,14 @@ internal static (@string, bool) tryGetNameFromEntityNameExpression(this ж<Check
     }
     var t = Ꮡc.tryGetTypeFromTypeNode(declaration);
     if (t != nil) {
-        var (name, ok) = checker.tryGetNameFromType(t); if (ok) {
+        var (name, ok) = tryGetNameFromType(t); if (ok) {
             return (name, true);
         }
     }
     if (hasOnlyExpressionInitializer(ref (declaration).DerefOrNull()) && !ast.IsBindingElement(declaration) && Ꮡc.isBlockScopedNameDeclaredBeforeUse(declaration, node)) {
         var initializer = declaration.Initializer(); if (initializer != nil) {
             var initializerType = Ꮡc.getTypeOfExpression(initializer); if (initializerType != nil) {
-                return checker.tryGetNameFromType(initializerType);
+                return tryGetNameFromType(initializerType);
             }
         } else if (ast.IsEnumMember(declaration)) {
             return ast.TryGetTextOfPropertyName(declaration.Name());
@@ -1900,8 +1875,6 @@ internal static (@string, bool) tryGetNameFromEntityNameExpression(this ж<Check
     }
     return ("", false);
 }
-
-} partial class checker_package {
 
 internal static (@string, bool) tryGetNameFromType(ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
@@ -1917,9 +1890,7 @@ internal static (@string, bool) tryGetNameFromType(ж<Type> Ꮡt) {
     return ("", false);
 }
 
-} partial class checkerᴛChecker {
-
-internal static (@string, bool) getDestructuringPropertyName(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static (@string, bool) getDestructuringPropertyName⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var parent = node.Parent;
@@ -1935,7 +1906,7 @@ internal static (@string, bool) getDestructuringPropertyName(this ж<Checker> �
     return ("", false);
 }
 
-internal static (@string, bool) getLiteralPropertyNameText(this ж<Checker> Ꮡc, ж<ast.Node> name) {
+internal static (@string, bool) getLiteralPropertyNameText⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> name) {
     var t = Ꮡc.getLiteralTypeFromPropertyName(name);
     if ((TypeFlags)(t.flags & ((TypeFlags)(TypeFlagsStringLiteral | TypeFlagsNumberLiteral))) != 0) {
         return (evaluator.AnyToString(t.AsLiteralType().value), true);
@@ -1943,7 +1914,7 @@ internal static (@string, bool) getLiteralPropertyNameText(this ж<Checker> Ꮡc
     return ("", false);
 }
 
-internal static bool isConstantReference(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool isConstantReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1978,7 +1949,7 @@ internal static bool isConstantReference(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡ
     return false;
 }
 
-internal static bool containsMatchingReference(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡsource, ж<ast.Node> target) {
+internal static bool containsMatchingReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡsource, ж<ast.Node> target) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     while (ast.IsAccessExpression(Ꮡsource)) {
@@ -1990,7 +1961,7 @@ internal static bool containsMatchingReference(this ж<Checker> Ꮡc, ж<ast.Nod
     return false;
 }
 
-internal static bool optionalChainContainsReference(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡsource, ж<ast.Node> target) {
+internal static bool optionalChainContainsReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡsource, ж<ast.Node> target) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     while (ast.IsOptionalChain(Ꮡsource)) {
@@ -2002,7 +1973,7 @@ internal static bool optionalChainContainsReference(this ж<Checker> Ꮡc, ж<as
     return false;
 }
 
-internal static ж<ast.Node> getReferenceCandidate(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> getReferenceCandidate⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -2024,7 +1995,7 @@ internal static ж<ast.Node> getReferenceCandidate(this ref Checker c, ж<ast.No
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> getReferenceRoot(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> getReferenceRoot⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var parent = node.Parent;
@@ -2034,7 +2005,7 @@ internal static ж<ast.Node> getReferenceRoot(this ref Checker c, ж<ast.Node> �
     return Ꮡnode;
 }
 
-internal static bool hasMatchingArgument(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡexpression, ж<ast.Node> reference) {
+internal static bool hasMatchingArgument⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡexpression, ж<ast.Node> reference) {
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
     foreach (var (_, argument) in range(expression.Arguments())) {
@@ -2048,15 +2019,15 @@ internal static bool hasMatchingArgument(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡ
     return false;
 }
 
-internal static bool isOrContainsMatchingReference(this ж<Checker> Ꮡc, ж<ast.Node> source, ж<ast.Node> target) {
+internal static bool isOrContainsMatchingReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> source, ж<ast.Node> target) {
     return Ꮡc.isMatchingReference(source, target) || Ꮡc.containsMatchingReference(source, target);
 }
 
-internal static ж<Type> replacePrimitivesWithLiterals(this ж<Checker> Ꮡc, ж<Type> typeWithPrimitives, ж<Type> typeWithLiterals) {
+internal static ж<Type> replacePrimitivesWithLiterals⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> typeWithPrimitives, ж<Type> typeWithLiterals) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.maybeTypeOfKind(typeWithPrimitives, (TypeFlags)((TypeFlags)((TypeFlags)(TypeFlagsString | TypeFlagsTemplateLiteral) | TypeFlagsNumber) | TypeFlagsBigInt)) && c.maybeTypeOfKind(typeWithLiterals, (TypeFlags)((TypeFlags)((TypeFlags)((TypeFlags)(TypeFlagsStringLiteral | TypeFlagsTemplateLiteral) | TypeFlagsStringMapping) | TypeFlagsNumberLiteral) | TypeFlagsBigIntLiteral))) {
-        return Ꮡc.mapType(typeWithPrimitives, (ж<Type> t) => {
+        return Ꮡc.mapType(typeWithPrimitives, [GoFunc("(*Checker).replacePrimitivesWithLiterals.func1")] (ж<Type> t) => {
             switch (ᐧ) {
             case {} when (TypeFlags)(t.flags & TypeFlagsString) != 0: {
                 return Ꮡc.extractTypesOfKind(typeWithLiterals, (TypeFlags)((TypeFlags)((TypeFlags)(TypeFlagsString | TypeFlagsStringLiteral) | TypeFlagsTemplateLiteral) | TypeFlagsStringMapping));
@@ -2079,15 +2050,11 @@ internal static ж<Type> replacePrimitivesWithLiterals(this ж<Checker> Ꮡc, ж
     return typeWithPrimitives;
 }
 
-} partial class checker_package {
-
 internal static bool isCoercibleUnderDoubleEquals(ref Type source, ref Type target) {
     return (TypeFlags)(source.flags & ((TypeFlags)((TypeFlags)(TypeFlagsNumber | TypeFlagsString) | TypeFlagsBooleanLiteral))) != 0 && (TypeFlags)(target.flags & ((TypeFlags)((TypeFlags)(TypeFlagsNumber | TypeFlagsString) | TypeFlagsBoolean))) != 0;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool isExhaustiveSwitchStatement(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static bool isExhaustiveSwitchStatement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var links = c.switchStatementLinks.Get(node);
@@ -2103,7 +2070,7 @@ internal static bool isExhaustiveSwitchStatement(this ж<Checker> Ꮡc, ж<ast.N
     return links.exhaustiveState == ExhaustiveStateTrue;
 }
 
-internal static bool computeExhaustiveSwitchStatement(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool computeExhaustiveSwitchStatement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2117,7 +2084,7 @@ internal static bool computeExhaustiveSwitchStatement(this ж<Checker> Ꮡc, ж<
         if ((TypeFlags)(operandConstraint.flags & TypeFlagsAnyOrUnknown) != 0) {
             return (TypeFacts)(TypeFactsAllTypeofNE & notEqualFacts) == TypeFactsAllTypeofNE;
         }
-        return !someType(operandConstraint, (ж<Type> tΔ1) => Ꮡc.getTypeFacts(tΔ1, notEqualFacts) == notEqualFacts);
+        return !someType(operandConstraint, [GoFunc("(*Checker).computeExhaustiveSwitchStatement.func1")] (ж<Type> tΔ1) => Ꮡc.getTypeFacts(tΔ1, notEqualFacts) == notEqualFacts);
     }
     var t = Ꮡc.getBaseConstraintOrType(Ꮡc.checkExpressionCached(node.Expression()));
     if (!isLiteralType(t)) {
@@ -2130,17 +2097,17 @@ internal static bool computeExhaustiveSwitchStatement(this ж<Checker> Ꮡc, ж<
     return c.eachTypeContainedIn(Ꮡc.mapType(t, Ꮡc.getRegularTypeOfLiteralType), switchTypes);
 }
 
-internal static bool eachTypeContainedIn(this ref Checker c, ж<Type> Ꮡsource, slice<ж<Type>> types) {
+internal static bool eachTypeContainedIn⁔(/*this*/ ref Checker c, ж<Type> Ꮡsource, slice<ж<Type>> types) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     if ((TypeFlags)(source.flags & TypeFlagsUnion) != 0) {
         var typesʗ1 = types;
-        return !core.Some(source.AsUnionType().types, (ж<Type> t) => !slices.Contains(typesʗ1, t));
+        return !core.Some(source.AsUnionType().types, [GoFunc("(*Checker).eachTypeContainedIn.func1")] (ж<Type> t) => !slices.Contains(typesʗ1, t));
     }
     return slices.Contains(types, Ꮡsource);
 }
 
-internal static slice<@string> getSwitchClauseTypeOfWitnesses(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static slice<@string> getSwitchClauseTypeOfWitnesses⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var links = c.switchStatementLinks.Get(Ꮡnode);
@@ -2164,7 +2131,7 @@ internal static slice<@string> getSwitchClauseTypeOfWitnesses(this ref Checker c
     return links.witnesses;
 }
 
-internal static TypeFacts getNotEqualFactsFromTypeofSwitch(this ref Checker c, nint start, nint end, slice<@string> witnesses) {
+internal static TypeFacts getNotEqualFactsFromTypeofSwitch⁔(/*this*/ ref Checker c, nint start, nint end, slice<@string> witnesses) {
     TypeFacts facts = TypeFactsNone;
     foreach (var (i, witness) in range(witnesses)) {
         if ((i < start || i >= end) && witness != ""u8) {
@@ -2178,7 +2145,7 @@ internal static TypeFacts getNotEqualFactsFromTypeofSwitch(this ref Checker c, n
     return facts;
 }
 
-internal static slice<ж<Type>> getSwitchClauseTypes(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static slice<ж<Type>> getSwitchClauseTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2195,7 +2162,7 @@ internal static slice<ж<Type>> getSwitchClauseTypes(this ж<Checker> Ꮡc, ж<a
     return links.switchTypes;
 }
 
-internal static ж<Type> getTypeOfSwitchClause(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡclause) {
+internal static ж<Type> getTypeOfSwitchClause⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡclause) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var clause = ref Ꮡclause.DerefOrNull();
 
@@ -2205,7 +2172,7 @@ internal static ж<Type> getTypeOfSwitchClause(this ж<Checker> Ꮡc, ж<ast.Nod
     return c.neverType;
 }
 
-internal static ж<Signature> getEffectsSignature(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Signature> getEffectsSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2251,7 +2218,7 @@ internal static ж<Signature> getEffectsSignature(this ж<Checker> Ꮡc, ж<ast.
     return signature;
 }
 
-internal static ж<Type> getSymbolHasInstanceMethodOfObjectType(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> getSymbolHasInstanceMethodOfObjectType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     @string hasInstancePropertyName = Ꮡc.getPropertyNameForKnownSymbolName("hasInstance");
     if (Ꮡc.allTypesAssignableToKind(t, TypeFlagsNonPrimitive)) {
         var hasInstanceProperty = Ꮡc.getPropertyOfType(t, hasInstancePropertyName);
@@ -2265,7 +2232,7 @@ internal static ж<Type> getSymbolHasInstanceMethodOfObjectType(this ж<Checker>
     return default;
 }
 
-internal static @string getPropertyNameForKnownSymbolName(this ж<Checker> Ꮡc, @string symbolName) {
+internal static partial @string getPropertyNameForKnownSymbolName⁔(/*this*/ ж<Checker> Ꮡc, @string symbolName) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var ctorType = c.getGlobalESSymbolConstructorSymbolOrNil();
@@ -2278,7 +2245,7 @@ internal static @string getPropertyNameForKnownSymbolName(this ж<Checker> Ꮡc,
     return ast.InternalSymbolNamePrefix + "@" + symbolName;
 }
 
-internal static ж<Type> getTypeOfDottedName(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.Diagnostic> diagnostic) {
+internal static ж<Type> getTypeOfDottedName⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.Diagnostic> diagnostic) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2301,7 +2268,8 @@ internal static ж<Type> getTypeOfDottedName(this ж<Checker> Ꮡc, ж<ast.Node>
                 ж<ast.Symbol> prop = default;
                 if (ast.IsPrivateIdentifier(name)) {
                     if (t.symbol != nil) {
-                        prop = Ꮡc.getPropertyOfType(t, binder.GetSymbolNameForPrivateIdentifier(t.symbol, name.Text()));
+                        var evalᴛ1 = name.Text();
+                        prop = Ꮡc.getPropertyOfType(t, binder.GetSymbolNameForPrivateIdentifier(t.symbol, evalᴛ1));
                     }
                 } else {
                     prop = Ꮡc.getPropertyOfType(t, name.Text());
@@ -2320,63 +2288,59 @@ internal static ж<Type> getTypeOfDottedName(this ж<Checker> Ꮡc, ж<ast.Node>
     return default;
 }
 
-internal static ж<Type> getExplicitTypeOfSymbol(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Diagnostic> diagnostic) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var symbol = ref Ꮡsymbol.DerefOrNull();
+internal static ж<Type> getExplicitTypeOfSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Diagnostic> diagnostic) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
-        Ꮡsymbol = Ꮡc.resolveSymbol(Ꮡsymbol); symbol = ref Ꮡsymbol.DerefOrNull();
-        if (!Ꮡc.ᏑresolvingExplicitTypeOfSymbol.AddIfAbsent(Ꮡsymbol)) {
-            return default;
-        }
-        defer(Ꮡc.ᏑresolvingExplicitTypeOfSymbol.Delete, Ꮡsymbol, ref ᒐ);
-        if ((ast.SymbolFlags)(symbol.Flags & ((ast.SymbolFlags)((ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsFunction | ast.SymbolFlagsMethod) | ast.SymbolFlagsClass) | ast.SymbolFlagsValueModule))) != 0) {
-            return Ꮡc.getTypeOfSymbol(Ꮡsymbol);
-        }
-        if ((ast.SymbolFlags)(symbol.Flags & ((ast.SymbolFlags)(ast.SymbolFlagsVariable | ast.SymbolFlagsProperty))) != 0) {
-            if ((ast.CheckFlags)(symbol.CheckFlags & ast.CheckFlagsMapped) != 0) {
-                var origin = c.mappedSymbolLinks.Get(Ꮡsymbol).syntheticOrigin;
-                if (origin != nil && Ꮡc.getExplicitTypeOfSymbol(origin, diagnostic) != nil) {
-                    return Ꮡc.getTypeOfSymbol(Ꮡsymbol);
-                }
-            }
-            var declaration = symbol.ValueDeclaration;
-            if (declaration != nil) {
-                if (c.isDeclarationWithExplicitTypeAnnotation(declaration)) {
-                    return Ꮡc.getTypeOfSymbol(Ꮡsymbol);
-                }
-                if (ast.IsVariableDeclaration(declaration) && ast.IsForOfStatement(declaration.Parent.Parent)) {
-                    var statement = declaration.Parent.Parent;
-                    var expressionType = Ꮡc.getTypeOfDottedName(statement.Expression(), nil);
-                    if (expressionType != nil) {
-                        IterationUse use = default;
-                        if (statement.AsForInOrOfStatement().AwaitModifier != nil) {
-                            use = IterationUseForAwaitOf;
-                        } else {
-                            use = IterationUseForOf;
-                        }
-                        return Ꮡc.checkIteratedTypeOrElementType(use, expressionType, c.undefinedType, nil);
-                    }
-                }
-                if (diagnostic != nil) {
-                    diagnostic.AddRelatedInfo(createDiagnosticForNode(declaration, diagnostics.X_0_needs_an_explicit_type_annotation, Ꮡc.symbolToString(Ꮡsymbol)));
-                }
-            }
-        }
+    Ꮡsymbol = Ꮡc.resolveSymbol(Ꮡsymbol); symbol = ref Ꮡsymbol.DerefOrNull();
+    if (!Ꮡc.ᏑresolvingExplicitTypeOfSymbol.AddIfAbsent(Ꮡsymbol)) {
         return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(Ꮡc.ᏑresolvingExplicitTypeOfSymbol.Delete, Ꮡsymbol, ref ᒐ);
+    if ((ast.SymbolFlags)(symbol.Flags & ((ast.SymbolFlags)((ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsFunction | ast.SymbolFlagsMethod) | ast.SymbolFlagsClass) | ast.SymbolFlagsValueModule))) != 0) {
+        return Ꮡc.getTypeOfSymbol(Ꮡsymbol);
+    }
+    if ((ast.SymbolFlags)(symbol.Flags & ((ast.SymbolFlags)(ast.SymbolFlagsVariable | ast.SymbolFlagsProperty))) != 0) {
+        if ((ast.CheckFlags)(symbol.CheckFlags & ast.CheckFlagsMapped) != 0) {
+            var origin = c.mappedSymbolLinks.Get(Ꮡsymbol).syntheticOrigin;
+            if (origin != nil && Ꮡc.getExplicitTypeOfSymbol(origin, diagnostic) != nil) {
+                return Ꮡc.getTypeOfSymbol(Ꮡsymbol);
+            }
+        }
+        var declaration = symbol.ValueDeclaration;
+        if (declaration != nil) {
+            if (c.isDeclarationWithExplicitTypeAnnotation(declaration)) {
+                return Ꮡc.getTypeOfSymbol(Ꮡsymbol);
+            }
+            if (ast.IsVariableDeclaration(declaration) && ast.IsForOfStatement(declaration.Parent.Parent)) {
+                var statement = declaration.Parent.Parent;
+                var expressionType = Ꮡc.getTypeOfDottedName(statement.Expression(), nil);
+                if (expressionType != nil) {
+                    IterationUse use = default;
+                    if (statement.AsForInOrOfStatement().AwaitModifier != nil) {
+                        use = IterationUseForAwaitOf;
+                    } else {
+                        use = IterationUseForOf;
+                    }
+                    return Ꮡc.checkIteratedTypeOrElementType(use, expressionType, c.undefinedType, nil);
+                }
+            }
+            if (diagnostic != nil) {
+                var evalᴛ1 = Ꮡc.symbolToString(Ꮡsymbol);
+                diagnostic.AddRelatedInfo(createDiagnosticForNode(declaration, diagnostics.X_0_needs_an_explicit_type_annotation, evalᴛ1));
+            }
+        }
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static bool isDeclarationWithExplicitTypeAnnotation(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static bool isDeclarationWithExplicitTypeAnnotation⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return (ast.IsVariableDeclaration(Ꮡnode) || ast.IsPropertyDeclaration(Ꮡnode) || ast.IsPropertySignatureDeclaration(Ꮡnode) || ast.IsParameterDeclaration(Ꮡnode)) && node.Type() != nil || c.isExpandoPropertyFunctionWithReturnTypeAnnotation(Ꮡnode);
 }
 
-internal static bool isExpandoPropertyFunctionWithReturnTypeAnnotation(this ref Checker c, ж<ast.Node> Ꮡnode) {
+internal static bool isExpandoPropertyFunctionWithReturnTypeAnnotation⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsBinaryExpression(Ꮡnode)) {
@@ -2387,14 +2351,14 @@ internal static bool isExpandoPropertyFunctionWithReturnTypeAnnotation(this ref 
     return false;
 }
 
-internal static bool hasTypePredicateOrNeverReturnType(this ж<Checker> Ꮡc, ж<Signature> Ꮡsig) {
+internal static bool hasTypePredicateOrNeverReturnType⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsig) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var sig = ref Ꮡsig.DerefOrNull();
 
     return Ꮡc.getTypePredicateOfSignature(Ꮡsig) != nil || sig.declaration != nil && (TypeFlags)(core.OrElse(Ꮡc.getReturnTypeFromAnnotation(sig.declaration), c.unknownType).flags & TypeFlagsNever) != 0;
 }
 
-internal static ж<Type> getExplicitThisType(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static ж<Type> getExplicitThisType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     var container = ast.GetThisContainer(node, false, false);
     if (ast.IsFunctionLike(container)) {
         var signature = Ꮡc.getSignatureFromDeclaration(container);
@@ -2413,7 +2377,7 @@ internal static ж<Type> getExplicitThisType(this ж<Checker> Ꮡc, ж<ast.Node>
     return default;
 }
 
-internal static ж<Type> getInitialType(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getInitialType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -2427,7 +2391,7 @@ internal static ж<Type> getInitialType(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡn
     throw panic("Unhandled case in getInitialType");
 }
 
-internal static ж<Type> getInitialTypeOfVariableDeclaration(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getInitialTypeOfVariableDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2446,7 +2410,7 @@ internal static ж<Type> getInitialTypeOfVariableDeclaration(this ж<Checker> �
     return c.errorType;
 }
 
-internal static ж<Type> getTypeOfInitializer(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static ж<Type> getTypeOfInitializer⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (c.typeNodeLinks.Has(node)) {
@@ -2458,7 +2422,7 @@ internal static ж<Type> getTypeOfInitializer(this ж<Checker> Ꮡc, ж<ast.Node
     return Ꮡc.getTypeOfExpression(node);
 }
 
-internal static ж<Type> getInitialTypeOfBindingElement(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getInitialTypeOfBindingElement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var pattern = node.Parent;
@@ -2481,7 +2445,7 @@ internal static ж<Type> getInitialTypeOfBindingElement(this ж<Checker> Ꮡc, �
     return Ꮡc.getTypeWithDefault(t, node.Initializer());
 }
 
-internal static ж<Type> getAssignedType(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getAssignedType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2519,7 +2483,7 @@ internal static ж<Type> getAssignedType(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡ
     return c.errorType;
 }
 
-internal static ж<Type> getAssignedTypeOfBinaryExpression(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getAssignedTypeOfBinaryExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2530,13 +2494,13 @@ internal static ж<Type> getAssignedTypeOfBinaryExpression(this ж<Checker> Ꮡc
     return Ꮡc.getTypeOfExpression(node.AsBinaryExpression().Right);
 }
 
-internal static ж<Type> getAssignedTypeOfArrayLiteralElement(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.Node> element) {
+internal static ж<Type> getAssignedTypeOfArrayLiteralElement⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<ast.Node> element) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return Ꮡc.getTypeOfDestructuredArrayElement(Ꮡc.getAssignedType(Ꮡnode), slices.Index(node.Elements(), element));
 }
 
-internal static ж<Type> getTypeOfDestructuredArrayElement(this ж<Checker> Ꮡc, ж<Type> t, nint index) {
+internal static ж<Type> getTypeOfDestructuredArrayElement⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, nint index) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (everyType(t, Ꮡc.isTupleLikeType)) {
@@ -2552,7 +2516,7 @@ internal static ж<Type> getTypeOfDestructuredArrayElement(this ж<Checker> Ꮡc
     return c.errorType;
 }
 
-internal static ж<Type> includeUndefinedInIndexSignature(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> includeUndefinedInIndexSignature⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (t == nil) {
@@ -2564,13 +2528,13 @@ internal static ж<Type> includeUndefinedInIndexSignature(this ж<Checker> Ꮡc,
     return t;
 }
 
-internal static ж<Type> getAssignedTypeOfSpreadExpression(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getAssignedTypeOfSpreadExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return Ꮡc.getTypeOfDestructuredSpreadExpression(Ꮡc.getAssignedType(node.Parent));
 }
 
-internal static ж<Type> getTypeOfDestructuredSpreadExpression(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> getTypeOfDestructuredSpreadExpression⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var elementType = Ꮡc.checkIteratedTypeOrElementType(IterationUseDestructuring, t, c.undefinedType, nil);
@@ -2580,13 +2544,13 @@ internal static ж<Type> getTypeOfDestructuredSpreadExpression(this ж<Checker> 
     return Ꮡc.createArrayType(elementType);
 }
 
-internal static ж<Type> getAssignedTypeOfPropertyAssignment(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getAssignedTypeOfPropertyAssignment⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return Ꮡc.getTypeOfDestructuredProperty(Ꮡc.getAssignedType(node.Parent), node.Name());
 }
 
-internal static ж<Type> getTypeOfDestructuredProperty(this ж<Checker> Ꮡc, ж<Type> t, ж<ast.Node> name) {
+internal static ж<Type> getTypeOfDestructuredProperty⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<ast.Node> name) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var nameType = Ꮡc.getLiteralTypeFromPropertyName(name);
@@ -2603,26 +2567,26 @@ internal static ж<Type> getTypeOfDestructuredProperty(this ж<Checker> Ꮡc, ж
     return c.errorType;
 }
 
-internal static ж<Type> getAssignedTypeOfShorthandPropertyAssignment(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getAssignedTypeOfShorthandPropertyAssignment⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return Ꮡc.getTypeWithDefault(Ꮡc.getAssignedTypeOfPropertyAssignment(Ꮡnode), node.AsShorthandPropertyAssignment().ObjectAssignmentInitializer);
 }
 
-internal static bool isDestructuringAssignmentTarget(this ref Checker c, ж<ast.Node> Ꮡparent) {
+internal static bool isDestructuringAssignmentTarget⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡparent) {
     ref var parent = ref Ꮡparent.DerefOrNull();
 
     return ast.IsBinaryExpression(parent.Parent) && parent.Parent.AsBinaryExpression().Left == Ꮡparent || ast.IsForOfStatement(parent.Parent) && parent.Parent.Initializer() == Ꮡparent;
 }
 
-internal static ж<Type> getTypeWithDefault(this ж<Checker> Ꮡc, ж<Type> t, ж<ast.Node> defaultExpression) {
+internal static ж<Type> getTypeWithDefault⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ж<ast.Node> defaultExpression) {
     if (defaultExpression != nil) {
         return Ꮡc.getUnionType(slice<ж<Type>>([Ꮡc.getNonUndefinedType(t), Ꮡc.getTypeOfExpression(defaultExpression)]));
     }
     return t;
 }
 
-internal static ж<Type> getAssignmentReducedType(this ж<Checker> Ꮡc, ж<Type> ᏑdeclaredType, ж<Type> ᏑassignedType) {
+internal static ж<Type> getAssignmentReducedType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> ᏑdeclaredType, ж<Type> ᏑassignedType) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var declaredType = ref ᏑdeclaredType.DerefOrNull();
     ref var assignedType = ref ᏑassignedType.DerefOrNull();
@@ -2642,10 +2606,10 @@ internal static ж<Type> getAssignmentReducedType(this ж<Checker> Ꮡc, ж<Type
     return result;
 }
 
-internal static ж<Type> getAssignmentReducedTypeWorker(this ж<Checker> Ꮡc, ж<Type> declaredType, ж<Type> ᏑassignedType) {
+internal static ж<Type> getAssignmentReducedTypeWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> declaredType, ж<Type> ᏑassignedType) {
     ref var assignedType = ref ᏑassignedType.DerefOrNull();
 
-    var filteredType = Ꮡc.filterType(declaredType, (ж<Type> t) => Ꮡc.typeMaybeAssignableTo(ᏑassignedType, t));
+    var filteredType = Ꮡc.filterType(declaredType, [GoFunc("(*Checker).getAssignmentReducedTypeWorker.func1")] (ж<Type> t) => Ꮡc.typeMaybeAssignableTo(ᏑassignedType, t));
     var reducedType = filteredType;
     if ((TypeFlags)(assignedType.flags & TypeFlagsBooleanLiteral) != 0 && isFreshLiteralType(ᏑassignedType)) {
         reducedType = Ꮡc.mapType(filteredType, Ꮡc.getFreshTypeOfLiteralType);
@@ -2656,7 +2620,7 @@ internal static ж<Type> getAssignmentReducedTypeWorker(this ж<Checker> Ꮡc, �
     return declaredType;
 }
 
-internal static bool typeMaybeAssignableTo(this ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> target) {
+internal static bool typeMaybeAssignableTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡsource, ж<Type> target) {
     ref var source = ref Ꮡsource.DerefOrNull();
 
     if ((TypeFlags)(source.flags & TypeFlagsUnion) == 0) {
@@ -2673,7 +2637,7 @@ internal static bool typeMaybeAssignableTo(this ж<Checker> Ꮡc, ж<Type> Ꮡso
     return false;
 }
 
-internal static ж<ast.Node> getTypePredicateArgument(this ref Checker c, ж<TypePredicate> Ꮡpredicate, ж<ast.Node> ᏑcallExpression) {
+internal static ж<ast.Node> getTypePredicateArgument⁔(/*this*/ ref Checker c, ж<TypePredicate> Ꮡpredicate, ж<ast.Node> ᏑcallExpression) {
     ref var predicate = ref Ꮡpredicate.DerefOrNull();
     ref var callExpression = ref ᏑcallExpression.DerefOrNull();
 
@@ -2691,14 +2655,15 @@ internal static ж<ast.Node> getTypePredicateArgument(this ref Checker c, ж<Typ
     return default;
 }
 
-internal static ж<Type> getFlowTypeInConstructor(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> Ꮡconstructor) {
+internal static ж<Type> getFlowTypeInConstructor⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> Ꮡconstructor) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
     ref var constructor = ref Ꮡconstructor.DerefOrNull();
 
     ж<ast.Node> accessName = default;
     if (strings.HasPrefix(symbol.Name, ast.InternalSymbolNamePrefix + "#")) {
-        accessName = c.factory.NewPrivateIdentifier(symbol.Name.slice(strings.Index(symbol.Name, "@") + 1));
+        var evalᴛ1 = strings.Index(symbol.Name, "@");
+        accessName = c.factory.NewPrivateIdentifier(symbol.Name.slice(evalᴛ1 + 1));
     } else {
         accessName = c.factory.NewIdentifier(symbol.Name);
     }
@@ -2708,7 +2673,9 @@ internal static ж<Type> getFlowTypeInConstructor(this ж<Checker> Ꮡc, ж<ast.
     reference.FlowNodeData().FlowNode = constructor.AsConstructorDeclaration().ReturnFlowNode;
     var flowType = Ꮡc.getFlowTypeOfProperty(reference, Ꮡsymbol);
     if (c.noImplicitAny && (flowType == c.autoType || flowType == c.autoArrayType)) {
-        Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, Ꮡc.symbolToString(Ꮡsymbol), Ꮡc.TypeToString(flowType));
+        var evalᴛ2 = Ꮡc.symbolToString(Ꮡsymbol);
+        var evalᴛ3 = Ꮡc.TypeToString(flowType);
+        Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, evalᴛ2, evalᴛ3);
     }
     if (everyType(flowType, Ꮡc.IsNullableType)) {
         return default;
@@ -2716,13 +2683,14 @@ internal static ж<Type> getFlowTypeInConstructor(this ж<Checker> Ꮡc, ж<ast.
     return c.convertAutoToAny(flowType);
 }
 
-internal static ж<Type> getFlowTypeInStaticBlocks(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, slice<ж<ast.Node>> staticBlocks) {
+internal static ж<Type> getFlowTypeInStaticBlocks⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, slice<ж<ast.Node>> staticBlocks) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     ж<ast.Node> accessName = default;
     if (strings.HasPrefix(symbol.Name, ast.InternalSymbolNamePrefix + "#")) {
-        accessName = c.factory.NewPrivateIdentifier(symbol.Name.slice(strings.Index(symbol.Name, "@") + 1));
+        var evalᴛ1 = strings.Index(symbol.Name, "@");
+        accessName = c.factory.NewPrivateIdentifier(symbol.Name.slice(evalᴛ1 + 1));
     } else {
         accessName = c.factory.NewIdentifier(symbol.Name);
     }
@@ -2733,7 +2701,9 @@ internal static ж<Type> getFlowTypeInStaticBlocks(this ж<Checker> Ꮡc, ж<ast
         reference.FlowNodeData().FlowNode = staticBlock.AsClassStaticBlockDeclaration().ReturnFlowNode;
         var flowType = Ꮡc.getFlowTypeOfProperty(reference, Ꮡsymbol);
         if (c.noImplicitAny && (flowType == c.autoType || flowType == c.autoArrayType)) {
-            Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, Ꮡc.symbolToString(Ꮡsymbol), Ꮡc.TypeToString(flowType));
+            var evalᴛ2 = Ꮡc.symbolToString(Ꮡsymbol);
+            var evalᴛ3 = Ꮡc.TypeToString(flowType);
+            Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, evalᴛ2, evalᴛ3);
         }
         if (everyType(flowType, Ꮡc.IsNullableType)) {
             continue;
@@ -2743,7 +2713,7 @@ internal static ж<Type> getFlowTypeInStaticBlocks(this ж<Checker> Ꮡc, ж<ast
     return default;
 }
 
-internal static bool isReachableFlowNode(this ж<Checker> Ꮡc, ж<ast.FlowNode> flow) {
+internal static bool isReachableFlowNode⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.FlowNode> flow) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var f = c.getFlowState();
@@ -2754,7 +2724,7 @@ internal static bool isReachableFlowNode(this ж<Checker> Ꮡc, ж<ast.FlowNode>
     return result;
 }
 
-internal static bool isReachableFlowNodeWorker(this ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow, bool noCacheCheck) {
+internal static bool isReachableFlowNodeWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow, bool noCacheCheck) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
@@ -2819,7 +2789,8 @@ internal static bool isReachableFlowNodeWorker(this ж<Checker> Ꮡc, ж<FlowSta
         }
         case {} when (ast.FlowFlags)(flags & ast.FlowFlagsReduceLabel) != 0: {
             c.lastFlowNode = default;
-            f.reduceLabels = append(f.reduceLabels, flow.Node.AsFlowReduceLabelData());
+            var evalᴛ1 = flow.Node.AsFlowReduceLabelData();
+            f.reduceLabels = append(f.reduceLabels, evalᴛ1);
             var result = Ꮡc.isReachableFlowNodeWorker(Ꮡf, flow.Antecedent, false);
             f.reduceLabels = f.reduceLabels.slice(0, len(f.reduceLabels) - 1);
             return result;
@@ -2831,7 +2802,7 @@ internal static bool isReachableFlowNodeWorker(this ж<Checker> Ꮡc, ж<FlowSta
     }
 }
 
-internal static bool isFalseExpression(this ref Checker c, ж<ast.Node> expr) {
+internal static bool isFalseExpression⁔(/*this*/ ref Checker c, ж<ast.Node> expr) {
     var node = ast.SkipParentheses(expr);
     if (node.Kind == ast.KindFalseKeyword) {
         return true;
@@ -2843,14 +2814,14 @@ internal static bool isFalseExpression(this ref Checker c, ж<ast.Node> expr) {
     return false;
 }
 
-internal static bool isPostSuperFlowNode(this ref Checker c, ж<ast.FlowNode> flow, bool noCacheCheck) {
+internal static bool isPostSuperFlowNode⁔(/*this*/ ref Checker c, ж<ast.FlowNode> flow, bool noCacheCheck) {
     var f = c.getFlowState();
     var result = c.isPostSuperFlowNodeWorker(f, flow, noCacheCheck);
     c.putFlowState(f);
     return result;
 }
 
-internal static bool isPostSuperFlowNodeWorker(this ref Checker c, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow, bool noCacheCheck) {
+internal static bool isPostSuperFlowNodeWorker⁔(/*this*/ ref Checker c, ж<FlowState> Ꮡf, ж<ast.FlowNode> Ꮡflow, bool noCacheCheck) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flow = ref Ꮡflow.DerefOrNull();
 
@@ -2891,7 +2862,8 @@ internal static bool isPostSuperFlowNodeWorker(this ref Checker c, ж<FlowState>
             break;
         }
         case {} when (ast.FlowFlags)(flags & ast.FlowFlagsReduceLabel) != 0: {
-            f.reduceLabels = append(f.reduceLabels, flow.Node.AsFlowReduceLabelData());
+            var evalᴛ1 = flow.Node.AsFlowReduceLabelData();
+            f.reduceLabels = append(f.reduceLabels, evalᴛ1);
             var result = c.isPostSuperFlowNodeWorker(Ꮡf, flow.Antecedent, false);
             f.reduceLabels = f.reduceLabels.slice(0, len(f.reduceLabels) - 1);
             return result;
@@ -2903,21 +2875,21 @@ internal static bool isPostSuperFlowNodeWorker(this ref Checker c, ж<FlowState>
     }
 }
 
-internal static bool isSymbolAssignedDefinitely(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
+internal static bool isSymbolAssignedDefinitely⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     Ꮡc.ensureAssignmentsMarked(symbol);
     return c.markedAssignmentSymbolLinks.Get(symbol).hasDefiniteAssignment;
 }
 
-internal static bool isSymbolAssigned(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
+internal static bool isSymbolAssigned⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     Ꮡc.ensureAssignmentsMarked(symbol);
     return c.markedAssignmentSymbolLinks.Get(symbol).lastAssignmentPos != 0;
 }
 
-internal static bool isPastLastAssignment(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> Ꮡlocation) {
+internal static bool isPastLastAssignment⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> Ꮡlocation) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var location = ref Ꮡlocation.DerefOrNull();
 
@@ -2926,7 +2898,7 @@ internal static bool isPastLastAssignment(this ж<Checker> Ꮡc, ж<ast.Symbol> 
     return lastAssignmentPos == 0 || Ꮡlocation != nil && (nint)lastAssignmentPos < location.Pos();
 }
 
-internal static void ensureAssignmentsMarked(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
+internal static partial void ensureAssignmentsMarked⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
@@ -2943,13 +2915,13 @@ internal static void ensureAssignmentsMarked(this ж<Checker> Ꮡc, ж<ast.Symbo
     }
 }
 
-internal static bool hasParentWithAssignmentsMarked(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool hasParentWithAssignmentsMarked⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return ast.FindAncestor(node.Parent, (ж<ast.Node> nodeΔ1) => ast.IsFunctionOrSourceFile(nodeΔ1) && (NodeCheckFlags)(Ꮡc.Value.nodeLinks.Get(nodeΔ1).flags & NodeCheckFlagsAssignmentsMarked) != 0) != nil;
+    return ast.FindAncestor(node.Parent, [GoFunc("(*Checker).hasParentWithAssignmentsMarked.func1")] (ж<ast.Node> nodeΔ1) => ast.IsFunctionOrSourceFile(nodeΔ1) && (NodeCheckFlags)(Ꮡc.Value.nodeLinks.Get(nodeΔ1).flags & NodeCheckFlagsAssignmentsMarked) != 0) != nil;
 }
 
-internal static bool markNodeAssignmentsWorker(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static bool markNodeAssignmentsWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2995,10 +2967,10 @@ internal static bool markNodeAssignmentsWorker(this ж<Checker> Ꮡc, ж<ast.Nod
     if (ast.IsTypeNode(Ꮡnode)) {
         return false;
     }
-    return node.ForEachChild(c.markNodeAssignments);
+    return node.ForEachChild((c.markNodeAssignments is {} fnᴛ1 ? new ast.Visitor(fnᴛ1) : null));
 }
 
-internal static nint extendAssignmentPosition(this ref Checker c, ж<ast.Node> Ꮡnode, ж<ast.Node> Ꮡdeclaration) {
+internal static nint extendAssignmentPosition⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡnode, ж<ast.Node> Ꮡdeclaration) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var declaration = ref Ꮡdeclaration.DerefOrNull();
 
@@ -3015,4 +2987,4 @@ internal static nint extendAssignmentPosition(this ref Checker c, ж<ast.Node> �
     return pos;
 }
 
-} // end checkerᴛChecker
+} // end checker_package

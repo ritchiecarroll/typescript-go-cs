@@ -5,7 +5,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tstransforms_package;
 
 partial class tstransforms_package {
 
@@ -25,132 +24,122 @@ partial struct MetadataTransformer {
 public static ж<transformers.Transformer> NewMetadataTransformer(ж<transformers.TransformOptions> Ꮡopt) {
     ref var opt = ref Ꮡopt.DerefOrNull();
 
+    var evalᴛ1 = opt.CompilerOptions.ExperimentalDecorators.IsTrue();
+    var evalᴛ2 = opt.CompilerOptions.GetEmitScriptTarget();
+    var evalᴛ3 = opt.CompilerOptions.GetStrictOptionValue(opt.CompilerOptions.StrictNullChecks);
     var tx = Ꮡ(new MetadataTransformer(
-        legacyDecorators: opt.CompilerOptions.ExperimentalDecorators.IsTrue(),
+        legacyDecorators: evalᴛ1,
         resolver: opt.EmitResolver,
-        languageVersion: opt.CompilerOptions.GetEmitScriptTarget(),
-        strictNullChecks: opt.CompilerOptions.GetStrictOptionValue(opt.CompilerOptions.StrictNullChecks)
+        languageVersion: evalᴛ2,
+        strictNullChecks: evalᴛ3
     ));
     return tx.of(MetadataTransformer.ᏑTransformer).NewTransformer(tx.visit, opt.Context);
 }
 
-} partial class tstransformsᴛMetadataTransformer {
+internal static ж<ast.Node> visit⁔(/*this*/ ж<MetadataTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-internal static ж<ast.Node> visit(this ж<MetadataTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        if (((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsDecorators)) == 0) {
-            return Ꮡnode;
-        }
-
-        switch (node.Kind) {
-        case var ᴛ when ᴛ == ast.KindClassDeclaration: {
-            return Ꮡtx.visitClassDeclaration(node.AsClassDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindClassExpression: {
-            return Ꮡtx.visitClassExpression(node.AsClassExpression());
-        }
-        case var ᴛ when ᴛ == ast.KindPropertyDeclaration: {
-            return tx.visitPropertyDeclaration(node.AsPropertyDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindMethodDeclaration: {
-            return tx.visitMethodDeclaration(node.AsMethodDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindSetAccessor: {
-            return tx.visitSetAccessor(node.AsSetAccessorDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindGetAccessor: {
-            return tx.visitGetAccessor(node.AsGetAccessorDeclaration());
-        }
-        case var ᴛ when ᴛ == ast.KindSourceFile: {
-            tx.parent = default;
-            defer(Ꮡtx.setParent, (ж<ast.Node>)(nil), ref ᒐ);
-            tx.currentLexicalScope = Ꮡnode;
-            defer(Ꮡtx.setCurrentLexicalScope, (ж<ast.Node>)(nil), ref ᒐ);
-            tx.serializer = newMetadataSerializer(tx.resolver, Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory(), Ꮡtx.of(MetadataTransformer.ᏑTransformer).EmitContext(), tx.languageVersion, tx.strictNullChecks);
-            var updated = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).EmitContext().AddEmitHelper(updated, Ꮡtx.of(MetadataTransformer.ᏑTransformer).EmitContext().ReadEmitHelpers().ꓸꓸꓸ);
-            return updated;
-        }
-        case var ᴛ when ᴛ == ast.KindModuleBlock || ᴛ == ast.KindBlock || ᴛ == ast.KindCaseBlock: {
-            var oldScope = tx.currentLexicalScope;
-            tx.currentLexicalScope = Ꮡnode;
-            defer(Ꮡtx.setCurrentLexicalScope, oldScope, ref ᒐ);
-            return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
-        }
-        default: {
-            return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
-        }}
-
+    if (((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsDecorators)) == 0) {
+        return Ꮡnode;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static void setParent(this ref MetadataTransformer tx, ж<ast.Node> node) {
+    switch (node.Kind) {
+    case var ᴛ when ᴛ == ast.KindClassDeclaration: {
+        return Ꮡtx.visitClassDeclaration(node.AsClassDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindClassExpression: {
+        return Ꮡtx.visitClassExpression(node.AsClassExpression());
+    }
+    case var ᴛ when ᴛ == ast.KindPropertyDeclaration: {
+        return tx.visitPropertyDeclaration(node.AsPropertyDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindMethodDeclaration: {
+        return tx.visitMethodDeclaration(node.AsMethodDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindSetAccessor: {
+        return tx.visitSetAccessor(node.AsSetAccessorDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindGetAccessor: {
+        return tx.visitGetAccessor(node.AsGetAccessorDeclaration());
+    }
+    case var ᴛ when ᴛ == ast.KindSourceFile: {
+        tx.parent = default;
+        defer(Ꮡtx.setParent, (ж<ast.Node>)(nil), ref ᒐ);
+        tx.currentLexicalScope = Ꮡnode;
+        defer(Ꮡtx.setCurrentLexicalScope, (ж<ast.Node>)(nil), ref ᒐ);
+        var evalᴛ1 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).EmitContext();
+        tx.serializer = newMetadataSerializer(tx.resolver, evalᴛ1, evalᴛ2, tx.languageVersion, tx.strictNullChecks);
+        var updated = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).EmitContext().AddEmitHelper(updated, Ꮡtx.of(MetadataTransformer.ᏑTransformer).EmitContext().ReadEmitHelpers().ꓸꓸꓸ);
+        return updated;
+    }
+    case var ᴛ when ᴛ == ast.KindModuleBlock || ᴛ == ast.KindBlock || ᴛ == ast.KindCaseBlock: {
+        var oldScope = tx.currentLexicalScope;
+        tx.currentLexicalScope = Ꮡnode;
+        defer(Ꮡtx.setCurrentLexicalScope, oldScope, ref ᒐ);
+        return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
+    }
+    default: {
+        return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
+    }}
+
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static void setParent⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> node) {
     tx.parent = node;
 }
 
-internal static void setCurrentLexicalScope(this ref MetadataTransformer tx, ж<ast.Node> node) {
+internal static void setCurrentLexicalScope⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> node) {
     tx.currentLexicalScope = node;
 }
 
-internal static ж<ast.Node> visitClassExpression(this ж<MetadataTransformer> Ꮡtx, ж<ast.ClassExpression> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> visitClassExpression⁔(/*this*/ ж<MetadataTransformer> Ꮡtx, ж<ast.ClassExpression> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var oldParent = tx.parent;
-        tx.parent = Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-        defer(Ꮡtx.setParent, oldParent, ref ᒐ);
+    var oldParent = tx.parent;
+    tx.parent = Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    defer(Ꮡtx.setParent, oldParent, ref ᒐ);
 
-        if (!ast.ClassOrConstructorParameterIsDecorated(tx.legacyDecorators, Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-            return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        }
-        var modifiers = tx.injectClassTypeMetadata(Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitModifiers(Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers()), Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
-            Ꮡnode,
-            modifiers,
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.TypeParameters),
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses),
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members));
+    var evalᴛ1 = Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    if (!ast.ClassOrConstructorParameterIsDecorated(tx.legacyDecorators, evalᴛ1)) {
+        return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var modifiers = tx.injectClassTypeMetadata(Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitModifiers(Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers()), Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
+        Ꮡnode,
+        modifiers,
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.TypeParameters),
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses),
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> visitClassDeclaration(this ж<MetadataTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ж<MetadataTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var oldParent = tx.parent;
-        tx.parent = Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-        defer(Ꮡtx.setParent, oldParent, ref ᒐ);
+    var oldParent = tx.parent;
+    tx.parent = Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    defer(Ꮡtx.setParent, oldParent, ref ᒐ);
 
-        if (!ast.ClassOrConstructorParameterIsDecorated(tx.legacyDecorators, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-            return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        }
-        var modifiers = tx.injectClassTypeMetadata(Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitModifiers(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers()), Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
-            Ꮡnode,
-            modifiers,
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.TypeParameters),
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses),
-            Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members));
+    var evalᴛ1 = Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    if (!ast.ClassOrConstructorParameterIsDecorated(tx.legacyDecorators, evalᴛ1)) {
+        return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var modifiers = tx.injectClassTypeMetadata(Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitModifiers(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers()), Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
+        Ꮡnode,
+        modifiers,
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.TypeParameters),
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses),
+        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> visitPropertyDeclaration(this ref MetadataTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitPropertyDeclaration⁔(/*this*/ ref MetadataTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!ast.HasDecorators(Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
@@ -167,7 +156,7 @@ internal static ж<ast.Node> visitPropertyDeclaration(this ref MetadataTransform
         tx.Transformer.Visitor().VisitNode(node.Initializer));
 }
 
-internal static ж<ast.Node> visitMethodDeclaration(this ref MetadataTransformer tx, ж<ast.MethodDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ref MetadataTransformer tx, ж<ast.MethodDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!ast.HasDecorators(Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && len(getDecoratorsOfParameters(Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) == 0) {
@@ -188,7 +177,7 @@ internal static ж<ast.Node> visitMethodDeclaration(this ref MetadataTransformer
         tx.Transformer.Visitor().VisitNode(node.Body));
 }
 
-internal static ж<ast.Node> visitSetAccessor(this ref MetadataTransformer tx, ж<ast.SetAccessorDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitSetAccessor⁔(/*this*/ ref MetadataTransformer tx, ж<ast.SetAccessorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!ast.HasDecorators(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && len(getDecoratorsOfParameters(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) == 0) {
@@ -207,7 +196,7 @@ internal static ж<ast.Node> visitSetAccessor(this ref MetadataTransformer tx, �
         tx.Transformer.Visitor().VisitNode(node.Body));
 }
 
-internal static ж<ast.Node> visitGetAccessor(this ref MetadataTransformer tx, ж<ast.GetAccessorDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitGetAccessor⁔(/*this*/ ref MetadataTransformer tx, ж<ast.GetAccessorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!ast.HasDecorators(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
@@ -226,7 +215,7 @@ internal static ж<ast.Node> visitGetAccessor(this ref MetadataTransformer tx, �
         tx.Transformer.Visitor().VisitNode(node.Body));
 }
 
-internal static ж<ast.ModifierList> injectClassTypeMetadata(this ref MetadataTransformer tx, ж<ast.ModifierList> Ꮡlist, ж<ast.Node> node) {
+internal static ж<ast.ModifierList> injectClassTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.ModifierList> Ꮡlist, ж<ast.Node> node) {
     ref var list = ref Ꮡlist.DerefOrNull();
 
     var metadata = tx.getTypeMetadata(node, node);
@@ -262,7 +251,7 @@ internal static ж<ast.ModifierList> injectClassTypeMetadata(this ref MetadataTr
     return Ꮡlist;
 }
 
-internal static ж<ast.ModifierList> injectClassElementTypeMetadata(this ref MetadataTransformer tx, ж<ast.ModifierList> Ꮡlist, ж<ast.Node> node, ж<ast.Node> container) {
+internal static ж<ast.ModifierList> injectClassElementTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.ModifierList> Ꮡlist, ж<ast.Node> node, ж<ast.Node> container) {
     ref var list = ref Ꮡlist.DerefOrNull();
 
     if (!ast.IsClassLike(container)) {
@@ -297,7 +286,7 @@ internal static ж<ast.ModifierList> injectClassElementTypeMetadata(this ref Met
     return Ꮡlist;
 }
 
-internal static slice<ж<ast.Node>> getTypeMetadata(this ref MetadataTransformer tx, ж<ast.Node> node, ж<ast.Node> container) {
+internal static slice<ж<ast.Node>> getTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> node, ж<ast.Node> container) {
     if (!tx.legacyDecorators) {
         return default;
     }
@@ -307,7 +296,7 @@ internal static slice<ж<ast.Node>> getTypeMetadata(this ref MetadataTransformer
     return tx.getOldTypeMetadata(node, container);
 }
 
-internal static slice<ж<ast.Node>> getOldTypeMetadata(this ref MetadataTransformer tx, ж<ast.Node> node, ж<ast.Node> container) {
+internal static slice<ж<ast.Node>> getOldTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> node, ж<ast.Node> container) {
     slice<ж<ast.Node>> decorators = default;
     if (tx.shouldAddTypeMetadata(node)) {
         var typeMetadata = tx.Transformer.Factory().NewMetadataHelper("design:type", tx.serializer.SerializeTypeOfNode(new metadataSerializerContext(currentLexicalScope: tx.currentLexicalScope, currentNameScope: container), node, container));
@@ -324,7 +313,7 @@ internal static slice<ж<ast.Node>> getOldTypeMetadata(this ref MetadataTransfor
     return decorators;
 }
 
-internal static slice<ж<ast.Node>> getNewTypeMetadata(this ref MetadataTransformer tx, ж<ast.Node> node, ж<ast.Node> container) {
+internal static slice<ж<ast.Node>> getNewTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> node, ж<ast.Node> container) {
     slice<ж<ast.Node>> properties = default;
     if (tx.shouldAddTypeMetadata(node)) {
         properties = append(properties, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(
@@ -378,7 +367,7 @@ internal static slice<ж<ast.Node>> getNewTypeMetadata(this ref MetadataTransfor
     return default;
 }
 
-internal static bool shouldAddTypeMetadata(this ref MetadataTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool shouldAddTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -389,13 +378,13 @@ internal static bool shouldAddTypeMetadata(this ref MetadataTransformer tx, ж<a
     return false;
 }
 
-internal static bool shouldAddReturnTypeMetadata(this ref MetadataTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool shouldAddReturnTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return node.Kind == ast.KindMethodDeclaration;
 }
 
-internal static bool shouldAddParamTypesMetadata(this ref MetadataTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool shouldAddParamTypesMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -409,4 +398,4 @@ internal static bool shouldAddParamTypesMetadata(this ref MetadataTransformer tx
     return false;
 }
 
-} // end tstransformsᴛMetadataTransformer
+} // end tstransforms_package

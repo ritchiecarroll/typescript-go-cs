@@ -15,7 +15,6 @@ using contentmapper = github.com.microsoft.TypeScript.tsc.@internal.contentmappe
 using diagnostics = github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using github.com.microsoft.TypeScript.tsc.@internal;
 using github.com.microsoft.TypeScript.tsc.@internal.vfs;
-using time = time_package;
 using vfs = github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 
 partial class main_package {
@@ -30,7 +29,7 @@ internal static void report(@string kind, slice<ж<ast.Diagnostic>> diags) {
         }
         fmt.Printf("%s TS%d %s [%d,+%d] %s\n"u8, kind, d.Code(), @file, d.Pos(), d.Len(), d.String());
         ref var chain = ref heap<Action<slice<ж<ast.Diagnostic>>, nint>>(out var Ꮡchain);
-        chain = (slice<ж<ast.Diagnostic>> ds, nint depth) => {
+        chain = [GoFunc("report.func1")] (slice<ж<ast.Diagnostic>> ds, nint depth) => {
             foreach (var (_, c) in range(ds)) {
                 fmt.Printf("%s  TS%d %s\n"u8, strings.Repeat("  ", depth), c.Code(), c.String());
                 Ꮡchain.ValueSlot(c.MessageChain(), depth + 1);
@@ -51,7 +50,7 @@ internal static void main() {
         fmt.Printf("file %s (%d bytes)\n"u8, name.slice(strings.LastIndexAny(name, @"/\") + 1), len(text));
         var fs = bundled.WrapFS(vfstest.FromMap(new map<@string, @string>{["/main.ts"] = ((@string)text), ["/tsconfig.json"] = tsconfig}, true));
         var host = compiler.NewCompilerHost("/", fs, bundled.LibPath(), default, default, default);
-        var (parsed, errs) = tsoptions.GetParsedCommandLineOfConfigFile("/tsconfig.json", Ꮡ(new core.CompilerOptions()), nil, new compiler_CompilerHostᴠParseConfigHost(host), default);
+        var (parsed, errs) = tsoptions.GetParsedCommandLineOfConfigFile("/tsconfig.json", Ꮡ(new core.CompilerOptions()), nil, compiler_CompilerHostᴠParseConfigHost.ᐧFrom(host), default);
         report("config", errs);
         var p = compiler.NewProgram(new compiler.ProgramOptions(Config: parsed, Host: host, SingleThreaded: core.TSTrue));
         report("options", p.GetConfigFileParsingDiagnostics());

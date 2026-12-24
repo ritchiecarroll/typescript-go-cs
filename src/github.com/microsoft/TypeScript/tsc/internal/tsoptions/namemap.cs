@@ -3,7 +3,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 using strings = strings_package;
 using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tsoptions_package;
 
 partial class tsoptions_package {
 
@@ -34,13 +33,12 @@ partial struct NameMap {
     internal map<@string, @string> shortOptionNames;
 }
 
-} partial class tsoptionsᴛNameMap {
-
-public static ж<CommandLineOption> Get(this ref NameMap nm, @string name) {
-    return nm.optionsNames.GetOrZero(strings.ToLower(name));
+internal static ж<CommandLineOption> Get⁔(/*this*/ ref NameMap nm, @string name) {
+    var evalᴛ1 = strings.ToLower(name);
+    return nm.optionsNames.GetOrZero(evalᴛ1);
 }
 
-public static ж<CommandLineOption> GetFromShort(this ref NameMap nm, @string shortName) {
+internal static ж<CommandLineOption> GetFromShort⁔(/*this*/ ref NameMap nm, @string shortName) {
     var (name, ok) = nm.shortOptionNames[shortName, ꟷ];
     if (!ok) {
         return default;
@@ -48,7 +46,7 @@ public static ж<CommandLineOption> GetFromShort(this ref NameMap nm, @string sh
     return nm.Get(name);
 }
 
-public static ж<CommandLineOption> GetOptionDeclarationFromName(this ref NameMap nm, @string optionName, bool allowShort) {
+internal static ж<CommandLineOption> GetOptionDeclarationFromName⁔(/*this*/ ref NameMap nm, @string optionName, bool allowShort) {
     optionName = strings.ToLower(optionName);
     if (allowShort) {
         @string @short = nm.shortOptionNames[optionName];
@@ -59,4 +57,4 @@ public static ж<CommandLineOption> GetOptionDeclarationFromName(this ref NameMa
     return nm.Get(optionName);
 }
 
-} // end tsoptionsᴛNameMap
+} // end tsoptions_package

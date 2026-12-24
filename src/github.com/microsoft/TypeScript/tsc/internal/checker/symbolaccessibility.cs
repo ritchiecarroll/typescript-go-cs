@@ -5,28 +5,25 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
-} partial class checkerᴛChecker {
-
-public static bool IsTypeSymbolAccessible(this ж<Checker> Ꮡc, ж<ast.Symbol> typeSymbol, ж<ast.Node> enclosingDeclaration) {
+internal static bool IsTypeSymbolAccessible⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> typeSymbol, ж<ast.Node> enclosingDeclaration) {
     var access = Ꮡc.isSymbolAccessibleWorker(typeSymbol, enclosingDeclaration, ast.SymbolFlagsType, false, true);
     return access.Accessibility == printer.SymbolAccessibilityAccessible;
 }
 
-public static bool IsValueSymbolAccessible(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration) {
+internal static bool IsValueSymbolAccessible⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration) {
     var access = Ꮡc.isSymbolAccessibleWorker(symbol, enclosingDeclaration, ast.SymbolFlagsValue, false, true);
     return access.Accessibility == printer.SymbolAccessibilityAccessible;
 }
 
-public static bool IsSymbolAccessibleByFlags(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags flags) {
+internal static bool IsSymbolAccessibleByFlags⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags flags) {
     var access = Ꮡc.isSymbolAccessibleWorker(symbol, enclosingDeclaration, flags, false, false);
     return access.Accessibility == printer.SymbolAccessibilityAccessible;
 }
 
-public static ж<printer.SymbolAccessibilityResult> IsAnySymbolAccessible(this ж<Checker> Ꮡc, slice<ж<ast.Symbol>> symbols, ж<ast.Node> enclosingDeclaration, ж<ast.Symbol> initialSymbol, ast.SymbolFlags meaning, bool shouldComputeAliasesToMakeVisible, bool allowModules) {
+internal static ж<printer.SymbolAccessibilityResult> IsAnySymbolAccessible⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<ast.Symbol>> symbols, ж<ast.Node> enclosingDeclaration, ж<ast.Symbol> initialSymbol, ast.SymbolFlags meaning, bool shouldComputeAliasesToMakeVisible, bool allowModules) {
     if (len(symbols) == 0) {
         return default;
     }
@@ -85,8 +82,6 @@ public static ж<printer.SymbolAccessibilityResult> IsAnySymbolAccessible(this �
     return default;
 }
 
-} partial class checker_package {
-
 internal static bool hasNonGlobalAugmentationExternalModuleSymbol(ж<ast.Node> Ꮡdeclaration) {
     ref var declaration = ref Ꮡdeclaration.DerefOrNull();
 
@@ -100,13 +95,11 @@ internal static ast.SymbolFlags getQualifiedLeftMeaning(ast.SymbolFlags rightMea
     return ast.SymbolFlagsNamespace;
 }
 
-} partial class checkerᴛChecker {
-
-internal static slice<ж<ast.Symbol>> getWithAlternativeContainers(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡcontainer, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
+internal static slice<ж<ast.Symbol>> getWithAlternativeContainers⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡcontainer, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var container = ref Ꮡcontainer.DerefOrNull();
 
-    var additionalContainers = core.MapNonNil(container.Declarations, ж<ast.Symbol> (ж<ast.Node> d) => Ꮡc.getFileSymbolIfFileSymbolExportEqualsContainer(d, Ꮡcontainer));
+    var additionalContainers = core.MapNonNil(container.Declarations, [GoFunc("(*Checker).getWithAlternativeContainers.func1")] ж<ast.Symbol> (ж<ast.Node> d) => Ꮡc.getFileSymbolIfFileSymbolExportEqualsContainer(d, Ꮡcontainer));
     slice<ж<ast.Symbol>> reexportContainers = default;
     if (enclosingDeclaration != nil) {
         reexportContainers = Ꮡc.getAlternativeContainingModules(symbol, enclosingDeclaration);
@@ -122,7 +115,7 @@ internal static slice<ж<ast.Symbol>> getWithAlternativeContainers(this ж<Check
     }
     ref var variableMatches = ref heap<slice<ж<ast.Symbol>>>(out var ᏑvariableMatches);
     if ((meaning == ast.SymbolFlagsValue && (ast.SymbolFlags)(container.Flags & leftMeaning) == 0) && (ast.SymbolFlags)(container.Flags & ast.SymbolFlagsType) != 0 && (TypeFlags)(Ꮡc.getDeclaredTypeOfSymbol(Ꮡcontainer).flags & TypeFlagsObject) != 0) {
-        Ꮡc.someSymbolTableInScope(enclosingDeclaration, (ast.SymbolTable t, symbolTableID _Δp1, bool _Δp2, bool _Δp3, ж<ast.Node> _Δp4) => {
+        Ꮡc.someSymbolTableInScope(enclosingDeclaration, [GoFunc("(*Checker).getWithAlternativeContainers.func2")] (ast.SymbolTable t, symbolTableID _Δp1, bool _Δp2, bool _Δp3, ж<ast.Node> _Δp4) => {
             var found = false;
             foreach (var (_, s) in t) {
                 if ((ast.SymbolFlags)(s.Flags & leftMeaning) != 0 && Ꮡc.getTypeOfSymbol(s) == Ꮡc.getDeclaredTypeOfSymbol(Ꮡcontainer)) {
@@ -146,7 +139,7 @@ internal static slice<ж<ast.Symbol>> getWithAlternativeContainers(this ж<Check
     return res;
 }
 
-internal static slice<ж<ast.Symbol>> getAlternativeContainingModules(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration) {
+internal static slice<ж<ast.Symbol>> getAlternativeContainingModules⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (enclosingDeclaration == nil) {
@@ -203,7 +196,7 @@ internal static slice<ж<ast.Symbol>> getAlternativeContainingModules(this ж<Ch
     return results;
 }
 
-internal static ж<ast.Symbol> getVariableDeclarationOfObjectLiteral(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ast.SymbolFlags meaning) {
+internal static ж<ast.Symbol> getVariableDeclarationOfObjectLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ast.SymbolFlags meaning) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if ((ast.SymbolFlags)(meaning & ast.SymbolFlagsValue) == 0) {
@@ -225,17 +218,13 @@ internal static ж<ast.Symbol> getVariableDeclarationOfObjectLiteral(this ж<Che
     return default;
 }
 
-} partial class checker_package {
-
 internal static bool hasExternalModuleSymbol(ж<ast.Node> Ꮡdeclaration) {
     ref var declaration = ref Ꮡdeclaration.DerefOrNull();
 
     return ast.IsAmbientModule(Ꮡdeclaration) || (declaration.Kind == ast.KindSourceFile && ast.IsExternalOrCommonJSModule(declaration.AsSourceFile()));
 }
 
-} partial class checkerᴛChecker {
-
-internal static ж<ast.Symbol> getExternalModuleContainer(this ж<Checker> Ꮡc, ж<ast.Node> declaration) {
+internal static ж<ast.Symbol> getExternalModuleContainer⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> declaration) {
     var node = ast.FindAncestor(declaration, hasExternalModuleSymbol);
     if (node == nil) {
         return default;
@@ -243,7 +232,7 @@ internal static ж<ast.Symbol> getExternalModuleContainer(this ж<Checker> Ꮡc,
     return Ꮡc.getSymbolOfDeclaration(node);
 }
 
-internal static ж<ast.Symbol> getFileSymbolIfFileSymbolExportEqualsContainer(this ж<Checker> Ꮡc, ж<ast.Node> d, ж<ast.Symbol> container) {
+internal static ж<ast.Symbol> getFileSymbolIfFileSymbolExportEqualsContainer⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> d, ж<ast.Symbol> container) {
     var fileSymbol = Ꮡc.getExternalModuleContainer(d);
     if (fileSymbol == nil || fileSymbol.Exports == nil) {
         return default;
@@ -258,10 +247,9 @@ internal static ж<ast.Symbol> getFileSymbolIfFileSymbolExportEqualsContainer(th
     return default;
 }
 
-internal static slice<ж<ast.Symbol>> getContainersOfSymbol(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
+internal static slice<ж<ast.Symbol>> getContainersOfSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
-    var candidatesᴷ = new stackAppend<ж<ast.Symbol>>();
 
     var container = Ꮡc.getParentOfSymbol(Ꮡsymbol);
     if (container != nil && ((ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsTypeParameter) == 0)) {
@@ -273,7 +261,7 @@ internal static slice<ж<ast.Symbol>> getContainersOfSymbol(this ж<Checker> Ꮡ
             if (hasNonGlobalAugmentationExternalModuleSymbol(d.Parent)) {
                 var sym = Ꮡc.getSymbolOfDeclaration(d.Parent);
                 if (sym != nil && !slices.Contains(candidates, sym)) {
-                    candidates = append(candidatesᴷ, candidates, sym);
+                    candidates = append(candidates, sym);
                 }
                 continue;
             }
@@ -321,11 +309,10 @@ internal static slice<ж<ast.Symbol>> getContainersOfSymbol(this ж<Checker> Ꮡ
     return appendꓸꓸꓸ(bestContainers, alternativeContainers);
 }
 
-internal static ж<ast.Symbol> getAliasForSymbolInContainer(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡcontainer, ж<ast.Symbol> Ꮡsymbol) {
+internal static ж<ast.Symbol> getAliasForSymbolInContainer⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡcontainer, ж<ast.Symbol> Ꮡsymbol) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var container = ref Ꮡcontainer.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
-    var candidatesᴷ = new stackAppend<ж<ast.Symbol>>();
 
     if (Ꮡcontainer == Ꮡc.getParentOfSymbol(Ꮡsymbol)) {
         return Ꮡsymbol;
@@ -344,7 +331,7 @@ internal static ж<ast.Symbol> getAliasForSymbolInContainer(this ж<Checker> Ꮡ
     slice<ж<ast.Symbol>> candidates = default;
     foreach (var (_, exported) in exports) {
         if (Ꮡc.getSymbolIfSameReference(exported, Ꮡsymbol) != nil) {
-            candidates = append(candidatesᴷ, candidates, exported);
+            candidates = append(candidates, exported);
         }
     }
     if (len(candidates) > 0) {
@@ -354,15 +341,13 @@ internal static ж<ast.Symbol> getAliasForSymbolInContainer(this ж<Checker> Ꮡ
     return default;
 }
 
-internal static slice<ж<ast.Symbol>> getAccessibleSymbolChain(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool useOnlyExternalAliasing) {
+internal static slice<ж<ast.Symbol>> getAccessibleSymbolChain⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool useOnlyExternalAliasing) {
     return Ꮡc.getAccessibleSymbolChainEx(new accessibleSymbolChainContext(symbol, enclosingDeclaration, meaning, useOnlyExternalAliasing, new map<ast.SymbolId, map<symbolTableID, EmptyStruct>>()));
 }
 
-public static slice<ж<ast.Symbol>> GetAccessibleSymbolChain(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool useOnlyExternalAliasing) {
+internal static slice<ж<ast.Symbol>> GetAccessibleSymbolChain⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool useOnlyExternalAliasing) {
     return Ꮡc.getAccessibleSymbolChain(symbol, enclosingDeclaration, meaning, useOnlyExternalAliasing);
 }
-
-} partial class checker_package {
 
 partial struct accessibleSymbolChainContext {
     internal ж<ast.Symbol> symbol;
@@ -403,9 +388,7 @@ internal static symbolTableID symbolTableIDFromGlobals() {
     return stKindGlobals;
 }
 
-} partial class checkerᴛChecker {
-
-internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainEx(this ж<Checker> Ꮡc, accessibleSymbolChainContext ctx) {
+internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainEx⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbolChainContext ctx) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (ctx.symbol == nil) {
@@ -415,7 +398,7 @@ internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainEx(this ж<Checker
         return default;
     }
     ref var firstRelevantLocation = ref heap<ж<ast.Node>>(out var ᏑfirstRelevantLocation);
-    Ꮡc.someSymbolTableInScope(ctx.enclosingDeclaration, (ast.SymbolTable _Δp0, symbolTableID _Δp1, bool _Δp2, bool _Δp3, ж<ast.Node> node) => {
+    Ꮡc.someSymbolTableInScope(ctx.enclosingDeclaration, [GoFunc("(*Checker).getAccessibleSymbolChainEx.func1")] (ast.SymbolTable _Δp0, symbolTableID _Δp1, bool _Δp2, bool _Δp3, ж<ast.Node> node) => {
         ᏑfirstRelevantLocation.ValueSlot = node;
         return true;
     });
@@ -432,7 +415,7 @@ internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainEx(this ж<Checker
     ref var result = ref heap<slice<ж<ast.Symbol>>>(out var Ꮡresult);
 
     var ctxʗ1 = ctx;
-    Ꮡc.someSymbolTableInScope(ctx.enclosingDeclaration, (ast.SymbolTable t, symbolTableID tableId, bool ignoreQualification, bool isLocalNameLookup, ж<ast.Node> _) => {
+    Ꮡc.someSymbolTableInScope(ctx.enclosingDeclaration, [GoFunc("(*Checker).getAccessibleSymbolChainEx.func2")] (ast.SymbolTable t, symbolTableID tableId, bool ignoreQualification, bool isLocalNameLookup, ж<ast.Node> _) => {
         var res = Ꮡc.getAccessibleSymbolChainFromSymbolTable(ctxʗ1, t, tableId, ignoreQualification, isLocalNameLookup);
         if (len(res) > 0) {
             Ꮡresult.ValueSlot = res;
@@ -444,7 +427,7 @@ internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainEx(this ж<Checker
     return result;
 }
 
-internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainFromSymbolTable(this ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ast.SymbolTable t, symbolTableID tableId, bool ignoreQualification, bool isLocalNameLookup) {
+internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainFromSymbolTable⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ast.SymbolTable t, symbolTableID tableId, bool ignoreQualification, bool isLocalNameLookup) {
     var symId = ast.GetSymbolId(ctx.symbol);
     var (visitedSymbolTables, ok) = ctx.visitedSymbolTablesMap[symId, ꟷ];
     if (!ok) {
@@ -464,7 +447,7 @@ internal static slice<ж<ast.Symbol>> getAccessibleSymbolChainFromSymbolTable(th
     return res;
 }
 
-internal static slice<ж<ast.Symbol>> getSymbolTableAliases(this ref Checker c, ast.SymbolTable symbols, symbolTableID tableId) {
+internal static slice<ж<ast.Symbol>> getSymbolTableAliases⁔(/*this*/ ref Checker c, ast.SymbolTable symbols, symbolTableID tableId) {
     var kind = (symbolTableID)(tableId & stKindMask);
     if (kind == stKindMembers) {
         return default;
@@ -491,9 +474,8 @@ internal static slice<ж<ast.Symbol>> getSymbolTableAliases(this ref Checker c, 
     return aliases;
 }
 
-internal static slice<ж<ast.Symbol>> trySymbolTable(this ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ast.SymbolTable symbols, symbolTableID tableId, bool ignoreQualification, bool isLocalNameLookup) {
+internal static slice<ж<ast.Symbol>> trySymbolTable⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ast.SymbolTable symbols, symbolTableID tableId, bool ignoreQualification, bool isLocalNameLookup) {
     ref var c = ref Ꮡc.DerefOrNull();
-    var candidateChainsᴷ = new stackAppend<slice<ж<ast.Symbol>>>();
 
     var isGlobals = tableId == stKindGlobals;
     var (res, ok) = symbols[ctx.symbol.Name, ꟷ];
@@ -505,7 +487,7 @@ internal static slice<ж<ast.Symbol>> trySymbolTable(this ж<Checker> Ꮡc, acce
 
     if (ok && res != nil && res.ExportSymbol != nil) {
         if (Ꮡc.isAccessible(ctx, c.getMergedSymbol(res.ExportSymbol), nil, ignoreQualification)) {
-            candidateChains = append(candidateChainsᴷ, candidateChains, slice<ж<ast.Symbol>>([ctx.symbol]));
+            candidateChains = append(candidateChains, slice<ж<ast.Symbol>>([ctx.symbol]));
         }
     }
 
@@ -530,7 +512,7 @@ internal static slice<ж<ast.Symbol>> trySymbolTable(this ж<Checker> Ꮡc, acce
     return default;
 }
 
-internal static nint compareSymbolChainsWorker(this ref Checker c, slice<ж<ast.Symbol>> a, slice<ж<ast.Symbol>> b) {
+internal static nint compareSymbolChainsWorker⁔(/*this*/ ref Checker c, slice<ж<ast.Symbol>> a, slice<ж<ast.Symbol>> b) {
     nint chainLen = len(a) - len(b);
     if (chainLen != 0) {
         return chainLen;
@@ -547,8 +529,6 @@ internal static nint compareSymbolChainsWorker(this ref Checker c, slice<ж<ast.
     return 0;
 }
 
-} partial class checker_package {
-
 internal static bool isUMDExportSymbol(ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
@@ -561,9 +541,7 @@ internal static bool isNamespaceReexportDeclaration(ж<ast.Node> Ꮡnode) {
     return ast.IsNamespaceExport(Ꮡnode) && node.Parent.ModuleSpecifier() != nil;
 }
 
-} partial class checkerᴛChecker {
-
-internal static slice<ж<ast.Symbol>> getCandidateListForSymbol(this ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ж<ast.Symbol> symbolFromSymbolTable, ж<ast.Symbol> resolvedImportedSymbol, bool ignoreQualification) {
+internal static slice<ж<ast.Symbol>> getCandidateListForSymbol⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ж<ast.Symbol> symbolFromSymbolTable, ж<ast.Symbol> resolvedImportedSymbol, bool ignoreQualification) {
     if (Ꮡc.isAccessible(ctx, symbolFromSymbolTable, resolvedImportedSymbol, ignoreQualification)) {
         return [symbolFromSymbolTable];
     }
@@ -583,7 +561,7 @@ internal static slice<ж<ast.Symbol>> getCandidateListForSymbol(this ж<Checker>
     return appendꓸꓸꓸ(slice<ж<ast.Symbol>>([symbolFromSymbolTable]), accessibleSymbolsFromExports);
 }
 
-internal static bool isAccessible(this ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ж<ast.Symbol> ᏑsymbolFromSymbolTable, ж<ast.Symbol> resolvedAliasSymbol, bool ignoreQualification) {
+internal static bool isAccessible⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ж<ast.Symbol> ᏑsymbolFromSymbolTable, ж<ast.Symbol> resolvedAliasSymbol, bool ignoreQualification) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var symbolFromSymbolTable = ref ᏑsymbolFromSymbolTable.DerefOrNull();
 
@@ -607,15 +585,15 @@ internal static bool isAccessible(this ж<Checker> Ꮡc, accessibleSymbolChainCo
     return !core.Some<ж<ast.Node>>(symbolFromSymbolTable.Declarations, hasNonGlobalAugmentationExternalModuleSymbol) && (ignoreQualification || Ꮡc.canQualifySymbol(ctx, c.getMergedSymbol(ᏑsymbolFromSymbolTable), ctx.meaning));
 }
 
-internal static bool canQualifySymbol(this ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ж<ast.Symbol> ᏑsymbolFromSymbolTable, ast.SymbolFlags meaning) {
+internal static bool canQualifySymbol⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ж<ast.Symbol> ᏑsymbolFromSymbolTable, ast.SymbolFlags meaning) {
     ref var symbolFromSymbolTable = ref ᏑsymbolFromSymbolTable.DerefOrNull();
 
     return !Ꮡc.needsQualification(ᏑsymbolFromSymbolTable, ctx.enclosingDeclaration, meaning) || len(Ꮡc.getAccessibleSymbolChainEx(new accessibleSymbolChainContext(symbolFromSymbolTable.Parent, ctx.enclosingDeclaration, getQualifiedLeftMeaning(meaning), ctx.useOnlyExternalAliasing, ctx.visitedSymbolTablesMap))) > 0;
 }
 
-internal static bool needsQualification(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
+internal static bool needsQualification⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
     var qualify = false;
-    Ꮡc.someSymbolTableInScope(enclosingDeclaration, (ast.SymbolTable symbolTable, symbolTableID _Δp1, bool _Δp2, bool _Δp3, ж<ast.Node> _Δp4) => {
+    Ꮡc.someSymbolTableInScope(enclosingDeclaration, [GoFunc("(*Checker).needsQualification.func1")] (ast.SymbolTable symbolTable, symbolTableID _Δp1, bool _Δp2, bool _Δp3, ж<ast.Node> _Δp4) => {
         var (res, ok) = symbolTable[symbol.Value.Name, ꟷ];
         if (!ok || res == nil) {
             return false;
@@ -647,8 +625,6 @@ internal static bool needsQualification(this ж<Checker> Ꮡc, ж<ast.Symbol> sy
     return qualify;
 }
 
-} partial class checker_package {
-
 internal static bool isPropertyOrMethodDeclarationSymbol(ref ast.Symbol symbol) {
     if (len(symbol.Declarations) > 0) {
         foreach (var (_, declaration) in range(symbol.Declarations)) {
@@ -667,9 +643,7 @@ internal static bool isPropertyOrMethodDeclarationSymbol(ref ast.Symbol symbol) 
     return false;
 }
 
-} partial class checkerᴛChecker {
-
-internal static bool someSymbolTableInScope(this ж<Checker> Ꮡc, ж<ast.Node> enclosingDeclaration, Func<ast.SymbolTable, symbolTableID, bool, bool, ж<ast.Node>, bool> callback) {
+internal static bool someSymbolTableInScope⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> enclosingDeclaration, Func<ast.SymbolTable, symbolTableID, bool, bool, ж<ast.Node>, bool> callback) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     for (var location = enclosingDeclaration; location != nil; location = location.Parent) {
@@ -684,7 +658,8 @@ internal static bool someSymbolTableInScope(this ж<Checker> Ꮡc, ж<ast.Node> 
                 break;
             }
             var sym = Ꮡc.getSymbolOfDeclaration(ast.GetReparsedNodeForNode(location));
-            if (callback(sym.Exports, symbolTableIDFromExports(sym), false, true, location)) {
+            var evalᴛ1 = symbolTableIDFromExports(sym);
+            if (callback(sym.Exports, evalᴛ1, false, true, location)) {
                 return true;
             }
             break;
@@ -714,10 +689,11 @@ internal static bool someSymbolTableInScope(this ж<Checker> Ꮡc, ж<ast.Node> 
 
     }
 
-    return callback(c.globals, symbolTableIDFromGlobals(), false, true, nil);
+    var evalᴛ2 = symbolTableIDFromGlobals();
+    return callback(c.globals, evalᴛ2, false, true, nil);
 }
 
-internal static ast.SymbolTable getClassExpressionNameTable(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡlocation) {
+internal static ast.SymbolTable getClassExpressionNameTable⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡlocation) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var location = ref Ꮡlocation.DerefOrNull();
 
@@ -740,11 +716,11 @@ internal static ast.SymbolTable getClassExpressionNameTable(this ж<Checker> Ꮡ
     return table;
 }
 
-public static printer.SymbolAccessibilityResult IsSymbolAccessible(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool shouldComputeAliasesToMakeVisible) {
+internal static printer.SymbolAccessibilityResult IsSymbolAccessible⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool shouldComputeAliasesToMakeVisible) {
     return Ꮡc.isSymbolAccessibleWorker(symbol, enclosingDeclaration, meaning, shouldComputeAliasesToMakeVisible, true);
 }
 
-internal static printer.SymbolAccessibilityResult isSymbolAccessibleWorker(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool shouldComputeAliasesToMakeVisible, bool allowModules) {
+internal static printer.SymbolAccessibilityResult isSymbolAccessibleWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning, bool shouldComputeAliasesToMakeVisible, bool allowModules) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if (Ꮡsymbol != nil && enclosingDeclaration != nil) {
@@ -777,4 +753,4 @@ internal static printer.SymbolAccessibilityResult isSymbolAccessibleWorker(this 
     );
 }
 
-} // end checkerᴛChecker
+} // end checker_package

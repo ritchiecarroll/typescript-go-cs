@@ -13,7 +13,7 @@ public static context.Context WithRequestID(context.Context ctx, @string id) {
     return context.WithValue(ctx, requestIDKey, id);
 }
 
-public static @string GetRequestID(context.Context ctx) {
+public static partial @string GetRequestID(context.Context ctx) {
     var (id, ok) = ctx.Value(requestIDKey)._<@string>(ᐧ); if (ok) {
         return id;
     }
@@ -30,7 +30,7 @@ public static context.Context WithCheckerLifetime(context.Context ctx, CheckerLi
     return context.WithValue(ctx, checkerLifetimeKey, lifetime);
 }
 
-public static CheckerLifetime GetCheckerLifetime(context.Context ctx) {
+public static partial CheckerLifetime GetCheckerLifetime(context.Context ctx) {
     var (lifetime, ok) = ctx.Value(checkerLifetimeKey)._<CheckerLifetime>(ᐧ); if (ok) {
         return lifetime;
     }

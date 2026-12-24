@@ -4,7 +4,6 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -12,9 +11,7 @@ partial struct logicalAssignmentTransformer {
     /*embed*/ public go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package.Transformer Transformer;
 }
 
-} partial class estransformsᴛlogicalAssignmentTransformer {
-
-internal static ж<ast.Node> visit(this ref logicalAssignmentTransformer ch, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref logicalAssignmentTransformer ch, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.SubtreeFacts)(node.SubtreeFacts() & ast.SubtreeContainsLogicalAssignments) == 0) {
@@ -30,7 +27,7 @@ internal static ж<ast.Node> visit(this ref logicalAssignmentTransformer ch, ж<
 
 }
 
-internal static ж<ast.Node> visitBinaryExpression(this ref logicalAssignmentTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
+internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ref logicalAssignmentTransformer ch, ж<ast.BinaryExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     ast.Kind nonAssignmentOperator = default;
@@ -113,8 +110,6 @@ internal static ж<ast.Node> visitBinaryExpression(this ref logicalAssignmentTra
                 assignmentTarget,
                 right)));
 }
-
-} partial class estransforms_package {
 
 internal static ж<transformers.Transformer> newLogicalAssignmentTransformer(ж<transformers.TransformOptions> Ꮡopts) {
     ref var opts = ref Ꮡopts.DerefOrNull();

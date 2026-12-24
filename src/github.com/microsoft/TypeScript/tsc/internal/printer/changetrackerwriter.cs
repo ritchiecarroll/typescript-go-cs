@@ -7,7 +7,6 @@ using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package
 using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using unicode;
-using static printer_package;
 
 partial class printer_package {
 
@@ -37,36 +36,34 @@ public static ж<ChangeTrackerWriter> NewChangeTrackerWriter(@string newline, ni
     return ctw;
 }
 
-} partial class printerᴛChangeTrackerWriter {
-
-public static PrintHandlers GetPrintHandlers(this ж<ChangeTrackerWriter> Ꮡct) {
+internal static PrintHandlers GetPrintHandlers⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct) {
     return new PrintHandlers(
-        OnBeforeEmitNode: (ж<ast.Node> nodeOpt) => {
+        OnBeforeEmitNode: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func1")] (ж<ast.Node> nodeOpt) => {
             if (nodeOpt != nil) {
                 Ꮡct.Value.setPos(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
         },
-        OnAfterEmitNode: (ж<ast.Node> nodeOpt) => {
+        OnAfterEmitNode: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func2")] (ж<ast.Node> nodeOpt) => {
             if (nodeOpt != nil) {
                 Ꮡct.Value.setEnd(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
         },
-        OnBeforeEmitNodeList: (ж<ast.NodeList> nodesOpt) => {
+        OnBeforeEmitNodeList: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func3")] (ж<ast.NodeList> nodesOpt) => {
             if (nodesOpt != nil) {
                 Ꮡct.Value.setPos(new ast_NodeListжtriviaPositionKey(nodesOpt));
             }
         },
-        OnAfterEmitNodeList: (ж<ast.NodeList> nodesOpt) => {
+        OnAfterEmitNodeList: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func4")] (ж<ast.NodeList> nodesOpt) => {
             if (nodesOpt != nil) {
                 Ꮡct.Value.setEnd(new ast_NodeListжtriviaPositionKey(nodesOpt));
             }
         },
-        OnBeforeEmitToken: (ж<astꓸTokenNode> nodeOpt) => {
+        OnBeforeEmitToken: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func5")] (ж<astꓸTokenNode> nodeOpt) => {
             if (nodeOpt != nil) {
                 Ꮡct.Value.setPos(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
         },
-        OnAfterEmitToken: (ж<astꓸTokenNode> nodeOpt) => {
+        OnAfterEmitToken: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func6")] (ж<astꓸTokenNode> nodeOpt) => {
             if (nodeOpt != nil) {
                 Ꮡct.Value.setEnd(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
@@ -74,23 +71,23 @@ public static PrintHandlers GetPrintHandlers(this ж<ChangeTrackerWriter> Ꮡct)
     );
 }
 
-internal static void setPos(this ref ChangeTrackerWriter ct, triviaPositionKey node) {
+internal static void setPos⁔(/*this*/ ref ChangeTrackerWriter ct, triviaPositionKey node) {
     ct.pos[node] = ct.lastNonTriviaPosition;
 }
 
-internal static void setEnd(this ref ChangeTrackerWriter ct, triviaPositionKey node) {
+internal static void setEnd⁔(/*this*/ ref ChangeTrackerWriter ct, triviaPositionKey node) {
     ct.end[node] = ct.lastNonTriviaPosition;
 }
 
-internal static nint getPos(this ref ChangeTrackerWriter ct, triviaPositionKey node) {
+internal static nint getPos⁔(/*this*/ ref ChangeTrackerWriter ct, triviaPositionKey node) {
     return ct.pos[node];
 }
 
-internal static nint getEnd(this ref ChangeTrackerWriter ct, triviaPositionKey node) {
+internal static nint getEnd⁔(/*this*/ ref ChangeTrackerWriter ct, triviaPositionKey node) {
     return ct.end[node];
 }
 
-internal static void setLastNonTriviaPosition(this ref ChangeTrackerWriter ct, @string s, bool force) {
+internal static void setLastNonTriviaPosition⁔(/*this*/ ref ChangeTrackerWriter ct, @string s, bool force) {
     if (force || scanner.SkipTrivia(s, 0) != len(s)) {
         ct.lastNonTriviaPosition = ct.textWriter.GetTextPos();
         nint pos = len(s);
@@ -106,18 +103,18 @@ internal static void setLastNonTriviaPosition(this ref ChangeTrackerWriter ct, @
     }
 }
 
-public static ж<ast.Node> AssignPositionsToNode(this ж<ChangeTrackerWriter> Ꮡct, ж<ast.Node> node, ж<ast.NodeFactory> factory) {
+internal static ж<ast.Node> AssignPositionsToNode⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, ж<ast.Node> node, ж<ast.NodeFactory> factory) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     ref var visitor = ref heap<ж<ast.NodeVisitor>>(out var Ꮡvisitor);
     visitor = Ꮡ(new ast.NodeVisitor(
-        Visit: (ж<ast.Node> n) => Ꮡct.Value.assignPositionsToNodeWorker(n, Ꮡvisitor.ValueSlot),
+        Visit: [GoFunc("(*ChangeTrackerWriter).AssignPositionsToNode.func1")] (ж<ast.Node> n) => Ꮡct.Value.assignPositionsToNodeWorker(n, Ꮡvisitor.ValueSlot),
         Factory: factory,
         Hooks: new ast.NodeVisitorHooks(
             VisitNode: Ꮡct.assignPositionsToNodeWorker,
             VisitNodes: Ꮡct.assignPositionsToNodeArray,
             VisitToken: Ꮡct.assignPositionsToNodeWorker,
-            VisitModifiers: (ж<ast.ModifierList> modifiers, ж<ast.NodeVisitor> v) => {
+            VisitModifiers: [GoFunc("(*ChangeTrackerWriter).AssignPositionsToNode.func2")] (ж<ast.ModifierList> modifiers, ж<ast.NodeVisitor> v) => {
                 if (modifiers != nil) {
                     var newNodeList = Ꮡct.Value.assignPositionsToNodeArray(modifiers.ᏑNodeList, v);
                     return factory.Value.NewModifierList(newNodeList.Nodes);
@@ -129,7 +126,7 @@ public static ж<ast.Node> AssignPositionsToNode(this ж<ChangeTrackerWriter> �
     return ct.assignPositionsToNodeWorker(node, visitor);
 }
 
-internal static ж<ast.Node> assignPositionsToNodeWorker(this ref ChangeTrackerWriter ct, ж<ast.Node> Ꮡnode, ж<ast.NodeVisitor> Ꮡv) {
+internal static ж<ast.Node> assignPositionsToNodeWorker⁔(/*this*/ ref ChangeTrackerWriter ct, ж<ast.Node> Ꮡnode, ж<ast.NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
@@ -142,15 +139,18 @@ internal static ж<ast.Node> assignPositionsToNodeWorker(this ref ChangeTrackerW
         newNode = visited.Clone(new ast.NodeFactoryжNodeFactoryCoercible(v.Factory));
     }
     var newNodeʗ1 = newNode;
-    newNode.ForEachChild((ж<ast.Node> child) => {
+    newNode.ForEachChild([GoFunc("(*ChangeTrackerWriter).assignPositionsToNodeWorker.func1")] (ж<ast.Node> child) => {
         child.Parent = newNodeʗ1;
         return true;
     });
-    newNode.Loc = core.NewTextRange(ct.getPos(new ast_NodeжtriviaPositionKey(Ꮡnode)), ct.getEnd(new ast_NodeжtriviaPositionKey(Ꮡnode)));
+    var evalᴛ1 = ct.getPos(new ast_NodeжtriviaPositionKey(Ꮡnode));
+    var evalᴛ2 = ct.getEnd(new ast_NodeжtriviaPositionKey(Ꮡnode));
+    var evalᴛ3 = core.NewTextRange(evalᴛ1, evalᴛ2);
+    newNode.Loc = evalᴛ3;
     return newNode;
 }
 
-internal static ж<ast.NodeList> assignPositionsToNodeArray(this ref ChangeTrackerWriter ct, ж<ast.NodeList> nodes, ж<ast.NodeVisitor> Ꮡv) {
+internal static ж<ast.NodeList> assignPositionsToNodeArray⁔(/*this*/ ref ChangeTrackerWriter ct, ж<ast.NodeList> nodes, ж<ast.NodeVisitor> Ꮡv) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     var visited = v.VisitNodes(nodes);
@@ -169,109 +169,109 @@ internal static ж<ast.NodeList> assignPositionsToNodeArray(this ref ChangeTrack
     return nodeArray;
 }
 
-public static void Write(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void Write⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.Write(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WriteTrailingSemicolon(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WriteTrailingSemicolon⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteTrailingSemicolon(text);
     ct.setLastNonTriviaPosition(text, false);
 }
-public static void WriteComment(this ж<ChangeTrackerWriter> Ꮡct, @string text) { Ꮡct.ᏑtextWriter.WriteComment(text); }
-public static void WriteKeyword(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WriteComment⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) { Ꮡct.ᏑtextWriter.WriteComment(text); }
+internal static void WriteKeyword⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteKeyword(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WriteOperator(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WriteOperator⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteOperator(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WritePunctuation(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WritePunctuation⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WritePunctuation(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WriteSpace(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WriteSpace⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteSpace(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WriteStringLiteral(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WriteStringLiteral⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteStringLiteral(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WriteParameter(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WriteParameter⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteParameter(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WriteProperty(this ж<ChangeTrackerWriter> Ꮡct, @string text) {
+internal static void WriteProperty⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteProperty(text);
     ct.setLastNonTriviaPosition(text, false);
 }
 
-public static void WriteSymbol(this ж<ChangeTrackerWriter> Ꮡct, @string text, ж<ast.Symbol> symbol) {
+internal static void WriteSymbol⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string text, ж<ast.Symbol> symbol) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteSymbol(text, symbol);
     ct.setLastNonTriviaPosition(text, false);
 }
-public static void WriteLine(this ж<ChangeTrackerWriter> Ꮡct) { Ꮡct.ᏑtextWriter.WriteLine(); }
-public static void WriteLineForce(this ж<ChangeTrackerWriter> Ꮡct, bool force) { Ꮡct.ᏑtextWriter.WriteLineForce(force); }
-public static void IncreaseIndent(this ref ChangeTrackerWriter ct) { ct.textWriter.IncreaseIndent(); }
-public static void DecreaseIndent(this ref ChangeTrackerWriter ct) { ct.textWriter.DecreaseIndent(); }
+internal static void WriteLine⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct) { Ꮡct.ᏑtextWriter.WriteLine(); }
+internal static void WriteLineForce⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, bool force) { Ꮡct.ᏑtextWriter.WriteLineForce(force); }
+internal static void IncreaseIndent⁔(/*this*/ ref ChangeTrackerWriter ct) { ct.textWriter.IncreaseIndent(); }
+internal static void DecreaseIndent⁔(/*this*/ ref ChangeTrackerWriter ct) { ct.textWriter.DecreaseIndent(); }
 
-public static void Clear(this ref ChangeTrackerWriter ct) {
+internal static void Clear⁔(/*this*/ ref ChangeTrackerWriter ct) {
     ct.textWriter.Clear();
     ct.lastNonTriviaPosition = 0;
 }
 
-public static @string String(this ref ChangeTrackerWriter ct) { return ct.textWriter.String(); }
-public static void RawWrite(this ж<ChangeTrackerWriter> Ꮡct, @string s) {
+internal static @string String⁔(/*this*/ ref ChangeTrackerWriter ct) { return ct.textWriter.String(); }
+internal static void RawWrite⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string s) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.RawWrite(s);
     ct.setLastNonTriviaPosition(s, false);
 }
 
-public static void WriteLiteral(this ж<ChangeTrackerWriter> Ꮡct, @string s) {
+internal static void WriteLiteral⁔(/*this*/ ж<ChangeTrackerWriter> Ꮡct, @string s) {
     ref var ct = ref Ꮡct.DerefOrNull();
 
     Ꮡct.ᏑtextWriter.WriteLiteral(s);
     ct.setLastNonTriviaPosition(s, true);
 }
-public static nint GetTextPos(this ref ChangeTrackerWriter ct) { return ct.textWriter.GetTextPos(); }
-public static nint GetLine(this ref ChangeTrackerWriter ct) { return ct.textWriter.GetLine(); }
-public static core.UTF16Offset GetColumn(this ref ChangeTrackerWriter ct) { return ct.textWriter.GetColumn(); }
-public static nint GetIndent(this ref ChangeTrackerWriter ct) { return ct.textWriter.GetIndent(); }
-public static bool IsAtStartOfLine(this ref ChangeTrackerWriter ct) { return ct.textWriter.IsAtStartOfLine(); }
+internal static nint GetTextPos⁔(/*this*/ ref ChangeTrackerWriter ct) { return ct.textWriter.GetTextPos(); }
+internal static nint GetLine⁔(/*this*/ ref ChangeTrackerWriter ct) { return ct.textWriter.GetLine(); }
+internal static core.UTF16Offset GetColumn⁔(/*this*/ ref ChangeTrackerWriter ct) { return ct.textWriter.GetColumn(); }
+internal static nint GetIndent⁔(/*this*/ ref ChangeTrackerWriter ct) { return ct.textWriter.GetIndent(); }
+internal static bool IsAtStartOfLine⁔(/*this*/ ref ChangeTrackerWriter ct) { return ct.textWriter.IsAtStartOfLine(); }
 
-public static bool HasTrailingComment(this ref ChangeTrackerWriter ct) { return ct.textWriter.HasTrailingComment(); }
+internal static bool HasTrailingComment⁔(/*this*/ ref ChangeTrackerWriter ct) { return ct.textWriter.HasTrailingComment(); }
 
-public static bool HasTrailingWhitespace(this ref ChangeTrackerWriter ct) {
+internal static bool HasTrailingWhitespace⁔(/*this*/ ref ChangeTrackerWriter ct) {
     return ct.textWriter.HasTrailingWhitespace();
 }
 
-} // end printerᴛChangeTrackerWriter
+} // end printer_package

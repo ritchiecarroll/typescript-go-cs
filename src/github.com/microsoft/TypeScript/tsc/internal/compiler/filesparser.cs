@@ -16,7 +16,6 @@ using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.sync;
 using iter = iter_package;
 using Δvfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
-using static compiler_package;
 
 partial class compiler_package {
 
@@ -49,150 +48,149 @@ partial struct parseTask {
     internal slice<ж<FileIncludeReason>> allIncludeReasons;
 }
 
-} partial class compilerᴛparseTask {
-
-internal static @string FileName(this ref parseTask t) {
+internal static @string FileName⁔(/*this*/ ref parseTask t) {
     return t.normalizedFilePath;
 }
 
-internal static tspath.Path Path(this ref parseTask t) {
+internal static tspath.Path Path⁔(/*this*/ ref parseTask t) {
     return t.path;
 }
 
-internal static void load(this ж<parseTask> Ꮡt, ж<fileLoader> Ꮡloader) {
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
-        ref var loader = ref Ꮡloader.DerefOrNull();
+internal static void load⁔(/*this*/ ж<parseTask> Ꮡt, ж<fileLoader> Ꮡloader) { GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
+    ref var loader = ref Ꮡloader.DerefOrNull();
 
-        t.loaded = true;
-        if (t.isForAutomaticTypeDirective) {
-            Ꮡt.loadAutomaticTypeDirectives(Ꮡloader);
-            return;
-        }
-        if (t.failedLookup) {
-            return;
-        }
-        if (loader.opts.Tracing != nil) {
-            defer(Ꮡloader.Value.opts.Tracing.Push(tracing.PhaseProgram, "findSourceFile", new map<@string, any>{["fileName"] = Ꮡt.Value.normalizedFilePath}, false), ref ᒐ);
-        }
-        @string redirect = loader.projectReferenceFileMapper.getParseFileRedirect(new parseTaskжHasFileName(Ꮡt));
-        if (redirect != ""u8) {
-            t.redirect(Ꮡloader, redirect);
-            return;
-        }
+    t.loaded = true;
+    if (t.isForAutomaticTypeDirective) {
+        Ꮡt.loadAutomaticTypeDirectives(Ꮡloader);
+        return;
+    }
+    if (t.failedLookup) {
+        return;
+    }
+    if (loader.opts.Tracing != nil) {
+        defer(Ꮡloader.Value.opts.Tracing.Push(tracing.PhaseProgram, "findSourceFile", new map<@string, any>{["fileName"] = Ꮡt.Value.normalizedFilePath}, false), ref ᒐ);
+    }
+    @string redirect = loader.projectReferenceFileMapper.getParseFileRedirect(new parseTaskжHasFileName(Ꮡt));
+    if (redirect != ""u8) {
+        t.redirect(Ꮡloader, redirect);
+        return;
+    }
 
-        if (!t.isContentMapperSupplemental && tspath.HasExtension(t.normalizedFilePath)) {
-            var compilerOptionsΔ1 = loader.opts.Config.CompilerOptions();
-            var allowNonTsExtensions = compilerOptionsΔ1.AllowNonTsExtensions.IsTrue();
-            if (!allowNonTsExtensions) {
-                @string canonicalFileName = tspath.GetCanonicalFileName(t.normalizedFilePath, loader.opts.Host.FS().UseCaseSensitiveFileNames());
-                if (!loader.isSupportedExtension(canonicalFileName)) {
-                    if (tspath.HasJSFileExtension(canonicalFileName)) {
-                        t.processingDiagnostics = append(t.processingDiagnostics, Ꮡ(new processingDiagnostic(
-                            kind: processingDiagnosticKindExplainingFileInclude,
-                            data: Ꮡ(new includeExplainingDiagnostic(
-                                diagnosticReason: t.includeReason,
-                                message: diagnostics.File_0_is_a_JavaScript_file_Did_you_mean_to_enable_the_allowJs_option,
-                                args: [t.normalizedFilePath]
-                            ))
-                        )));
-                    } else {
-                        t.processingDiagnostics = append(t.processingDiagnostics, Ꮡ(new processingDiagnostic(
-                            kind: processingDiagnosticKindExplainingFileInclude,
-                            data: Ꮡ(new includeExplainingDiagnostic(
-                                diagnosticReason: t.includeReason,
-                                message: diagnostics.File_0_has_an_unsupported_extension_The_only_supported_extensions_are_1,
-                                args: slice<any>([t.normalizedFilePath, "'" + strings.Join(core.Flatten(loader.supportedExtensions), "', '") + "'"])
-                            ))
-                        )));
-                    }
-                    return;
-                }
-            }
-        }
-
-        Ꮡloader.ᏑtotalFileCount.Add(1);
-        if (t.libFile != nil) {
-            Ꮡloader.ᏑlibFileCount.Add(1);
-            t.metadata = new ast.SourceFileMetaData(ImpliedNodeFormat: core.ResolutionModeCommonJS);
-        } else {
-            t.metadata = loader.loadSourceFileMetaData(t.normalizedFilePath);
-        }
-
-        var @file = t.@file;
-        if (@file == nil) {
-            @file = Ꮡloader.parseSourceFile(Ꮡt);
-        }
-        if (@file == nil) {
-            return;
-        }
-
-        t.@file = @file;
-        @string virtualFileName = @file.VirtualFileName(); if (virtualFileName != ""u8) {
-            t.metadata.ImpliedNodeFormat = ast.GetImpliedNodeFormatForFile(virtualFileName, t.metadata.PackageJsonType);
-        }
-        t.subTasks = new slice<ж<parseTask>>(0, len(@file.ReferencedFiles) + len(@file.Imports()) + len(@file.ModuleAugmentations));
-
-        var compilerOptions = loader.opts.Config.CompilerOptions();
-        if (!compilerOptions.NoResolve.IsTrue() && !loader.opts.SkipModuleResolution) {
-            foreach (var (index, @ref) in range(@file.ReferencedFiles)) {
-                var (resolvedRef, processingDiagnostic) = loader.resolveTripleslashPathReference(@ref.FileName, @file.FileName(), index);
-                if (processingDiagnostic != nil) {
-                    t.processingDiagnostics = append(t.processingDiagnostics, processingDiagnostic);
-                    continue;
-                }
-                t.addSubTask(resolvedRef.Value, nil);
-            }
-
-            Ꮡloader.resolveTypeReferenceDirectives(Ꮡt);
-        }
-
-        if (compilerOptions.NoLib != core.TSTrue && !loader.opts.SkipModuleResolution) {
-            foreach (var (iᴛ1, lib) in range(@file.LibReferenceDirectives)) {
-                ref var index = ref heap(new nint(), out var Ꮡindex);
-                index = iᴛ1;
-
-                var includeReason = Ꮡ(new FileIncludeReason(
-                    kind: fileIncludeKindLibReferenceDirective,
-                    data: Ꮡ(new referencedFileData(
-                        @file: t.path,
-                        index: index
-                    ))
-                ));
-                var (name, ok) = tsoptions.GetLibFileName(lib.FileName); if (ok) {
-                    var libFile = Ꮡloader.pathForLibFile(name);
-                    t.addSubTask(new resolvedRef(
-                        fileName: libFile.path,
-                        includeReason: includeReason
-                    ), libFile);
-                } else {
+    if (!t.isContentMapperSupplemental && tspath.HasExtension(t.normalizedFilePath)) {
+        var compilerOptionsΔ1 = loader.opts.Config.CompilerOptions();
+        var allowNonTsExtensions = compilerOptionsΔ1.AllowNonTsExtensions.IsTrue();
+        if (!allowNonTsExtensions) {
+            var evalᴛ1 = loader.opts.Host.FS();
+            var evalᴛ2 = evalᴛ1.UseCaseSensitiveFileNames();
+            @string canonicalFileName = tspath.GetCanonicalFileName(t.normalizedFilePath, evalᴛ2);
+            if (!loader.isSupportedExtension(canonicalFileName)) {
+                if (tspath.HasJSFileExtension(canonicalFileName)) {
                     t.processingDiagnostics = append(t.processingDiagnostics, Ꮡ(new processingDiagnostic(
-                        kind: processingDiagnosticKindUnknownReference,
-                        data: includeReason.OrTypedNil()
+                        kind: processingDiagnosticKindExplainingFileInclude,
+                        data: Ꮡ(new includeExplainingDiagnostic(
+                            diagnosticReason: t.includeReason,
+                            message: diagnostics.File_0_is_a_JavaScript_file_Did_you_mean_to_enable_the_allowJs_option,
+                            args: [t.normalizedFilePath]
+                        ))
+                    )));
+                } else {
+                    var evalᴛ3 = core.Flatten(loader.supportedExtensions);
+                    var evalᴛ4 = strings.Join(evalᴛ3, "', '");
+                    t.processingDiagnostics = append(t.processingDiagnostics, Ꮡ(new processingDiagnostic(
+                        kind: processingDiagnosticKindExplainingFileInclude,
+                        data: Ꮡ(new includeExplainingDiagnostic(
+                            diagnosticReason: t.includeReason,
+                            message: diagnostics.File_0_has_an_unsupported_extension_The_only_supported_extensions_are_1,
+                            args: slice<any>([t.normalizedFilePath, "'" + evalᴛ4 + "'"])
+                        ))
                     )));
                 }
+                return;
             }
         }
+    }
 
-        Ꮡloader.resolveImportsAndModuleAugmentations(Ꮡt);
-        foreach (var (_, supplemental) in range(@file.SupplementalSourceFiles())) {
-            t.subTasks = append(t.subTasks, Ꮡ(new parseTask(
-                normalizedFilePath: supplemental.FileName(),
-                @file: supplemental,
-                isContentMapperSupplemental: true,
-                includeReason: Ꮡ(new FileIncludeReason(
-                    kind: fileIncludeKindContentMapperSupplemental,
-                    data: t.path
+    Ꮡloader.ᏑtotalFileCount.Add(1);
+    if (t.libFile != nil) {
+        Ꮡloader.ᏑlibFileCount.Add(1);
+        t.metadata = new ast.SourceFileMetaData(ImpliedNodeFormat: core.ResolutionModeCommonJS);
+    } else {
+        t.metadata = loader.loadSourceFileMetaData(t.normalizedFilePath);
+    }
+
+    var @file = t.@file;
+    if (@file == nil) {
+        @file = Ꮡloader.parseSourceFile(Ꮡt);
+    }
+    if (@file == nil) {
+        return;
+    }
+
+    t.@file = @file;
+    @string virtualFileName = @file.VirtualFileName(); if (virtualFileName != ""u8) {
+        t.metadata.ImpliedNodeFormat = ast.GetImpliedNodeFormatForFile(virtualFileName, t.metadata.PackageJsonType);
+    }
+    t.subTasks = new slice<ж<parseTask>>(0, len(@file.ReferencedFiles) + len(@file.Imports()) + len(@file.ModuleAugmentations));
+
+    var compilerOptions = loader.opts.Config.CompilerOptions();
+    if (!compilerOptions.NoResolve.IsTrue() && !loader.opts.SkipModuleResolution) {
+        foreach (var (index, @ref) in range(@file.ReferencedFiles)) {
+            var evalᴛ5 = @file.FileName();
+            var (resolvedRef, processingDiagnostic) = loader.resolveTripleslashPathReference(@ref.FileName, evalᴛ5, index);
+            if (processingDiagnostic != nil) {
+                t.processingDiagnostics = append(t.processingDiagnostics, processingDiagnostic);
+                continue;
+            }
+            t.addSubTask(resolvedRef.Value, nil);
+        }
+
+        Ꮡloader.resolveTypeReferenceDirectives(Ꮡt);
+    }
+
+    if (compilerOptions.NoLib != core.TSTrue && !loader.opts.SkipModuleResolution) {
+        foreach (var (iᴛ1, lib) in range(@file.LibReferenceDirectives)) {
+            ref var index = ref heap(new nint(), out var Ꮡindex);
+            index = iᴛ1;
+
+            var includeReason = Ꮡ(new FileIncludeReason(
+                kind: fileIncludeKindLibReferenceDirective,
+                data: Ꮡ(new referencedFileData(
+                    @file: t.path,
+                    index: index
                 ))
-            )));
+            ));
+            var (name, ok) = tsoptions.GetLibFileName(lib.FileName); if (ok) {
+                var libFile = Ꮡloader.pathForLibFile(name);
+                t.addSubTask(new resolvedRef(
+                    fileName: libFile.path,
+                    includeReason: includeReason
+                ), libFile);
+            } else {
+                t.processingDiagnostics = append(t.processingDiagnostics, Ꮡ(new processingDiagnostic(
+                    kind: processingDiagnosticKindUnknownReference,
+                    data: includeReason.OrTypedNil()
+                )));
+            }
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
 
-internal static void redirect(this ref parseTask t, ж<fileLoader> loader, @string fileName) {
+    Ꮡloader.resolveImportsAndModuleAugmentations(Ꮡt);
+    foreach (var (_, supplemental) in range(@file.SupplementalSourceFiles())) {
+        var evalᴛ6 = supplemental.FileName();
+        t.subTasks = append(t.subTasks, Ꮡ(new parseTask(
+            normalizedFilePath: evalᴛ6,
+            @file: supplemental,
+            isContentMapperSupplemental: true,
+            includeReason: Ꮡ(new FileIncludeReason(
+                kind: fileIncludeKindContentMapperSupplemental,
+                data: t.path
+            ))
+        )));
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
+
+internal static void redirect⁔(/*this*/ ref parseTask t, ж<fileLoader> loader, @string fileName) {
     t.redirectedParseTask = Ꮡ(new parseTask(
         normalizedFilePath: tspath.NormalizePath(fileName),
         libFile: t.libFile,
@@ -201,28 +199,21 @@ internal static void redirect(this ref parseTask t, ж<fileLoader> loader, @stri
     t.subTasks = [t.redirectedParseTask];
 }
 
-internal static void loadAutomaticTypeDirectives(this ж<parseTask> Ꮡt, ж<fileLoader> Ꮡloader) {
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
-        ref var loader = ref Ꮡloader.DerefOrNull();
+internal static void loadAutomaticTypeDirectives⁔(/*this*/ ж<parseTask> Ꮡt, ж<fileLoader> Ꮡloader) { GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
+    ref var loader = ref Ꮡloader.DerefOrNull();
 
-        if (loader.opts.Tracing != nil) {
-            defer(Ꮡloader.Value.opts.Tracing.Push(tracing.PhaseProgram, "processTypeReferences", default, false), ref ᒐ);
-        }
-        var (toParseTypeRefs, typeResolutionsInFile, typeResolutionsTrace, pDiagnostics) = loader.resolveAutomaticTypeDirectives(t.normalizedFilePath);
-        t.typeResolutionsInFile = typeResolutionsInFile;
-        t.typeResolutionsTrace = typeResolutionsTrace;
-        t.processingDiagnostics = appendꓸꓸꓸ(t.processingDiagnostics, pDiagnostics);
-        foreach (var (_, typeResolution) in range(toParseTypeRefs)) {
-            t.addSubTask(typeResolution, nil);
-        }
+    if (loader.opts.Tracing != nil) {
+        defer(Ꮡloader.Value.opts.Tracing.Push(tracing.PhaseProgram, "processTypeReferences", default, false), ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
-
-} partial class compiler_package {
+    var (toParseTypeRefs, typeResolutionsInFile, typeResolutionsTrace, pDiagnostics) = loader.resolveAutomaticTypeDirectives(t.normalizedFilePath);
+    t.typeResolutionsInFile = typeResolutionsInFile;
+    t.typeResolutionsTrace = typeResolutionsTrace;
+    t.processingDiagnostics = appendꓸꓸꓸ(t.processingDiagnostics, pDiagnostics);
+    foreach (var (_, typeResolution) in range(toParseTypeRefs)) {
+        t.addSubTask(typeResolution, nil);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 partial struct resolvedRef {
     internal @string fileName;
@@ -232,9 +223,7 @@ partial struct resolvedRef {
     internal module.PackageId packageId;
 }
 
-} partial class compilerᴛparseTask {
-
-internal static void addSubTask(this ref parseTask t, resolvedRef @ref, ж<LibFile> libFile) {
+internal static void addSubTask⁔(/*this*/ ref parseTask t, resolvedRef @ref, ж<LibFile> libFile) {
     ref var normalizedFilePath = ref heap<@string>(tspath.NormalizePath(@ref.fileName), out var ᏑnormalizedFilePath);
     var subTask = Ꮡ(new parseTask(
         normalizedFilePath: normalizedFilePath,
@@ -247,8 +236,6 @@ internal static void addSubTask(this ref parseTask t, resolvedRef @ref, ж<LibFi
     t.subTasks = append(t.subTasks, subTask);
 }
 
-} partial class compiler_package {
-
 partial struct filesParser {
     internal core.WorkGroup wg;
     internal collections.SyncMap<tspath.Path, ж<parseTaskData>> taskDataByPath;
@@ -256,7 +243,7 @@ partial struct filesParser {
 }
 
 [GoLazy] partial class lazyᴛparseTaskDataPool { internal static readonly ж<sync.Pool> ᏑparseTaskDataPool = new StaticBox<sync.Pool>(new sync.Pool(
-    New: () => Ꮡ(new parseTaskData(
+    New: [GoFunc("init.func1")] () => Ꮡ(new parseTaskData(
             tasks: new map<@string, ж<parseTask>>(1)
         ))
 )); }
@@ -286,16 +273,14 @@ partial struct parseTaskData {
     internal module.PackageId packageId;
 }
 
-} partial class compilerᴛfilesParser {
-
-internal static void parse(this ж<filesParser> Ꮡw, ж<fileLoader> loader, slice<ж<parseTask>> tasks) {
+internal static partial void parse⁔(/*this*/ ж<filesParser> Ꮡw, ж<fileLoader> loader, slice<ж<parseTask>> tasks) {
     ref var w = ref Ꮡw.DerefOrNull();
 
     Ꮡw.start(loader, tasks, 0);
     w.wg.RunAndWait();
 }
 
-internal static void start(this ж<filesParser> Ꮡw, ж<fileLoader> Ꮡloader, slice<ж<parseTask>> tasks, nint depth) {
+internal static void start⁔(/*this*/ ж<filesParser> Ꮡw, ж<fileLoader> Ꮡloader, slice<ж<parseTask>> tasks, nint depth) {
     ref var w = ref Ꮡw.DerefOrNull();
     ref var loader = ref Ꮡloader.DerefOrNull();
 
@@ -310,60 +295,55 @@ internal static void start(this ж<filesParser> Ꮡw, ж<fileLoader> Ꮡloader, 
         var dataʗ1 = data;
         var taskʗ1 = task;
         var tasksʗ1 = tasks;
-        w.wg.Queue(() => {
-            GoFrame ᒐ = default;
-            try {
-                dataʗ1.Ꮡmu.Lock();
-                var dataʗ2 = dataʗ1;
-                defer(dataʗ2.Ꮡmu.Unlock, ref ᒐ);
+        w.wg.Queue([GoFunc("(*filesParser).start.func1")] () => { GoFrame ᒐ = default; try {
+            dataʗ1.Ꮡmu.Lock();
+            var dataʗ2 = dataʗ1;
+            defer(dataʗ2.Ꮡmu.Unlock, ref ᒐ);
 
-                var startSubtasks = false;
-                if (loaded) {
-                    var (existingTask, ok) = dataʗ1.tasks[taskʗ1.normalizedFilePath, ꟷ]; if (ok) {
-                        tasksʗ1[i].loadedTask = existingTask;
-                    } else {
-                        dataʗ1.tasks[taskʗ1.normalizedFilePath] = taskʗ1;
-                        startSubtasks = dataʗ1.startedSubTasks;
-                    }
-                }
-
-                if (dataʗ1.packageId.Name == ""u8 && taskʗ1.packageId.Name != ""u8) {
-                    dataʗ1.packageId = taskʗ1.packageId;
-                }
-
-                nint currentDepth = core.IfElse(taskʗ1.increaseDepth, depth + 1, depth);
-                if (currentDepth < dataʗ1.lowestDepth) {
-                    dataʗ1.lowestDepth = currentDepth;
-                    startSubtasks = true;
-                    dataʗ1.startedSubTasks = true;
-                }
-
-                if (taskʗ1.elideOnDepth && currentDepth > Ꮡw.Value.maxDepth) {
-                    return;
-                }
-
-                foreach (var (_, taskByFileName) in dataʗ1.tasks) {
-                    var loadSubTasks = startSubtasks;
-                    if (!taskByFileName.loaded) {
-                        taskByFileName.load(Ꮡloader);
-                        if (taskByFileName.redirectedParseTask != nil) {
-                            loadSubTasks = true;
-                            dataʗ1.startedSubTasks = true;
-                        }
-                    }
-                    if (!taskByFileName.startedSubTasks && loadSubTasks) {
-                        taskByFileName.startedSubTasks = true;
-                        Ꮡw.start(Ꮡloader, taskByFileName.subTasks, dataʗ1.lowestDepth);
-                    }
+            var startSubtasks = false;
+            if (loaded) {
+                var (existingTask, ok) = dataʗ1.tasks[taskʗ1.normalizedFilePath, ꟷ]; if (ok) {
+                    tasksʗ1[i].loadedTask = existingTask;
+                } else {
+                    dataʗ1.tasks[taskʗ1.normalizedFilePath] = taskʗ1;
+                    startSubtasks = dataʗ1.startedSubTasks;
                 }
             }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
-        });
+
+            if (dataʗ1.packageId.Name == ""u8 && taskʗ1.packageId.Name != ""u8) {
+                dataʗ1.packageId = taskʗ1.packageId;
+            }
+
+            nint currentDepth = core.IfElse(taskʗ1.increaseDepth, depth + 1, depth);
+            if (currentDepth < dataʗ1.lowestDepth) {
+                dataʗ1.lowestDepth = currentDepth;
+                startSubtasks = true;
+                dataʗ1.startedSubTasks = true;
+            }
+
+            if (taskʗ1.elideOnDepth && currentDepth > Ꮡw.Value.maxDepth) {
+                return;
+            }
+
+            foreach (var (_, taskByFileName) in dataʗ1.tasks) {
+                var loadSubTasks = startSubtasks;
+                if (!taskByFileName.loaded) {
+                    taskByFileName.load(Ꮡloader);
+                    if (taskByFileName.redirectedParseTask != nil) {
+                        loadSubTasks = true;
+                        dataʗ1.startedSubTasks = true;
+                    }
+                }
+                if (!taskByFileName.startedSubTasks && loadSubTasks) {
+                    taskByFileName.startedSubTasks = true;
+                    Ꮡw.start(Ꮡloader, taskByFileName.subTasks, dataʗ1.lowestDepth);
+                }
+            }
+        } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
     }
 }
 
-internal static processedFiles getProcessedFiles(this ж<filesParser> Ꮡw, ж<fileLoader> Ꮡloader) {
+internal static processedFiles getProcessedFiles⁔(/*this*/ ж<filesParser> Ꮡw, ж<fileLoader> Ꮡloader) {
     ref var loader = ref Ꮡloader.DerefOrNull();
 
     nint totalFileCount = (nint)Ꮡloader.ᏑtotalFileCount.Load();
@@ -415,7 +395,7 @@ internal static processedFiles getProcessedFiles(this ж<filesParser> Ꮡw, ж<f
     var sourceFileMetaDatasʗ1 = sourceFileMetaDatas;
     var tasksSeenByNameIgnoreCaseʗ1 = tasksSeenByNameIgnoreCase;
     var typeResolutionsInFileʗ1 = typeResolutionsInFile;
-    collectFiles = (slice<ж<parseTask>> tasks, map<ж<parseTaskData>, @string> seen) => {
+    collectFiles = [GoFunc("(*filesParser).getProcessedFiles.func1")] (slice<ж<parseTask>> tasks, map<ж<parseTaskData>, @string> seen) => {
         foreach (var (_, vᴛ1) in range(tasks)) {
             var task = vᴛ1;
 
@@ -442,13 +422,17 @@ internal static processedFiles getProcessedFiles(this ж<filesParser> Ꮡw, ж<f
                         ᏑrecordedDuplicates.ValueSlot[data] = dups;
                     }
                     if (dups.AddIfAbsent(task.normalizedFilePath)) {
+                        var evalᴛ1 = task.@file.ParseOptions();
+                        var evalᴛ2 = task.@file.ContentMapperParseOptions();
+                        var evalᴛ3 = task.@file.ContentMapper();
+                        var evalᴛ4 = task.@file.IsContentMapperFailureStub();
                         ᏑduplicateSourceFiles.ValueSlot = append(ᏑduplicateSourceFiles.ValueSlot, Ꮡ(new DuplicateSourceFile(
-                            ParseOptions: task.@file.ParseOptions(),
-                            ContentMapperParseOptions: task.@file.ContentMapperParseOptions(),
+                            ParseOptions: evalᴛ1,
+                            ContentMapperParseOptions: evalᴛ2,
                             Hash: task.@file.Hash,
                             ScriptKind: task.@file.ScriptKind,
-                            ContentMapper: task.@file.ContentMapper(),
-                            IsContentMapperFailureStub: task.@file.IsContentMapperFailureStub()
+                            ContentMapper: evalᴛ3,
+                            IsContentMapperFailureStub: evalᴛ4
                         )));
                     }
                 }
@@ -484,24 +468,33 @@ internal static processedFiles getProcessedFiles(this ж<filesParser> Ꮡw, ж<f
             if (packageIdToSourceFileʗ1 != nil && data.packageId.Name != ""u8) {
                 var (packageIdFile, exists) = packageIdToSourceFileʗ1[data.packageId, ꟷ]; if (exists) {
                     if (@file != nil) {
+                        var evalᴛ5 = @file.ParseOptions();
+                        var evalᴛ6 = @file.ContentMapperParseOptions();
+                        var evalᴛ7 = @file.ContentMapper();
+                        var evalᴛ8 = @file.IsContentMapperFailureStub();
                         ᏑduplicateSourceFiles.ValueSlot = append(ᏑduplicateSourceFiles.ValueSlot, Ꮡ(new DuplicateSourceFile(
-                            ParseOptions: @file.ParseOptions(),
-                            ContentMapperParseOptions: @file.ContentMapperParseOptions(),
+                            ParseOptions: evalᴛ5,
+                            ContentMapperParseOptions: evalᴛ6,
                             Hash: @file.Hash,
                             ScriptKind: @file.ScriptKind,
-                            ContentMapper: @file.ContentMapper(),
-                            IsContentMapperFailureStub: @file.IsContentMapperFailureStub()
+                            ContentMapper: evalᴛ7,
+                            IsContentMapperFailureStub: evalᴛ8
                         )));
                     }
-                    redirectTargetsMapʗ1[packageIdFile.Path()] = append(redirectTargetsMapʗ1[packageIdFile.Path()], task.normalizedFilePath);
+                    var evalᴛ9 = packageIdFile.Path();
+                    var evalᴛ10 = packageIdFile.Path();
+                    redirectTargetsMapʗ1[evalᴛ9] = append(redirectTargetsMapʗ1[evalᴛ10], task.normalizedFilePath);
                     if (ᏑredirectFilesByPath.ValueSlot == nil) {
                         ᏑredirectFilesByPath.ValueSlot = new map<tspath.Path, ж<redirectsFile>>(totalFileCount);
                     }
+                    var evalᴛ11 = len(Ꮡfiles.ValueSlot);
+                    var evalᴛ12 = len(ᏑredirectFilesByPath.ValueSlot);
+                    var evalᴛ13 = packageIdFile.Path();
                     ᏑredirectFilesByPath.ValueSlot[task.path] = Ꮡ(new redirectsFile(
-                        index: len(Ꮡfiles.ValueSlot) + len(ᏑredirectFilesByPath.ValueSlot),
+                        index: evalᴛ11 + evalᴛ12,
                         fileName: task.normalizedFilePath,
                         path: task.path,
-                        target: packageIdFile.Path()
+                        target: evalᴛ13
                     ));
                     filesByPathʗ1[task.path] = packageIdFile;
                     if (data.lowestDepth > 0) {
@@ -519,7 +512,8 @@ internal static processedFiles getProcessedFiles(this ж<filesParser> Ꮡw, ж<f
 
             if (task.redirectedParseTask != nil) {
                 if (!Ꮡloader.Value.opts.canUseProjectReferenceSource()) {
-                    outputFileToProjectReferenceSourceʗ1[task.redirectedParseTask.path] = task.FileName();
+                    var evalᴛ14 = task.FileName();
+                    outputFileToProjectReferenceSourceʗ1[task.redirectedParseTask.path] = evalᴛ14;
                 }
                 continue;
             }
@@ -615,7 +609,7 @@ internal static processedFiles getProcessedFiles(this ж<filesParser> Ꮡw, ж<f
     );
 }
 
-internal static void addIncludeReason(this ref filesParser w, ж<includeProcessor> ᏑincludeProcessor, ж<parseTask> Ꮡtask, ж<FileIncludeReason> reason) {
+internal static void addIncludeReason⁔(/*this*/ ref filesParser w, ж<includeProcessor> ᏑincludeProcessor, ж<parseTask> Ꮡtask, ж<FileIncludeReason> reason) {
     ref var includeProcessor = ref ᏑincludeProcessor.DerefOrNull();
     ref var task = ref Ꮡtask.DerefOrNull();
 
@@ -630,4 +624,4 @@ internal static void addIncludeReason(this ref filesParser w, ж<includeProcesso
     }
 }
 
-} // end compilerᴛfilesParser
+} // end compiler_package

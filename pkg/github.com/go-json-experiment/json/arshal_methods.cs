@@ -15,22 +15,32 @@ using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_packag
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
 using go.github.com.go_json_experiment.json;
 using go.github.com.go_json_experiment.json.@internal;
-using ꓸꓸꓸreflectꓸType = Span<reflect_package.Type>;
+using ꓸꓸꓸreflectꓸType = variadic<reflect_package.Type>;
 
 partial class json_package {
 
 internal static error errNonStringValue = errors.New("JSON value must be string type");
 
-internal static reflect.Type jsonMarshalerType = reflect.TypeFor<Marshaler>();
-internal static reflect.Type jsonMarshalerToType = reflect.TypeFor<MarshalerTo>();
-internal static reflect.Type jsonUnmarshalerType = reflect.TypeFor<Unmarshaler>();
-internal static reflect.Type jsonUnmarshalerFromType = reflect.TypeFor<UnmarshalerFrom>();
-internal static reflect.Type textAppenderType = reflect.TypeFor<encoding.TextAppender>();
-internal static reflect.Type textMarshalerType = reflect.TypeFor<encoding.TextMarshaler>();
-internal static reflect.Type textUnmarshalerType = reflect.TypeFor<encoding.TextUnmarshaler>();
-internal static slice<reflect.Type> allMarshalerTypes = [jsonMarshalerToType, jsonMarshalerType, textAppenderType, textMarshalerType];
-internal static slice<reflect.Type> allUnmarshalerTypes = [jsonUnmarshalerFromType, jsonUnmarshalerType, textUnmarshalerType];
-internal static slice<reflect.Type> allMethodTypes = appendꓸꓸꓸ(allMarshalerTypes, allUnmarshalerTypes);
+internal static reflect.Type jsonMarshalerType;
+internal static void initᴛjsonMarshalerType() { jsonMarshalerType = reflect.TypeFor<Marshaler>(); }
+internal static reflect.Type jsonMarshalerToType;
+internal static void initᴛjsonMarshalerToType() { jsonMarshalerToType = reflect.TypeFor<MarshalerTo>(); }
+internal static reflect.Type jsonUnmarshalerType;
+internal static void initᴛjsonUnmarshalerType() { jsonUnmarshalerType = reflect.TypeFor<Unmarshaler>(); }
+internal static reflect.Type jsonUnmarshalerFromType;
+internal static void initᴛjsonUnmarshalerFromType() { jsonUnmarshalerFromType = reflect.TypeFor<UnmarshalerFrom>(); }
+internal static reflect.Type textAppenderType;
+internal static void initᴛtextAppenderType() { textAppenderType = reflect.TypeFor<encoding.TextAppender>(); }
+internal static reflect.Type textMarshalerType;
+internal static void initᴛtextMarshalerType() { textMarshalerType = reflect.TypeFor<encoding.TextMarshaler>(); }
+internal static reflect.Type textUnmarshalerType;
+internal static void initᴛtextUnmarshalerType() { textUnmarshalerType = reflect.TypeFor<encoding.TextUnmarshaler>(); }
+internal static slice<reflect.Type> allMarshalerTypes;
+internal static void initᴛallMarshalerTypes() { allMarshalerTypes = [jsonMarshalerToType, jsonMarshalerType, textAppenderType, textMarshalerType]; }
+internal static slice<reflect.Type> allUnmarshalerTypes;
+internal static void initᴛallUnmarshalerTypes() { allUnmarshalerTypes = [jsonUnmarshalerFromType, jsonUnmarshalerType, textUnmarshalerType]; }
+internal static slice<reflect.Type> allMethodTypes;
+internal static void initᴛallMethodTypes() { allMethodTypes = appendꓸꓸꓸ(allMarshalerTypes, allUnmarshalerTypes); }
 
 partial interface Marshaler {
     (slice<byte>, error) MarshalJSON();
@@ -60,20 +70,22 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
             fncs.nonDefault = true;
             var prevMarshal = fncs.marshal;
             var prevMarshalʗ1 = prevMarshal;
-            fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+            fncs.marshal = [GoFunc("makeMethodArshaler.func1")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
                 if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && (needAddr && va.forcedAddr)) {
                     return prevMarshalʗ1(enc, va, mo);
                 }
                 var (marshaler, _) = reflect.TypeAssert<encoding.TextMarshaler>(va.Value.Addr());
                 {
                     var marshalerʗ1 = marshaler;
-                    var err = export.Encoder(enc).AppendRaw((rune)'"', false, (slice<byte> b) => {
+                    var err = export.Encoder(enc).AppendRaw((rune)'"', false, [GoFunc("makeMethodArshaler.func1.1")] (slice<byte> b) => {
                         var (b2, errΔ1) = marshalerʗ1.MarshalText();
                         return (appendꓸꓸꓸ(b, b2), errΔ1);
                     }); if (err != nil) {
                         err = wrapErrUnsupported(err, "MarshalText method");
                         if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                            return @internal.NewMarshalerError(va.Value.Addr().Interface(), err, "MarshalText");
+                            var evalᴛ1 = va.Value.Addr();
+                            var evalᴛ2 = evalᴛ1.Interface();
+                            return @internal.NewMarshalerError(evalᴛ2, err, "MarshalText");
                         }
                         if (!isSemanticError(err) && !export.IsIOError(err)) {
                             err = newMarshalErrorBefore(enc, t, err);
@@ -91,7 +103,7 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
             fncs.nonDefault = true;
             var prevMarshal = fncs.marshal;
             var prevMarshalʗ2 = prevMarshal;
-            fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+            fncs.marshal = [GoFunc("makeMethodArshaler.func2")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
                 if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && (needAddr && va.forcedAddr)) {
                     return prevMarshalʗ2(enc, va, mo);
                 }
@@ -100,7 +112,9 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
                     var errΔ1 = export.Encoder(enc).AppendRaw((rune)'"', false, appender.AppendText); if (errΔ1 != nil) {
                         errΔ1 = wrapErrUnsupported(errΔ1, "AppendText method");
                         if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                            return @internal.NewMarshalerError(va.Value.Addr().Interface(), errΔ1, "AppendText");
+                            var evalᴛ3 = va.Value.Addr();
+                            var evalᴛ4 = evalᴛ3.Interface();
+                            return @internal.NewMarshalerError(evalᴛ4, errΔ1, "AppendText");
                         }
                         if (!isSemanticError(errΔ1) && !export.IsIOError(errΔ1)) {
                             errΔ1 = newMarshalErrorBefore(enc, t, errΔ1);
@@ -118,7 +132,7 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
             fncs.nonDefault = true;
             var prevMarshal = fncs.marshal;
             var prevMarshalʗ3 = prevMarshal;
-            fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+            fncs.marshal = [GoFunc("makeMethodArshaler.func3")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
                 if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && ((needAddr && va.forcedAddr) || export.Encoder(enc).Tokens.Last.NeedObjectName())) {
                     return prevMarshalʗ3(enc, va, mo);
                 }
@@ -127,14 +141,18 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
                 if (err != nil) {
                     err = wrapErrUnsupported(err, "MarshalJSON method");
                     if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                        return @internal.NewMarshalerError(va.Value.Addr().Interface(), err, "MarshalJSON");
+                        var evalᴛ5 = va.Value.Addr();
+                        var evalᴛ6 = evalᴛ5.Interface();
+                        return @internal.NewMarshalerError(evalᴛ6, err, "MarshalJSON");
                     }
                     err = newMarshalErrorBefore(enc, t, err);
                     return collapseSemanticErrors(err);
                 }
                 var errΔ1 = enc.WriteValue(val); if (errΔ1 != nil) {
                     if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                        return @internal.NewMarshalerError(va.Value.Addr().Interface(), errΔ1, "MarshalJSON");
+                        var evalᴛ7 = va.Value.Addr();
+                        var evalᴛ8 = evalᴛ7.Interface();
+                        return @internal.NewMarshalerError(evalᴛ8, errΔ1, "MarshalJSON");
                     }
                     if (isSyntacticError(errΔ1)) {
                         errΔ1 = newMarshalErrorBefore(enc, t, errΔ1);
@@ -151,7 +169,7 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
             fncs.nonDefault = true;
             var prevMarshal = fncs.marshal;
             var prevMarshalʗ4 = prevMarshal;
-            fncs.marshal = error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
+            fncs.marshal = [GoFunc("makeMethodArshaler.func4")] error (ж<jsontext.Encoder> enc, addressableValue va, ж<jsonopts.Struct> mo) => {
                 if (mo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && ((needAddr && va.forcedAddr) || export.Encoder(enc).Tokens.Last.NeedObjectName())) {
                     return prevMarshalʗ4(enc, va, mo);
                 }
@@ -173,7 +191,9 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
                         err = errUnsupportedMutation;
                     }
                     if (mo.Flags.Get(jsonflags.ReportErrorsWithLegacySemantics)) {
-                        return @internal.NewMarshalerError(va.Value.Addr().Interface(), err, "MarshalJSONTo");
+                        var evalᴛ9 = va.Value.Addr();
+                        var evalᴛ10 = evalᴛ9.Interface();
+                        return @internal.NewMarshalerError(evalᴛ10, err, "MarshalJSONTo");
                     }
                     if (!export.IsIOError(err)) {
                         err = newSemanticErrorWithPosition(new jsontext_Encoderжcoder(enc), t, prevDepth, prevLength, err);
@@ -188,7 +208,7 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
     {
         var (_, ok) = implements(t, textUnmarshalerType); if (ok) {
             fncs.nonDefault = true;
-            fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+            fncs.unmarshal = [GoFunc("makeMethodArshaler.func5")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
                 var xd = export.Decoder(dec);
                 ref var flags = ref heap(new jsonwire.ValueFlags(), out var Ꮡflags);
                 var (val, err) = xd.ReadValue(Ꮡflags);
@@ -226,7 +246,7 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
             fncs.nonDefault = true;
             var prevUnmarshal = fncs.unmarshal;
             var prevUnmarshalʗ1 = prevUnmarshal;
-            fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+            fncs.unmarshal = [GoFunc("makeMethodArshaler.func6")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
                 if (uo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && export.Decoder(dec).Tokens.Last.NeedObjectName()) {
                     return prevUnmarshalʗ1(dec, va, uo);
                 }
@@ -253,7 +273,7 @@ internal static ж<arshaler> makeMethodArshaler(ж<arshaler> Ꮡfncs, reflect.Ty
             fncs.nonDefault = true;
             var prevUnmarshal = fncs.unmarshal;
             var prevUnmarshalʗ2 = prevUnmarshal;
-            fncs.unmarshal = error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
+            fncs.unmarshal = [GoFunc("makeMethodArshaler.func7")] error (ж<jsontext.Decoder> dec, addressableValue va, ж<jsonopts.Struct> uo) => {
                 if (uo.Flags.Get(jsonflags.CallMethodsWithLegacySemantics) && export.Decoder(dec).Tokens.Last.NeedObjectName()) {
                     return prevUnmarshalʗ2(dec, va, uo);
                 }

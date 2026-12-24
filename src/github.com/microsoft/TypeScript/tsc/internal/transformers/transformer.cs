@@ -3,7 +3,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static transformers_package;
 
 partial class transformers_package {
 
@@ -13,9 +12,7 @@ partial struct Transformer {
     internal ж<ast.NodeVisitor> visitor;
 }
 
-} partial class transformersᴛTransformer {
-
-public static ж<Transformer> NewTransformer(this ж<Transformer> Ꮡtx, Func<ж<ast.Node>, ж<ast.Node>> visit, ж<printer.EmitContext> ᏑemitContext) {
+internal static ж<Transformer> NewTransformer⁔(/*this*/ ж<Transformer> Ꮡtx, Func<ж<ast.Node>, ж<ast.Node>> visit, ж<printer.EmitContext> ᏑemitContext) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var emitContext = ref ᏑemitContext.DerefOrNull();
 
@@ -31,20 +28,20 @@ public static ж<Transformer> NewTransformer(this ж<Transformer> Ꮡtx, Func<ж
     return Ꮡtx;
 }
 
-public static ж<printer.EmitContext> EmitContext(this ref Transformer tx) {
+internal static ж<printer.EmitContext> EmitContext⁔(/*this*/ ref Transformer tx) {
     return tx.emitContext;
 }
 
-public static ж<ast.NodeVisitor> Visitor(this ref Transformer tx) {
+internal static ж<ast.NodeVisitor> Visitor⁔(/*this*/ ref Transformer tx) {
     return tx.visitor;
 }
 
-public static ж<printer.NodeFactory> Factory(this ref Transformer tx) {
+internal static ж<printer.NodeFactory> Factory⁔(/*this*/ ref Transformer tx) {
     return tx.factory;
 }
 
-public static ж<ast.SourceFile> TransformSourceFile(this ref Transformer tx, ж<ast.SourceFile> @file) {
+internal static ж<ast.SourceFile> TransformSourceFile⁔(/*this*/ ref Transformer tx, ж<ast.SourceFile> @file) {
     return tx.visitor.VisitSourceFile(@file);
 }
 
-} // end transformersᴛTransformer
+} // end transformers_package

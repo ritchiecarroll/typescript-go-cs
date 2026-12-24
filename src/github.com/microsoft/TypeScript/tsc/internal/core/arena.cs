@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using slices = slices_package;
-using static core_package;
 
 partial class core_package {
 
@@ -9,9 +8,7 @@ partial struct Arena<T> {
     internal slice<T> data;
 }
 
-} partial class coreᴛArena {
-
-public static ж<T> New<T>(this ref Arena<T> a) {
+internal static ж<T> New⁔<T>(/*this*/ ref Arena<T> a) {
     if (len(a.data) == cap(a.data)) {
         nint nextSize = nextArenaSize(len(a.data));
         a.data = slices.Grow<slice<T>, T>(default, nextSize);
@@ -21,7 +18,7 @@ public static ж<T> New<T>(this ref Arena<T> a) {
     return Ꮡ(a.data, index);
 }
 
-public static slice<T> NewSlice<T>(this ref Arena<T> a, nint size) {
+internal static slice<T> NewSlice⁔<T>(/*this*/ ref Arena<T> a, nint size) {
     if (size == 0) {
         return default;
     }
@@ -38,13 +35,15 @@ public static slice<T> NewSlice<T>(this ref Arena<T> a, nint size) {
     return Δslice;
 }
 
-public static slice<T> NewSlice1<T>(this ref Arena<T> a, T t) {
+internal static slice<T> NewSlice1⁔<T>(/*this*/ ref Arena<T> a, T t) {
+    t = t.ΔCopy();
+
     var Δslice = a.NewSlice(1);
-    Δslice[0] = t;
+    Δslice[0] = t.ΔCopy();
     return Δslice;
 }
 
-public static slice<T> Clone<T>(this ref Arena<T> a, slice<T> t) {
+internal static slice<T> Clone⁔<T>(/*this*/ ref Arena<T> a, slice<T> t) {
     if (len(t) == 0) {
         return default;
     }
@@ -52,8 +51,6 @@ public static slice<T> Clone<T>(this ref Arena<T> a, slice<T> t) {
     copy(Δslice, t);
     return Δslice;
 }
-
-} partial class core_package {
 
 internal static nint nextArenaSize(nint size) {
     size = max(size, 1);

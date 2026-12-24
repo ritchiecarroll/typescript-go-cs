@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using strconv = strconv_package;
-using static core_package;
 
 partial class core_package {
 
@@ -29,12 +28,10 @@ internal static void _ᴛ4() {
 internal static readonly @string _ScriptTarget_name_0 = "NoneES5ES2015ES2016ES2017ES2018ES2019ES2020ES2021ES2022ES2023ES2024ES2025"u8;
 internal static readonly @string _ScriptTarget_name_1 = "ESNextJSON"u8;
 
-internal static array<uint8> _ScriptTarget_index_0 = new uint8[]{0, 4, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67, 73}.array();
-internal static array<uint8> _ScriptTarget_index_1 = new uint8[]{0, 6, 10}.array();
+internal static array<uint8> _ScriptTarget_index_0 = array<uint8>([0, 4, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67, 73]);
+internal static array<uint8> _ScriptTarget_index_1 = array<uint8>([0, 6, 10]);
 
-} partial class coreᴛScriptTarget {
-
-public static @string String(this ScriptTarget i) {
+internal static @string String⁔(/*this*/ ScriptTarget i) {
     switch (ᐧ) {
     case {} when 0 <= i && i <= 12: {
         return _ScriptTarget_name_0.slice(_ScriptTarget_index_0[i], _ScriptTarget_index_0[i + 1]);
@@ -49,4 +46,4 @@ public static @string String(this ScriptTarget i) {
 
 }
 
-} // end coreᴛScriptTarget
+} // end core_package

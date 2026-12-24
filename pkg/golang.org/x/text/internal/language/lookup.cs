@@ -11,7 +11,6 @@ using strconv = strconv_package;
 using tag = go.golang.org.x.text.@internal.tag_package;
 using go.golang.org.x.text.@internal;
 using io = io_package;
-using static language_package;
 
 partial class language_package {
 
@@ -28,7 +27,7 @@ internal static (nint index, error err) findIndex(tag.Index idx, slice<byte> key
 
 internal static nint searchUint(slice<uint16> imap, uint16 key) {
     var imapʗ1 = imap;
-    return sort.Search(len(imap), (nint i) => imapʗ1[i] >= key);
+    return sort.Search(len(imap), [GoFunc("searchUint.func1")] (nint i) => imapʗ1[i] >= key);
 }
 
 partial struct Language /*num:uint16*/;
@@ -40,16 +39,12 @@ internal static (Language, error) getLangID(slice<byte> s) {
     return getLangISO3(s);
 }
 
-} partial class languageᴛLanguage {
-
-public static (Language, AliasType) Canonicalize(this Language id) {
+internal static (Language, AliasType) Canonicalize⁔(/*this*/ Language id) {
     return normLang(id);
 }
 
-} partial class language_package {
-
 internal static (Language, AliasType) normLang(Language id) {
-    nint k = sort.Search(len(AliasMap), (nint i) => AliasMap[i].From >= (uint16)id);
+    nint k = sort.Search(len(AliasMap), [GoFunc("normLang.func1")] (nint i) => AliasMap[i].From >= (uint16)id);
     if (k < len(AliasMap) && AliasMap[k].From == (uint16)id) {
         return ((Language)AliasMap[k].To, AliasTypes[k]);
     }
@@ -97,7 +92,8 @@ internal static (Language, error) getLangISO3(slice<byte> s) {
         }
         {
             nint i = altLangISO3.Index(s); if (i != -1) {
-                return ((Language)altLangIndex[altLangISO3.Elem(i)[3]], default);
+                var evalᴛ1 = altLangISO3.Elem(i);
+                return ((Language)altLangIndex[evalᴛ1[3]], default);
             }
         }
         nuint n = strToInt(s);
@@ -114,9 +110,7 @@ internal static (Language, error) getLangISO3(slice<byte> s) {
     return (0, ErrSyntax);
 }
 
-} partial class languageᴛLanguage {
-
-public static nint StringToBuf(this Language id, slice<byte> b) {
+internal static nint StringToBuf⁔(/*this*/ Language id, slice<byte> b) {
     if (id >= langNoIndexOffset) {
         intToStr((nuint)id - (nuint)langNoIndexOffset, b[..3]);
         return 3;
@@ -130,7 +124,7 @@ public static nint StringToBuf(this Language id, slice<byte> b) {
     return copy(b, l[..2]);
 }
 
-public static @string String(this Language b) {
+internal static @string String⁔(/*this*/ Language b) {
     if (b == 0) {
         return "und";
     } else if (b >= langNoIndexOffset) {
@@ -146,7 +140,7 @@ public static @string String(this Language b) {
     return l[..2];
 }
 
-public static @string ISO3(this Language b) {
+internal static @string ISO3⁔(/*this*/ Language b) {
     if (b == 0 || b >= langNoIndexOffset) {
         return b.String();
     }
@@ -159,18 +153,16 @@ public static @string ISO3(this Language b) {
     return l[0..1] + l[2..4];
 }
 
-public static bool IsPrivateUse(this Language b) {
+internal static bool IsPrivateUse⁔(/*this*/ Language b) {
     return langPrivateStart <= b && b <= langPrivateEnd;
 }
 
-public static Script SuppressScript(this Language b) {
+internal static Script SuppressScript⁔(/*this*/ Language b) {
     if (b < langNoIndexOffset) {
         return (Script)(uint16)suppressScript[b];
     }
     return 0;
 }
-
-} partial class language_package {
 
 partial struct Region /*num:uint16*/;
 
@@ -220,7 +212,7 @@ internal static (Region, error) getRegionM49(nint n) {
         var buf = fromM49.slice(m49Index[idx], m49Index[idx + 1]);
         var val = (uint16)((uint16)n << (int)(regionBits));
         var bufʗ1 = buf;
-        nint i = sort.Search(len(buf), (nint iΔ1) => bufʗ1[iΔ1] >= val);
+        nint i = sort.Search(len(buf), [GoFunc("getRegionM49.func1")] (nint iΔ1) => bufʗ1[iΔ1] >= val);
         var r = fromM49[(nint)m49Index[idx] + i]; if ((uint16)(r & ~regionMask) == val) {
             return ((Region)((uint16)(r & regionMask)), default);
         }
@@ -233,7 +225,7 @@ internal static (Region, error) getRegionM49(nint n) {
 internal static Region normRegion(Region r) {
     ref var m = ref heap<array<FromTo>>(regionOldMap.Clone(), out var Ꮡm);
     var mʗ1 = m;
-    nint k = sort.Search(len(m), (nint i) => mʗ1[i].From >= (uint16)r);
+    nint k = sort.Search(len(m), [GoFunc("normRegion.func1")] (nint i) => mʗ1[i].From >= (uint16)r);
     if (k < len(m) && m[k].From == (uint16)r) {
         return (Region)m[k].To;
     }
@@ -244,13 +236,11 @@ internal static UntypedInt iso3166UserAssigned => /* 1 << iota */ 1;
 internal static UntypedInt ccTLD => 2;
 internal static UntypedInt bcp47Region => 4;
 
-} partial class languageᴛRegion {
-
-internal static byte typ(this Region r) {
+internal static byte typ⁔(/*this*/ Region r) {
     return regionTypes[r];
 }
 
-public static @string String(this Region r) {
+internal static @string String⁔(/*this*/ Region r) {
     if (r < isoRegionOffset) {
         if (r == 0) {
             return "ZZ";
@@ -261,7 +251,7 @@ public static @string String(this Region r) {
     return regionISO.Elem((nint)r)[..2];
 }
 
-public static @string ISO3(this Region r) {
+internal static @string ISO3⁔(/*this*/ Region r) {
     if (r < isoRegionOffset) {
         return "ZZZ";
     }
@@ -278,15 +268,13 @@ public static @string ISO3(this Region r) {
     return reg[0..1] + reg[2..4];
 }
 
-public static nint M49(this Region r) {
+internal static nint M49⁔(/*this*/ Region r) {
     return (nint)m49[r];
 }
 
-public static bool IsPrivateUse(this Region r) {
+internal static bool IsPrivateUse⁔(/*this*/ Region r) {
     return (byte)(r.typ() & (byte)iso3166UserAssigned) != 0;
 }
-
-} partial class language_package {
 
 partial struct Script /*num:uint16*/;
 
@@ -295,57 +283,53 @@ internal static (Script, error) getScriptID(tag.Index idx, slice<byte> s) {
     return ((Script)(uint16)i, err);
 }
 
-} partial class languageᴛScript {
-
-public static @string String(this Script s) {
+internal static @string String⁔(/*this*/ Script s) {
     if (s == 0) {
         return "Zzzz";
     }
     return script.Elem((nint)s);
 }
 
-public static bool IsPrivateUse(this Script s) {
+internal static bool IsPrivateUse⁔(/*this*/ Script s) {
     return _Qaaa <= s && s <= _Qabx;
 }
-
-} partial class language_package {
 
 internal const nint maxAltTaglen = /* len("en-US-POSIX") */ 11;
 internal const nint maxLen = /* maxAltTaglen */ 11;
 
-[GoLazy] partial class lazyᴛgrandfatheredMap { internal static map<array<byte>, int16> grandfatheredMap = new map<array<byte>, int16>{
-    [new byte[]{(byte)'a', (byte)'r', (byte)'t', (byte)'-', (byte)'l', (byte)'o', (byte)'j', (byte)'b', (byte)'a', (byte)'n'}.array(11)] = _jbo,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'a', (byte)'m', (byte)'i'}.array(11)] = _ami,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'b', (byte)'n', (byte)'n'}.array(11)] = _bnn,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'h', (byte)'a', (byte)'k'}.array(11)] = _hak,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'k', (byte)'l', (byte)'i', (byte)'n', (byte)'g', (byte)'o', (byte)'n'}.array(11)] = _tlh,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'l', (byte)'u', (byte)'x'}.array(11)] = _lb,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'n', (byte)'a', (byte)'v', (byte)'a', (byte)'j', (byte)'o'}.array(11)] = _nv,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'p', (byte)'w', (byte)'n'}.array(11)] = _pwn,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'t', (byte)'a', (byte)'o'}.array(11)] = _tao,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'t', (byte)'a', (byte)'y'}.array(11)] = _tay,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'t', (byte)'s', (byte)'u'}.array(11)] = _tsu,
-    [new byte[]{(byte)'n', (byte)'o', (byte)'-', (byte)'b', (byte)'o', (byte)'k'}.array(11)] = _nb,
-    [new byte[]{(byte)'n', (byte)'o', (byte)'-', (byte)'n', (byte)'y', (byte)'n'}.array(11)] = _nn,
-    [new byte[]{(byte)'s', (byte)'g', (byte)'n', (byte)'-', (byte)'b', (byte)'e', (byte)'-', (byte)'f', (byte)'r'}.array(11)] = _sfb,
-    [new byte[]{(byte)'s', (byte)'g', (byte)'n', (byte)'-', (byte)'b', (byte)'e', (byte)'-', (byte)'n', (byte)'l'}.array(11)] = _vgt,
-    [new byte[]{(byte)'s', (byte)'g', (byte)'n', (byte)'-', (byte)'c', (byte)'h', (byte)'-', (byte)'d', (byte)'e'}.array(11)] = _sgg,
-    [new byte[]{(byte)'z', (byte)'h', (byte)'-', (byte)'g', (byte)'u', (byte)'o', (byte)'y', (byte)'u'}.array(11)] = _cmn,
-    [new byte[]{(byte)'z', (byte)'h', (byte)'-', (byte)'h', (byte)'a', (byte)'k', (byte)'k', (byte)'a'}.array(11)] = _hak,
-    [new byte[]{(byte)'z', (byte)'h', (byte)'-', (byte)'m', (byte)'i', (byte)'n', (byte)'-', (byte)'n', (byte)'a', (byte)'n'}.array(11)] = _nan,
-    [new byte[]{(byte)'z', (byte)'h', (byte)'-', (byte)'x', (byte)'i', (byte)'a', (byte)'n', (byte)'g'}.array(11)] = _hsn,
+[GoLazy] partial class lazyᴛgrandfatheredMap { internal static map<array<byte>, int16> grandfatheredMap = GoReflect.WithMapKeyDims(new map<array<byte>, int16>{
+    [array<byte>(11, [(byte)'a', (byte)'r', (byte)'t', (byte)'-', (byte)'l', (byte)'o', (byte)'j', (byte)'b', (byte)'a', (byte)'n'])] = _jbo,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'a', (byte)'m', (byte)'i'])] = _ami,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'b', (byte)'n', (byte)'n'])] = _bnn,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'h', (byte)'a', (byte)'k'])] = _hak,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'k', (byte)'l', (byte)'i', (byte)'n', (byte)'g', (byte)'o', (byte)'n'])] = _tlh,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'l', (byte)'u', (byte)'x'])] = _lb,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'n', (byte)'a', (byte)'v', (byte)'a', (byte)'j', (byte)'o'])] = _nv,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'p', (byte)'w', (byte)'n'])] = _pwn,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'t', (byte)'a', (byte)'o'])] = _tao,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'t', (byte)'a', (byte)'y'])] = _tay,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'t', (byte)'s', (byte)'u'])] = _tsu,
+    [array<byte>(11, [(byte)'n', (byte)'o', (byte)'-', (byte)'b', (byte)'o', (byte)'k'])] = _nb,
+    [array<byte>(11, [(byte)'n', (byte)'o', (byte)'-', (byte)'n', (byte)'y', (byte)'n'])] = _nn,
+    [array<byte>(11, [(byte)'s', (byte)'g', (byte)'n', (byte)'-', (byte)'b', (byte)'e', (byte)'-', (byte)'f', (byte)'r'])] = _sfb,
+    [array<byte>(11, [(byte)'s', (byte)'g', (byte)'n', (byte)'-', (byte)'b', (byte)'e', (byte)'-', (byte)'n', (byte)'l'])] = _vgt,
+    [array<byte>(11, [(byte)'s', (byte)'g', (byte)'n', (byte)'-', (byte)'c', (byte)'h', (byte)'-', (byte)'d', (byte)'e'])] = _sgg,
+    [array<byte>(11, [(byte)'z', (byte)'h', (byte)'-', (byte)'g', (byte)'u', (byte)'o', (byte)'y', (byte)'u'])] = _cmn,
+    [array<byte>(11, [(byte)'z', (byte)'h', (byte)'-', (byte)'h', (byte)'a', (byte)'k', (byte)'k', (byte)'a'])] = _hak,
+    [array<byte>(11, [(byte)'z', (byte)'h', (byte)'-', (byte)'m', (byte)'i', (byte)'n', (byte)'-', (byte)'n', (byte)'a', (byte)'n'])] = _nan,
+    [array<byte>(11, [(byte)'z', (byte)'h', (byte)'-', (byte)'x', (byte)'i', (byte)'a', (byte)'n', (byte)'g'])] = _hsn,
 
-    [new byte[]{(byte)'c', (byte)'e', (byte)'l', (byte)'-', (byte)'g', (byte)'a', (byte)'u', (byte)'l', (byte)'i', (byte)'s', (byte)'h'}.array()] = -1,
-    [new byte[]{(byte)'e', (byte)'n', (byte)'-', (byte)'g', (byte)'b', (byte)'-', (byte)'o', (byte)'e', (byte)'d'}.array(11)] = -2,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'d', (byte)'e', (byte)'f', (byte)'a', (byte)'u', (byte)'l', (byte)'t'}.array(11)] = -3,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'e', (byte)'n', (byte)'o', (byte)'c', (byte)'h', (byte)'i', (byte)'a', (byte)'n'}.array(11)] = -4,
-    [new byte[]{(byte)'i', (byte)'-', (byte)'m', (byte)'i', (byte)'n', (byte)'g', (byte)'o'}.array(11)] = -5,
-    [new byte[]{(byte)'z', (byte)'h', (byte)'-', (byte)'m', (byte)'i', (byte)'n'}.array(11)] = -6,
+    [array<byte>([(byte)'c', (byte)'e', (byte)'l', (byte)'-', (byte)'g', (byte)'a', (byte)'u', (byte)'l', (byte)'i', (byte)'s', (byte)'h'])] = -1,
+    [array<byte>(11, [(byte)'e', (byte)'n', (byte)'-', (byte)'g', (byte)'b', (byte)'-', (byte)'o', (byte)'e', (byte)'d'])] = -2,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'d', (byte)'e', (byte)'f', (byte)'a', (byte)'u', (byte)'l', (byte)'t'])] = -3,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'e', (byte)'n', (byte)'o', (byte)'c', (byte)'h', (byte)'i', (byte)'a', (byte)'n'])] = -4,
+    [array<byte>(11, [(byte)'i', (byte)'-', (byte)'m', (byte)'i', (byte)'n', (byte)'g', (byte)'o'])] = -5,
+    [array<byte>(11, [(byte)'z', (byte)'h', (byte)'-', (byte)'m', (byte)'i', (byte)'n'])] = -6,
 
-    [new byte[]{(byte)'r', (byte)'o', (byte)'o', (byte)'t'}.array(11)] = 0,
-    [new byte[]{(byte)'e', (byte)'n', (byte)'-', (byte)'u', (byte)'s', (byte)'-', (byte)'p', (byte)'o', (byte)'s', (byte)'i', (byte)'x'}.array()] = -7
-}; }
-internal static array<uint8> altTagIndex = new uint8[]{0, 17, 31, 45, 61, 74, 86, 102}.array();
+    [array<byte>(11, [(byte)'r', (byte)'o', (byte)'o', (byte)'t'])] = 0,
+    [array<byte>([(byte)'e', (byte)'n', (byte)'-', (byte)'u', (byte)'s', (byte)'-', (byte)'p', (byte)'o', (byte)'s', (byte)'i', (byte)'x'])] = -7
+}, 11); }
+internal static array<uint8> altTagIndex = array<uint8>([0, 17, 31, 45, 61, 74, 86, 102]);
 internal static @string altTags = "xtg-x-cel-gaulishen-GB-oxendicten-x-i-defaultund-x-i-enochiansee-x-i-mingonan-x-zh-minen-US-u-va-posix";
 
 internal static (Tag t, bool ok) grandfathered(/*[11]*/ array<byte> s) {

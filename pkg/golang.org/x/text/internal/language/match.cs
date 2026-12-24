@@ -5,7 +5,6 @@
 namespace go.golang.org.x.text.@internal;
 
 using errors = errors_package;
-using static language_package;
 
 partial class language_package {
 
@@ -15,33 +14,27 @@ internal static UntypedInt isList => /* 1 << iota */ 1;
 internal static UntypedInt scriptInFrom => 2;
 internal static UntypedInt regionInFrom => 4;
 
-} partial class languageᴛTag {
-
-internal static void setUndefinedLang(this ref Tag t, Language id) {
+internal static void setUndefinedLang⁔(/*this*/ ref Tag t, Language id) {
     if (t.LangID == 0) {
         t.LangID = id;
     }
 }
 
-internal static void setUndefinedScript(this ref Tag t, Script id) {
+internal static void setUndefinedScript⁔(/*this*/ ref Tag t, Script id) {
     if (t.ScriptID == 0) {
         t.ScriptID = id;
     }
 }
 
-internal static void setUndefinedRegion(this ref Tag t, Region id) {
+internal static void setUndefinedRegion⁔(/*this*/ ref Tag t, Region id) {
     if (t.RegionID == 0 || t.RegionID.Contains(id)) {
         t.RegionID = id;
     }
 }
 
-} partial class language_package {
-
 public static error ErrMissingLikelyTagsData = errors.New("missing likely tags data");
 
-} partial class languageᴛTag {
-
-internal static (Tag, error) addLikelySubtags(this Tag t) {
+internal static (Tag, error) addLikelySubtags⁔(/*this*/ Tag t) {
     ref var id = ref heap<Tag>(out var Ꮡid);
     (id, var err) = addTags(t);
     if (err != nil) {
@@ -52,8 +45,6 @@ internal static (Tag, error) addLikelySubtags(this Tag t) {
     Ꮡid.RemakeString();
     return (id, default);
 }
-
-} partial class language_package {
 
 internal static bool specializeRegion(ref Tag t) {
     var i = regionInclusion[t.RegionID]; if (i < nRegionGroups) {
@@ -66,13 +57,9 @@ internal static bool specializeRegion(ref Tag t) {
     return false;
 }
 
-} partial class languageᴛTag {
-
-public static (Tag, error) Maximize(this Tag t) {
+internal static (Tag, error) Maximize⁔(/*this*/ Tag t) {
     return addTags(t);
 }
-
-} partial class language_package {
 
 internal static (Tag, error) addTags(Tag t) {
     if (t.IsPrivateUse()) {
@@ -178,15 +165,13 @@ internal static (Tag, error) addTags(Tag t) {
     return (t, ErrMissingLikelyTagsData);
 }
 
-} partial class languageᴛTag {
-
-internal static void setTagsFrom(this ref Tag t, Tag id) {
+internal static void setTagsFrom⁔(/*this*/ ref Tag t, Tag id) {
     t.LangID = id.LangID;
     t.ScriptID = id.ScriptID;
     t.RegionID = id.RegionID;
 }
 
-internal static (Tag, error) minimize(this Tag tʗp) {
+internal static (Tag, error) minimize⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     (t, var err) = minimizeTags(t);
@@ -197,8 +182,6 @@ internal static (Tag, error) minimize(this Tag tʗp) {
     return (t, default);
 }
 
-} partial class language_package {
-
 internal static (Tag, error) minimizeTags(Tag t) {
     if (t.equalTags(Und)) {
         return (t, default);
@@ -207,11 +190,11 @@ internal static (Tag, error) minimizeTags(Tag t) {
     if (err != nil) {
         return (t, err);
     }
-    foreach (var (_, id) in range(new Tag[]{
+    foreach (var (_, id) in range(array<Tag>([
         new(LangID: t.LangID),
         new(LangID: t.LangID, RegionID: t.RegionID),
         new(LangID: t.LangID, ScriptID: t.ScriptID)
-    }.array())) {
+    ]))) {
         var (x, errΔ1) = addTags(id); if (errΔ1 == nil && max.equalTags(x)) {
             t.setTagsFrom(id);
             break;

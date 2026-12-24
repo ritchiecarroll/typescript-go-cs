@@ -9,7 +9,6 @@ using language = go.golang.org.x.text.@internal.language_package;
 using compact = go.golang.org.x.text.@internal.language.compact_package;
 using go.golang.org.x.text.@internal;
 using go.golang.org.x.text.@internal.language;
-using static language_package;
 
 partial class language_package {
 
@@ -19,47 +18,37 @@ internal static Tag /*tag*/ makeTag(language.Tag t) {
     return (Tag)compact.Make(t);
 }
 
-} partial class languageᴛTag {
-
-internal static language.Tag tag(this ж<Tag> Ꮡt) {
+internal static language.Tag tag⁔(/*this*/ ж<Tag> Ꮡt) {
     return (Ꮡt.Reinterpret<Tag, compact.Tag>()).Value.Tag();
 }
 
-internal static bool isCompact(this ж<Tag> Ꮡt) {
+internal static bool isCompact⁔(/*this*/ ж<Tag> Ꮡt) {
     return (Ꮡt.Reinterpret<Tag, compact.Tag>()).IsCompact();
 }
 
-internal static language.Language lang(this ж<Tag> Ꮡt) { return Ꮡt.tag().LangID; }
-internal static language.Region region(this ж<Tag> Ꮡt) { return Ꮡt.tag().RegionID; }
-internal static language.Script script(this ж<Tag> Ꮡt) { return Ꮡt.tag().ScriptID; }
-
-} partial class language_package {
+internal static language.Language lang⁔(/*this*/ ж<Tag> Ꮡt) { return Ꮡt.tag().LangID; }
+internal static language.Region region⁔(/*this*/ ж<Tag> Ꮡt) { return Ꮡt.tag().RegionID; }
+internal static language.Script script⁔(/*this*/ ж<Tag> Ꮡt) { return Ꮡt.tag().ScriptID; }
 
 public static Tag Make(@string s) {
     return Default.Make(s);
 }
 
-} partial class languageᴛCanonType {
-
-public static Tag Make(this CanonType c, @string s) {
+internal static Tag Make⁔(/*this*/ CanonType c, @string s) {
     var (t, _) = c.Parse(s);
     return t;
 }
 
-} partial class languageᴛTag {
-
-public static (Base b, Script s, Region r) Raw(this Tag tʗp) {
+internal static (Base b, Script s, Region r) Raw⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     var tt = Ꮡt.tag();
     return (new Base(tt.LangID), new Script(tt.ScriptID), new Region(tt.RegionID));
 }
 
-public static bool IsRoot(this Tag t) {
+internal static partial bool IsRoot⁔(/*this*/ Tag t) {
     return ((compact.Tag)t).IsRoot();
 }
-
-} partial class language_package {
 
 partial struct CanonType /*num:nint*/;
 
@@ -145,9 +134,7 @@ internal static (language.Tag, bool) canonicalize(CanonType c, language.Tag t) {
     return (t, changed);
 }
 
-} partial class languageᴛCanonType {
-
-public static (Tag, error) Canonicalize(this CanonType c, Tag tʗp) {
+internal static (Tag, error) Canonicalize⁔(/*this*/ CanonType c, Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     if (Ꮡt.isCompact()) {
@@ -165,8 +152,6 @@ public static (Tag, error) Canonicalize(this CanonType c, Tag tʗp) {
     return (t, default);
 }
 
-} partial class language_package {
-
 partial struct Confidence /*num:nint*/;
 
 public static Confidence No => /* iota */ 0;
@@ -176,34 +161,30 @@ public static Confidence Exact => 3;
 
 internal static slice<@string> confName = ["No", "Low", "High", "Exact"];
 
-} partial class languageᴛConfidence {
-
-public static @string String(this Confidence c) {
+internal static @string String⁔(/*this*/ Confidence c) {
     return confName[c];
 }
 
-} partial class languageᴛTag {
-
-public static @string String(this Tag tʗp) {
+internal static @string String⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     return Ꮡt.tag().String();
 }
 
-public static (slice<byte> text, error err) MarshalText(this Tag tʗp) {
+internal static (slice<byte> text, error err) MarshalText⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     return Ꮡt.tag().MarshalText();
 }
 
-public static error UnmarshalText(this ref Tag t, slice<byte> text) {
+internal static error UnmarshalText⁔(/*this*/ ref Tag t, slice<byte> text) {
     language.Tag tag = default;
     var err = tag.UnmarshalText(text);
     t = makeTag(tag);
     return err;
 }
 
-public static (Base, Confidence) Base(this Tag tʗp) {
+internal static (Base, Confidence) Base⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     var b = Ꮡt.lang(); if (b != 0) {
@@ -220,7 +201,7 @@ public static (Base, Confidence) Base(this Tag tʗp) {
     return (new Base(0), No);
 }
 
-public static (Script, Confidence) Script(this Tag tʗp) {
+internal static (Script, Confidence) Script⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     {
@@ -252,7 +233,7 @@ public static (Script, Confidence) Script(this Tag tʗp) {
     return (new Script(sc), c);
 }
 
-public static (Region, Confidence) Region(this Tag tʗp) {
+internal static (Region, Confidence) Region⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     var r = Ꮡt.region(); if (r != 0) {
@@ -273,9 +254,8 @@ public static (Region, Confidence) Region(this Tag tʗp) {
     return (new Region(_ZZ), No);
 }
 
-public static slice<Variant> Variants(this Tag tʗp) {
+internal static slice<Variant> Variants⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
-    var vᴷ = new stackAppend<Variant>(moves: true);
 
     if (!((compact.Tag)t).MayHaveVariants()) {
         return default;
@@ -285,17 +265,14 @@ public static slice<Variant> Variants(this Tag tʗp) {
     @string str = Ꮡt.tag().Variants();
     while (str != ""u8) {
         (x, str) = nextToken(str);
-        v = append(vᴷ, v, new Variant(x));
+        v = append(v, new Variant(x));
     }
-    v = move2heap(vᴷ, v);
     return v;
 }
 
-public static Tag Parent(this Tag t) {
+internal static Tag Parent⁔(/*this*/ Tag t) {
     return (Tag)((compact.Tag)t).Parent();
 }
-
-} partial class language_package {
 
 internal static (@string t, @string tail) nextToken(@string s) {
     nint p = strings.Index(s[1..], "-");
@@ -310,13 +287,9 @@ partial struct Extension {
     internal @string s;
 }
 
-} partial class languageᴛExtension {
-
-public static @string String(this Extension e) {
+internal static @string String⁔(/*this*/ Extension e) {
     return e.s;
 }
-
-} partial class language_package {
 
 public static (Extension e, error err) ParseExtension(@string s) {
     error err = default;
@@ -325,22 +298,18 @@ public static (Extension e, error err) ParseExtension(@string s) {
     return (new Extension(ext), err);
 }
 
-} partial class languageᴛExtension {
-
-public static byte Type(this Extension e) {
+internal static byte Type⁔(/*this*/ Extension e) {
     if (e.s == ""u8) {
         return 0;
     }
     return e.s[0];
 }
 
-public static slice<@string> Tokens(this Extension e) {
+internal static slice<@string> Tokens⁔(/*this*/ Extension e) {
     return strings.Split(e.s, "-");
 }
 
-} partial class languageᴛTag {
-
-public static (Extension ext, bool ok) Extension(this Tag tʗp, byte x) {
+internal static (Extension ext, bool ok) Extension⁔(/*this*/ Tag tʗp, byte x) {
     bool ok = default;
     ref var t = ref heap(tʗp, out var Ꮡt);
 
@@ -351,22 +320,20 @@ public static (Extension ext, bool ok) Extension(this Tag tʗp, byte x) {
     return (new Extension(e), ok);
 }
 
-public static slice<Extension> Extensions(this Tag tʗp) {
+internal static slice<Extension> Extensions⁔(/*this*/ Tag tʗp) {
     ref var t = ref heap(tʗp, out var Ꮡt);
-    var eᴷ = new stackAppend<Extension>(moves: true);
 
     if (!((compact.Tag)t).MayHaveExtensions()) {
         return default;
     }
     var e = slice<Extension>([]);
     foreach (var (_, ext) in range(Ꮡt.tag().Extensions())) {
-        e = append(eᴷ, e, new Extension(ext));
+        e = append(e, new Extension(ext));
     }
-    e = move2heap(eᴷ, e);
     return e;
 }
 
-public static @string TypeForKey(this Tag tʗp, @string key) {
+internal static @string TypeForKey⁔(/*this*/ Tag tʗp, @string key) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     if (!((compact.Tag)t).MayHaveExtensions()) {
@@ -377,14 +344,12 @@ public static @string TypeForKey(this Tag tʗp, @string key) {
     return Ꮡt.tag().TypeForKey(key);
 }
 
-public static (Tag, error) SetTypeForKey(this Tag tʗp, @string key, @string value) {
+internal static (Tag, error) SetTypeForKey⁔(/*this*/ Tag tʗp, @string key, @string value) {
     ref var t = ref heap(tʗp, out var Ꮡt);
 
     var (tt, err) = Ꮡt.tag().SetTypeForKey(key, value);
     return (makeTag(tt), err);
 }
-
-} partial class language_package {
 
 public static UntypedInt NumCompactTags => /* compact.NumCompactTags */ 775;
 
@@ -406,21 +371,17 @@ public static (Base, error) ParseBase(@string s) {
     return (new Base(l), err);
 }
 
-} partial class languageᴛBase {
-
-public static @string String(this Base b) {
+internal static @string String⁔(/*this*/ Base b) {
     return b.langID.String();
 }
 
-public static @string ISO3(this Base b) {
+internal static @string ISO3⁔(/*this*/ Base b) {
     return b.langID.ISO3();
 }
 
-public static bool IsPrivateUse(this Base b) {
+internal static bool IsPrivateUse⁔(/*this*/ Base b) {
     return b.langID.IsPrivateUse();
 }
-
-} partial class language_package {
 
 partial struct Script {
     internal language.Script scriptID;
@@ -431,17 +392,13 @@ public static (Script, error) ParseScript(@string s) {
     return (new Script(sc), err);
 }
 
-} partial class languageᴛScript {
-
-public static @string String(this Script s) {
+internal static @string String⁔(/*this*/ Script s) {
     return s.scriptID.String();
 }
 
-public static bool IsPrivateUse(this Script s) {
+internal static bool IsPrivateUse⁔(/*this*/ Script s) {
     return s.scriptID.IsPrivateUse();
 }
-
-} partial class language_package {
 
 partial struct Region {
     internal language.Region regionID;
@@ -457,46 +414,42 @@ public static (Region, error) ParseRegion(@string s) {
     return (new Region(r), err);
 }
 
-} partial class languageᴛRegion {
-
-public static @string String(this Region r) {
+internal static @string String⁔(/*this*/ Region r) {
     return r.regionID.String();
 }
 
-public static @string ISO3(this Region r) {
+internal static @string ISO3⁔(/*this*/ Region r) {
     return r.regionID.ISO3();
 }
 
-public static nint M49(this Region r) {
+internal static nint M49⁔(/*this*/ Region r) {
     return r.regionID.M49();
 }
 
-public static bool IsPrivateUse(this Region r) {
+internal static bool IsPrivateUse⁔(/*this*/ Region r) {
     return r.regionID.IsPrivateUse();
 }
 
-public static bool IsCountry(this Region r) {
+internal static bool IsCountry⁔(/*this*/ Region r) {
     return r.regionID.IsCountry();
 }
 
-public static bool IsGroup(this Region r) {
+internal static bool IsGroup⁔(/*this*/ Region r) {
     return r.regionID.IsGroup();
 }
 
-public static bool Contains(this Region r, Region c) {
+internal static bool Contains⁔(/*this*/ Region r, Region c) {
     return r.regionID.Contains(c.regionID);
 }
 
-public static (Region, error) TLD(this Region r) {
+internal static (Region, error) TLD⁔(/*this*/ Region r) {
     var (tld, err) = r.regionID.TLD();
     return (new Region(tld), err);
 }
 
-public static Region Canonicalize(this Region r) {
+internal static Region Canonicalize⁔(/*this*/ Region r) {
     return new Region(r.regionID.Canonicalize());
 }
-
-} partial class language_package {
 
 partial struct Variant {
     internal @string variant;
@@ -507,10 +460,8 @@ public static (Variant, error) ParseVariant(@string s) {
     return (new Variant(v.String()), err);
 }
 
-} partial class languageᴛVariant {
-
-public static @string String(this Variant v) {
+internal static @string String⁔(/*this*/ Variant v) {
     return v.variant;
 }
 
-} // end languageᴛVariant
+} // end language_package

@@ -4,7 +4,6 @@ using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static binder_package;
 
 partial class binder_package {
 
@@ -43,9 +42,7 @@ public static ReferenceResolver NewReferenceResolver(ж<core.CompilerOptions> op
     )));
 }
 
-} partial class binderᴛreferenceResolver {
-
-internal static ж<ast.Symbol> getResolvedSymbol(this ref referenceResolver r, ж<ast.Node> node) {
+internal static partial ж<ast.Symbol> getResolvedSymbol⁔(/*this*/ ref referenceResolver r, ж<ast.Node> node) {
     if (node != nil) {
         if (r.hooks.GetResolvedSymbol != nil) {
             return r.hooks.GetResolvedSymbol(node);
@@ -54,7 +51,7 @@ internal static ж<ast.Symbol> getResolvedSymbol(this ref referenceResolver r, �
     return default;
 }
 
-internal static ж<ast.Symbol> getMergedSymbol(this ref referenceResolver r, ж<ast.Symbol> symbol) {
+internal static partial ж<ast.Symbol> getMergedSymbol⁔(/*this*/ ref referenceResolver r, ж<ast.Symbol> symbol) {
     if (symbol != nil) {
         if (r.hooks.GetMergedSymbol != nil) {
             return r.hooks.GetMergedSymbol(symbol);
@@ -64,7 +61,7 @@ internal static ж<ast.Symbol> getMergedSymbol(this ref referenceResolver r, ж<
     return default;
 }
 
-internal static ж<ast.Symbol> getParentOfSymbol(this ref referenceResolver r, ж<ast.Symbol> Ꮡsymbol) {
+internal static partial ж<ast.Symbol> getParentOfSymbol⁔(/*this*/ ref referenceResolver r, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if (Ꮡsymbol != nil) {
@@ -76,7 +73,7 @@ internal static ж<ast.Symbol> getParentOfSymbol(this ref referenceResolver r, �
     return default;
 }
 
-internal static ж<ast.Symbol> getSymbolOfDeclaration(this ref referenceResolver r, ж<astꓸDeclaration> Ꮡdeclaration) {
+internal static partial ж<ast.Symbol> getSymbolOfDeclaration⁔(/*this*/ ref referenceResolver r, ж<astꓸDeclaration> Ꮡdeclaration) {
     ref var declaration = ref Ꮡdeclaration.DerefOrNull();
 
     if (Ꮡdeclaration != nil) {
@@ -88,7 +85,7 @@ internal static ж<ast.Symbol> getSymbolOfDeclaration(this ref referenceResolver
     return default;
 }
 
-internal static ж<ast.Symbol> getReferencedValueSymbol(this ref referenceResolver r, ж<astꓸIdentifierNode> Ꮡreference, bool startInDeclarationContainer) {
+internal static partial ж<ast.Symbol> getReferencedValueSymbol⁔(/*this*/ ref referenceResolver r, ж<astꓸIdentifierNode> Ꮡreference, bool startInDeclarationContainer) {
     ref var reference = ref Ꮡreference.DerefOrNull();
 
     var resolvedSymbol = r.getResolvedSymbol(Ꮡreference);
@@ -102,7 +99,8 @@ internal static ж<ast.Symbol> getReferencedValueSymbol(this ref referenceResolv
     }
 
     if (r.hooks.ResolveName != nil) {
-        return r.hooks.ResolveName(location, reference.Text(), (ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsExportValue | ast.SymbolFlagsValue) | ast.SymbolFlagsAlias), nil, false, false);
+        var evalᴛ1 = reference.Text();
+        return r.hooks.ResolveName(location, evalᴛ1, (ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsExportValue | ast.SymbolFlagsValue) | ast.SymbolFlagsAlias), nil, false, false);
     }
 
     if (r.resolver == nil) {
@@ -111,10 +109,11 @@ internal static ж<ast.Symbol> getReferencedValueSymbol(this ref referenceResolv
         ));
     }
 
-    return r.resolver.Resolve(location, reference.Text(), (ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsExportValue | ast.SymbolFlagsValue) | ast.SymbolFlagsAlias), nil, false, false);
+    var evalᴛ2 = reference.Text();
+    return r.resolver.Resolve(location, evalᴛ2, (ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsExportValue | ast.SymbolFlagsValue) | ast.SymbolFlagsAlias), nil, false, false);
 }
 
-internal static bool isTypeOnlyAliasDeclaration(this ref referenceResolver r, ж<ast.Symbol> symbol) {
+internal static bool isTypeOnlyAliasDeclaration⁔(/*this*/ ref referenceResolver r, ж<ast.Symbol> symbol) {
     if (symbol != nil) {
         if (r.hooks.GetTypeOnlyAliasDeclaration != nil) {
             return r.hooks.GetTypeOnlyAliasDeclaration(symbol, ast.SymbolFlagsValue) != nil;
@@ -146,13 +145,13 @@ internal static bool isTypeOnlyAliasDeclaration(this ref referenceResolver r, ж
     return false;
 }
 
-internal static ж<astꓸDeclaration> getDeclarationOfAliasSymbol(this ref referenceResolver r, ж<ast.Symbol> Ꮡsymbol) {
+internal static ж<astꓸDeclaration> getDeclarationOfAliasSymbol⁔(/*this*/ ref referenceResolver r, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     return core.FindLast<ж<ast.Node>>(symbol.Declarations, ast.IsAliasSymbolDeclaration);
 }
 
-internal static ж<ast.Symbol> getExportSymbolOfValueSymbolIfExported(this ref referenceResolver r, ж<ast.Symbol> Ꮡsymbol) {
+internal static partial ж<ast.Symbol> getExportSymbolOfValueSymbolIfExported⁔(/*this*/ ref referenceResolver r, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if (Ꮡsymbol != nil) {
@@ -167,7 +166,7 @@ internal static ж<ast.Symbol> getExportSymbolOfValueSymbolIfExported(this ref r
     return default;
 }
 
-internal static ж<ast.Node> GetReferencedExportContainer(this ж<referenceResolver> Ꮡr, ж<astꓸIdentifierNode> Ꮡnode, bool prefixLocals) {
+internal static ж<ast.Node> GetReferencedExportContainer⁔(/*this*/ ж<referenceResolver> Ꮡr, ж<astꓸIdentifierNode> Ꮡnode, bool prefixLocals) {
     ref var r = ref Ꮡr.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -193,7 +192,7 @@ internal static ж<ast.Node> GetReferencedExportContainer(this ж<referenceResol
                     return symbolFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
                 }
                 var parentSymbolʗ1 = parentSymbol;
-                var isMatchingContainer = (ж<ast.Node> n) => (n.Kind == ast.KindModuleDeclaration || n.Kind == ast.KindEnumDeclaration) && Ꮡr.Value.getSymbolOfDeclaration(n) == parentSymbolʗ1;
+                var isMatchingContainer = [GoFunc("(*referenceResolver).GetReferencedExportContainer.func1")] (ж<ast.Node> n) => (n.Kind == ast.KindModuleDeclaration || n.Kind == ast.KindEnumDeclaration) && Ꮡr.Value.getSymbolOfDeclaration(n) == parentSymbolʗ1;
                 return ast.FindAncestor(node.Parent, isMatchingContainer);
             }
         }
@@ -202,7 +201,7 @@ internal static ж<ast.Node> GetReferencedExportContainer(this ж<referenceResol
     return default;
 }
 
-internal static ж<astꓸDeclaration> GetReferencedImportDeclaration(this ref referenceResolver r, ж<astꓸIdentifierNode> node) {
+internal static ж<astꓸDeclaration> GetReferencedImportDeclaration⁔(/*this*/ ref referenceResolver r, ж<astꓸIdentifierNode> node) {
     var symbol = r.getReferencedValueSymbol(node, false); if (symbol != nil) {
         if (ast.IsNonLocalAlias(symbol, ast.SymbolFlagsValue) && !r.isTypeOnlyAliasDeclaration(symbol)) {
             return r.getDeclarationOfAliasSymbol(symbol);
@@ -212,33 +211,30 @@ internal static ж<astꓸDeclaration> GetReferencedImportDeclaration(this ref re
     return default;
 }
 
-internal static ж<astꓸDeclaration> GetReferencedValueDeclaration(this ref referenceResolver r, ж<astꓸIdentifierNode> node) {
+internal static ж<astꓸDeclaration> GetReferencedValueDeclaration⁔(/*this*/ ref referenceResolver r, ж<astꓸIdentifierNode> node) {
     var symbol = r.getReferencedValueSymbol(node, false); if (symbol != nil) {
         return r.getExportSymbolOfValueSymbolIfExported(symbol).ValueDeclaration;
     }
     return default;
 }
 
-internal static slice<ж<astꓸDeclaration>> GetReferencedValueDeclarations(this ref referenceResolver r, ж<astꓸIdentifierNode> node) {
-    var declarationsᴷ = new stackAppend<ж<astꓸDeclaration>>(moves: true);
-
+internal static slice<ж<astꓸDeclaration>> GetReferencedValueDeclarations⁔(/*this*/ ref referenceResolver r, ж<astꓸIdentifierNode> node) {
     slice<ж<astꓸDeclaration>> declarations = default;
     var symbol = r.getReferencedValueSymbol(node, false); if (symbol != nil) {
         symbol = r.getExportSymbolOfValueSymbolIfExported(symbol);
         foreach (var (_, declaration) in range(symbol.Declarations)) {
             switch (declaration.Kind) {
             case var ᴛ when ᴛ == ast.KindVariableDeclaration || ᴛ == ast.KindParameter || ᴛ == ast.KindBindingElement || ᴛ == ast.KindPropertyDeclaration || ᴛ == ast.KindPropertyAssignment || ᴛ == ast.KindShorthandPropertyAssignment || ᴛ == ast.KindEnumMember || ᴛ == ast.KindObjectLiteralExpression || ᴛ == ast.KindFunctionDeclaration || ᴛ == ast.KindFunctionExpression || ᴛ == ast.KindArrowFunction || ᴛ == ast.KindClassDeclaration || ᴛ == ast.KindClassExpression || ᴛ == ast.KindEnumDeclaration || ᴛ == ast.KindMethodDeclaration || ᴛ == ast.KindGetAccessor || ᴛ == ast.KindSetAccessor || ᴛ == ast.KindModuleDeclaration: {
-                declarations = append(declarationsᴷ, declarations, declaration);
+                declarations = append(declarations, declaration);
                 break;
             }}
 
         }
     }
-    declarations = move2heap(declarationsᴷ, declarations);
     return declarations;
 }
 
-internal static @string GetElementAccessExpressionName(this ref referenceResolver r, ж<ast.ElementAccessExpression> expression) {
+internal static partial @string GetElementAccessExpressionName⁔(/*this*/ ref referenceResolver r, ж<ast.ElementAccessExpression> expression) {
     if (expression != nil) {
         if (r.hooks.GetElementAccessExpressionName != nil) {
             var (name, ok) = r.hooks.GetElementAccessExpressionName(expression); if (ok) {
@@ -249,7 +245,7 @@ internal static @string GetElementAccessExpressionName(this ref referenceResolve
     return "";
 }
 
-internal static ж<astꓸDeclaration> GetReferencedMemberValueDeclaration(this ref referenceResolver r, ж<ast.Node> Ꮡnode) {
+internal static ж<astꓸDeclaration> GetReferencedMemberValueDeclaration⁔(/*this*/ ref referenceResolver r, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var s = r.getResolvedSymbol(Ꮡnode);
@@ -262,4 +258,4 @@ internal static ж<astꓸDeclaration> GetReferencedMemberValueDeclaration(this r
     return r.getExportSymbolOfValueSymbolIfExported(s).ValueDeclaration;
 }
 
-} // end binderᴛreferenceResolver
+} // end binder_package

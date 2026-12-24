@@ -10,6 +10,7 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using language = go.golang.org.x.text.@internal.language_package;
 // </ImportedTypeAliases>
 
 using go;
@@ -61,15 +62,20 @@ using static go.golang.org.x.text.language_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/coverage.go", "coverage.cs", "ABZGAAYagoKClKyCgoKUqoKCgoKUqIIADR6CgpQACAyCpoKmgsqCgoKClIKylIKCgoKCppSmgoKUpoKClAAEEqKCgpS0tLS0xMTE1LY=", "175-175:1;177-177:2;179-179:3;181-181:4")]
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/language.go", "language.cs", "ABEwgsaCpoKogoK4gsqCgsqigqiCABRogoKUgoKCgqaCgoKUgoKUgsYAABSCgtiCgpSChMaCgpSmgoKCpoKCgqbIpIKCqoCSgqQACyS0gsiiqKKogoKCgqyigpSCgoKUgpQAAiKigIKkgpKAhoKUpIKCpoKCpqyigpSCgIKkgoCCpKqygpSCkoKClAADFoLIgoKClIIACBSCyKKCyoKClKiCzLKClIKosoKUgoKUAAMWooKCpq6iggAGGKKCpgAFFoKCyIKogqiCAAgYgoLKgqiCAAgUgoKsgoLKgqyCqoKsgqqCqoKqggACFIKCrIIACBSCgsiC")]
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/match.go", "match.cs", "ABIogoAAAxjCgoKClIKmggAGHIKCAAIiosbCgoKCloKCgoKChpSCgoL+goKCgoCEvoKCgoKUlMoAGMACgoKCgoKUrIKEhKbKooSCgqqihoKUgqbKgoKUgoLGgoKUgpSsgriClIKCmLKCkoKUhrKCgoK+koKClIKCgoKUgoKUzoKCggADEoaCgoKUlJTKooKygoSCgoKWhoKYloKCgoK4hpSCgqaCsoKCqIKCgoKCgpS4goKUlAAUQqSCgpaCloKCgqaGlIKIgpSCgoQAAxCCgoKUqoKCgpSogoKClKaCgoKUpoKCgpSogoKClKiCgoKCgoKCgoKC2IKigqaqgpSCgoKCgoKCpoLKqIaqgoKCpsqGgoKCqKKCgoKUgg==", "21-21:1;402-420:1", "", "170=VariantOrPrivateUseTags/1/2/2,VariantOrPrivateUseTags/2/2/2")]
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/parse.go", "parse.cs", "ABhEggAEFuKCgoK4koKUgoKUAAgaogAEGuKCgoK4goKUggAIBpTCgqS0tLS0goKUtIKClLSCgsaCgsiCyKaCAAES0oKCgoK4gqaCgoKmloKCgoKUqIKCgoaCloK4gpSC6oKClKaCgpSqAA4agqaCpoKC", "47-52:1;90-95:1;161-167:1", "", "", "", "38:21,39:13,78:21,79:13,174:21,175:13")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/coverage.go", "coverage.cs", "ABVGAAQagoKClKyCgoKUqoKCgoKUqIIACR6CgpTMgqaCpoKqgoKCgpSCspSCgoKCgqaUpoKClKaCgpQAAhKigoKUtLS0tMTExNS2", "175-175:1;177-177:2;179-179:3;181-181:4")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/language.go", "language.cs", "ABAwgqaCpoKogoKYgqqCgqqigqiCABJogoKUgoKCgqaCgoKUgoKUgsYAABSCgtiCgpSChMaCgpSmgoKCpoKCgqaopIKCqoCSgqQACSSUgqiiqKKogoKCgqyigpSCgoKUgpQAAiKigIKkgpKAhoKUpIKCpoKCpqyigpSCgIKkgoCCpKqigpSCkoKClAACFoKogoKClIIABhSCqKKCqoKClKiCrLKClIKoooKUgoKUAAIWooKCpq6iggAEGKKCpgAFFoKCqIKogqiCAAYYgoKqgqiCAAYUgoKsgoKqgqyCqoKsgqqCqoKqggACFIKCrIIABhSCgqiC")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/match.go", "match.cs", "ABIogoAAAxjCgoKClIKmggAGHIKCAAIioqbCgoKCloKCgoKChpSCgoL+goKCgoCEzoKCgoKUlKoAGMACgoKCgoKUvIKEhKaqooSCgqqihoKUgqaqgoKUgoKmgoKUgpSsgriClIKCmLKCkoKUhrKCgoK+koKClIKCgoKUgoKUzoKCggADEoaCgoKUlJSqooKygoSCgoKWhoKYloKCgoK4hpSCgqaCsoKCqIKCgoKCgpS4goKUlAAQQqSCgpaCloKCgqaGlIKIgpSCgoQAAxCCgoKUqoKCgpSogoKClKaCgoKUpoKCgpSogoKClKiCgoKCgoKCgoKCuIKigqaqgpSCgoKCgoKCpoLKqIaqgoKCpsqGgoKCqKKCgoKUgg==", "21-21:1;402-420:1", "", "166=VariantOrPrivateUseTags/1/2/2,VariantOrPrivateUseTags/2/2/2")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/parse.go", "parse.cs", "ABdEggACFqKCgoK4koKUgoKUAAIaogACGqKCgoK4goKUgqaUwoKktLS0tIKClLSCgpS0goLGgoLIgsimggABEoKCgoKCuIKmgoKCppaCgoKClKiCgoKGgpaCuIKUgqqCgpSmgoKUqgAMGoKmgqaCgg==", "47-52:1;90-95:1;161-167:1", "", "", "", "31:51,32:9,59:53,60:9,144:55,145:9")]
 [assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/tables.go", "tables.cs", "ACpkAC9sABk6AHPsAQAcOg==")]
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/tags.go", "tags.cs", "AAwagoKClMqCgoKUyoKCgpSqgoKClKqCgoKUqISUkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKS")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/language/tags.go", "tags.cs", "AAsagoKClKqCgoKUqoKCgpSqgoKClKqCgoKUqISUkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKS")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.text;
+
+using static go.golang.org.x.text.language_package;
+using language = go.golang.org.x.text.@internal.language_package;
+using ꓸꓸꓸTag = variadic<language_package.Tag>;
+using ꓸꓸꓸany = variadic<any>;
 
 [GoPackage("language", ImportPath = "golang.org/x/text/language")]
 public static partial class language_package
@@ -104,6 +110,13 @@ public static partial class language_package
     public partial struct Variant {}
     public partial struct matcher {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -145,3 +158,102 @@ public static partial class language_package
 [GoMethodHost(typeof(language_package.matcher)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class languageᴛmatcher;
 [GoMethodHost(typeof(language_package.tagSort)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class languageᴛtagSort;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class languageᴛBase {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string String(this Base b) => language_package.String⁔(b);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string ISO3(this Base b) => language_package.ISO3⁔(b);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static bool IsPrivateUse(this Base b) => language_package.IsPrivateUse⁔(b);
+}
+partial class languageᴛCanonType {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static Tag Make(this CanonType c, @string s) => language_package.Make⁔(c, s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Tag, error) Canonicalize(this CanonType c, Tag tʗp) => language_package.Canonicalize⁔(c, tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Tag t, error err) Parse(this CanonType c, @string s) => language_package.Parse⁔(c, s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Tag t, error err) Compose(this CanonType c, params ꓸꓸꓸany partʗp) => language_package.Compose⁔(c, partʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static Tag MustParse(this CanonType c, @string s) => language_package.MustParse⁔(c, s);
+}
+partial class languageᴛConfidence {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string String(this Confidence c) => language_package.String⁔(c);
+}
+partial class languageᴛExtension {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string String(this Extension e) => language_package.String⁔(e);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static byte Type(this Extension e) => language_package.Type⁔(e);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static slice<@string> Tokens(this Extension e) => language_package.Tokens⁔(e);
+}
+partial class languageᴛRegion {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string String(this Region r) => language_package.String⁔(r);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string ISO3(this Region r) => language_package.ISO3⁔(r);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static nint M49(this Region r) => language_package.M49⁔(r);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static bool IsPrivateUse(this Region r) => language_package.IsPrivateUse⁔(r);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static bool IsCountry(this Region r) => language_package.IsCountry⁔(r);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static bool IsGroup(this Region r) => language_package.IsGroup⁔(r);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static bool Contains(this Region r, Region c) => language_package.Contains⁔(r, c);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Region, error) TLD(this Region r) => language_package.TLD⁔(r);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static Region Canonicalize(this Region r) => language_package.Canonicalize⁔(r);
+}
+partial class languageᴛScript {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string String(this Script s) => language_package.String⁔(s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static bool IsPrivateUse(this Script s) => language_package.IsPrivateUse⁔(s);
+}
+partial class languageᴛTag {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static language.Tag tag(this ж<Tag> Ꮡt) => language_package.tag⁔(Ꮡt);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static bool isCompact(this ж<Tag> Ꮡt) => language_package.isCompact⁔(Ꮡt);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static language.Language lang(this ж<Tag> Ꮡt) => language_package.lang⁔(Ꮡt);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static language.Region region(this ж<Tag> Ꮡt) => language_package.region⁔(Ꮡt);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static language.Script script(this ж<Tag> Ꮡt) => language_package.script⁔(Ꮡt);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Base b, Script s, Region r) Raw(this Tag tʗp) => language_package.Raw⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static bool IsRoot(this Tag t) => language_package.IsRoot⁔(t);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string String(this Tag tʗp) => language_package.String⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (slice<byte> text, error err) MarshalText(this Tag tʗp) => language_package.MarshalText⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static error UnmarshalText(this ref Tag t, slice<byte> text) => language_package.UnmarshalText⁔(ref t, text);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Base, Confidence) Base(this Tag tʗp) => language_package.Base⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Script, Confidence) Script(this Tag tʗp) => language_package.Script⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Region, Confidence) Region(this Tag tʗp) => language_package.Region⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static slice<Variant> Variants(this Tag tʗp) => language_package.Variants⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static Tag Parent(this Tag t) => language_package.Parent⁔(t);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Extension ext, bool ok) Extension(this Tag tʗp, byte x) => language_package.Extension⁔(tʗp, x);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static slice<Extension> Extensions(this Tag tʗp) => language_package.Extensions⁔(tʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string TypeForKey(this Tag tʗp, @string key) => language_package.TypeForKey⁔(tʗp, key);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Tag, error) SetTypeForKey(this Tag tʗp, @string key, @string value) => language_package.SetTypeForKey⁔(tʗp, key, value);
+}
+partial class languageᴛVariant {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static @string String(this Variant v) => language_package.String⁔(v);
+}
+partial class languageᴛallSubtags {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Region> Regions(this allSubtags s) => language_package.Regions⁔(s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Script> Scripts(this allSubtags s) => language_package.Scripts⁔(s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Base> BaseLanguages(this allSubtags s) => language_package.BaseLanguages⁔(s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Tag> Tags(this allSubtags s) => language_package.Tags⁔(s);
+}
+partial class languageᴛbases {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static nint Len(this bases b) => language_package.Len⁔(b);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void Swap(this bases b, nint i, nint j) => language_package.Swap⁔(b, i, j);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static bool Less(this bases b, nint i, nint j) => language_package.Less⁔(b, i, j);
+}
+partial class languageᴛbestMatch {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void update(this ref bestMatch m, ж<haveTag> Ꮡhave, language.Tag tag, language.Script maxScript, language.Region maxRegion, bool pin) => language_package.update⁔(ref m, Ꮡhave, tag, maxScript, maxRegion, pin);
+}
+partial class languageᴛcoverage {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Tag> Tags(this ref coverage s) => language_package.Tags⁔(ref s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Base> BaseLanguages(this ref coverage s) => language_package.BaseLanguages⁔(ref s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Script> Scripts(this ref coverage s) => language_package.Scripts⁔(ref s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static slice<Region> Regions(this ref coverage s) => language_package.Regions⁔(ref s);
+}
+partial class languageᴛmatchHeader {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void addIfNew(this ref matchHeader h, haveTag nʗp, bool exact) => language_package.addIfNew⁔(ref h, nʗp, exact);
+}
+partial class languageᴛmatcher {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] public static (Tag t, nint index, Confidence c) Match(this ref matcher m, params ꓸꓸꓸTag wantʗp) => language_package.Match⁔(ref m, wantʗp);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static ж<matchHeader> header(this ref matcher m, language.Language l) => language_package.header⁔(ref m, l);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static (ж<haveTag> got, language.Tag orig, Confidence c) getBest(this ref matcher m, params ꓸꓸꓸTag wantʗp) => language_package.getBest⁔(ref m, wantʗp);
+}
+partial class languageᴛtagSort {
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static nint Len(this ref tagSort s) => language_package.Len⁔(ref s);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static bool Less(this ref tagSort s, nint i, nint j) => language_package.Less⁔(ref s, i, j);
+    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining), global::System.Diagnostics.StackTraceHidden, global::System.Diagnostics.DebuggerStepThrough] internal static void Swap(this ref tagSort s, nint i, nint j) => language_package.Swap⁔(ref s, i, j);
+}
+// </MethodForwarders>

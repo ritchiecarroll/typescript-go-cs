@@ -50,7 +50,8 @@ internal static error marshalValueAny(ж<jsontext.Encoder> enc, any val, ж<json
     v.Value.Set(reflect.ValueOf(val));
     var marshal = lookupArshaler(v.Value.Type()).marshal;
     if (mo.Marshalers != nil) {
-        (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, v.Value.Type());
+        var evalᴛ1 = v.Value.Type();
+        (marshal, _) = mo.Marshalers._<ж<Marshalers>>().lookup(marshal, evalᴛ1);
     }
     return marshal(enc, v, Ꮡmo);
 }
@@ -59,12 +60,12 @@ internal static (any, error) unmarshalValueAny(ж<jsontext.Decoder> dec, ref jso
     var k = dec.PeekKind();
     switch (k) {
     case var ᴛ when ᴛ == (jsontext.Kind)((rune)'{'): {
-        var (ᴛ1, ᴛ2) = unmarshalObjectAny(dec, ref uo);
-        return (ᴛ1, ᴛ2);
+        var (ᴛ3, ᴛ4) = unmarshalObjectAny(dec, ref uo);
+        return (ᴛ3, ᴛ4);
     }
     case var ᴛ when ᴛ == (jsontext.Kind)((rune)'['): {
-        var (ᴛ1, ᴛ2) = unmarshalArrayAny(dec, ref uo);
-        return (ᴛ1, ᴛ2);
+        var (ᴛ5, ᴛ6) = unmarshalArrayAny(dec, ref uo);
+        return (ᴛ5, ᴛ6);
     }
     default: {
         var xd = export.Decoder(dec);
@@ -96,7 +97,8 @@ internal static (any, error) unmarshalValueAny(ж<jsontext.Decoder> dec, ref jso
             }
             var (fv, errΔ2) = strconv.ParseFloat((@string)(slice<byte>)val, 64);
             if (errΔ2 != nil) {
-                return (fv, newUnmarshalErrorAfterWithValue(dec, float64Type, errors.Unwrap(errΔ2)));
+                var evalᴛ1 = errors.Unwrap(errΔ2);
+                return (fv, newUnmarshalErrorAfterWithValue(dec, float64Type, evalᴛ1));
             }
             return (fv, default);
         }
@@ -110,87 +112,82 @@ internal static (any, error) unmarshalValueAny(ж<jsontext.Decoder> dec, ref jso
 
 }
 
-internal static error marshalObjectAny(ж<jsontext.Encoder> enc, map<@string, any> obj, ж<jsonopts.Struct> Ꮡmo) {
-    GoFrame ᒐ = default;
-    try {
-        ref var mo = ref Ꮡmo.DerefOrNull();
+internal static error marshalObjectAny(ж<jsontext.Encoder> enc, map<@string, any> obj, ж<jsonopts.Struct> Ꮡmo) { GoFrame ᒐ = default; try {
+    ref var mo = ref Ꮡmo.DerefOrNull();
 
-        var xe = export.Encoder(enc);
-        if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
-            ref var v = ref heap<reflect.Value>(reflect.ValueOf(obj), out var Ꮡv);
-            var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), v); if (err != nil) {
-                return newMarshalErrorBefore(enc, mapStringAnyType, err);
-            }
-            defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, v, ref ᒐ);
+    var xe = export.Encoder(enc);
+    if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
+        ref var v = ref heap<reflect.Value>(reflect.ValueOf(obj), out var Ꮡv);
+        var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), v); if (err != nil) {
+            return newMarshalErrorBefore(enc, mapStringAnyType, err);
         }
-
-        if (len(obj) == 0) {
-            if (mo.Flags.Get(jsonflags.FormatNilMapAsNull) && obj == nil) {
-                return enc.WriteToken(jsontext.Null);
-            }
-            if (!mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
-                xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'{'), ((@string)"{}").ꓸꓸꓸ);
-                xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
-                if (xe.NeedFlush()) {
-                    return xe.Flush();
-                }
-                return default;
-            }
-        }
-
-        {
-            var err = enc.WriteToken(jsontext.BeginObject); if (err != nil) {
-                return err;
-            }
-        }
-        if (!mo.Flags.Get(jsonflags.AllowInvalidUTF8)) {
-            xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.DisableNamespace();
-        }
-        if (!mo.Flags.Get(jsonflags.Deterministic) || len(obj) <= 1) {
-            foreach (var (name, val) in obj) {
-                {
-                    var err = enc.WriteToken(jsontext.String(name)); if (err != nil) {
-                        return err;
-                    }
-                }
-                {
-                    var err = marshalValueAny(enc, val, Ꮡmo); if (err != nil) {
-                        return err;
-                    }
-                }
-            }
-        } else {
-            var names = getStrings(len(obj));
-            nint i = default;
-            foreach (var (name, _) in obj) {
-                (names.ValueSlot)[i] = name;
-                i++;
-            }
-            slices.Sort<stringSlice, @string>(names.ValueSlot);
-            foreach (var (_, name) in range<@string>(names.ValueSlot)) {
-                {
-                    var err = enc.WriteToken(jsontext.String(name)); if (err != nil) {
-                        return err;
-                    }
-                }
-                {
-                    var err = marshalValueAny(enc, obj[name], Ꮡmo); if (err != nil) {
-                        return err;
-                    }
-                }
-            }
-            putStrings(names);
-        }
-        {
-            var err = enc.WriteToken(jsontext.EndObject); if (err != nil) {
-                return err;
-            }
-        }
-        return default;
+        defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, v, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    if (len(obj) == 0) {
+        if (mo.Flags.Get(jsonflags.FormatNilMapAsNull) && obj == nil) {
+            return enc.WriteToken(jsontext.Null);
+        }
+        if (!mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
+            xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'{'), ((@string)"{}").ꓸꓸꓸ);
+            xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
+            if (xe.NeedFlush()) {
+                return xe.Flush();
+            }
+            return default;
+        }
+    }
+
+    {
+        var err = enc.WriteToken(jsontext.BeginObject); if (err != nil) {
+            return err;
+        }
+    }
+    if (!mo.Flags.Get(jsonflags.AllowInvalidUTF8)) {
+        xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.DisableNamespace();
+    }
+    if (!mo.Flags.Get(jsonflags.Deterministic) || len(obj) <= 1) {
+        foreach (var (name, val) in obj) {
+            {
+                var err = enc.WriteToken(jsontext.String(name)); if (err != nil) {
+                    return err;
+                }
+            }
+            {
+                var err = marshalValueAny(enc, val, Ꮡmo); if (err != nil) {
+                    return err;
+                }
+            }
+        }
+    } else {
+        var names = getStrings(len(obj));
+        nint i = default;
+        foreach (var (name, _) in obj) {
+            (names.ValueSlot)[i] = name;
+            i++;
+        }
+        slices.Sort<stringSlice, @string>(names.ValueSlot);
+        foreach (var (_, name) in range<@string>(names.ValueSlot)) {
+            {
+                var err = enc.WriteToken(jsontext.String(name)); if (err != nil) {
+                    return err;
+                }
+            }
+            {
+                var err = marshalValueAny(enc, obj[name], Ꮡmo); if (err != nil) {
+                    return err;
+                }
+            }
+        }
+        putStrings(names);
+    }
+    {
+        var err = enc.WriteToken(jsontext.EndObject); if (err != nil) {
+            return err;
+        }
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static (map<@string, any>, error) unmarshalObjectAny(ж<jsontext.Decoder> Ꮡdec, ref jsonopts.Struct uo) {
     ref var dec = ref Ꮡdec.DerefOrNull();
@@ -209,7 +206,7 @@ internal static (map<@string, any>, error) unmarshalObjectAny(ж<jsontext.Decode
 
     var obj = new map<@string, any>();
     if (!uo.Flags.Get(jsonflags.AllowInvalidUTF8)) {
-        Ꮡ(export.Decoder(Ꮡdec).Tokens).ᏑLast.DisableNamespace();
+        export.Decoder(Ꮡdec).of(jsontext.decoderState.ᏑTokens).ᏑLast.DisableNamespace();
     }
     error errUnmarshal = default;
     while (Ꮡdec.PeekKind() != (rune)'}') {
@@ -242,54 +239,49 @@ internal static (map<@string, any>, error) unmarshalObjectAny(ж<jsontext.Decode
     return (obj, errUnmarshal);
 }
 
-internal static error marshalArrayAny(ж<jsontext.Encoder> enc, slice<any> arr, ж<jsonopts.Struct> Ꮡmo) {
-    GoFrame ᒐ = default;
-    try {
-        ref var mo = ref Ꮡmo.DerefOrNull();
+internal static error marshalArrayAny(ж<jsontext.Encoder> enc, slice<any> arr, ж<jsonopts.Struct> Ꮡmo) { GoFrame ᒐ = default; try {
+    ref var mo = ref Ꮡmo.DerefOrNull();
 
-        var xe = export.Encoder(enc);
-        if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
-            ref var v = ref heap<reflect.Value>(reflect.ValueOf(arr), out var Ꮡv);
-            var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), v); if (err != nil) {
-                return newMarshalErrorBefore(enc, sliceAnyType, err);
-            }
-            defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, v, ref ᒐ);
+    var xe = export.Encoder(enc);
+    if (xe.Tokens.Depth() > startDetectingCyclesAfter) {
+        ref var v = ref heap<reflect.Value>(reflect.ValueOf(arr), out var Ꮡv);
+        var err = visitPointer(ref (xe.ᏑSeenPointers).DerefOrNull(), v); if (err != nil) {
+            return newMarshalErrorBefore(enc, sliceAnyType, err);
         }
-
-        if (len(arr) == 0) {
-            if (mo.Flags.Get(jsonflags.FormatNilSliceAsNull) && arr == nil) {
-                return enc.WriteToken(jsontext.Null);
-            }
-            if (!mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
-                xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'['), ((@string)"[]").ꓸꓸꓸ);
-                xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
-                if (xe.NeedFlush()) {
-                    return xe.Flush();
-                }
-                return default;
-            }
-        }
-
-        {
-            var err = enc.WriteToken(jsontext.BeginArray); if (err != nil) {
-                return err;
-            }
-        }
-        foreach (var (_, val) in range(arr)) {
-            var err = marshalValueAny(enc, val, Ꮡmo); if (err != nil) {
-                return err;
-            }
-        }
-        {
-            var err = enc.WriteToken(jsontext.EndArray); if (err != nil) {
-                return err;
-            }
-        }
-        return default;
+        defer((ᴛ1, ᴛ2) => leavePointer(ref ᴛ1.DerefOrNull(), ᴛ2), xe.ᏑSeenPointers, v, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    if (len(arr) == 0) {
+        if (mo.Flags.Get(jsonflags.FormatNilSliceAsNull) && arr == nil) {
+            return enc.WriteToken(jsontext.Null);
+        }
+        if (!mo.Flags.Get(jsonflags.AnyWhitespace) && !xe.Tokens.Last.NeedObjectName()) {
+            xe.Buf = append(xe.Tokens.MayAppendDelim(xe.Buf, (rune)'['), ((@string)"[]").ꓸꓸꓸ);
+            xe.of(jsontext.encoderState.ᏑTokens).ᏑLast.Increment();
+            if (xe.NeedFlush()) {
+                return xe.Flush();
+            }
+            return default;
+        }
+    }
+
+    {
+        var err = enc.WriteToken(jsontext.BeginArray); if (err != nil) {
+            return err;
+        }
+    }
+    foreach (var (_, val) in range(arr)) {
+        var err = marshalValueAny(enc, val, Ꮡmo); if (err != nil) {
+            return err;
+        }
+    }
+    {
+        var err = enc.WriteToken(jsontext.EndArray); if (err != nil) {
+            return err;
+        }
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static (slice<any>, error) unmarshalArrayAny(ж<jsontext.Decoder> dec, ref jsonopts.Struct uo) {
     {

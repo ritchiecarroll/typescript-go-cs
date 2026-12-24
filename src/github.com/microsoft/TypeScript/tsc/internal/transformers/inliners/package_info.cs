@@ -11,10 +11,14 @@
 
 // <ImportedTypeAliases>
 global using astꓸExpression = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Node;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.inliners_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -42,6 +46,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.inlin
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(go.github.com.microsoft.TypeScript.tsc.@internal.core_package.CompilerOptions))]
@@ -54,11 +63,15 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.inlin
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/inliners/constenum.go", "constenum.cs", "ABYsooKCgpSCxqKUgoKClIKCgpSCgpSUgoKClMa0goKClMiCgoKCgqaUxsaCgoKCgoKClIKClIKC")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/inliners/constenum.go", "constenum.cs", "ABUsooKCgpSCpqKUgoKClIKCgpSCgpSUgoKClMa0goKClMiCgoKCgqaUxqaCgoKCgoKClIKClIKC")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.transformers;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.inliners_package;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("inliners", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/transformers/inliners")]
 public static partial class inliners_package
 {
@@ -69,7 +82,7 @@ public static partial class inliners_package
     // via declarations below.
 
     // <TypeAccessibility>
-    public partial struct ConstEnumInliningTransformer {}
+    [GoBoxViews] public partial struct ConstEnumInliningTransformer {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -97,5 +110,15 @@ public static partial class inliners_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(inliners_package.ConstEnumInliningTransformer)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class inlinersᴛConstEnumInliningTransformer;
+[GoMethodHost(typeof(inliners_package.ConstEnumInliningTransformer)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class inlinersᴛConstEnumInliningTransformer;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class inlinersᴛConstEnumInliningTransformer {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visit(this ref ConstEnumInliningTransformer tx, ж<ast.Node> Ꮡnode) => inliners_package.visit⁔(ref tx, Ꮡnode);
+}
+// </MethodForwarders>

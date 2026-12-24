@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.glob_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -36,18 +39,23 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.glob_package;
 // this way is what keeps startup free of reflection.
 
 // <InterfaceImplementations>
-[assembly: GoImplement<anyChar, element>]
-[assembly: GoImplement<charRange, element>]
-[assembly: GoImplement<group, element>]
-[assembly: GoImplement<literal, element>]
-[assembly: GoImplement<slash, element>]
-[assembly: GoImplement<star, element>]
-[assembly: GoImplement<starStar, element>]
+[assembly: GoImplement<anyChar, fmt_package.Stringer>]
+[assembly: GoImplement<charRange, fmt_package.Stringer>]
+[assembly: GoImplement<group, fmt_package.Stringer>]
+[assembly: GoImplement<literal, fmt_package.Stringer>]
+[assembly: GoImplement<slash, fmt_package.Stringer>]
+[assembly: GoImplement<star, fmt_package.Stringer>]
+[assembly: GoImplement<starStar, fmt_package.Stringer>]
 [assembly: GoImplement<strings_package.Builder, io_package.Writer>(Pointer = true)]
 // </InterfaceImplementations>
 
 // <ImplicitConversions>
 // </ImplicitConversions>
+
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
 
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
@@ -61,11 +69,14 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.glob_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/glob/glob.go", "glob.cs", "ABZegoKmgoKClIK2goKUgoKUgraCtoKCgoKClIKUgpSCtoKUtoKClIKCgpSCgpSCgpSCgoKUgoKUgrbGqIKCgoSUtMaograCgoKUlIKClIKmgoKClAAbKLKysrKyooKClMaCyILGgoKCgpSClIIABBSCqIKqgoKUlKaClLaClIKCgoKmgpaCqoKCgoKmgsiClLqCgoKCgoKmpoKUgoKUxsisooKClIKCgqY=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/glob/glob.go", "glob.cs", "ABVegoKmgoKClIK2goKUgoKUgraCtoKCgoKClIKUgpSCtoKUtoKClIKCgpSCgpSCgpSCgoKUgoKUgrbGqIKCgoSUtMaogpaCgoKUlIKClIKmgoKClAAXKIKCgoKCgoKClKaCqIKmgoKCgpSClIIABBSCqIKqgoKUlKaClLaClIKCgoKmgpaCqoKCgoKmgsiClLqCgoKCgoKmpoKUgoKUxsisooKClIKCgqY=")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.glob_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("glob", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/glob")]
 public static partial class glob_package
 {
@@ -108,12 +119,45 @@ public static partial class glob_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(glob_package.Glob)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛGlob;
-[GoMethodHost(typeof(glob_package.anyChar)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛanyChar;
-[GoMethodHost(typeof(glob_package.charRange)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛcharRange;
-[GoMethodHost(typeof(glob_package.group)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛgroup;
-[GoMethodHost(typeof(glob_package.literal)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛliteral;
-[GoMethodHost(typeof(glob_package.slash)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛslash;
-[GoMethodHost(typeof(glob_package.star)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛstar;
-[GoMethodHost(typeof(glob_package.starStar)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class globᴛstarStar;
+[GoMethodHost(typeof(glob_package.Glob)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛGlob;
+[GoMethodHost(typeof(glob_package.anyChar)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛanyChar;
+[GoMethodHost(typeof(glob_package.charRange)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛcharRange;
+[GoMethodHost(typeof(glob_package.group)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛgroup;
+[GoMethodHost(typeof(glob_package.literal)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛliteral;
+[GoMethodHost(typeof(glob_package.slash)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛslash;
+[GoMethodHost(typeof(glob_package.star)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛstar;
+[GoMethodHost(typeof(glob_package.starStar)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class globᴛstarStar;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class globᴛGlob {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string parseLiteral(this ref Glob g, @string pattern, bool nested) => glob_package.parseLiteral⁔(ref g, pattern, nested);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ref Glob g) => glob_package.String⁔(ref g);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Match(this ref Glob g, @string input) => glob_package.Match⁔(ref g, input);
+}
+partial class globᴛanyChar {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this anyChar a) => glob_package.String⁔(a);
+}
+partial class globᴛcharRange {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this charRange r) => glob_package.String⁔(r);
+}
+partial class globᴛgroup {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this group g) => glob_package.String⁔(g);
+}
+partial class globᴛliteral {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this literal l) => glob_package.String⁔(l);
+}
+partial class globᴛslash {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this slash s) => glob_package.String⁔(s);
+}
+partial class globᴛstar {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this star s) => glob_package.String⁔(s);
+}
+partial class globᴛstarStar {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this starStar s) => glob_package.String⁔(s);
+}
+// </MethodForwarders>

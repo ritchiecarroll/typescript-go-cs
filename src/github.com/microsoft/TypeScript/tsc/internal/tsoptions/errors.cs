@@ -10,9 +10,7 @@ using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package
 using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
-using ꓸꓸꓸany = Span<any>;
-using tsoptions = tsoptions_package;
-using static tsoptions_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class tsoptions_package {
 
@@ -29,7 +27,7 @@ internal static @string formatEnumTypeKeys(ж<CommandLineOption> Ꮡopt, slice<@
     ref var opt = ref Ꮡopt.DerefOrNull();
 
     if (opt.DeprecatedKeys() != nil) {
-        keys = core.Filter(keys, (@string key) => !Ꮡopt.Value.DeprecatedKeys().Has(key));
+        keys = core.Filter(keys, [GoFunc("formatEnumTypeKeys.func1")] (@string key) => !Ꮡopt.Value.DeprecatedKeys().Has(key));
     }
     return "'"u8 + strings.Join(keys, "', '") + "'"u8;
 }
@@ -51,10 +49,8 @@ internal static @string getCompilerOptionValueTypeString(ж<CommandLineOption> �
 
 }
 
-} partial class tsoptionsᴛcommandLineParser {
-
-internal static ж<ast.Diagnostic> createUnknownOptionError(this ref commandLineParser parser, @string unknownOption, @string unknownOptionErrorText, ж<ast.Node> node, ж<ast.SourceFile> sourceFile) {
-    return tsoptions.createUnknownOptionError(
+internal static ж<ast.Diagnostic> createUnknownOptionError⁔(/*this*/ ref commandLineParser parser, @string unknownOption, @string unknownOptionErrorText, ж<ast.Node> node, ж<ast.SourceFile> sourceFile) {
+    return createUnknownOptionError(
         unknownOption,
         parser.UnknownOptionDiagnostic(),
         unknownOptionErrorText,
@@ -65,13 +61,12 @@ internal static ж<ast.Diagnostic> createUnknownOptionError(this ref commandLine
         commandLineOptionsToMap(parser.workerDiagnostics.didYouMean.OptionDeclarations));
 }
 
-} partial class tsoptions_package {
-
 internal static ж<ast.Diagnostic> createUnknownOptionError(@string unknownOption, ж<diagnostics.Message> unknownOptionDiagnostic, @string unknownOptionErrorText, ж<ast.Node> node, ж<ast.SourceFile> sourceFile, ж<AlternateModeDiagnostics> ᏑalternateMode, ж<diagnostics.Message> unknownDidYouMeanDiagnostic, CommandLineOptionNameMap optionsNameMap) {
     ref var alternateMode = ref ᏑalternateMode.DerefOrNull();
 
     if (ᏑalternateMode != nil && alternateMode.optionsNameMap != nil) {
-        var otherOption = alternateMode.optionsNameMap.Get(strings.ToLower(unknownOption));
+        var evalᴛ1 = strings.ToLower(unknownOption);
+        var otherOption = alternateMode.optionsNameMap.Get(evalᴛ1);
         if (otherOption != nil) {
             var diagnostic = alternateMode.diagnostic;
             if (otherOption.Name == "build"u8) {
@@ -92,7 +87,7 @@ internal static ж<ast.Diagnostic> createUnknownOptionError(@string unknownOptio
 }
 
 public static ж<ast.Diagnostic> CreateDiagnosticForNodeInSourceFile(ж<ast.SourceFile> ᏑsourceFile, ж<ast.Node> Ꮡnode, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp;
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -100,7 +95,7 @@ public static ж<ast.Diagnostic> CreateDiagnosticForNodeInSourceFile(ж<ast.Sour
 }
 
 public static ж<ast.Diagnostic> CreateDiagnosticForNodeInSourceFileOrCompilerDiagnostic(ж<ast.SourceFile> sourceFile, ж<ast.Node> node, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     if (sourceFile != nil && node != nil) {
         return CreateDiagnosticForNodeInSourceFile(sourceFile, node, message, args.ꓸꓸꓸ);

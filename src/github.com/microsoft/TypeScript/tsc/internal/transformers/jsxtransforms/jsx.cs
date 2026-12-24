@@ -15,7 +15,6 @@ using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transforme
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
 using unicode;
-using static jsxtransforms_package;
 
 partial class jsxtransforms_package {
 
@@ -42,9 +41,7 @@ public static ж<transformers.Transformer> NewJSXTransformer(ж<transformers.Tra
     return tx.of(JSXTransformer.ᏑTransformer).NewTransformer(tx.visit, emitContext);
 }
 
-} partial class jsxtransformsᴛJSXTransformer {
-
-internal static ж<ast.Node> getCurrentFileNameExpression(this ref JSXTransformer tx) {
+internal static ж<ast.Node> getCurrentFileNameExpression⁔(/*this*/ ref JSXTransformer tx) {
     if (tx.filenameDeclaration != nil) {
         return tx.filenameDeclaration.AsVariableDeclaration().Name();
     }
@@ -59,7 +56,7 @@ internal static ж<ast.Node> getCurrentFileNameExpression(this ref JSXTransforme
     return d.AsVariableDeclaration().Name();
 }
 
-internal static @string getJsxFactoryCalleePrimitive(this ref JSXTransformer tx, bool isStaticChildren) {
+internal static @string getJsxFactoryCalleePrimitive⁔(/*this*/ ref JSXTransformer tx, bool isStaticChildren) {
     if (tx.compilerOptions.Jsx == core.JsxEmitReactJSXDev) {
         return "jsxDEV";
     }
@@ -69,16 +66,16 @@ internal static @string getJsxFactoryCalleePrimitive(this ref JSXTransformer tx,
     return "jsx";
 }
 
-internal static ж<ast.Node> getJsxFactoryCallee(this ref JSXTransformer tx, bool isStaticChildren) {
+internal static ж<ast.Node> getJsxFactoryCallee⁔(/*this*/ ref JSXTransformer tx, bool isStaticChildren) {
     @string t = tx.getJsxFactoryCalleePrimitive(isStaticChildren);
     return tx.getImplicitImportForName(t);
 }
 
-internal static ж<ast.Node> getImplicitJsxFragmentReference(this ref JSXTransformer tx) {
+internal static partial ж<ast.Node> getImplicitJsxFragmentReference⁔(/*this*/ ref JSXTransformer tx) {
     return tx.getImplicitImportForName("Fragment");
 }
 
-internal static ж<ast.Node> getImplicitImportForName(this ref JSXTransformer tx, @string name) {
+internal static partial ж<ast.Node> getImplicitImportForName⁔(/*this*/ ref JSXTransformer tx, @string name) {
     @string importSource = tx.importSpecifier;
     if (name != "createElement"u8) {
         importSource = ast.GetJSXRuntimeImport(importSource, tx.compilerOptions);
@@ -103,11 +100,11 @@ internal static ж<ast.Node> getImplicitImportForName(this ref JSXTransformer tx
     return specifier.Name();
 }
 
-internal static void setInChild(this ref JSXTransformer tx, bool v) {
+internal static void setInChild⁔(/*this*/ ref JSXTransformer tx, bool v) {
     tx.inJsxChild = v;
 }
 
-internal static ж<ast.Node> visit(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -152,8 +149,6 @@ internal static ж<ast.Node> visit(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> �
     return Ꮡtx.of(JSXTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode);
 }
 
-} partial class jsxtransforms_package {
-
 internal static bool hasKeyAfterPropsSpread(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -172,15 +167,13 @@ internal static bool hasKeyAfterPropsSpread(ж<ast.Node> Ꮡnode) {
     return false;
 }
 
-} partial class jsxtransformsᴛJSXTransformer {
-
-internal static bool shouldUseCreateElement(this ref JSXTransformer tx, ж<ast.Node> node) {
+internal static bool shouldUseCreateElement⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> node) {
     return len(tx.importSpecifier) == 0 || hasKeyAfterPropsSpread(node);
 }
 
-} partial class jsxtransforms_package {
-
 internal static slice<ж<ast.Node>> insertStatementAfterPrologue<T>(slice<ж<ast.Node>> to, ж<ast.Node> statement, Func<T, ж<ast.Node>, bool> isPrologueDirective, T callee) {
+    callee = callee.ΔCopy();
+
     if (statement == nil) {
         return to;
     }
@@ -193,17 +186,13 @@ internal static slice<ж<ast.Node>> insertStatementAfterPrologue<T>(slice<ж<ast
     return slices.Insert(to, statementIdx, statement);
 }
 
-} partial class jsxtransformsᴛJSXTransformer {
-
-internal static bool isAnyPrologueDirective(this ref JSXTransformer tx, ж<ast.Node> node) {
+internal static bool isAnyPrologueDirective⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> node) {
     return ast.IsPrologueDirective(node) || ((printer.EmitFlags)(tx.Transformer.EmitContext().EmitFlags(node) & printer.EFCustomPrologue) != 0);
 }
 
-internal static slice<ж<ast.Node>> insertStatementAfterCustomPrologue(this ж<JSXTransformer> Ꮡtx, slice<ж<ast.Node>> to, ж<ast.Node> statement) {
+internal static slice<ж<ast.Node>> insertStatementAfterCustomPrologue⁔(/*this*/ ж<JSXTransformer> Ꮡtx, slice<ж<ast.Node>> to, ж<ast.Node> statement) {
     return insertStatementAfterPrologue<ж<JSXTransformer>>(to, statement, ((Func<ж<JSXTransformer>, ж<ast.Node>, bool>)(jsxtransformsᴛJSXTransformer.isAnyPrologueDirective)), Ꮡtx);
 }
-
-} partial class jsxtransforms_package {
 
 internal static nint sortImportSpecifiers(ж<ast.Node> Ꮡa, ж<ast.Node> Ꮡb) {
     ref var a = ref Ꮡa.DerefOrNull();
@@ -222,9 +211,7 @@ internal static slice<ж<ast.Node>> getSortedSpecifiers(map<@string, ж<ast.Node
     return res;
 }
 
-} partial class jsxtransformsᴛJSXTransformer {
-
-internal static ж<ast.Node> visitSourceFile(this ж<JSXTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡfile) {
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡfile) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var @file = ref Ꮡfile.DerefOrNull();
 
@@ -251,23 +238,34 @@ internal static ж<ast.Node> visitSourceFile(this ж<JSXTransformer> Ꮡtx, ж<a
     if (Ꮡtx.ᏑutilizedImplicitRuntimeImports.Size() > 0) {
         if (ast.IsExternalModule(Ꮡfile)) {
             statementsUpdated = true;
-            var newStatements = new slice<ж<ast.Node>>(0, Ꮡtx.ᏑutilizedImplicitRuntimeImports.Size());
-            foreach (var (importSource, importSpecifiersMap) in range<@string, map<@string, ж<ast.Node>>>(Ꮡtx.ᏑutilizedImplicitRuntimeImports.Entries().Invoke)) {
+            ref var newStatements = ref heap<slice<ж<ast.Node>>>(new slice<ж<ast.Node>>(0, Ꮡtx.ᏑutilizedImplicitRuntimeImports.Size()), out var ᏑnewStatements);
+            // for importSource, importSpecifiersMap := range tx.utilizedImplicitRuntimeImports.Entries()
+            var seqᴛ1 = Ꮡtx.ᏑutilizedImplicitRuntimeImports.Entries();
+            var rangeᴛ1 = new golib.RangeFuncState();
+            seqᴛ1([GoFunc("(*JSXTransformer).visitSourceFile-range1")] (@string importSource, map<@string, ж<ast.Node>> importSpecifiersMap) => {
+                rangeᴛ1.Enter();
                 var s = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportDeclaration(
                     nil,
                     Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportClause(ast.KindUnknown, nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedImports(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(getSortedSpecifiers(importSpecifiersMap)))),
                     Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(importSource, ast.TokenFlagsNone),
                     nil);
                 ast.SetParentInChildren(s);
-                newStatements = append(newStatements, s);
-            }
+                ᏑnewStatements.ValueSlot = append(ᏑnewStatements.ValueSlot, s);
+
+                return rangeᴛ1.Continue();
+            });
+            rangeᴛ1.Exit();
             foreach (var (_, e) in range(newStatements)) {
                 statements = Ꮡtx.insertStatementAfterCustomPrologue(statements, e);
             }
         } else if (ast.IsExternalOrCommonJSModule(Ꮡfile)) {
             statementsUpdated = true;
-            var newStatements = new slice<ж<ast.Node>>(0, Ꮡtx.ᏑutilizedImplicitRuntimeImports.Size());
-            foreach (var (importSource, importSpecifiersMap) in range<@string, map<@string, ж<ast.Node>>>(Ꮡtx.ᏑutilizedImplicitRuntimeImports.Entries().Invoke)) {
+            ref var newStatements = ref heap<slice<ж<ast.Node>>>(new slice<ж<ast.Node>>(0, Ꮡtx.ᏑutilizedImplicitRuntimeImports.Size()), out var ᏑnewStatements);
+            // for importSource, importSpecifiersMap := range tx.utilizedImplicitRuntimeImports.Entries()
+            var seqᴛ2 = Ꮡtx.ᏑutilizedImplicitRuntimeImports.Entries();
+            var rangeᴛ2 = new golib.RangeFuncState();
+            seqᴛ2([GoFunc("(*JSXTransformer).visitSourceFile-range2")] (@string importSource, map<@string, ж<ast.Node>> importSpecifiersMap) => {
+                rangeᴛ2.Enter();
                 var sorted = getSortedSpecifiers(importSpecifiersMap);
                 var asBindingElems = new slice<ж<ast.Node>>(0, len(sorted));
                 foreach (var (_, elem) in range(sorted)) {
@@ -284,8 +282,10 @@ internal static ж<ast.Node> visitSourceFile(this ж<JSXTransformer> Ꮡtx, ж<a
                         Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(importSource, ast.TokenFlagsNone)])), ast.NodeFlagsNone))
                 ])), ast.NodeFlagsConst));
                 ast.SetParentInChildren(s);
-                newStatements = append(newStatements, s);
-            }
+                ᏑnewStatements.ValueSlot = append(ᏑnewStatements.ValueSlot, s);
+                return rangeᴛ2.Continue();
+            });
+            rangeᴛ2.Exit();
             foreach (var (_, e) in range(newStatements)) {
                 statements = Ꮡtx.insertStatementAfterCustomPrologue(statements, e);
             }
@@ -305,42 +305,42 @@ internal static ж<ast.Node> visitSourceFile(this ж<JSXTransformer> Ꮡtx, ж<a
     return visited;
 }
 
-internal static ж<ast.Node> visitJsxElement(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxElement> Ꮡelement) {
+internal static partial ж<ast.Node> visitJsxElement⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.JsxElement> Ꮡelement) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var element = ref Ꮡelement.DerefOrNull();
 
-    var tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransformsᴛJSXTransformer.visitJsxOpeningLikeElementJSX));
+    var tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransforms_package.visitJsxOpeningLikeElementJSX⁔));
     if (tx.shouldUseCreateElement(Ꮡelement.of(ast.JsxElement.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-        tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransformsᴛJSXTransformer.visitJsxOpeningLikeElementCreateElement));
+        tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransforms_package.visitJsxOpeningLikeElementCreateElement⁔));
     }
     var location = core.NewTextRange(scanner.SkipTrivia(tx.currentSourceFile.Text(), Ꮡelement.of(ast.JsxElement.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).Pos()), Ꮡelement.of(ast.JsxElement.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).End());
     return tagTransform(Ꮡtx, element.OpeningElement, element.Children, location);
 }
 
-internal static ж<ast.Node> visitJsxSelfClosingElement(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxSelfClosingElement> element) {
+internal static partial ж<ast.Node> visitJsxSelfClosingElement⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.JsxSelfClosingElement> element) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
-    var tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransformsᴛJSXTransformer.visitJsxOpeningLikeElementJSX));
+    var tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransforms_package.visitJsxOpeningLikeElementJSX⁔));
     if (tx.shouldUseCreateElement(element.of(ast.JsxSelfClosingElement.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-        tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransformsᴛJSXTransformer.visitJsxOpeningLikeElementCreateElement));
+        tagTransform = ((Func<ж<JSXTransformer>, ж<ast.Node>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransforms_package.visitJsxOpeningLikeElementCreateElement⁔));
     }
     var location = core.NewTextRange(scanner.SkipTrivia(tx.currentSourceFile.Text(), element.of(ast.JsxSelfClosingElement.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).Pos()), element.of(ast.JsxSelfClosingElement.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).End());
     return tagTransform(Ꮡtx, element.of(ast.JsxSelfClosingElement.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), nil, location);
 }
 
-internal static ж<ast.Node> visitJsxFragment(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxFragment> Ꮡfragment) {
+internal static partial ж<ast.Node> visitJsxFragment⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.JsxFragment> Ꮡfragment) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var fragment = ref Ꮡfragment.DerefOrNull();
 
-    var tagTransform = ((Func<ж<JSXTransformer>, ж<ast.JsxOpeningFragment>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransformsᴛJSXTransformer.visitJsxOpeningFragmentJSX));
+    var tagTransform = ((Func<ж<JSXTransformer>, ж<ast.JsxOpeningFragment>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransforms_package.visitJsxOpeningFragmentJSX⁔));
     if (len(tx.importSpecifier) == 0) {
-        tagTransform = ((Func<ж<JSXTransformer>, ж<ast.JsxOpeningFragment>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransformsᴛJSXTransformer.visitJsxOpeningFragmentCreateElement));
+        tagTransform = ((Func<ж<JSXTransformer>, ж<ast.JsxOpeningFragment>, ж<ast.NodeList>, core.TextRange, ж<ast.Node>>)(jsxtransforms_package.visitJsxOpeningFragmentCreateElement⁔));
     }
     var location = core.NewTextRange(scanner.SkipTrivia(tx.currentSourceFile.Text(), Ꮡfragment.of(ast.JsxFragment.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).Pos()), Ꮡfragment.of(ast.JsxFragment.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).End());
     return tagTransform(Ꮡtx, fragment.OpeningFragment.AsJsxOpeningFragment(), fragment.Children, location);
 }
 
-internal static ж<ast.Node> convertJsxChildrenToChildrenPropObject(this ж<JSXTransformer> Ꮡtx, slice<ж<astꓸJsxChild>> children) {
+internal static ж<ast.Node> convertJsxChildrenToChildrenPropObject⁔(/*this*/ ж<JSXTransformer> Ꮡtx, slice<ж<astꓸJsxChild>> children) {
     var prop = Ꮡtx.convertJsxChildrenToChildrenPropAssignment(children);
     if (prop == nil) {
         return default;
@@ -348,21 +348,16 @@ internal static ж<ast.Node> convertJsxChildrenToChildrenPropObject(this ж<JSXT
     return Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([prop]), false);
 }
 
-internal static ж<ast.Node> transformJsxChildToExpression(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> node) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
+internal static ж<ast.Node> transformJsxChildToExpression⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.Node> node) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
 
-        var prev = tx.inJsxChild;
-        tx.setInChild(true);
-        defer(Ꮡtx.setInChild, prev, ref ᒐ);
-        return Ꮡtx.of(JSXTransformer.ᏑTransformer).Visitor().Visit(node);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var prev = tx.inJsxChild;
+    tx.setInChild(true);
+    defer(Ꮡtx.setInChild, prev, ref ᒐ);
+    return Ꮡtx.of(JSXTransformer.ᏑTransformer).Visitor().Visit(node);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> convertJsxChildrenToChildrenPropAssignment(this ж<JSXTransformer> Ꮡtx, slice<ж<astꓸJsxChild>> children) {
+internal static ж<ast.Node> convertJsxChildrenToChildrenPropAssignment⁔(/*this*/ ж<JSXTransformer> Ꮡtx, slice<ж<astꓸJsxChild>> children) {
     var nonWhitespceChildren = ast.GetSemanticJsxChildren(children);
     if (len(nonWhitespceChildren) == 1 && (nonWhitespceChildren[0].Kind != ast.KindJsxExpression || nonWhitespceChildren[0].AsJsxExpression().DotDotDotToken == nil)) {
         var result = Ꮡtx.transformJsxChildToExpression(nonWhitespceChildren[0]);
@@ -386,7 +381,7 @@ internal static ж<ast.Node> convertJsxChildrenToChildrenPropAssignment(this ж<
     return Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("children"), nil, nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(results), false));
 }
 
-internal static ж<ast.Node> getTagName(this ref JSXTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> getTagName⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindJsxElement) {
@@ -406,7 +401,7 @@ internal static ж<ast.Node> getTagName(this ref JSXTransformer tx, ж<ast.Node>
     }
 }
 
-internal static ж<ast.Node> visitJsxOpeningLikeElementJSX(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡelement, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
+internal static ж<ast.Node> visitJsxOpeningLikeElementJSX⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡelement, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var element = ref Ꮡelement.DerefOrNull();
     ref var children = ref Ꮡchildren.DerefOrNull();
@@ -444,7 +439,7 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementJSX(this ж<JSXTransforme
         location);
 }
 
-internal static ж<ast.Node> transformJsxAttributesToObjectProps(this ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> childrenProp) {
+internal static ж<ast.Node> transformJsxAttributesToObjectProps⁔(/*this*/ ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> childrenProp) {
     var target = tx.compilerOptions.GetEmitScriptTarget();
     if (target >= core.ScriptTargetES2018) {
         return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tx.transformJsxAttributesToProps(attrs, childrenProp)), false);
@@ -452,7 +447,7 @@ internal static ж<ast.Node> transformJsxAttributesToObjectProps(this ref JSXTra
     return tx.transformJsxAttributesToExpression(attrs, childrenProp);
 }
 
-internal static ж<ast.Node> transformJsxAttributesToExpression(this ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> childrenProp) {
+internal static ж<ast.Node> transformJsxAttributesToExpression⁔(/*this*/ ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> childrenProp) {
     var expressions = new slice<ж<astꓸExpression>>(0, 2);
     var properties = new slice<ж<astꓸObjectLiteralElement>>(0, len(attrs));
 
@@ -492,7 +487,7 @@ internal static ж<ast.Node> transformJsxAttributesToExpression(this ref JSXTran
     return tx.Transformer.Factory().NewAssignHelper(expressions, tx.compilerOptions.GetEmitScriptTarget());
 }
 
-internal static (slice<ж<astꓸExpression>>, slice<ж<astꓸObjectLiteralElement>>) combinePropertiesIntoNewExpression(this ref JSXTransformer tx, slice<ж<astꓸExpression>> expressions, slice<ж<astꓸObjectLiteralElement>> props) {
+internal static (slice<ж<astꓸExpression>>, slice<ж<astꓸObjectLiteralElement>>) combinePropertiesIntoNewExpression⁔(/*this*/ ref JSXTransformer tx, slice<ж<astꓸExpression>> expressions, slice<ж<astꓸObjectLiteralElement>> props) {
     if (len(props) == 0) {
         return (expressions, props);
     }
@@ -501,7 +496,7 @@ internal static (slice<ж<astꓸExpression>>, slice<ж<astꓸObjectLiteralElemen
     return (expressions, default);
 }
 
-internal static slice<ж<ast.Node>> transformJsxAttributesToProps(this ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> childrenProp) {
+internal static slice<ж<ast.Node>> transformJsxAttributesToProps⁔(/*this*/ ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> childrenProp) {
     var props = new slice<ж<ast.Node>>(0, len(attrs));
     foreach (var (_, attr) in range(attrs)) {
         if (attr.Kind == ast.KindJsxSpreadAttribute) {
@@ -517,8 +512,6 @@ internal static slice<ж<ast.Node>> transformJsxAttributesToProps(this ref JSXTr
     return props;
 }
 
-} partial class jsxtransforms_package {
-
 internal static bool hasProto(ref ast.ObjectLiteralExpression obj) {
     foreach (var (_, p) in range(obj.Properties.Nodes)) {
         if (ast.IsPropertyAssignment(p) && (ast.IsStringLiteral(p.Name()) || ast.IsIdentifier(p.Name())) && p.Name().Text() == "__proto__"u8) {
@@ -528,9 +521,7 @@ internal static bool hasProto(ref ast.ObjectLiteralExpression obj) {
     return false;
 }
 
-} partial class jsxtransformsᴛJSXTransformer {
-
-internal static slice<ж<ast.Node>> transformJsxSpreadAttributesToProps(this ref JSXTransformer tx, ж<ast.JsxSpreadAttribute> Ꮡnode) {
+internal static partial slice<ж<ast.Node>> transformJsxSpreadAttributesToProps⁔(/*this*/ ref JSXTransformer tx, ж<ast.JsxSpreadAttribute> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsObjectLiteralExpression(node.Expression) && !hasProto(ref (node.Expression.AsObjectLiteralExpression()).DerefOrNull())) {
@@ -540,7 +531,7 @@ internal static slice<ж<ast.Node>> transformJsxSpreadAttributesToProps(this ref
     return slice<ж<ast.Node>>([tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSpreadAssignment(tx.Transformer.Visitor().Visit(node.Expression))]);
 }
 
-internal static ж<ast.Node> transformJsxAttributeToObjectLiteralElement(this ref JSXTransformer tx, ж<ast.JsxAttribute> Ꮡnode) {
+internal static ж<ast.Node> transformJsxAttributeToObjectLiteralElement⁔(/*this*/ ref JSXTransformer tx, ж<ast.JsxAttribute> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var name = tx.getAttributeName(Ꮡnode);
@@ -548,7 +539,7 @@ internal static ж<ast.Node> transformJsxAttributeToObjectLiteralElement(this re
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, name, nil, nil, expression);
 }
 
-internal static ж<ast.Node> getAttributeName(this ref JSXTransformer tx, ж<ast.JsxAttribute> Ꮡnode) {
+internal static ж<ast.Node> getAttributeName⁔(/*this*/ ref JSXTransformer tx, ж<ast.JsxAttribute> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var name = node.Name();
@@ -563,7 +554,7 @@ internal static ж<ast.Node> getAttributeName(this ref JSXTransformer tx, ж<ast
         name.AsJsxNamespacedName().Namespace.Text() + ":"u8 + name.AsJsxNamespacedName().Name().Text(), ast.TokenFlagsNone);
 }
 
-internal static ж<ast.Node> transformJsxAttributeInitializer(this ref JSXTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static partial ж<ast.Node> transformJsxAttributeInitializer⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (Ꮡnode == nil) {
@@ -588,7 +579,7 @@ internal static ж<ast.Node> transformJsxAttributeInitializer(this ref JSXTransf
     throw panic("Unhandled node kind found in jsx initializer: " + node.Kind.String());
 }
 
-internal static ж<ast.Node> visitJsxOpeningLikeElementOrFragmentJSX(this ref JSXTransformer tx, ж<astꓸExpression> tagName, ж<astꓸExpression> @object, ж<ast.Node> ᏑkeyAttr, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
+internal static ж<ast.Node> visitJsxOpeningLikeElementOrFragmentJSX⁔(/*this*/ ref JSXTransformer tx, ж<astꓸExpression> tagName, ж<astꓸExpression> @object, ж<ast.Node> ᏑkeyAttr, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
     ref var keyAttr = ref ᏑkeyAttr.DerefOrNull();
     ref var children = ref Ꮡchildren.DerefOrNull();
 
@@ -634,7 +625,7 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementOrFragmentJSX(this ref JS
     return element;
 }
 
-internal static ж<ast.Node> visitJsxOpeningFragmentJSX(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxOpeningFragment> fragment, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
+internal static ж<ast.Node> visitJsxOpeningFragmentJSX⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.JsxOpeningFragment> fragment, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var children = ref Ꮡchildren.DerefOrNull();
 
@@ -656,7 +647,7 @@ internal static ж<ast.Node> visitJsxOpeningFragmentJSX(this ж<JSXTransformer> 
         location);
 }
 
-internal static ж<ast.Node> createReactNamespace(this ref JSXTransformer tx, @string reactNamespace, ж<ast.Node> parent) {
+internal static partial ж<ast.Node> createReactNamespace⁔(/*this*/ ref JSXTransformer tx, @string reactNamespace, ж<ast.Node> parent) {
     if (len(reactNamespace) == 0) {
         reactNamespace = "React";
     }
@@ -673,7 +664,7 @@ internal static ж<ast.Node> createReactNamespace(this ref JSXTransformer tx, @s
     return react;
 }
 
-internal static ж<ast.Node> createJsxFactoryExpressionFromEntityName(this ref JSXTransformer tx, ж<ast.Node> Ꮡe, ж<ast.Node> parent) {
+internal static ж<ast.Node> createJsxFactoryExpressionFromEntityName⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> Ꮡe, ж<ast.Node> parent) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     if (ast.IsQualifiedName(Ꮡe)) {
@@ -684,7 +675,7 @@ internal static ж<ast.Node> createJsxFactoryExpressionFromEntityName(this ref J
     return tx.createReactNamespace(e.Text(), parent);
 }
 
-internal static ж<ast.Node> createJsxPseudoFactoryExpression(this ref JSXTransformer tx, ж<ast.Node> parent, ж<ast.Node> e, @string target) {
+internal static ж<ast.Node> createJsxPseudoFactoryExpression⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> parent, ж<ast.Node> e, @string target) {
     if (e != nil) {
         return tx.createJsxFactoryExpressionFromEntityName(e, parent);
     }
@@ -695,21 +686,22 @@ internal static ж<ast.Node> createJsxPseudoFactoryExpression(this ref JSXTransf
         ast.NodeFlagsNone);
 }
 
-internal static ж<ast.Node> createJsxFactoryExpression(this ref JSXTransformer tx, ж<ast.Node> parent) {
-    var e = tx.emitResolver.GetJsxFactoryEntity(tx.currentSourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+internal static partial ж<ast.Node> createJsxFactoryExpression⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> parent) {
+    var evalᴛ1 = tx.currentSourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var e = tx.emitResolver.GetJsxFactoryEntity(evalᴛ1);
     return tx.createJsxPseudoFactoryExpression(parent, e, "createElement");
 }
 
-internal static ж<ast.Node> createJsxFragmentFactoryExpression(this ref JSXTransformer tx, ж<ast.Node> parent) {
-    var e = tx.emitResolver.GetJsxFragmentFactoryEntity(tx.currentSourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+internal static partial ж<ast.Node> createJsxFragmentFactoryExpression⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> parent) {
+    var evalᴛ1 = tx.currentSourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var e = tx.emitResolver.GetJsxFragmentFactoryEntity(evalᴛ1);
     return tx.createJsxPseudoFactoryExpression(parent, e, "Fragment");
 }
 
-internal static ж<ast.Node> visitJsxOpeningLikeElementCreateElement(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡelement, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
+internal static ж<ast.Node> visitJsxOpeningLikeElementCreateElement⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡelement, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var element = ref Ꮡelement.DerefOrNull();
     ref var children = ref Ꮡchildren.DerefOrNull();
-    var newChildrenᴷ = new stackAppend<ж<ast.Node>>();
 
     var tagName = tx.getTagName(Ꮡelement);
     var attrs = element.Attributes().Properties();
@@ -732,7 +724,7 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementCreateElement(this ж<JSX
         foreach (var (_, c) in range(children.Nodes)) {
             var res = Ꮡtx.transformJsxChildToExpression(c);
             if (res != nil) {
-                newChildren = append(newChildrenᴷ, newChildren, res);
+                newChildren = append(newChildren, res);
             }
         }
     }
@@ -762,10 +754,9 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementCreateElement(this ж<JSX
     return result;
 }
 
-internal static ж<ast.Node> visitJsxOpeningFragmentCreateElement(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxOpeningFragment> fragment, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
+internal static ж<ast.Node> visitJsxOpeningFragmentCreateElement⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.JsxOpeningFragment> fragment, ж<ast.NodeList> Ꮡchildren, core.TextRange location) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var children = ref Ꮡchildren.DerefOrNull();
-    var newChildrenᴷ = new stackAppend<ж<ast.Node>>();
 
     var tagName = tx.createJsxFragmentFactoryExpression(fragment.of(ast.JsxOpeningFragment.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     var callee = tx.createJsxFactoryExpression(fragment.of(ast.JsxOpeningFragment.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -775,7 +766,7 @@ internal static ж<ast.Node> visitJsxOpeningFragmentCreateElement(this ж<JSXTra
         foreach (var (_, c) in range(children.Nodes)) {
             var res = Ꮡtx.transformJsxChildToExpression(c);
             if (res != nil) {
-                newChildren = append(newChildrenᴷ, newChildren, res);
+                newChildren = append(newChildren, res);
             }
         }
     }
@@ -805,7 +796,7 @@ internal static ж<ast.Node> visitJsxOpeningFragmentCreateElement(this ж<JSXTra
     return result;
 }
 
-internal static ж<ast.Node> visitJsxText(this ref JSXTransformer tx, ж<ast.JsxText> Ꮡtext) {
+internal static ж<ast.Node> visitJsxText⁔(/*this*/ ref JSXTransformer tx, ж<ast.JsxText> Ꮡtext) {
     ref var text = ref Ꮡtext.DerefOrNull();
 
     @string @fixed = fixupWhitespaceAndDecodeEntities(text.Text);
@@ -814,8 +805,6 @@ internal static ж<ast.Node> visitJsxText(this ref JSXTransformer tx, ж<ast.Jsx
     }
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(@fixed, ast.TokenFlagsNone);
 }
-
-} partial class jsxtransforms_package {
 
 internal static void addLineOfJsxText(ж<strings.Builder> b, @string trimmedLine, bool isInitial) {
     @string decoded = decodeEntities(trimmedLine);
@@ -857,9 +846,7 @@ internal static @string fixupWhitespaceAndDecodeEntities(@string text) {
     return acc.String();
 }
 
-} partial class jsxtransformsᴛJSXTransformer {
-
-internal static ж<ast.Node> visitJsxExpression(this ref JSXTransformer tx, ж<ast.JsxExpression> Ꮡexpression) {
+internal static partial ж<ast.Node> visitJsxExpression⁔(/*this*/ ref JSXTransformer tx, ж<ast.JsxExpression> Ꮡexpression) {
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
     var e = tx.Transformer.Visitor().Visit(expression.Expression);
@@ -868,8 +855,6 @@ internal static ж<ast.Node> visitJsxExpression(this ref JSXTransformer tx, ж<a
     }
     return e;
 }
-
-} partial class jsxtransforms_package {
 
 internal static @string decodeEntities(@string text) {
     nint i = strings.IndexByte(text, (byte)'&');

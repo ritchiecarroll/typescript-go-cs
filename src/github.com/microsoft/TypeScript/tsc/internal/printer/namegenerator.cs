@@ -6,7 +6,6 @@ using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections
 using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static printer_package;
 
 partial class printer_package {
 
@@ -35,16 +34,14 @@ partial struct nameGenerationScope {
     internal collections.Set<@string> reservedNames;
 }
 
-} partial class printerᴛNameGenerator {
-
-public static void PushScope(this ref NameGenerator g, bool reuseTempVariableScope) {
+internal static void PushScope⁔(/*this*/ ref NameGenerator g, bool reuseTempVariableScope) {
     g.privateNameGenerationScope = Ꮡ(new nameGenerationScope(next: g.privateNameGenerationScope));
     if (!reuseTempVariableScope) {
         g.nameGenerationScope = Ꮡ(new nameGenerationScope(next: g.nameGenerationScope));
     }
 }
 
-public static void PopScope(this ref NameGenerator g, bool reuseTempVariableScope) {
+internal static void PopScope⁔(/*this*/ ref NameGenerator g, bool reuseTempVariableScope) {
     if (g.privateNameGenerationScope != nil) {
         g.privateNameGenerationScope = g.privateNameGenerationScope.next;
     }
@@ -53,11 +50,11 @@ public static void PopScope(this ref NameGenerator g, bool reuseTempVariableScop
     }
 }
 
-internal static ж<ж<nameGenerationScope>> getScope(this ж<NameGenerator> Ꮡg, bool privateName) {
+internal static ж<ж<nameGenerationScope>> getScope⁔(/*this*/ ж<NameGenerator> Ꮡg, bool privateName) {
     return core.IfElse(privateName, Ꮡg.ᏑprivateNameGenerationScope, Ꮡg.ᏑnameGenerationScope);
 }
 
-internal static tempFlags getTempFlags(this ж<NameGenerator> Ꮡg, bool privateName) {
+internal static tempFlags getTempFlags⁔(/*this*/ ж<NameGenerator> Ꮡg, bool privateName) {
     var scope = Ꮡg.getScope(privateName);
     if (scope.ValueSlot != nil) {
         return (scope.ValueSlot).tempFlags;
@@ -65,7 +62,7 @@ internal static tempFlags getTempFlags(this ж<NameGenerator> Ꮡg, bool private
     return tempFlagsAuto;
 }
 
-internal static void setTempFlags(this ж<NameGenerator> Ꮡg, bool privateName, tempFlags flags) {
+internal static void setTempFlags⁔(/*this*/ ж<NameGenerator> Ꮡg, bool privateName, tempFlags flags) {
     var scope = Ꮡg.getScope(privateName);
     if (scope.ValueSlot == nil) {
         scope.ValueSlot = Ꮡ(new nameGenerationScope());
@@ -73,7 +70,7 @@ internal static void setTempFlags(this ж<NameGenerator> Ꮡg, bool privateName,
     (scope.ValueSlot).tempFlags = flags;
 }
 
-internal static tempFlags getTempFlagsForFormattedName(this ж<NameGenerator> Ꮡg, bool privateName, @string formattedNameKey) {
+internal static tempFlags getTempFlagsForFormattedName⁔(/*this*/ ж<NameGenerator> Ꮡg, bool privateName, @string formattedNameKey) {
     var scope = Ꮡg.getScope(privateName);
     if (scope.ValueSlot != nil) {
         var (flags, ok) = (scope.ValueSlot).formattedNameTempFlags[formattedNameKey, ꟷ]; if (ok) {
@@ -83,7 +80,7 @@ internal static tempFlags getTempFlagsForFormattedName(this ж<NameGenerator> �
     return tempFlagsAuto;
 }
 
-internal static void setTempFlagsForFormattedName(this ж<NameGenerator> Ꮡg, bool privateName, @string formattedNameKey, tempFlags flags) {
+internal static void setTempFlagsForFormattedName⁔(/*this*/ ж<NameGenerator> Ꮡg, bool privateName, @string formattedNameKey, tempFlags flags) {
     var scope = Ꮡg.getScope(privateName);
     if (scope.ValueSlot == nil) {
         scope.ValueSlot = Ꮡ(new nameGenerationScope());
@@ -94,7 +91,7 @@ internal static void setTempFlagsForFormattedName(this ж<NameGenerator> Ꮡg, b
     (scope.ValueSlot).formattedNameTempFlags[formattedNameKey] = flags;
 }
 
-internal static void reserveName(this ж<NameGenerator> Ꮡg, @string name, bool privateName, bool @scoped, bool temp) {
+internal static void reserveName⁔(/*this*/ ж<NameGenerator> Ꮡg, @string name, bool privateName, bool @scoped, bool temp) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     var scope = Ꮡg.getScope(privateName);
@@ -108,7 +105,7 @@ internal static void reserveName(this ж<NameGenerator> Ꮡg, @string name, bool
     }
 }
 
-public static @string GenerateName(this ж<NameGenerator> Ꮡg, ж<astꓸMemberName> name) {
+internal static partial @string GenerateName⁔(/*this*/ ж<NameGenerator> Ꮡg, ж<astꓸMemberName> name) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     if (g.Context != nil) {
@@ -131,7 +128,7 @@ public static @string GenerateName(this ж<NameGenerator> Ꮡg, ж<astꓸMemberN
     return g.GetTextOfNode(name);
 }
 
-internal static @string generateNameForNodeCached(this ж<NameGenerator> Ꮡg, ж<ast.Node> node, bool privateName, GeneratedIdentifierFlags flags, @string prefix, @string suffix) {
+internal static @string generateNameForNodeCached⁔(/*this*/ ж<NameGenerator> Ꮡg, ж<ast.Node> node, bool privateName, GeneratedIdentifierFlags flags, @string prefix, @string suffix) {
     var nodeId = ast.GetNodeId(node);
     var cache = core.IfElse(privateName, Ꮡg.ᏑnodeIdToGeneratedPrivateName, Ꮡg.ᏑnodeIdToGeneratedName);
     if (cache.ValueSlot == nil) {
@@ -147,7 +144,7 @@ internal static @string generateNameForNodeCached(this ж<NameGenerator> Ꮡg, �
     return name;
 }
 
-internal static @string generateNameForNode(this ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡnode, bool privateName, GeneratedIdentifierFlags flags, @string prefix, @string suffix) {
+internal static @string generateNameForNode⁔(/*this*/ ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡnode, bool privateName, GeneratedIdentifierFlags flags, @string prefix, @string suffix) {
     ref var g = ref Ꮡg.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -201,7 +198,7 @@ internal static @string generateNameForNode(this ж<NameGenerator> Ꮡg, ж<ast.
 
 }
 
-internal static @string generateNameForModuleOrEnum(this ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡnode) {
+internal static partial @string generateNameForModuleOrEnum⁔(/*this*/ ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡnode) {
     ref var g = ref Ꮡg.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -213,7 +210,7 @@ internal static @string generateNameForModuleOrEnum(this ж<NameGenerator> Ꮡg,
     }
 }
 
-internal static @string generateNameForImportOrExportDeclaration(this ж<NameGenerator> Ꮡg, ж<ast.Node> node) {
+internal static @string generateNameForImportOrExportDeclaration⁔(/*this*/ ж<NameGenerator> Ꮡg, ж<ast.Node> node) {
     var expr = ast.GetExternalModuleName(node);
     @string baseName = "module";
     if (ast.IsStringLiteral(expr)) {
@@ -222,15 +219,15 @@ internal static @string generateNameForImportOrExportDeclaration(this ж<NameGen
     return Ꮡg.makeUniqueName(baseName, default, false, false, false, "", "");
 }
 
-internal static @string generateNameForExportDefault(this ж<NameGenerator> Ꮡg) {
+internal static @string generateNameForExportDefault⁔(/*this*/ ж<NameGenerator> Ꮡg) {
     return Ꮡg.makeUniqueName("default", default, false, false, false, "", "");
 }
 
-internal static @string generateNameForClassExpression(this ж<NameGenerator> Ꮡg) {
+internal static @string generateNameForClassExpression⁔(/*this*/ ж<NameGenerator> Ꮡg) {
     return Ꮡg.makeUniqueName("class", default, false, false, false, "", "");
 }
 
-internal static @string generateNameForMethodOrAccessor(this ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡnode, bool privateName, @string prefix, @string suffix) {
+internal static @string generateNameForMethodOrAccessor⁔(/*this*/ ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡnode, bool privateName, @string prefix, @string suffix) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsIdentifier(node.Name())) {
@@ -239,7 +236,7 @@ internal static @string generateNameForMethodOrAccessor(this ж<NameGenerator> �
     return Ꮡg.makeTempVariableName(tempFlagsAuto, false, privateName, prefix, suffix);
 }
 
-internal static @string makeName(this ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡname) {
+internal static @string makeName⁔(/*this*/ ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡname) {
     ref var g = ref Ꮡg.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
@@ -269,7 +266,7 @@ internal static @string makeName(this ж<NameGenerator> Ꮡg, ж<ast.Node> Ꮡna
     return g.GetTextOfNode(Ꮡname);
 }
 
-internal static @string makeTempVariableName(this ж<NameGenerator> Ꮡg, tempFlags flags, bool reservedInNestedScopes, bool privateName, @string prefix, @string suffix) {
+internal static @string makeTempVariableName⁔(/*this*/ ж<NameGenerator> Ꮡg, tempFlags flags, bool reservedInNestedScopes, bool privateName, @string prefix, @string suffix) {
     tempFlags tempFlags = default;
     @string key = default;
     var simple = len(prefix) == 0 && len(suffix) == 0;
@@ -321,7 +318,7 @@ internal static @string makeTempVariableName(this ж<NameGenerator> Ꮡg, tempFl
     }
 }
 
-internal static @string makeUniqueName(this ж<NameGenerator> Ꮡg, @string baseName, Func<@string, bool, bool> checkFn, bool optimistic, bool @scoped, bool privateName, @string prefix, @string suffix) {
+internal static @string makeUniqueName⁔(/*this*/ ж<NameGenerator> Ꮡg, @string baseName, Func<@string, bool, bool> checkFn, bool optimistic, bool @scoped, bool privateName, @string prefix, @string suffix) {
     baseName = removeLeadingHash(baseName);
     if (optimistic) {
         @string fullName = FormatGeneratedName(privateName, prefix, baseName, suffix);
@@ -346,21 +343,19 @@ internal static @string makeUniqueName(this ж<NameGenerator> Ꮡg, @string base
     }
 }
 
-public static @string MakeFileLevelOptimisticUniqueName(this ж<NameGenerator> Ꮡg, @string name) {
+internal static @string MakeFileLevelOptimisticUniqueName⁔(/*this*/ ж<NameGenerator> Ꮡg, @string name) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     return Ꮡg.makeUniqueName(name, g.IsFileLevelUniqueNameInCurrentFile, true, false, false, "", "");
 }
 
-internal static bool checkUniqueName(this ж<NameGenerator> Ꮡg, @string name, bool privateName, Func<@string, bool, bool> checkFn) {
+internal static partial bool checkUniqueName⁔(/*this*/ ж<NameGenerator> Ꮡg, @string name, bool privateName, Func<@string, bool, bool> checkFn) {
     if (checkFn != nil) {
         return checkFn(name, privateName);
     } else {
         return Ꮡg.isUniqueName(name, privateName);
     }
 }
-
-} partial class printer_package {
 
 internal static ж<ast.Node> nextContainer(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -386,15 +381,13 @@ internal static bool isUniqueLocalName(@string name, ж<ast.Node> container) {
     return true;
 }
 
-} partial class printerᴛNameGenerator {
-
-internal static bool isUniqueName(this ж<NameGenerator> Ꮡg, @string name, bool privateName) {
+internal static partial bool isUniqueName⁔(/*this*/ ж<NameGenerator> Ꮡg, @string name, bool privateName) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     return (g.IsFileLevelUniqueNameInCurrentFile == nil || g.IsFileLevelUniqueNameInCurrentFile(name, privateName)) && !Ꮡg.isReservedName(name, privateName);
 }
 
-internal static bool isReservedName(this ж<NameGenerator> Ꮡg, @string name, bool privateName) {
+internal static bool isReservedName⁔(/*this*/ ж<NameGenerator> Ꮡg, @string name, bool privateName) {
     var scope = Ꮡg.getScope(privateName);
 
     if (Ꮡg.ᏑgeneratedNames.Has(name)) {
@@ -410,4 +403,4 @@ internal static bool isReservedName(this ж<NameGenerator> Ꮡg, @string name, b
     return false;
 }
 
-} // end printerᴛNameGenerator
+} // end printer_package

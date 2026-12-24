@@ -34,7 +34,7 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-435844dba8192187bb9b66debff59560edf7c496e3ef30e2030b417edaabd643</GoInputDigest>
+    <GoInputDigest>sha256-3e192796933c433baf5686c38e99a979fe2677848780c1077b527253d481cce7</GoInputDigest>
   </PropertyGroup>
 
   <!-- //go:embed payloads. LogicalName is `go.embed/<import-path>[_test]/<path>`, which the

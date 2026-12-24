@@ -15,8 +15,7 @@ using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.unicode;
 using iter = iter_package;
-using ꓸꓸꓸany = Span<any>;
-using static parser_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class parser_package {
 
@@ -92,7 +91,7 @@ partial struct Parser {
     internal slice<ж<ast.Node>> jsdocTagCommentsPartsSpace;
     internal slice<ж<ast.Node>> reparseList;
     internal ж<ast.Node> currentParent;
-    internal Func<ж<ast.Node>, bool> setParentFromContext;
+    internal ast.Visitor setParentFromContext;
     internal slice<ж<ast.Node>> reparsedClones;
 }
 
@@ -113,7 +112,7 @@ internal static bool isMissingNodeList(ж<ast.NodeList> Ꮡlist) {
 }
 
 internal static readonly ж<sync.Pool> ᏑparserPool = new StaticBox<sync.Pool>(new sync.Pool(
-    New: () => newParser().OrTypedNil()
+    New: [GoFunc("init.func1")] () => newParser().OrTypedNil()
 ));
 internal static ref sync.Pool parserPool => ref ((StaticBox<sync.Pool>)ᏑparserPool).ValueSlot;
 
@@ -128,38 +127,31 @@ internal static void putParser(ж<Parser> Ꮡp) {
     ᏑparserPool.Put(Ꮡp.OrTypedNil());
 }
 
-public static ж<ast.SourceFile> ParseSourceFile(ast.SourceFileParseOptions opts, @string sourceText, core.ScriptKind scriptKind) {
-    GoFrame ᒐ = default;
-    try {
-        var p = getParser();
-        defer(putParser, p, ref ᒐ);
-        p.initializeState(opts, sourceText, scriptKind);
-        p.nextToken();
-        if (p.scriptKind == core.ScriptKindJSON) {
-            return p.parseJSONText();
-        }
-        return p.parseSourceFileWorker();
+public static ж<ast.SourceFile> ParseSourceFile(ast.SourceFileParseOptions opts, @string sourceText, core.ScriptKind scriptKind) { GoFrame ᒐ = default; try {
+    var p = getParser();
+    defer(putParser, p, ref ᒐ);
+    p.initializeState(opts, sourceText, scriptKind);
+    p.nextToken();
+    if (p.scriptKind == core.ScriptKindJSON) {
+        return p.parseJSONText();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return p.parseSourceFileWorker();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-} partial class parserᴛParser {
-
-internal static void initializeClosures(this ж<Parser> Ꮡp) {
+internal static void initializeClosures⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    p.setParentFromContext = (ж<ast.Node> n) => {
+    p.setParentFromContext = [GoFunc("(*Parser).initializeClosures.func1")] (ж<ast.Node> n) => {
         n.Parent = Ꮡp.Value.currentParent;
         return false;
     };
 }
 
-internal static bool isJavaScript(this ref Parser p) {
+internal static bool isJavaScript⁔(/*this*/ ref Parser p) {
     return p.scriptKind == core.ScriptKindJS || p.scriptKind == core.ScriptKindJSX;
 }
 
-internal static ж<ast.SourceFile> parseJSONText(this ж<Parser> Ꮡp) {
+internal static ж<ast.SourceFile> parseJSONText⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -183,7 +175,7 @@ internal static ж<ast.SourceFile> parseJSONText(this ж<Parser> Ꮡp) {
                 expressionΔ1 = p.parseTokenNode();
             }
             else if (exprᴛ1 == ast.KindMinusToken) { matchᴛ1 = true;
-                if (Ꮡp.lookAhead((ж<Parser> pΔ3) => pΔ3.nextToken() == ast.KindNumericLiteral && pΔ3.nextToken() != ast.KindColonToken)) {
+                if (Ꮡp.lookAhead([GoFunc("(*Parser).parseJSONText.func1")] (ж<Parser> pΔ3) => pΔ3.nextToken() == ast.KindNumericLiteral && pΔ3.nextToken() != ast.KindColonToken)) {
                     expressionΔ1 = Ꮡp.parsePrefixUnaryExpression();
                 } else {
                     expressionΔ1 = Ꮡp.parseObjectLiteralExpression();
@@ -191,7 +183,7 @@ internal static ж<ast.SourceFile> parseJSONText(this ж<Parser> Ꮡp) {
             }
             else if (exprᴛ1 == ast.KindNumericLiteral || exprᴛ1 == ast.KindStringLiteral) { matchᴛ1 = true;
                 do {
-                    if (Ꮡp.lookAhead((ж<Parser> pΔ4) => pΔ4.nextToken() != ast.KindColonToken)) {
+                    if (Ꮡp.lookAhead([GoFunc("(*Parser).parseJSONText.func2")] (ж<Parser> pΔ4) => pΔ4.nextToken() != ast.KindColonToken)) {
                         expressionΔ1 = p.parseLiteralExpression();
                         break;
                     }
@@ -237,8 +229,6 @@ internal static ж<ast.SourceFile> parseJSONText(this ж<Parser> Ꮡp) {
     return result;
 }
 
-} partial class parser_package {
-
 internal static core.TextRange getErrorSpanForNode(@string sourceText, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -249,9 +239,7 @@ internal static core.TextRange getErrorSpanForNode(@string sourceText, ж<ast.No
     return core.NewTextRange(pos, node.End());
 }
 
-} partial class parserᴛParser {
-
-internal static void validateJsonValue(this ref Parser p, ж<ast.SourceFile> sourceFile, ж<astꓸExpression> ᏑvalueExpression) {
+internal static void validateJsonValue⁔(/*this*/ ref Parser p, ж<ast.SourceFile> sourceFile, ж<astꓸExpression> ᏑvalueExpression) {
     ref var valueExpression = ref ᏑvalueExpression.DerefOrNull();
 
     if (ᏑvalueExpression == nil) {
@@ -263,7 +251,9 @@ internal static void validateJsonValue(this ref Parser p, ж<ast.SourceFile> sou
     }
     case var ᴛ when ᴛ == ast.KindStringLiteral: {
         if (!isDoubleQuotedString(ᏑvalueExpression)) {
-            p.diagnostics = append(p.diagnostics, ast.NewDiagnostic(sourceFile, getErrorSpanForNode(p.sourceText, ᏑvalueExpression), diagnostics.String_literal_with_double_quotes_expected));
+            var evalᴛ1 = getErrorSpanForNode(p.sourceText, ᏑvalueExpression);
+            var evalᴛ2 = ast.NewDiagnostic(sourceFile, evalᴛ1, diagnostics.String_literal_with_double_quotes_expected);
+            p.diagnostics = append(p.diagnostics, evalᴛ2);
         }
         return;
     }
@@ -284,10 +274,10 @@ internal static void validateJsonValue(this ref Parser p, ж<ast.SourceFile> sou
         return;
     }}
 
-    p.diagnostics = append(p.diagnostics, ast.NewDiagnostic(sourceFile, getErrorSpanForNode(p.sourceText, ᏑvalueExpression), diagnostics.Property_value_can_only_be_string_literal_numeric_literal_true_false_null_object_literal_or_array_literal));
+    var evalᴛ3 = getErrorSpanForNode(p.sourceText, ᏑvalueExpression);
+    var evalᴛ4 = ast.NewDiagnostic(sourceFile, evalᴛ3, diagnostics.Property_value_can_only_be_string_literal_numeric_literal_true_false_null_object_literal_or_array_literal);
+    p.diagnostics = append(p.diagnostics, evalᴛ4);
 }
-
-} partial class parser_package {
 
 internal static bool isDoubleQuotedString(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -295,42 +285,36 @@ internal static bool isDoubleQuotedString(ж<ast.Node> Ꮡnode) {
     return ast.IsStringLiteral(Ꮡnode) && (ast.TokenFlags)(node.AsStringLiteral().TokenFlags & ast.TokenFlagsSingleQuote) == 0;
 }
 
-} partial class parserᴛParser {
-
-internal static void validateJsonObjectLiteral(this ref Parser p, ж<ast.SourceFile> sourceFile, ж<ast.ObjectLiteralExpression> Ꮡnode) {
+internal static void validateJsonObjectLiteral⁔(/*this*/ ref Parser p, ж<ast.SourceFile> sourceFile, ж<ast.ObjectLiteralExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     foreach (var (_, element) in range(node.Properties.Nodes)) {
         if (element.Kind != ast.KindPropertyAssignment) {
-            p.diagnostics = append(p.diagnostics, ast.NewDiagnostic(sourceFile, getErrorSpanForNode(p.sourceText, element), diagnostics.Property_assignment_expected));
+            var evalᴛ1 = getErrorSpanForNode(p.sourceText, element);
+            var evalᴛ2 = ast.NewDiagnostic(sourceFile, evalᴛ1, diagnostics.Property_assignment_expected);
+            p.diagnostics = append(p.diagnostics, evalᴛ2);
             continue;
         }
         if (element.Name() != nil && !isDoubleQuotedString(element.Name())) {
-            p.diagnostics = append(p.diagnostics, ast.NewDiagnostic(sourceFile, getErrorSpanForNode(p.sourceText, element.Name()), diagnostics.String_literal_with_double_quotes_expected));
+            var evalᴛ3 = element.Name();
+            var evalᴛ4 = getErrorSpanForNode(p.sourceText, evalᴛ3);
+            var evalᴛ5 = ast.NewDiagnostic(sourceFile, evalᴛ4, diagnostics.String_literal_with_double_quotes_expected);
+            p.diagnostics = append(p.diagnostics, evalᴛ5);
         }
         p.validateJsonValue(sourceFile, (~element.AsPropertyAssignment()).Initializer);
     }
 }
 
-} partial class parser_package {
+public static ж<astꓸEntityName> ParseIsolatedEntityName(@string text) { GoFrame ᒐ = default; try {
+    var p = getParser();
+    defer(putParser, p, ref ᒐ);
+    p.initializeState(new ast.SourceFileParseOptions(), text, core.ScriptKindJS);
+    p.nextToken();
+    var entityName = p.parseEntityName(true, false, nil);
+    return core.IfElse(p.token == ast.KindEndOfFile && len(p.diagnostics) == 0, entityName, (ж<ast.Node>)(nil));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-public static ж<astꓸEntityName> ParseIsolatedEntityName(@string text) {
-    GoFrame ᒐ = default;
-    try {
-        var p = getParser();
-        defer(putParser, p, ref ᒐ);
-        p.initializeState(new ast.SourceFileParseOptions(), text, core.ScriptKindJS);
-        p.nextToken();
-        var entityName = p.parseEntityName(true, false, nil);
-        return core.IfElse(p.token == ast.KindEndOfFile && len(p.diagnostics) == 0, entityName, (ж<ast.Node>)(nil));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-} partial class parserᴛParser {
-
-internal static void initializeState(this ж<Parser> Ꮡp, ast.SourceFileParseOptions opts, @string sourceText, core.ScriptKind scriptKind) {
+internal static void initializeState⁔(/*this*/ ж<Parser> Ꮡp, ast.SourceFileParseOptions opts, @string sourceText, core.ScriptKind scriptKind) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (scriptKind == core.ScriptKindUnknown) {
@@ -361,30 +345,30 @@ internal static void initializeState(this ж<Parser> Ꮡp, ast.SourceFileParseOp
     }}
 
     p.scanner.SetText(p.sourceText);
-    p.scanner.SetOnError(new Actionꓸꓸꓸ<ж<diagnostics.Message>, nint, nint, any>(Ꮡp.scanError));
+    p.scanner.SetOnError(new scanner.ErrorCallback(Ꮡp.scanError));
     p.scanner.SetLanguageVariant(p.languageVariant);
 }
 
-internal static void scanError(this ref Parser p, ж<diagnostics.Message> message, nint pos, nint length, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static void scanError⁔(/*this*/ ref Parser p, ж<diagnostics.Message> message, nint pos, nint length, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     p.parseErrorAtRange(core.NewTextRange(pos, pos + length), message, args.ꓸꓸꓸ);
 }
 
-internal static ж<ast.Diagnostic> parseErrorAt(this ref Parser p, nint pos, nint end, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static ж<ast.Diagnostic> parseErrorAt⁔(/*this*/ ref Parser p, nint pos, nint end, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     return p.parseErrorAtRange(core.NewTextRange(pos, end), message, args.ꓸꓸꓸ);
 }
 
-internal static ж<ast.Diagnostic> parseErrorAtCurrentToken(this ref Parser p, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static ж<ast.Diagnostic> parseErrorAtCurrentToken⁔(/*this*/ ref Parser p, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     return p.parseErrorAtRange(p.scanner.TokenRange(), message, args.ꓸꓸꓸ);
 }
 
-internal static ж<ast.Diagnostic> parseErrorAtRange(this ref Parser p, core.TextRange loc, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static ж<ast.Diagnostic> parseErrorAtRange⁔(/*this*/ ref Parser p, core.TextRange loc, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
     ж<ast.Diagnostic> result = default;
     if (len(p.diagnostics) == 0 || p.diagnostics[len(p.diagnostics) - 1].Pos() != loc.Pos()) {
@@ -394,8 +378,6 @@ internal static ж<ast.Diagnostic> parseErrorAtRange(this ref Parser p, core.Tex
     p.hasParseError = true;
     return result;
 }
-
-} partial class parser_package {
 
 partial struct ParserState {
     internal scanner.ScannerState scannerState;
@@ -408,9 +390,7 @@ partial struct ParserState {
     internal bool hasParseError;
 }
 
-} partial class parserᴛParser {
-
-internal static ParserState mark(this ref Parser p) {
+internal static ParserState mark⁔(/*this*/ ref Parser p) {
     return new ParserState(
         scannerState: p.scanner.Mark(),
         contextFlags: p.contextFlags,
@@ -423,7 +403,7 @@ internal static ParserState mark(this ref Parser p) {
     );
 }
 
-internal static void rewind(this ref Parser p, ParserState state) {
+internal static void rewind⁔(/*this*/ ref Parser p, ParserState state) {
     p.scanner.Rewind(state.scannerState);
     p.token = p.scanner.Token();
     p.contextFlags = state.contextFlags;
@@ -435,7 +415,7 @@ internal static void rewind(this ref Parser p, ParserState state) {
     p.hasParseError = state.hasParseError;
 }
 
-internal static bool lookAhead(this ж<Parser> Ꮡp, Func<ж<Parser>, bool> callback) {
+internal static partial bool lookAhead⁔(/*this*/ ж<Parser> Ꮡp, Func<ж<Parser>, bool> callback) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var state = p.mark();
@@ -444,7 +424,7 @@ internal static bool lookAhead(this ж<Parser> Ꮡp, Func<ж<Parser>, bool> call
     return result;
 }
 
-internal static ast.Kind nextToken(this ref Parser p) {
+internal static ast.Kind nextToken⁔(/*this*/ ref Parser p) {
     if (ast.IsKeyword(p.token) && (p.scanner.HasUnicodeEscape() || p.scanner.HasExtendedUnicodeEscape())) {
         p.parseErrorAtCurrentToken(diagnostics.Keywords_cannot_contain_escape_characters);
     }
@@ -452,30 +432,30 @@ internal static ast.Kind nextToken(this ref Parser p) {
     return p.token;
 }
 
-internal static ast.Kind nextTokenWithoutCheck(this ref Parser p) {
+internal static ast.Kind nextTokenWithoutCheck⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.Scan();
     return p.token;
 }
 
-internal static ast.Kind nextTokenJSDoc(this ref Parser p) {
+internal static ast.Kind nextTokenJSDoc⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.ScanJSDocToken();
     return p.token;
 }
 
-internal static ast.Kind nextJSDocCommentTextToken(this ref Parser p, bool inBackticks) {
+internal static ast.Kind nextJSDocCommentTextToken⁔(/*this*/ ref Parser p, bool inBackticks) {
     p.token = p.scanner.ScanJSDocCommentTextToken(inBackticks);
     return p.token;
 }
 
-internal static nint nodePos(this ref Parser p) {
+internal static nint nodePos⁔(/*this*/ ref Parser p) {
     return p.scanner.TokenFullStart();
 }
 
-internal static bool hasPrecedingLineBreak(this ref Parser p) {
+internal static bool hasPrecedingLineBreak⁔(/*this*/ ref Parser p) {
     return p.scanner.HasPrecedingLineBreak();
 }
 
-internal static jsdocScannerInfo jsdocScannerInfo(this ref Parser p) {
+internal static jsdocScannerInfo jsdocScannerInfo⁔(/*this*/ ref Parser p) {
     if (!p.scanner.HasPrecedingJSDocComment()) {
         return 0;
     }
@@ -489,7 +469,7 @@ internal static jsdocScannerInfo jsdocScannerInfo(this ref Parser p) {
     return info;
 }
 
-internal static ж<ast.SourceFile> parseSourceFileWorker(this ж<Parser> Ꮡp) {
+internal static ж<ast.SourceFile> parseSourceFileWorker⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var isDeclarationFile = tspath.IsDeclarationFileName(p.opts.FileName);
@@ -497,7 +477,7 @@ internal static ж<ast.SourceFile> parseSourceFileWorker(this ж<Parser> Ꮡp) {
         p.contextFlags |= (ast.NodeFlags)(ast.NodeFlagsAmbient);
     }
     nint pos = p.nodePos();
-    var statements = Ꮡp.parseListIndex(PCSourceElements, ((Func<ж<Parser>, nint, ж<ast.Node>>)(parserᴛParser.parseToplevelStatement)));
+    var statements = Ꮡp.parseListIndex(PCSourceElements, ((Func<ж<Parser>, nint, ж<ast.Node>>)(parser_package.parseToplevelStatement⁔)));
     nint end = p.nodePos();
     var endJSDoc = p.jsdocScannerInfo();
     var eof = p.parseTokenNode();
@@ -509,7 +489,9 @@ internal static ж<ast.SourceFile> parseSourceFileWorker(this ж<Parser> Ꮡp) {
         statements = appendꓸꓸꓸ(statements, p.reparseList);
         p.reparseList = default;
     }
-    var node = p.finishNode(p.factory.NewSourceFile(p.opts, p.sourceText, p.newNodeList(core.NewTextRange(pos, end), statements), eof), pos);
+    var evalᴛ1 = core.NewTextRange(pos, end);
+    var evalᴛ2 = p.newNodeList(evalᴛ1, statements);
+    var node = p.finishNode(p.factory.NewSourceFile(p.opts, p.sourceText, evalᴛ2, eof), pos);
     var result = node.AsSourceFile();
     Ꮡp.finishSourceFile(result, isDeclarationFile);
     if (!result.IsDeclarationFile && result.ExternalModuleIndicator != nil && len(p.possibleAwaitSpans) > 0) {
@@ -526,7 +508,7 @@ internal static ж<ast.SourceFile> parseSourceFileWorker(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static void finishSourceFile(this ж<Parser> Ꮡp, ж<ast.SourceFile> Ꮡresult, bool isDeclarationFile) {
+internal static void finishSourceFile⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.SourceFile> Ꮡresult, bool isDeclarationFile) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var result = ref Ꮡresult.DerefOrNull();
 
@@ -551,7 +533,7 @@ internal static void finishSourceFile(this ж<Parser> Ꮡp, ж<ast.SourceFile> �
     ast.SetExternalModuleIndicator(Ꮡresult, p.opts.ExternalModuleIndicatorOptions);
 }
 
-internal static map<ж<ast.Node>, slice<ж<ast.Node>>> createJSDocCache(this ref Parser p) {
+internal static map<ж<ast.Node>, slice<ж<ast.Node>>> createJSDocCache⁔(/*this*/ ref Parser p) {
     if (len(p.jsdocInfos) == 0) {
         return default;
     }
@@ -562,7 +544,7 @@ internal static map<ж<ast.Node>, slice<ж<ast.Node>>> createJSDocCache(this ref
     return result;
 }
 
-internal static ж<ast.Node> parseToplevelStatement(this ж<Parser> Ꮡp, nint i) {
+internal static ж<ast.Node> parseToplevelStatement⁔(/*this*/ ж<Parser> Ꮡp, nint i) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.statementHasAwaitIdentifier = false;
@@ -578,7 +560,7 @@ internal static ж<ast.Node> parseToplevelStatement(this ж<Parser> Ꮡp, nint i
     return statement;
 }
 
-internal static ж<ast.Node> reparseTopLevelAwait(this ж<Parser> Ꮡp, ж<ast.SourceFile> ᏑsourceFile) {
+internal static ж<ast.Node> reparseTopLevelAwait⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.SourceFile> ᏑsourceFile) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
@@ -597,11 +579,11 @@ internal static ж<ast.Node> reparseTopLevelAwait(this ж<Parser> Ꮡp, ж<ast.S
         statements = appendꓸꓸꓸ(statements, sourceFile.Statements.Nodes.slice(afterAwaitStatement, nextAwaitStatement));
 
         var prevStatementʗ1 = prevStatement;
-        nint diagnosticStart = core.FindIndex(savedParseDiagnostics, (ж<ast.Diagnostic> diagnostic) => diagnostic.Pos() >= prevStatementʗ1.Pos());
+        nint diagnosticStart = core.FindIndex(savedParseDiagnostics, [GoFunc("(*Parser).reparseTopLevelAwait.func1")] (ж<ast.Diagnostic> diagnostic) => diagnostic.Pos() >= prevStatementʗ1.Pos());
         nint diagnosticEnd = default;
         if (diagnosticStart >= 0) {
             var nextStatementʗ1 = nextStatement;
-            diagnosticEnd = core.FindIndex(savedParseDiagnostics.slice(diagnosticStart), (ж<ast.Diagnostic> diagnostic) => diagnostic.Pos() >= nextStatementʗ1.Pos());
+            diagnosticEnd = core.FindIndex(savedParseDiagnostics.slice(diagnosticStart), [GoFunc("(*Parser).reparseTopLevelAwait.func2")] (ж<ast.Diagnostic> diagnostic) => diagnostic.Pos() >= nextStatementʗ1.Pos());
         } else {
             diagnosticEnd = -1;
         }
@@ -617,7 +599,8 @@ internal static ж<ast.Node> reparseTopLevelAwait(this ж<Parser> Ꮡp, ж<ast.S
 
         var state = p.mark();
         p.contextFlags |= (ast.NodeFlags)(ast.NodeFlagsAwaitContext);
-        p.scanner.ResetPos(nextStatement.Pos());
+        var evalᴛ1 = nextStatement.Pos();
+        p.scanner.ResetPos(evalᴛ1);
         p.nextToken();
 
         afterAwaitStatement = p.possibleAwaitSpans[i + 1];
@@ -653,25 +636,26 @@ internal static ж<ast.Node> reparseTopLevelAwait(this ж<Parser> Ꮡp, ж<ast.S
         statements = appendꓸꓸꓸ(statements, sourceFile.Statements.Nodes.slice(afterAwaitStatement));
 
         var prevStatementʗ2 = prevStatement;
-        nint diagnosticStart = core.FindIndex(savedParseDiagnostics, (ж<ast.Diagnostic> diagnostic) => diagnostic.Pos() >= prevStatementʗ2.Pos());
+        nint diagnosticStart = core.FindIndex(savedParseDiagnostics, [GoFunc("(*Parser).reparseTopLevelAwait.func3")] (ж<ast.Diagnostic> diagnostic) => diagnostic.Pos() >= prevStatementʗ2.Pos());
         if (diagnosticStart >= 0) {
             p.diagnostics = appendꓸꓸꓸ(p.diagnostics, savedParseDiagnostics.slice(diagnosticStart));
         }
     }
 
-    var result = p.factory.NewSourceFile(sourceFile.ParseOptions(), p.sourceText, p.newNodeList(sourceFile.Statements.Loc, statements), sourceFile.EndOfFileToken);
+    var evalᴛ2 = sourceFile.ParseOptions();
+    var evalᴛ3 = p.newNodeList(sourceFile.Statements.Loc, statements);
+    var result = p.factory.NewSourceFile(evalᴛ2, p.sourceText, evalᴛ3, sourceFile.EndOfFileToken);
     foreach (var (_, s) in range(statements)) {
         s.Parent = result.AsNode();
     }
     return result;
 }
 
-internal static slice<ж<ast.Node>> parseListIndex(this ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, nint, ж<ast.Node>> parseElement) {
+internal static slice<ж<ast.Node>> parseListIndex⁔(/*this*/ ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, nint, ж<ast.Node>> parseElement) {
     ref var p = ref Ꮡp.DerefOrNull();
-    var listᴷ = new stackAppend<ж<ast.Node>>();
 
     ParsingContexts saveParsingContexts = p.parsingContexts;
-    p.parsingContexts |= (ParsingContexts)((ParsingContexts)(nint)(1 << (int)(kind)));
+    p.parsingContexts |= (ParsingContexts)((ParsingContexts)(((nint)1).Lsh((int64)(kind))));
     var outerReparseList = p.reparseList;
     p.reparseList = default;
     var list = new slice<ж<ast.Node>>(0, 16);
@@ -683,7 +667,7 @@ internal static slice<ж<ast.Node>> parseListIndex(this ж<Parser> Ꮡp, Parsing
                     if ((ast.IsJSTypeAliasDeclaration(e) || ast.IsJSImportDeclaration(e)) && kind != PCSourceElements && kind != PCBlockStatements) {
                         outerReparseList = append(outerReparseList, e);
                     } else {
-                        list = append(listᴷ, list, e);
+                        list = append(list, e);
                     }
                 }
                 p.reparseList = default;
@@ -700,21 +684,20 @@ internal static slice<ж<ast.Node>> parseListIndex(this ж<Parser> Ꮡp, Parsing
     return p.nodeSliceArena.Clone(list);
 }
 
-internal static ж<ast.NodeList> parseList(this ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, ж<ast.Node>> parseElement) {
+internal static ж<ast.NodeList> parseList⁔(/*this*/ ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, ж<ast.Node>> parseElement) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    var nodes = Ꮡp.parseListIndex(kind, (ж<Parser> pΔ1, nint _) => parseElement(pΔ1));
+    var nodes = Ꮡp.parseListIndex(kind, [GoFunc("(*Parser).parseList.func1")] (ж<Parser> pΔ1, nint _) => parseElement(pΔ1));
     return p.newNodeList(core.NewTextRange(pos, p.nodePos()), nodes);
 }
 
-internal static ж<ast.NodeList> parseDelimitedList(this ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, ж<ast.Node>> parseElement) {
+internal static ж<ast.NodeList> parseDelimitedList⁔(/*this*/ ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, ж<ast.Node>> parseElement) {
     ref var p = ref Ꮡp.DerefOrNull();
-    var listᴷ = new stackAppend<ж<ast.Node>>();
 
     nint pos = p.nodePos();
     ParsingContexts saveParsingContexts = p.parsingContexts;
-    p.parsingContexts |= (ParsingContexts)((ParsingContexts)(nint)(1 << (int)(kind)));
+    p.parsingContexts |= (ParsingContexts)((ParsingContexts)(((nint)1).Lsh((int64)(kind))));
     var list = new slice<ж<ast.Node>>(0, 16);
     for (;;) {
         if (Ꮡp.isListElement(kind, false)) {
@@ -724,7 +707,7 @@ internal static ж<ast.NodeList> parseDelimitedList(this ж<Parser> Ꮡp, Parsin
                 p.parsingContexts = saveParsingContexts;
                 return default;
             }
-            list = append(listᴷ, list, element);
+            list = append(list, element);
             if (p.parseOptional(ast.KindCommaToken)) {
                 continue;
             }
@@ -755,7 +738,7 @@ internal static ж<ast.NodeList> parseDelimitedList(this ж<Parser> Ꮡp, Parsin
     return p.newNodeList(core.NewTextRange(pos, p.nodePos()), p.nodeSliceArena.Clone(list));
 }
 
-internal static ж<ast.NodeList> parseBracketedList(this ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, ж<ast.Node>> parseElement, ast.Kind opening, ast.Kind closing) {
+internal static ж<ast.NodeList> parseBracketedList⁔(/*this*/ ж<Parser> Ꮡp, ParsingContext kind, Func<ж<Parser>, ж<ast.Node>> parseElement, ast.Kind opening, ast.Kind closing) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.parseExpected(opening)) {
@@ -766,17 +749,17 @@ internal static ж<ast.NodeList> parseBracketedList(this ж<Parser> Ꮡp, Parsin
     return p.createMissingList();
 }
 
-internal static ж<ast.NodeList> parseEmptyNodeList(this ref Parser p) {
+internal static ж<ast.NodeList> parseEmptyNodeList⁔(/*this*/ ref Parser p) {
     return p.newNodeList(core.NewTextRange(p.nodePos(), p.nodePos()), default);
 }
 
-internal static ж<ast.NodeList> createMissingList(this ref Parser p) {
+internal static ж<ast.NodeList> createMissingList⁔(/*this*/ ref Parser p) {
     var result = p.parseEmptyNodeList();
     result.Nodes = missingListNodes;
     return result;
 }
 
-internal static bool abortParsingListOrMoveToNextToken(this ж<Parser> Ꮡp, ParsingContext kind) {
+internal static bool abortParsingListOrMoveToNextToken⁔(/*this*/ ж<Parser> Ꮡp, ParsingContext kind) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parsingContextErrors(kind);
@@ -787,12 +770,12 @@ internal static bool abortParsingListOrMoveToNextToken(this ж<Parser> Ꮡp, Par
     return false;
 }
 
-internal static bool isInSomeParsingContext(this ж<Parser> Ꮡp) {
+internal static bool isInSomeParsingContext⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     debug.Assert(p.parsingContexts != 0, "Missing parsing context");
     foreach (var kind in range(PCCount)) {
-        if ((ParsingContexts)(p.parsingContexts & ((ParsingContexts)(nint)(1 << (int)(kind)))) != 0) {
+        if ((ParsingContexts)(p.parsingContexts & ((ParsingContexts)(((nint)1).Lsh((int64)(kind))))) != 0) {
             if (Ꮡp.isListElement(kind, true) || Ꮡp.isListTerminator(kind)) {
                 return true;
             }
@@ -804,7 +787,7 @@ internal static bool isInSomeParsingContext(this ж<Parser> Ꮡp) {
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 private static readonly object exportˢ = (@string)"export"u8;
 
-internal static void parsingContextErrors(this ref Parser p, ParsingContext context) {
+internal static void parsingContextErrors⁔(/*this*/ ref Parser p, ParsingContext context) {
     switch (context) {
     case var ᴛ when ᴛ == PCSourceElements: {
         if (p.token == ast.KindDefaultKeyword) {
@@ -844,7 +827,8 @@ internal static void parsingContextErrors(this ref Parser p, ParsingContext cont
     }
     case var ᴛ when ᴛ == PCVariableDeclarations: {
         if (ast.IsKeyword(p.token)) {
-            p.parseErrorAtCurrentToken(diagnostics.X_0_is_not_allowed_as_a_variable_declaration_name, scanner.TokenToString(p.token));
+            var evalᴛ1 = scanner.TokenToString(p.token);
+            p.parseErrorAtCurrentToken(diagnostics.X_0_is_not_allowed_as_a_variable_declaration_name, evalᴛ1);
         } else {
             p.parseErrorAtCurrentToken(diagnostics.Variable_declaration_expected);
         }
@@ -876,7 +860,8 @@ internal static void parsingContextErrors(this ref Parser p, ParsingContext cont
     }
     case var ᴛ when ᴛ == PCParameters: {
         if (ast.IsKeyword(p.token)) {
-            p.parseErrorAtCurrentToken(diagnostics.X_0_is_not_allowed_as_a_parameter_name, scanner.TokenToString(p.token));
+            var evalᴛ2 = scanner.TokenToString(p.token);
+            p.parseErrorAtCurrentToken(diagnostics.X_0_is_not_allowed_as_a_parameter_name, evalᴛ2);
         } else {
             p.parseErrorAtCurrentToken(diagnostics.Parameter_declaration_expected);
         }
@@ -921,7 +906,7 @@ internal static void parsingContextErrors(this ref Parser p, ParsingContext cont
 
 }
 
-internal static bool isListElement(this ж<Parser> Ꮡp, ParsingContext parsingContext, bool inErrorRecovery) {
+internal static bool isListElement⁔(/*this*/ ж<Parser> Ꮡp, ParsingContext parsingContext, bool inErrorRecovery) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var matchᴛ1 = false;
@@ -1020,7 +1005,7 @@ internal static bool isListElement(this ж<Parser> Ꮡp, ParsingContext parsingC
     throw panic("Unhandled case in isListElement");
 }
 
-internal static bool isListTerminator(this ж<Parser> Ꮡp, ParsingContext kind) {
+internal static bool isListTerminator⁔(/*this*/ ж<Parser> Ꮡp, ParsingContext kind) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindEndOfFile) {
@@ -1067,7 +1052,7 @@ internal static bool isListTerminator(this ж<Parser> Ꮡp, ParsingContext kind)
     return false;
 }
 
-internal static bool parseExpectedJSDoc(this ref Parser p, ast.Kind kind) {
+internal static bool parseExpectedJSDoc⁔(/*this*/ ref Parser p, ast.Kind kind) {
     if (p.token == kind) {
         p.nextTokenJSDoc();
         return true;
@@ -1075,26 +1060,31 @@ internal static bool parseExpectedJSDoc(this ref Parser p, ast.Kind kind) {
     if (!isKeywordOrPunctuation(kind)) {
         throw panic("Invalid JSDoc kind: expected keyword or punctuation");
     }
-    p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(kind));
+    var evalᴛ1 = scanner.TokenToString(kind);
+    p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
     return false;
 }
 
-internal static void parseExpectedMatchingBrackets(this ref Parser p, ast.Kind openKind, ast.Kind closeKind, bool openParsed, nint openPosition) {
+internal static void parseExpectedMatchingBrackets⁔(/*this*/ ref Parser p, ast.Kind openKind, ast.Kind closeKind, bool openParsed, nint openPosition) {
     if (p.token == closeKind) {
         p.nextToken();
         return;
     }
-    var lastError = p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(closeKind));
+    var evalᴛ1 = scanner.TokenToString(closeKind);
+    var lastError = p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
     if (!openParsed) {
         return;
     }
     if (lastError != nil) {
-        var related = ast.NewDiagnostic(nil, core.NewTextRange(openPosition, openPosition), diagnostics.The_parser_expected_to_find_a_1_to_match_the_0_token_here, scanner.TokenToString(openKind), scanner.TokenToString(closeKind));
+        var evalᴛ2 = core.NewTextRange(openPosition, openPosition);
+        var evalᴛ3 = scanner.TokenToString(openKind);
+        var evalᴛ4 = scanner.TokenToString(closeKind);
+        var related = ast.NewDiagnostic(nil, evalᴛ2, diagnostics.The_parser_expected_to_find_a_1_to_match_the_0_token_here, evalᴛ3, evalᴛ4);
         lastError.AddRelatedInfo(related);
     }
 }
 
-internal static bool parseOptional(this ref Parser p, ast.Kind token) {
+internal static bool parseOptional⁔(/*this*/ ref Parser p, ast.Kind token) {
     if (p.token == token) {
         p.nextToken();
         return true;
@@ -1102,15 +1092,15 @@ internal static bool parseOptional(this ref Parser p, ast.Kind token) {
     return false;
 }
 
-internal static bool parseExpected(this ref Parser p, ast.Kind kind) {
+internal static bool parseExpected⁔(/*this*/ ref Parser p, ast.Kind kind) {
     return p.parseExpectedWithDiagnostic(kind, nil, true);
 }
 
-internal static bool parseExpectedWithoutAdvancing(this ref Parser p, ast.Kind kind) {
+internal static bool parseExpectedWithoutAdvancing⁔(/*this*/ ref Parser p, ast.Kind kind) {
     return p.parseExpectedWithDiagnostic(kind, nil, false);
 }
 
-internal static bool parseExpectedWithDiagnostic(this ref Parser p, ast.Kind kind, ж<diagnostics.Message> message, bool shouldAdvance) {
+internal static bool parseExpectedWithDiagnostic⁔(/*this*/ ref Parser p, ast.Kind kind, ж<diagnostics.Message> message, bool shouldAdvance) {
     if (p.token == kind) {
         if (shouldAdvance) {
             p.nextToken();
@@ -1120,54 +1110,57 @@ internal static bool parseExpectedWithDiagnostic(this ref Parser p, ast.Kind kin
     if (message != nil) {
         p.parseErrorAtCurrentToken(message);
     } else {
-        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(kind));
+        var evalᴛ1 = scanner.TokenToString(kind);
+        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
     }
     return false;
 }
 
-internal static ж<ast.Node> parseTokenNode(this ref Parser p) {
+internal static ж<ast.Node> parseTokenNode⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     var kind = p.token;
     p.nextToken();
     return p.finishNode(p.factory.NewToken(kind), pos);
 }
 
-internal static ж<ast.Node> parseExpectedToken(this ref Parser p, ast.Kind kind) {
+internal static ж<ast.Node> parseExpectedToken⁔(/*this*/ ref Parser p, ast.Kind kind) {
     var token = p.parseOptionalToken(kind);
     if (token == nil) {
-        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(kind));
+        var evalᴛ1 = scanner.TokenToString(kind);
+        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
         token = p.finishNode(p.factory.NewToken(kind), p.nodePos());
     }
     return token;
 }
 
-internal static ж<ast.Node> parseOptionalToken(this ref Parser p, ast.Kind kind) {
+internal static ж<ast.Node> parseOptionalToken⁔(/*this*/ ref Parser p, ast.Kind kind) {
     if (p.token == kind) {
         return p.parseTokenNode();
     }
     return default;
 }
 
-internal static ж<ast.Node> parseExpectedTokenJSDoc(this ref Parser p, ast.Kind kind) {
+internal static ж<ast.Node> parseExpectedTokenJSDoc⁔(/*this*/ ref Parser p, ast.Kind kind) {
     var optional = p.parseOptionalTokenJSDoc(kind);
     if (optional == nil) {
         if (!isKeywordOrPunctuation(kind)) {
             throw panic("expected keyword or punctuation");
         }
-        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(kind));
+        var evalᴛ1 = scanner.TokenToString(kind);
+        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
         optional = p.finishNode(p.factory.NewToken(kind), p.nodePos());
     }
     return optional;
 }
 
-internal static ж<ast.Node> parseOptionalTokenJSDoc(this ref Parser p, ast.Kind kind) {
+internal static ж<ast.Node> parseOptionalTokenJSDoc⁔(/*this*/ ref Parser p, ast.Kind kind) {
     if (p.token == kind) {
         return p.parseTokenNode();
     }
     return default;
 }
 
-internal static ж<astꓸStatement> parseStatement(this ж<Parser> Ꮡp) {
+internal static ж<astꓸStatement> parseStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -1253,7 +1246,7 @@ internal static ж<astꓸStatement> parseStatement(this ж<Parser> Ꮡp) {
     return Ꮡp.parseExpressionOrLabeledStatement();
 }
 
-internal static ж<astꓸStatement> parseDeclaration(this ж<Parser> Ꮡp) {
+internal static ж<astꓸStatement> parseDeclaration⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1274,7 +1267,7 @@ internal static ж<astꓸStatement> parseDeclaration(this ж<Parser> Ꮡp) {
     }
 }
 
-internal static ж<astꓸStatement> parseDeclarationWorker(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<astꓸStatement> parseDeclarationWorker⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -1331,26 +1324,22 @@ internal static ж<astꓸStatement> parseDeclarationWorker(this ж<Parser> Ꮡp,
     throw panic("Unhandled case in parseDeclarationWorker");
 }
 
-} partial class parser_package {
-
 internal static bool isDeclareModifier(ж<ast.Node> Ꮡmodifier) {
     ref var modifier = ref Ꮡmodifier.DerefOrNull();
 
     return modifier.Kind == ast.KindDeclareKeyword;
 }
 
-} partial class parserᴛParser {
-
-internal static bool isLetDeclaration(this ж<Parser> Ꮡp) {
+internal static partial bool isLetDeclaration⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsBindingIdentifierOrStartOfDestructuring)));
 }
 
-internal static bool nextTokenIsBindingIdentifierOrStartOfDestructuring(this ref Parser p) {
+internal static bool nextTokenIsBindingIdentifierOrStartOfDestructuring⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.isBindingIdentifier() || p.token == ast.KindOpenBraceToken || p.token == ast.KindOpenBracketToken;
 }
 
-internal static ж<ast.Node> parseBlock(this ж<Parser> Ꮡp, bool ignoreMissingOpenBrace, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<ast.Node> parseBlock⁔(/*this*/ ж<Parser> Ꮡp, bool ignoreMissingOpenBrace, ж<diagnostics.Message> diagnosticMessage) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1360,7 +1349,7 @@ internal static ж<ast.Node> parseBlock(this ж<Parser> Ꮡp, bool ignoreMissing
     var multiline = false;
     if (openBraceParsed || ignoreMissingOpenBrace) {
         multiline = p.hasPrecedingLineBreak();
-        var statements = Ꮡp.parseList(PCBlockStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parserᴛParser.parseStatement)));
+        var statements = Ꮡp.parseList(PCBlockStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parser_package.parseStatement⁔)));
         p.parseExpectedMatchingBrackets(ast.KindOpenBraceToken, ast.KindCloseBraceToken, openBraceParsed, openBracePosition);
         var resultΔ1 = p.finishNode(p.factory.NewBlock(statements, multiline), pos);
         Ꮡp.withJSDoc(resultΔ1, jsdoc);
@@ -1375,7 +1364,7 @@ internal static ж<ast.Node> parseBlock(this ж<Parser> Ꮡp, bool ignoreMissing
     return result;
 }
 
-internal static ж<ast.Node> parseEmptyStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseEmptyStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1386,7 +1375,7 @@ internal static ж<ast.Node> parseEmptyStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseIfStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseIfStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1406,7 +1395,7 @@ internal static ж<ast.Node> parseIfStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseDoStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseDoStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1424,7 +1413,7 @@ internal static ж<ast.Node> parseDoStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseWhileStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseWhileStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1440,7 +1429,7 @@ internal static ж<ast.Node> parseWhileStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseForOrForInOrForOfStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseForOrForInOrForOfStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1450,16 +1439,16 @@ internal static ж<ast.Node> parseForOrForInOrForOfStatement(this ж<Parser> Ꮡ
     p.parseExpected(ast.KindOpenParenToken);
     ж<astꓸForInitializer> initializer = default;
     if (p.token != ast.KindSemicolonToken) {
-        if (p.token == ast.KindVarKeyword || p.token == ast.KindLetKeyword || p.token == ast.KindConstKeyword || p.token == ast.KindUsingKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLineDisallowOf))) || p.token == ast.KindAwaitKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsUsingKeywordThenBindingIdentifierOrStartOfObjectDestructuringOnSameLine)))) {
+        if (p.token == ast.KindVarKeyword || p.token == ast.KindLetKeyword || p.token == ast.KindConstKeyword || p.token == ast.KindUsingKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLineDisallowOf⁔))) || p.token == ast.KindAwaitKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextIsUsingKeywordThenBindingIdentifierOrStartOfObjectDestructuringOnSameLine⁔)))) {
             initializer = Ꮡp.parseVariableDeclarationList(true);
         } else {
-            initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, true, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseExpression)));
+            initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, true, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseExpression⁔)));
         }
     }
     ж<astꓸStatement> result = default;
     switch (ᐧ) {
     case {} when awaitToken != nil && p.parseExpected(ast.KindOfKeyword) || awaitToken == nil && p.parseOptional(ast.KindOfKeyword): {
-        var expression = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseAssignmentExpressionOrHigher)));
+        var expression = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseAssignmentExpressionOrHigher⁔)));
         p.parseExpected(ast.KindCloseParenToken);
         result = p.factory.NewForInOrOfStatement(ast.KindForOfStatement, awaitToken, initializer, expression, Ꮡp.parseStatement());
         break;
@@ -1491,7 +1480,7 @@ internal static ж<ast.Node> parseForOrForInOrForOfStatement(this ж<Parser> Ꮡ
     return result;
 }
 
-internal static ж<ast.Node> parseBreakStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseBreakStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1504,7 +1493,7 @@ internal static ж<ast.Node> parseBreakStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseContinueStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseContinueStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1517,14 +1506,14 @@ internal static ж<ast.Node> parseContinueStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseIdentifierUnlessAtSemicolon(this ref Parser p) {
+internal static ж<ast.Node> parseIdentifierUnlessAtSemicolon⁔(/*this*/ ref Parser p) {
     if (!p.canParseSemicolon()) {
         return p.parseIdentifier();
     }
     return default;
 }
 
-internal static ж<ast.Node> parseReturnStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseReturnStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1540,7 +1529,7 @@ internal static ж<ast.Node> parseReturnStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseWithStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseWithStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1550,13 +1539,13 @@ internal static ж<ast.Node> parseWithStatement(this ж<Parser> Ꮡp) {
     var openParenParsed = p.parseExpected(ast.KindOpenParenToken);
     var expression = Ꮡp.parseExpressionAllowIn();
     p.parseExpectedMatchingBrackets(ast.KindOpenParenToken, ast.KindCloseParenToken, openParenParsed, openParenPosition);
-    var statement = doInContext<ж<astꓸStatement>>(Ꮡp, ast.NodeFlagsInWithStatement, true, ((Func<ж<Parser>, ж<astꓸStatement>>)(parserᴛParser.parseStatement)));
+    var statement = doInContext<ж<astꓸStatement>>(Ꮡp, ast.NodeFlagsInWithStatement, true, ((Func<ж<Parser>, ж<astꓸStatement>>)(parser_package.parseStatement⁔)));
     var result = p.finishNode(p.factory.NewWithStatement(expression, statement), pos);
     Ꮡp.withJSDoc(result, jsdoc);
     return result;
 }
 
-internal static ж<ast.Node> parseCaseClause(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseCaseClause⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1564,26 +1553,26 @@ internal static ж<ast.Node> parseCaseClause(this ж<Parser> Ꮡp) {
     p.parseExpected(ast.KindCaseKeyword);
     var expression = Ꮡp.parseExpressionAllowIn();
     p.parseExpected(ast.KindColonToken);
-    var statements = Ꮡp.parseList(PCSwitchClauseStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parserᴛParser.parseStatement)));
+    var statements = Ꮡp.parseList(PCSwitchClauseStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parser_package.parseStatement⁔)));
     var result = p.finishNode(p.factory.NewCaseOrDefaultClause(ast.KindCaseClause, expression, statements), pos);
     Ꮡp.withJSDoc(result, jsdoc);
     return result;
 }
 
-internal static ж<ast.Node> parseDefaultClause(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseDefaultClause⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     var jsdoc = p.jsdocScannerInfo();
     p.parseExpected(ast.KindDefaultKeyword);
     p.parseExpected(ast.KindColonToken);
-    var statements = Ꮡp.parseList(PCSwitchClauseStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parserᴛParser.parseStatement)));
+    var statements = Ꮡp.parseList(PCSwitchClauseStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parser_package.parseStatement⁔)));
     var result = p.finishNode(p.factory.NewCaseOrDefaultClause(ast.KindDefaultClause, nil, statements), pos);
     Ꮡp.withJSDoc(result, jsdoc);
     return result;
 }
 
-internal static ж<ast.Node> parseCaseOrDefaultClause(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseCaseOrDefaultClause⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindCaseKeyword) {
@@ -1592,20 +1581,20 @@ internal static ж<ast.Node> parseCaseOrDefaultClause(this ж<Parser> Ꮡp) {
     return Ꮡp.parseDefaultClause();
 }
 
-internal static ж<ast.Node> parseCaseBlock(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseCaseBlock⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     var jsdoc = p.jsdocScannerInfo();
     p.parseExpected(ast.KindOpenBraceToken);
-    var clauses = Ꮡp.parseList(PCSwitchClauses, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseCaseOrDefaultClause)));
+    var clauses = Ꮡp.parseList(PCSwitchClauses, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseCaseOrDefaultClause⁔)));
     p.parseExpected(ast.KindCloseBraceToken);
     var result = p.finishNode(p.factory.NewCaseBlock(clauses), pos);
     Ꮡp.withJSDoc(result, jsdoc);
     return result;
 }
 
-internal static ж<ast.Node> parseSwitchStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseSwitchStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1620,7 +1609,7 @@ internal static ж<ast.Node> parseSwitchStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseThrowStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseThrowStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1640,7 +1629,7 @@ internal static ж<ast.Node> parseThrowStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseTryStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTryStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1661,7 +1650,7 @@ internal static ж<ast.Node> parseTryStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseCatchClause(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseCatchClause⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1676,7 +1665,7 @@ internal static ж<ast.Node> parseCatchClause(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.Node> parseDebuggerStatement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseDebuggerStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1688,7 +1677,7 @@ internal static ж<ast.Node> parseDebuggerStatement(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<astꓸStatement> parseExpressionOrLabeledStatement(this ж<Parser> Ꮡp) {
+internal static ж<astꓸStatement> parseExpressionOrLabeledStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1713,7 +1702,7 @@ internal static ж<astꓸStatement> parseExpressionOrLabeledStatement(this ж<Pa
     return result;
 }
 
-internal static ж<ast.Node> parseVariableStatement(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseVariableStatement⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var declarationList = Ꮡp.parseVariableDeclarationList(false);
@@ -1724,7 +1713,7 @@ internal static ж<ast.Node> parseVariableStatement(this ж<Parser> Ꮡp, nint p
     return result;
 }
 
-internal static ж<ast.Node> parseVariableDeclarationList(this ж<Parser> Ꮡp, bool inForStatementInitializer) {
+internal static ж<ast.Node> parseVariableDeclarationList⁔(/*this*/ ж<Parser> Ꮡp, bool inForStatementInitializer) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1766,31 +1755,31 @@ internal static ж<ast.Node> parseVariableDeclarationList(this ж<Parser> Ꮡp, 
     } else {
         var saveContextFlags = p.contextFlags;
         p.setContextFlags(ast.NodeFlagsDisallowInContext, inForStatementInitializer);
-        declarations = Ꮡp.parseDelimitedList(PCVariableDeclarations, core.IfElse<Func<ж<Parser>, ж<ast.Node>>>(inForStatementInitializer, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseVariableDeclaration)), ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseVariableDeclarationAllowExclamation))));
+        declarations = Ꮡp.parseDelimitedList(PCVariableDeclarations, core.IfElse<Func<ж<Parser>, ж<ast.Node>>>(inForStatementInitializer, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseVariableDeclaration⁔)), ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseVariableDeclarationAllowExclamation⁔))));
         p.contextFlags = saveContextFlags;
     }
     var result = p.finishNode(p.factory.NewVariableDeclarationList(declarations, flags), pos);
     return result;
 }
 
-internal static bool nextIsIdentifierAndCloseParen(this ref Parser p) {
+internal static bool nextIsIdentifierAndCloseParen⁔(/*this*/ ref Parser p) {
     return p.nextTokenIsIdentifier() && p.nextToken() == ast.KindCloseParenToken;
 }
 
-internal static bool nextTokenIsIdentifier(this ref Parser p) {
+internal static bool nextTokenIsIdentifier⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.isIdentifier();
 }
 
-internal static ж<ast.Node> parseVariableDeclaration(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseVariableDeclaration⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.parseVariableDeclarationWorker(false);
 }
 
-internal static ж<ast.Node> parseVariableDeclarationAllowExclamation(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseVariableDeclarationAllowExclamation⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.parseVariableDeclarationWorker(true);
 }
 
-internal static ж<ast.Node> parseVariableDeclarationWorker(this ж<Parser> Ꮡp, bool allowExclamation) {
+internal static ж<ast.Node> parseVariableDeclarationWorker⁔(/*this*/ ж<Parser> Ꮡp, bool allowExclamation) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1811,11 +1800,11 @@ internal static ж<ast.Node> parseVariableDeclarationWorker(this ж<Parser> Ꮡp
     return result;
 }
 
-internal static ж<ast.Node> parseIdentifierOrPattern(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseIdentifierOrPattern⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.parseIdentifierOrPatternWithDiagnostic(nil);
 }
 
-internal static ж<ast.Node> parseIdentifierOrPatternWithDiagnostic(this ж<Parser> Ꮡp, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
+internal static ж<ast.Node> parseIdentifierOrPatternWithDiagnostic⁔(/*this*/ ж<Parser> Ꮡp, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindOpenBracketToken) {
@@ -1827,20 +1816,20 @@ internal static ж<ast.Node> parseIdentifierOrPatternWithDiagnostic(this ж<Pars
     return p.parseBindingIdentifierWithDiagnostic(privateIdentifierDiagnosticMessage);
 }
 
-internal static ж<ast.Node> parseArrayBindingPattern(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseArrayBindingPattern⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     p.parseExpected(ast.KindOpenBracketToken);
     var saveContextFlags = p.contextFlags;
     p.setContextFlags(ast.NodeFlagsDisallowInContext, false);
-    var elements = Ꮡp.parseDelimitedList(PCArrayBindingElements, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseArrayBindingElement)));
+    var elements = Ꮡp.parseDelimitedList(PCArrayBindingElements, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseArrayBindingElement⁔)));
     p.contextFlags = saveContextFlags;
     p.parseExpected(ast.KindCloseBracketToken);
     return p.finishNode(p.factory.NewBindingPattern(ast.KindArrayBindingPattern, elements), pos);
 }
 
-internal static ж<ast.Node> parseArrayBindingElement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseArrayBindingElement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1855,20 +1844,20 @@ internal static ж<ast.Node> parseArrayBindingElement(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewBindingElement(dotDotDotToken, nil, name, initializer), pos);
 }
 
-internal static ж<ast.Node> parseObjectBindingPattern(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseObjectBindingPattern⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     p.parseExpected(ast.KindOpenBraceToken);
     var saveContextFlags = p.contextFlags;
     p.setContextFlags(ast.NodeFlagsDisallowInContext, false);
-    var elements = Ꮡp.parseDelimitedList(PCObjectBindingElements, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseObjectBindingElement)));
+    var elements = Ꮡp.parseDelimitedList(PCObjectBindingElements, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseObjectBindingElement⁔)));
     p.contextFlags = saveContextFlags;
     p.parseExpected(ast.KindCloseBraceToken);
     return p.finishNode(p.factory.NewBindingPattern(ast.KindObjectBindingPattern, elements), pos);
 }
 
-internal static ж<ast.Node> parseObjectBindingElement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseObjectBindingElement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -1887,7 +1876,7 @@ internal static ж<ast.Node> parseObjectBindingElement(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewBindingElement(dotDotDotToken, propertyName, name, initializer), pos);
 }
 
-internal static ж<astꓸExpression> parseInitializer(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseInitializer⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.parseOptional(ast.KindEqualsToken)) {
@@ -1896,7 +1885,7 @@ internal static ж<astꓸExpression> parseInitializer(this ж<Parser> Ꮡp) {
     return default;
 }
 
-internal static ж<astꓸTypeNode> parseTypeAnnotation(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseTypeAnnotation⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.parseOptional(ast.KindColonToken)) {
@@ -1905,7 +1894,7 @@ internal static ж<astꓸTypeNode> parseTypeAnnotation(this ж<Parser> Ꮡp) {
     return default;
 }
 
-internal static ж<ast.Node> parseFunctionDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> Ꮡmodifiers) {
+internal static ж<ast.Node> parseFunctionDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> Ꮡmodifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
@@ -1931,17 +1920,17 @@ internal static ж<ast.Node> parseFunctionDeclaration(this ж<Parser> Ꮡp, nint
     return result;
 }
 
-internal static ж<ast.Node> parseClassDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseClassDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     return Ꮡp.parseClassDeclarationOrExpression(pos, jsdoc, modifiers, ast.KindClassDeclaration);
 }
 
-internal static ж<ast.Node> parseClassExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseClassExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return Ꮡp.parseClassDeclarationOrExpression(p.nodePos(), p.jsdocScannerInfo(), nil, ast.KindClassExpression);
 }
 
-internal static ж<ast.Node> parseClassDeclarationOrExpression(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> Ꮡmodifiers, ast.Kind kind) {
+internal static ж<ast.Node> parseClassDeclarationOrExpression⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> Ꮡmodifiers, ast.Kind kind) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
@@ -1956,7 +1945,7 @@ internal static ж<ast.Node> parseClassDeclarationOrExpression(this ж<Parser> �
     var heritageClauses = Ꮡp.parseHeritageClauses(false);
     ж<ast.NodeList> members = default;
     if (p.parseExpected(ast.KindOpenBraceToken)) {
-        members = Ꮡp.parseList(PCClassMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseClassElement)));
+        members = Ꮡp.parseList(PCClassMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseClassElement⁔)));
         p.parseExpected(ast.KindCloseBraceToken);
     } else {
         members = p.createMissingList();
@@ -1988,7 +1977,7 @@ internal static ж<ast.Node> parseClassDeclarationOrExpression(this ж<Parser> �
     return result;
 }
 
-internal static ж<ast.Node> parseNameOfClassDeclarationOrExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseNameOfClassDeclarationOrExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.isBindingIdentifier() && !Ꮡp.isImplementsClause()) {
@@ -2000,13 +1989,11 @@ internal static ж<ast.Node> parseNameOfClassDeclarationOrExpression(this ж<Par
     return default;
 }
 
-internal static bool isImplementsClause(this ж<Parser> Ꮡp) {
+internal static bool isImplementsClause⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.token == ast.KindImplementsKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsIdentifierOrKeyword)));
 }
-
-} partial class parser_package {
 
 internal static bool isExportModifier(ж<ast.Node> Ꮡmodifier) {
     ref var modifier = ref Ꮡmodifier.DerefOrNull();
@@ -2020,40 +2007,34 @@ internal static bool isAsyncModifier(ж<ast.Node> Ꮡmodifier) {
     return modifier.Kind == ast.KindAsyncKeyword;
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.NodeList> parseHeritageClauses(this ж<Parser> Ꮡp, bool isInterface) {
+internal static ж<ast.NodeList> parseHeritageClauses⁔(/*this*/ ж<Parser> Ꮡp, bool isInterface) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.isHeritageClause()) {
-        return Ꮡp.parseList(PCHeritageClauses, (ж<Parser> pΔ1) => pΔ1.parseHeritageClause(isInterface));
+        return Ꮡp.parseList(PCHeritageClauses, [GoFunc("(*Parser).parseHeritageClauses.func1")] (ж<Parser> pΔ1) => pΔ1.parseHeritageClause(isInterface));
     }
     return default;
 }
 
-internal static ж<ast.Node> parseHeritageClause(this ж<Parser> Ꮡp, bool isInterface) {
+internal static ж<ast.Node> parseHeritageClause⁔(/*this*/ ж<Parser> Ꮡp, bool isInterface) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     var kind = p.token;
     p.nextToken();
-    var parseElement = ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseExpressionWithTypeArguments));
+    var parseElement = ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseExpressionWithTypeArguments⁔));
     if (isTypeHeritageClause(isInterface, kind)) {
-        parseElement = ((Func<ж<Parser>, ж<astꓸHeritageClauseElement>>)(parserᴛParser.parseTypeHeritageClauseElement));
+        parseElement = ((Func<ж<Parser>, ж<astꓸHeritageClauseElement>>)(parser_package.parseTypeHeritageClauseElement⁔));
     }
     var types = Ꮡp.parseDelimitedList(PCHeritageClauseElement, parseElement);
     return p.checkJSSyntax(p.finishNode(p.factory.NewHeritageClause(kind, types), pos));
 }
 
-} partial class parser_package {
-
 internal static bool isTypeHeritageClause(bool isInterface, ast.Kind token) {
     return isInterface && token == ast.KindExtendsKeyword || !isInterface && token == ast.KindImplementsKeyword;
 }
 
-} partial class parserᴛParser {
-
-internal static ж<astꓸHeritageClauseElement> parseTypeHeritageClauseElement(this ж<Parser> Ꮡp) {
+internal static ж<astꓸHeritageClauseElement> parseTypeHeritageClauseElement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2065,8 +2046,6 @@ internal static ж<astꓸHeritageClauseElement> parseTypeHeritageClauseElement(t
     return p.finishNode(p.factory.NewTypeReferenceNode(typeName, (~expressionWithTypeArguments).TypeArguments), pos);
 }
 
-} partial class parser_package {
-
 internal static bool isValidHeritageTypeReferenceExpression(ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -2076,9 +2055,7 @@ internal static bool isValidHeritageTypeReferenceExpression(ж<ast.Node> Ꮡnode
     return ast.IsPropertyAccessExpression(Ꮡnode) && !ast.IsOptionalChain(Ꮡnode) && ast.NodeIsPresent(node.Name()) && isValidHeritageTypeReferenceExpression(node.Expression());
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.Node> convertEntityNameExpressionToEntityName(this ref Parser p, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> convertEntityNameExpressionToEntityName⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsIdentifier(Ꮡnode)) {
@@ -2091,7 +2068,7 @@ internal static ж<ast.Node> convertEntityNameExpressionToEntityName(this ref Pa
     return p.finishNodeWithEnd(result, node.Pos(), node.End());
 }
 
-internal static ж<ast.Node> parseExpressionWithTypeArguments(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseExpressionWithTypeArguments⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2103,7 +2080,7 @@ internal static ж<ast.Node> parseExpressionWithTypeArguments(this ж<Parser> �
     return p.finishNode(p.factory.NewExpressionWithTypeArguments(expression, typeArguments), pos);
 }
 
-internal static ж<ast.Node> parseClassElement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseClassElement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2156,7 +2133,7 @@ internal static ж<ast.Node> parseClassElement(this ж<Parser> Ꮡp) {
     throw panic("Should not have attempted to parse class member declaration.");
 }
 
-internal static ж<ast.Node> parseClassStaticBlockDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseClassStaticBlockDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parseExpectedToken(ast.KindStaticKeyword);
@@ -2166,7 +2143,7 @@ internal static ж<ast.Node> parseClassStaticBlockDeclaration(this ж<Parser> �
     return result;
 }
 
-internal static ж<ast.Node> parseClassStaticBlockBody(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseClassStaticBlockBody⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContextFlags = p.contextFlags;
@@ -2177,7 +2154,7 @@ internal static ж<ast.Node> parseClassStaticBlockBody(this ж<Parser> Ꮡp) {
     return body;
 }
 
-internal static ж<ast.Node> tryParseConstructorDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> tryParseConstructorDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var state = p.mark();
@@ -2196,11 +2173,11 @@ internal static ж<ast.Node> tryParseConstructorDeclaration(this ж<Parser> Ꮡp
     return default;
 }
 
-internal static bool nextTokenIsOpenParen(this ref Parser p) {
+internal static bool nextTokenIsOpenParen⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindOpenParenToken;
 }
 
-internal static ж<ast.Node> parsePropertyOrMethodDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parsePropertyOrMethodDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var asteriskToken = p.parseOptionalToken(ast.KindAsteriskToken);
@@ -2212,7 +2189,7 @@ internal static ж<ast.Node> parsePropertyOrMethodDeclaration(this ж<Parser> �
     return Ꮡp.parsePropertyDeclaration(pos, jsdoc, modifiers, name, questionToken);
 }
 
-internal static ж<ast.Node> parseMethodDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ж<ast.Node> asteriskToken, ж<ast.Node> name, ж<ast.Node> questionToken, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<ast.Node> parseMethodDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ж<ast.Node> asteriskToken, ж<ast.Node> name, ж<ast.Node> questionToken, ж<diagnostics.Message> diagnosticMessage) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var signatureFlags = (ParseFlags)(core.IfElse(asteriskToken != nil, ParseFlagsYield, ParseFlagsNone) | core.IfElse(modifierListHasAsync(modifiers), ParseFlagsAwait, ParseFlagsNone));
@@ -2226,17 +2203,13 @@ internal static ж<ast.Node> parseMethodDeclaration(this ж<Parser> Ꮡp, nint p
     return result;
 }
 
-} partial class parser_package {
-
 internal static bool modifierListHasAsync(ж<ast.ModifierList> Ꮡmodifiers) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     return Ꮡmodifiers != nil && core.Some<ж<ast.Node>>(modifiers.Nodes, isAsyncModifier);
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.Node> parsePropertyDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<ast.Node> questionToken) {
+internal static ж<ast.Node> parsePropertyDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ж<ast.Node> name, ж<ast.Node> questionToken) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var postfixToken = questionToken;
@@ -2244,7 +2217,7 @@ internal static ж<ast.Node> parsePropertyDeclaration(this ж<Parser> Ꮡp, nint
         postfixToken = p.parseOptionalToken(ast.KindExclamationToken);
     }
     var typeNode = Ꮡp.parseTypeAnnotation();
-    var initializer = doInContext<ж<astꓸExpression>>(Ꮡp, (ast.NodeFlags)((ast.NodeFlags)(ast.NodeFlagsYieldContext | ast.NodeFlagsAwaitContext) | ast.NodeFlagsDisallowInContext), false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseInitializer)));
+    var initializer = doInContext<ж<astꓸExpression>>(Ꮡp, (ast.NodeFlags)((ast.NodeFlags)(ast.NodeFlagsYieldContext | ast.NodeFlagsAwaitContext) | ast.NodeFlagsDisallowInContext), false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseInitializer⁔)));
     p.parseSemicolonAfterPropertyName(name, typeNode, initializer);
     var result = p.finishNode(p.factory.NewPropertyDeclaration(modifiers, name, postfixToken, typeNode, initializer), pos);
     Ꮡp.withJSDoc(result, jsdoc);
@@ -2252,7 +2225,7 @@ internal static ж<ast.Node> parsePropertyDeclaration(this ж<Parser> Ꮡp, nint
     return result;
 }
 
-internal static void parseSemicolonAfterPropertyName(this ref Parser p, ж<ast.Node> name, ж<astꓸTypeNode> typeNode, ж<astꓸExpression> initializer) {
+internal static void parseSemicolonAfterPropertyName⁔(/*this*/ ref Parser p, ж<ast.Node> name, ж<astꓸTypeNode> typeNode, ж<astꓸExpression> initializer) {
     if (p.token == ast.KindAtToken && !p.hasPrecedingLineBreak()) {
         p.parseErrorAtCurrentToken(diagnostics.Decorators_must_precede_the_name_and_all_keywords_of_property_declarations);
         return;
@@ -2264,7 +2237,8 @@ internal static void parseSemicolonAfterPropertyName(this ref Parser p, ж<ast.N
     }
     if (typeNode != nil && !p.canParseSemicolon()) {
         if (initializer != nil) {
-            p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(ast.KindSemicolonToken));
+            var evalᴛ1 = scanner.TokenToString(ast.KindSemicolonToken);
+            p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
         } else {
             p.parseErrorAtCurrentToken(diagnostics.Expected_for_property_initializer);
         }
@@ -2274,13 +2248,14 @@ internal static void parseSemicolonAfterPropertyName(this ref Parser p, ж<ast.N
         return;
     }
     if (initializer != nil) {
-        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(ast.KindSemicolonToken));
+        var evalᴛ2 = scanner.TokenToString(ast.KindSemicolonToken);
+        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ2);
         return;
     }
     p.parseErrorForMissingSemicolonAfter(name);
 }
 
-internal static void parseErrorForMissingSemicolonAfter(this ref Parser p, ж<ast.Node> Ꮡnode) {
+internal static void parseErrorForMissingSemicolonAfter⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Kind == ast.KindTaggedTemplateExpression) {
@@ -2292,10 +2267,12 @@ internal static void parseErrorForMissingSemicolonAfter(this ref Parser p, ж<as
         expressionText = node.Text();
     }
     if (expressionText == ""u8) {
-        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(ast.KindSemicolonToken));
+        var evalᴛ1 = scanner.TokenToString(ast.KindSemicolonToken);
+        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
         return;
     }
-    nint pos = scanner.SkipTrivia(p.sourceText, node.Pos());
+    var evalᴛ2 = node.Pos();
+    nint pos = scanner.SkipTrivia(p.sourceText, evalᴛ2);
     switch (ᐧ) {
     case {} when expressionText == "const"u8 || expressionText == "let"u8 || expressionText == "var"u8: {
         p.parseErrorAt(pos, node.End(), diagnostics.Variable_declaration_not_allowed_at_this_location);
@@ -2335,8 +2312,6 @@ internal static void parseErrorForMissingSemicolonAfter(this ref Parser p, ж<as
     p.parseErrorAt(pos, node.End(), diagnostics.Unexpected_keyword_or_identifier);
 }
 
-} partial class parser_package {
-
 internal static @string getSpaceSuggestion(@string expressionText) {
     foreach (var (_, keyword) in range(viableKeywordSuggestions)) {
         if (len(expressionText) > len(keyword) + 2 && strings.HasPrefix(expressionText, keyword)) {
@@ -2346,9 +2321,7 @@ internal static @string getSpaceSuggestion(@string expressionText) {
     return "";
 }
 
-} partial class parserᴛParser {
-
-internal static void parseErrorForInvalidName(this ref Parser p, ж<diagnostics.Message> nameDiagnostic, ж<diagnostics.Message> blankDiagnostic, ast.Kind tokenIfBlankName) {
+internal static void parseErrorForInvalidName⁔(/*this*/ ref Parser p, ж<diagnostics.Message> nameDiagnostic, ж<diagnostics.Message> blankDiagnostic, ast.Kind tokenIfBlankName) {
     if (p.token == tokenIfBlankName) {
         p.parseErrorAtCurrentToken(blankDiagnostic);
     } else {
@@ -2356,7 +2329,7 @@ internal static void parseErrorForInvalidName(this ref Parser p, ж<diagnostics.
     }
 }
 
-internal static ж<ast.Node> parseInterfaceDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseInterfaceDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parseExpected(ast.KindInterfaceKeyword);
@@ -2370,7 +2343,7 @@ internal static ж<ast.Node> parseInterfaceDeclaration(this ж<Parser> Ꮡp, nin
     return result;
 }
 
-internal static ж<ast.Node> parseTypeAliasDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseTypeAliasDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parseExpected(ast.KindTypeKeyword);
@@ -2393,23 +2366,23 @@ internal static ж<ast.Node> parseTypeAliasDeclaration(this ж<Parser> Ꮡp, nin
     return result;
 }
 
-internal static bool nextIsNotDot(this ref Parser p) {
+internal static bool nextIsNotDot⁔(/*this*/ ref Parser p) {
     return p.nextToken() != ast.KindDotToken;
 }
 
-internal static ж<ast.Node> parseEnumMember(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseEnumMember⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     var jsdoc = p.jsdocScannerInfo();
     var name = Ꮡp.parsePropertyName();
-    var initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseInitializer)));
+    var initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseInitializer⁔)));
     var result = p.finishNode(p.factory.NewEnumMember(name, initializer), pos);
     Ꮡp.withJSDoc(result, jsdoc);
     return result;
 }
 
-internal static ж<ast.Node> parseEnumDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseEnumDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveHasAwaitIdentifier = p.statementHasAwaitIdentifier;
@@ -2419,7 +2392,7 @@ internal static ж<ast.Node> parseEnumDeclaration(this ж<Parser> Ꮡp, nint pos
     if (p.parseExpected(ast.KindOpenBraceToken)) {
         var saveContextFlags = p.contextFlags;
         p.setContextFlags((ast.NodeFlags)(ast.NodeFlagsYieldContext | ast.NodeFlagsAwaitContext), false);
-        members = Ꮡp.parseDelimitedList(PCEnumMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseEnumMember)));
+        members = Ꮡp.parseDelimitedList(PCEnumMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseEnumMember⁔)));
         p.contextFlags = saveContextFlags;
         p.parseExpected(ast.KindCloseBraceToken);
     } else {
@@ -2432,7 +2405,7 @@ internal static ж<ast.Node> parseEnumDeclaration(this ж<Parser> Ꮡp, nint pos
     return result;
 }
 
-internal static ж<astꓸStatement> parseModuleDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<astꓸStatement> parseModuleDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var keyword = ast.KindModuleKeyword;
@@ -2449,7 +2422,7 @@ internal static ж<astꓸStatement> parseModuleDeclaration(this ж<Parser> Ꮡp,
     return Ꮡp.parseModuleOrNamespaceDeclaration(pos, jsdoc, modifiers, false, keyword);
 }
 
-internal static ж<ast.Node> parseAmbientExternalModuleDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseAmbientExternalModuleDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     ж<ast.Node> name = default;
@@ -2477,13 +2450,13 @@ internal static ж<ast.Node> parseAmbientExternalModuleDeclaration(this ж<Parse
     return result;
 }
 
-internal static ж<ast.Node> parseModuleBlock(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseModuleBlock⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     ж<ast.NodeList> statements = default;
     if (p.parseExpected(ast.KindOpenBraceToken)) {
-        statements = Ꮡp.parseList(PCBlockStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parserᴛParser.parseStatement)));
+        statements = Ꮡp.parseList(PCBlockStatements, ((Func<ж<Parser>, ж<astꓸStatement>>)(parser_package.parseStatement⁔)));
         p.parseExpected(ast.KindCloseBraceToken);
     } else {
         statements = p.createMissingList();
@@ -2491,7 +2464,7 @@ internal static ж<ast.Node> parseModuleBlock(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewModuleBlock(statements), pos);
 }
 
-internal static ж<ast.Node> parseModuleOrNamespaceDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, bool nested, ast.Kind keyword) {
+internal static ж<ast.Node> parseModuleOrNamespaceDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, bool nested, ast.Kind keyword) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveHasAwaitIdentifier = p.statementHasAwaitIdentifier;
@@ -2506,7 +2479,8 @@ internal static ж<ast.Node> parseModuleOrNamespaceDeclaration(this ж<Parser> �
         var implicitExport = p.factory.NewModifier(ast.KindExportKeyword);
         implicitExport.Loc = core.NewTextRange(p.nodePos(), p.nodePos());
         implicitExport.Flags = ast.NodeFlagsReparsed;
-        var implicitModifiers = p.newModifierList(implicitExport.Loc, p.nodeSliceArena.NewSlice1(implicitExport));
+        var evalᴛ1 = p.nodeSliceArena.NewSlice1(implicitExport);
+        var implicitModifiers = p.newModifierList(implicitExport.Loc, evalᴛ1);
         body = Ꮡp.parseModuleOrNamespaceDeclaration(p.nodePos(), 0, implicitModifiers, true, keyword);
     } else {
         body = Ꮡp.parseModuleBlock();
@@ -2518,7 +2492,7 @@ internal static ж<ast.Node> parseModuleOrNamespaceDeclaration(this ж<Parser> �
     return result;
 }
 
-internal static ж<astꓸStatement> parseImportDeclarationOrImportEqualsDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<astꓸStatement> parseImportDeclarationOrImportEqualsDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parseExpected(ast.KindImportKeyword);
@@ -2566,20 +2540,20 @@ internal static ж<astꓸStatement> parseImportDeclarationOrImportEqualsDeclarat
     return result;
 }
 
-internal static bool nextTokenIsFromKeywordOrEqualsToken(this ref Parser p) {
+internal static bool nextTokenIsFromKeywordOrEqualsToken⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.token == ast.KindFromKeyword || p.token == ast.KindEqualsToken;
 }
 
-internal static bool tokenAfterImportDefinitelyProducesImportDeclaration(this ref Parser p) {
+internal static bool tokenAfterImportDefinitelyProducesImportDeclaration⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindAsteriskToken || p.token == ast.KindOpenBraceToken;
 }
 
-internal static bool tokenAfterImportedIdentifierDefinitelyProducesImportDeclaration(this ref Parser p) {
+internal static bool tokenAfterImportedIdentifierDefinitelyProducesImportDeclaration⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindCommaToken || p.token == ast.KindFromKeyword;
 }
 
-internal static ж<ast.Node> parseImportEqualsDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ж<ast.Node> identifier, bool isTypeOnly) {
+internal static ж<ast.Node> parseImportEqualsDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ж<ast.Node> identifier, bool isTypeOnly) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parseExpected(ast.KindEqualsToken);
@@ -2590,7 +2564,7 @@ internal static ж<ast.Node> parseImportEqualsDeclaration(this ж<Parser> Ꮡp, 
     return result;
 }
 
-internal static ж<ast.Node> parseModuleReference(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseModuleReference⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindRequireKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsOpenParen)))) {
@@ -2599,7 +2573,7 @@ internal static ж<ast.Node> parseModuleReference(this ж<Parser> Ꮡp) {
     return Ꮡp.parseEntityName(false, false, nil);
 }
 
-internal static ж<ast.Node> parseExternalModuleReference(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseExternalModuleReference⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveHasAwaitIdentifier = p.statementHasAwaitIdentifier;
@@ -2613,7 +2587,7 @@ internal static ж<ast.Node> parseExternalModuleReference(this ж<Parser> Ꮡp) 
     return result;
 }
 
-internal static ж<astꓸExpression> parseModuleSpecifier(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseModuleSpecifier⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindStringLiteral) {
@@ -2622,7 +2596,7 @@ internal static ж<astꓸExpression> parseModuleSpecifier(this ж<Parser> Ꮡp) 
     return Ꮡp.parseExpression();
 }
 
-internal static ж<ast.Node> tryParseImportClause(this ж<Parser> Ꮡp, ж<ast.Node> identifier, nint pos, ast.Kind phaseModifier, bool skipJSDocLeadingAsterisks) {
+internal static ж<ast.Node> tryParseImportClause⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> identifier, nint pos, ast.Kind phaseModifier, bool skipJSDocLeadingAsterisks) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (identifier != nil || p.token == ast.KindAsteriskToken || p.token == ast.KindOpenBraceToken) {
@@ -2633,7 +2607,7 @@ internal static ж<ast.Node> tryParseImportClause(this ж<Parser> Ꮡp, ж<ast.N
     return default;
 }
 
-internal static ж<ast.Node> parseImportClause(this ж<Parser> Ꮡp, ж<ast.Node> identifier, nint pos, ast.Kind phaseModifier, bool skipJSDocLeadingAsterisks) {
+internal static ж<ast.Node> parseImportClause⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> identifier, nint pos, ast.Kind phaseModifier, bool skipJSDocLeadingAsterisks) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     ж<ast.Node> namedBindings = default;
@@ -2656,7 +2630,7 @@ internal static ж<ast.Node> parseImportClause(this ж<Parser> Ꮡp, ж<ast.Node
     return result;
 }
 
-internal static ж<ast.Node> parseNamespaceImport(this ref Parser p) {
+internal static ж<ast.Node> parseNamespaceImport⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     p.parseExpected(ast.KindAsteriskToken);
     p.parseExpected(ast.KindAsKeyword);
@@ -2664,7 +2638,7 @@ internal static ж<ast.Node> parseNamespaceImport(this ref Parser p) {
     return p.finishNode(p.factory.NewNamespaceImport(name), pos);
 }
 
-internal static ж<ast.Node> parseNamedImports(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseNamedImports⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2672,7 +2646,7 @@ internal static ж<ast.Node> parseNamedImports(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewNamedImports(imports), pos);
 }
 
-internal static ж<ast.Node> parseImportSpecifier(this ref Parser p) {
+internal static ж<ast.Node> parseImportSpecifier⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     var (isTypeOnly, propertyName, name) = p.parseImportOrExportSpecifier(ast.KindImportSpecifier);
     ж<ast.Node> identifierName = default;
@@ -2687,7 +2661,7 @@ internal static ж<ast.Node> parseImportSpecifier(this ref Parser p) {
     return result;
 }
 
-internal static (bool isTypeOnly, ж<ast.Node> propertyName, ж<ast.Node> name) parseImportOrExportSpecifier(this ref Parser p, ast.Kind kind) {
+internal static (bool isTypeOnly, ж<ast.Node> propertyName, ж<ast.Node> name) parseImportOrExportSpecifier⁔(/*this*/ ref Parser p, ast.Kind kind) {
     bool isTypeOnly = default;
     ж<ast.Node> propertyName = default;
     ж<ast.Node> name = default;
@@ -2737,11 +2711,11 @@ internal static (bool isTypeOnly, ж<ast.Node> propertyName, ж<ast.Node> name) 
     return (isTypeOnly, propertyName, name);
 }
 
-internal static bool canParseModuleExportName(this ref Parser p) {
+internal static bool canParseModuleExportName⁔(/*this*/ ref Parser p) {
     return tokenIsIdentifierOrKeyword(p.token) || p.token == ast.KindStringLiteral;
 }
 
-internal static (ж<ast.Node> node, bool nameOk) parseModuleExportName(this ref Parser p, bool disallowKeywords) {
+internal static (ж<ast.Node> node, bool nameOk) parseModuleExportName⁔(/*this*/ ref Parser p, bool disallowKeywords) {
     bool nameOk = default;
 
     nameOk = true;
@@ -2755,7 +2729,7 @@ internal static (ж<ast.Node> node, bool nameOk) parseModuleExportName(this ref 
     return (p.parseIdentifierName(), nameOk);
 }
 
-internal static ж<ast.Node> tryParseImportAttributes(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> tryParseImportAttributes⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindWithKeyword || (p.token == ast.KindAssertKeyword && !p.hasPrecedingLineBreak())) {
@@ -2767,7 +2741,7 @@ internal static ж<ast.Node> tryParseImportAttributes(this ж<Parser> Ꮡp) {
     return default;
 }
 
-internal static ж<ast.Node> parseExportAssignment(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseExportAssignment⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContextFlags = p.contextFlags;
@@ -2789,7 +2763,7 @@ internal static ж<ast.Node> parseExportAssignment(this ж<Parser> Ꮡp, nint po
     return result;
 }
 
-internal static ж<ast.Node> parseNamespaceExportDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseNamespaceExportDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parseExpected(ast.KindAsKeyword);
@@ -2803,7 +2777,7 @@ internal static ж<ast.Node> parseNamespaceExportDeclaration(this ж<Parser> Ꮡ
     return result;
 }
 
-internal static ж<ast.Node> parseExportDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseExportDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContextFlags = p.contextFlags;
@@ -2842,20 +2816,20 @@ internal static ж<ast.Node> parseExportDeclaration(this ж<Parser> Ꮡp, nint p
     return result;
 }
 
-internal static ж<ast.Node> parseNamespaceExport(this ref Parser p, nint pos) {
+internal static ж<ast.Node> parseNamespaceExport⁔(/*this*/ ref Parser p, nint pos) {
     var (exportName, _) = p.parseModuleExportName(false);
     return p.finishNode(p.factory.NewNamespaceExport(exportName), pos);
 }
 
-internal static ж<ast.Node> parseNamedExports(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseNamedExports⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    var exports = Ꮡp.parseBracketedList(PCImportOrExportSpecifiers, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseExportSpecifier)), ast.KindOpenBraceToken, ast.KindCloseBraceToken);
+    var exports = Ꮡp.parseBracketedList(PCImportOrExportSpecifiers, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseExportSpecifier⁔)), ast.KindOpenBraceToken, ast.KindCloseBraceToken);
     return p.finishNode(p.factory.NewNamedExports(exports), pos);
 }
 
-internal static ж<ast.Node> parseExportSpecifier(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseExportSpecifier⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2867,7 +2841,7 @@ internal static ж<ast.Node> parseExportSpecifier(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<astꓸTypeNode> parseType(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContextFlags = p.contextFlags;
@@ -2879,11 +2853,11 @@ internal static ж<astꓸTypeNode> parseType(this ж<Parser> Ꮡp) {
         nint pos = p.nodePos();
         typeNode = Ꮡp.parseUnionTypeOrHigher();
         if (!p.inDisallowConditionalTypesContext() && !p.hasPrecedingLineBreak() && p.parseOptional(ast.KindExtendsKeyword)) {
-            var extendsType = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, true, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseType)));
+            var extendsType = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, true, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseType⁔)));
             p.parseExpected(ast.KindQuestionToken);
-            var trueType = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseType)));
+            var trueType = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseType⁔)));
             p.parseExpected(ast.KindColonToken);
-            var falseType = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseType)));
+            var falseType = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseType⁔)));
             var conditionalType = p.factory.NewConditionalTypeNode(typeNode, extendsType, trueType, falseType);
             p.finishNode(conditionalType, pos);
             typeNode = conditionalType;
@@ -2893,17 +2867,16 @@ internal static ж<astꓸTypeNode> parseType(this ж<Parser> Ꮡp) {
     return typeNode;
 }
 
-internal static ж<astꓸTypeNode> parseUnionTypeOrHigher(this ж<Parser> Ꮡp) {
-    return Ꮡp.parseUnionOrIntersectionType(ast.KindBarToken, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseIntersectionTypeOrHigher)));
+internal static ж<astꓸTypeNode> parseUnionTypeOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
+    return Ꮡp.parseUnionOrIntersectionType(ast.KindBarToken, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseIntersectionTypeOrHigher⁔)));
 }
 
-internal static ж<astꓸTypeNode> parseIntersectionTypeOrHigher(this ж<Parser> Ꮡp) {
-    return Ꮡp.parseUnionOrIntersectionType(ast.KindAmpersandToken, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseTypeOperatorOrHigher)));
+internal static ж<astꓸTypeNode> parseIntersectionTypeOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
+    return Ꮡp.parseUnionOrIntersectionType(ast.KindAmpersandToken, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseTypeOperatorOrHigher⁔)));
 }
 
-internal static ж<astꓸTypeNode> parseUnionOrIntersectionType(this ж<Parser> Ꮡp, ast.Kind @operator, Func<ж<Parser>, ж<astꓸTypeNode>> parseConstituentType) {
+internal static ж<astꓸTypeNode> parseUnionOrIntersectionType⁔(/*this*/ ж<Parser> Ꮡp, ast.Kind @operator, Func<ж<Parser>, ж<astꓸTypeNode>> parseConstituentType) {
     ref var p = ref Ꮡp.DerefOrNull();
-    var typesᴷ = new stackAppend<ж<ast.Node>>();
 
     nint pos = p.nodePos();
     var isUnionType = @operator == ast.KindBarToken;
@@ -2918,7 +2891,7 @@ internal static ж<astꓸTypeNode> parseUnionOrIntersectionType(this ж<Parser> 
         var types = new slice<ж<ast.Node>>(1, 8);
         types[0] = typeNode;
         while (p.parseOptional(@operator)) {
-            types = append(typesᴷ, types, Ꮡp.parseFunctionOrConstructorTypeToError(isUnionType, parseConstituentType));
+            types = append(types, Ꮡp.parseFunctionOrConstructorTypeToError(isUnionType, parseConstituentType));
         }
         typeNode = p.createUnionOrIntersectionTypeNode(@operator, p.newNodeList(core.NewTextRange(pos, p.nodePos()), p.nodeSliceArena.Clone(types)));
         p.finishNode(typeNode, pos);
@@ -2926,7 +2899,7 @@ internal static ж<astꓸTypeNode> parseUnionOrIntersectionType(this ж<Parser> 
     return typeNode;
 }
 
-internal static ж<ast.Node> createUnionOrIntersectionTypeNode(this ref Parser p, ast.Kind @operator, ж<ast.NodeList> types) {
+internal static ж<ast.Node> createUnionOrIntersectionTypeNode⁔(/*this*/ ref Parser p, ast.Kind @operator, ж<ast.NodeList> types) {
     switch (@operator) {
     case var ᴛ when ᴛ == ast.KindBarToken: {
         return p.factory.NewUnionTypeNode(types);
@@ -2941,7 +2914,7 @@ internal static ж<ast.Node> createUnionOrIntersectionTypeNode(this ref Parser p
 
 }
 
-internal static ж<astꓸTypeNode> parseTypeOperatorOrHigher(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseTypeOperatorOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var @operator = p.token;
@@ -2953,10 +2926,10 @@ internal static ж<astꓸTypeNode> parseTypeOperatorOrHigher(this ж<Parser> Ꮡ
         return Ꮡp.parseInferType();
     }}
 
-    return doInContext<ж<ast.Node>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parsePostfixTypeOrHigher)));
+    return doInContext<ж<ast.Node>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parsePostfixTypeOrHigher⁔)));
 }
 
-internal static ж<ast.Node> parseTypeOperator(this ж<Parser> Ꮡp, ast.Kind @operator) {
+internal static ж<ast.Node> parseTypeOperator⁔(/*this*/ ж<Parser> Ꮡp, ast.Kind @operator) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2964,7 +2937,7 @@ internal static ж<ast.Node> parseTypeOperator(this ж<Parser> Ꮡp, ast.Kind @o
     return p.finishNode(p.factory.NewTypeOperatorNode(@operator, Ꮡp.parseTypeOperatorOrHigher()), pos);
 }
 
-internal static ж<ast.Node> parseInferType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseInferType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2972,7 +2945,7 @@ internal static ж<ast.Node> parseInferType(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewInferTypeNode(Ꮡp.parseTypeParameterOfInferType()), pos);
 }
 
-internal static ж<ast.Node> parseTypeParameterOfInferType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeParameterOfInferType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -2981,12 +2954,12 @@ internal static ж<ast.Node> parseTypeParameterOfInferType(this ж<Parser> Ꮡp)
     return p.finishNode(p.factory.NewTypeParameterDeclaration(nil, name, constraint, nil, nil), pos);
 }
 
-internal static ж<ast.Node> tryParseConstraintOfInferType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> tryParseConstraintOfInferType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var state = p.mark();
     if (p.parseOptional(ast.KindExtendsKeyword)) {
-        var constraint = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, true, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseType)));
+        var constraint = doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, true, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseType⁔)));
         if (p.inDisallowConditionalTypesContext() || p.token != ast.KindQuestionToken) {
             return constraint;
         }
@@ -2995,7 +2968,7 @@ internal static ж<ast.Node> tryParseConstraintOfInferType(this ж<Parser> Ꮡp)
     return default;
 }
 
-internal static ж<ast.Node> parsePostfixTypeOrHigher(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parsePostfixTypeOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3008,7 +2981,7 @@ internal static ж<ast.Node> parsePostfixTypeOrHigher(this ж<Parser> Ꮡp) {
             break;
         }
         case var ᴛ when ᴛ == ast.KindQuestionToken: {
-            if (Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsStartOfType)))) {
+            if (Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextIsStartOfType⁔)))) {
                 return typeNode;
             }
             p.nextToken();
@@ -3035,14 +3008,14 @@ internal static ж<ast.Node> parsePostfixTypeOrHigher(this ж<Parser> Ꮡp) {
     return typeNode;
 }
 
-internal static bool nextIsStartOfType(this ж<Parser> Ꮡp) {
+internal static bool nextIsStartOfType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.nextToken();
     return Ꮡp.isStartOfType(false);
 }
 
-internal static ж<ast.Node> parseNonArrayType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseNonArrayType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var exprᴛ1 = p.token;
@@ -3129,20 +3102,20 @@ internal static ж<ast.Node> parseNonArrayType(this ж<Parser> Ꮡp) {
 
 }
 
-internal static ж<ast.Node> parseKeywordTypeNode(this ref Parser p) {
+internal static ж<ast.Node> parseKeywordTypeNode⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     var result = p.factory.NewKeywordTypeNode(p.token);
     p.nextToken();
     return p.finishNode(result, pos);
 }
 
-internal static ж<ast.Node> parseThisTypeNode(this ref Parser p) {
+internal static ж<ast.Node> parseThisTypeNode⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     p.nextToken();
     return p.finishNode(p.factory.NewThisTypeNode(), pos);
 }
 
-internal static ж<ast.Node> parseThisTypePredicate(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡlhs) {
+internal static ж<ast.Node> parseThisTypePredicate⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡlhs) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var lhs = ref Ꮡlhs.DerefOrNull();
 
@@ -3150,13 +3123,13 @@ internal static ж<ast.Node> parseThisTypePredicate(this ж<Parser> Ꮡp, ж<ast
     return p.finishNode(p.factory.NewTypePredicateNode(nil, Ꮡlhs, Ꮡp.parseType()), lhs.Pos());
 }
 
-internal static ж<ast.Node> parseJSDocAllType(this ref Parser p) {
+internal static ж<ast.Node> parseJSDocAllType⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     p.nextToken();
     return p.finishNode(p.factory.NewJSDocAllType(), pos);
 }
 
-internal static ж<astꓸTypeNode> parseJSDocNonNullableType(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseJSDocNonNullableType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3164,7 +3137,7 @@ internal static ж<astꓸTypeNode> parseJSDocNonNullableType(this ж<Parser> Ꮡ
     return p.finishNode(p.factory.NewJSDocNonNullableType(Ꮡp.parseTypeOperatorOrHigher()), pos);
 }
 
-internal static ж<ast.Node> parseJSDocNullableType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseJSDocNullableType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3172,7 +3145,7 @@ internal static ж<ast.Node> parseJSDocNullableType(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewJSDocNullableType(Ꮡp.parseTypeOperatorOrHigher()), pos);
 }
 
-internal static ж<astꓸTypeNode> parseJSDocType(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseJSDocType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.scanner.SetSkipJSDocLeadingAsterisks(true);
@@ -3191,7 +3164,7 @@ internal static ж<astꓸTypeNode> parseJSDocType(this ж<Parser> Ꮡp) {
     return t;
 }
 
-internal static ж<ast.Node> parseLiteralTypeNode(this ref Parser p, bool negative) {
+internal static ж<ast.Node> parseLiteralTypeNode⁔(/*this*/ ref Parser p, bool negative) {
     nint pos = p.nodePos();
     if (negative) {
         p.nextToken();
@@ -3208,18 +3181,18 @@ internal static ж<ast.Node> parseLiteralTypeNode(this ref Parser p, bool negati
     return p.finishNode(p.factory.NewLiteralTypeNode(expression), pos);
 }
 
-internal static ж<ast.Node> parseTypeReference(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeReference⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     return p.finishNode(p.factory.NewTypeReferenceNode(Ꮡp.parseEntityNameOfTypeReference(), Ꮡp.parseTypeArgumentsOfTypeReference()), pos);
 }
 
-internal static ж<ast.Node> parseEntityNameOfTypeReference(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseEntityNameOfTypeReference⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.parseEntityName(true, false, diagnostics.Type_expected);
 }
 
-internal static ж<ast.Node> parseEntityName(this ж<Parser> Ꮡp, bool allowReservedWords, bool allowPrivateName, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<ast.Node> parseEntityName⁔(/*this*/ ж<Parser> Ꮡp, bool allowReservedWords, bool allowPrivateName, ж<diagnostics.Message> diagnosticMessage) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3238,7 +3211,7 @@ internal static ж<ast.Node> parseEntityName(this ж<Parser> Ꮡp, bool allowRes
     return entity;
 }
 
-internal static ж<ast.Node> parseRightSideOfDot(this ж<Parser> Ꮡp, bool allowIdentifierNames, bool allowPrivateIdentifiers, bool allowUnicodeEscapeSequenceInIdentifierName) {
+internal static ж<ast.Node> parseRightSideOfDot⁔(/*this*/ ж<Parser> Ꮡp, bool allowIdentifierNames, bool allowPrivateIdentifiers, bool allowUnicodeEscapeSequenceInIdentifierName) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.hasPrecedingLineBreak() && tokenIsIdentifierOrKeyword(p.token) && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsIdentifierOrKeywordOnSameLine)))) {
@@ -3265,7 +3238,7 @@ internal static ж<ast.Node> parseRightSideOfDot(this ж<Parser> Ꮡp, bool allo
     return id;
 }
 
-internal static ж<ast.Node> newIdentifier(this ref Parser p, @string text) {
+internal static ж<ast.Node> newIdentifier⁔(/*this*/ ref Parser p, @string text) {
     p.identifierCount++;
     var id = p.factory.NewIdentifier(text);
     if (text == "await"u8) {
@@ -3274,38 +3247,38 @@ internal static ж<ast.Node> newIdentifier(this ref Parser p, @string text) {
     return id;
 }
 
-internal static ж<ast.Node> createMissingIdentifier(this ref Parser p) {
+internal static ж<ast.Node> createMissingIdentifier⁔(/*this*/ ref Parser p) {
     return p.finishNode(p.newIdentifier(""), p.nodePos());
 }
 
-internal static ж<ast.Node> parsePrivateIdentifier(this ref Parser p) {
+internal static ж<ast.Node> parsePrivateIdentifier⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     @string text = p.scanner.TokenValue();
     p.nextToken();
     return p.finishNode(p.factory.NewPrivateIdentifier(text), pos);
 }
 
-internal static ast.Kind reScanLessThanToken(this ref Parser p) {
+internal static ast.Kind reScanLessThanToken⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.ReScanLessThanToken();
     return p.token;
 }
 
-internal static ast.Kind reScanGreaterThanToken(this ref Parser p) {
+internal static ast.Kind reScanGreaterThanToken⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.ReScanGreaterThanToken();
     return p.token;
 }
 
-internal static ast.Kind reScanSlashToken(this ref Parser p) {
+internal static ast.Kind reScanSlashToken⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.ReScanSlashToken();
     return p.token;
 }
 
-internal static ast.Kind reScanTemplateToken(this ref Parser p, bool isTaggedTemplate) {
+internal static ast.Kind reScanTemplateToken⁔(/*this*/ ref Parser p, bool isTaggedTemplate) {
     p.token = p.scanner.ReScanTemplateToken(isTaggedTemplate);
     return p.token;
 }
 
-internal static ж<ast.NodeList> parseTypeArgumentsOfTypeReference(this ж<Parser> Ꮡp) {
+internal static ж<ast.NodeList> parseTypeArgumentsOfTypeReference⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (!p.hasPrecedingLineBreak() && p.reScanLessThanToken() == ast.KindLessThanToken) {
@@ -3314,21 +3287,21 @@ internal static ж<ast.NodeList> parseTypeArgumentsOfTypeReference(this ж<Parse
     return default;
 }
 
-internal static ж<ast.NodeList> parseTypeArguments(this ж<Parser> Ꮡp) {
+internal static ж<ast.NodeList> parseTypeArguments⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindLessThanToken) {
-        return Ꮡp.parseBracketedList(PCTypeArguments, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseType)), ast.KindLessThanToken, ast.KindGreaterThanToken);
+        return Ꮡp.parseBracketedList(PCTypeArguments, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseType⁔)), ast.KindLessThanToken, ast.KindGreaterThanToken);
     }
     return default;
 }
 
-internal static bool nextIsStartOfTypeOfImportType(this ref Parser p) {
+internal static bool nextIsStartOfTypeOfImportType⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.token == ast.KindImportKeyword;
 }
 
-internal static ж<ast.Node> parseImportType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseImportType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.sourceFlags |= (ast.NodeFlags)(ast.NodeFlagsPossiblyContainsDynamicImport);
@@ -3348,7 +3321,8 @@ internal static ж<ast.Node> parseImportType(this ж<Parser> Ꮡp) {
             }
             p.nextToken();
         } else {
-            p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(ast.KindWithKeyword));
+            var evalᴛ1 = scanner.TokenToString(ast.KindWithKeyword);
+            p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
         }
         p.parseExpected(ast.KindColonToken);
         attributes = Ꮡp.parseImportAttributes(currentToken, true);
@@ -3372,7 +3346,7 @@ internal static ж<ast.Node> parseImportType(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewImportTypeNode(isTypeOf, typeNode, attributes, qualifier, typeArguments), pos);
 }
 
-internal static ж<ast.Node> parseImportAttribute(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseImportAttribute⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3391,7 +3365,7 @@ internal static ж<ast.Node> parseImportAttribute(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewImportAttribute(name, value), pos);
 }
 
-internal static ж<ast.Node> parseImportAttributes(this ж<Parser> Ꮡp, ast.Kind token, bool skipKeyword) {
+internal static ж<ast.Node> parseImportAttributes⁔(/*this*/ ж<Parser> Ꮡp, ast.Kind token, bool skipKeyword) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3403,7 +3377,7 @@ internal static ж<ast.Node> parseImportAttributes(this ж<Parser> Ꮡp, ast.Kin
     nint openBracePosition = p.scanner.TokenStart();
     if (p.parseExpected(ast.KindOpenBraceToken)) {
         multiLine = p.hasPrecedingLineBreak();
-        elements = Ꮡp.parseDelimitedList(PCImportAttributes, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseImportAttribute)));
+        elements = Ꮡp.parseDelimitedList(PCImportAttributes, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseImportAttribute⁔)));
         if (!p.parseExpected(ast.KindCloseBraceToken)) {
             if (len(p.diagnostics) != 0) {
                 var lastDiagnostic = p.diagnostics[len(p.diagnostics) - 1];
@@ -3419,7 +3393,7 @@ internal static ж<ast.Node> parseImportAttributes(this ж<Parser> Ꮡp, ast.Kin
     return p.finishNode(p.factory.NewImportAttributes(token, elements, multiLine), pos);
 }
 
-internal static ж<ast.Node> parseTypeQuery(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeQuery⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3432,7 +3406,7 @@ internal static ж<ast.Node> parseTypeQuery(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewTypeQueryNode(entityName, typeArguments), pos);
 }
 
-internal static bool nextIsStartOfMappedType(this ref Parser p) {
+internal static bool nextIsStartOfMappedType⁔(/*this*/ ref Parser p) {
     p.nextToken();
     if (p.token == ast.KindPlusToken || p.token == ast.KindMinusToken) {
         return p.nextToken() == ast.KindReadonlyKeyword;
@@ -3443,7 +3417,7 @@ internal static bool nextIsStartOfMappedType(this ref Parser p) {
     return p.token == ast.KindOpenBracketToken && p.nextTokenIsIdentifier() && p.nextToken() == ast.KindInKeyword;
 }
 
-internal static ж<ast.Node> parseMappedType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseMappedType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3471,12 +3445,12 @@ internal static ж<ast.Node> parseMappedType(this ж<Parser> Ꮡp) {
     }
     var typeNode = Ꮡp.parseTypeAnnotation();
     p.parseSemicolon();
-    var members = Ꮡp.parseList(PCTypeMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseTypeMember)));
+    var members = Ꮡp.parseList(PCTypeMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseTypeMember⁔)));
     p.parseExpected(ast.KindCloseBraceToken);
     return p.finishNode(p.factory.NewMappedTypeNode(readonlyToken, typeParameter, nameType, questionToken, typeNode, members), pos);
 }
 
-internal static ж<ast.Node> parseMappedTypeParameter(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseMappedTypeParameter⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3486,7 +3460,7 @@ internal static ж<ast.Node> parseMappedTypeParameter(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewTypeParameterDeclaration(nil, name, typeNode, nil, nil), pos);
 }
 
-internal static ж<ast.Node> parseTypeMember(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeMember⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindOpenParenToken || p.token == ast.KindLessThanToken) {
@@ -3510,12 +3484,12 @@ internal static ж<ast.Node> parseTypeMember(this ж<Parser> Ꮡp) {
     return Ꮡp.parsePropertyOrMethodSignature(pos, jsdoc, modifiers);
 }
 
-internal static bool nextTokenIsOpenParenOrLessThan(this ref Parser p) {
+internal static bool nextTokenIsOpenParenOrLessThan⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.token == ast.KindOpenParenToken || p.token == ast.KindLessThanToken;
 }
 
-internal static ж<ast.Node> parseSignatureMember(this ж<Parser> Ꮡp, ast.Kind kind) {
+internal static ж<ast.Node> parseSignatureMember⁔(/*this*/ ж<Parser> Ꮡp, ast.Kind kind) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3538,16 +3512,16 @@ internal static ж<ast.Node> parseSignatureMember(this ж<Parser> Ꮡp, ast.Kind
     return result;
 }
 
-internal static ж<ast.NodeList> parseTypeParameters(this ж<Parser> Ꮡp) {
+internal static ж<ast.NodeList> parseTypeParameters⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindLessThanToken) {
-        return Ꮡp.parseBracketedList(PCTypeParameters, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseTypeParameter)), ast.KindLessThanToken, ast.KindGreaterThanToken);
+        return Ꮡp.parseBracketedList(PCTypeParameters, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseTypeParameter⁔)), ast.KindLessThanToken, ast.KindGreaterThanToken);
     }
     return default;
 }
 
-internal static ж<ast.Node> parseTypeParameter(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeParameter⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3570,7 +3544,7 @@ internal static ж<ast.Node> parseTypeParameter(this ж<Parser> Ꮡp) {
     return p.finishNode(result, pos);
 }
 
-internal static ж<ast.NodeList> parseParameters(this ж<Parser> Ꮡp, ParseFlags flags) {
+internal static ж<ast.NodeList> parseParameters⁔(/*this*/ ж<Parser> Ꮡp, ParseFlags flags) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.parseExpected(ast.KindOpenParenToken)) {
@@ -3581,14 +3555,14 @@ internal static ж<ast.NodeList> parseParameters(this ж<Parser> Ꮡp, ParseFlag
     return p.createMissingList();
 }
 
-internal static ж<ast.NodeList> parseParametersWorker(this ж<Parser> Ꮡp, ParseFlags flags, bool allowAmbiguity) {
+internal static ж<ast.NodeList> parseParametersWorker⁔(/*this*/ ж<Parser> Ꮡp, ParseFlags flags, bool allowAmbiguity) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var inAwaitContext = (ast.NodeFlags)(p.contextFlags & ast.NodeFlagsAwaitContext) != 0;
     var saveContextFlags = p.contextFlags;
     p.setContextFlags(ast.NodeFlagsYieldContext, (ParseFlags)(flags & ParseFlagsYield) != 0);
     p.setContextFlags(ast.NodeFlagsAwaitContext, (ParseFlags)(flags & ParseFlagsAwait) != 0);
-    var parameters = Ꮡp.parseDelimitedList(PCParameters, (ж<Parser> pΔ1) => {
+    var parameters = Ꮡp.parseDelimitedList(PCParameters, [GoFunc("(*Parser).parseParametersWorker.func1")] (ж<Parser> pΔ1) => {
         var parameter = pΔ1.parseParameterEx(inAwaitContext, allowAmbiguity);
         if (parameter != nil && (ParseFlags)(flags & ParseFlagsType) == 0) {
             pΔ1.checkJSSyntax(parameter);
@@ -3599,11 +3573,11 @@ internal static ж<ast.NodeList> parseParametersWorker(this ж<Parser> Ꮡp, Par
     return parameters;
 }
 
-internal static ж<ast.Node> parseParameter(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseParameter⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.parseParameterEx(false, true);
 }
 
-internal static ж<ast.Node> parseParameterEx(this ж<Parser> Ꮡp, bool inOuterAwaitContext, bool allowAmbiguity) {
+internal static ж<ast.Node> parseParameterEx⁔(/*this*/ ж<Parser> Ꮡp, bool inOuterAwaitContext, bool allowAmbiguity) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3641,11 +3615,11 @@ internal static ж<ast.Node> parseParameterEx(this ж<Parser> Ꮡp, bool inOuter
     return result;
 }
 
-internal static bool isParameterNameStart(this ref Parser p) {
+internal static bool isParameterNameStart⁔(/*this*/ ref Parser p) {
     return p.isBindingIdentifier() || p.token == ast.KindOpenBracketToken || p.token == ast.KindOpenBraceToken;
 }
 
-internal static ж<ast.Node> parseNameOfParameter(this ж<Parser> Ꮡp, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseNameOfParameter⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var name = Ꮡp.parseIdentifierOrPatternWithDiagnostic(diagnostics.Private_identifiers_cannot_be_used_as_parameters);
@@ -3655,30 +3629,31 @@ internal static ж<ast.Node> parseNameOfParameter(this ж<Parser> Ꮡp, ж<ast.M
     return name;
 }
 
-internal static ж<astꓸTypeNode> parseReturnType(this ж<Parser> Ꮡp, ast.Kind returnToken, bool isType) {
+internal static ж<astꓸTypeNode> parseReturnType⁔(/*this*/ ж<Parser> Ꮡp, ast.Kind returnToken, bool isType) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.shouldParseReturnType(returnToken, isType)) {
-        return doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseTypeOrTypePredicate)));
+        return doInContext<ж<astꓸTypeNode>>(Ꮡp, ast.NodeFlagsDisallowConditionalTypesContext, false, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseTypeOrTypePredicate⁔)));
     }
     return default;
 }
 
-internal static bool shouldParseReturnType(this ref Parser p, ast.Kind returnToken, bool isType) {
+internal static bool shouldParseReturnType⁔(/*this*/ ref Parser p, ast.Kind returnToken, bool isType) {
     if (returnToken == ast.KindEqualsGreaterThanToken) {
         p.parseExpected(returnToken);
         return true;
     } else if (p.parseOptional(ast.KindColonToken)) {
         return true;
     } else if (isType && p.token == ast.KindEqualsGreaterThanToken) {
-        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(ast.KindColonToken));
+        var evalᴛ1 = scanner.TokenToString(ast.KindColonToken);
+        p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
         p.nextToken();
         return true;
     }
     return false;
 }
 
-internal static ж<astꓸTypeNode> parseTypeOrTypePredicate(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseTypeOrTypePredicate⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.isIdentifier()) {
@@ -3694,14 +3669,14 @@ internal static ж<astꓸTypeNode> parseTypeOrTypePredicate(this ж<Parser> Ꮡp
     return Ꮡp.parseType();
 }
 
-internal static void parseTypeMemberSemicolon(this ref Parser p) {
+internal static void parseTypeMemberSemicolon⁔(/*this*/ ref Parser p) {
     if (p.parseOptional(ast.KindCommaToken)) {
         return;
     }
     p.parseSemicolon();
 }
 
-internal static ж<ast.Node> parseAccessorDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ast.Kind kind, ParseFlags flags) {
+internal static ж<ast.Node> parseAccessorDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers, ast.Kind kind, ParseFlags flags) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var name = Ꮡp.parsePropertyName();
@@ -3722,7 +3697,7 @@ internal static ж<ast.Node> parseAccessorDeclaration(this ж<Parser> Ꮡp, nint
     return result;
 }
 
-internal static ж<ast.Node> parsePropertyName(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parsePropertyName⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveHasAwaitIdentifier = p.statementHasAwaitIdentifier;
@@ -3731,7 +3706,7 @@ internal static ж<ast.Node> parsePropertyName(this ж<Parser> Ꮡp) {
     return prop;
 }
 
-internal static ж<ast.Node> parsePropertyNameWorker(this ж<Parser> Ꮡp, bool allowComputedPropertyNames) {
+internal static ж<ast.Node> parsePropertyNameWorker⁔(/*this*/ ж<Parser> Ꮡp, bool allowComputedPropertyNames) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindStringLiteral || p.token == ast.KindNumericLiteral || p.token == ast.KindBigIntLiteral) {
@@ -3746,7 +3721,7 @@ internal static ж<ast.Node> parsePropertyNameWorker(this ж<Parser> Ꮡp, bool 
     return p.parseIdentifierName();
 }
 
-internal static ж<ast.Node> parseComputedPropertyName(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseComputedPropertyName⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3756,7 +3731,7 @@ internal static ж<ast.Node> parseComputedPropertyName(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewComputedPropertyName(expression), pos);
 }
 
-internal static ж<ast.Node> parseFunctionBlockOrSemicolon(this ж<Parser> Ꮡp, ParseFlags flags, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<ast.Node> parseFunctionBlockOrSemicolon⁔(/*this*/ ж<Parser> Ꮡp, ParseFlags flags, ж<diagnostics.Message> diagnosticMessage) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token != ast.KindOpenBraceToken) {
@@ -3772,7 +3747,7 @@ internal static ж<ast.Node> parseFunctionBlockOrSemicolon(this ж<Parser> Ꮡp,
     return Ꮡp.parseFunctionBlock(flags, diagnosticMessage);
 }
 
-internal static ж<ast.Node> parseFunctionBlock(this ж<Parser> Ꮡp, ParseFlags flags, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<ast.Node> parseFunctionBlock⁔(/*this*/ ж<Parser> Ꮡp, ParseFlags flags, ж<diagnostics.Message> diagnosticMessage) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContextFlags = p.contextFlags;
@@ -3786,13 +3761,13 @@ internal static ж<ast.Node> parseFunctionBlock(this ж<Parser> Ꮡp, ParseFlags
     return block;
 }
 
-internal static bool isIndexSignature(this ж<Parser> Ꮡp) {
+internal static bool isIndexSignature⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.token == ast.KindOpenBracketToken && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsUnambiguouslyIndexSignature)));
 }
 
-internal static bool nextIsUnambiguouslyIndexSignature(this ref Parser p) {
+internal static bool nextIsUnambiguouslyIndexSignature⁔(/*this*/ ref Parser p) {
     p.nextToken();
     if (p.token == ast.KindDotDotDotToken || p.token == ast.KindCloseBracketToken) {
         return true;
@@ -3817,10 +3792,10 @@ internal static bool nextIsUnambiguouslyIndexSignature(this ref Parser p) {
     return p.token == ast.KindColonToken || p.token == ast.KindCommaToken || p.token == ast.KindCloseBracketToken;
 }
 
-internal static ж<ast.Node> parseIndexSignatureDeclaration(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parseIndexSignatureDeclaration⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    var parameters = Ꮡp.parseBracketedList(PCParameters, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseParameter)), ast.KindOpenBracketToken, ast.KindCloseBracketToken);
+    var parameters = Ꮡp.parseBracketedList(PCParameters, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseParameter⁔)), ast.KindOpenBracketToken, ast.KindCloseBracketToken);
     var typeNode = Ꮡp.parseTypeAnnotation();
     p.parseTypeMemberSemicolon();
     var result = p.finishNode(p.factory.NewIndexSignatureDeclaration(modifiers, parameters, typeNode), pos);
@@ -3828,7 +3803,7 @@ internal static ж<ast.Node> parseIndexSignatureDeclaration(this ж<Parser> Ꮡp
     return result;
 }
 
-internal static ж<ast.Node> parsePropertyOrMethodSignature(this ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.Node> parsePropertyOrMethodSignature⁔(/*this*/ ж<Parser> Ꮡp, nint pos, jsdocScannerInfo jsdoc, ж<ast.ModifierList> modifiers) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var name = Ꮡp.parsePropertyName();
@@ -3852,7 +3827,7 @@ internal static ж<ast.Node> parsePropertyOrMethodSignature(this ж<Parser> Ꮡp
     return result;
 }
 
-internal static ж<ast.Node> parseTypeLiteral(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeLiteral⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3860,25 +3835,25 @@ internal static ж<ast.Node> parseTypeLiteral(this ж<Parser> Ꮡp) {
     return result;
 }
 
-internal static ж<ast.NodeList> parseObjectTypeMembers(this ж<Parser> Ꮡp) {
+internal static ж<ast.NodeList> parseObjectTypeMembers⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.parseExpected(ast.KindOpenBraceToken)) {
-        var members = Ꮡp.parseList(PCTypeMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseTypeMember)));
+        var members = Ꮡp.parseList(PCTypeMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseTypeMember⁔)));
         p.parseExpected(ast.KindCloseBraceToken);
         return members;
     }
     return p.createMissingList();
 }
 
-internal static ж<ast.Node> parseTupleType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTupleType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewTupleTypeNode(Ꮡp.parseBracketedList(PCTupleElementTypes, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseTupleElementNameOrTupleElementType)), ast.KindOpenBracketToken, ast.KindCloseBracketToken)), pos);
+    return p.finishNode(p.factory.NewTupleTypeNode(Ꮡp.parseBracketedList(PCTupleElementTypes, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseTupleElementNameOrTupleElementType⁔)), ast.KindOpenBracketToken, ast.KindCloseBracketToken)), pos);
 }
 
-internal static ж<ast.Node> parseTupleElementNameOrTupleElementType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTupleElementNameOrTupleElementType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.scanStartOfNamedTupleElement)))) {
@@ -3896,18 +3871,18 @@ internal static ж<ast.Node> parseTupleElementNameOrTupleElementType(this ж<Par
     return Ꮡp.parseTupleElementType();
 }
 
-internal static bool scanStartOfNamedTupleElement(this ref Parser p) {
+internal static bool scanStartOfNamedTupleElement⁔(/*this*/ ref Parser p) {
     if (p.token == ast.KindDotDotDotToken) {
         return tokenIsIdentifierOrKeyword(p.nextToken()) && p.nextTokenIsColonOrQuestionColon();
     }
     return tokenIsIdentifierOrKeyword(p.token) && p.nextTokenIsColonOrQuestionColon();
 }
 
-internal static bool nextTokenIsColonOrQuestionColon(this ref Parser p) {
+internal static bool nextTokenIsColonOrQuestionColon⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindColonToken || p.token == ast.KindQuestionToken && p.nextToken() == ast.KindColonToken;
 }
 
-internal static ж<astꓸTypeNode> parseTupleElementType(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseTupleElementType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3925,7 +3900,7 @@ internal static ж<astꓸTypeNode> parseTupleElementType(this ж<Parser> Ꮡp) {
     return typeNode;
 }
 
-internal static ж<ast.Node> parseParenthesizedType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseParenthesizedType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3935,7 +3910,7 @@ internal static ж<ast.Node> parseParenthesizedType(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewParenthesizedTypeNode(typeNode), pos);
 }
 
-internal static ж<astꓸTypeNode> parseAssertsTypePredicate(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseAssertsTypePredicate⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3953,14 +3928,14 @@ internal static ж<astꓸTypeNode> parseAssertsTypePredicate(this ж<Parser> Ꮡ
     return p.finishNode(p.factory.NewTypePredicateNode(assertsModifier, parameterName, typeNode), pos);
 }
 
-internal static ж<ast.Node> parseTemplateType(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTemplateType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     return p.finishNode(p.factory.NewTemplateLiteralTypeNode(p.parseTemplateHead(false), Ꮡp.parseTemplateTypeSpans()), pos);
 }
 
-internal static ж<ast.Node> parseTemplateHead(this ref Parser p, bool isTaggedTemplate) {
+internal static ж<ast.Node> parseTemplateHead⁔(/*this*/ ref Parser p, bool isTaggedTemplate) {
     if (!isTaggedTemplate && (ast.TokenFlags)(p.scanner.TokenFlags() & ast.TokenFlagsIsInvalid) != 0) {
         p.reScanTemplateToken(false);
     }
@@ -3970,7 +3945,7 @@ internal static ж<ast.Node> parseTemplateHead(this ref Parser p, bool isTaggedT
     return p.finishNode(result, pos);
 }
 
-internal static @string getTemplateLiteralRawText(this ref Parser p, nint endLength) {
+internal static @string getTemplateLiteralRawText⁔(/*this*/ ref Parser p, nint endLength) {
     @string tokenText = p.scanner.TokenText();
     if ((ast.TokenFlags)(p.scanner.TokenFlags() & ast.TokenFlagsUnterminated) != 0) {
         endLength = 0;
@@ -3978,7 +3953,7 @@ internal static @string getTemplateLiteralRawText(this ref Parser p, nint endLen
     return tokenText.slice(1, len(tokenText) - endLength);
 }
 
-internal static ж<ast.NodeList> parseTemplateTypeSpans(this ж<Parser> Ꮡp) {
+internal static ж<ast.NodeList> parseTemplateTypeSpans⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -3993,23 +3968,24 @@ internal static ж<ast.NodeList> parseTemplateTypeSpans(this ж<Parser> Ꮡp) {
     return p.newNodeList(core.NewTextRange(pos, p.nodePos()), list);
 }
 
-internal static ж<ast.Node> parseTemplateTypeSpan(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTemplateTypeSpan⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     return p.finishNode(p.factory.NewTemplateLiteralTypeSpan(Ꮡp.parseType(), p.parseLiteralOfTemplateSpan(false)), pos);
 }
 
-internal static ж<ast.Node> parseLiteralOfTemplateSpan(this ref Parser p, bool isTaggedTemplate) {
+internal static ж<ast.Node> parseLiteralOfTemplateSpan⁔(/*this*/ ref Parser p, bool isTaggedTemplate) {
     if (p.token == ast.KindCloseBraceToken) {
         p.reScanTemplateToken(isTaggedTemplate);
         return p.parseTemplateMiddleOrTail();
     }
-    p.parseErrorAtCurrentToken(diagnostics.X_0_expected, scanner.TokenToString(ast.KindCloseBraceToken));
+    var evalᴛ1 = scanner.TokenToString(ast.KindCloseBraceToken);
+    p.parseErrorAtCurrentToken(diagnostics.X_0_expected, evalᴛ1);
     return p.finishNode(p.factory.NewTemplateTail("", "", ast.TokenFlagsNone), p.nodePos());
 }
 
-internal static ж<ast.Node> parseTemplateMiddleOrTail(this ref Parser p) {
+internal static ж<ast.Node> parseTemplateMiddleOrTail⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     ж<ast.Node> result = default;
     if (p.token == ast.KindTemplateMiddle) {
@@ -4021,7 +3997,7 @@ internal static ж<ast.Node> parseTemplateMiddleOrTail(this ref Parser p) {
     return p.finishNode(result, pos);
 }
 
-internal static ж<astꓸTypeNode> parseFunctionOrConstructorTypeToError(this ж<Parser> Ꮡp, bool isInUnionType, Func<ж<Parser>, ж<astꓸTypeNode>> parseConstituentType) {
+internal static partial ж<astꓸTypeNode> parseFunctionOrConstructorTypeToError⁔(/*this*/ ж<Parser> Ꮡp, bool isInUnionType, Func<ж<Parser>, ж<astꓸTypeNode>> parseConstituentType) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp.isStartOfFunctionTypeOrConstructorType()) {
@@ -4042,13 +4018,13 @@ internal static ж<astꓸTypeNode> parseFunctionOrConstructorTypeToError(this ж
     return parseConstituentType(Ꮡp);
 }
 
-internal static bool isStartOfFunctionTypeOrConstructorType(this ж<Parser> Ꮡp) {
+internal static bool isStartOfFunctionTypeOrConstructorType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    return p.token == ast.KindLessThanToken || p.token == ast.KindOpenParenToken && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsUnambiguouslyStartOfFunctionType))) || p.token == ast.KindNewKeyword || p.token == ast.KindAbstractKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsNewKeyword)));
+    return p.token == ast.KindLessThanToken || p.token == ast.KindOpenParenToken && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextIsUnambiguouslyStartOfFunctionType⁔))) || p.token == ast.KindNewKeyword || p.token == ast.KindAbstractKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsNewKeyword)));
 }
 
-internal static ж<astꓸTypeNode> parseFunctionOrConstructorType(this ж<Parser> Ꮡp) {
+internal static ж<astꓸTypeNode> parseFunctionOrConstructorType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -4070,22 +4046,23 @@ internal static ж<astꓸTypeNode> parseFunctionOrConstructorType(this ж<Parser
     return result;
 }
 
-internal static ж<ast.ModifierList> parseModifiersForConstructorType(this ref Parser p) {
+internal static ж<ast.ModifierList> parseModifiersForConstructorType⁔(/*this*/ ref Parser p) {
     if (p.token == ast.KindAbstractKeyword) {
         nint pos = p.nodePos();
         var modifier = p.factory.NewModifier(p.token);
         p.nextToken();
         p.finishNode(modifier, pos);
-        return p.newModifierList(modifier.Loc, p.nodeSliceArena.NewSlice1(modifier));
+        var evalᴛ1 = p.nodeSliceArena.NewSlice1(modifier);
+        return p.newModifierList(modifier.Loc, evalᴛ1);
     }
     return default;
 }
 
-internal static bool nextTokenIsNewKeyword(this ref Parser p) {
+internal static bool nextTokenIsNewKeyword⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindNewKeyword;
 }
 
-internal static bool nextIsUnambiguouslyStartOfFunctionType(this ж<Parser> Ꮡp) {
+internal static bool nextIsUnambiguouslyStartOfFunctionType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.nextToken();
@@ -4103,7 +4080,7 @@ internal static bool nextIsUnambiguouslyStartOfFunctionType(this ж<Parser> Ꮡp
     return false;
 }
 
-internal static bool skipParameterStart(this ж<Parser> Ꮡp) {
+internal static bool skipParameterStart⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (ast.IsModifierKind(p.token)) {
@@ -4122,13 +4099,12 @@ internal static bool skipParameterStart(this ж<Parser> Ꮡp) {
     return false;
 }
 
-internal static ж<ast.ModifierList> parseModifiers(this ж<Parser> Ꮡp) {
+internal static ж<ast.ModifierList> parseModifiers⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.parseModifiersEx(false, false, false);
 }
 
-internal static ж<ast.ModifierList> parseModifiersEx(this ж<Parser> Ꮡp, bool allowDecorators, bool permitConstAsModifier, bool stopOnStartOfClassStaticBlock) {
+internal static ж<ast.ModifierList> parseModifiersEx⁔(/*this*/ ж<Parser> Ꮡp, bool allowDecorators, bool permitConstAsModifier, bool stopOnStartOfClassStaticBlock) {
     ref var p = ref Ꮡp.DerefOrNull();
-    var listᴷ = new stackAppend<ж<ast.Node>>();
 
     bool hasLeadingModifier = default;
     bool hasTrailingDecorator = default;
@@ -4139,7 +4115,7 @@ internal static ж<ast.ModifierList> parseModifiersEx(this ж<Parser> Ꮡp, bool
     for (;;) {
         if (allowDecorators && p.token == ast.KindAtToken && !hasTrailingModifier) {
             var decorator = Ꮡp.parseDecorator();
-            list = append(listᴷ, list, decorator);
+            list = append(list, decorator);
             if (hasLeadingModifier) {
                 hasTrailingDecorator = true;
             }
@@ -4165,16 +4141,16 @@ internal static ж<ast.ModifierList> parseModifiersEx(this ж<Parser> Ꮡp, bool
     return default;
 }
 
-internal static ж<ast.Node> parseDecorator(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseDecorator⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     p.parseExpected(ast.KindAtToken);
-    var expression = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDecoratorContext, true, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseDecoratorExpression)));
+    var expression = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDecoratorContext, true, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseDecoratorExpression⁔)));
     return p.finishNode(p.factory.NewDecorator(expression), pos);
 }
 
-internal static ж<astꓸExpression> parseDecoratorExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseDecoratorExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.inAwaitContext() && p.token == ast.KindAwaitKeyword) {
@@ -4187,7 +4163,7 @@ internal static ж<astꓸExpression> parseDecoratorExpression(this ж<Parser> �
     return Ꮡp.parseLeftHandSideExpressionOrHigher();
 }
 
-internal static ж<ast.Node> tryParseModifier(this ж<Parser> Ꮡp, bool hasSeenStaticModifier, bool permitConstAsModifier, bool stopOnStartOfClassStaticBlock) {
+internal static ж<ast.Node> tryParseModifier⁔(/*this*/ ж<Parser> Ꮡp, bool hasSeenStaticModifier, bool permitConstAsModifier, bool stopOnStartOfClassStaticBlock) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -4210,7 +4186,7 @@ internal static ж<ast.Node> tryParseModifier(this ж<Parser> Ꮡp, bool hasSeen
     return p.finishNode(p.factory.NewModifier(kind), pos);
 }
 
-internal static bool parseContextualModifier(this ж<Parser> Ꮡp, ast.Kind t) {
+internal static bool parseContextualModifier⁔(/*this*/ ж<Parser> Ꮡp, ast.Kind t) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var state = p.mark();
@@ -4221,7 +4197,7 @@ internal static bool parseContextualModifier(this ж<Parser> Ꮡp, ast.Kind t) {
     return false;
 }
 
-internal static bool parseAnyContextualModifier(this ж<Parser> Ꮡp) {
+internal static bool parseAnyContextualModifier⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var state = p.mark();
@@ -4232,7 +4208,7 @@ internal static bool parseAnyContextualModifier(this ж<Parser> Ꮡp) {
     return false;
 }
 
-internal static bool nextTokenCanFollowModifier(this ж<Parser> Ꮡp) {
+internal static bool nextTokenCanFollowModifier⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -4242,7 +4218,7 @@ internal static bool nextTokenCanFollowModifier(this ж<Parser> Ꮡp) {
     case var ᴛ when ᴛ == ast.KindExportKeyword: {
         p.nextToken();
         if (p.token == ast.KindDefaultKeyword) {
-            return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenCanFollowDefaultKeyword)));
+            return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextTokenCanFollowDefaultKeyword⁔)));
         }
         if (p.token == ast.KindTypeKeyword) {
             return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenCanFollowExportModifier)));
@@ -4266,7 +4242,7 @@ internal static bool nextTokenCanFollowModifier(this ж<Parser> Ꮡp) {
 
 }
 
-internal static bool nextTokenCanFollowDefaultKeyword(this ж<Parser> Ꮡp) {
+internal static bool nextTokenCanFollowDefaultKeyword⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.nextToken()) {
@@ -4283,48 +4259,48 @@ internal static bool nextTokenCanFollowDefaultKeyword(this ж<Parser> Ꮡp) {
     return false;
 }
 
-internal static bool nextTokenIsIdentifierOrKeyword(this ref Parser p) {
+internal static bool nextTokenIsIdentifierOrKeyword⁔(/*this*/ ref Parser p) {
     return tokenIsIdentifierOrKeyword(p.nextToken());
 }
 
-internal static bool nextTokenIsIdentifierOrKeywordOrGreaterThan(this ref Parser p) {
+internal static bool nextTokenIsIdentifierOrKeywordOrGreaterThan⁔(/*this*/ ref Parser p) {
     return tokenIsIdentifierOrKeywordOrGreaterThan(p.nextToken());
 }
 
-internal static bool nextTokenIsIdentifierOrKeywordOnSameLine(this ref Parser p) {
+internal static bool nextTokenIsIdentifierOrKeywordOnSameLine⁔(/*this*/ ref Parser p) {
     return p.nextTokenIsIdentifierOrKeyword() && !p.hasPrecedingLineBreak();
 }
 
-internal static bool nextTokenIsIdentifierOrKeywordOrLiteralOnSameLine(this ref Parser p) {
+internal static bool nextTokenIsIdentifierOrKeywordOrLiteralOnSameLine⁔(/*this*/ ref Parser p) {
     return (p.nextTokenIsIdentifierOrKeyword() || p.token == ast.KindNumericLiteral || p.token == ast.KindBigIntLiteral || p.token == ast.KindStringLiteral) && !p.hasPrecedingLineBreak();
 }
 
-internal static bool nextTokenIsClassKeywordOnSameLine(this ref Parser p) {
+internal static bool nextTokenIsClassKeywordOnSameLine⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindClassKeyword && !p.hasPrecedingLineBreak();
 }
 
-internal static bool nextTokenIsFunctionKeywordOnSameLine(this ref Parser p) {
+internal static bool nextTokenIsFunctionKeywordOnSameLine⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindFunctionKeyword && !p.hasPrecedingLineBreak();
 }
 
-internal static bool nextTokenCanFollowExportModifier(this ref Parser p) {
+internal static bool nextTokenCanFollowExportModifier⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.canFollowExportModifier();
 }
 
-internal static bool canFollowExportModifier(this ref Parser p) {
+internal static bool canFollowExportModifier⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindAtToken || p.token != ast.KindAsteriskToken && p.token != ast.KindAsKeyword && p.token != ast.KindOpenBraceToken && p.canFollowModifier();
 }
 
-internal static bool canFollowModifier(this ref Parser p) {
+internal static bool canFollowModifier⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindOpenBracketToken || p.token == ast.KindOpenBraceToken || p.token == ast.KindAsteriskToken || p.token == ast.KindDotDotDotToken || p.isLiteralPropertyName();
 }
 
-internal static bool canFollowGetOrSetKeyword(this ref Parser p) {
+internal static bool canFollowGetOrSetKeyword⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindOpenBracketToken || p.isLiteralPropertyName();
 }
 
-internal static bool nextTokenIsOnSameLineAndCanFollowModifier(this ref Parser p) {
+internal static bool nextTokenIsOnSameLineAndCanFollowModifier⁔(/*this*/ ref Parser p) {
     p.nextToken();
     if (p.hasPrecedingLineBreak()) {
         return false;
@@ -4332,11 +4308,11 @@ internal static bool nextTokenIsOnSameLineAndCanFollowModifier(this ref Parser p
     return p.canFollowModifier();
 }
 
-internal static bool nextTokenIsOpenBrace(this ref Parser p) {
+internal static bool nextTokenIsOpenBrace⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindOpenBraceToken;
 }
 
-internal static ж<astꓸExpression> parseExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContextFlags = p.contextFlags;
@@ -4354,15 +4330,15 @@ internal static ж<astꓸExpression> parseExpression(this ж<Parser> Ꮡp) {
     return expr;
 }
 
-internal static ж<astꓸExpression> parseExpressionAllowIn(this ж<Parser> Ꮡp) {
-    return doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseExpression)));
+internal static partial ж<astꓸExpression> parseExpressionAllowIn⁔(/*this*/ ж<Parser> Ꮡp) {
+    return doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseExpression⁔)));
 }
 
-internal static ж<astꓸExpression> parseAssignmentExpressionOrHigher(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseAssignmentExpressionOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.parseAssignmentExpressionOrHigherWorker(true);
 }
 
-internal static ж<astꓸExpression> parseAssignmentExpressionOrHigherWorker(this ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
+internal static ж<astꓸExpression> parseAssignmentExpressionOrHigherWorker⁔(/*this*/ ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp.isYieldExpression()) {
@@ -4388,7 +4364,7 @@ internal static ж<astꓸExpression> parseAssignmentExpressionOrHigherWorker(thi
     return Ꮡp.parseConditionalExpressionRest(expr, pos, allowReturnTypeInArrowFunction);
 }
 
-internal static bool isYieldExpression(this ж<Parser> Ꮡp) {
+internal static bool isYieldExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindYieldKeyword) {
@@ -4401,7 +4377,7 @@ internal static bool isYieldExpression(this ж<Parser> Ꮡp) {
     return false;
 }
 
-internal static ж<ast.Node> parseYieldExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseYieldExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -4415,7 +4391,7 @@ internal static ж<ast.Node> parseYieldExpression(this ж<Parser> Ꮡp) {
     return p.finishNode(result, pos);
 }
 
-internal static core.Tristate isParenthesizedArrowFunctionExpression(this ж<Parser> Ꮡp) {
+internal static core.Tristate isParenthesizedArrowFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindOpenParenToken || p.token == ast.KindLessThanToken || p.token == ast.KindAsyncKeyword) {
@@ -4430,7 +4406,7 @@ internal static core.Tristate isParenthesizedArrowFunctionExpression(this ж<Par
     return core.TSFalse;
 }
 
-internal static core.Tristate nextIsParenthesizedArrowFunctionExpression(this ж<Parser> Ꮡp) {
+internal static core.Tristate nextIsParenthesizedArrowFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindAsyncKeyword) {
@@ -4491,7 +4467,7 @@ internal static core.Tristate nextIsParenthesizedArrowFunctionExpression(this ж
             return core.TSFalse;
         }
         if (p.languageVariant == core.LanguageVariantJSX) {
-            var isArrowFunctionInJsx = Ꮡp.lookAhead((ж<Parser> pΔ1) => {
+            var isArrowFunctionInJsx = Ꮡp.lookAhead([GoFunc("(*Parser).nextIsParenthesizedArrowFunctionExpression.func1")] (ж<Parser> pΔ1) => {
                 pΔ1.parseOptional(ast.KindConstKeyword);
                 var third = pΔ1.nextToken();
                 if (third == ast.KindExtendsKeyword) {
@@ -4516,7 +4492,7 @@ internal static core.Tristate nextIsParenthesizedArrowFunctionExpression(this ж
     }
 }
 
-internal static ж<ast.Node> tryParseParenthesizedArrowFunctionExpression(this ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
+internal static ж<ast.Node> tryParseParenthesizedArrowFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var tristate = Ꮡp.isParenthesizedArrowFunctionExpression();
@@ -4534,7 +4510,7 @@ internal static ж<ast.Node> tryParseParenthesizedArrowFunctionExpression(this �
     return result;
 }
 
-internal static ж<ast.Node> parseParenthesizedArrowFunctionExpression(this ж<Parser> Ꮡp, bool allowAmbiguity, bool allowReturnTypeInArrowFunction) {
+internal static ж<ast.Node> parseParenthesizedArrowFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp, bool allowAmbiguity, bool allowReturnTypeInArrowFunction) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -4594,17 +4570,16 @@ internal static ж<ast.Node> parseParenthesizedArrowFunctionExpression(this ж<P
     return result;
 }
 
-internal static ж<ast.ModifierList> parseModifiersForArrowFunction(this ref Parser p) {
+internal static ж<ast.ModifierList> parseModifiersForArrowFunction⁔(/*this*/ ref Parser p) {
     if (p.token == ast.KindAsyncKeyword) {
         nint pos = p.nodePos();
         p.nextToken();
         var modifier = p.finishNode(p.factory.NewModifier(ast.KindAsyncKeyword), pos);
-        return p.newModifierList(modifier.Loc, p.nodeSliceArena.NewSlice1(modifier));
+        var evalᴛ1 = p.nodeSliceArena.NewSlice1(modifier);
+        return p.newModifierList(modifier.Loc, evalᴛ1);
     }
     return default;
 }
-
-} partial class parser_package {
 
 internal static bool typeHasArrowFunctionBlockingParseError(ж<astꓸTypeNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -4623,9 +4598,7 @@ internal static bool typeHasArrowFunctionBlockingParseError(ж<astꓸTypeNode> �
     return false;
 }
 
-} partial class parserᴛParser {
-
-internal static ж<ast.Node> parseArrowFunctionExpressionBody(this ж<Parser> Ꮡp, bool isAsync, bool allowReturnTypeInArrowFunction) {
+internal static ж<ast.Node> parseArrowFunctionExpressionBody⁔(/*this*/ ж<Parser> Ꮡp, bool isAsync, bool allowReturnTypeInArrowFunction) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindOpenBraceToken) {
@@ -4642,13 +4615,13 @@ internal static ж<ast.Node> parseArrowFunctionExpressionBody(this ж<Parser> �
     return node;
 }
 
-internal static bool isStartOfExpressionStatement(this ж<Parser> Ꮡp) {
+internal static bool isStartOfExpressionStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.token != ast.KindOpenBraceToken && p.token != ast.KindFunctionKeyword && p.token != ast.KindClassKeyword && p.token != ast.KindAtToken && Ꮡp.isStartOfExpression();
 }
 
-internal static ж<ast.Node> parsePossibleParenthesizedArrowFunctionExpression(this ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
+internal static ж<ast.Node> parsePossibleParenthesizedArrowFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint tokenPos = p.scanner.TokenStart();
@@ -4662,7 +4635,7 @@ internal static ж<ast.Node> parsePossibleParenthesizedArrowFunctionExpression(t
     return result;
 }
 
-internal static ж<ast.Node> tryParseAsyncSimpleArrowFunctionExpression(this ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
+internal static ж<ast.Node> tryParseAsyncSimpleArrowFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp, bool allowReturnTypeInArrowFunction) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindAsyncKeyword && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsUnParenthesizedAsyncArrowFunction)))) {
@@ -4675,7 +4648,7 @@ internal static ж<ast.Node> tryParseAsyncSimpleArrowFunctionExpression(this ж<
     return default;
 }
 
-internal static bool nextIsUnParenthesizedAsyncArrowFunction(this ref Parser p) {
+internal static bool nextIsUnParenthesizedAsyncArrowFunction⁔(/*this*/ ref Parser p) {
     if (p.token == ast.KindAsyncKeyword) {
         p.nextToken();
         if (p.hasPrecedingLineBreak() || p.token == ast.KindEqualsGreaterThanToken) {
@@ -4690,7 +4663,7 @@ internal static bool nextIsUnParenthesizedAsyncArrowFunction(this ref Parser p) 
     return false;
 }
 
-internal static ж<ast.Node> parseSimpleArrowFunctionExpression(this ж<Parser> Ꮡp, nint pos, ж<ast.Node> Ꮡidentifier, bool allowReturnTypeInArrowFunction, jsdocScannerInfo jsdoc, ж<ast.ModifierList> asyncModifier) {
+internal static ж<ast.Node> parseSimpleArrowFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp, nint pos, ж<ast.Node> Ꮡidentifier, bool allowReturnTypeInArrowFunction, jsdocScannerInfo jsdoc, ж<ast.ModifierList> asyncModifier) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var identifier = ref Ꮡidentifier.DerefOrNull();
 
@@ -4704,7 +4677,7 @@ internal static ж<ast.Node> parseSimpleArrowFunctionExpression(this ж<Parser> 
     return result;
 }
 
-internal static ж<astꓸExpression> parseConditionalExpressionRest(this ж<Parser> Ꮡp, ж<astꓸExpression> leftOperand, nint pos, bool allowReturnTypeInArrowFunction) {
+internal static ж<astꓸExpression> parseConditionalExpressionRest⁔(/*this*/ ж<Parser> Ꮡp, ж<astꓸExpression> leftOperand, nint pos, bool allowReturnTypeInArrowFunction) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var questionToken = p.parseOptionalToken(ast.KindQuestionToken);
@@ -4725,15 +4698,13 @@ internal static ж<astꓸExpression> parseConditionalExpressionRest(this ж<Pars
     return p.finishNode(p.factory.NewConditionalExpression(leftOperand, questionToken, trueExpression, colonToken, falseExpression), pos);
 }
 
-internal static ж<astꓸExpression> parseBinaryExpressionOrHigher(this ж<Parser> Ꮡp, ast.OperatorPrecedence precedence) {
+internal static ж<astꓸExpression> parseBinaryExpressionOrHigher⁔(/*this*/ ж<Parser> Ꮡp, ast.OperatorPrecedence precedence) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     var leftOperand = Ꮡp.parseUnaryExpressionOrHigher();
     return Ꮡp.parseBinaryExpressionRest(precedence, leftOperand, pos);
 }
-
-} partial class parser_package {
 
 internal static bool shouldConsumeBinaryOperator(ast.Kind @operator, ast.OperatorPrecedence operatorPrecedence, ast.OperatorPrecedence currentPrecedence) {
     if (operatorPrecedence > currentPrecedence) {
@@ -4742,9 +4713,7 @@ internal static bool shouldConsumeBinaryOperator(ast.Kind @operator, ast.Operato
     return operatorPrecedence == currentPrecedence && @operator == ast.KindAsteriskAsteriskToken;
 }
 
-} partial class parserᴛParser {
-
-internal static ж<astꓸExpression> parseBinaryExpressionRest(this ж<Parser> Ꮡp, ast.OperatorPrecedence precedence, ж<astꓸExpression> ᏑleftOperand, nint pos) {
+internal static ж<astꓸExpression> parseBinaryExpressionRest⁔(/*this*/ ж<Parser> Ꮡp, ast.OperatorPrecedence precedence, ж<astꓸExpression> ᏑleftOperand, nint pos) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var leftOperand = ref ᏑleftOperand.DerefOrNull();
 
@@ -4786,23 +4755,23 @@ internal static ж<astꓸExpression> parseBinaryExpressionRest(this ж<Parser> �
     return ᏑleftOperand;
 }
 
-internal static ж<ast.Node> makeSatisfiesExpression(this ref Parser p, ж<astꓸExpression> Ꮡexpression, ж<astꓸTypeNode> typeNode) {
+internal static ж<ast.Node> makeSatisfiesExpression⁔(/*this*/ ref Parser p, ж<astꓸExpression> Ꮡexpression, ж<astꓸTypeNode> typeNode) {
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
     return p.checkJSSyntax(p.finishNode(p.factory.NewSatisfiesExpression(Ꮡexpression, typeNode), expression.Pos()));
 }
 
-internal static ж<ast.Node> makeAsExpression(this ref Parser p, ж<astꓸExpression> Ꮡleft, ж<astꓸTypeNode> right) {
+internal static ж<ast.Node> makeAsExpression⁔(/*this*/ ref Parser p, ж<astꓸExpression> Ꮡleft, ж<astꓸTypeNode> right) {
     ref var left = ref Ꮡleft.DerefOrNull();
 
     return p.checkJSSyntax(p.finishNode(p.factory.NewAsExpression(Ꮡleft, right), left.Pos()));
 }
 
-internal static ж<ast.Node> makeBinaryExpression(this ref Parser p, ж<astꓸExpression> left, ж<ast.Node> operatorToken, ж<astꓸExpression> right, nint pos) {
+internal static ж<ast.Node> makeBinaryExpression⁔(/*this*/ ref Parser p, ж<astꓸExpression> left, ж<ast.Node> operatorToken, ж<astꓸExpression> right, nint pos) {
     return p.finishNode(p.factory.NewBinaryExpression(nil, left, nil, operatorToken, right), pos);
 }
 
-internal static ж<astꓸExpression> parseUnaryExpressionOrHigher(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseUnaryExpressionOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.isUpdateExpression()) {
@@ -4816,19 +4785,21 @@ internal static ж<astꓸExpression> parseUnaryExpressionOrHigher(this ж<Parser
     var unaryOperator = p.token;
     var simpleUnaryExpression = Ꮡp.parseSimpleUnaryExpression();
     if (p.token == ast.KindAsteriskAsteriskToken) {
-        nint pos = scanner.SkipTrivia(p.sourceText, simpleUnaryExpression.Pos());
+        var evalᴛ1 = simpleUnaryExpression.Pos();
+        nint pos = scanner.SkipTrivia(p.sourceText, evalᴛ1);
         nint end = simpleUnaryExpression.End();
         if (simpleUnaryExpression.Kind == ast.KindTypeAssertionExpression) {
             p.parseErrorAt(pos, end, diagnostics.A_type_assertion_expression_is_not_allowed_in_the_left_hand_side_of_an_exponentiation_expression_Consider_enclosing_the_expression_in_parentheses);
         } else {
             debug.Assert(isKeywordOrPunctuation(unaryOperator));
-            p.parseErrorAt(pos, end, diagnostics.An_unary_expression_with_the_0_operator_is_not_allowed_in_the_left_hand_side_of_an_exponentiation_expression_Consider_enclosing_the_expression_in_parentheses, scanner.TokenToString(unaryOperator));
+            var evalᴛ2 = scanner.TokenToString(unaryOperator);
+            p.parseErrorAt(pos, end, diagnostics.An_unary_expression_with_the_0_operator_is_not_allowed_in_the_left_hand_side_of_an_exponentiation_expression_Consider_enclosing_the_expression_in_parentheses, evalᴛ2);
         }
     }
     return simpleUnaryExpression;
 }
 
-internal static bool isUpdateExpression(this ref Parser p) {
+internal static bool isUpdateExpression⁔(/*this*/ ref Parser p) {
     switch (p.token) {
     case var ᴛ when ᴛ == ast.KindPlusToken || ᴛ == ast.KindMinusToken || ᴛ == ast.KindTildeToken || ᴛ == ast.KindExclamationToken || ᴛ == ast.KindDeleteKeyword || ᴛ == ast.KindTypeOfKeyword || ᴛ == ast.KindVoidKeyword || ᴛ == ast.KindAwaitKeyword: {
         return false;
@@ -4840,7 +4811,7 @@ internal static bool isUpdateExpression(this ref Parser p) {
     return true;
 }
 
-internal static ж<astꓸExpression> parseUpdateExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseUpdateExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -4860,7 +4831,7 @@ internal static ж<astꓸExpression> parseUpdateExpression(this ж<Parser> Ꮡp)
     return expression;
 }
 
-internal static ж<astꓸExpression> parseJsxElementOrSelfClosingElementOrFragment(this ж<Parser> Ꮡp, bool inExpressionContext, nint topInvalidNodePosition, ж<ast.Node> ᏑopeningTag, bool mustBeUnary) {
+internal static ж<astꓸExpression> parseJsxElementOrSelfClosingElementOrFragment⁔(/*this*/ ж<Parser> Ꮡp, bool inExpressionContext, nint topInvalidNodePosition, ж<ast.Node> ᏑopeningTag, bool mustBeUnary) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var openingTag = ref ᏑopeningTag.DerefOrNull();
 
@@ -4876,8 +4847,10 @@ internal static ж<astꓸExpression> parseJsxElementOrSelfClosingElementOrFragme
             nint end = lastChild.Children().End();
             var missingIdentifier = p.finishNodeWithEnd(p.newIdentifier(""), end, end);
             var newClosingElement = p.finishNodeWithEnd(p.factory.NewJsxClosingElement(missingIdentifier), end, end);
+            var evalᴛ1 = lastChild.AsJsxElement();
+            var evalᴛ2 = lastChild.Children();
             var newLast = p.finishNodeWithEnd(
-                p.factory.NewJsxElement(lastChild.AsJsxElement().OpeningElement, lastChild.Children(), newClosingElement),
+                p.factory.NewJsxElement(evalᴛ1.OpeningElement, evalᴛ2, newClosingElement),
                 lastChild.AsJsxElement().OpeningElement.Pos(),
                 end);
             if (lastChild.AsJsxElement().OpeningElement != nil) {
@@ -4895,9 +4868,15 @@ internal static ж<astꓸExpression> parseJsxElementOrSelfClosingElementOrFragme
             closingElement = Ꮡp.parseJsxClosingElement(opening, inExpressionContext);
             if (!ast.TagNamesAreEquivalent(opening.TagName(), closingElement.TagName())) {
                 if (ᏑopeningTag != nil && ast.IsJsxOpeningElement(ᏑopeningTag) && ast.TagNamesAreEquivalent(closingElement.TagName(), openingTag.TagName())) {
-                    p.parseErrorAtRange(opening.TagName().Loc, diagnostics.JSX_element_0_has_no_corresponding_closing_tag, scanner.GetTextOfNodeFromSourceText(p.sourceText, opening.TagName(), false));
+                    var evalᴛ3 = opening.TagName();
+                    var evalᴛ4 = opening.TagName();
+                    var evalᴛ5 = scanner.GetTextOfNodeFromSourceText(p.sourceText, evalᴛ4, false);
+                    p.parseErrorAtRange(evalᴛ3.Loc, diagnostics.JSX_element_0_has_no_corresponding_closing_tag, evalᴛ5);
                 } else {
-                    p.parseErrorAtRange(closingElement.TagName().Loc, diagnostics.Expected_corresponding_JSX_closing_tag_for_0, scanner.GetTextOfNodeFromSourceText(p.sourceText, opening.TagName(), false));
+                    var evalᴛ6 = closingElement.TagName();
+                    var evalᴛ7 = opening.TagName();
+                    var evalᴛ8 = scanner.GetTextOfNodeFromSourceText(p.sourceText, evalᴛ7, false);
+                    p.parseErrorAtRange(evalᴛ6.Loc, diagnostics.Expected_corresponding_JSX_closing_tag_for_0, evalᴛ8);
                 }
             }
         }
@@ -4932,7 +4911,7 @@ internal static ж<astꓸExpression> parseJsxElementOrSelfClosingElementOrFragme
     return result;
 }
 
-internal static ж<ast.NodeList> parseJsxChildren(this ж<Parser> Ꮡp, ж<astꓸExpression> ᏑopeningTag) {
+internal static ж<ast.NodeList> parseJsxChildren⁔(/*this*/ ж<Parser> Ꮡp, ж<astꓸExpression> ᏑopeningTag) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var openingTag = ref ᏑopeningTag.DerefOrNull();
 
@@ -4955,7 +4934,7 @@ internal static ж<ast.NodeList> parseJsxChildren(this ж<Parser> Ꮡp, ж<ast�
     return p.newNodeList(core.NewTextRange(pos, p.nodePos()), list);
 }
 
-internal static ж<astꓸExpression> parseJsxChild(this ж<Parser> Ꮡp, ж<ast.Node> ᏑopeningTag, ast.Kind token) {
+internal static ж<astꓸExpression> parseJsxChild⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> ᏑopeningTag, ast.Kind token) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var openingTag = ref ᏑopeningTag.DerefOrNull();
 
@@ -4965,9 +4944,13 @@ internal static ж<astꓸExpression> parseJsxChild(this ж<Parser> Ꮡp, ж<ast.
             p.parseErrorAtRange(openingTag.Loc, diagnostics.JSX_fragment_has_no_corresponding_closing_tag);
         } else {
             var tag = openingTag.TagName();
-            nint start = min(scanner.SkipTrivia(p.sourceText, tag.Pos()), tag.End());
-            p.parseErrorAt(start, tag.End(), diagnostics.JSX_element_0_has_no_corresponding_closing_tag,
-                scanner.GetTextOfNodeFromSourceText(p.sourceText, openingTag.TagName(), false));
+            var evalᴛ1 = tag.Pos();
+            nint start = min(scanner.SkipTrivia(p.sourceText, evalᴛ1), tag.End());
+            var evalᴛ2 = tag.End();
+            var evalᴛ3 = openingTag.TagName();
+            var evalᴛ4 = scanner.GetTextOfNodeFromSourceText(p.sourceText, evalᴛ3, false);
+            p.parseErrorAt(start, evalᴛ2, diagnostics.JSX_element_0_has_no_corresponding_closing_tag,
+                evalᴛ4);
         }
         return default;
     }
@@ -4987,14 +4970,14 @@ internal static ж<astꓸExpression> parseJsxChild(this ж<Parser> Ꮡp, ж<ast.
     throw panic("Unhandled case in parseJsxChild");
 }
 
-internal static ж<ast.Node> parseJsxText(this ref Parser p) {
+internal static ж<ast.Node> parseJsxText⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     var result = p.factory.NewJsxText(p.scanner.TokenValue(), p.token == ast.KindJsxTextAllWhiteSpaces);
     p.scanJsxText();
     return p.finishNode(result, pos);
 }
 
-internal static ж<ast.Node> parseJsxExpression(this ж<Parser> Ꮡp, bool inExpressionContext) {
+internal static ж<ast.Node> parseJsxExpression⁔(/*this*/ ж<Parser> Ꮡp, bool inExpressionContext) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5017,22 +5000,22 @@ internal static ж<ast.Node> parseJsxExpression(this ж<Parser> Ꮡp, bool inExp
     return p.finishNode(p.factory.NewJsxExpression(dotDotDotToken, expression), pos);
 }
 
-internal static ast.Kind scanJsxText(this ref Parser p) {
+internal static ast.Kind scanJsxText⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.ScanJsxToken();
     return p.token;
 }
 
-internal static ast.Kind scanJsxIdentifier(this ref Parser p) {
+internal static ast.Kind scanJsxIdentifier⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.ScanJsxIdentifier();
     return p.token;
 }
 
-internal static ast.Kind scanJsxAttributeValue(this ref Parser p) {
+internal static ast.Kind scanJsxAttributeValue⁔(/*this*/ ref Parser p) {
     p.token = p.scanner.ScanJsxAttributeValue();
     return p.token;
 }
 
-internal static ж<ast.Node> parseJsxClosingElement(this ж<Parser> Ꮡp, ж<ast.Node> Ꮡopen, bool inExpressionContext) {
+internal static ж<ast.Node> parseJsxClosingElement⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡopen, bool inExpressionContext) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var open = ref Ꮡopen.DerefOrNull();
 
@@ -5049,7 +5032,7 @@ internal static ж<ast.Node> parseJsxClosingElement(this ж<Parser> Ꮡp, ж<ast
     return p.finishNode(p.factory.NewJsxClosingElement(tagName), pos);
 }
 
-internal static ж<astꓸExpression> parseJsxOpeningOrSelfClosingElementOrOpeningFragment(this ж<Parser> Ꮡp, bool inExpressionContext) {
+internal static ж<astꓸExpression> parseJsxOpeningOrSelfClosingElementOrOpeningFragment⁔(/*this*/ ж<Parser> Ꮡp, bool inExpressionContext) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5082,7 +5065,7 @@ internal static ж<astꓸExpression> parseJsxOpeningOrSelfClosingElementOrOpenin
     return p.finishNode(result, pos);
 }
 
-internal static ж<astꓸExpression> parseJsxElementName(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseJsxElementName⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5097,7 +5080,7 @@ internal static ж<astꓸExpression> parseJsxElementName(this ж<Parser> Ꮡp) {
     return expression;
 }
 
-internal static ж<astꓸExpression> parseJsxTagName(this ref Parser p) {
+internal static ж<astꓸExpression> parseJsxTagName⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     p.scanJsxIdentifier();
     var isThis = p.token == ast.KindThisKeyword;
@@ -5113,14 +5096,14 @@ internal static ж<astꓸExpression> parseJsxTagName(this ref Parser p) {
     return tagName;
 }
 
-internal static ж<ast.Node> parseJsxAttributes(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseJsxAttributes⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewJsxAttributes(Ꮡp.parseList(PCJsxAttributes, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseJsxAttribute)))), pos);
+    return p.finishNode(p.factory.NewJsxAttributes(Ꮡp.parseList(PCJsxAttributes, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseJsxAttribute⁔)))), pos);
 }
 
-internal static ж<ast.Node> parseJsxAttribute(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseJsxAttribute⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindOpenBraceToken) {
@@ -5130,7 +5113,7 @@ internal static ж<ast.Node> parseJsxAttribute(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewJsxAttribute(p.parseJsxAttributeName(), Ꮡp.parseJsxAttributeValue()), pos);
 }
 
-internal static ж<ast.Node> parseJsxSpreadAttribute(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseJsxSpreadAttribute⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5141,7 +5124,7 @@ internal static ж<ast.Node> parseJsxSpreadAttribute(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewJsxSpreadAttribute(expression), pos);
 }
 
-internal static ж<ast.Node> parseJsxAttributeName(this ref Parser p) {
+internal static ж<ast.Node> parseJsxAttributeName⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     p.scanJsxIdentifier();
     var attrName = p.parseIdentifierNameErrorOnUnicodeEscapeSequence();
@@ -5152,7 +5135,7 @@ internal static ж<ast.Node> parseJsxAttributeName(this ref Parser p) {
     return attrName;
 }
 
-internal static ж<astꓸExpression> parseJsxAttributeValue(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseJsxAttributeValue⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindEqualsToken) {
@@ -5170,7 +5153,7 @@ internal static ж<astꓸExpression> parseJsxAttributeValue(this ж<Parser> Ꮡp
     return default;
 }
 
-internal static ж<ast.Node> parseJsxClosingFragment(this ref Parser p, bool inExpressionContext) {
+internal static ж<ast.Node> parseJsxClosingFragment⁔(/*this*/ ref Parser p, bool inExpressionContext) {
     nint pos = p.nodePos();
     p.parseExpected(ast.KindLessThanSlashToken);
     if (p.parseExpectedWithDiagnostic(ast.KindGreaterThanToken, diagnostics.Expected_corresponding_closing_tag_for_JSX_fragment, false)) {
@@ -5183,7 +5166,7 @@ internal static ж<ast.Node> parseJsxClosingFragment(this ref Parser p, bool inE
     return p.finishNode(p.factory.NewJsxClosingFragment(), pos);
 }
 
-internal static ж<astꓸExpression> parseSimpleUnaryExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseSimpleUnaryExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var exprᴛ1 = p.token;
@@ -5219,7 +5202,7 @@ internal static ж<astꓸExpression> parseSimpleUnaryExpression(this ж<Parser> 
 
 }
 
-internal static ж<ast.Node> parsePrefixUnaryExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parsePrefixUnaryExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5228,7 +5211,7 @@ internal static ж<ast.Node> parsePrefixUnaryExpression(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewPrefixUnaryExpression(@operator, Ꮡp.parseSimpleUnaryExpression()), pos);
 }
 
-internal static ж<ast.Node> parseDeleteExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseDeleteExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5236,7 +5219,7 @@ internal static ж<ast.Node> parseDeleteExpression(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewDeleteExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
 }
 
-internal static ж<ast.Node> parseTypeOfExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeOfExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5244,7 +5227,7 @@ internal static ж<ast.Node> parseTypeOfExpression(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewTypeOfExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
 }
 
-internal static ж<ast.Node> parseVoidExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseVoidExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5252,7 +5235,7 @@ internal static ж<ast.Node> parseVoidExpression(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewVoidExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
 }
 
-internal static bool isAwaitExpression(this ж<Parser> Ꮡp) {
+internal static bool isAwaitExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.token == ast.KindAwaitKeyword) {
@@ -5264,7 +5247,7 @@ internal static bool isAwaitExpression(this ж<Parser> Ꮡp) {
     return false;
 }
 
-internal static ж<ast.Node> parseAwaitExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseAwaitExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5272,7 +5255,7 @@ internal static ж<ast.Node> parseAwaitExpression(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewAwaitExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
 }
 
-internal static ж<ast.Node> parseTypeAssertion(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseTypeAssertion⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     debug.Assert(p.languageVariant != core.LanguageVariantJSX, "Type assertions should never be parsed in JSX; they should be parsed as comparisons or JSX elements/fragments.");
@@ -5284,7 +5267,7 @@ internal static ж<ast.Node> parseTypeAssertion(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewTypeAssertion(typeNode, expression), pos);
 }
 
-internal static ж<astꓸExpression> parseLeftHandSideExpressionOrHigher(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseLeftHandSideExpressionOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5315,11 +5298,11 @@ internal static ж<astꓸExpression> parseLeftHandSideExpressionOrHigher(this ж
     return Ꮡp.parseCallExpressionRest(pos, expression);
 }
 
-internal static bool nextTokenIsDot(this ref Parser p) {
+internal static bool nextTokenIsDot⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindDotToken;
 }
 
-internal static ж<astꓸExpression> parseSuperExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseSuperExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5341,11 +5324,11 @@ internal static ж<astꓸExpression> parseSuperExpression(this ж<Parser> Ꮡp) 
     return p.finishNode(p.factory.NewPropertyAccessExpression(expression, nil, Ꮡp.parseRightSideOfDot(true, true, true), ast.NodeFlagsNone), pos);
 }
 
-internal static bool isTemplateStartOfTaggedTemplate(this ref Parser p) {
+internal static bool isTemplateStartOfTaggedTemplate⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindNoSubstitutionTemplateLiteral || p.token == ast.KindTemplateHead;
 }
 
-internal static ж<ast.NodeList> tryParseTypeArgumentsInExpression(this ж<Parser> Ꮡp) {
+internal static ж<ast.NodeList> tryParseTypeArgumentsInExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if ((ast.NodeFlags)(p.contextFlags & ast.NodeFlagsJavaScriptFile) != 0 || (p.token != ast.KindLessThanToken && p.token != ast.KindLessThanLessThanToken)) {
@@ -5354,7 +5337,7 @@ internal static ж<ast.NodeList> tryParseTypeArgumentsInExpression(this ж<Parse
     var state = p.mark();
     if (p.reScanLessThanToken() == ast.KindLessThanToken) {
         p.nextToken();
-        var typeArguments = Ꮡp.parseDelimitedList(PCTypeArguments, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parserᴛParser.parseType)));
+        var typeArguments = Ꮡp.parseDelimitedList(PCTypeArguments, ((Func<ж<Parser>, ж<astꓸTypeNode>>)(parser_package.parseType⁔)));
         if (p.reScanGreaterThanToken() == ast.KindGreaterThanToken) {
             p.nextToken();
             if (Ꮡp.canFollowTypeArgumentsInExpression()) {
@@ -5366,7 +5349,7 @@ internal static ж<ast.NodeList> tryParseTypeArgumentsInExpression(this ж<Parse
     return default;
 }
 
-internal static bool canFollowTypeArgumentsInExpression(this ж<Parser> Ꮡp) {
+internal static bool canFollowTypeArgumentsInExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -5380,7 +5363,7 @@ internal static bool canFollowTypeArgumentsInExpression(this ж<Parser> Ꮡp) {
     return p.hasPrecedingLineBreak() || p.isBinaryOperator() || !Ꮡp.isStartOfExpression();
 }
 
-internal static ж<ast.Node> parseMemberExpressionOrHigher(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseMemberExpressionOrHigher⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5388,7 +5371,7 @@ internal static ж<ast.Node> parseMemberExpressionOrHigher(this ж<Parser> Ꮡp)
     return Ꮡp.parseMemberExpressionRest(pos, expression, true);
 }
 
-internal static ж<astꓸExpression> parseMemberExpressionRest(this ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡexpression, bool allowOptionalChain) {
+internal static ж<astꓸExpression> parseMemberExpressionRest⁔(/*this*/ ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡexpression, bool allowOptionalChain) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
@@ -5435,18 +5418,18 @@ internal static ж<astꓸExpression> parseMemberExpressionRest(this ж<Parser> �
     }
 }
 
-internal static bool isStartOfOptionalPropertyOrElementAccessChain(this ж<Parser> Ꮡp) {
+internal static bool isStartOfOptionalPropertyOrElementAccessChain⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.token == ast.KindQuestionDotToken && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsIdentifierOrKeywordOrOpenBracketOrTemplate)));
 }
 
-internal static bool nextTokenIsIdentifierOrKeywordOrOpenBracketOrTemplate(this ref Parser p) {
+internal static bool nextTokenIsIdentifierOrKeywordOrOpenBracketOrTemplate⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return tokenIsIdentifierOrKeyword(p.token) || p.token == ast.KindOpenBracketToken || p.isTemplateStartOfTaggedTemplate();
 }
 
-internal static ж<ast.Node> parsePropertyAccessExpressionRest(this ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡexpression, ж<ast.Node> questionDotToken) {
+internal static ж<ast.Node> parsePropertyAccessExpressionRest⁔(/*this*/ ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡexpression, ж<ast.Node> questionDotToken) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
@@ -5459,14 +5442,16 @@ internal static ж<ast.Node> parsePropertyAccessExpressionRest(this ж<Parser> �
     if (ast.IsExpressionWithTypeArguments(Ꮡexpression)) {
         var typeArguments = expression.TypeArgumentList();
         if (typeArguments != nil) {
-            var loc = core.NewTextRange(typeArguments.Pos() - 1, scanner.SkipTrivia(p.sourceText, typeArguments.End()) + 1);
+            var evalᴛ1 = typeArguments.Pos();
+            var evalᴛ2 = typeArguments.End();
+            var loc = core.NewTextRange(evalᴛ1 - 1, scanner.SkipTrivia(p.sourceText, evalᴛ2) + 1);
             p.parseErrorAtRange(loc, diagnostics.An_instantiation_expression_cannot_be_followed_by_a_property_access);
         }
     }
     return p.finishNode(propertyAccess, pos);
 }
 
-internal static bool tryReparseOptionalChain(this ref Parser p, ж<astꓸExpression> Ꮡnode) {
+internal static bool tryReparseOptionalChain⁔(/*this*/ ref Parser p, ж<astꓸExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsOptionalChain) != 0) {
@@ -5488,7 +5473,7 @@ internal static bool tryReparseOptionalChain(this ref Parser p, ж<astꓸExpress
     return false;
 }
 
-internal static ж<ast.Node> parseElementAccessExpressionRest(this ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> expression, ж<ast.Node> questionDotToken) {
+internal static ж<ast.Node> parseElementAccessExpressionRest⁔(/*this*/ ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> expression, ж<ast.Node> questionDotToken) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var argumentExpression = p.createMissingIdentifier();
@@ -5502,7 +5487,7 @@ internal static ж<ast.Node> parseElementAccessExpressionRest(this ж<Parser> �
     return p.finishNode(p.factory.NewElementAccessExpression(expression, questionDotToken, argumentExpression, core.IfElse(isOptionalChain, ast.NodeFlagsOptionalChain, ast.NodeFlagsNone)), pos);
 }
 
-internal static ж<astꓸExpression> parseCallExpressionRest(this ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡexpression) {
+internal static ж<astꓸExpression> parseCallExpressionRest⁔(/*this*/ ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡexpression) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var expression = ref Ꮡexpression.DerefOrNull();
 
@@ -5539,20 +5524,20 @@ internal static ж<astꓸExpression> parseCallExpressionRest(this ж<Parser> Ꮡ
     return Ꮡexpression;
 }
 
-internal static ж<ast.NodeList> parseArgumentList(this ж<Parser> Ꮡp) {
+internal static ж<ast.NodeList> parseArgumentList⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.parseExpected(ast.KindOpenParenToken);
-    var result = Ꮡp.parseDelimitedList(PCArgumentExpressions, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseArgumentExpression)));
+    var result = Ꮡp.parseDelimitedList(PCArgumentExpressions, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseArgumentExpression⁔)));
     p.parseExpected(ast.KindCloseParenToken);
     return result;
 }
 
-internal static ж<astꓸExpression> parseArgumentExpression(this ж<Parser> Ꮡp) {
-    return doInContext<ж<astꓸExpression>>(Ꮡp, (ast.NodeFlags)(ast.NodeFlagsDisallowInContext | ast.NodeFlagsDecoratorContext), false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseArgumentOrArrayLiteralElement)));
+internal static partial ж<astꓸExpression> parseArgumentExpression⁔(/*this*/ ж<Parser> Ꮡp) {
+    return doInContext<ж<astꓸExpression>>(Ꮡp, (ast.NodeFlags)(ast.NodeFlagsDisallowInContext | ast.NodeFlagsDecoratorContext), false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseArgumentOrArrayLiteralElement⁔)));
 }
 
-internal static ж<astꓸExpression> parseArgumentOrArrayLiteralElement(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseArgumentOrArrayLiteralElement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -5566,7 +5551,7 @@ internal static ж<astꓸExpression> parseArgumentOrArrayLiteralElement(this ж<
     return Ꮡp.parseAssignmentExpressionOrHigher();
 }
 
-internal static ж<ast.Node> parseSpreadElement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseSpreadElement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5575,7 +5560,7 @@ internal static ж<ast.Node> parseSpreadElement(this ж<Parser> Ꮡp) {
     return p.finishNode(p.factory.NewSpreadElement(expression), pos);
 }
 
-internal static ж<ast.Node> parseTaggedTemplateRest(this ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡtag, ж<ast.Node> questionDotToken, ж<ast.NodeList> typeArguments) {
+internal static ж<ast.Node> parseTaggedTemplateRest⁔(/*this*/ ж<Parser> Ꮡp, nint pos, ж<astꓸExpression> Ꮡtag, ж<ast.Node> questionDotToken, ж<ast.NodeList> typeArguments) {
     ref var p = ref Ꮡp.DerefOrNull();
     ref var tag = ref Ꮡtag.DerefOrNull();
 
@@ -5590,14 +5575,14 @@ internal static ж<ast.Node> parseTaggedTemplateRest(this ж<Parser> Ꮡp, nint 
     return p.checkJSSyntax(p.finishNode(p.factory.NewTaggedTemplateExpression(Ꮡtag, questionDotToken, typeArguments, template, core.IfElse(isOptionalChain, ast.NodeFlagsOptionalChain, ast.NodeFlagsNone)), pos));
 }
 
-internal static ж<astꓸExpression> parseTemplateExpression(this ж<Parser> Ꮡp, bool isTaggedTemplate) {
+internal static ж<astꓸExpression> parseTemplateExpression⁔(/*this*/ ж<Parser> Ꮡp, bool isTaggedTemplate) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     return p.finishNode(p.factory.NewTemplateExpression(p.parseTemplateHead(isTaggedTemplate), Ꮡp.parseTemplateSpans(isTaggedTemplate)), pos);
 }
 
-internal static ж<ast.NodeList> parseTemplateSpans(this ж<Parser> Ꮡp, bool isTaggedTemplate) {
+internal static ж<ast.NodeList> parseTemplateSpans⁔(/*this*/ ж<Parser> Ꮡp, bool isTaggedTemplate) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5612,7 +5597,7 @@ internal static ж<ast.NodeList> parseTemplateSpans(this ж<Parser> Ꮡp, bool i
     return p.newNodeList(core.NewTextRange(pos, p.nodePos()), list);
 }
 
-internal static ж<ast.Node> parseTemplateSpan(this ж<Parser> Ꮡp, bool isTaggedTemplate) {
+internal static ж<ast.Node> parseTemplateSpan⁔(/*this*/ ж<Parser> Ꮡp, bool isTaggedTemplate) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5621,7 +5606,7 @@ internal static ж<ast.Node> parseTemplateSpan(this ж<Parser> Ꮡp, bool isTagg
     return p.finishNode(p.factory.NewTemplateSpan(expression, literal), pos);
 }
 
-internal static ж<astꓸExpression> parsePrimaryExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parsePrimaryExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var exprᴛ1 = p.token;
@@ -5682,7 +5667,7 @@ internal static ж<astꓸExpression> parsePrimaryExpression(this ж<Parser> Ꮡp
     return p.parseIdentifierWithDiagnostic(diagnostics.Expression_expected, nil);
 }
 
-internal static ж<astꓸExpression> parseParenthesizedExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseParenthesizedExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5695,31 +5680,31 @@ internal static ж<astꓸExpression> parseParenthesizedExpression(this ж<Parser
     return result;
 }
 
-internal static ж<astꓸExpression> parseArrayLiteralExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseArrayLiteralExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     nint openBracketPosition = p.scanner.TokenStart();
     var openBracketParsed = p.parseExpected(ast.KindOpenBracketToken);
     var multiLine = p.hasPrecedingLineBreak();
-    var elements = Ꮡp.parseDelimitedList(PCArrayLiteralMembers, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseArgumentOrArrayLiteralElement)));
+    var elements = Ꮡp.parseDelimitedList(PCArrayLiteralMembers, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseArgumentOrArrayLiteralElement⁔)));
     p.parseExpectedMatchingBrackets(ast.KindOpenBracketToken, ast.KindCloseBracketToken, openBracketParsed, openBracketPosition);
     return p.finishNode(p.factory.NewArrayLiteralExpression(elements, multiLine), pos);
 }
 
-internal static ж<astꓸExpression> parseObjectLiteralExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseObjectLiteralExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
     nint openBracePosition = p.scanner.TokenStart();
     var openBraceParsed = p.parseExpected(ast.KindOpenBraceToken);
     var multiLine = p.hasPrecedingLineBreak();
-    var properties = Ꮡp.parseDelimitedList(PCObjectLiteralMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parserᴛParser.parseObjectLiteralElement)));
+    var properties = Ꮡp.parseDelimitedList(PCObjectLiteralMembers, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseObjectLiteralElement⁔)));
     p.parseExpectedMatchingBrackets(ast.KindOpenBraceToken, ast.KindCloseBraceToken, openBraceParsed, openBracePosition);
     return p.finishNode(p.factory.NewObjectLiteralExpression(properties, multiLine), pos);
 }
 
-internal static ж<ast.Node> parseObjectLiteralElement(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseObjectLiteralElement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5753,12 +5738,12 @@ internal static ж<ast.Node> parseObjectLiteralElement(this ж<Parser> Ꮡp) {
         var equalsToken = p.parseOptionalToken(ast.KindEqualsToken);
         ж<astꓸExpression> initializer = default;
         if (equalsToken != nil) {
-            initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseAssignmentExpressionOrHigher)));
+            initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseAssignmentExpressionOrHigher⁔)));
         }
         node = p.factory.NewShorthandPropertyAssignment(modifiers, name, postfixToken, nil, equalsToken, initializer);
     } else {
         p.parseExpected(ast.KindColonToken);
-        var initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parserᴛParser.parseAssignmentExpressionOrHigher)));
+        var initializer = doInContext<ж<astꓸExpression>>(Ꮡp, ast.NodeFlagsDisallowInContext, false, ((Func<ж<Parser>, ж<astꓸExpression>>)(parser_package.parseAssignmentExpressionOrHigher⁔)));
         node = p.factory.NewPropertyAssignment(modifiers, name, postfixToken, nil, initializer);
     }
     p.finishNode(node, pos);
@@ -5766,7 +5751,7 @@ internal static ж<ast.Node> parseObjectLiteralElement(this ж<Parser> Ꮡp) {
     return node;
 }
 
-internal static ж<astꓸExpression> parseFunctionExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseFunctionExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContexFlags = p.contextFlags;
@@ -5810,14 +5795,14 @@ internal static ж<astꓸExpression> parseFunctionExpression(this ж<Parser> Ꮡ
     return result;
 }
 
-internal static ж<ast.Node> parseOptionalBindingIdentifier(this ref Parser p) {
+internal static ж<ast.Node> parseOptionalBindingIdentifier⁔(/*this*/ ref Parser p) {
     if (p.isBindingIdentifier()) {
         return p.parseBindingIdentifier();
     }
     return default;
 }
 
-internal static ж<astꓸExpression> parseDecoratedExpression(this ж<Parser> Ꮡp) {
+internal static ж<astꓸExpression> parseDecoratedExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5830,7 +5815,7 @@ internal static ж<astꓸExpression> parseDecoratedExpression(this ж<Parser> �
     return p.finishNode(p.factory.NewMissingDeclaration(modifiers), pos);
 }
 
-internal static void unparseExpressionWithTypeArguments(this ref Parser p, ж<ast.Node> Ꮡexpression, ж<ast.NodeList> ᏑtypeArguments, ж<ast.Node> result) {
+internal static void unparseExpressionWithTypeArguments⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡexpression, ж<ast.NodeList> ᏑtypeArguments, ж<ast.Node> result) {
     ref var expression = ref Ꮡexpression.DerefOrNull();
     ref var typeArguments = ref ᏑtypeArguments.DerefOrNull();
 
@@ -5844,7 +5829,7 @@ internal static void unparseExpressionWithTypeArguments(this ref Parser p, ж<as
     }
 }
 
-internal static ж<ast.Node> parseNewExpressionOrNewDotTarget(this ж<Parser> Ꮡp) {
+internal static ж<ast.Node> parseNewExpressionOrNewDotTarget⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
@@ -5861,7 +5846,8 @@ internal static ж<ast.Node> parseNewExpressionOrNewDotTarget(this ж<Parser> �
         expression = expression.AsExpressionWithTypeArguments().Value.Expression;
     }
     if (p.token == ast.KindQuestionDotToken) {
-        p.parseErrorAtCurrentToken(diagnostics.Invalid_optional_chain_from_new_expression_Did_you_mean_to_call_0, scanner.GetTextOfNodeFromSourceText(p.sourceText, expression, false));
+        var evalᴛ1 = scanner.GetTextOfNodeFromSourceText(p.sourceText, expression, false);
+        p.parseErrorAtCurrentToken(diagnostics.Invalid_optional_chain_from_new_expression_Did_you_mean_to_call_0, evalᴛ1);
     }
     ж<ast.NodeList> argumentList = default;
     if (p.token == ast.KindOpenParenToken) {
@@ -5872,14 +5858,14 @@ internal static ж<ast.Node> parseNewExpressionOrNewDotTarget(this ж<Parser> �
     return result;
 }
 
-internal static ж<ast.Node> parseKeywordExpression(this ref Parser p) {
+internal static ж<ast.Node> parseKeywordExpression⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     var result = p.factory.NewKeywordExpression(p.token);
     p.nextToken();
     return p.finishNode(result, pos);
 }
 
-internal static ж<ast.Node> parseLiteralExpression(this ref Parser p) {
+internal static ж<ast.Node> parseLiteralExpression⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
     @string text = p.scanner.TokenValue();
     var tokenFlags = p.scanner.TokenFlags();
@@ -5914,45 +5900,45 @@ internal static ж<ast.Node> parseLiteralExpression(this ref Parser p) {
     return p.finishNode(result, pos);
 }
 
-internal static ж<ast.Node> parseIdentifierNameErrorOnUnicodeEscapeSequence(this ref Parser p) {
+internal static ж<ast.Node> parseIdentifierNameErrorOnUnicodeEscapeSequence⁔(/*this*/ ref Parser p) {
     if (p.scanner.HasUnicodeEscape() || p.scanner.HasExtendedUnicodeEscape()) {
         p.parseErrorAtCurrentToken(diagnostics.Unicode_escape_sequence_cannot_appear_here);
     }
     return p.createIdentifier(tokenIsIdentifierOrKeyword(p.token));
 }
 
-internal static ж<ast.Node> parseBindingIdentifier(this ref Parser p) {
+internal static ж<ast.Node> parseBindingIdentifier⁔(/*this*/ ref Parser p) {
     return p.parseBindingIdentifierWithDiagnostic(nil);
 }
 
-internal static ж<ast.Node> parseBindingIdentifierWithDiagnostic(this ref Parser p, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
+internal static ж<ast.Node> parseBindingIdentifierWithDiagnostic⁔(/*this*/ ref Parser p, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
     var saveHasAwaitIdentifier = p.statementHasAwaitIdentifier;
     var id = p.createIdentifierWithDiagnostic(p.isBindingIdentifier(), nil, privateIdentifierDiagnosticMessage);
     p.statementHasAwaitIdentifier = saveHasAwaitIdentifier;
     return id;
 }
 
-internal static ж<ast.Node> parseIdentifierName(this ref Parser p) {
+internal static ж<ast.Node> parseIdentifierName⁔(/*this*/ ref Parser p) {
     return p.parseIdentifierNameWithDiagnostic(nil);
 }
 
-internal static ж<ast.Node> parseIdentifierNameWithDiagnostic(this ref Parser p, ж<diagnostics.Message> diagnosticMessage) {
+internal static ж<ast.Node> parseIdentifierNameWithDiagnostic⁔(/*this*/ ref Parser p, ж<diagnostics.Message> diagnosticMessage) {
     return p.createIdentifierWithDiagnostic(tokenIsIdentifierOrKeyword(p.token), diagnosticMessage, nil);
 }
 
-internal static ж<ast.Node> parseIdentifier(this ref Parser p) {
+internal static ж<ast.Node> parseIdentifier⁔(/*this*/ ref Parser p) {
     return p.parseIdentifierWithDiagnostic(nil, nil);
 }
 
-internal static ж<ast.Node> parseIdentifierWithDiagnostic(this ref Parser p, ж<diagnostics.Message> diagnosticMessage, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
+internal static ж<ast.Node> parseIdentifierWithDiagnostic⁔(/*this*/ ref Parser p, ж<diagnostics.Message> diagnosticMessage, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
     return p.createIdentifierWithDiagnostic(p.isIdentifier(), diagnosticMessage, privateIdentifierDiagnosticMessage);
 }
 
-internal static ж<ast.Node> createIdentifier(this ref Parser p, bool isIdentifier) {
+internal static ж<ast.Node> createIdentifier⁔(/*this*/ ref Parser p, bool isIdentifier) {
     return p.createIdentifierWithDiagnostic(isIdentifier, nil, nil);
 }
 
-internal static ж<ast.Node> createIdentifierWithDiagnostic(this ref Parser p, bool isIdentifier, ж<diagnostics.Message> diagnosticMessage, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
+internal static ж<ast.Node> createIdentifierWithDiagnostic⁔(/*this*/ ref Parser p, bool isIdentifier, ж<diagnostics.Message> diagnosticMessage, ж<diagnostics.Message> privateIdentifierDiagnosticMessage) {
     if (isIdentifier) {
         nint pos = default;
         if (p.scanner.HasPrecedingJSDocLeadingAsterisks()) {
@@ -5983,9 +5969,11 @@ internal static ж<ast.Node> createIdentifierWithDiagnostic(this ref Parser p, b
     } else if (isReservedWord(p.token)) {
         if (reportAtCurrentPosition) {
             nint pos = p.scanner.TokenFullStart();
-            p.parseErrorAt(pos, pos, diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, p.scanner.TokenText());
+            var evalᴛ1 = p.scanner.TokenText();
+            p.parseErrorAt(pos, pos, diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, evalᴛ1);
         } else {
-            p.parseErrorAtCurrentToken(diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, p.scanner.TokenText());
+            var evalᴛ2 = p.scanner.TokenText();
+            p.parseErrorAtCurrentToken(diagnostics.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here, evalᴛ2);
         }
     } else {
         if (reportAtCurrentPosition) {
@@ -5998,23 +5986,23 @@ internal static ж<ast.Node> createIdentifierWithDiagnostic(this ref Parser p, b
     return p.createMissingIdentifier();
 }
 
-internal static ж<ast.NodeList> newNodeList(this ref Parser p, core.TextRange loc, slice<ж<ast.Node>> nodes) {
+internal static ж<ast.NodeList> newNodeList⁔(/*this*/ ref Parser p, core.TextRange loc, slice<ж<ast.Node>> nodes) {
     var list = p.factory.NewNodeList(nodes);
     list.Loc = loc;
     return list;
 }
 
-internal static ж<ast.ModifierList> newModifierList(this ref Parser p, core.TextRange loc, slice<ж<ast.Node>> nodes) {
+internal static ж<ast.ModifierList> newModifierList⁔(/*this*/ ref Parser p, core.TextRange loc, slice<ж<ast.Node>> nodes) {
     var list = p.factory.NewModifierList(nodes);
     list.Loc = loc;
     return list;
 }
 
-internal static ж<ast.Node> finishNode(this ref Parser p, ж<ast.Node> node, nint pos) {
+internal static ж<ast.Node> finishNode⁔(/*this*/ ref Parser p, ж<ast.Node> node, nint pos) {
     return p.finishNodeWithEnd(node, pos, p.nodePos());
 }
 
-internal static ж<ast.Node> finishNodeWithEnd(this ref Parser p, ж<ast.Node> Ꮡnode, nint pos, nint end) {
+internal static ж<ast.Node> finishNodeWithEnd⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡnode, nint pos, nint end) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     node.Loc = core.NewTextRange(pos, end);
@@ -6027,7 +6015,7 @@ internal static ж<ast.Node> finishNodeWithEnd(this ref Parser p, ж<ast.Node> �
     return Ꮡnode;
 }
 
-internal static void overrideParentInImmediateChildren(this ref Parser p, ж<ast.Node> Ꮡnode) {
+internal static void overrideParentInImmediateChildren⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     p.currentParent = Ꮡnode;
@@ -6035,11 +6023,11 @@ internal static void overrideParentInImmediateChildren(this ref Parser p, ж<ast
     p.currentParent = default;
 }
 
-internal static bool nextTokenIsSlash(this ref Parser p) {
+internal static bool nextTokenIsSlash⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindSlashToken;
 }
 
-internal static bool scanTypeMemberStart(this ref Parser p) {
+internal static bool scanTypeMemberStart⁔(/*this*/ ref Parser p) {
     if (p.token == ast.KindOpenParenToken || p.token == ast.KindLessThanToken || p.token == ast.KindGetKeyword || p.token == ast.KindSetKeyword) {
         return true;
     }
@@ -6061,7 +6049,7 @@ internal static bool scanTypeMemberStart(this ref Parser p) {
     return false;
 }
 
-internal static bool scanClassMemberStart(this ref Parser p) {
+internal static bool scanClassMemberStart⁔(/*this*/ ref Parser p) {
     var idToken = ast.KindUnknown;
     if (p.token == ast.KindAtToken) {
         return true;
@@ -6097,11 +6085,11 @@ internal static bool scanClassMemberStart(this ref Parser p) {
     return false;
 }
 
-internal static bool canParseSemicolon(this ref Parser p) {
+internal static bool canParseSemicolon⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindSemicolonToken || p.token == ast.KindCloseBraceToken || p.token == ast.KindEndOfFile || p.hasPrecedingLineBreak();
 }
 
-internal static bool tryParseSemicolon(this ref Parser p) {
+internal static bool tryParseSemicolon⁔(/*this*/ ref Parser p) {
     if (!p.canParseSemicolon()) {
         return false;
     }
@@ -6111,15 +6099,15 @@ internal static bool tryParseSemicolon(this ref Parser p) {
     return true;
 }
 
-internal static bool parseSemicolon(this ref Parser p) {
+internal static bool parseSemicolon⁔(/*this*/ ref Parser p) {
     return p.tryParseSemicolon() || p.parseExpected(ast.KindSemicolonToken);
 }
 
-internal static bool isLiteralPropertyName(this ref Parser p) {
+internal static bool isLiteralPropertyName⁔(/*this*/ ref Parser p) {
     return tokenIsIdentifierOrKeyword(p.token) || p.token == ast.KindStringLiteral || p.token == ast.KindNumericLiteral || p.token == ast.KindBigIntLiteral;
 }
 
-internal static bool isStartOfStatement(this ж<Parser> Ꮡp) {
+internal static bool isStartOfStatement⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -6144,11 +6132,11 @@ internal static bool isStartOfStatement(this ж<Parser> Ꮡp) {
 
 }
 
-internal static bool isStartOfDeclaration(this ж<Parser> Ꮡp) {
-    return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.scanStartOfDeclaration)));
+internal static partial bool isStartOfDeclaration⁔(/*this*/ ж<Parser> Ꮡp) {
+    return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.scanStartOfDeclaration⁔)));
 }
 
-internal static bool scanStartOfDeclaration(this ж<Parser> Ꮡp) {
+internal static bool scanStartOfDeclaration⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     for (;;) {
@@ -6210,7 +6198,7 @@ internal static bool scanStartOfDeclaration(this ж<Parser> Ꮡp) {
     }
 }
 
-internal static bool isStartOfExpression(this ж<Parser> Ꮡp) {
+internal static bool isStartOfExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp.isStartOfLeftHandSideExpression()) {
@@ -6227,7 +6215,7 @@ internal static bool isStartOfExpression(this ж<Parser> Ꮡp) {
     return p.isIdentifier();
 }
 
-internal static bool isStartOfLeftHandSideExpression(this ж<Parser> Ꮡp) {
+internal static bool isStartOfLeftHandSideExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -6241,7 +6229,7 @@ internal static bool isStartOfLeftHandSideExpression(this ж<Parser> Ꮡp) {
     return p.isIdentifier();
 }
 
-internal static bool isStartOfType(this ж<Parser> Ꮡp, bool inStartOfParameter) {
+internal static bool isStartOfType⁔(/*this*/ ж<Parser> Ꮡp, bool inStartOfParameter) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     switch (p.token) {
@@ -6255,39 +6243,39 @@ internal static bool isStartOfType(this ж<Parser> Ꮡp, bool inStartOfParameter
         return !inStartOfParameter && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsNumericOrBigIntLiteral)));
     }
     case var ᴛ when ᴛ == ast.KindOpenParenToken: {
-        return !inStartOfParameter && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsParenthesizedOrFunctionType)));
+        return !inStartOfParameter && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextIsParenthesizedOrFunctionType⁔)));
     }}
 
     return p.isIdentifier();
 }
 
-internal static bool nextTokenIsNumericOrBigIntLiteral(this ref Parser p) {
+internal static bool nextTokenIsNumericOrBigIntLiteral⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.token == ast.KindNumericLiteral || p.token == ast.KindBigIntLiteral;
 }
 
-internal static bool nextIsParenthesizedOrFunctionType(this ж<Parser> Ꮡp) {
+internal static bool nextIsParenthesizedOrFunctionType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.nextToken();
     return p.token == ast.KindCloseParenToken || Ꮡp.isStartOfParameter(false) || Ꮡp.isStartOfType(false);
 }
 
-internal static bool isStartOfParameter(this ж<Parser> Ꮡp, bool isJSDocParameter) {
+internal static bool isStartOfParameter⁔(/*this*/ ж<Parser> Ꮡp, bool isJSDocParameter) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.token == ast.KindDotDotDotToken || p.isBindingIdentifierOrPrivateIdentifierOrPattern() || ast.IsModifierKind(p.token) || p.token == ast.KindAtToken || Ꮡp.isStartOfType(!isJSDocParameter);
 }
 
-internal static bool isBindingIdentifierOrPrivateIdentifierOrPattern(this ref Parser p) {
+internal static bool isBindingIdentifierOrPrivateIdentifierOrPattern⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindOpenBraceToken || p.token == ast.KindOpenBracketToken || p.token == ast.KindPrivateIdentifier || p.isBindingIdentifier();
 }
 
-internal static bool isNextTokenOpenParenOrLessThanOrDot(this ж<Parser> Ꮡp) {
+internal static partial bool isNextTokenOpenParenOrLessThanOrDot⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsOpenParenOrLessThanOrDot)));
 }
 
-internal static bool nextTokenIsOpenParenOrLessThanOrDot(this ref Parser p) {
+internal static bool nextTokenIsOpenParenOrLessThanOrDot⁔(/*this*/ ref Parser p) {
     switch (p.nextToken()) {
     case var ᴛ when ᴛ == ast.KindOpenParenToken || ᴛ == ast.KindLessThanToken || ᴛ == ast.KindDotToken: {
         return true;
@@ -6296,17 +6284,17 @@ internal static bool nextTokenIsOpenParenOrLessThanOrDot(this ref Parser p) {
     return false;
 }
 
-internal static bool nextTokenIsIdentifierOnSameLine(this ref Parser p) {
+internal static bool nextTokenIsIdentifierOnSameLine⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.isIdentifier() && !p.hasPrecedingLineBreak();
 }
 
-internal static bool nextTokenIsIdentifierOrStringLiteralOnSameLine(this ref Parser p) {
+internal static bool nextTokenIsIdentifierOrStringLiteralOnSameLine⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return (p.isIdentifier() || p.token == ast.KindStringLiteral) && !p.hasPrecedingLineBreak();
 }
 
-internal static bool isIdentifier(this ref Parser p) {
+internal static bool isIdentifier⁔(/*this*/ ref Parser p) {
     if (p.token == ast.KindIdentifier) {
         return true;
     }
@@ -6316,26 +6304,26 @@ internal static bool isIdentifier(this ref Parser p) {
     return p.token > ast.KindLastReservedWord;
 }
 
-internal static bool isBindingIdentifier(this ref Parser p) {
+internal static bool isBindingIdentifier⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindIdentifier || p.token > ast.KindLastReservedWord;
 }
 
-internal static bool isImportAttributeName(this ref Parser p) {
+internal static bool isImportAttributeName⁔(/*this*/ ref Parser p) {
     return tokenIsIdentifierOrKeyword(p.token) || p.token == ast.KindStringLiteral;
 }
 
-internal static bool isBinaryOperator(this ref Parser p) {
+internal static bool isBinaryOperator⁔(/*this*/ ref Parser p) {
     if (p.inDisallowInContext() && p.token == ast.KindInKeyword) {
         return false;
     }
     return ast.GetBinaryOperatorPrecedence(p.token) != ast.OperatorPrecedenceInvalid;
 }
 
-internal static bool isValidHeritageClauseObjectLiteral(this ж<Parser> Ꮡp) {
+internal static partial bool isValidHeritageClauseObjectLiteral⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsValidHeritageClauseObjectLiteral)));
 }
 
-internal static bool nextIsValidHeritageClauseObjectLiteral(this ref Parser p) {
+internal static bool nextIsValidHeritageClauseObjectLiteral⁔(/*this*/ ref Parser p) {
     if (p.nextToken() == ast.KindCloseBraceToken) {
         var next = p.nextToken();
         return next == ast.KindCommaToken || next == ast.KindOpenBraceToken || next == ast.KindExtendsKeyword || next == ast.KindImplementsKeyword;
@@ -6343,33 +6331,33 @@ internal static bool nextIsValidHeritageClauseObjectLiteral(this ref Parser p) {
     return true;
 }
 
-internal static bool isHeritageClause(this ref Parser p) {
+internal static bool isHeritageClause⁔(/*this*/ ref Parser p) {
     return p.token == ast.KindExtendsKeyword || p.token == ast.KindImplementsKeyword;
 }
 
-internal static bool isHeritageClauseExtendsOrImplementsKeyword(this ж<Parser> Ꮡp) {
+internal static bool isHeritageClauseExtendsOrImplementsKeyword⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    return p.isHeritageClause() && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsStartOfExpression)));
+    return p.isHeritageClause() && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextIsStartOfExpression⁔)));
 }
 
-internal static bool nextIsStartOfExpression(this ж<Parser> Ꮡp) {
+internal static bool nextIsStartOfExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.nextToken();
     return Ꮡp.isStartOfExpression();
 }
 
-internal static bool isUsingDeclaration(this ж<Parser> Ꮡp) {
-    return Ꮡp.lookAhead((ж<Parser> pΔ1) => pΔ1.nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLine(false));
+internal static partial bool isUsingDeclaration⁔(/*this*/ ж<Parser> Ꮡp) {
+    return Ꮡp.lookAhead([GoFunc("(*Parser).isUsingDeclaration.func1")] (ж<Parser> pΔ1) => pΔ1.nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLine(false));
 }
 
-internal static bool nextTokenIsEqualsOrSemicolonOrColonToken(this ref Parser p) {
+internal static bool nextTokenIsEqualsOrSemicolonOrColonToken⁔(/*this*/ ref Parser p) {
     p.nextToken();
     return p.token == ast.KindEqualsToken || p.token == ast.KindSemicolonToken || p.token == ast.KindColonToken;
 }
 
-internal static bool nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLine(this ж<Parser> Ꮡp, bool disallowOf) {
+internal static bool nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLine⁔(/*this*/ ж<Parser> Ꮡp, bool disallowOf) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.nextToken();
@@ -6379,25 +6367,25 @@ internal static bool nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLin
     return (p.isBindingIdentifier() || p.token == ast.KindOpenBraceToken) && !p.hasPrecedingLineBreak();
 }
 
-internal static bool nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLineDisallowOf(this ж<Parser> Ꮡp) {
+internal static bool nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLineDisallowOf⁔(/*this*/ ж<Parser> Ꮡp) {
     return Ꮡp.nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLine(true);
 }
 
-internal static bool isAwaitUsingDeclaration(this ж<Parser> Ꮡp) {
-    return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextIsUsingKeywordThenBindingIdentifierOrStartOfObjectDestructuringOnSameLine)));
+internal static partial bool isAwaitUsingDeclaration⁔(/*this*/ ж<Parser> Ꮡp) {
+    return Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parser_package.nextIsUsingKeywordThenBindingIdentifierOrStartOfObjectDestructuringOnSameLine⁔)));
 }
 
-internal static bool nextIsUsingKeywordThenBindingIdentifierOrStartOfObjectDestructuringOnSameLine(this ж<Parser> Ꮡp) {
+internal static bool nextIsUsingKeywordThenBindingIdentifierOrStartOfObjectDestructuringOnSameLine⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return p.nextToken() == ast.KindUsingKeyword && Ꮡp.nextTokenIsBindingIdentifierOrStartOfDestructuringOnSameLine(false);
 }
 
-internal static bool nextTokenIsTokenStringLiteral(this ref Parser p) {
+internal static bool nextTokenIsTokenStringLiteral⁔(/*this*/ ref Parser p) {
     return p.nextToken() == ast.KindStringLiteral;
 }
 
-internal static void setContextFlags(this ref Parser p, ast.NodeFlags flags, bool value) {
+internal static void setContextFlags⁔(/*this*/ ref Parser p, ast.NodeFlags flags, bool value) {
     if (value) {
         p.contextFlags |= (ast.NodeFlags)(flags);
     } else {
@@ -6405,9 +6393,7 @@ internal static void setContextFlags(this ref Parser p, ast.NodeFlags flags, boo
     }
 }
 
-} partial class parser_package {
-
-internal static T doInContext<T>(ж<Parser> Ꮡp, ast.NodeFlags flags, bool value, Func<ж<Parser>, T> f) {
+internal static partial T doInContext<T>(ж<Parser> Ꮡp, ast.NodeFlags flags, bool value, Func<ж<Parser>, T> f) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var saveContextFlags = p.contextFlags;
@@ -6417,33 +6403,30 @@ internal static T doInContext<T>(ж<Parser> Ꮡp, ast.NodeFlags flags, bool valu
     return result;
 }
 
-} partial class parserᴛParser {
-
-internal static bool inYieldContext(this ref Parser p) {
+internal static bool inYieldContext⁔(/*this*/ ref Parser p) {
     return (ast.NodeFlags)(p.contextFlags & ast.NodeFlagsYieldContext) != 0;
 }
 
-internal static bool inDisallowInContext(this ref Parser p) {
+internal static bool inDisallowInContext⁔(/*this*/ ref Parser p) {
     return (ast.NodeFlags)(p.contextFlags & ast.NodeFlagsDisallowInContext) != 0;
 }
 
-internal static bool inDisallowConditionalTypesContext(this ref Parser p) {
+internal static bool inDisallowConditionalTypesContext⁔(/*this*/ ref Parser p) {
     return (ast.NodeFlags)(p.contextFlags & ast.NodeFlagsDisallowConditionalTypesContext) != 0;
 }
 
-internal static bool inDecoratorContext(this ref Parser p) {
+internal static bool inDecoratorContext⁔(/*this*/ ref Parser p) {
     return (ast.NodeFlags)(p.contextFlags & ast.NodeFlagsDecoratorContext) != 0;
 }
 
-internal static bool inAwaitContext(this ref Parser p) {
+internal static bool inAwaitContext⁔(/*this*/ ref Parser p) {
     return (ast.NodeFlags)(p.contextFlags & ast.NodeFlagsAwaitContext) != 0;
 }
 
-internal static core.TextRange skipRangeTrivia(this ref Parser p, core.TextRange textRange) {
-    return core.NewTextRange(scanner.SkipTrivia(p.sourceText, textRange.Pos()), textRange.End());
+internal static core.TextRange skipRangeTrivia⁔(/*this*/ ref Parser p, core.TextRange textRange) {
+    var evalᴛ1 = textRange.Pos();
+    return core.NewTextRange(scanner.SkipTrivia(p.sourceText, evalᴛ1), textRange.End());
 }
-
-} partial class parser_package {
 
 internal static bool isReservedWord(ast.Kind token) {
     return ast.KindFirstReservedWord <= token && token <= ast.KindLastReservedWord;
@@ -6462,10 +6445,17 @@ internal static slice<ж<ast.Diagnostic>> attachFileToDiagnostics(slice<ж<ast.D
 internal static slice<ast.Pragma> /*pragmas*/ getCommentPragmas(ж<ast.NodeFactory> f, @string sourceText) {
     slice<ast.Pragma> pragmas = default;
 
-    foreach (var commentRange in range<ast.CommentRange>(scanner.GetLeadingCommentRanges(f, sourceText, 0).Invoke)) {
+    // for commentRange := range scanner.GetLeadingCommentRanges(f, sourceText, 0)
+    var seqᴛ1 = scanner.GetLeadingCommentRanges(f, sourceText, 0);
+    var rangeᴛ1 = new golib.RangeFuncState();
+    seqᴛ1([GoFunc("getCommentPragmas-range1")] (ast.CommentRange commentRange) => {
+        rangeᴛ1.Enter();
         @string comment = sourceText.slice(commentRange.TextRange.Pos(), commentRange.TextRange.End());
-        pragmas = appendꓸꓸꓸ(pragmas, extractPragmas(commentRange, comment));
-    }
+        var evalᴛ1 = extractPragmas(commentRange, comment);
+        pragmas = appendꓸꓸꓸ(pragmas, evalᴛ1);
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
     return pragmas;
 }
 
@@ -6636,9 +6626,7 @@ internal static (@string, bool) extractQuotedString(@string text, nint pos) {
     return (text.slice(start, pos), true);
 }
 
-} partial class parserᴛParser {
-
-internal static void processPragmasIntoFields(this ref Parser p, ж<ast.SourceFile> Ꮡcontext) {
+internal static void processPragmasIntoFields⁔(/*this*/ ref Parser p, ж<ast.SourceFile> Ꮡcontext) {
     ref var context = ref Ꮡcontext.DerefOrNull();
 
     context.CheckJsDirective = default;
@@ -6715,7 +6703,7 @@ internal static void processPragmasIntoFields(this ref Parser p, ж<ast.SourceFi
     }
 }
 
-internal static coreꓸResolutionMode /*resolutionKind*/ parseResolutionMode(this ref Parser p, @string mode, nint pos, nint end) {
+internal static coreꓸResolutionMode /*resolutionKind*/ parseResolutionMode⁔(/*this*/ ref Parser p, @string mode, nint pos, nint end) {
     coreꓸResolutionMode resolutionKind = default;
 
     if (mode == "import"u8) {
@@ -6730,13 +6718,18 @@ internal static coreꓸResolutionMode /*resolutionKind*/ parseResolutionMode(thi
     return resolutionKind;
 }
 
-internal static void jsErrorAtRange(this ref Parser p, core.TextRange loc, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+internal static void jsErrorAtRange⁔(/*this*/ ref Parser p, core.TextRange loc, ж<diagnostics.Message> message, params ꓸꓸꓸany argsʗp) {
+    var args = argsʗp;
 
-    p.jsDiagnostics = append(p.jsDiagnostics, ast.NewDiagnostic(nil, core.NewTextRange(scanner.SkipTrivia(p.sourceText, loc.Pos()), loc.End()), message, args.ꓸꓸꓸ));
+    var evalᴛ1 = loc.Pos();
+    var evalᴛ2 = scanner.SkipTrivia(p.sourceText, evalᴛ1);
+    var evalᴛ3 = loc.End();
+    var evalᴛ4 = core.NewTextRange(evalᴛ2, evalᴛ3);
+    var evalᴛ5 = ast.NewDiagnostic(nil, evalᴛ4, message, args.ꓸꓸꓸ);
+    p.jsDiagnostics = append(p.jsDiagnostics, evalᴛ5);
 }
 
-internal static void checkJSDecoratorSyntax(this ref Parser p, ж<ast.Node> Ꮡnode) {
+internal static void checkJSDecoratorSyntax⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var modifiers = node.ModifierNodes();
@@ -6757,7 +6750,7 @@ internal static void checkJSDecoratorSyntax(this ref Parser p, ж<ast.Node> Ꮡn
             if (ast.IsClassDeclaration(Ꮡnode)) {
                 nint exportIndex = core.FindIndex<ж<ast.Node>>(modifiers, isExportModifier);
                 if (exportIndex >= 0) {
-                    nint defaultIndex = core.FindIndex(modifiers, (ж<ast.Node> m) => m.Kind == ast.KindDefaultKeyword);
+                    nint defaultIndex = core.FindIndex(modifiers, [GoFunc("(*Parser).checkJSDecoratorSyntax.func1")] (ж<ast.Node> m) => m.Kind == ast.KindDefaultKeyword);
                     if (decoratorIndex > exportIndex && defaultIndex >= 0 && decoratorIndex < defaultIndex) {
                         p.jsErrorAtRange(modifiers[decoratorIndex].Loc, diagnostics.Decorators_are_not_valid_here);
                     } else if (decoratorIndex < exportIndex) {
@@ -6769,13 +6762,15 @@ internal static void checkJSDecoratorSyntax(this ref Parser p, ж<ast.Node> Ꮡn
                             }
                         }
                         if (trailingDecoratorIndex >= 0) {
+                            var evalᴛ1 = modifiers[trailingDecoratorIndex].Loc.Pos();
                             var diag = ast.NewDiagnostic(
                                 nil,
-                                core.NewTextRange(scanner.SkipTrivia(p.sourceText, modifiers[trailingDecoratorIndex].Loc.Pos()), modifiers[trailingDecoratorIndex].Loc.End()),
+                                core.NewTextRange(scanner.SkipTrivia(p.sourceText, evalᴛ1), modifiers[trailingDecoratorIndex].Loc.End()),
                                 diagnostics.Decorators_may_not_appear_after_export_or_export_default_if_they_also_appear_before_export);
+                            var evalᴛ2 = modifiers[decoratorIndex].Loc.Pos();
                             diag.AddRelatedInfo(ast.NewDiagnostic(
                                 nil,
-                                core.NewTextRange(scanner.SkipTrivia(p.sourceText, modifiers[decoratorIndex].Loc.Pos()), modifiers[decoratorIndex].Loc.End()),
+                                core.NewTextRange(scanner.SkipTrivia(p.sourceText, evalᴛ2), modifiers[decoratorIndex].Loc.End()),
                                 diagnostics.Decorator_used_before_export_here));
                             p.jsDiagnostics = append(p.jsDiagnostics, diag);
                         }
@@ -6794,7 +6789,7 @@ private static readonly object exportTypeˢ2 = (@string)"export...type"u8;
 private static readonly object interfaceˢ = (@string)"interface"u8;
 private static readonly object enumˢ = (@string)"enum"u8;
 
-internal static ж<ast.Node> checkJSSyntax(this ref Parser p, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> checkJSSyntax⁔(/*this*/ ref Parser p, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsJavaScriptFile) == 0 || (ast.NodeFlags)(node.Flags & ((ast.NodeFlags)(ast.NodeFlagsJSDoc | ast.NodeFlagsReparsed))) != 0) {
@@ -6852,7 +6847,10 @@ internal static ж<ast.Node> checkJSSyntax(this ref Parser p, ж<ast.Node> Ꮡno
         p.jsErrorAtRange(node.Name().Loc, diagnostics.X_0_declarations_can_only_be_used_in_TypeScript_files, interfaceˢ);
     }
     else if (exprᴛ1 == ast.KindModuleDeclaration) { matchᴛ1 = true;
-        p.jsErrorAtRange(node.Name().Loc, diagnostics.X_0_declarations_can_only_be_used_in_TypeScript_files, scanner.TokenToString(node.AsModuleDeclaration().Keyword));
+        var evalᴛ1 = node.Name();
+        var evalᴛ2 = node.AsModuleDeclaration();
+        var evalᴛ3 = scanner.TokenToString(evalᴛ2.Keyword);
+        p.jsErrorAtRange(evalᴛ1.Loc, diagnostics.X_0_declarations_can_only_be_used_in_TypeScript_files, evalᴛ3);
     }
     else if (exprᴛ1 == ast.KindTypeAliasDeclaration) { matchᴛ1 = true;
         p.jsErrorAtRange(node.Name().Loc, diagnostics.Type_aliases_can_only_be_used_in_TypeScript_files);
@@ -6875,7 +6873,7 @@ internal static ж<ast.Node> checkJSSyntax(this ref Parser p, ж<ast.Node> Ꮡno
     var matchᴛ2 = false;
     if (exprᴛ2 == ast.KindClassDeclaration || exprᴛ2 == ast.KindClassExpression || exprᴛ2 == ast.KindMethodDeclaration || exprᴛ2 == ast.KindConstructor || exprᴛ2 == ast.KindGetAccessor || exprᴛ2 == ast.KindSetAccessor || exprᴛ2 == ast.KindFunctionExpression || exprᴛ2 == ast.KindFunctionDeclaration || exprᴛ2 == ast.KindArrowFunction) { matchᴛ2 = true;
         {
-            var list = node.TypeParameterList(); if (list != nil && core.Some(list.Nodes, (ж<ast.Node> n) => (ast.NodeFlags)(n.Flags & ast.NodeFlagsReparsed) == 0)) {
+            var list = node.TypeParameterList(); if (list != nil && core.Some(list.Nodes, [GoFunc("(*Parser).checkJSSyntax.func1")] (ж<ast.Node> n) => (ast.NodeFlags)(n.Flags & ast.NodeFlagsReparsed) == 0)) {
                 p.jsErrorAtRange(list.Loc, diagnostics.Type_parameter_declarations_can_only_be_used_in_TypeScript_files);
             }
         }
@@ -6884,7 +6882,8 @@ internal static ж<ast.Node> checkJSSyntax(this ref Parser p, ж<ast.Node> Ꮡno
     if (fallthrough || !matchᴛ2 && (exprᴛ2 == ast.KindVariableStatement || exprᴛ2 == ast.KindPropertyDeclaration)) { matchᴛ2 = true;
         foreach (var (_, modifier) in range(node.ModifierNodes())) {
             if ((ast.NodeFlags)(modifier.Flags & ast.NodeFlagsReparsed) == 0 && modifier.Kind != ast.KindDecorator && (ast.ModifierFlags)(ast.ModifierToFlag(modifier.Kind) & ast.ModifierFlagsJavaScript) == 0) {
-                p.jsErrorAtRange(modifier.Loc, diagnostics.The_0_modifier_can_only_be_used_in_TypeScript_files, scanner.TokenToString(modifier.Kind));
+                var evalᴛ4 = scanner.TokenToString(modifier.Kind);
+                p.jsErrorAtRange(modifier.Loc, diagnostics.The_0_modifier_can_only_be_used_in_TypeScript_files, evalᴛ4);
             }
         }
     }
@@ -6895,7 +6894,7 @@ internal static ж<ast.Node> checkJSSyntax(this ref Parser p, ж<ast.Node> Ꮡno
     }
     else if (exprᴛ2 == ast.KindCallExpression || exprᴛ2 == ast.KindNewExpression || exprᴛ2 == ast.KindExpressionWithTypeArguments || exprᴛ2 == ast.KindJsxSelfClosingElement || exprᴛ2 == ast.KindJsxOpeningElement || exprᴛ2 == ast.KindTaggedTemplateExpression) { matchᴛ2 = true;
         {
-            var list = node.TypeArgumentList(); if (list != nil && core.Some(list.Nodes, (ж<ast.Node> n) => (ast.NodeFlags)(n.Flags & ast.NodeFlagsReparsed) == 0)) {
+            var list = node.TypeArgumentList(); if (list != nil && core.Some(list.Nodes, [GoFunc("(*Parser).checkJSSyntax.func2")] (ж<ast.Node> n) => (ast.NodeFlags)(n.Flags & ast.NodeFlagsReparsed) == 0)) {
                 p.jsErrorAtRange(list.Loc, diagnostics.Type_arguments_can_only_be_used_in_TypeScript_files);
             }
         }
@@ -6904,4 +6903,4 @@ internal static ж<ast.Node> checkJSSyntax(this ref Parser p, ж<ast.Node> Ꮡno
     return Ꮡnode;
 }
 
-} // end parserᴛParser
+} // end parser_package

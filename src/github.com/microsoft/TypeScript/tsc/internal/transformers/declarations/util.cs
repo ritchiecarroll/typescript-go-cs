@@ -112,7 +112,7 @@ internal static ж<ast.Node> unwrapParenthesizedExpression(ж<ast.Node> Ꮡo) {
     return Ꮡo;
 }
 
-internal static bool isPrivateMethodTypeParameter(DeclarationEmitHost host, ж<ast.TypeParameterDeclaration> node) {
+internal static partial bool isPrivateMethodTypeParameter(DeclarationEmitHost host, ж<ast.TypeParameterDeclaration> node) {
     return node.of(ast.TypeParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode().Parent.Kind == ast.KindMethodDeclaration && host.GetEffectiveDeclarationFlags(node.of(ast.TypeParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode().Parent, ast.ModifierFlagsPrivate) != 0;
 }
 
@@ -120,7 +120,7 @@ internal static bool shouldEmitFunctionProperties(ref ast.FunctionDeclaration in
     if (input.Body != nil) {
         return true;
     }
-    return !core.Every(input.Symbol.Declarations, (ж<ast.Node> decl) => !ast.IsFunctionDeclaration(decl) || (~decl.AsFunctionDeclaration()).Body == nil);
+    return !core.Every(input.Symbol.Declarations, [GoFunc("shouldEmitFunctionProperties.func1")] (ж<ast.Node> decl) => !ast.IsFunctionDeclaration(decl) || (~decl.AsFunctionDeclaration()).Body == nil);
 }
 
 internal static ж<ast.Node> getEffectiveBaseTypeNode(ж<ast.Node> node) {

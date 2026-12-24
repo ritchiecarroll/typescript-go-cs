@@ -23,8 +23,7 @@ using locale = go.github.com.microsoft.TypeScript.tsc.@internal.locale_package;
 using spanmap = go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using xxh3 = go.github.com.zeebo.xxh3_package;
-using MethodImplAttribute = global::System.Runtime.CompilerServices.MethodImplAttribute;
-using MethodImplOptions = global::System.Runtime.CompilerServices.MethodImplOptions;
+using System.Runtime.CompilerServices;
 using encoding;
 using go.github.com.go_json_experiment.json;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
@@ -33,7 +32,6 @@ using go.sync;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
 using unicode;
-using static contentmapper_package;
 
 partial class contentmapper_package {
 
@@ -124,9 +122,7 @@ partial struct MappedDiagnosticDirective {
 internal static jsonꓸMarshalerTo _ᴛ1ʗ = new MappedDiagnosticDirective();
 internal static jsonꓸUnmarshalerFrom _ᴛ2ʗ = new MappedDiagnosticDirectiveжUnmarshalerFrom(((ж<MappedDiagnosticDirective>)nil));
 
-} partial class contentmapperᴛMappedDiagnosticDirective {
-
-public static error MarshalJSONTo(this MappedDiagnosticDirective d, ж<jsontext.Encoder> enc) {
+internal static error MarshalJSONTo⁔(/*this*/ MappedDiagnosticDirective d, ж<jsontext.Encoder> enc) {
     var tuple = slice<any>([d.OriginalStart, d.OriginalLength, d.VirtualStart, d.VirtualEnd, d.Policy]);
     if (d.UnusedExpectDirectiveIndex != nil) {
         tuple = append(tuple, (any)(d.UnusedExpectDirectiveIndex.Value));
@@ -134,7 +130,7 @@ public static error MarshalJSONTo(this MappedDiagnosticDirective d, ж<jsontext.
     return json.MarshalEncode(enc, tuple);
 }
 
-public static error UnmarshalJSONFrom(this ж<MappedDiagnosticDirective> Ꮡd, ж<jsontext.Decoder> dec) {
+internal static error UnmarshalJSONFrom⁔(/*this*/ ж<MappedDiagnosticDirective> Ꮡd, ж<jsontext.Decoder> dec) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     ref var tuple = ref heap<slice<jsontext.Value>>(out var Ꮡtuple);
@@ -163,8 +159,6 @@ public static error UnmarshalJSONFrom(this ж<MappedDiagnosticDirective> Ꮡd, �
     return default;
 }
 
-} partial class contentmapper_package {
-
 partial struct SupplementalOutput {
     /*embed*/ public MappedOutput MappedOutput;
 }
@@ -182,13 +176,13 @@ partial struct Diagnostic {
     public int32 Code; /*`json:"code"`*/
 }
 
-// type dialFunc is a methodless func type — rendered inline as its base delegate
+internal delegate (ipc.Conn, io.Closer, PositionEncoding, @string, error) dialFunc(context.Context ctx, ж<Mapper> mapper, locale.Locale diagnosticLocale);
 
 partial struct host {
     internal context.Context ctx;
-    internal Action cancel;
+    internal context.CancelFunc cancel;
     internal Func<bool> stop;
-    internal Func<context.Context, ж<Mapper>, locale.Locale, (ipc.Conn, io.Closer, PositionEncoding, @string, error)> dial;
+    internal dialFunc dial;
     internal ж<timingCollector> timing;
     internal sync.RWMutex lifecycleMu;
     internal locale.Locale diagnosticLocale;
@@ -223,18 +217,14 @@ partial struct operationTiming {
     internal atomic.Int64 duration;
 }
 
-} partial class contentmapperᴛoperationTiming {
-
-internal static void record(this ж<operationTiming> Ꮡt, time.Time start) {
+internal static void record⁔(/*this*/ ж<operationTiming> Ꮡt, time.Time start) {
     Ꮡt.Ꮡcount.Add(1);
     Ꮡt.Ꮡduration.Add((int64)time.Since(start));
 }
 
-internal static OperationTiming snapshot(this ж<operationTiming> Ꮡt) {
+internal static OperationTiming snapshot⁔(/*this*/ ж<operationTiming> Ꮡt) {
     return new OperationTiming(Count: Ꮡt.Ꮡcount.Load(), Duration: ((time.Duration)Ꮡt.Ꮡduration.Load()));
 }
-
-} partial class contentmapper_package {
 
 partial struct timingCollector {
     internal sync.Mutex mu;
@@ -253,28 +243,20 @@ partial struct mapperTimingCollector {
     internal ж<timingCollector> owner;
 }
 
-} partial class contentmapperᴛtimingCollector {
+internal static ж<mapperTimingCollector> mapper⁔(/*this*/ ж<timingCollector> Ꮡt, @string identity) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var t = ref Ꮡt.DerefOrNull();
 
-internal static ж<mapperTimingCollector> mapper(this ж<timingCollector> Ꮡt, @string identity) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
-
-        t.mu.Lock();
-        ᒐd1 = true;
-        var timingΔ1 = t.mappers[identity]; if (timingΔ1 != nil) {
-            return timingΔ1;
-        }
-        var timing = Ꮡ(new mapperTimingCollector(owner: Ꮡt));
-        t.mappers[identity] = timing;
-        return timing;
+    t.mu.Lock();
+    /* defer t.mu.Unlock() */ ᒐd1 = true;
+    var timingΔ1 = t.mappers[identity]; if (timingΔ1 != nil) {
+        return timingΔ1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡt.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    var timing = Ꮡ(new mapperTimingCollector(owner: Ꮡt));
+    t.mappers[identity] = timing;
+    return timing;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡt.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static Timings snapshot(this ж<timingCollector> Ꮡt) {
+internal static Timings snapshot⁔(/*this*/ ж<timingCollector> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     t.mu.Lock();
@@ -298,29 +280,27 @@ internal static Timings snapshot(this ж<timingCollector> Ꮡt) {
     return result;
 }
 
-} partial class contentmapperᴛmapperTimingCollector {
-
-internal static time.Time startRequest(this ref mapperTimingCollector t) {
+internal static time.Time startRequest⁔(/*this*/ ref mapperTimingCollector t) {
     t.owner.Ꮡmu.Lock();
     if (t.owner.activeRequests == 0) {
-        t.owner.requestWaitStart = time.Now();
+        var evalᴛ1 = time.Now();
+        t.owner.requestWaitStart = evalᴛ1;
     }
     t.owner.activeRequests++;
     t.owner.Ꮡmu.Unlock();
     return time.Now();
 }
 
-internal static void finishRequest(this ref mapperTimingCollector t, ж<operationTiming> operation, time.Time start) {
+internal static void finishRequest⁔(/*this*/ ref mapperTimingCollector t, ж<operationTiming> operation, time.Time start) {
     operation.record(start);
     t.owner.Ꮡmu.Lock();
     t.owner.activeRequests--;
     if (t.owner.activeRequests == 0) {
-        t.owner.requestWaitElapsed += time.Since(t.owner.requestWaitStart);
+        var evalᴛ1 = time.Since(t.owner.requestWaitStart);
+        t.owner.requestWaitElapsed += evalᴛ1;
     }
     t.owner.Ꮡmu.Unlock();
 }
-
-} partial class contentmapper_package {
 
 internal static Host _ᴛ3ʗ = new hostжHost(((ж<host>)nil));
 
@@ -334,29 +314,23 @@ partial interface processExitState {
 
 public delegate (io.ReadWriteCloser, error) SpawnerFunc(slice<@string> command, @string dir, io.Writer stderr);
 
-} partial class contentmapperᴛSpawnerFunc {
-
-public static (io.ReadWriteCloser, error) Spawn(this SpawnerFunc f, slice<@string> command, @string dir, io.Writer stderr) {
+internal static partial (io.ReadWriteCloser, error) Spawn⁔(/*this*/ SpawnerFunc f, slice<@string> command, @string dir, io.Writer stderr) {
     return f(command, dir, stderr);
 }
 
-} partial class contentmapper_package {
-
-// type Logger is a methodless func type — rendered inline as its base delegate
+public delegate void Logger(@string message);
 
 partial struct HostOptions {
-    public Action<@string> Logger;
+    public Logger Logger;
 }
 
 partial struct loggingProtocol {
     /*embed*/ public go.github.com.microsoft.TypeScript.tsc.@internal.ipc_package.Protocol Protocol;
     internal @string mapperName;
-    internal Action<@string> logger;
+    internal Logger logger;
 }
 
-} partial class contentmapperᴛloggingProtocol {
-
-internal static void log(this ref loggingProtocol p, @string direction, any message) {
+internal static partial void log⁔(/*this*/ ref loggingProtocol p, @string direction, any message) {
     var (data, err) = json.Marshal(message);
     if (err != nil) {
         p.logger(fmt.Sprintf("[content mapper: %s] %s: <failed to serialize: %v>"u8, p.mapperName, direction, err));
@@ -365,7 +339,7 @@ internal static void log(this ref loggingProtocol p, @string direction, any mess
     p.logger(fmt.Sprintf("[content mapper: %s] %s: %s"u8, p.mapperName, direction, data));
 }
 
-internal static (ж<jsonrpc.Message>, error) ReadMessage(this ref loggingProtocol p) {
+internal static partial (ж<jsonrpc.Message>, error) ReadMessage⁔(/*this*/ ref loggingProtocol p) {
     var (message, err) = p.Protocol.ReadMessage();
     if (err == nil) {
         p.log("receive", message.OrTypedNil());
@@ -373,109 +347,87 @@ internal static (ж<jsonrpc.Message>, error) ReadMessage(this ref loggingProtoco
     return (message, err);
 }
 
-internal static error WriteRequest(this ref loggingProtocol p, ж<jsonrpc.ID> id, @string method, any @params) {
+internal static partial error WriteRequest⁔(/*this*/ ref loggingProtocol p, ж<jsonrpc.ID> id, @string method, any @params) {
     var message = new jsonrpc.RequestMessage(ID: id, Method: method, Params: @params);
     p.log("send", message);
     return p.Protocol.WriteRequest(id, method, @params);
 }
 
-internal static error WriteNotification(this ref loggingProtocol p, @string method, any @params) {
+internal static partial error WriteNotification⁔(/*this*/ ref loggingProtocol p, @string method, any @params) {
     var message = new jsonrpc.RequestMessage(Method: method, Params: @params);
     p.log("send", message);
     return p.Protocol.WriteNotification(method, @params);
 }
 
-internal static error WriteResponse(this ref loggingProtocol p, ж<jsonrpc.ID> id, any result) {
+internal static partial error WriteResponse⁔(/*this*/ ref loggingProtocol p, ж<jsonrpc.ID> id, any result) {
     var message = new jsonrpc.ResponseMessage(ID: id, Result: result);
     p.log("send", message);
     return p.Protocol.WriteResponse(id, result);
 }
 
-internal static error WriteError(this ref loggingProtocol p, ж<jsonrpc.ID> id, ж<jsonrpc.ResponseError> responseError) {
+internal static partial error WriteError⁔(/*this*/ ref loggingProtocol p, ж<jsonrpc.ID> id, ж<jsonrpc.ResponseError> responseError) {
     var message = new jsonrpc.ResponseMessage(ID: id, Error: responseError);
     p.log("send", message);
     return p.Protocol.WriteError(id, responseError);
 }
 
-} partial class contentmapper_package {
-
 partial struct stderrLogger {
     internal @string mapperName;
-    internal Action<@string> logger;
+    internal Logger logger;
     internal sync.Mutex mu;
     internal @string pending;
 }
 
-} partial class contentmapperᴛstderrLogger {
+internal static (nint, error) Write⁔(/*this*/ ж<stderrLogger> Ꮡw, slice<byte> data) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var w = ref Ꮡw.DerefOrNull();
 
-internal static (nint, error) Write(this ж<stderrLogger> Ꮡw, slice<byte> data) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var w = ref Ꮡw.DerefOrNull();
-
-        w.mu.Lock();
-        ᒐd1 = true;
-        w.pending += ((@string)data);
-        for (;;) {
-            nint index = strings.IndexByte(w.pending, (byte)'\n');
-            if (index < 0) {
-                break;
-            }
-            w.log(strings.TrimSuffix(w.pending.slice(0, index), "\r"));
-            w.pending = w.pending.slice(index + 1);
+    w.mu.Lock();
+    /* defer w.mu.Unlock() */ ᒐd1 = true;
+    w.pending += ((@string)data);
+    for (;;) {
+        nint index = strings.IndexByte(w.pending, (byte)'\n');
+        if (index < 0) {
+            break;
         }
-        return (len(data), default);
+        w.log(strings.TrimSuffix(w.pending.slice(0, index), "\r"));
+        w.pending = w.pending.slice(index + 1);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡw.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    return (len(data), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡw.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static void flush(this ж<stderrLogger> Ꮡw) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var w = ref Ꮡw.DerefOrNull();
+internal static void flush⁔(/*this*/ ж<stderrLogger> Ꮡw) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var w = ref Ꮡw.DerefOrNull();
 
-        w.mu.Lock();
-        ᒐd1 = true;
-        if (w.pending != ""u8) {
-            w.log(strings.TrimSuffix(w.pending, "\r"));
-            w.pending = "";
-        }
+    w.mu.Lock();
+    /* defer w.mu.Unlock() */ ᒐd1 = true;
+    if (w.pending != ""u8) {
+        w.log(strings.TrimSuffix(w.pending, "\r"));
+        w.pending = "";
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡw.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡw.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static void log(this ref stderrLogger w, @string message) {
+internal static partial void log⁔(/*this*/ ref stderrLogger w, @string message) {
     w.logger(fmt.Sprintf("[content mapper: %s] stderr: %s"u8, w.mapperName, message));
 }
-
-} partial class contentmapper_package {
 
 partial struct loggedProcess {
     /*embed*/ public io_package.ReadWriteCloser ReadWriteCloser;
     internal ж<stderrLogger> stderr;
 }
 
-} partial class contentmapperᴛloggedProcess {
-
 // Go method set entry for the promoted 'ReadWriteCloser.Read()' - provided ONLY by the embedded
 // interface field in *loggedProcess's method set; see the pointer-only satisfaction record.
-internal static (nint, error) Read(this loggedProcess recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Read(p);
+internal static (nint, error) Read⁔(/*this*/ loggedProcess recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Read(p);
 
 // Go method set entry for the promoted 'ReadWriteCloser.Write()' - provided ONLY by the embedded
 // interface field in *loggedProcess's method set; see the pointer-only satisfaction record.
-internal static (nint, error) Write(this loggedProcess recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Write(p);
+internal static (nint, error) Write⁔(/*this*/ loggedProcess recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Write(p);
 
-internal static error Close(this ref loggedProcess p) {
+internal static partial error Close⁔(/*this*/ ref loggedProcess p) {
     var err = p.ReadWriteCloser.Close();
     p.stderr.flush();
     return err;
 }
-
-} partial class contentmapper_package {
 
 partial struct closeOnceReadWriteCloser {
     /*embed*/ public io_package.ReadWriteCloser ReadWriteCloser;
@@ -483,33 +435,29 @@ partial struct closeOnceReadWriteCloser {
     internal error err;
 }
 
-} partial class contentmapperᴛcloseOnceReadWriteCloser {
-
 // Go method set entry for the promoted 'ReadWriteCloser.Read()' - provided ONLY by the embedded
 // interface field in *closeOnceReadWriteCloser's method set; see the pointer-only satisfaction record.
-internal static (nint, error) Read(this closeOnceReadWriteCloser recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Read(p);
+internal static (nint, error) Read⁔(/*this*/ closeOnceReadWriteCloser recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Read(p);
 
 // Go method set entry for the promoted 'ReadWriteCloser.Write()' - provided ONLY by the embedded
 // interface field in *closeOnceReadWriteCloser's method set; see the pointer-only satisfaction record.
-internal static (nint, error) Write(this closeOnceReadWriteCloser recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Write(p);
+internal static (nint, error) Write⁔(/*this*/ closeOnceReadWriteCloser recvᴛ, slice<byte> p) => recvᴛ.ReadWriteCloser.Write(p);
 
-internal static error Close(this ж<closeOnceReadWriteCloser> Ꮡc) {
+internal static error Close⁔(/*this*/ ж<closeOnceReadWriteCloser> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
-    Ꮡc.Ꮡonce.Do(() => {
+    Ꮡc.Ꮡonce.Do([GoFunc("(*closeOnceReadWriteCloser).Close.func1")] () => {
         Ꮡc.Value.err = Ꮡc.Value.ReadWriteCloser.Close();
     });
     return c.err;
 }
 
-internal static (nint, bool) ExitCode(this ref closeOnceReadWriteCloser c) {
+internal static partial (nint, bool) ExitCode⁔(/*this*/ ref closeOnceReadWriteCloser c) {
     var (state, ok) = c.ReadWriteCloser._<processExitState>(ᐧ); if (ok) {
         return state.ExitCode();
     }
     return (0, false);
 }
-
-} partial class contentmapper_package {
 
 public static Host NewHost(context.Context ctx, Spawner spawner, locale.Locale diagnosticLocale) {
     return NewHostWithOptions(ctx, spawner, diagnosticLocale, new HostOptions());
@@ -520,7 +468,7 @@ public static Host NewHostWithOptions(context.Context ctx, Spawner spawner, loca
     var timing = Ꮡ(new timingCollector(mappers: new map<@string, ж<mapperTimingCollector>>()));
     var loggerʗ1 = logger;
     var timingʗ1 = timing;
-    return new hostжHost(newWithDial(ctx, diagnosticLocale, timing, [MethodImpl(MethodImplOptions.NoInlining)] (context.Context ctxΔ1, ж<Mapper> mapper, locale.Locale diagnosticLocaleΔ1) => {
+    return new hostжHost(newWithDial(ctx, diagnosticLocale, timing, [MethodImpl(MethodImplOptions.NoInlining), GoFunc("NewHostWithOptions.func1")] (context.Context ctxΔ1, ж<Mapper> mapper, locale.Locale diagnosticLocaleΔ1) => {
         if (len(mapper.Exec) == 0) {
             return (default, default, (@string)"", "", fmt.Errorf("content mapper %q declares no command to run"u8, mapper.Package));
         }
@@ -533,25 +481,26 @@ public static Host NewHostWithOptions(context.Context ctx, Spawner spawner, loca
             stderrLog = Ꮡ(new stderrLogger(mapperName: diagnosticName, logger: loggerʗ1));
             stderr = new stderrLoggerжWriter(stderrLog);
         }
-        ref var rwc = ref heap<io.ReadWriteCloser>(out var Ꮡrwc);
-        (Ꮡrwc.ValueSlot, var err) = spawner.Spawn(mapper.Exec, mapper.PackageDirectory, stderr);
+        var (rwc, err) = spawner.Spawn(mapper.Exec, mapper.PackageDirectory, stderr);
         mapperTiming.Ꮡspawn.record(spawnStart);
         if (err != nil) {
-            return (default, default, (@string)"", "", new InitializeErrorжerror(Ꮡ(new InitializeError(Kind: InitializeErrorKindProcessStart, MapperName: diagnosticName, Command: mapper.Exec[0], Detail: err.Error()))));
+            var evalᴛ1 = err.Error();
+            return (default, default, (@string)"", "", new InitializeErrorжerror(Ꮡ(new InitializeError(Kind: InitializeErrorKindProcessStart, MapperName: diagnosticName, Command: mapper.Exec[0], Detail: evalᴛ1))));
         }
         if (stderrLog != nil) {
-            Ꮡrwc.ValueSlot = new loggedProcessжReadWriteCloser(Ꮡ(new loggedProcess(ReadWriteCloser: Ꮡrwc.ValueSlot, stderr: stderrLog)));
+            rwc = new loggedProcessжReadWriteCloser(Ꮡ(new loggedProcess(ReadWriteCloser: rwc, stderr: stderrLog)));
         }
-        Ꮡrwc.ValueSlot = new closeOnceReadWriteCloserжReadWriteCloser(Ꮡ(new closeOnceReadWriteCloser(ReadWriteCloser: Ꮡrwc.ValueSlot)));
-        var protocol = ((ipc.Protocol)new ipc.JSONRPCProtocolжProtocol(ipc.NewJSONRPCProtocol(new io_ReadWriteCloserᴠReadWriter(Ꮡrwc.ValueSlot))));
+        rwc = new closeOnceReadWriteCloserжReadWriteCloser(Ꮡ(new closeOnceReadWriteCloser(ReadWriteCloser: rwc)));
+        var protocol = ((ipc.Protocol)new ipc.JSONRPCProtocolжProtocol(ipc.NewJSONRPCProtocol(io_ReadWriteCloserᴠReadWriter.ᐧFrom(rwc))));
         if (loggerʗ1 != nil) {
             protocol = new loggingProtocolжProtocol(Ꮡ(new loggingProtocol(Protocol: protocol, mapperName: diagnosticName, logger: loggerʗ1)));
         }
-        var conn = ipc.NewAsyncConnWithProtocol(Ꮡrwc.ValueSlot, protocol, new rejectHandler());
+        var conn = ipc.NewAsyncConnWithProtocol(rwc, protocol, new rejectHandler());
         var connʗ1 = conn;
-        goǃ(() => {
+        var rwcʗ1 = rwc;
+        goǃ([GoFunc("NewHostWithOptions.func1.1")] () => {
             _ = connʗ1.Run(ctxΔ1);
-            _ = Ꮡrwc.ValueSlot.Close();
+            _ = rwcʗ1.Close();
         });
         var (initializeCtx, cancel) = context.WithTimeout(ctxΔ1, initializeTimeout);
         var initializeStart = mapperTiming.startRequest();
@@ -562,10 +511,10 @@ public static Host NewHostWithOptions(context.Context ctx, Spawner spawner, loca
         if (err != nil) {
             ref var exitCode = ref heap(new nint(), out var ᏑexitCode);
             bool exited = default;
-            if (Ꮡrwc.ValueSlot._<processExitState>(out var exitState)) {
+            if (rwc._<processExitState>(out var exitState)) {
                 (exitCode, exited) = exitState.ExitCode();
             }
-            _ = Ꮡrwc.ValueSlot.Close();
+            _ = rwc.Close();
             var (initializeError, ok) = errors.AsType<ж<InitializeError>>(err); if (ok) {
                 initializeError.MapperName = diagnosticName;
                 return (default, default, (@string)"", "", new InitializeErrorжerror(initializeError));
@@ -578,107 +527,90 @@ public static Host NewHostWithOptions(context.Context ctx, Spawner spawner, loca
             }
             return (default, default, (@string)"", "", new InitializeErrorжerror(Ꮡ(new InitializeError(Kind: InitializeErrorKindRequest, MapperName: diagnosticName, Detail: err.Error()))));
         }
-        return (new ipc.AsyncConnжConn(conn), Ꮡrwc.ValueSlot, positionEncoding, diagnosticSource, default);
+        return (new ipc.AsyncConnжConn(conn), rwc, positionEncoding, diagnosticSource, default);
     }));
 }
 
-internal static ж<host> newWithDial(context.Context ctx, locale.Locale diagnosticLocale, ж<timingCollector> timing, Func<context.Context, ж<Mapper>, locale.Locale, (ipc.Conn, io.Closer, PositionEncoding, @string, error)> dial) {
+internal static ж<host> newWithDial(context.Context ctx, locale.Locale diagnosticLocale, ж<timingCollector> timing, dialFunc dial) {
     var (hostCtx, cancel) = context.WithCancel(ctx);
     var h = Ꮡ(new host(ctx: hostCtx, cancel: cancel, dial: dial, timing: timing, diagnosticLocale: diagnosticLocale, conns: new map<@string, ж<mapperConn>>(), projects: new map<@string, ж<projectEntry>>(), projectLeases: new map<@string, ж<projectLease>>()));
     var hʗ1 = h;
-    h.stop = context.AfterFunc(ctx, () => {
+    h.stop = context.AfterFunc(ctx, [GoFunc("newWithDial.func1")] () => {
         _ = hʗ1.Close();
     });
     return h;
 }
 
-} partial class contentmapperᴛhost {
-
-internal static Timings Timings(this ref host h) {
+internal static Timings Timings⁔(/*this*/ ref host h) {
     return h.timing.snapshot();
 }
 
-internal static void SetLocale(this ж<host> Ꮡh, locale.Locale diagnosticLocale) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var h = ref Ꮡh.DerefOrNull();
-        var closersᴷ = new stackAppend<io.Closer>(moves: true);
+internal static void SetLocale⁔(/*this*/ ж<host> Ꮡh, locale.Locale diagnosticLocale) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var h = ref Ꮡh.DerefOrNull();
 
-        Ꮡh.ᏑlifecycleMu.Lock();
-        ᒐd1 = true;
-        if (h.diagnosticLocale.String() == diagnosticLocale.String()) {
-            return;
-        }
-        h.diagnosticLocale = diagnosticLocale;
-
-        h.mu.Lock();
-        slice<io.Closer> closers = default;
-        foreach (var (_, entry) in h.conns) {
-            if (entry.closer != nil) {
-                closers = append(closersᴷ, closers, entry.closer);
-            }
-            entry.conn = default;
-            entry.closer = default;
-            entry.err = default;
-            entry.positionEncoding = ""u8;
-            entry.diagnosticSource = "";
-        }
-        foreach (var (_, project) in h.projects) {
-            project.opened = false;
-        }
-        h.mu.Unlock();
-        closers = move2heap(closersᴷ, closers);
-        foreach (var (_, closer) in range(closers)) {
-            _ = closer.Close();
-        }
+    Ꮡh.ᏑlifecycleMu.Lock();
+    /* defer h.lifecycleMu.Unlock() */ ᒐd1 = true;
+    if (h.diagnosticLocale.String() == diagnosticLocale.String()) {
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡh.ᏑlifecycleMu.Unlock(); ᒐ.Run(); }
-}
+    h.diagnosticLocale = diagnosticLocale;
 
-internal static Project Project(this ж<host> Ꮡh, ProjectSpec spec) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    bool ᒐd2 = false;
-    try {
-        ref var h = ref Ꮡh.DerefOrNull();
-
-        Ꮡh.ᏑlifecycleMu.RLock();
-        ᒐd1 = true;
-
-        ref var key = ref heap<@string>(projectSpecKey(spec), out var Ꮡkey);
-        h.mu.Lock();
-        ᒐd2 = true;
-        if (h.projects == nil) {
-            return default;
+    h.mu.Lock();
+    slice<io.Closer> closers = default;
+    foreach (var (_, entry) in h.conns) {
+        if (entry.closer != nil) {
+            closers = append(closers, entry.closer);
         }
-        var leaseΔ1 = h.projectLeases[key]; if (leaseΔ1 != nil) {
-            return leaseΔ1.retainLocked();
-        }
-        var lease = Ꮡ(new projectLease(host: Ꮡh, key: key, mappers: slices.Clone<slice<ж<Mapper>>, ж<Mapper>>(spec.Mappers), entries: new map<ж<Mapper>, @string>(len(spec.Mappers))));
-        lease.refs = 1;
-        foreach (var (_, mapper) in range(spec.Mappers)) {
-            ref var entryKey = ref heap<@string>(fmt.Sprintf("%s:%d"u8, mapper.Identity(), h.nextProjectID), out var ᏑentryKey);
-            h.nextProjectID++;
-            var entry = Ꮡ(new projectEntry(mapper: mapper, spec: spec, projectHandle: entryKey));
-            h.projects[entryKey] = entry;
-            var connEntry = h.conns[mapper.Identity()];
-            if (connEntry == nil) {
-                connEntry = Ꮡ(new mapperConn());
-                h.conns[mapper.Identity()] = connEntry;
-            }
-            connEntry.refs++;
-            lease.entries[mapper] = entryKey;
-        }
-        h.projectLeases[key] = lease;
-        return new projectLeaseжProject(lease);
+        entry.conn = default;
+        entry.closer = default;
+        entry.err = default;
+        entry.positionEncoding = ""u8;
+        entry.diagnosticSource = "";
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd2) Ꮡh.DerefOrNull().mu.Unlock(); if (ᒐd1) Ꮡh.ᏑlifecycleMu.RUnlock(); ᒐ.Run(); }
-}
+    foreach (var (_, project) in h.projects) {
+        project.opened = false;
+    }
+    h.mu.Unlock();
+    foreach (var (_, closer) in range(closers)) {
+        _ = closer.Close();
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡh.ᏑlifecycleMu.Unlock(); ᒐ.Run(); } }
 
-} partial class contentmapper_package {
+internal static Project Project⁔(/*this*/ ж<host> Ꮡh, ProjectSpec spec) { GoFrame ᒐ = default; bool ᒐd1 = false; bool ᒐd2 = false; try {
+    ref var h = ref Ꮡh.DerefOrNull();
+
+    Ꮡh.ᏑlifecycleMu.RLock();
+    /* defer h.lifecycleMu.RUnlock() */ ᒐd1 = true;
+
+    ref var key = ref heap<@string>(projectSpecKey(spec), out var Ꮡkey);
+    h.mu.Lock();
+    /* defer h.mu.Unlock() */ ᒐd2 = true;
+    if (h.projects == nil) {
+        return default;
+    }
+    var leaseΔ1 = h.projectLeases[key]; if (leaseΔ1 != nil) {
+        return leaseΔ1.retainLocked();
+    }
+    var lease = Ꮡ(new projectLease(host: Ꮡh, key: key, mappers: slices.Clone<slice<ж<Mapper>>, ж<Mapper>>(spec.Mappers), entries: new map<ж<Mapper>, @string>(len(spec.Mappers))));
+    lease.refs = 1;
+    foreach (var (_, mapper) in range(spec.Mappers)) {
+        ref var entryKey = ref heap<@string>(fmt.Sprintf("%s:%d"u8, mapper.Identity(), h.nextProjectID), out var ᏑentryKey);
+        h.nextProjectID++;
+        var entry = Ꮡ(new projectEntry(mapper: mapper, spec: spec, projectHandle: entryKey));
+        h.projects[entryKey] = entry;
+        var evalᴛ1 = mapper.Identity();
+        var connEntry = h.conns[evalᴛ1];
+        if (connEntry == nil) {
+            connEntry = Ꮡ(new mapperConn());
+            var evalᴛ2 = mapper.Identity();
+            h.conns[evalᴛ2] = connEntry;
+        }
+        connEntry.refs++;
+        lease.entries[mapper] = entryKey;
+    }
+    h.projectLeases[key] = lease;
+    return new projectLeaseжProject(lease);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd2) Ꮡh.DerefOrNull().mu.Unlock(); if (ᒐd1) Ꮡh.ᏑlifecycleMu.RUnlock(); ᒐ.Run(); } }
 
 internal static @string projectSpecKey(ProjectSpec spec) {
     ref var key = ref heap(new strings.Builder(), out var Ꮡkey);
@@ -691,12 +623,11 @@ internal static @string projectSpecKey(ProjectSpec spec) {
 
 internal static @string combinedIdentity(ж<Mapper> Ꮡmapper, @string configIdentity, ж<core.CompilerOptions> compilerOptions) {
     ref var mapper = ref Ꮡmapper.DerefOrNull();
-    var bufᴷ = new stackAppend<byte>();
 
     var transformIdentity = mapper.TransformIdentity(compilerOptions).Bytes();
     var buf = new slice<byte>(0, len(mapper.Identity()) + len(mapper.Options) + len(configIdentity) + len(transformIdentity) + 3);
     buf = append(buf, mapper.Identity().ꓸꓸꓸ);
-    buf = append(bufᴷ, buf, (byte)0);
+    buf = append(buf, (byte)0);
     buf = appendꓸꓸꓸ(buf, mapper.Options);
     buf = append(buf, (byte)0);
     buf = append(buf, configIdentity.ꓸꓸꓸ);
@@ -706,9 +637,7 @@ internal static @string combinedIdentity(ж<Mapper> Ꮡmapper, @string configIde
     return mapper.Identity() + ":"u8 + hex.EncodeToString(hash[..]);
 }
 
-} partial class contentmapperᴛhost {
-
-internal static error openProjectLocked(this ref host h, context.Context ctx, ж<projectEntry> Ꮡentry) {
+internal static error openProjectLocked⁔(/*this*/ ref host h, context.Context ctx, ж<projectEntry> Ꮡentry) {
     ref var entry = ref Ꮡentry.DerefOrNull();
 
     if (entry.opened) {
@@ -722,7 +651,8 @@ internal static error openProjectLocked(this ref host h, context.Context ctx, ж
     if (err != nil) {
         return err;
     }
-    var mapperTiming = h.timing.mapper(entry.mapper.Identity());
+    var evalᴛ1 = entry.mapper.Identity();
+    var mapperTiming = h.timing.mapper(evalᴛ1);
     var start = mapperTiming.startRequest();
     (var raw, err) = conn.Call(ctx, MethodOpenProject, new OpenProjectParams(
         ConfigFileName: entry.spec.ConfigFileName,
@@ -793,17 +723,18 @@ internal static error openProjectLocked(this ref host h, context.Context ctx, ж
     return default;
 }
 
-internal static error closeProject(this ref host h, ж<Mapper> Ꮡmapper, ipc.Conn conn, @string projectHandle) {
+internal static partial error closeProject⁔(/*this*/ ref host h, ж<Mapper> Ꮡmapper, ipc.Conn conn, @string projectHandle) {
     ref var mapper = ref Ꮡmapper.DerefOrNull();
 
-    var mapperTiming = h.timing.mapper(mapper.Identity());
+    var evalᴛ1 = mapper.Identity();
+    var mapperTiming = h.timing.mapper(evalᴛ1);
     var start = mapperTiming.startRequest();
     var (_, err) = conn.Call(h.ctx, MethodCloseProject, new CloseProjectParams(ProjectHandle: projectHandle));
     mapperTiming.finishRequest(mapperTiming.ᏑcloseProject, start);
     return err;
 }
 
-internal static Action Acquire(this ж<host> Ꮡh, slice<ж<Mapper>> mappers) {
+internal static Action Acquire⁔(/*this*/ ж<host> Ꮡh, slice<ж<Mapper>> mappers) {
     ref var h = ref Ꮡh.DerefOrNull();
 
     var seen = new map<@string, EmptyStruct>(len(mappers));
@@ -827,27 +758,21 @@ internal static Action Acquire(this ж<host> Ꮡh, slice<ж<Mapper>> mappers) {
     }
     h.mu.Unlock();
     var identitiesʗ1 = identities;
-    return sync.OnceFunc(() => {
+    return sync.OnceFunc([GoFunc("(*host).Acquire.func1")] () => {
         Ꮡh.release(identitiesʗ1);
     });
 }
 
-internal static (Result, error) Transform(this ж<host> Ꮡh, ж<Mapper> mapper, Request request) {
-    GoFrame ᒐ = default;
-    try {
-        var project = Ꮡh.Project(new ProjectSpec(
-            Mappers: [mapper],
-            CompilerOptions: Ꮡ(new core.CompilerOptions())
-        ));
-        var projectʗ1 = project;
-        defer(() => projectʗ1.Close(), ref ᒐ);
-        return project.Transform(mapper, request);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+internal static (Result, error) Transform⁔(/*this*/ ж<host> Ꮡh, ж<Mapper> mapper, Request request) { GoFrame ᒐ = default; try {
+    var project = Ꮡh.Project(new ProjectSpec(
+        Mappers: [mapper],
+        CompilerOptions: Ꮡ(new core.CompilerOptions())
+    ));
+    deferᶠ(project.Close, ref ᒐ);
+    return project.Transform(mapper, request);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static (Result, error) transformLocked(this ж<host> Ꮡh, ж<Mapper> Ꮡmapper, Request request, @string projectHandle) {
+internal static partial (Result, error) transformLocked⁔(/*this*/ ж<host> Ꮡh, ж<Mapper> Ꮡmapper, Request request, @string projectHandle) {
     ref var h = ref Ꮡh.DerefOrNull();
     ref var mapper = ref Ꮡmapper.DerefOrNull();
 
@@ -858,7 +783,8 @@ internal static (Result, error) transformLocked(this ж<host> Ꮡh, ж<Mapper> �
     if (err != nil) {
         return (new Result(), new TransformErrorжerror(NewTransformError(TransformErrorKindInitialize, err)));
     }
-    var mapperTiming = h.timing.mapper(mapper.Identity());
+    var evalᴛ1 = mapper.Identity();
+    var mapperTiming = h.timing.mapper(evalᴛ1);
     var start = mapperTiming.startRequest();
     (var raw, err) = conn.Call(h.ctx, MethodTransform, new TransformParams(
         FileName: request.FileName,
@@ -876,57 +802,42 @@ internal static (Result, error) transformLocked(this ж<host> Ꮡh, ж<Mapper> �
     return (decoded, default);
 }
 
-internal static error Close(this ж<host> Ꮡh) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var h = ref Ꮡh.DerefOrNull();
-        var closersᴷ = new stackAppend<io.Closer>(moves: true);
-        var errsᴷ = new stackAppend<error>();
+internal static error Close⁔(/*this*/ ж<host> Ꮡh) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var h = ref Ꮡh.DerefOrNull();
 
-        Ꮡh.ᏑlifecycleMu.Lock();
-        ᒐd1 = true;
-        h.stop();
-        h.cancel();
-        h.mu.Lock();
-        slice<io.Closer> closers = default;
-        foreach (var (_, mc) in h.conns) {
-            if (mc.closer != nil) {
-                closers = append(closersᴷ, closers, mc.closer);
-            }
+    Ꮡh.ᏑlifecycleMu.Lock();
+    /* defer h.lifecycleMu.Unlock() */ ᒐd1 = true;
+    h.stop();
+    h.cancel();
+    h.mu.Lock();
+    slice<io.Closer> closers = default;
+    foreach (var (_, mc) in h.conns) {
+        if (mc.closer != nil) {
+            closers = append(closers, mc.closer);
         }
-        h.conns = default;
-        h.projects = default;
-        h.projectLeases = default;
-        h.mu.Unlock();
-        slice<error> errs = default;
-        closers = move2heap(closersᴷ, closers);
-        foreach (var (_, closer) in range(closers)) {
-            var err = closer.Close(); if (err != nil) {
-                errs = append(errsᴷ, errs, err);
-            }
+    }
+    h.conns = default;
+    h.projects = default;
+    h.projectLeases = default;
+    h.mu.Unlock();
+    slice<error> errs = default;
+    foreach (var (_, closer) in range(closers)) {
+        var err = closer.Close(); if (err != nil) {
+            errs = append(errs, err);
         }
-        return errors.Join(errs.ꓸꓸꓸ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡh.ᏑlifecycleMu.Unlock(); ᒐ.Run(); }
-}
+    return errors.Join(errs.ꓸꓸꓸ);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡh.ᏑlifecycleMu.Unlock(); ᒐ.Run(); } }
 
-internal static (ipc.Conn, PositionEncoding, @string, error) connFor(this ж<host> Ꮡh, ж<Mapper> mapper) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var h = ref Ꮡh.DerefOrNull();
+internal static (ipc.Conn, PositionEncoding, @string, error) connFor⁔(/*this*/ ж<host> Ꮡh, ж<Mapper> mapper) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var h = ref Ꮡh.DerefOrNull();
 
-        h.mu.Lock();
-        ᒐd1 = true;
-        return h.connForLocked(mapper);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡh.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    h.mu.Lock();
+    /* defer h.mu.Unlock() */ ᒐd1 = true;
+    return h.connForLocked(mapper);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡh.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static (ipc.Conn, PositionEncoding, @string, error) connForLocked(this ref host h, ж<Mapper> Ꮡmapper) {
+internal static partial (ipc.Conn, PositionEncoding, @string, error) connForLocked⁔(/*this*/ ref host h, ж<Mapper> Ꮡmapper) {
     ref var mapper = ref Ꮡmapper.DerefOrNull();
 
     if (h.conns == nil) {
@@ -950,8 +861,6 @@ internal static (ipc.Conn, PositionEncoding, @string, error) connForLocked(this 
     return (conn, positionEncoding, diagnosticSource, err);
 }
 
-} partial class contentmapper_package {
-
 partial struct projectLease {
     internal ж<host> host;
     internal @string key;
@@ -966,274 +875,231 @@ partial struct retainedProject {
     internal sync.Once once;
 }
 
-} partial class contentmapperᴛprojectLease {
-
-internal static Project retainLocked(this ж<projectLease> Ꮡp) {
+internal static Project retainLocked⁔(/*this*/ ж<projectLease> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     p.refs++;
     return new retainedProjectжProject(Ꮡ(new retainedProject(projectLease: Ꮡp)));
 }
 
-} partial class contentmapperᴛretainedProject {
-
-internal static error /*err*/ Close(this ж<retainedProject> Ꮡp) {
+internal static error /*err*/ Close⁔(/*this*/ ж<retainedProject> Ꮡp) {
     error err = default;
 
-    Ꮡp.Ꮡonce.Do(() => {
+    Ꮡp.Ꮡonce.Do([GoFunc("(*retainedProject).Close.func1")] () => {
         err = Ꮡp.Value.projectLease.release();
     });
     return err;
 }
 
-} partial class contentmapperᴛprojectLease {
+internal static error Refresh⁔(/*this*/ ж<projectLease> Ꮡp) { GoFrame ᒐ = default; try {
+    ref var p = ref Ꮡp.DerefOrNull();
 
-internal static error Refresh(this ж<projectLease> Ꮡp) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
-
-        p.host.ᏑlifecycleMu.RLock();
-        defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
-        p.host.Ꮡmu.Lock();
-        defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
-        if (p.host.projects == nil) {
-            return default;
-        }
-        error result = default;
-        foreach (var (_, key) in p.entries) {
-            var entry = p.host.projects[key];
-            if (entry == nil || !entry.opened) {
-                continue;
-            }
-            var connEntry = p.host.conns[entry.mapper.Identity()]; if (connEntry != nil && connEntry.conn != nil) {
-                result = errors.Join(result, p.host.closeProject(entry.mapper, connEntry.conn, entry.projectHandle));
-            }
-            entry.opened = false;
-        }
-        return result;
+    p.host.ᏑlifecycleMu.RLock();
+    defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
+    p.host.Ꮡmu.Lock();
+    defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
+    if (p.host.projects == nil) {
+        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static (slice<@string>, error) Identities(this ж<projectLease> Ꮡp) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
-
-        p.host.ᏑlifecycleMu.RLock();
-        defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
-        p.host.Ꮡmu.Lock();
-        defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
-        if (p.host.projects == nil) {
-            return (default, default);
+    error result = default;
+    foreach (var (_, key) in p.entries) {
+        var entry = p.host.projects[key];
+        if (entry == nil || !entry.opened) {
+            continue;
         }
-        var identities = new slice<@string>(0, len(p.entries));
-        foreach (var (_, mapper) in range(p.mappers)) {
-            @string key = p.entries[mapper];
-            var entry = p.host.projects[key];
-            if (entry == nil) {
-                continue;
-            }
-            if (mapper.DynamicConfig) {
-                var err = p.host.openProjectLocked(p.host.ctx, entry); if (err != nil) {
-                    return (default, err);
-                }
-                identities = append(identities, combinedIdentity(mapper, entry.configIdentity, entry.spec.CompilerOptions));
-            } else {
-                var hash = mapper.TransformIdentity(entry.spec.CompilerOptions).Bytes();
-                identities = append(identities, mapper.Identity() + ":"u8 + hex.EncodeToString(hash[..]));
-            }
+        var evalᴛ1 = entry.mapper.Identity();
+        var connEntry = p.host.conns[evalᴛ1]; if (connEntry != nil && connEntry.conn != nil) {
+            result = errors.Join(result, p.host.closeProject(entry.mapper, connEntry.conn, entry.projectHandle));
         }
-        return (identities, default);
+        entry.opened = false;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return result;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static (@string, error) Identity(this ж<projectLease> Ꮡp, ж<Mapper> Ꮡmapper) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
-        ref var mapper = ref Ꮡmapper.DerefOrNull();
+internal static (slice<@string>, error) Identities⁔(/*this*/ ж<projectLease> Ꮡp) { GoFrame ᒐ = default; try {
+    ref var p = ref Ꮡp.DerefOrNull();
 
-        p.host.ᏑlifecycleMu.RLock();
-        defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
-        p.host.Ꮡmu.Lock();
-        defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
-        if (p.host.projects == nil) {
-            return ("", default);
-        }
-        var (key, ok) = p.entries[Ꮡmapper, ꟷ];
-        if (!ok) {
-            return ("", default);
-        }
+    p.host.ᏑlifecycleMu.RLock();
+    defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
+    p.host.Ꮡmu.Lock();
+    defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
+    if (p.host.projects == nil) {
+        return (default, default);
+    }
+    var identities = new slice<@string>(0, len(p.entries));
+    foreach (var (_, mapper) in range(p.mappers)) {
+        @string key = p.entries[mapper];
         var entry = p.host.projects[key];
         if (entry == nil) {
-            return ("", default);
+            continue;
         }
         if (mapper.DynamicConfig) {
             var err = p.host.openProjectLocked(p.host.ctx, entry); if (err != nil) {
-                return ("", err);
+                return (default, err);
             }
-            return (combinedIdentity(Ꮡmapper, entry.configIdentity, entry.spec.CompilerOptions), default);
+            identities = append(identities, combinedIdentity(mapper, entry.configIdentity, entry.spec.CompilerOptions));
+        } else {
+            var hash = mapper.TransformIdentity(entry.spec.CompilerOptions).Bytes();
+            identities = append(identities, mapper.Identity() + ":"u8 + hex.EncodeToString(hash[..]));
         }
-        var hash = mapper.TransformIdentity(entry.spec.CompilerOptions).Bytes();
-        return (mapper.Identity() + ":" + hex.EncodeToString(hash[..]), default);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return (identities, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static (slice<@string>, error) WatchedFiles(this ж<projectLease> Ꮡp) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
+internal static (@string, error) Identity⁔(/*this*/ ж<projectLease> Ꮡp, ж<Mapper> Ꮡmapper) { GoFrame ᒐ = default; try {
+    ref var p = ref Ꮡp.DerefOrNull();
+    ref var mapper = ref Ꮡmapper.DerefOrNull();
 
-        p.host.ᏑlifecycleMu.RLock();
-        defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
-        p.host.Ꮡmu.Lock();
-        defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
-        if (p.host.projects == nil) {
-            return (default, default);
-        }
-        slice<@string> files = default;
-        foreach (var (_, key) in p.entries) {
-            var entry = p.host.projects[key];
-            if (entry == nil) {
-                continue;
-            }
-            if (entry.mapper.DynamicConfig) {
-                var err = p.host.openProjectLocked(p.host.ctx, entry); if (err != nil) {
-                    return (default, err);
-                }
-            }
-            files = appendꓸꓸꓸ(files, entry.watchedFiles);
-        }
-        slices.Sort<slice<@string>, @string>(files);
-        return (slices.Compact<slice<@string>, @string>(files), default);
+    p.host.ᏑlifecycleMu.RLock();
+    defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
+    p.host.Ꮡmu.Lock();
+    defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
+    if (p.host.projects == nil) {
+        return ("", default);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static slice<OptionDiagnostic> Diagnostics(this ж<projectLease> Ꮡp) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
-
-        p.host.ᏑlifecycleMu.RLock();
-        defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
-        p.host.Ꮡmu.Lock();
-        defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
-        if (p.host.projects == nil) {
-            return default;
-        }
-        slice<OptionDiagnostic> diagnostics = default;
-        foreach (var (_, mapper) in range(p.mappers)) {
-            var entry = p.host.projects[p.entries[mapper]];
-            if (entry == nil) {
-                continue;
-            }
-            if (!entry.opened) {
-                continue;
-            }
-            diagnostics = appendꓸꓸꓸ(diagnostics, entry.optionDiagnostics);
-        }
-        return diagnostics;
+    var (key, ok) = p.entries[Ꮡmapper, ꟷ];
+    if (!ok) {
+        return ("", default);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var entry = p.host.projects[key];
+    if (entry == nil) {
+        return ("", default);
+    }
+    if (mapper.DynamicConfig) {
+        var err = p.host.openProjectLocked(p.host.ctx, entry); if (err != nil) {
+            return ("", err);
+        }
+        return (combinedIdentity(Ꮡmapper, entry.configIdentity, entry.spec.CompilerOptions), default);
+    }
+    var hash = mapper.TransformIdentity(entry.spec.CompilerOptions).Bytes();
+    return (mapper.Identity() + ":" + hex.EncodeToString(hash[..]), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static (Result, error) Transform(this ж<projectLease> Ꮡp, ж<Mapper> mapper, Request request) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
+internal static (slice<@string>, error) WatchedFiles⁔(/*this*/ ж<projectLease> Ꮡp) { GoFrame ᒐ = default; try {
+    ref var p = ref Ꮡp.DerefOrNull();
 
-        p.host.ᏑlifecycleMu.RLock();
-        defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
-        p.host.Ꮡmu.Lock();
+    p.host.ᏑlifecycleMu.RLock();
+    defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
+    p.host.Ꮡmu.Lock();
+    defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
+    if (p.host.projects == nil) {
+        return (default, default);
+    }
+    slice<@string> files = default;
+    foreach (var (_, key) in p.entries) {
+        var entry = p.host.projects[key];
+        if (entry == nil) {
+            continue;
+        }
+        if (entry.mapper.DynamicConfig) {
+            var err = p.host.openProjectLocked(p.host.ctx, entry); if (err != nil) {
+                return (default, err);
+            }
+        }
+        files = appendꓸꓸꓸ(files, entry.watchedFiles);
+    }
+    slices.Sort<slice<@string>, @string>(files);
+    return (slices.Compact<slice<@string>, @string>(files), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static slice<OptionDiagnostic> Diagnostics⁔(/*this*/ ж<projectLease> Ꮡp) { GoFrame ᒐ = default; try {
+    ref var p = ref Ꮡp.DerefOrNull();
+
+    p.host.ᏑlifecycleMu.RLock();
+    defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
+    p.host.Ꮡmu.Lock();
+    defer(Ꮡp.Value.host.Ꮡmu.Unlock, ref ᒐ);
+    if (p.host.projects == nil) {
+        return default;
+    }
+    slice<OptionDiagnostic> diagnostics = default;
+    foreach (var (_, mapper) in range(p.mappers)) {
         var entry = p.host.projects[p.entries[mapper]];
         if (entry == nil) {
-            p.host.Ꮡmu.Unlock();
-            return (new Result(), errors.New("content mapper project is closed"));
+            continue;
         }
-        var err = p.host.openProjectLocked(p.host.ctx, entry); if (err != nil) {
-            p.host.Ꮡmu.Unlock();
-            var (_, ok) = errors.AsType<ж<InitializeError>>(err); if (ok) {
-                return (new Result(), new TransformErrorжerror(NewTransformError(TransformErrorKindInitialize, err)));
-            }
-            return (new Result(), new TransformErrorжerror(NewTransformError(TransformErrorKindProject, err)));
+        if (!entry.opened) {
+            continue;
         }
-        @string handle = entry.projectHandle;
-        p.host.Ꮡmu.Unlock();
-        return p.host.transformLocked(mapper, request, handle);
+        diagnostics = appendꓸꓸꓸ(diagnostics, entry.optionDiagnostics);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return diagnostics;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static error Close(this ж<projectLease> Ꮡp) {
+internal static (Result, error) Transform⁔(/*this*/ ж<projectLease> Ꮡp, ж<Mapper> mapper, Request request) { GoFrame ᒐ = default; try {
+    ref var p = ref Ꮡp.DerefOrNull();
+
+    p.host.ᏑlifecycleMu.RLock();
+    defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
+    p.host.Ꮡmu.Lock();
+    var entry = p.host.projects[p.entries[mapper]];
+    if (entry == nil) {
+        p.host.Ꮡmu.Unlock();
+        return (new Result(), errors.New("content mapper project is closed"));
+    }
+    var err = p.host.openProjectLocked(p.host.ctx, entry); if (err != nil) {
+        p.host.Ꮡmu.Unlock();
+        var (_, ok) = errors.AsType<ж<InitializeError>>(err); if (ok) {
+            return (new Result(), new TransformErrorжerror(NewTransformError(TransformErrorKindInitialize, err)));
+        }
+        return (new Result(), new TransformErrorжerror(NewTransformError(TransformErrorKindProject, err)));
+    }
+    @string handle = entry.projectHandle;
+    p.host.Ꮡmu.Unlock();
+    return p.host.transformLocked(mapper, request, handle);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error Close⁔(/*this*/ ж<projectLease> Ꮡp) {
     ref var result = ref heap<error>(out var Ꮡresult);
-    Ꮡp.Ꮡonce.Do(() => {
+    Ꮡp.Ꮡonce.Do([GoFunc("(*projectLease).Close.func1")] () => {
         Ꮡresult.ValueSlot = Ꮡp.release();
     });
     return result;
 }
 
-internal static error release(this ж<projectLease> Ꮡp) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
-        var releasedIdentitiesᴷ = new stackAppend<@string>();
+internal static error release⁔(/*this*/ ж<projectLease> Ꮡp) { GoFrame ᒐ = default; try {
+    ref var p = ref Ꮡp.DerefOrNull();
 
-        error result = default;
-        {
-            p.host.ᏑlifecycleMu.RLock();
-            defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
-            slice<@string> releasedIdentities = default;
-            p.host.Ꮡmu.Lock();
-            p.refs--;
-            if (p.refs < 0) {
-                p.host.Ꮡmu.Unlock();
-                throw panic("content mapper project reference count below zero");
-            }
-            if (p.refs != 0) {
-                p.host.Ꮡmu.Unlock();
-                return default;
-            }
-            if (p.host.projectLeases[p.key] == Ꮡp) {
-                delete(p.host.projectLeases, p.key);
-            }
-            foreach (var (_, key) in p.entries) {
-                var entry = p.host.projects[key];
-                if (entry == nil) {
-                    continue;
-                }
-                if (entry.opened) {
-                    var connEntry = p.host.conns[entry.mapper.Identity()]; if (connEntry != nil && connEntry.conn != nil) {
-                        result = errors.Join(result, p.host.closeProject(entry.mapper, connEntry.conn, entry.projectHandle));
-                    }
-                }
-                delete(p.host.projects, key);
-                releasedIdentities = append(releasedIdentitiesᴷ, releasedIdentities, entry.mapper.Identity());
-            }
+    error result = default;
+    {
+        p.host.ᏑlifecycleMu.RLock();
+        defer(Ꮡp.Value.host.ᏑlifecycleMu.RUnlock, ref ᒐ);
+        slice<@string> releasedIdentities = default;
+        p.host.Ꮡmu.Lock();
+        p.refs--;
+        if (p.refs < 0) {
             p.host.Ꮡmu.Unlock();
-            p.host.release(releasedIdentities);
+            throw panic("content mapper project reference count below zero");
         }
-        return result;
+        if (p.refs != 0) {
+            p.host.Ꮡmu.Unlock();
+            return default;
+        }
+        if (p.host.projectLeases[p.key] == Ꮡp) {
+            delete(p.host.projectLeases, p.key);
+        }
+        foreach (var (_, key) in p.entries) {
+            var entry = p.host.projects[key];
+            if (entry == nil) {
+                continue;
+            }
+            if (entry.opened) {
+                var evalᴛ1 = entry.mapper.Identity();
+                var connEntry = p.host.conns[evalᴛ1]; if (connEntry != nil && connEntry.conn != nil) {
+                    result = errors.Join(result, p.host.closeProject(entry.mapper, connEntry.conn, entry.projectHandle));
+                }
+            }
+            delete(p.host.projects, key);
+            releasedIdentities = append(releasedIdentities, entry.mapper.Identity());
+        }
+        p.host.Ꮡmu.Unlock();
+        p.host.release(releasedIdentities);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return result;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-} partial class contentmapperᴛhost {
-
-internal static void release(this ж<host> Ꮡh, slice<@string> identities) {
+internal static void release⁔(/*this*/ ж<host> Ꮡh, slice<@string> identities) {
     ref var h = ref Ꮡh.DerefOrNull();
-    var closersᴷ = new stackAppend<io.Closer>(moves: true);
 
     slice<io.Closer> closers = default;
     h.mu.Lock();
@@ -1247,19 +1113,16 @@ internal static void release(this ж<host> Ꮡh, slice<@string> identities) {
             if (entry.refs == 0) {
                 delete(h.conns, identity);
                 if (entry.closer != nil) {
-                    closers = append(closersᴷ, closers, entry.closer);
+                    closers = append(closers, entry.closer);
                 }
             }
         }
     }
     h.mu.Unlock();
-    closers = move2heap(closersᴷ, closers);
     foreach (var (_, closer) in range(closers)) {
         _ = closer.Close();
     }
 }
-
-} partial class contentmapper_package {
 
 internal static (PositionEncoding, @string, error) handshake(context.Context ctx, ipc.Conn conn, locale.Locale diagnosticLocale) {
     var (raw, err) = conn.Call(ctx, MethodInitialize, new InitializeParams(
@@ -1283,7 +1146,10 @@ internal static (PositionEncoding, @string, error) handshake(context.Context ctx
         return ((@string)"", "", new InitializeErrorжerror(Ꮡ(new InitializeError(Kind: InitializeErrorKindReservedDiagnosticSource, DiagnosticSource: res.DiagnosticSource))));
     }
     var nativeExtensions = core.Flatten(tspath.AllSupportedExtensionsWithJson);
-    if (slices.ContainsFunc(nativeExtensions, (@string extension) => strings.EqualFold(Ꮡres.Value.DiagnosticSource, strings.TrimPrefix(extension, ".")))) {
+    if (slices.ContainsFunc(nativeExtensions, [GoFunc("handshake.func1")] (@string extension) => {
+        var evalᴛ1 = strings.TrimPrefix(extension, ".");
+        return strings.EqualFold(Ꮡres.Value.DiagnosticSource, evalᴛ1);
+    })) {
         return ((@string)"", "", new InitializeErrorжerror(Ꮡ(new InitializeError(Kind: InitializeErrorKindReservedDiagnosticSource, DiagnosticSource: res.DiagnosticSource))));
     }
     return (res.PositionEncoding, res.DiagnosticSource, default);
@@ -1392,7 +1258,7 @@ internal static (slice<ast.MappedDiagnosticDirective>, error) normalizeDiagnosti
         i = iᴛ1;
 
         var iʗ1 = i;
-        ж<DiagnosticDirectiveError> directiveError(DiagnosticDirectiveErrorKind kind) => Ꮡ(new DiagnosticDirectiveError(
+        [GoFunc("normalizeDiagnosticDirectives.func1")] ж<DiagnosticDirectiveError> directiveError(DiagnosticDirectiveErrorKind kind) => Ꮡ(new DiagnosticDirectiveError(
                 Kind: kind,
                 Index: iʗ1,
                 SupplementalIndex: -1
@@ -1456,7 +1322,7 @@ internal static (slice<ast.MappedDiagnosticDirective>, error) normalizeDiagnosti
     foreach (var (i, directive) in range(result)) {
         sorted[i] = new normalizeDiagnosticDirectives_indexedDirective(directive: directive, index: i);
     }
-    slices.SortFunc(sorted, (normalizeDiagnosticDirectives_indexedDirective a, normalizeDiagnosticDirectives_indexedDirective b) => cmp.Compare(a.directive.VirtualRange.Pos(), b.directive.VirtualRange.Pos()));
+    slices.SortFunc(sorted, [GoFunc("normalizeDiagnosticDirectives.func2")] (normalizeDiagnosticDirectives_indexedDirective a, normalizeDiagnosticDirectives_indexedDirective b) => cmp.Compare(a.directive.VirtualRange.Pos(), b.directive.VirtualRange.Pos()));
     for (nint i = 1; i < len(sorted); i++) {
         if (sorted[i].directive.VirtualRange.Pos() < sorted[i - 1].directive.VirtualRange.End()) {
             return (default, new DiagnosticDirectiveErrorжerror(Ꮡ(new DiagnosticDirectiveError(Kind: DiagnosticDirectiveErrorKindOverlap, Index: sorted[i].index, SupplementalIndex: -1))));
@@ -1519,14 +1385,12 @@ internal static (ж<positionNormalizer>, error) newPositionNormalizer(@string te
     return (normalizer, default);
 }
 
-} partial class contentmapperᴛpositionNormalizer {
-
-internal static (core.TextPos, error) normalizeTextPos(this ref positionNormalizer n, core.TextPos position) {
+internal static (core.TextPos, error) normalizeTextPos⁔(/*this*/ ref positionNormalizer n, core.TextPos position) {
     var (normalized, err) = n.normalize((nint)position);
     return ((core.TextPos)(int32)normalized, err);
 }
 
-internal static (nint, error) normalize(this ref positionNormalizer n, nint position) {
+internal static (nint, error) normalize⁔(/*this*/ ref positionNormalizer n, nint position) {
     if (position < 0) {
         return (0, fmt.Errorf("position %d is negative"u8, position));
     }
@@ -1551,19 +1415,15 @@ internal static (nint, error) normalize(this ref positionNormalizer n, nint posi
     return (bytePosition, default);
 }
 
-} partial class contentmapper_package {
-
 partial struct rejectHandler {
 }
 
-} partial class contentmapperᴛrejectHandler {
-
-internal static (any, error) HandleRequest(this rejectHandler _, context.Context ctx, @string method, jsontext.Value @params) {
+internal static (any, error) HandleRequest⁔(/*this*/ rejectHandler _, context.Context ctx, @string method, jsontext.Value @params) {
     return (default, fmt.Errorf("content mapper sent an unexpected request: %s"u8, method));
 }
 
-internal static error HandleNotification(this rejectHandler _, context.Context ctx, @string method, jsontext.Value @params) {
+internal static error HandleNotification⁔(/*this*/ rejectHandler _, context.Context ctx, @string method, jsontext.Value @params) {
     return default;
 }
 
-} // end contentmapperᴛrejectHandler
+} // end contentmapper_package

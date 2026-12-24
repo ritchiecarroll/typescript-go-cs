@@ -10,10 +10,16 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using fs = go.io.fs_package;
+using time = go.time_package;
+using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.iovfs_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -42,6 +48,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.iovfs_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -50,11 +61,17 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.iovfs_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/iovfs/iofs.go", "iofs.cs", "ACZWgoKAgpKCgoKUgpSmuoKCgoKCgIKSgpSSgpSSgpSSgpSSgqaClIKUgpSClILIpoKmgoKCgpSUABk2tIKmgqaCpoKmgoKmgqaCgqaCgqaChoKClKaCgoCCpICCpKaCpoKmgg==", "46-56:1;58-60:2;69-72:3;73-76:4;77-80:5;81-84:6;85-88:7;90-92:8;93-95:9;96-98:10;99-101:11;102-104:12;109-123:13")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/iovfs/iofs.go", "iofs.cs", "ACVWgoKAgpKCgoKUgpSmuoKCgoKCgIKSgpSSgpSSgpSSgpSSgqaClIKUgpSClILIpoKmgoKCgpSUABk2lIKmgqaCpoKmgoKmgqaCgqaCgqaChoKClKaCgoCCpICCpKaCpoKmgg==", "46-56:1;58-60:2;69-72:3;73-76:4;77-80:5;81-84:6;85-88:7;90-92:8;93-95:9;96-98:10;99-101:11;102-104:12;109-123:13")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.iovfs_package;
+using fs = go.io.fs_package;
+using time = go.time_package;
+using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("iovfs", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/vfs/iovfs")]
 public static partial class iovfs_package
 {
@@ -95,5 +112,27 @@ public static partial class iovfs_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(iovfs_package.ioFS)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class iovfsᴛioFS;
+[GoMethodHost(typeof(iovfs_package.ioFS)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class iovfsᴛioFS;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class iovfsᴛioFS {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool UseCaseSensitiveFileNames(this ref ioFS vfs) => iovfs_package.UseCaseSensitiveFileNames⁔(ref vfs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool DirectoryExists(this ref ioFS vfs, @string path) => iovfs_package.DirectoryExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool FileExists(this ref ioFS vfs, @string path) => iovfs_package.FileExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static vfs.Entries GetAccessibleEntries(this ref ioFS vfsΔ1, @string path) => iovfs_package.GetAccessibleEntries⁔(ref vfsΔ1, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fs.FileInfo Stat(this ref ioFS vfsΔ1, @string path) => iovfs_package.Stat⁔(ref vfsΔ1, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string contents, bool ok) ReadFile(this ref ioFS vfs, @string path) => iovfs_package.ReadFile⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Remove(this ref ioFS vfs, @string path) => iovfs_package.Remove⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Chtimes(this ref ioFS vfs, @string path, time.Time aTime, time.Time mTime) => iovfs_package.Chtimes⁔(ref vfs, path, aTime, mTime);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Realpath(this ref ioFS vfs, @string path) => iovfs_package.Realpath⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error writeFileEnsuringDir(this ref ioFS vfs, @string path, @string content, Func<@string, @string, error> write) => iovfs_package.writeFileEnsuringDir⁔(ref vfs, path, content, write);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error WriteFile(this ref ioFS vfs, @string path, @string content) => iovfs_package.WriteFile⁔(ref vfs, path, content);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error AppendFile(this ref ioFS vfs, @string path, @string content) => iovfs_package.AppendFile⁔(ref vfs, path, content);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fs.FS FSys(this ref ioFS vfs) => iovfs_package.FSys⁔(ref vfs);
+}
+// </MethodForwarders>

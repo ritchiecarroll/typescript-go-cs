@@ -8,7 +8,6 @@ using strings = strings_package;
 using collections = go.github.com.microsoft.TypeScript.tsc.@internal.collections_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static core_package;
 
 partial class core_package {
 
@@ -150,20 +149,14 @@ partial struct CompilerOptions {
 partial struct noCopy {
 }
 
-} partial class coreᴛnoCopy {
-
-internal static void Lock(this ref noCopy _) { }
-internal static void Unlock(this ref noCopy _) { }
-
-} partial class core_package {
+internal static void Lock⁔(/*this*/ ref noCopy _) { }
+internal static void Unlock⁔(/*this*/ ref noCopy _) { }
 
 public static ж<CompilerOptions> EmptyCompilerOptions = Ꮡ(new CompilerOptions());
 
 internal static reflect.Type optionsType = reflect.TypeFor<CompilerOptions>();
 
-} partial class coreᴛCompilerOptions {
-
-public static ж<CompilerOptions> Clone(this ж<CompilerOptions> Ꮡoptions) {
+internal static ж<CompilerOptions> Clone⁔(/*this*/ ж<CompilerOptions> Ꮡoptions) {
     var target = Ꮡ(new CompilerOptions());
 
     var sourceValue = reflect.ValueOf(Ꮡoptions.OrTypedNil()).Elem();
@@ -178,14 +171,14 @@ public static ж<CompilerOptions> Clone(this ж<CompilerOptions> Ꮡoptions) {
     return target;
 }
 
-public static ScriptTarget GetEmitScriptTarget(this ref CompilerOptions options) {
+internal static ScriptTarget GetEmitScriptTarget⁔(/*this*/ ref CompilerOptions options) {
     if (options.Target != ScriptTargetNone) {
         return options.Target;
     }
     return ScriptTargetLatestStandard;
 }
 
-public static ModuleKind GetEmitModuleKind(this ref CompilerOptions options) {
+internal static ModuleKind GetEmitModuleKind⁔(/*this*/ ref CompilerOptions options) {
     if (options.Module != ModuleKindNone) {
         return options.Module;
     }
@@ -206,7 +199,7 @@ public static ModuleKind GetEmitModuleKind(this ref CompilerOptions options) {
     return ModuleKindCommonJS;
 }
 
-public static ModuleResolutionKind GetModuleResolutionKind(this ref CompilerOptions options) {
+internal static ModuleResolutionKind GetModuleResolutionKind⁔(/*this*/ ref CompilerOptions options) {
     switch (options.ModuleResolution) {
     case var ᴛ when ᴛ == ModuleResolutionKindUnknown || ᴛ == ModuleResolutionKindClassic || ᴛ == ModuleResolutionKindNode10: {
         switch (options.GetEmitModuleKind()) {
@@ -228,7 +221,7 @@ public static ModuleResolutionKind GetModuleResolutionKind(this ref CompilerOpti
 
 }
 
-public static ModuleDetectionKind GetEmitModuleDetectionKind(this ref CompilerOptions options) {
+internal static ModuleDetectionKind GetEmitModuleDetectionKind⁔(/*this*/ ref CompilerOptions options) {
     if (options.ModuleDetection != ModuleDetectionKindNone) {
         return options.ModuleDetection;
     }
@@ -239,23 +232,23 @@ public static ModuleDetectionKind GetEmitModuleDetectionKind(this ref CompilerOp
     return ModuleDetectionKindAuto;
 }
 
-public static bool GetResolvePackageJsonExports(this ref CompilerOptions options) {
+internal static bool GetResolvePackageJsonExports⁔(/*this*/ ref CompilerOptions options) {
     return options.ResolvePackageJsonExports.IsTrueOrUnknown();
 }
 
-public static bool GetResolvePackageJsonImports(this ref CompilerOptions options) {
+internal static bool GetResolvePackageJsonImports⁔(/*this*/ ref CompilerOptions options) {
     return options.ResolvePackageJsonImports.IsTrueOrUnknown();
 }
 
-public static bool GetAllowImportingTsExtensions(this ref CompilerOptions options) {
+internal static bool GetAllowImportingTsExtensions⁔(/*this*/ ref CompilerOptions options) {
     return options.AllowImportingTsExtensions.IsTrue() || options.RewriteRelativeImportExtensions.IsTrue();
 }
 
-public static bool AllowImportingTsExtensionsFrom(this ref CompilerOptions options, @string fileName) {
+internal static bool AllowImportingTsExtensionsFrom⁔(/*this*/ ref CompilerOptions options, @string fileName) {
     return options.GetAllowImportingTsExtensions() || tspath.IsDeclarationFileName(fileName);
 }
 
-public static bool GetResolveJsonModule(this ref CompilerOptions options) {
+internal static bool GetResolveJsonModule⁔(/*this*/ ref CompilerOptions options) {
     if (options.ResolveJsonModule != TSUnknown) {
         return options.ResolveJsonModule == TSTrue;
     }
@@ -267,30 +260,30 @@ public static bool GetResolveJsonModule(this ref CompilerOptions options) {
     return options.GetModuleResolutionKind() == ModuleResolutionKindBundler;
 }
 
-public static bool ShouldPreserveConstEnums(this ref CompilerOptions options) {
+internal static bool ShouldPreserveConstEnums⁔(/*this*/ ref CompilerOptions options) {
     return options.PreserveConstEnums == TSTrue || options.GetIsolatedModules();
 }
 
-public static bool GetAllowJS(this ref CompilerOptions options) {
+internal static bool GetAllowJS⁔(/*this*/ ref CompilerOptions options) {
     if (options.AllowJs != TSUnknown) {
         return options.AllowJs == TSTrue;
     }
     return options.CheckJs == TSTrue;
 }
 
-public static bool GetJSXTransformEnabled(this ref CompilerOptions options) {
+internal static bool GetJSXTransformEnabled⁔(/*this*/ ref CompilerOptions options) {
     var jsx = options.Jsx;
     return jsx == JsxEmitReact || jsx == JsxEmitReactJSX || jsx == JsxEmitReactJSXDev;
 }
 
-public static bool GetStrictOptionValue(this ref CompilerOptions options, Tristate value) {
+internal static bool GetStrictOptionValue⁔(/*this*/ ref CompilerOptions options, Tristate value) {
     if (value != TSUnknown) {
         return value == TSTrue;
     }
     return options.Strict != TSFalse;
 }
 
-public static (slice<@string> result, bool fromConfig) GetEffectiveTypeRoots(this ref CompilerOptions options, @string currentDirectory) {
+internal static (slice<@string> result, bool fromConfig) GetEffectiveTypeRoots⁔(/*this*/ ref CompilerOptions options, @string currentDirectory) {
     if (options.TypeRoots != nil) {
         return (options.TypeRoots, true);
     }
@@ -305,45 +298,46 @@ public static (slice<@string> result, bool fromConfig) GetEffectiveTypeRoots(thi
     }
 
     ref var typeRoots = ref heap<slice<@string>>(new slice<@string>(0, strings.Count(baseDir, "/")), out var ᏑtypeRoots);
-    tspath.ForEachAncestorDirectory(baseDir, (any, bool) (@string dir) => {
-        ᏑtypeRoots.ValueSlot = append(ᏑtypeRoots.ValueSlot, tspath.CombinePaths(dir, "node_modules", "@types"));
+    tspath.ForEachAncestorDirectory(baseDir, [GoFunc("(*CompilerOptions).GetEffectiveTypeRoots.func1")] (any, bool) (@string dir) => {
+        var evalᴛ1 = tspath.CombinePaths(dir, "node_modules", "@types");
+        ᏑtypeRoots.ValueSlot = append(ᏑtypeRoots.ValueSlot, evalᴛ1);
         return (default, false);
     });
     return (typeRoots, false);
 }
 
-public static bool UsesWildcardTypes(this ref CompilerOptions options) {
+internal static bool UsesWildcardTypes⁔(/*this*/ ref CompilerOptions options) {
     return slices.Contains(options.Types, (@string)"*");
 }
 
-public static bool GetIsolatedModules(this ref CompilerOptions options) {
+internal static bool GetIsolatedModules⁔(/*this*/ ref CompilerOptions options) {
     return options.IsolatedModules == TSTrue || options.VerbatimModuleSyntax == TSTrue;
 }
 
-public static bool IsIncremental(this ref CompilerOptions options) {
+internal static bool IsIncremental⁔(/*this*/ ref CompilerOptions options) {
     return options.Incremental.IsTrue() || options.Composite.IsTrue();
 }
 
-public static bool GetEmitStandardClassFields(this ref CompilerOptions options) {
+internal static bool GetEmitStandardClassFields⁔(/*this*/ ref CompilerOptions options) {
     return options.UseDefineForClassFields != TSFalse && options.GetEmitScriptTarget() >= ScriptTargetES2022;
 }
 
-public static bool GetUseDefineForClassFields(this ref CompilerOptions options) {
+internal static bool GetUseDefineForClassFields⁔(/*this*/ ref CompilerOptions options) {
     if (options.UseDefineForClassFields == TSUnknown) {
         return options.GetEmitScriptTarget() >= ScriptTargetES2022;
     }
     return options.UseDefineForClassFields == TSTrue;
 }
 
-public static bool GetEmitDeclarations(this ref CompilerOptions options) {
+internal static bool GetEmitDeclarations⁔(/*this*/ ref CompilerOptions options) {
     return options.Declaration.IsTrue() || options.Composite.IsTrue();
 }
 
-public static bool GetAreDeclarationMapsEnabled(this ref CompilerOptions options) {
+internal static bool GetAreDeclarationMapsEnabled⁔(/*this*/ ref CompilerOptions options) {
     return options.DeclarationMap == TSTrue && options.GetEmitDeclarations();
 }
 
-public static bool HasJsonModuleEmitEnabled(this ref CompilerOptions options) {
+internal static bool HasJsonModuleEmitEnabled⁔(/*this*/ ref CompilerOptions options) {
     switch (options.GetEmitModuleKind()) {
     case var ᴛ when ᴛ == ModuleKindSystem || ᴛ == ModuleKindUMD: {
         return false;
@@ -352,7 +346,7 @@ public static bool HasJsonModuleEmitEnabled(this ref CompilerOptions options) {
     return true;
 }
 
-public static @string GetPathsBasePath(this ref CompilerOptions options, @string currentDirectory) {
+internal static @string GetPathsBasePath⁔(/*this*/ ref CompilerOptions options, @string currentDirectory) {
     if (options.Paths.Size() == 0) {
         return "";
     }
@@ -361,8 +355,6 @@ public static @string GetPathsBasePath(this ref CompilerOptions options, @string
     }
     return currentDirectory;
 }
-
-} partial class core_package {
 
 partial struct ModuleDetectionKind /*num:int32*/;
 
@@ -388,17 +380,13 @@ public static ModuleKind ModuleKindNode20 => 102;
 public static ModuleKind ModuleKindNodeNext => 199;
 public static ModuleKind ModuleKindPreserve => 200;
 
-} partial class coreᴛModuleKind {
-
-public static bool IsNonNodeESM(this ModuleKind moduleKind) {
+internal static bool IsNonNodeESM⁔(/*this*/ ModuleKind moduleKind) {
     return moduleKind >= ModuleKindES2015 && moduleKind <= ModuleKindESNext;
 }
 
-public static bool SupportsImportAttributes(this ModuleKind moduleKind) {
+internal static bool SupportsImportAttributes⁔(/*this*/ ModuleKind moduleKind) {
     return ModuleKindNode18 <= moduleKind && moduleKind <= ModuleKindNodeNext || moduleKind == ModuleKindPreserve || moduleKind == ModuleKindESNext;
 }
-
-} partial class core_package {
 
 public static ModuleKind ResolutionModeNone => /* ModuleKindNone */ 0;
 public static ModuleKind ResolutionModeCommonJS => /* ModuleKindCommonJS */ 1;
@@ -419,9 +407,7 @@ public static readonly ж<map<ModuleKind, ModuleResolutionKind>> ᏑModuleKindTo
 });
 public static ref map<ModuleKind, ModuleResolutionKind> ModuleKindToModuleResolutionKind => ref ((StaticBox<map<ModuleKind, ModuleResolutionKind>>)ᏑModuleKindToModuleResolutionKind).ValueSlot;
 
-} partial class coreᴛModuleResolutionKind {
-
-public static @string String(this ModuleResolutionKind m) {
+internal static @string String⁔(/*this*/ ModuleResolutionKind m) {
     switch (m) {
     case var ᴛ when ᴛ == ModuleResolutionKindUnknown: {
         throw panic("should not use zero value of ModuleResolutionKind");
@@ -449,8 +435,6 @@ public static @string String(this ModuleResolutionKind m) {
 
 }
 
-} partial class core_package {
-
 partial struct NewLineKind /*num:int32*/;
 
 public static NewLineKind NewLineKindNone => 0;
@@ -471,9 +455,7 @@ public static NewLineKind GetNewLineKind(@string s) {
 
 }
 
-} partial class coreᴛNewLineKind {
-
-public static @string GetNewLineCharacter(this NewLineKind newLine) {
+internal static @string GetNewLineCharacter⁔(/*this*/ NewLineKind newLine) {
     switch (newLine) {
     case var ᴛ when ᴛ == NewLineKindCRLF: {
         return "\r\n";
@@ -483,8 +465,6 @@ public static @string GetNewLineCharacter(this NewLineKind newLine) {
     }}
 
 }
-
-} partial class core_package {
 
 partial struct ScriptTarget /*num:int32*/;
 
@@ -515,9 +495,7 @@ public static JsxEmit JsxEmitReactNative => 3;
 public static JsxEmit JsxEmitReactJSX => 4;
 public static JsxEmit JsxEmitReactJSXDev => 5;
 
-} partial class coreᴛJsxEmit {
-
-public static @string String(this JsxEmit j) {
+internal static @string String⁔(/*this*/ JsxEmit j) {
     switch (j) {
     case var ᴛ when ᴛ == JsxEmitNone: {
         throw panic("should not use zero value of JsxEmit");
@@ -545,4 +523,4 @@ public static @string String(this JsxEmit j) {
 
 }
 
-} // end coreᴛJsxEmit
+} // end core_package

@@ -186,10 +186,13 @@ internal static ж<astꓸClassLikeDeclaration> injectClassNamedEvaluationHelperB
     var factory = emitContext.Factory;
     var namedEvaluationBlock = createClassNamedEvaluationHelperBlock(ᏑemitContext, assignedName, thisExpression);
     if (node.Name() != nil) {
-        emitContext.SetSourceMapRange(namedEvaluationBlock.Body().Statements()[0], node.Name().Loc);
+        var evalᴛ1 = namedEvaluationBlock.Body();
+        var evalᴛ2 = evalᴛ1.Statements();
+        var evalᴛ3 = node.Name();
+        emitContext.SetSourceMapRange(evalᴛ2[0], evalᴛ3.Loc);
     }
 
-    nint insertionIndex = slices.IndexFunc(node.Members(), (ж<ast.Node> n) => isClassThisAssignmentBlock(ᏑemitContext, n)) + 1;
+    nint insertionIndex = slices.IndexFunc(node.Members(), [GoFunc("injectClassNamedEvaluationHelperBlockIfMissing.func1")] (ж<ast.Node> n) => isClassThisAssignmentBlock(ᏑemitContext, n)) + 1;
     var leading = slices.Clone<slice<ж<ast.Node>>, ж<ast.Node>>(node.Members().slice(0, insertionIndex));
     var trailing = slices.Clone<slice<ж<ast.Node>>, ж<ast.Node>>(node.Members().slice(insertionIndex));
 
@@ -313,11 +316,12 @@ internal static ж<astꓸExpression> transformNamedEvaluationOfParameterDeclarat
         assignedName = getAssignedNameOfIdentifier(ᏑemitContext, node.Name(), node.Initializer);
     }
     var initializer = finishTransformNamedEvaluation(ᏑemitContext, node.Initializer, assignedName, ignoreEmptyStringLiteral);
+    var evalᴛ1 = node.Name();
     return factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParameterDeclaration(
         Ꮡnode,
         nil,
         node.DotDotDotToken,
-        node.Name(),
+        evalᴛ1,
         nil,
         nil,
         initializer);
@@ -335,11 +339,12 @@ internal static ж<astꓸExpression> transformNamedEvaluationOfBindingElement(ж
         assignedName = getAssignedNameOfIdentifier(ᏑemitContext, node.Name(), node.Initializer);
     }
     var initializer = finishTransformNamedEvaluation(ᏑemitContext, node.Initializer, assignedName, ignoreEmptyStringLiteral);
+    var evalᴛ1 = node.Name();
     return factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBindingElement(
         Ꮡnode,
         node.DotDotDotToken,
         node.PropertyName,
-        node.Name(),
+        evalᴛ1,
         initializer);
 }
 

@@ -28,10 +28,16 @@ global using astꓸStatement = go.github.com.microsoft.TypeScript.tsc.@internal.
 global using astꓸTokenNode = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Node;
 global using astꓸTokenSyntaxKind = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Kind;
 global using astꓸTypeNode = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Node;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -60,6 +66,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers_packa
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(TransformOptions))]
@@ -86,15 +97,21 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers_packa
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/chain.go", "chain.cs", "ABUeooKUgoKUAAweooKClJSSgoSCppSkpII=", "45-61:1")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/destructuring.go", "destructuring.cs", "ABM2joKChIKCgoIACh4AABCChIKCgoIAEDCCAAcQgqaCpoKmooKClIKUgqqCpoKmgqaigoKUAAcUgqaigpSCgoKCgpSUprKCAAcSsoKCgoKClIK8soKCgoKCgoKClMqCgoKCgoKCuJSCgpSmgoKUprKCgoKCuJSCgoKCgpSCgoKCuIKCgoKUgoKClKaClIKUqrKCgpSCgoKCgoKmlIK4goKClLjSgoKCgpSCgoKCgoiUgoKUgoKUlIKCgpSCpoIADBLCgoKCgpSCgoKCgoKCgpSClJSCgoKCgoKCpoKUgpIABhCCgoKUgoKClKaCgoKCpqiCgoKUgqaCgqiigpSClIKCgpSUgpSClIKUpqKmoqaCgoKUgoKUgoKUgpQ=", "", "", "152=Factory/2/4/1,NewTypeCheck/1/1/1,Factory/3/4/2,NewToken/1/2/2,Factory/4/4/4,NewToken/2/2/4;324=SubtreeFacts/1/2/1,GetTargetOfBindingOrAssignmentElement/1/1/2,SubtreeFacts/2/2/2,IsComputedPropertyName/1/1/3")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/modifiervisitor.go", "modifiervisitor.cs", "ABAaooKClMaCgpSCgg==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/transformer.go", "transformer.cs", "ABEcsoKUgpSCgoKmgqaCpoKmgg==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/utilities.go", "utilities.cs", "AAsYoqaipqKmoqaiAAEwAAIgAAIUpKSqpqSkqKakpKTIsoKCgoKUgoKCgpSCgoKCgpSmsoKCgoKUgoKClIKCgpSCgpQABhCCgqailKSk2LKCgpSCgoKCgqaygoKUgoKCgoKmooKUprKClIKCgoKmgoKUgpQAAhSirKKClIKClIKClIKCAAIQgqiCgoKmgoKCgoKCgrioooKUgoKUqKKCpoKCpoKUqKKCgoKCuIKUqIKUpKSkpKSkpKSkpKSkpKSk", "", "", "53=AsForStatement/1/2/1,AsForStatement/2/2/2;56=Expression/1/1/1;65=AsConditionalExpression/2/3/1,AsConditionalExpression/3/3/2;68=Arguments/1/1/1,Contains/1/1/1;135=Name/1/1/2;232=IsNumericLiteral/1/1/1,IsKeywordKind/1/1/2,IsIdentifier/1/1/3")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/chain.go", "chain.cs", "ABIeooKUgoKUAAoeooKClJSSgoSCppSkpII=", "45-61:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/destructuring.go", "destructuring.cs", "ABI2joKChIKCgoIACh4AABCChIKCgoIAEDCCAAUQgqaCpoKmooKClIKUgqqCpoKmgqaigoKUAAcUgqaigpSCgoKCgpSUprKCAAcSsoKCgoKClIK8soKCgoKCgoKClMqCgoKCgoKCuJSCgpSmgoKUprKCgoKCuJSCgoKCgpSCgqKCuIKCgoKUgoKClKaClIKUqrKCgpSCgoKCgoKmlIK4goKClLjCgoKCgpSCgoKCgoiUgoKUgoKUlIKCgpSCpoIACBKygoKCgpSCgoKCgoKCgpSClJSCgoKCgoKCpoKUgoIABBCCgoKUgoKClKaCgoKCpqiCgoKUgqaCgqiigpSClIKCgpSUgpSClIKUpqKmoqaCgoKUgoKUgoKUgpQ=", "", "", "149=Factory/2/4/1,NewTypeCheck/1/1/1,Factory/3/4/2,NewToken/1/2/2,Factory/4/4/4,NewToken/2/2/4;322=SubtreeFacts/1/2/1,GetTargetOfBindingOrAssignmentElement/1/1/2,SubtreeFacts/2/2/2,IsComputedPropertyName/1/1/3")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/modifiervisitor.go", "modifiervisitor.cs", "AA0aooKClKaCgpSCgg==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/transformer.go", "transformer.cs", "AA4csoKUgpSCgoKmgqaCpoKmgg==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/utilities.go", "utilities.cs", "AAsYoqaipqKmoqaiAAEwAAIgAAIUpKSqpqSkqKakpKTIsoKCgoKUgpKCgpSCgoKCgpSmsoKSgoKUgoKClIKCgpSCgpQABxCCgqailKSk2LKCgpSCgoKCgqaygoKUgoKCgoKmooKUprKClIKCgoKmgoKUgpQAAhSirKKClIKClIKClIKCAAIQgqiCgoKmgoKCgoKCgrioooKUgoKUqKKCpoKCpoKUqKKCgoKCuIKUqIKUpKSkpKSkpKSkpKSkpKSk", "", "", "53=AsForStatement/1/2/1,AsForStatement/2/2/2;56=Expression/1/1/1;65=AsConditionalExpression/2/3/1,AsConditionalExpression/3/3/2;68=Arguments/1/1/1,Contains/1/1/1;137=Name/1/1/2;235=IsNumericLiteral/1/1/1,IsKeywordKind/1/1/2,IsIdentifier/1/1/3")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("transformers", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/transformers")]
 public static partial class transformers_package
 {
@@ -105,9 +122,9 @@ public static partial class transformers_package
     // via declarations below.
 
     // <TypeAccessibility>
-    internal partial struct chainedTransformer {}
+    [GoBoxViews] internal partial struct chainedTransformer {}
     internal partial struct flattener {}
-    internal partial struct modifierVisitor {}
+    [GoBoxViews] internal partial struct modifierVisitor {}
     internal partial struct pendingDecl {}
     internal partial struct restIdElemPair {}
     public partial struct FlattenLevel {}
@@ -139,8 +156,47 @@ public static partial class transformers_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(transformers_package.Transformer)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class transformersᴛTransformer;
-[GoMethodHost(typeof(transformers_package.chainedTransformer)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class transformersᴛchainedTransformer;
-[GoMethodHost(typeof(transformers_package.flattener)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class transformersᴛflattener;
-[GoMethodHost(typeof(transformers_package.modifierVisitor)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class transformersᴛmodifierVisitor;
+[GoMethodHost(typeof(transformers_package.Transformer)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class transformersᴛTransformer;
+[GoMethodHost(typeof(transformers_package.chainedTransformer)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class transformersᴛchainedTransformer;
+[GoMethodHost(typeof(transformers_package.flattener)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class transformersᴛflattener;
+[GoMethodHost(typeof(transformers_package.modifierVisitor)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class transformersᴛmodifierVisitor;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class transformersᴛTransformer {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Transformer> NewTransformer(this ж<Transformer> Ꮡtx, Func<ж<ast.Node>, ж<ast.Node>> visit, ж<printer.EmitContext> ᏑemitContext) => transformers_package.NewTransformer⁔(Ꮡtx, visit, ᏑemitContext);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<printer.EmitContext> EmitContext(this ref Transformer tx) => transformers_package.EmitContext⁔(ref tx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ast.NodeVisitor> Visitor(this ref Transformer tx) => transformers_package.Visitor⁔(ref tx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<printer.NodeFactory> Factory(this ref Transformer tx) => transformers_package.Factory⁔(ref tx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ast.SourceFile> TransformSourceFile(this ref Transformer tx, ж<ast.SourceFile> Ꮡfile) => transformers_package.TransformSourceFile⁔(ref tx, Ꮡfile);
+}
+partial class transformersᴛchainedTransformer {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visit(this ref chainedTransformer ch, ж<ast.Node> Ꮡnode) => transformers_package.visit⁔(ref ch, Ꮡnode);
+}
+partial class transformersᴛflattener {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createArrayAssignmentPattern(this ref flattener f, slice<ж<ast.Node>> elements) => transformers_package.createArrayAssignmentPattern⁔(ref f, elements);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createObjectAssignmentPattern(this ref flattener f, slice<ж<ast.Node>> elements) => transformers_package.createObjectAssignmentPattern⁔(ref f, elements);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createArrayAssignmentElement(this ref flattener f, ж<ast.Node> Ꮡexpr) => transformers_package.createArrayAssignmentElement⁔(ref f, Ꮡexpr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void emitAssignment(this ref flattener f, ж<ast.Node> Ꮡtarget, ж<ast.Node> Ꮡvalue, core.TextRange locationʗp, ж<ast.Node> Ꮡoriginal) => transformers_package.emitAssignment⁔(ref f, Ꮡtarget, Ꮡvalue, locationʗp, Ꮡoriginal);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createArrayBindingPattern(this ref flattener f, slice<ж<ast.Node>> elements) => transformers_package.createArrayBindingPattern⁔(ref f, elements);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createObjectBindingPattern(this ref flattener f, slice<ж<ast.Node>> elements) => transformers_package.createObjectBindingPattern⁔(ref f, elements);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createArrayBindingElement(this ref flattener f, ж<ast.Node> Ꮡexpr) => transformers_package.createArrayBindingElement⁔(ref f, Ꮡexpr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void emitBinding(this ref flattener f, ж<ast.Node> Ꮡtarget, ж<ast.Node> Ꮡvalue, core.TextRange location, ж<ast.Node> Ꮡoriginal) => transformers_package.emitBinding⁔(ref f, Ꮡtarget, Ꮡvalue, location, Ꮡoriginal);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void emitExpression(this ref flattener f, ж<ast.Node> Ꮡexpr) => transformers_package.emitExpression⁔(ref f, Ꮡexpr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> ensureIdentifier(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡvalue, bool reuseIdentifierExpressions, core.TextRange location) => transformers_package.ensureIdentifier⁔(Ꮡf, Ꮡvalue, reuseIdentifierExpressions, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createDefaultValueCheck(this ж<flattener> Ꮡf, ж<astꓸExpression> Ꮡvalue, ж<astꓸExpression> ᏑdefaultValue, core.TextRange location) => transformers_package.createDefaultValueCheck⁔(Ꮡf, Ꮡvalue, ᏑdefaultValue, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createDestructuringPropertyAccess(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡvalue, ж<ast.Node> ᏑpropertyName) => transformers_package.createDestructuringPropertyAccess⁔(Ꮡf, Ꮡvalue, ᏑpropertyName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<astꓸExpression> flattenDestructuringAssignment(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡnode, bool needsValue) => transformers_package.flattenDestructuringAssignment⁔(Ꮡf, Ꮡnode, needsValue);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> flattenDestructuringBinding(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡnode, ж<ast.Node> Ꮡrval, bool skipInitializer) => transformers_package.flattenDestructuringBinding⁔(Ꮡf, Ꮡnode, Ꮡrval, skipInitializer);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void flattenBindingOrAssignmentElement(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡelement, ж<ast.Node> Ꮡvalue, core.TextRange location, bool skipInitializer) => transformers_package.flattenBindingOrAssignmentElement⁔(Ꮡf, Ꮡelement, Ꮡvalue, location, skipInitializer);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void flattenObjectBindingOrAssignmentPattern(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡparent, ж<ast.Node> Ꮡpattern, ж<ast.Node> Ꮡvalue, core.TextRange location) => transformers_package.flattenObjectBindingOrAssignmentPattern⁔(Ꮡf, Ꮡparent, Ꮡpattern, Ꮡvalue, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void flattenArrayBindingOrAssignmentPattern(this ж<flattener> Ꮡf, ж<ast.Node> Ꮡparent, ж<ast.Node> Ꮡpattern, ж<ast.Node> Ꮡvalue, core.TextRange location) => transformers_package.flattenArrayBindingOrAssignmentPattern⁔(Ꮡf, Ꮡparent, Ꮡpattern, Ꮡvalue, location);
+}
+partial class transformersᴛmodifierVisitor {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visit(this ref modifierVisitor v, ж<ast.Node> Ꮡnode) => transformers_package.visit⁔(ref v, Ꮡnode);
+}
+// </MethodForwarders>

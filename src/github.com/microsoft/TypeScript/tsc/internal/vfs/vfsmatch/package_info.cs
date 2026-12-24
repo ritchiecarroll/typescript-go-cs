@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfsmatch_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -41,6 +44,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfsmatch_packa
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(globMatcher))]
@@ -54,12 +62,15 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfsmatch_packa
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/vfsmatch/stringer_generated.go", "stringer_generated.cs", "/oaCgoLKtIKCgpQ=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/vfsmatch/vfsmatch.go", "vfsmatch.cs", "ABk+gqyCppSCgoSClKaopJSCgpaChoKClJaomIKWygAhXKKWgqiWgqYABhCClKiCgpSClAAGEIaCgoKmgoKClIKUgpSUxoKUyIKqgqiCqoKCgoKClKaCpoKUgpSClIK0gpSCxoKUgsiCuoaCgqbIgoKUgpSClIKUgoKUpoSClIKugoKogqiCgpSCgoS8goKUyISCqIKCgpSmrIKSpIKCgpSCgoKCxoKCgoLIgoKC2oSCgoKCpqiClKaCgqyCloKUpoKClIKClqaCgoKUgoKUgqaogoKUyIKogpSkpKSmgoKUAAgUgtyCgqaCgqbKgoKCpoKClJSCgqaogoKCpoKUgoKmABAkpIKClJSCgpSUlIKUgoKUgriCgoK4goKUgoKChKzYgoKClIKUAAgSgqiClAAIEoKCgqaogoKCpsqCgpSCgoKmgpQ=", "87-89:1", "", "147=parseSegments/1/1/2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/vfsmatch/stringer_generated.go", "stringer_generated.cs", "7oaCgoLKlIKCgpQ=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/vfsmatch/vfsmatch.go", "vfsmatch.cs", "ABc+gqyCppSCgoSClKaohJSCgpaChoKClJaomIKWygAhXIKWgqiWgqYABhCClKiCgpSClAAGEIaCgoKmgoKClIKUgpSUxoKUqIKqgqiCqoKCgoKClKaCpoKUgpSClIK0gpSCxoKUgsiCuoaCgqaogoKUgpSClIKUgoKUpoSClIKugoKogqiCgpSCgoS8goKUqISCqIKCgpSmrIKSpIKCgpSCgoKCxoKCgoLIgoKC2oSCgoKCpqiClKaCgqyCloKUpoKClIKClqaCgoKUgoKUgqaogoKUqIKogpSkpKSmgoKUAAgUgtyCgqaCgqaqgoKCpoKClJSCgqaogoKCpoKUgoKmAAwkpIKClJSCgpSUlIKUgoKUgriCgoK4goKUgoKChKy4goKClIKUAAgSgqiClAAGEoKCgqaogoKCpqqCgpSCgoKmgpQ=", "87-89:1", "", "141=parseSegments/1/1/2")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.vfsmatch_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("vfsmatch", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/vfs/vfsmatch")]
 public static partial class vfsmatch_package
 {
@@ -74,7 +85,7 @@ public static partial class vfsmatch_package
     internal partial struct componentKind {}
     internal partial struct globMatcher {}
     internal partial struct globPattern {}
-    internal partial struct globVisitor {}
+    [GoBoxViews] internal partial struct globVisitor {}
     internal partial struct segment {}
     internal partial struct segmentKind {}
     public partial struct SpecMatcher {}
@@ -107,9 +118,43 @@ public static partial class vfsmatch_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(vfsmatch_package.SpecMatcher)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfsmatchᴛSpecMatcher;
-[GoMethodHost(typeof(vfsmatch_package.Usage)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfsmatchᴛUsage;
-[GoMethodHost(typeof(vfsmatch_package.globMatcher)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfsmatchᴛglobMatcher;
-[GoMethodHost(typeof(vfsmatch_package.globPattern)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfsmatchᴛglobPattern;
-[GoMethodHost(typeof(vfsmatch_package.globVisitor)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vfsmatchᴛglobVisitor;
+[GoMethodHost(typeof(vfsmatch_package.SpecMatcher)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfsmatchᴛSpecMatcher;
+[GoMethodHost(typeof(vfsmatch_package.Usage)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfsmatchᴛUsage;
+[GoMethodHost(typeof(vfsmatch_package.globMatcher)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfsmatchᴛglobMatcher;
+[GoMethodHost(typeof(vfsmatch_package.globPattern)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfsmatchᴛglobPattern;
+[GoMethodHost(typeof(vfsmatch_package.globVisitor)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vfsmatchᴛglobVisitor;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class vfsmatchᴛSpecMatcher {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool MatchString(this ref SpecMatcher m, @string path) => vfsmatch_package.MatchString⁔(ref m, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint MatchIndex(this ref SpecMatcher m, @string path) => vfsmatch_package.MatchIndex⁔(ref m, path);
+}
+partial class vfsmatchᴛUsage {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this Usage i) => vfsmatch_package.String⁔(i);
+}
+partial class vfsmatchᴛglobMatcher {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, bool) matchesFileParts(this ref globMatcher m, @string prefix, @string suffix) => vfsmatch_package.matchesFileParts⁔(ref m, prefix, suffix);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matchesDirectoryParts(this ref globMatcher m, @string prefix, @string suffix) => vfsmatch_package.matchesDirectoryParts⁔(ref m, prefix, suffix);
+}
+partial class vfsmatchᴛglobPattern {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matches(this ref globPattern p, @string path) => vfsmatch_package.matches⁔(ref p, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matchesParts(this ref globPattern p, @string prefix, @string suffix) => vfsmatch_package.matchesParts⁔(ref p, prefix, suffix);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matchesPrefixParts(this ref globPattern p, @string prefix, @string suffix) => vfsmatch_package.matchesPrefixParts⁔(ref p, prefix, suffix);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matchPathParts(this ref globPattern p, @string prefix, @string suffix, nint pathOffset, nint compIdx, bool prefixOnly) => vfsmatch_package.matchPathParts⁔(ref p, prefix, suffix, pathOffset, compIdx, prefixOnly);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool patternSatisfied(this ref globPattern p, nint compIdx) => vfsmatch_package.patternSatisfied⁔(ref p, compIdx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matchWildcard(this ref globPattern p, slice<segment> segs, @string s) => vfsmatch_package.matchWildcard⁔(ref p, segs, s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool matchSegments(this ref globPattern p, slice<segment> segs, @string s) => vfsmatch_package.matchSegments⁔(ref p, segs, s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool shouldIncludeMinJs(this ref globPattern p, @string filename, slice<segment> segs) => vfsmatch_package.shouldIncludeMinJs⁔(ref p, filename, segs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool hasMinJsSuffix(this ref globPattern p, @string filename) => vfsmatch_package.hasMinJsSuffix⁔(ref p, filename);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool patternMentionsMinSuffix(this ref globPattern p, slice<segment> segs) => vfsmatch_package.patternMentionsMinSuffix⁔(ref p, segs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool stringsEqual(this ref globPattern p, @string a, @string b) => vfsmatch_package.stringsEqual⁔(ref p, a, b);
+}
+partial class vfsmatchᴛglobVisitor {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void visit(this ж<globVisitor> Ꮡv, @string path, @string absolutePath, nint depth, @string resolvedRealPath) => vfsmatch_package.visit⁔(Ꮡv, path, absolutePath, depth, resolvedRealPath);
+}
+// </MethodForwarders>

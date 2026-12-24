@@ -10,9 +10,10 @@ public static @string Version() {
     return version;
 }
 
-internal static @string versionMajorMinor = func(@string () => {
+internal static @string versionMajorMinor;
+internal static void initᴛversionMajorMinor() { versionMajorMinor = func([GoFunc("init.func3")] @string () => {
     var seenMajor = false;
-    nint i = strings.IndexFunc(version, (rune r) => {
+    nint i = strings.IndexFunc(version, [GoFunc("init.func3.1")] (rune r) => {
         if (r == '.') {
             if (seenMajor) {
                 return true;
@@ -25,7 +26,7 @@ internal static @string versionMajorMinor = func(@string () => {
         throw panic("invalid version string: " + version);
     }
     return version.slice(0, i);
-})();
+})(); }
 
 public static @string VersionMajorMinor() {
     return versionMajorMinor;

@@ -4,7 +4,6 @@ using utf8 = unicode.utf8_package;
 using stringutil = go.github.com.microsoft.TypeScript.tsc.@internal.stringutil_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using unicode;
-using static ast_package;
 
 partial class ast_package {
 
@@ -40,13 +39,11 @@ public static ж<PositionMap> ComputePositionMap(@string text) {
     return pm;
 }
 
-} partial class astᴛPositionMap {
-
-public static bool IsAsciiOnly(this ref PositionMap pm) {
+internal static bool IsAsciiOnly⁔(/*this*/ ref PositionMap pm) {
     return pm.asciiOnly;
 }
 
-public static nint UTF8ToUTF16(this ref PositionMap pm, nint utf8Offset) {
+internal static nint UTF8ToUTF16⁔(/*this*/ ref PositionMap pm, nint utf8Offset) {
     if (pm.asciiOnly) {
         return utf8Offset;
     }
@@ -66,7 +63,7 @@ public static nint UTF8ToUTF16(this ref PositionMap pm, nint utf8Offset) {
     return utf8Offset - pm.entries[lo - 1].delta;
 }
 
-public static nint UTF16ToUTF8(this ref PositionMap pm, nint utf16Offset) {
+internal static nint UTF16ToUTF8⁔(/*this*/ ref PositionMap pm, nint utf16Offset) {
     if (pm.asciiOnly) {
         return utf16Offset;
     }
@@ -87,4 +84,4 @@ public static nint UTF16ToUTF8(this ref PositionMap pm, nint utf16Offset) {
     return utf16Offset + pm.entries[lo - 1].delta;
 }
 
-} // end astᴛPositionMap
+} // end ast_package

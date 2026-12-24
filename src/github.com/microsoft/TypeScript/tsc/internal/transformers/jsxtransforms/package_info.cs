@@ -37,10 +37,15 @@ global using astꓸTypeNode = go.github.com.microsoft.TypeScript.tsc.@internal.a
 global using astꓸVariableDeclarationListNode = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.Node;
 global using astꓸVariableDeclarationNodeList = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package.NodeList;
 global using stringutilꓸComparison = nint;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.jsxtransforms_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -68,6 +73,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.jsxtr
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(JSXTransformer))]
@@ -90,11 +100,16 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.jsxtr
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/jsxtransforms/jsx.go", "jsx.cs", "ACBAooKCuMaCgpQABhCCpoKClIKUpoKCpoKmgoKClIKCgoKmgqamgoKCpoKmsoKUgpSUgqSkpKS0tIKkgqSCzKKCgoKUgoKCgqbGgsaCgpSEgoKmxoKmgsaygoKUpoKCgsaygqaCgoKUgoKCgoKopoKCgoKCzIKWgpSCgoKCgoKClAAJFoKUgt6CpoKCgpSmsoKClIKmooKClIKmsoKClIKmgoKClKbCgoKC1oKCgoKClJiCgoKClIKUgpSmooKCgoKCgoKoprjCgoKClIKCgoKCgoKmgoKUgoKUlAAHEoKChJSmgoKUgoaCgoKCgpSUlIKClKaCppSIpoKUpoKClIKCpoKCgoKClKaClMaCgoKmxqKCgpSmooKCAAIQooKCgoKUlrqigpSGgoSClIKClJSCgpSmvoKClIKChoKmgoKEgpaClJaCzLiClIKmprKCgoKCpoKUAAcSioKUgpiagoKmpqKCgoKUpoKClAAGEIKCpoKCptKCgoKClKaCgpSmgoKCgoLMgoK4goKClN6UgpSmwoKUgoKCgoLMgoK4goKClN6UgpSmooKClMaGgoKUAAIkgoKEhIiCgoaCgqqCgoKCuIK4hJTGooKClM6CgoKmgoKCgpSCgqyCgoKUgoKmgoKGlJSUgoKmgqaCgqaCgoKmgoKCpoKmgoKUgriCgpSmgqY=", "", "", "51=Factory/2/3/1,NewUniqueNameEx/1/1/1,Factory/3/3/6,FileName/1/1/6,NewStringLiteral/1/1/6;245=Factory/3/3/1,NewNodeList/1/1/1;256=Factory/2/5/2,Factory/3/5/2,Factory/4/5/2,getSortedSpecifiers/1/1/2,NewNodeList/1/1/2,NewNamedImports/1/1/2,NewImportClause/1/1/2,Factory/5/5/3,NewStringLiteral/1/1/3;276=Factory/5/10/1,Factory/6/10/1,NewNodeList/1/3/1,NewBindingPattern/1/1/1,Factory/7/10/4,Factory/8/10/5,NewIdentifier/1/1/5,Factory/9/10/8,Factory/10/10/8,NewStringLiteral/1/1/8,NewNodeList/2/3/8,NewCallExpression/1/1/4;399=AsJsxNamespacedName/1/2/1,Text/1/2/1,AsJsxNamespacedName/2/2/1,Name/1/1/1,Text/2/2/1;562=AsJsxNamespacedName/1/2/1,Text/1/2/1,AsJsxNamespacedName/2/2/1,Name/1/1/1,Text/2/2/1;618=Factory/3/10/1,Factory/4/10/1,NewIdentifier/1/3/1,getCurrentFileNameExpression/1/1/1,NewPropertyAssignment/1/3/1,Factory/5/10/2,Factory/6/10/2,NewIdentifier/2/3/2,Factory/7/10/2,FormatInt/1/2/2,NewNumericLiteral/1/2/2,NewPropertyAssignment/2/3/2,Factory/8/10/3,Factory/9/10/3,NewIdentifier/3/3/3,Factory/10/10/3,FormatInt/2/2/3,NewNumericLiteral/2/2/3,NewPropertyAssignment/3/3/3;651=getImplicitJsxFragmentReference/1/1/1;691=createReactNamespace/1/1/1,Factory/2/2/3,NewIdentifier/1/1/3;751=Factory/2/2/4,NewNodeList/1/1/4;794=Factory/2/2/4,NewNodeList/1/1/4")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/jsxtransforms/jsx.go", "jsx.cs", "AB9AooKCuKaCgpQABhCCpoKClIKUpoKCpoKmgoKClIKCgoKmgqamgoKCpoKmsoKUgpSUgqSkpKS0tIKkgqSCrKKCgoKUgoKCgqamgqaigpSEgoKmpoKmgqaygoKUpoKCgqaygqaCgoKUgoKCgoKopoKCgoKAgICAgsyClJCCgpSCgoKAgICAgoKCgpQACRaCgpCCgt6CpoKCgpSmsoKClIKmooKClIKmsoKClIKmgoKClKaigoKCpoKCgoKClJiCgoKClIKUgpSmooKCgoKCgoKoprjCgoKClIKCgoKCgoKmgoKUgoKUlAAHEoKChJSmgoKUgoaCgoKCgpSUlIKClKaCppSIpoKUpoKClIKCpoKCgoKClKaClKaCgoKmpqKCgpSmooKCAAIQooKCgoKUlrqigpSGgoSClIKClJSCgpSmvoKClIKChoKmgoKEgpaClJaCzLiClIKmprKCgoKCpoKUAAcSioKUgpiagoKmpqKCgoKUpoKClAAGEIKSpoKSpsKCgoKClKaCgpSmgoKCgoLMgoK4goKClN6UgpSmsoKUgoKCgoLMgoK4goKClN6UgpSmooKClKaGgoKUAAIkgoKEhIiCgoaCgqqCgoKCuIK4hJSmooKClK6CgoKmgoKCgpSCgqyCgoKUgoKmgoKGlJSUgoKmgqaCgqaCgoKmgoKCpoKmgoKUgriCgpSmgqY=", "223-233:1;240-259:2", "", "48=Factory/2/3/1,NewUniqueNameEx/1/1/1,Factory/3/3/6,FileName/1/1/6,NewStringLiteral/1/1/6;232=Factory/3/3/1,NewNodeList/1/1/1;247=Factory/2/5/2,Factory/3/5/2,Factory/4/5/2,getSortedSpecifiers/1/1/2,NewNodeList/1/1/2,NewNamedImports/1/1/2,NewImportClause/1/1/2,Factory/5/5/3,NewStringLiteral/1/1/3;274=Factory/5/10/1,Factory/6/10/1,NewNodeList/1/3/1,NewBindingPattern/1/1/1,Factory/7/10/4,Factory/8/10/5,NewIdentifier/1/1/5,Factory/9/10/8,Factory/10/10/8,NewStringLiteral/1/1/8,NewNodeList/2/3/8,NewCallExpression/1/1/4;394=AsJsxNamespacedName/1/2/1,Text/1/2/1,AsJsxNamespacedName/2/2/1,Name/1/1/1,Text/2/2/1;553=AsJsxNamespacedName/1/2/1,Text/1/2/1,AsJsxNamespacedName/2/2/1,Name/1/1/1,Text/2/2/1;609=Factory/3/10/1,Factory/4/10/1,NewIdentifier/1/3/1,getCurrentFileNameExpression/1/1/1,NewPropertyAssignment/1/3/1,Factory/5/10/2,Factory/6/10/2,NewIdentifier/2/3/2,Factory/7/10/2,FormatInt/1/2/2,NewNumericLiteral/1/2/2,NewPropertyAssignment/2/3/2,Factory/8/10/3,Factory/9/10/3,NewIdentifier/3/3/3,Factory/10/10/3,FormatInt/2/2/3,NewNumericLiteral/2/2/3,NewPropertyAssignment/3/3/3;642=getImplicitJsxFragmentReference/1/1/1;682=createReactNamespace/1/1/1,Factory/2/2/3,NewIdentifier/1/1/3;743=Factory/2/2/4,NewNodeList/1/1/4;785=Factory/2/2/4,NewNodeList/1/1/4")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.transformers;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.transformers.jsxtransforms_package;
+using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("jsxtransforms", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/transformers/jsxtransforms")]
 public static partial class jsxtransforms_package
 {
@@ -105,7 +120,7 @@ public static partial class jsxtransforms_package
     // via declarations below.
 
     // <TypeAccessibility>
-    public partial struct JSXTransformer {}
+    [GoBoxViews] public partial struct JSXTransformer {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -137,5 +152,52 @@ public static partial class jsxtransforms_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(jsxtransforms_package.JSXTransformer)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsxtransformsᴛJSXTransformer;
+[GoMethodHost(typeof(jsxtransforms_package.JSXTransformer)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsxtransformsᴛJSXTransformer;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class jsxtransformsᴛJSXTransformer {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getCurrentFileNameExpression(this ref JSXTransformer tx) => jsxtransforms_package.getCurrentFileNameExpression⁔(ref tx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string getJsxFactoryCalleePrimitive(this ref JSXTransformer tx, bool isStaticChildren) => jsxtransforms_package.getJsxFactoryCalleePrimitive⁔(ref tx, isStaticChildren);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getJsxFactoryCallee(this ref JSXTransformer tx, bool isStaticChildren) => jsxtransforms_package.getJsxFactoryCallee⁔(ref tx, isStaticChildren);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getImplicitJsxFragmentReference(this ref JSXTransformer tx) => jsxtransforms_package.getImplicitJsxFragmentReference⁔(ref tx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getImplicitImportForName(this ref JSXTransformer tx, @string name) => jsxtransforms_package.getImplicitImportForName⁔(ref tx, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void setInChild(this ref JSXTransformer tx, bool v) => jsxtransforms_package.setInChild⁔(ref tx, v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visit(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) => jsxtransforms_package.visit⁔(Ꮡtx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool shouldUseCreateElement(this ref JSXTransformer tx, ж<ast.Node> Ꮡnode) => jsxtransforms_package.shouldUseCreateElement⁔(ref tx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool isAnyPrologueDirective(this ref JSXTransformer tx, ж<ast.Node> Ꮡnode) => jsxtransforms_package.isAnyPrologueDirective⁔(ref tx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Node>> insertStatementAfterCustomPrologue(this ж<JSXTransformer> Ꮡtx, slice<ж<ast.Node>> to, ж<ast.Node> Ꮡstatement) => jsxtransforms_package.insertStatementAfterCustomPrologue⁔(Ꮡtx, to, Ꮡstatement);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitSourceFile(this ж<JSXTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡfile) => jsxtransforms_package.visitSourceFile⁔(Ꮡtx, Ꮡfile);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxElement(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxElement> Ꮡelement) => jsxtransforms_package.visitJsxElement⁔(Ꮡtx, Ꮡelement);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxSelfClosingElement(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxSelfClosingElement> Ꮡelement) => jsxtransforms_package.visitJsxSelfClosingElement⁔(Ꮡtx, Ꮡelement);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxFragment(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxFragment> Ꮡfragment) => jsxtransforms_package.visitJsxFragment⁔(Ꮡtx, Ꮡfragment);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> convertJsxChildrenToChildrenPropObject(this ж<JSXTransformer> Ꮡtx, slice<ж<astꓸJsxChild>> children) => jsxtransforms_package.convertJsxChildrenToChildrenPropObject⁔(Ꮡtx, children);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> transformJsxChildToExpression(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) => jsxtransforms_package.transformJsxChildToExpression⁔(Ꮡtx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> convertJsxChildrenToChildrenPropAssignment(this ж<JSXTransformer> Ꮡtx, slice<ж<astꓸJsxChild>> children) => jsxtransforms_package.convertJsxChildrenToChildrenPropAssignment⁔(Ꮡtx, children);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getTagName(this ref JSXTransformer tx, ж<ast.Node> Ꮡnode) => jsxtransforms_package.getTagName⁔(ref tx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxOpeningLikeElementJSX(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡelement, ж<ast.NodeList> Ꮡchildren, core.TextRange location) => jsxtransforms_package.visitJsxOpeningLikeElementJSX⁔(Ꮡtx, Ꮡelement, Ꮡchildren, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> transformJsxAttributesToObjectProps(this ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> ᏑchildrenProp) => jsxtransforms_package.transformJsxAttributesToObjectProps⁔(ref tx, attrs, ᏑchildrenProp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> transformJsxAttributesToExpression(this ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> ᏑchildrenProp) => jsxtransforms_package.transformJsxAttributesToExpression⁔(ref tx, attrs, ᏑchildrenProp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<ж<astꓸExpression>>, slice<ж<astꓸObjectLiteralElement>>) combinePropertiesIntoNewExpression(this ref JSXTransformer tx, slice<ж<astꓸExpression>> expressions, slice<ж<astꓸObjectLiteralElement>> props) => jsxtransforms_package.combinePropertiesIntoNewExpression⁔(ref tx, expressions, props);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Node>> transformJsxAttributesToProps(this ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> ᏑchildrenProp) => jsxtransforms_package.transformJsxAttributesToProps⁔(ref tx, attrs, ᏑchildrenProp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<ж<ast.Node>> transformJsxSpreadAttributesToProps(this ref JSXTransformer tx, ж<ast.JsxSpreadAttribute> Ꮡnode) => jsxtransforms_package.transformJsxSpreadAttributesToProps⁔(ref tx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> transformJsxAttributeToObjectLiteralElement(this ref JSXTransformer tx, ж<ast.JsxAttribute> Ꮡnode) => jsxtransforms_package.transformJsxAttributeToObjectLiteralElement⁔(ref tx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> getAttributeName(this ref JSXTransformer tx, ж<ast.JsxAttribute> Ꮡnode) => jsxtransforms_package.getAttributeName⁔(ref tx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> transformJsxAttributeInitializer(this ref JSXTransformer tx, ж<ast.Node> Ꮡnode) => jsxtransforms_package.transformJsxAttributeInitializer⁔(ref tx, Ꮡnode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxOpeningLikeElementOrFragmentJSX(this ref JSXTransformer tx, ж<astꓸExpression> ᏑtagName, ж<astꓸExpression> Ꮡobject, ж<ast.Node> ᏑkeyAttr, ж<ast.NodeList> Ꮡchildren, core.TextRange location) => jsxtransforms_package.visitJsxOpeningLikeElementOrFragmentJSX⁔(ref tx, ᏑtagName, Ꮡobject, ᏑkeyAttr, Ꮡchildren, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxOpeningFragmentJSX(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxOpeningFragment> Ꮡfragment, ж<ast.NodeList> Ꮡchildren, core.TextRange location) => jsxtransforms_package.visitJsxOpeningFragmentJSX⁔(Ꮡtx, Ꮡfragment, Ꮡchildren, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createReactNamespace(this ref JSXTransformer tx, @string reactNamespace, ж<ast.Node> Ꮡparent) => jsxtransforms_package.createReactNamespace⁔(ref tx, reactNamespace, Ꮡparent);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createJsxFactoryExpressionFromEntityName(this ref JSXTransformer tx, ж<ast.Node> Ꮡe, ж<ast.Node> Ꮡparent) => jsxtransforms_package.createJsxFactoryExpressionFromEntityName⁔(ref tx, Ꮡe, Ꮡparent);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createJsxPseudoFactoryExpression(this ref JSXTransformer tx, ж<ast.Node> Ꮡparent, ж<ast.Node> Ꮡe, @string target) => jsxtransforms_package.createJsxPseudoFactoryExpression⁔(ref tx, Ꮡparent, Ꮡe, target);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createJsxFactoryExpression(this ref JSXTransformer tx, ж<ast.Node> Ꮡparent) => jsxtransforms_package.createJsxFactoryExpression⁔(ref tx, Ꮡparent);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> createJsxFragmentFactoryExpression(this ref JSXTransformer tx, ж<ast.Node> Ꮡparent) => jsxtransforms_package.createJsxFragmentFactoryExpression⁔(ref tx, Ꮡparent);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxOpeningLikeElementCreateElement(this ж<JSXTransformer> Ꮡtx, ж<ast.Node> Ꮡelement, ж<ast.NodeList> Ꮡchildren, core.TextRange location) => jsxtransforms_package.visitJsxOpeningLikeElementCreateElement⁔(Ꮡtx, Ꮡelement, Ꮡchildren, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxOpeningFragmentCreateElement(this ж<JSXTransformer> Ꮡtx, ж<ast.JsxOpeningFragment> Ꮡfragment, ж<ast.NodeList> Ꮡchildren, core.TextRange location) => jsxtransforms_package.visitJsxOpeningFragmentCreateElement⁔(Ꮡtx, Ꮡfragment, Ꮡchildren, location);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxText(this ref JSXTransformer tx, ж<ast.JsxText> Ꮡtext) => jsxtransforms_package.visitJsxText⁔(ref tx, Ꮡtext);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ast.Node> visitJsxExpression(this ref JSXTransformer tx, ж<ast.JsxExpression> Ꮡexpression) => jsxtransforms_package.visitJsxExpression⁔(ref tx, Ꮡexpression);
+}
+// </MethodForwarders>

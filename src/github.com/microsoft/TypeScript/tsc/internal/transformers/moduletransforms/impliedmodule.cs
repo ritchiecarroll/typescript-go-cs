@@ -6,7 +6,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
-using static moduletransforms_package;
 
 partial class moduletransforms_package {
 
@@ -26,9 +25,7 @@ public static ж<transformers.Transformer> NewImpliedModuleTransformer(ж<transf
     return tx.of(ImpliedModuleTransformer.ᏑTransformer).NewTransformer(tx.visit, opts.Context);
 }
 
-} partial class moduletransformsᴛImpliedModuleTransformer {
-
-internal static ж<ast.Node> visit(this ref ImpliedModuleTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref ImpliedModuleTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -40,7 +37,7 @@ internal static ж<ast.Node> visit(this ref ImpliedModuleTransformer tx, ж<ast.
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> visitSourceFile(this ref ImpliedModuleTransformer tx, ж<ast.SourceFile> Ꮡnode) {
+internal static partial ж<ast.Node> visitSourceFile⁔(/*this*/ ref ImpliedModuleTransformer tx, ж<ast.SourceFile> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.IsDeclarationFile) {
@@ -65,4 +62,4 @@ internal static ж<ast.Node> visitSourceFile(this ref ImpliedModuleTransformer t
     return transformer.TransformSourceFile(Ꮡnode).of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-} // end moduletransformsᴛImpliedModuleTransformer
+} // end moduletransforms_package

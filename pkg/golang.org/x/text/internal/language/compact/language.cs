@@ -7,7 +7,6 @@ namespace go.golang.org.x.text.@internal.language;
 using strings = strings_package;
 using language = go.golang.org.x.text.@internal.language_package;
 using go.golang.org.x.text.@internal;
-using static compact_package;
 
 partial class compact_package {
 
@@ -31,8 +30,7 @@ public static Tag /*tag*/ Make(language.Tag t) {
         var (r, err) = language.ParseRegion(region[..2]); if (err == nil) {
             var tFull = t;
             (t, _) = t.SetTypeForKey("rg", "");
-            bool exact1 = default;
-            bool exact2 = default;
+            bool exact1 = default, exact2 = default;
             (tag.language, exact1) = FromTag(t);
             t.RegionID = r;
             (tag.locale, exact2) = FromTag(t);
@@ -51,9 +49,7 @@ public static Tag /*tag*/ Make(language.Tag t) {
     return tag;
 }
 
-} partial class compactᴛTag {
-
-public static language.Tag Tag(this Tag t) {
+internal static language.Tag Tag⁔(/*this*/ Tag t) {
     if (t.full != nil) {
         return t.full._<fullTag, language.Tag>();
     }
@@ -65,26 +61,26 @@ public static language.Tag Tag(this Tag t) {
     return tag;
 }
 
-public static bool IsCompact(this ref Tag t) {
+internal static bool IsCompact⁔(/*this*/ ref Tag t) {
     return t.full == nil;
 }
 
-public static bool MayHaveVariants(this Tag t) {
+internal static bool MayHaveVariants⁔(/*this*/ Tag t) {
     return t.full != nil || (nint)t.language >= len(coreTags);
 }
 
-public static bool MayHaveExtensions(this Tag t) {
+internal static bool MayHaveExtensions⁔(/*this*/ Tag t) {
     return t.full != nil || (nint)t.language >= len(coreTags) || t.language != t.locale;
 }
 
-public static bool IsRoot(this Tag t) {
+internal static partial bool IsRoot⁔(/*this*/ Tag t) {
     if (t.full != nil) {
         return t.full.IsRoot();
     }
     return t.language == _und;
 }
 
-public static Tag Parent(this Tag t) {
+internal static partial Tag Parent⁔(/*this*/ Tag t) {
     if (t.full != nil) {
         return Make(t.full.Parent());
     }
@@ -94,8 +90,6 @@ public static Tag Parent(this Tag t) {
     var (lang, _) = FromTag(t.language.Tag().Parent());
     return new Tag(language: lang, locale: lang);
 }
-
-} partial class compact_package {
 
 internal static (@string t, @string tail) nextToken(@string s) {
     nint p = strings.Index(s[1..], "-");
@@ -114,9 +108,7 @@ public static (ID id, bool exact) RegionalID(Tag t) {
     return (t.locale, t.full == nil);
 }
 
-} partial class compactᴛTag {
-
-public static Tag LanguageTag(this Tag t) {
+internal static Tag LanguageTag⁔(/*this*/ Tag t) {
     if (t.full == nil) {
         return new Tag(language: t.language, locale: t.language);
     }
@@ -126,7 +118,7 @@ public static Tag LanguageTag(this Tag t) {
     return Make(tt);
 }
 
-public static Tag RegionalTag(this Tag t) {
+internal static Tag RegionalTag⁔(/*this*/ Tag t) {
     var rt = new Tag(language: t.locale, locale: t.locale);
     if (t.full == nil) {
         return rt;
@@ -144,8 +136,6 @@ public static Tag RegionalTag(this Tag t) {
     }
     return t;
 }
-
-} partial class compact_package {
 
 public static (ID id, bool exact) FromTag(language.Tag t) {
     bool exact = default;

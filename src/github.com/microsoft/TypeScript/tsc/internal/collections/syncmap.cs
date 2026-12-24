@@ -2,7 +2,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using iter = iter_package;
 using sync = sync_package;
-using static collections_package;
 
 partial class collections_package {
 
@@ -12,11 +11,10 @@ partial struct SyncMap<K, V> {
     internal sync.Map m;
 }
 
-} partial class collectionsᴛSyncMap {
-
-public static (V value, bool ok) Load<K, V>(this ж<SyncMap<K, V>> Ꮡs, K key) {
-    V value = GoZero<V>();
+internal static (V value, bool ok) Load⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, K key) {
+    V value = builtin.GoZero<V>();
     bool ok = default;
+    key = key.ΔCopy();
 
     (var val, ok) = Ꮡs.Ꮡm.Load((key).OrTypedNilOf());
     if (!ok || val == nil) {
@@ -25,13 +23,18 @@ public static (V value, bool ok) Load<K, V>(this ж<SyncMap<K, V>> Ꮡs, K key) 
     return (val._<V>(), true);
 }
 
-public static void Store<K, V>(this ж<SyncMap<K, V>> Ꮡs, K key, V value) {
+internal static void Store⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, K key, V value) {
+    key = key.ΔCopy();
+    value = value.ΔCopy();
+
     Ꮡs.Ꮡm.Store((key).OrTypedNilOf(), (value).OrTypedNilOf());
 }
 
-public static (V actual, bool loaded) LoadOrStore<K, V>(this ж<SyncMap<K, V>> Ꮡs, K key, V value) {
-    V actual = GoZero<V>();
+internal static (V actual, bool loaded) LoadOrStore⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, K key, V value) {
+    V actual = builtin.GoZero<V>();
     bool loaded = default;
+    key = key.ΔCopy();
+    value = value.ΔCopy();
 
     (var actualAny, loaded) = Ꮡs.Ꮡm.LoadOrStore((key).OrTypedNilOf(), (value).OrTypedNilOf());
     if (actualAny == nil) {
@@ -41,22 +44,24 @@ public static (V actual, bool loaded) LoadOrStore<K, V>(this ж<SyncMap<K, V>> �
     return (actualAny._<V>(), loaded);
 }
 
-public static void Delete<K, V>(this ж<SyncMap<K, V>> Ꮡs, K key) {
+internal static void Delete⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, K key) {
+    key = key.ΔCopy();
+
     Ꮡs.Ꮡm.Delete((key).OrTypedNilOf());
 }
 
-public static void Clear<K, V>(this ж<SyncMap<K, V>> Ꮡs) {
+internal static void Clear⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
     Ꮡs.Ꮡm.Clear();
 }
 
-public static void Range<K, V>(this ж<SyncMap<K, V>> Ꮡs, Func<K, V, bool> f) {
-    Ꮡs.Ꮡm.Range((any key, any value) => {
-        K k = GoZero<K>();
+internal static void Range⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, Func<K, V, bool> f) {
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).Range.func1")] (any key, any value) => {
+        K k = builtin.GoZero<K>();
         if (key != nil) {
             k = key._<K>();
         }
 
-        V v = GoZero<V>();
+        V v = builtin.GoZero<V>();
         if (value != nil) {
             v = value._<V>();
         }
@@ -65,28 +70,28 @@ public static void Range<K, V>(this ж<SyncMap<K, V>> Ꮡs, Func<K, V, bool> f) 
     });
 }
 
-public static nint Size<K, V>(this ж<SyncMap<K, V>> Ꮡs) {
+internal static nint Size⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
     nint count = 0;
-    Ꮡs.Ꮡm.Range((any _Δp0, any _Δp1) => {
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).Size.func1")] (any _Δp0, any _Δp1) => {
         count++;
         return true;
     });
     return count;
 }
 
-public static map<K, V> ToMap<K, V>(this ж<SyncMap<K, V>> Ꮡs) {
+internal static map<K, V> ToMap⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
     var m = new map<K, V>(Ꮡs.Size());
     var mʗ1 = m;
-    Ꮡs.Ꮡm.Range((any key, any value) => {
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).ToMap.func1")] (any key, any value) => {
         mʗ1[key._<K>()] = value._<V>();
         return true;
     });
     return m;
 }
 
-public static iter.Seq<K> Keys<K, V>(this ж<SyncMap<K, V>> Ꮡs) {
-    return (Func<K, bool> yield) => {
-        Ꮡs.Ꮡm.Range((any key, any value) => {
+internal static iter.Seq<K> Keys⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
+    return [GoFunc("(*SyncMap[...]).Keys.func1")] (Func<K, bool> yield) => {
+        Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).Keys.func1.1")] (any key, any value) => {
             if (!yield(key._<K>())) {
                 return false;
             }
@@ -95,14 +100,14 @@ public static iter.Seq<K> Keys<K, V>(this ж<SyncMap<K, V>> Ꮡs) {
     };
 }
 
-public static ж<SyncMap<K, V>> Clone<K, V>(this ж<SyncMap<K, V>> Ꮡs) {
+internal static ж<SyncMap<K, V>> Clone⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
     var clone = Ꮡ(new SyncMap<K, V>());
     var cloneʗ1 = clone;
-    Ꮡs.Ꮡm.Range((any key, any value) => {
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).Clone.func1")] (any key, any value) => {
         cloneʗ1.Ꮡm.Store(key, value);
         return true;
     });
     return clone;
 }
 
-} // end collectionsᴛSyncMap
+} // end collections_package

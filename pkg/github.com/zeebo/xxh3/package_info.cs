@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.zeebo.xxh3_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -56,19 +59,21 @@ using static go.github.com.zeebo.xxh3_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/accum_generic.go", "accum_generic.cs", "7oKCgpSCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgrqCgpSCgpSCgpSCgpSCgpSCgpSCgpSCgqaClIKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgriClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoLKgoKCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaogoKUgoKUgoKUgoKUgoKUgoKUgoKUgoKogoKWgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuoKClIKClIKClIKClIKClIKClIKClIKCpoKUgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuIKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgsyEgoKCgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKmuoKClIKClIKClIKClIKClIKClIKClIKC")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@/accum_generic.go", "accum_generic.cs", "7oKCgpSCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgrqCgpSCgpSCgpSCgpSCgpSCgpSCgpSCgqaClIKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgriClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoLKgoKCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaogoKUgoKUgoKUgoKUgoKUgoKUgoKUgoKogoKWgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuoKSlIKSlIKSlIKSlIKSlIKSlIKSlIKSpoKUgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuIKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgsyEgoKCgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKmuoKSlIKSlIKSlIKSlIKSlIKSlIKSlIKS")]
 [assembly: GoPositionMap("github.com/zeebo/xxh3@/accum_stubs_other.go", "accum_stubs_other.cs", "AAkagoKCgoKCgpSCgoI=")]
 [assembly: GoPositionMap("github.com/zeebo/xxh3@/consts.go", "consts.cs", "AA8k")]
 [assembly: GoPositionMap("github.com/zeebo/xxh3@/hash128.go", "hash128.cs", "AAcQgqiCpqKklJSClIKUlIKUlJSClIKUppSCgoKUlIKUgoKClKaCgraCtoK2poKClIKUppSCgoKClIKCgqiClIKCgqiClIKCgqiClIKCgpSUgpSmlIKUgoKCpoKUgoKCpoKUgoKCpoKUgoKCqIKWgoKClIKCgqiClIKCgqaUgpSmgpTKgoKCgoKCgpSogpSClIKUgpSClA==")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash128_seed.go", "hash128_seed.cs", "AAcQgqiCpqKklJSClIKUlIKUlJSClIKUpoKCgoKClJSClIKCgpSmgoK2graCtoKCpoKClIKUppSCgoKClIKCgqiClIKCgqiClIKCgqiClIKCgpSUgpSmlIKUgoKCpoKUgoKCpoKUgoKCpoKUgoKCqIKWgoKClIKCgqiClIKCgoKmlIKUpoKUgoKCpsqCgoKCgoKClKiUgpSClIKUgpSClA==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash128_seed.go", "hash128_seed.cs", "AAcQgqiCpqKklJSClIKUlIKUlJSClIKUpoKCgoKClJSClIKCgpSmgoK2graCtoKCpoKClIKUppSCgoKClIKCgqiClIKCgqiClIKCgqiClIKCgpSUgpSmlIKUgoKCpoKUgoKCpoKUgoKCpoKUgoKCqIKWgoKClIKCgqiClIKCgoKmlIKUpoKUgoKCpsqCgoKCgoKClKiUorSitKK0orSClA==")]
 [assembly: GoPositionMap("github.com/zeebo/xxh3@/hash64.go", "hash64.cs", "/IKogqaipJSUgoKCpoKCgoKmgoK2graCtqaCppSCgoKClIKUgpSClKaUgoKCgoKCgpaWgoKolKaUyoKCgoKCgoKUqIKCgpQ=")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash64_seed.go", "hash64_seed.cs", "/IKqgqaipJSUgoKCpoKCgoKCpoKCtoK2gramgqaUgoKCgpSClIKUgpSmlIKCgoKCgoKWloKCqJSmlIKCgqbKgoKCgoKCgpSogoKClA==")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hasher.go", "hasher.cs", "ABImgpiCqIKCgoKWgoKUyIK4gqqChIKWgoKClK6WmIKCgqqCgqqCgqaEpqKCgqiCgoKCgoKCgpSUgqaCgoKCgqaCgoKCgoKClKaCgrqCgoKmgoKUpoKClISCgoKCgpS4goKCgpSCgoKCppSogoKCpoKClKaCgpSEgoKCgoKUuIKClIKUgpSClIKUgpSClIKUgqaClA==")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hasher128.go", "hasher128.cs", "AAscmIKogoKCyIKqgq6WmIKCqoKCqoKCqII=")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/utils.go", "utils.cs", "ABYeggARNoIACA6ClIKmgqaCpoKmgsqCgoKCgriGgoKCgqaCgoKCgoKmgoKCgoKCpoKCgoKmgoKCgoKCpoKC")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash64_seed.go", "hash64_seed.cs", "/IKqgqaipJSUgoKCpoKCgoKCpoKCtoK2gramgqaUgoKCgpSClIKUgpSmlIKCgoKCgoKWloKCqJSmlIKCgqbKgoKCgoKCgpSooqKitA==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@/hasher.go", "hasher.cs", "ABEmgpiCqIKCgoKWgoKUqIK4gqqChIKWgoKClK6WmIKCoqqCgqqCgqaEpqKCgqiCgoKCgoKCgpSUgqaCgoKCgqaCgoKCgoKClKaCgrqCgoKmgoKUpoKClISCgoKCgpS4goKCgpSCoqKixpSogoKCpoKClKaCgpSEgoKCgoKUuIKClIKUgpSClIKUorSitKK0osaClA==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@/hasher128.go", "hasher128.cs", "AAocmIKogoKCqIKqgq6WmIKCqoKCqoKCqII=")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@/utils.go", "utils.cs", "ABMeggANNoLugpSCpoKmgqaCpoLKgoKCgoK4hoKCgoKmgoKCgoKCpoKCgoKCgqaCgoKCpoKCgoKCgqaCgg==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.zeebo;
+
+using static go.github.com.zeebo.xxh3_package;
 
 [GoPackage("xxh3", ImportPath = "github.com/zeebo/xxh3")]
 public static partial class xxh3_package
@@ -83,7 +88,7 @@ public static partial class xxh3_package
     internal partial struct ptr {}
     internal partial struct str {}
     [GoValueClone("acc", "buf")] public partial struct Hasher {}
-    [GoValueClone("h")] public partial struct Hasher128 {}
+    [GoBoxViews] [GoValueClone("h")] public partial struct Hasher128 {}
     public partial struct Uint128 {}
     // </TypeAccessibility>
 
@@ -107,8 +112,45 @@ public static partial class xxh3_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(xxh3_package.Hasher)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class xxh3ᴛHasher;
-[GoMethodHost(typeof(xxh3_package.Hasher128)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class xxh3ᴛHasher128;
-[GoMethodHost(typeof(xxh3_package.Uint128)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class xxh3ᴛUint128;
-[GoMethodHost(typeof(xxh3_package.ptr)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class xxh3ᴛptr;
+[GoMethodHost(typeof(xxh3_package.Hasher)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class xxh3ᴛHasher;
+[GoMethodHost(typeof(xxh3_package.Hasher128)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class xxh3ᴛHasher128;
+[GoMethodHost(typeof(xxh3_package.Uint128)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class xxh3ᴛUint128;
+[GoMethodHost(typeof(xxh3_package.ptr)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class xxh3ᴛptr;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class xxh3ᴛHasher {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Reset(this ref Hasher h) => xxh3_package.Reset⁔(ref h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void ResetSeed(this ref Hasher h, uint64 seed) => xxh3_package.ResetSeed⁔(ref h, seed);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint BlockSize(this ref Hasher h) => xxh3_package.BlockSize⁔(ref h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Size(this ref Hasher h) => xxh3_package.Size⁔(ref h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<byte> Sum(this ref Hasher h, slice<byte> b) => xxh3_package.Sum⁔(ref h, b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (nint, error) Write(this ж<Hasher> Ꮡh, slice<byte> buf) => xxh3_package.Write⁔(Ꮡh, buf);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (nint, error) WriteString(this ж<Hasher> Ꮡh, @string buf) => xxh3_package.WriteString⁔(Ꮡh, buf);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void update(this ж<Hasher> Ꮡh, slice<byte> buf) => xxh3_package.update⁔(Ꮡh, buf);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void updateString(this ж<Hasher> Ꮡh, @string buf) => xxh3_package.updateString⁔(Ꮡh, buf);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint64 Sum64(this ref Hasher h) => xxh3_package.Sum64⁔(ref h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Uint128 Sum128(this ref Hasher h) => xxh3_package.Sum128⁔(ref h);
+}
+partial class xxh3ᴛHasher128 {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Reset(this ref Hasher128 h) => xxh3_package.Reset⁔(ref h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void ResetSeed(this ref Hasher128 h, uint64 seed) => xxh3_package.ResetSeed⁔(ref h, seed);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint BlockSize(this ref Hasher128 h) => xxh3_package.BlockSize⁔(ref h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Size(this ref Hasher128 h) => xxh3_package.Size⁔(ref h);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<byte> Sum(this ref Hasher128 h, slice<byte> b) => xxh3_package.Sum⁔(ref h, b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (nint, error) Write(this ж<Hasher128> Ꮡh, slice<byte> buf) => xxh3_package.Write⁔(Ꮡh, buf);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (nint, error) WriteString(this ж<Hasher128> Ꮡh, @string buf) => xxh3_package.WriteString⁔(Ꮡh, buf);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Uint128 Sum128(this ref Hasher128 h) => xxh3_package.Sum128⁔(ref h);
+}
+partial class xxh3ᴛUint128 {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static /*[16]*/ array<byte> Bytes(this Uint128 u) => xxh3_package.Bytes⁔(u);
+}
+partial class xxh3ᴛptr {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ptr add(this ptr p, ui n) => xxh3_package.add⁔(p, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ptr sub(this ptr p, ui n) => xxh3_package.sub⁔(p, n);
+}
+// </MethodForwarders>

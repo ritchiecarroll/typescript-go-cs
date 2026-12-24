@@ -4,7 +4,6 @@ using reflect = reflect_package;
 using json = go.github.com.microsoft.TypeScript.tsc.@internal.json_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
-using static packagejson_package;
 
 partial class packagejson_package {
 
@@ -15,13 +14,11 @@ partial struct Expected<T> {
     public T Value;
 }
 
-} partial class packagejsonᴛExpected {
-
-public static error UnmarshalJSON<T>(this ж<Expected<T>> Ꮡe, slice<byte> data) {
+internal static error UnmarshalJSON⁔<T>(/*this*/ ж<Expected<T>> Ꮡe, slice<byte> data) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     if (((sstring)data) == "null"u8) {
-        e = new Expected<T>(Null: true, actualJSONType: "null");
+        e.AssignFrom(new Expected<T>(Null: true, actualJSONType: "null", Value: golib.GoTypeArgZero.Of<T>()));
         return default;
     }
     if (json.Unmarshal(data, Ꮡe.of(Expected<T>.ᏑValue)) == nil) {
@@ -52,19 +49,19 @@ public static error UnmarshalJSON<T>(this ж<Expected<T>> Ꮡe, slice<byte> data
     return default;
 }
 
-public static bool IsPresent<T>(this ref Expected<T> e) {
+internal static bool IsPresent⁔<T>(/*this*/ ref Expected<T> e) {
     return e.actualJSONType != ""u8;
 }
 
-public static (T value, bool ok) GetValue<T>(this ref Expected<T> e) {
-    return (e.Value, e.Valid);
+internal static (T value, bool ok) GetValue⁔<T>(/*this*/ ref Expected<T> e) {
+    return (e.Value.ΔCopy(), e.Valid);
 }
 
-public static bool IsValid<T>(this ref Expected<T> e) {
+internal static bool IsValid⁔<T>(/*this*/ ref Expected<T> e) {
     return e.Valid;
 }
 
-public static @string ExpectedJSONType<T>(this ref Expected<T> e) {
+internal static @string ExpectedJSONType⁔<T>(/*this*/ ref Expected<T> e) {
     switch (reflect.TypeFor<T>().Kind()) {
     case var ᴛ when ᴛ == reflect.String: {
         return "string";
@@ -87,14 +84,14 @@ public static @string ExpectedJSONType<T>(this ref Expected<T> e) {
 
 }
 
-public static @string ActualJSONType<T>(this ref Expected<T> e) {
+internal static @string ActualJSONType⁔<T>(/*this*/ ref Expected<T> e) {
     return e.actualJSONType;
 }
 
-} partial class packagejson_package {
-
 public static Expected<T> ExpectedOf<T>(T value) {
-    return new Expected<T>(Value: value, Valid: true, actualJSONType: (((ж<Expected<T>>)nil)).ExpectedJSONType());
+    value = value.ΔCopy();
+
+    return new Expected<T>(Value: value.ΔCopy(), Valid: true, actualJSONType: (((ж<Expected<T>>)nil)).ExpectedJSONType());
 }
 
 } // end packagejson_package

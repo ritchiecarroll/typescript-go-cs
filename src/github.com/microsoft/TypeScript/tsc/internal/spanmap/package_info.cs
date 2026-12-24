@@ -10,10 +10,14 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -41,6 +45,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(Segment))]
@@ -54,11 +63,15 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/spanmap/spanmap.go", "spanmap.cs", "ADisAYKqgqqCAC2GAYKUpKSkpKQABhKigpSCgoKCgoKUgoKUgpSChKaCpsqCgobIooKUrKKClIKCgoKmgoKUgoKCgoKClJaCpoKCrKKCgpSmgoKCgoKUgoKUgoKCgpSClKyigpSCgpSCgpSqooKClIKClIKCgqaqooKClIKClKqigpSCgpSCqoKGgpSCgpSqgoKUqoKClIKClKqCgpSCgpSugoKUgoKUgoKCgpSCgoKCgpSUgriCAAIsooKUgoKCzoKCgoKClIKCgqaCgoKCpoKCgpSCgoKCgoKUyqqigpSClIKCgpSCgoKUggAGENwABByCgoKClIKUpgACIIKCgoKUgpSmqIKCgoKUgoKClKaoggAKHqKCgoKAgqSAgqSUgoKUgoKUgpSUyqaCgoKCqIKCgqqigpSCgpSCggALJrKCgoKCgoKClIKCypTYgqiCrIKCgpSCgoKUAAcQgqbKgoKC7oKm", "224-226:1;379-381:1;459-459:1;489-494:1;512-512:2;664-687:1;666-674:1.1;696-696:1;698-698:2;742-742:1", "", "443=NewTextRange/1/1/1;471=NewTextRange/1/1/1;478=NewTextRange/1/1/1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/spanmap/spanmap.go", "spanmap.cs", "ADWsAYKqgqqCACmGAYKUpKSkpKQABBKigpSCgoKCgoKUgoKUgpSChKaCpqqCgoaoooKUrKKClIKCgoKmgoKUgoKCgoKClJaCpoKCrKKCgpSmgoKCgoKUgoKUgoKCgpSClKyigpSCgpSCgpSqooKClIKClIKCgqaqooKClIKClKqigpSCgpSCqoKGgpSCgpSqgoKUqoKClIKClKqCgpSCgpSugoKUgoKUgoKCgpSCgoKCgpSUgriCAAIsgoKUgoKCzoKCgoKClIKCgqaCgoKCpoKCgpSCgoKCgoKUyqqigpSClIKCgpSCgoKUggAGENwAAhyCgoKClIKUpgACIIKCgoKUgpSmqIKCgoKUgoKClKaoggAIHqKCgoKAgqSAgqSUgoKUgoKUgpSUqqaCgoKCqIKCgqqigpSCgpSCggAHJqKCgoKCgoKClIKCypSogqiCrIKCgpSCgoKUAAcQgqaqgoKC7oKm", "224-226:1;379-381:1;459-459:1;489-494:1;512-512:2;664-687:1;666-674:1.1;696-696:1;698-698:2;742-742:1", "", "428=NewTextRange/1/1/1;456=NewTextRange/1/1/1;463=NewTextRange/1/1/1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.spanmap_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("spanmap", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/spanmap")]
 public static partial class spanmap_package
 {
@@ -79,7 +92,7 @@ public static partial class spanmap_package
     public partial struct MappingError {}
     public partial struct MappingErrorKind {}
     public partial struct Segment {}
-    public partial struct SpanMap {}
+    [GoBoxViews] public partial struct SpanMap {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -105,8 +118,49 @@ public static partial class spanmap_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(spanmap_package.Fidelity)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class spanmapᴛFidelity;
-[GoMethodHost(typeof(spanmap_package.MappingError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class spanmapᴛMappingError;
-[GoMethodHost(typeof(spanmap_package.SpanMap)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class spanmapᴛSpanMap;
-[GoMethodHost(typeof(spanmap_package.originalIndex)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class spanmapᴛoriginalIndex;
+[GoMethodHost(typeof(spanmap_package.Fidelity)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class spanmapᴛFidelity;
+[GoMethodHost(typeof(spanmap_package.MappingError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class spanmapᴛMappingError;
+[GoMethodHost(typeof(spanmap_package.SpanMap)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class spanmapᴛSpanMap;
+[GoMethodHost(typeof(spanmap_package.originalIndex)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class spanmapᴛoriginalIndex;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class spanmapᴛFidelity {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsExact(this Fidelity f) => spanmap_package.IsExact⁔(f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsSingleSegment(this Fidelity f) => spanmap_package.IsSingleSegment⁔(f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsNone(this Fidelity f) => spanmap_package.IsNone⁔(f);
+}
+partial class spanmapᴛMappingError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref MappingError p) => spanmap_package.Error⁔(ref p);
+}
+partial class spanmapᴛSpanMap {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<MappingError> Validate(this ж<SpanMap> Ꮡm, @string @virtual, @string original) => spanmap_package.Validate⁔(Ꮡm, @virtual, original);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<Segment> Segments(this ж<SpanMap> Ꮡm) => spanmap_package.Segments⁔(Ꮡm);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (core.TextRange, Fidelity) VirtualToOriginalSpan(this ж<SpanMap> Ꮡm, core.TextRange r) => spanmap_package.VirtualToOriginalSpan⁔(Ꮡm, r);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (core.TextRange, Fidelity) VirtualToOriginalSpanForFeature(this ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) => spanmap_package.VirtualToOriginalSpanForFeature⁔(Ꮡm, r, feature);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool virtualSpanSupportsFeature(this ref SpanMap m, core.TextRange r, Feature feature) => spanmap_package.virtualSpanSupportsFeature⁔(ref m, r, feature);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (core.TextPos, Fidelity) VirtualToOriginalPosition(this ж<SpanMap> Ꮡm, core.TextPos pos) => spanmap_package.VirtualToOriginalPosition⁔(Ꮡm, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (core.TextPos, bool) VirtualToOriginalPositionExact(this ж<SpanMap> Ꮡm, core.TextPos pos) => spanmap_package.VirtualToOriginalPositionExact⁔(Ꮡm, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (core.TextPos, Fidelity) VirtualToOriginalPositionForFeature(this ж<SpanMap> Ꮡm, core.TextPos pos, Feature feature) => spanmap_package.VirtualToOriginalPositionForFeature⁔(Ꮡm, pos, feature);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (Segment, bool) AliasForVirtualSpan(this ж<SpanMap> Ꮡm, core.TextRange r) => spanmap_package.AliasForVirtualSpan⁔(Ꮡm, r);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, bool) segmentIndexAt(this ref SpanMap m, core.TextPos pos) => spanmap_package.segmentIndexAt⁔(ref m, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static core.TextPos insertionPoint(this ref SpanMap m, nint prev) => spanmap_package.insertionPoint⁔(ref m, prev);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static core.TextPos mapLow(this ref SpanMap m, core.TextPos pos, nint idx, bool @in) => spanmap_package.mapLow⁔(ref m, pos, idx, @in);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static core.TextPos mapHigh(this ref SpanMap m, core.TextPos pos, nint idx, bool @in) => spanmap_package.mapHigh⁔(ref m, pos, idx, @in);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<MappedPosition> OriginalToVirtualPositions(this ж<SpanMap> Ꮡm, core.TextPos pos, Feature feature) => spanmap_package.OriginalToVirtualPositions⁔(Ꮡm, pos, feature);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<MappedSpan> OriginalToVirtualSpans(this ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) => spanmap_package.OriginalToVirtualSpans⁔(Ꮡm, r, feature);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<MappedSpan> OriginalToVirtualIntersectingSpans(this ж<SpanMap> Ꮡm, core.TextRange r, Feature feature) => spanmap_package.OriginalToVirtualIntersectingSpans⁔(Ꮡm, r, feature);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<originalIndex> origIndex(this ж<SpanMap> Ꮡm) => spanmap_package.origIndex⁔(Ꮡm);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Marshal(this ref SpanMap m) => spanmap_package.Marshal⁔(ref m);
+}
+partial class spanmapᴛoriginalIndex {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<Segment>, bool) segmentsAtOriginalPosition(this ж<originalIndex> Ꮡi, core.TextPos pos) => spanmap_package.segmentsAtOriginalPosition⁔(Ꮡi, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<Segment> segmentsEndingAfterPosition(this ref originalIndex i, nint limit, core.TextPos pos) => spanmap_package.segmentsEndingAfterPosition⁔(ref i, limit, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void collectSegmentsEndingAtOrAfter(this ref originalIndex i, nint node, nint start, nint end, nint limit, core.TextPos pos, bool includeEnd, ж<slice<Segment>> Ꮡresults) => spanmap_package.collectSegmentsEndingAtOrAfter⁔(ref i, node, start, end, limit, pos, includeEnd, Ꮡresults);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<segmentGroupAtOriginalPosition> segmentGroupsAtOriginalPosition(this ж<originalIndex> Ꮡi, core.TextPos pos) => spanmap_package.segmentGroupsAtOriginalPosition⁔(Ꮡi, pos);
+}
+// </MethodForwarders>

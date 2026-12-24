@@ -10,10 +10,15 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using context = go.context_package;
+using time = go.time_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -47,6 +52,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(LimitedSemaphore))]
@@ -62,34 +72,39 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/arena.go", "arena.cs", "AA0agoKElIKCroKClIKCgpaUgoKCpoKCgqaCgpSCgsaEgoI=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/bfs.go", "bfs.cs", "AB8ygqaCpoKCggALIooACAyOgoKWjIiigoKCgoKClIKCgoKCwoKCqIqmgoaCgpSCuIiWgoKCuJKUgoSClIKCpoKCgoa4poKCgoKUpoKmgoKCgoKUgpSogoKCgpSC", "86-167:1;100-142:1.1;138-140:1.1.1;169-176:2", "", "158=Invoke/1/1/1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/arena.go", "arena.cs", "AAoagoKElIKCroKClIKCgpaUgoKCpqKCgqaCgpSCgqaEgoI=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/bfs.go", "bfs.cs", "ABsygqaCpoKAgICAgIKCgJSQgIAACB6KAAgMroKCloyIooKCgoKCgpSCgoKAgICggoKigoKomqaChoKClIK4iJaCgoKYgoKQgoKEgpSCgqaCgoKGuKaCgoKClKaCpoKCgoKClIKUqIKCgoKUgg==", "34-38:1;86-167:1;98-144:1.1;100-142:1.1.1;138-140:1.1.1.1;169-176:2", "", "169=Invoke/1/1/1")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/binarysearch.go", "binarysearch.cs", "AAQQooKClJKCgoKCgoKUpg==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/compileroptions.go", "compileroptions.cs", "AJoB1gKCtJS2hJSClIKCuKaCgpSmgoKmgoKUgpSClIKUpoKUlKSk1siCgpSCgpSmgqaCpoKmgqaCgpSWpKaCpoKClKaCgqaCgpSmgoKUgoKUgoa4goKClKiCpoKmgqaCpoKClKaCpoKmgpSkpoKClIKUAB5OgqaCABE+AAcYgpS0pKSkpKQADRiClKSk6IKUpAAlTIKUtKSkpKSk", "318-321:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/compileroptions.go", "compileroptions.cs", "AJcB1gKClJSWhJSClIKCuKaCgpSmgoKmgoKUgpSClIKUpoKUlKSk1siCgpSCgpSmgqaCpoKmgqaCgpSWpKaCpoKClKaCgqaCgpSmgoKUgoKUgoa4goKSlKiCpoKmgqaCpoKClKaCpoKmgpSkpoKClIKUABpOgqaCAA8+AAUYgpS0pKSkpKQACxiClKSkyIKUpAAhTIKUtKSkpKSk", "318-321:1")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/context.go", "context.cs", "AAscgqaCgpQACBaCpoKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/core.go", "core.cs", "ABkwgoKClIKClKaCsoKCgoKCpqamgpKCgoLugrKCgoKCgqampoKClIKClKaCgpSCgoKClJSmgoKUgoKUpoKCgoKCpqaCgoKCgpSUpoKCgoKCpqaCgoKCgoKCgpSmpoKCgoKCgoKClKamgoKUpoKCgqamgoKCpqaikoKCpriCgoKmpoKCgoKmpoKCgqamgoKCgqamgoKUpoKClKaCgpSmgoKCpqaCgoKCpqaigoKCpqaCgpSClKaigpSClIKUgpSCgpSmgoKCgqamgoKCpoKCqIKCpoKUgoKUgoK02KaCgpSmgoKCgoKUvIKClKqCgpSqooKU3IKCpoKCgoKCgoKCgpSClKSClLaCgoKClLi+opYABBCGgoSCgpSmpoKCgpSmgoKUqIKmgoKmgoKCpKSkpKS2poKUpKSkpM6CgpQAAiCCpoKmooKCgoKCgoKCgoKCgpSCgoKCgpiClIKClIKCgoKCgoK41oIABxDMgoKClIKUgoKUgoKCgoKCgpSCkoKUlIKUlIKUgpSElJSCgpSmgqaCgoKmpoKCgpS4oqaCgpSmopKCgpSCggAGEIKCgoKClMqCroKugoKCgriClIKCgqbOsoKUgqiCgpSCgpSCgoKmpoKCsoKCgoKCprimgoKUgoKCgoKmgqaogoKCgpQ=", "53-61:1;209-216:1;391-397:1;436-468:1;475-477:1;738-749:1;754-762:1")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/languagevariant_stringer_generated.go", "languagevariant_stringer_generated.cs", "/oaCgsq0goKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/linkstore.go", "linkstore.cs", "AA4YgoKClIKUgoKmgoKmggAQJIKCgoKElIKCgqaCgoKClKamgqaCgoKCgqaUgpQ=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/modulekind_stringer_generated.go", "modulekind_stringer_generated.cs", "/oaCgoKCgoKCgoKCgoKCggAGFIKCtoKUpIKkgqQ=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/nodemodules.go", "nodemodules.cs", "AAcSADl0AAgQgoKCgpSCtoKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/pattern.go", "pattern.cs", "AAwUgoKClMaCpoKClKqCgpSClMaCgoKCgoKCpg==", "", "", "31=HasPrefix/1/1/1,HasSuffix/1/1/2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/core.go", "core.cs", "ABkwgoKClIKClKaCsoKCgoKCpqamgpKigoLugrKCgoKCgqampoKClIKClKaCgpSCgoKClJSmgoKUgoKUpoKCgoKCpqaCgoKCgpSUpoKCgoKCpqaCooKCgoKCgpSmpoKigoKCgoKClKamgoKUpoKCgqamgoKCpqaiooKCpriCooKmpoKCgoKmpoKCgqamgoKCgqamgoKUpoKClKaCgpSmgIKCgICAgIKAgJKAgKSmgoKCgqamooKigqamgoKUgpSmooKUgpSClIKUgoKUpoKCgoKmpqKCgqaigqiCgqaClKKClIKCtNimooKUpoKCgoKClLyygpSqsoKUqqKClNyCgqaCgoKCgoKCgoKUgpSkgpS2goKCgpS4vqKWAAQQhoKEgoKUpqaCgoKUpqKClKiipoKCpoKCgqSkpKSktqaClKSkpKTOgoKUAAIggqaCpoCEgoKCgoKCgoCAgLCCgoKCgICUgoKCgoKYgpSCgpSCgoKCgoKCppCAgJKmggAHEMyCgoKUgpSCgpSCgoKCgoKClIKCgpSUgpSkgpSClISUlIKClKaipoKCgqamgoKClLiipoKClKaikoKClICAgICCgoCUkICA3IKCgoCAgICCgoCUgpCAgMiCroKugoKCgriClLKCgqbOsoKUgqiCgpSCopSigoKmpoKCsoKCgoKCprimgoKUgoKCgoKmgqaogoKCgpQ=", "53-61:1;209-216:1;280-282:1;391-397:1;436-468:1;475-477:1;601-633:1;738-749:1;743-747:1.1;754-762:1;756-761:1.1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/languagevariant_stringer_generated.go", "languagevariant_stringer_generated.cs", "7oaCgsqUgoKClA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/linkstore.go", "linkstore.cs", "AAsYooKClIKUgoKmgoKmggAMJIKCgoKElIKCgqaCgoKClKamgqaCgoKCgqaUgpQ=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/modulekind_stringer_generated.go", "modulekind_stringer_generated.cs", "7oaCgoKCgoKCgoKCgoKCggAGFIKCloKUpIKkgqQ=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/nodemodules.go", "nodemodules.cs", "AAcSADl0AAoQgoKCgpSCpoKClA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/pattern.go", "pattern.cs", "AAsUgoKClKaCpoKClKqCgpSClKaCgoKigoKCpg==", "", "", "28=HasPrefix/1/1/1,HasSuffix/1/1/2")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/projectreference.go", "projectreference.cs", "AA0coqaCgpQ=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/scriptkind_stringer_generated.go", "scriptkind_stringer_generated.cs", "/oaCgoKCgoIABRC0gpSkpA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/scripttarget_stringer_generated.go", "scripttarget_stringer_generated.cs", "/oaCgoKCgoKCgoKCgoKCgoKCggAFEoK2gpSkgqQ=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/semaphore.go", "semaphore.cs", "AAwU6IK2gtbugoKUppCSxoKCpoK0pA==", "15-15:1;19-19:1;36-36:1;50-50:1")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/stack.go", "stack.cs", "AAwOgqaCgoKUgoKCgqaCgoKUpoI=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/text.go", "text.cs", "AA0cgqaCxoKmgqaCpoKmgqaCpoKmgqaCpoKmgoKCqoKCgsaCgoKU")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/textchange.go", "textchange.cs", "AA4UgsaCgoKCgoKClJSUlA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/tristate.go", "tristate.cs", "AA4ggqaCpoKmgqaCpoKClKaCpLS0tKaClKSk6IKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/tristate_stringer_generated.go", "tristate_stringer_generated.cs", "/oaCgoLKtIKCgpQ=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/typeacquisition.go", "typeacquisition.cs", "ABAYsoKUgqY=", "", "", "28=Equal/1/2/1,Equal/2/2/2")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/version.go", "version.cs", "AAgUgqaCgoKCgpSUlIKUpoI=")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/watchoptions.go", "watchoptions.cs", "AC1eooKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/workgroup.go", "workgroup.cs", "ABEogoKUAAcQtIKCpoK4ooKiAAoQtNKCpoKCoqSigoKCgpTo0oKCgpSCgoKCAAwUgoIABxCipIKElOqC", "39-41:1;109-117:1;112-115:1.1", "", "", "", "145:25,146:17")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/scriptkind_stringer_generated.go", "scriptkind_stringer_generated.cs", "7oaCgoKCgoIABRCUgpSkpA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/scripttarget_stringer_generated.go", "scripttarget_stringer_generated.cs", "7oaCgoKCgoKCgoKCgoKCgoKCggAFEoKWgpSkgqQ=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/semaphore.go", "semaphore.cs", "AAsUyIK2grbugoKUppCSpoKCpoK0pA==", "15-15:1;19-19:1;36-36:1;50-50:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/stack.go", "stack.cs", "AAgOgqaCgoKUgoKCgqaCgoKUpoI=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/text.go", "text.cs", "AAscgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgoKCqoKCgqaCgoKU")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/textchange.go", "textchange.cs", "AAsUgqaCgoKCgoKClJSUlA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/tristate.go", "tristate.cs", "AAoggqaCpoKmgqaCpoKClKaCpLS0tKaClKSkyIKClA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/tristate_stringer_generated.go", "tristate_stringer_generated.cs", "7oaCgoLKlIKCgpQ=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/typeacquisition.go", "typeacquisition.cs", "AA0YsoKUgqY=", "", "", "25=Equal/1/2/1,Equal/2/2/2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/version.go", "version.cs", "AAgUgraCgoKCgpSUlIKUpoI=", "", "", "14=Invoke/1/1/15")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/watchoptions.go", "watchoptions.cs", "ACpeooKClA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/workgroup.go", "workgroup.cs", "ABAogoKUAAcQlIKCpoK4goKCAAcQlKKCpoKCgpSCgoKCgpS4ooKCgpSCgoKCAAcUgoIABRCihIKElLqC", "39-41:1;109-117:1;112-115:1.1", "", "", "", "110:61,111:13")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using context = go.context_package;
+using time = go.time_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("core", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/core")]
 public static partial class core_package
 {
@@ -101,12 +116,12 @@ public static partial class core_package
 
     // <TypeAccessibility>
     [GoLocalName("result")] internal partial struct BreadthFirstSearchParallelEx_result<K, N> {}
-    internal partial struct breadthFirstSearchJob<N> {}
+    [GoValueClone("node")] internal partial struct breadthFirstSearchJob<N> {}
     internal partial struct key {}
     internal partial struct levenshteinBuffers {}
     internal partial struct noCopy {}
-    internal partial struct parallelWorkGroup {}
-    internal partial struct singleThreadedWorkGroup {}
+    [GoBoxViews] internal partial struct parallelWorkGroup {}
+    [GoBoxViews] internal partial struct singleThreadedWorkGroup {}
     public partial interface Semaphore {}
     public partial interface WorkGroup {}
     public partial struct Arena<T> {}
@@ -144,6 +159,13 @@ public static partial class core_package
     public partial struct WatchFileKind {}
     public partial struct WatchOptions {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -184,29 +206,176 @@ public static partial class core_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(core_package.Arena<>)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛArena;
-[GoMethodHost(typeof(core_package.BreadthFirstSearchLevel<,>)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛBreadthFirstSearchLevel;
-[GoMethodHost(typeof(core_package.CompilerOptions)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛCompilerOptions;
-[GoMethodHost(typeof(core_package.JsxEmit)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛJsxEmit;
-[GoMethodHost(typeof(core_package.LanguageVariant)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛLanguageVariant;
-[GoMethodHost(typeof(core_package.LimitedSemaphore)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛLimitedSemaphore;
-[GoMethodHost(typeof(core_package.LinkStore<,>)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛLinkStore;
-[GoMethodHost(typeof(core_package.ModuleKind)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛModuleKind;
-[GoMethodHost(typeof(core_package.ModuleResolutionKind)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛModuleResolutionKind;
-[GoMethodHost(typeof(core_package.NewLineKind)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛNewLineKind;
-[GoMethodHost(typeof(core_package.PagedLinkStore<>)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛPagedLinkStore;
-[GoMethodHost(typeof(core_package.Pattern)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛPattern;
-[GoMethodHost(typeof(core_package.ScriptKind)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛScriptKind;
-[GoMethodHost(typeof(core_package.ScriptTarget)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛScriptTarget;
-[GoMethodHost(typeof(core_package.Stack<>)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛStack;
-[GoMethodHost(typeof(core_package.TextChange)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛTextChange;
-[GoMethodHost(typeof(core_package.TextRange)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛTextRange;
-[GoMethodHost(typeof(core_package.ThrottleGroup)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛThrottleGroup;
-[GoMethodHost(typeof(core_package.Tristate)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛTristate;
-[GoMethodHost(typeof(core_package.TypeAcquisition)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛTypeAcquisition;
-[GoMethodHost(typeof(core_package.UnlimitedSemaphore)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛUnlimitedSemaphore;
-[GoMethodHost(typeof(core_package.WatchOptions)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛWatchOptions;
-[GoMethodHost(typeof(core_package.noCopy)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛnoCopy;
-[GoMethodHost(typeof(core_package.parallelWorkGroup)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛparallelWorkGroup;
-[GoMethodHost(typeof(core_package.singleThreadedWorkGroup)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class coreᴛsingleThreadedWorkGroup;
+[GoMethodHost(typeof(core_package.Arena<>)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛArena;
+[GoMethodHost(typeof(core_package.BreadthFirstSearchLevel<,>)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛBreadthFirstSearchLevel;
+[GoMethodHost(typeof(core_package.CompilerOptions)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛCompilerOptions;
+[GoMethodHost(typeof(core_package.JsxEmit)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛJsxEmit;
+[GoMethodHost(typeof(core_package.LanguageVariant)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛLanguageVariant;
+[GoMethodHost(typeof(core_package.LimitedSemaphore)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛLimitedSemaphore;
+[GoMethodHost(typeof(core_package.LinkStore<,>)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛLinkStore;
+[GoMethodHost(typeof(core_package.ModuleKind)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛModuleKind;
+[GoMethodHost(typeof(core_package.ModuleResolutionKind)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛModuleResolutionKind;
+[GoMethodHost(typeof(core_package.NewLineKind)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛNewLineKind;
+[GoMethodHost(typeof(core_package.PagedLinkStore<>)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛPagedLinkStore;
+[GoMethodHost(typeof(core_package.Pattern)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛPattern;
+[GoMethodHost(typeof(core_package.ScriptKind)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛScriptKind;
+[GoMethodHost(typeof(core_package.ScriptTarget)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛScriptTarget;
+[GoMethodHost(typeof(core_package.Stack<>)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛStack;
+[GoMethodHost(typeof(core_package.TextChange)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛTextChange;
+[GoMethodHost(typeof(core_package.TextRange)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛTextRange;
+[GoMethodHost(typeof(core_package.ThrottleGroup)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛThrottleGroup;
+[GoMethodHost(typeof(core_package.Tristate)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛTristate;
+[GoMethodHost(typeof(core_package.TypeAcquisition)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛTypeAcquisition;
+[GoMethodHost(typeof(core_package.UnlimitedSemaphore)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛUnlimitedSemaphore;
+[GoMethodHost(typeof(core_package.WatchOptions)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛWatchOptions;
+[GoMethodHost(typeof(core_package.noCopy)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛnoCopy;
+[GoMethodHost(typeof(core_package.parallelWorkGroup)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛparallelWorkGroup;
+[GoMethodHost(typeof(core_package.singleThreadedWorkGroup)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class coreᴛsingleThreadedWorkGroup;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class coreᴛArena {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<T> New<T>(this ref Arena<T> a) => core_package.New⁔<T>(ref a);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<T> NewSlice<T>(this ref Arena<T> a, nint size) => core_package.NewSlice⁔<T>(ref a, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<T> NewSlice1<T>(this ref Arena<T> a, T t) => core_package.NewSlice1⁔<T>(ref a, t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<T> Clone<T>(this ref Arena<T> a, slice<T> t) => core_package.Clone⁔<T>(ref a, t);
+}
+partial class coreᴛBreadthFirstSearchLevel {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Has<K, N>(this ref BreadthFirstSearchLevel<K, N> l, K key) => core_package.Has⁔<K, N>(ref l, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Delete<K, N>(this ref BreadthFirstSearchLevel<K, N> l, K key) => core_package.Delete⁔<K, N>(ref l, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Range<K, N>(this ref BreadthFirstSearchLevel<K, N> l, Func<N, bool> f) => core_package.Range⁔<K, N>(ref l, f);
+}
+partial class coreᴛCompilerOptions {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<CompilerOptions> Clone(this ж<CompilerOptions> Ꮡoptions) => core_package.Clone⁔(Ꮡoptions);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ScriptTarget GetEmitScriptTarget(this ref CompilerOptions options) => core_package.GetEmitScriptTarget⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ModuleKind GetEmitModuleKind(this ref CompilerOptions options) => core_package.GetEmitModuleKind⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ModuleResolutionKind GetModuleResolutionKind(this ref CompilerOptions options) => core_package.GetModuleResolutionKind⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ModuleDetectionKind GetEmitModuleDetectionKind(this ref CompilerOptions options) => core_package.GetEmitModuleDetectionKind⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetResolvePackageJsonExports(this ref CompilerOptions options) => core_package.GetResolvePackageJsonExports⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetResolvePackageJsonImports(this ref CompilerOptions options) => core_package.GetResolvePackageJsonImports⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetAllowImportingTsExtensions(this ref CompilerOptions options) => core_package.GetAllowImportingTsExtensions⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool AllowImportingTsExtensionsFrom(this ref CompilerOptions options, @string fileName) => core_package.AllowImportingTsExtensionsFrom⁔(ref options, fileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetResolveJsonModule(this ref CompilerOptions options) => core_package.GetResolveJsonModule⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ShouldPreserveConstEnums(this ref CompilerOptions options) => core_package.ShouldPreserveConstEnums⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetAllowJS(this ref CompilerOptions options) => core_package.GetAllowJS⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetJSXTransformEnabled(this ref CompilerOptions options) => core_package.GetJSXTransformEnabled⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetStrictOptionValue(this ref CompilerOptions options, Tristate value) => core_package.GetStrictOptionValue⁔(ref options, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<@string> result, bool fromConfig) GetEffectiveTypeRoots(this ref CompilerOptions options, @string currentDirectory) => core_package.GetEffectiveTypeRoots⁔(ref options, currentDirectory);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool UsesWildcardTypes(this ref CompilerOptions options) => core_package.UsesWildcardTypes⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetIsolatedModules(this ref CompilerOptions options) => core_package.GetIsolatedModules⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsIncremental(this ref CompilerOptions options) => core_package.IsIncremental⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetEmitStandardClassFields(this ref CompilerOptions options) => core_package.GetEmitStandardClassFields⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetUseDefineForClassFields(this ref CompilerOptions options) => core_package.GetUseDefineForClassFields⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetEmitDeclarations(this ref CompilerOptions options) => core_package.GetEmitDeclarations⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool GetAreDeclarationMapsEnabled(this ref CompilerOptions options) => core_package.GetAreDeclarationMapsEnabled⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool HasJsonModuleEmitEnabled(this ref CompilerOptions options) => core_package.HasJsonModuleEmitEnabled⁔(ref options);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string GetPathsBasePath(this ref CompilerOptions options, @string currentDirectory) => core_package.GetPathsBasePath⁔(ref options, currentDirectory);
+}
+partial class coreᴛJsxEmit {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this JsxEmit j) => core_package.String⁔(j);
+}
+partial class coreᴛLanguageVariant {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this LanguageVariant i) => core_package.String⁔(i);
+}
+partial class coreᴛLimitedSemaphore {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Action /*release*/ Acquire(this ref LimitedSemaphore s) => core_package.Acquire⁔(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (Action release, bool acquired) TryAcquire(this ref LimitedSemaphore s, context.Context ctx) => core_package.TryAcquire⁔(ref s, ctx);
+}
+partial class coreᴛLinkStore {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<V> Get<K, V>(this ref LinkStore<K, V> s, K key) => core_package.Get⁔<K, V>(ref s, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Has<K, V>(this ref LinkStore<K, V> s, K key) => core_package.Has⁔<K, V>(ref s, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<V> TryGet<K, V>(this ref LinkStore<K, V> s, K key) => core_package.TryGet⁔<K, V>(ref s, key);
+}
+partial class coreᴛModuleKind {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsNonNodeESM(this ModuleKind moduleKind) => core_package.IsNonNodeESM⁔(moduleKind);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool SupportsImportAttributes(this ModuleKind moduleKind) => core_package.SupportsImportAttributes⁔(moduleKind);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ModuleKind i) => core_package.String⁔(i);
+}
+partial class coreᴛModuleResolutionKind {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ModuleResolutionKind m) => core_package.String⁔(m);
+}
+partial class coreᴛNewLineKind {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string GetNewLineCharacter(this NewLineKind newLine) => core_package.GetNewLineCharacter⁔(newLine);
+}
+partial class coreᴛPagedLinkStore {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<V> Get<V>(this ref PagedLinkStore<V> s, uint64 key) => core_package.Get⁔<V>(ref s, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Has<V>(this ref PagedLinkStore<V> s, uint64 key) => core_package.Has⁔<V>(ref s, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<V> TryGet<V>(this ref PagedLinkStore<V> s, uint64 key) => core_package.TryGet⁔<V>(ref s, key);
+}
+partial class coreᴛPattern {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsValid(this ref Pattern p) => core_package.IsValid⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Matches(this ref Pattern p, @string candidate) => core_package.Matches⁔(ref p, candidate);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string MatchedText(this ref Pattern p, @string candidate) => core_package.MatchedText⁔(ref p, candidate);
+}
+partial class coreᴛScriptKind {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ScriptKind i) => core_package.String⁔(i);
+}
+partial class coreᴛScriptTarget {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ScriptTarget i) => core_package.String⁔(i);
+}
+partial class coreᴛStack {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Push<T>(this ref Stack<T> s, T item) => core_package.Push⁔<T>(ref s, item);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static T Pop<T>(this ref Stack<T> s) => core_package.Pop⁔<T>(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static T Peek<T>(this ref Stack<T> s) => core_package.Peek⁔<T>(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Len<T>(this ref Stack<T> s) => core_package.Len⁔<T>(ref s);
+}
+partial class coreᴛTextChange {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string ApplyTo(this TextChange t, @string text) => core_package.ApplyTo⁔(t, text);
+}
+partial class coreᴛTextRange {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Pos(this TextRange t) => core_package.Pos⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint End(this TextRange t) => core_package.End⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Len(this TextRange t) => core_package.Len⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsValid(this TextRange t) => core_package.IsValid⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Contains(this TextRange t, nint pos) => core_package.Contains⁔(t, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ContainsInclusive(this TextRange t, nint pos) => core_package.ContainsInclusive⁔(t, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ContainsExclusive(this TextRange t, nint pos) => core_package.ContainsExclusive⁔(t, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static TextRange WithPos(this TextRange t, nint pos) => core_package.WithPos⁔(t, pos);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static TextRange WithEnd(this TextRange t, nint end) => core_package.WithEnd⁔(t, end);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ContainedBy(this TextRange t, TextRange t2) => core_package.ContainedBy⁔(t, t2);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Overlaps(this TextRange t, TextRange t2) => core_package.Overlaps⁔(t, t2);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Intersects(this TextRange t, TextRange t2) => core_package.Intersects⁔(t, t2);
+}
+partial class coreᴛThrottleGroup {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Go(this ж<ThrottleGroup> Ꮡtg, Func<error> fn) => core_package.Go⁔(Ꮡtg, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Wait(this ref ThrottleGroup tg) => core_package.Wait⁔(ref tg);
+}
+partial class coreᴛTristate {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsTrue(this Tristate t) => core_package.IsTrue⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsTrueOrUnknown(this Tristate t) => core_package.IsTrueOrUnknown⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsFalse(this Tristate t) => core_package.IsFalse⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsFalseOrUnknown(this Tristate t) => core_package.IsFalseOrUnknown⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsUnknown(this Tristate t) => core_package.IsUnknown⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Tristate DefaultIfUnknown(this Tristate t, Tristate value) => core_package.DefaultIfUnknown⁔(t, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error UnmarshalJSON(this ref Tristate t, slice<byte> data) => core_package.UnmarshalJSON⁔(ref t, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) MarshalJSON(this Tristate t) => core_package.MarshalJSON⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this Tristate i) => core_package.String⁔(i);
+}
+partial class coreᴛTypeAcquisition {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ΔEquals(this ж<TypeAcquisition> Ꮡta, ж<TypeAcquisition> Ꮡother) => core_package.ΔEquals⁔(Ꮡta, Ꮡother);
+}
+partial class coreᴛUnlimitedSemaphore {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Action /*release*/ Acquire(this UnlimitedSemaphore s) => core_package.Acquire⁔(s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (Action release, bool acquired) TryAcquire(this UnlimitedSemaphore s, context.Context ctx) => core_package.TryAcquire⁔(s, ctx);
+}
+partial class coreᴛWatchOptions {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static time.Duration WatchInterval(this ж<WatchOptions> Ꮡw) => core_package.WatchInterval⁔(Ꮡw);
+}
+partial class coreᴛnoCopy {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Lock(this ref noCopy _) => core_package.Lock⁔(ref _);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Unlock(this ref noCopy _) => core_package.Unlock⁔(ref _);
+}
+partial class coreᴛparallelWorkGroup {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Queue(this ж<parallelWorkGroup> Ꮡw, Action fn) => core_package.Queue⁔(Ꮡw, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void RunAndWait(this ж<parallelWorkGroup> Ꮡw) => core_package.RunAndWait⁔(Ꮡw);
+}
+partial class coreᴛsingleThreadedWorkGroup {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Queue(this ж<singleThreadedWorkGroup> Ꮡw, Action fn) => core_package.Queue⁔(Ꮡw, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void RunAndWait(this ж<singleThreadedWorkGroup> Ꮡw) => core_package.RunAndWait⁔(Ꮡw);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Action pop(this ж<singleThreadedWorkGroup> Ꮡw) => core_package.pop⁔(Ꮡw);
+}
+// </MethodForwarders>

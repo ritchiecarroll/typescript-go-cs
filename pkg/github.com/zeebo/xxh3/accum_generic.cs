@@ -406,35 +406,43 @@ internal static void accumScalarSeed(ref array<u64> accs, ptr p, ptr secret, u64
         }
 
         accs[0] ^= (u64)((accs[0] >> 47));
-        accs[0] ^= (uint64)(readU64(secret, 128));
+        var evalᴛ1 = readU64(secret, 128);
+        accs[0] ^= (uint64)(evalᴛ1);
         accs[0] *= prime32_1;
 
         accs[1] ^= (u64)((accs[1] >> 47));
-        accs[1] ^= (uint64)(readU64(secret, 136));
+        var evalᴛ2 = readU64(secret, 136);
+        accs[1] ^= (uint64)(evalᴛ2);
         accs[1] *= prime32_1;
 
         accs[2] ^= (u64)((accs[2] >> 47));
-        accs[2] ^= (uint64)(readU64(secret, 144));
+        var evalᴛ3 = readU64(secret, 144);
+        accs[2] ^= (uint64)(evalᴛ3);
         accs[2] *= prime32_1;
 
         accs[3] ^= (u64)((accs[3] >> 47));
-        accs[3] ^= (uint64)(readU64(secret, 152));
+        var evalᴛ4 = readU64(secret, 152);
+        accs[3] ^= (uint64)(evalᴛ4);
         accs[3] *= prime32_1;
 
         accs[4] ^= (u64)((accs[4] >> 47));
-        accs[4] ^= (uint64)(readU64(secret, 160));
+        var evalᴛ5 = readU64(secret, 160);
+        accs[4] ^= (uint64)(evalᴛ5);
         accs[4] *= prime32_1;
 
         accs[5] ^= (u64)((accs[5] >> 47));
-        accs[5] ^= (uint64)(readU64(secret, 168));
+        var evalᴛ6 = readU64(secret, 168);
+        accs[5] ^= (uint64)(evalᴛ6);
         accs[5] *= prime32_1;
 
         accs[6] ^= (u64)((accs[6] >> 47));
-        accs[6] ^= (uint64)(readU64(secret, 176));
+        var evalᴛ7 = readU64(secret, 176);
+        accs[6] ^= (uint64)(evalᴛ7);
         accs[6] *= prime32_1;
 
         accs[7] ^= (u64)((accs[7] >> 47));
-        accs[7] ^= (uint64)(readU64(secret, 184));
+        var evalᴛ8 = readU64(secret, 184);
+        accs[7] ^= (uint64)(evalᴛ8);
         accs[7] *= prime32_1;
     }
 
@@ -625,35 +633,43 @@ internal static void accumBlockScalarSeed(ref array<u64> accs, ptr p, ptr secret
     }
 
     accs[0] ^= (u64)((accs[0] >> 47));
-    accs[0] ^= (uint64)(readU64(secret, 128));
+    var evalᴛ1 = readU64(secret, 128);
+    accs[0] ^= (uint64)(evalᴛ1);
     accs[0] *= prime32_1;
 
     accs[1] ^= (u64)((accs[1] >> 47));
-    accs[1] ^= (uint64)(readU64(secret, 136));
+    var evalᴛ2 = readU64(secret, 136);
+    accs[1] ^= (uint64)(evalᴛ2);
     accs[1] *= prime32_1;
 
     accs[2] ^= (u64)((accs[2] >> 47));
-    accs[2] ^= (uint64)(readU64(secret, 144));
+    var evalᴛ3 = readU64(secret, 144);
+    accs[2] ^= (uint64)(evalᴛ3);
     accs[2] *= prime32_1;
 
     accs[3] ^= (u64)((accs[3] >> 47));
-    accs[3] ^= (uint64)(readU64(secret, 152));
+    var evalᴛ4 = readU64(secret, 152);
+    accs[3] ^= (uint64)(evalᴛ4);
     accs[3] *= prime32_1;
 
     accs[4] ^= (u64)((accs[4] >> 47));
-    accs[4] ^= (uint64)(readU64(secret, 160));
+    var evalᴛ5 = readU64(secret, 160);
+    accs[4] ^= (uint64)(evalᴛ5);
     accs[4] *= prime32_1;
 
     accs[5] ^= (u64)((accs[5] >> 47));
-    accs[5] ^= (uint64)(readU64(secret, 168));
+    var evalᴛ6 = readU64(secret, 168);
+    accs[5] ^= (uint64)(evalᴛ6);
     accs[5] *= prime32_1;
 
     accs[6] ^= (u64)((accs[6] >> 47));
-    accs[6] ^= (uint64)(readU64(secret, 176));
+    var evalᴛ7 = readU64(secret, 176);
+    accs[6] ^= (uint64)(evalᴛ7);
     accs[6] *= prime32_1;
 
     accs[7] ^= (u64)((accs[7] >> 47));
-    accs[7] ^= (uint64)(readU64(secret, 184));
+    var evalᴛ8 = readU64(secret, 184);
+    accs[7] ^= (uint64)(evalᴛ8);
     accs[7] *= prime32_1;
 }
 

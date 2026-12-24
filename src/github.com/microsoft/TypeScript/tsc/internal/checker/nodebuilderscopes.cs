@@ -5,7 +5,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using debug = go.github.com.microsoft.TypeScript.tsc.@internal.debug_package;
 using nodebuilder = go.github.com.microsoft.TypeScript.tsc.@internal.nodebuilder_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
@@ -18,7 +17,7 @@ internal static Action cloneNodeBuilderContext(ж<NodeBuilderContext> context) {
     var restoreNamesByTextʗ1 = restoreNamesByText;
     var restoreNamesByTextNextNameCountʗ1 = restoreNamesByTextNextNameCount;
     var restoreSymbolListʗ1 = restoreSymbolList;
-    return () => {
+    return [GoFunc("cloneNodeBuilderContext.func1")] () => {
         restoreNamesʗ1();
         restoreNamesByTextʗ1();
         restoreNamesByTextNextNameCountʗ1();
@@ -31,16 +30,14 @@ partial struct localsRecord {
     internal ж<ast.Symbol> oldSymbol;
 }
 
-} partial class checkerᴛNodeBuilderImpl {
-
-internal static Action addSymbolTypeToContext(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Symbol> symbol, ж<Type> t) {
+internal static Action addSymbolTypeToContext⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Symbol> symbol, ж<Type> t) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     var id = ast.GetSymbolId(symbol);
     var (oldType, oldTypeExists) = b.ctx.enclosingSymbolTypes[id, ꟷ];
     b.ctx.enclosingSymbolTypes[id] = t;
     var oldTypeʗ1 = oldType;
-    return () => {
+    return [GoFunc("(*NodeBuilderImpl).addSymbolTypeToContext.func1")] () => {
         if (oldTypeExists) {
             Ꮡb.Value.ctx.enclosingSymbolTypes[id] = oldTypeʗ1;
         } else {
@@ -49,7 +46,7 @@ internal static Action addSymbolTypeToContext(this ж<NodeBuilderImpl> Ꮡb, ж<
     };
 }
 
-internal static (slice<ж<ast.Symbol>> expandedParams, Action cleanup) enterSignatureScope(this ж<NodeBuilderImpl> Ꮡb, ж<Signature> Ꮡsignature) {
+internal static (slice<ж<ast.Symbol>> expandedParams, Action cleanup) enterSignatureScope⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<Signature> Ꮡsignature) {
     slice<ж<ast.Symbol>> expandedParams = default;
     Action cleanup = default;
     ref var b = ref Ꮡb.DerefOrNull();
@@ -60,7 +57,7 @@ internal static (slice<ж<ast.Symbol>> expandedParams, Action cleanup) enterSign
     return (expandedParams, cleanup);
 }
 
-internal static Action enterNewScope(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> declaration, slice<ж<ast.Symbol>> expandedParams, slice<ж<Type>> typeParameters, slice<ж<ast.Symbol>> originalParameters, ж<TypeMapper> Ꮡmapper) {
+internal static Action enterNewScope⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> declaration, slice<ж<ast.Symbol>> expandedParams, slice<ж<Type>> typeParameters, slice<ж<ast.Symbol>> originalParameters, ж<TypeMapper> Ꮡmapper) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var mapper = ref Ꮡmapper.DerefOrNull();
 
@@ -73,74 +70,78 @@ internal static Action enterNewScope(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node>
         b.ctx.mapper = Ꮡmapper;
     }
     if (b.ctx.enclosingDeclaration != nil && declaration != nil) {
-        Action pushFakeScope(@string kindʗp, Action<Action<@string, ж<ast.Symbol>>> addAll) {
+        [GoFunc("(*NodeBuilderImpl).enterNewScope.func1")] Action pushFakeScope(@string kindʗp, Action<Action<@string, ж<ast.Symbol>>> addAll) {
             ref var kind = ref heap(kindʗp, out var Ꮡkind);
             debug.Assert(Ꮡb.Value.ctx.enclosingDeclaration != nil);
-            ref var existingFakeScope = ref heap<ж<ast.Node>>(out var ᏑexistingFakeScope);
+            ж<ast.Node> existingFakeScope = default;
             if (Ꮡb.Value.links.Has(Ꮡb.Value.ctx.enclosingDeclaration)) {
                 var links = Ꮡb.Value.links.Get(Ꮡb.Value.ctx.enclosingDeclaration);
                 if (links.fakeScopeForSignatureDeclaration != nil && links.fakeScopeForSignatureDeclaration.Value == kind) {
-                    ᏑexistingFakeScope.ValueSlot = Ꮡb.Value.ctx.enclosingDeclaration;
+                    existingFakeScope = Ꮡb.Value.ctx.enclosingDeclaration;
                 }
             }
-            if (ᏑexistingFakeScope.ValueSlot == nil && Ꮡb.Value.ctx.enclosingDeclaration.Parent != nil) {
+            if (existingFakeScope == nil && Ꮡb.Value.ctx.enclosingDeclaration.Parent != nil) {
                 if (Ꮡb.Value.links.Has(Ꮡb.Value.ctx.enclosingDeclaration.Parent)) {
                     var links = Ꮡb.Value.links.Get(Ꮡb.Value.ctx.enclosingDeclaration.Parent);
                     if (links.fakeScopeForSignatureDeclaration != nil && links.fakeScopeForSignatureDeclaration.Value == kind) {
-                        ᏑexistingFakeScope.ValueSlot = Ꮡb.Value.ctx.enclosingDeclaration.Parent;
+                        existingFakeScope = Ꮡb.Value.ctx.enclosingDeclaration.Parent;
                     }
                 }
             }
-            debug.Assert(ᏑexistingFakeScope.ValueSlot == nil || ast.IsBlock(ᏑexistingFakeScope.ValueSlot));
+            debug.Assert(existingFakeScope == nil || ast.IsBlock(existingFakeScope));
 
-            ref var locals = ref heap<ast.SymbolTable>(out var Ꮡlocals);
-            if (ᏑexistingFakeScope.ValueSlot != nil) {
-                Ꮡlocals.ValueSlot = ᏑexistingFakeScope.ValueSlot.Locals();
+            ast.SymbolTable locals = default;
+            if (existingFakeScope != nil) {
+                locals = existingFakeScope.Locals();
             }
-            if (Ꮡlocals.ValueSlot == nil) {
-                Ꮡlocals.ValueSlot = new ast.SymbolTable(0);
+            if (locals == nil) {
+                locals = new ast.SymbolTable(0);
             }
             ref var newLocals = ref heap<slice<@string>>(slice<@string>([]), out var ᏑnewLocals);
             ref var oldLocals = ref heap<slice<localsRecord>>(slice<localsRecord>([]), out var ᏑoldLocals);
-            addAll((@string name, ж<ast.Symbol> symbol) => {
-                if (ᏑexistingFakeScope.ValueSlot != nil) {
-                    var (oldSymbol, ok) = Ꮡlocals.ValueSlot[name, ꟷ];
+            var existingFakeScopeʗ1 = existingFakeScope;
+            var localsʗ1 = locals;
+            addAll([GoFunc("(*NodeBuilderImpl).enterNewScope.func1.1")] (@string name, ж<ast.Symbol> symbol) => {
+                if (existingFakeScopeʗ1 != nil) {
+                    var (oldSymbol, ok) = localsʗ1[name, ꟷ];
                     if (!ok || oldSymbol == nil) {
                         ᏑnewLocals.ValueSlot = append(ᏑnewLocals.ValueSlot, name);
                     } else {
                         ᏑoldLocals.ValueSlot = append(ᏑoldLocals.ValueSlot, new localsRecord(name, oldSymbol));
                     }
                 }
-                Ꮡlocals.ValueSlot[name] = symbol;
+                localsʗ1[name] = symbol;
             });
 
-            if (ᏑexistingFakeScope.ValueSlot == nil) {
-                var fakeScope = Ꮡb.Value.f.NewBlock(Ꮡb.Value.f.NewNodeList([]), false);
+            if (existingFakeScope == nil) {
+                var evalᴛ1 = Ꮡb.Value.f.NewNodeList([]);
+                var fakeScope = Ꮡb.Value.f.NewBlock(evalᴛ1, false);
                 Ꮡb.Value.links.Get(fakeScope).fakeScopeForSignatureDeclaration = Ꮡkind;
                 var data = fakeScope.LocalsContainerData();
-                data.Locals = Ꮡlocals.ValueSlot;
+                data.Locals = locals;
                 fakeScope.Parent = Ꮡb.Value.ctx.enclosingDeclaration;
                 Ꮡb.Value.ctx.enclosingDeclaration = fakeScope;
                 return default;
             } else {
-                var undo = () => {
+                var localsʗ2 = locals;
+                var undo = [GoFunc("(*NodeBuilderImpl).enterNewScope.func1.2")] () => {
                     foreach (var (_, s) in range(ᏑnewLocals.ValueSlot)) {
-                        delete(Ꮡlocals.ValueSlot, s);
+                        delete(localsʗ2, s);
                     }
                     foreach (var (_, s) in range(ᏑoldLocals.ValueSlot)) {
-                        Ꮡlocals.ValueSlot[s.name] = s.oldSymbol;
+                        localsʗ2[s.name] = s.oldSymbol;
                     }
                 };
                 return undo;
             }
         }
 
-        if (expandedParams == nil || !core.Some(expandedParams, (ж<ast.Symbol> p) => p != nil)) {
+        if (expandedParams == nil || !core.Some(expandedParams, [GoFunc("(*NodeBuilderImpl).enterNewScope.func2")] (ж<ast.Symbol> p) => p != nil)) {
             cleanupParams = default;
         } else {
             var expandedParamsʗ1 = expandedParams;
             var originalParametersʗ1 = originalParameters;
-            cleanupParams = pushFakeScope("params", (Action<@string, ж<ast.Symbol>> add) => {
+            cleanupParams = pushFakeScope("params", [GoFunc("(*NodeBuilderImpl).enterNewScope.func3")] (Action<@string, ж<ast.Symbol>> add) => {
                 if (expandedParamsʗ1 == nil) {
                     return;
                 }
@@ -153,12 +154,12 @@ internal static Action enterNewScope(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node>
                         if (originalParam != nil) {
                             add(originalParam.Name, originalParam);
                         }
-                    } else 
-                    if (!core.Some(param.Declarations, (ж<ast.Node> d) => {
+                    } else {
+                        if (!core.Some(param.Declarations, [GoFunc("(*NodeBuilderImpl).enterNewScope.func3.1")] (ж<ast.Node> d) => {
                         ref var bindElement = ref heap<Action<ж<ast.BindingElement>>>(out var ᏑbindElement);
                         ref var bindPattern = ref heap<Action<ж<ast.BindingPattern>>>(out var ᏑbindPattern);
 
-                        var bindPatternWorker = (ж<ast.BindingPattern> p) => {
+                        var bindPatternWorker = [GoFunc("(*NodeBuilderImpl).enterNewScope.func3.1.1")] (ж<ast.BindingPattern> p) => {
                             foreach (var (_, e) in range((~p).Elements.Nodes)) {
                                 switch (e.Kind) {
                                 case var ᴛ when ᴛ == ast.KindOmittedExpression: {
@@ -176,12 +177,13 @@ internal static Action enterNewScope(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node>
                             }
                         };
 
-                        var bindElementWorker = (ж<ast.BindingElement> e) => {
+                        var bindElementWorker = [GoFunc("(*NodeBuilderImpl).enterNewScope.func3.1.2")] (ж<ast.BindingElement> e) => {
                             if (e.Name() != nil && ast.IsBindingPattern(e.Name())) {
                                 ᏑbindPattern.ValueSlot(e.Name().AsBindingPattern());
                                 return;
                             }
-                            var symbol = Ꮡb.Value.ch.getSymbolOfDeclaration(e.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+                            var evalᴛ2 = e.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+                            var symbol = Ꮡb.Value.ch.getSymbolOfDeclaration(evalᴛ2);
                             if (symbol != nil) {
                                 add(symbol.Name, symbol);
                             }
@@ -195,15 +197,16 @@ internal static Action enterNewScope(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node>
                         }
                         return false;
                     })) {
-                        add(param.Name, param);
+                            add(param.Name, param);
+                        }
                     }
                 }
             });
         }
 
-        if ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsGenerateNamesForShadowedTypeParams) != 0 && typeParameters != nil && core.Some(typeParameters, (ж<Type> p) => p != nil)) {
+        if ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsGenerateNamesForShadowedTypeParams) != 0 && typeParameters != nil && core.Some(typeParameters, [GoFunc("(*NodeBuilderImpl).enterNewScope.func4")] (ж<Type> p) => p != nil)) {
             var typeParametersʗ1 = typeParameters;
-            cleanupTypeParams = pushFakeScope("typeParams", (Action<@string, ж<ast.Symbol>> add) => {
+            cleanupTypeParams = pushFakeScope("typeParams", [GoFunc("(*NodeBuilderImpl).enterNewScope.func5")] (Action<@string, ж<ast.Symbol>> add) => {
                 if (typeParametersʗ1 == nil) {
                     return;
                 }
@@ -223,7 +226,7 @@ internal static Action enterNewScope(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node>
     var cleanupTypeParamsʗ1 = cleanupTypeParams;
     var oldEnclosingDeclʗ1 = oldEnclosingDecl;
     var oldMapperʗ1 = oldMapper;
-    return () => {
+    return [GoFunc("(*NodeBuilderImpl).enterNewScope.func6")] () => {
         if (cleanupParamsʗ1 != nil) {
             cleanupParamsʗ1();
         }
@@ -236,4 +239,4 @@ internal static Action enterNewScope(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node>
     };
 }
 
-} // end checkerᴛNodeBuilderImpl
+} // end checker_package

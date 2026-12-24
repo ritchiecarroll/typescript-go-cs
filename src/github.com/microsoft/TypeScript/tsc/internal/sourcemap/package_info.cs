@@ -10,10 +10,15 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using iter = go.iter_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.sourcemap_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -43,6 +48,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.sourcemap_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
 [assembly: GoFieldAccess(typeof(ECMALineInfo))]
@@ -60,15 +70,20 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.sourcemap_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/decoder.go", "decoder.cs", "ABUmsgACEIIAFzSCxoKmgqaCpoKmgoKCgtyCgoKEgoKCpoSCpoKCgoKUgqaClIKClIKUgqaCgpSClIKmgoKUgqaCgoKClIKmgsqmpoKCgoKCgoKCpoKCpoKmgoKmgqaCpoKCgoKCgoKogoKCqJaCqISWgqbGgpSkpKSkpA==", "76-82:1")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/generator.go", "generator.cs", "AEKEAYIACRCWgt6CgoKCgoKUpqiigpSClIKogoKCgoKClJSmgqqCAAIQggACEoKmjIKUqIKCgoSUgoLKooKohIKCgoKolISWgrqClISCloKWgpSEgrimooSCgoKCgqaCgoKCgoKCzKKClIKUgoKCqKKClIKUgpSClIKUgpSCqKKClIKUgpSClIKUgpSClIKoooKCgpSCgpQAChaCgoKUqIKmgoKCgoKCgoKCxoKUpKSkpKQ=", "", "", "213=isBacktrackingSourcePosition/1/1/1;314=String/1/1/6,Clone/1/1/7")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/lineinfo.go", "lineinfo.cs", "AA0UgvyCpoKCgoKUlA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/source_mapper.go", "source_mapper.cs", "ACZEggANIoKCgoKUlIKGgoKCpoKCloKEgoKCAAcSgoKCgt647oKogoKUgoLclIKCgpQAAhCChpwAEB6ygpSCppiCpoKCqNyygpSCgpSClIKYgqaCgqj8ooKCgoKCqLiCgpSCgoKCpqaCgoSogqamgoKCgpSClKaCgqiCgoKUgpSCgpSUgpSCgqY=", "61-63:1;132-135:2;136-140:3;145-147:4;148-152:5;177-179:1;209-211:1;265-265:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/decoder.go", "decoder.cs", "ABImsgACEIIAFTSCpoKmgqaCpoKmgoKCgtyCgoKEgoKCpoSCpoKCkoKUgqaClJKClIKUgqaSgpSClIKmkoKUgqaCgpKClIKmgsqmpoKCgoKCgoKCpoKCpoKmgoKmgqaCpoKCgoKCgoKogoKCqJaCqISWgqamgpSkpKSkpA==", "76-82:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/generator.go", "generator.cs", "AEGEAYIABxCWgt6CgoKCgoKUpqiigpSClIKogoKCgoKClJSmgqqCAAIQggACEoKmjIKUqIKCgoSUgoLKooKohIKCgoKolISWgrqClISCloKWgpSEgrimooSCgoKCgqaCgoKCgoKCzKKClIKUgoKCqKKClIKUgpSClIKUgpSCqKKClIKUgpSClIKUgpSClIKoooKCgpSCgpQADBaCgoKUqIKmgoKCgoKCgoKCpoKUpKSkpKQ=", "", "", "210=isBacktrackingSourcePosition/1/1/1;311=String/1/1/6,Clone/1/1/7")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/lineinfo.go", "lineinfo.cs", "AAwUgtyCpoKCgoKUlA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/source_mapper.go", "source_mapper.cs", "ACNEggALIoKCgoKUlIKGgoKCpoKCloKAgICghIKCggAHEoKCgoLeuNyQgoKogoKUgoLclIKCgpQAAhCChpwADh6ygpSCppiCpoKCqNyygpSSgpSClIKYgqaCgqjcgoKCgoKCqLiCgpSCgoKCpqaCgoSogqamgoKCgpSClKaCgqiCgoKUgpSCgpSUgpSCgqY=", "61-63:1;76-111:2;132-135:3;136-140:4;145-147:5;148-152:6;177-179:1;209-211:1;265-265:1")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/sourcemap/util.go", "util.cs", "AAkWooKCgoKCgpSClIK4")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.sourcemap_package;
+using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
+using iter = go.iter_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("sourcemap", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/sourcemap")]
 public static partial class sourcemap_package
 {
@@ -84,7 +99,7 @@ public static partial class sourcemap_package
     public partial struct DocumentPosition {}
     public partial struct DocumentPositionMapper {}
     public partial struct ECMALineInfo {}
-    public partial struct Generator {}
+    [GoBoxViews] public partial struct Generator {}
     public partial struct MappedPosition {}
     public partial struct Mapping {}
     public partial struct MappingsDecoder {}
@@ -122,10 +137,67 @@ public static partial class sourcemap_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(sourcemap_package.DocumentPositionMapper)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sourcemapᴛDocumentPositionMapper;
-[GoMethodHost(typeof(sourcemap_package.ECMALineInfo)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sourcemapᴛECMALineInfo;
-[GoMethodHost(typeof(sourcemap_package.Generator)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sourcemapᴛGenerator;
-[GoMethodHost(typeof(sourcemap_package.MappedPosition)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sourcemapᴛMappedPosition;
-[GoMethodHost(typeof(sourcemap_package.Mapping)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sourcemapᴛMapping;
-[GoMethodHost(typeof(sourcemap_package.MappingsDecoder)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sourcemapᴛMappingsDecoder;
+[GoMethodHost(typeof(sourcemap_package.DocumentPositionMapper)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sourcemapᴛDocumentPositionMapper;
+[GoMethodHost(typeof(sourcemap_package.ECMALineInfo)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sourcemapᴛECMALineInfo;
+[GoMethodHost(typeof(sourcemap_package.Generator)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sourcemapᴛGenerator;
+[GoMethodHost(typeof(sourcemap_package.MappedPosition)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sourcemapᴛMappedPosition;
+[GoMethodHost(typeof(sourcemap_package.Mapping)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sourcemapᴛMapping;
+[GoMethodHost(typeof(sourcemap_package.MappingsDecoder)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sourcemapᴛMappingsDecoder;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class sourcemapᴛDocumentPositionMapper {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DocumentPosition> GetSourcePosition(this ж<DocumentPositionMapper> Ꮡd, ж<DocumentPosition> Ꮡloc) => sourcemap_package.GetSourcePosition⁔(Ꮡd, Ꮡloc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DocumentPosition> GetGeneratedPosition(this ж<DocumentPositionMapper> Ꮡd, ж<DocumentPosition> Ꮡloc) => sourcemap_package.GetGeneratedPosition⁔(Ꮡd, Ꮡloc);
+}
+partial class sourcemapᴛECMALineInfo {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint LineCount(this ref ECMALineInfo li) => sourcemap_package.LineCount⁔(ref li);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string LineText(this ref ECMALineInfo li, nint line) => sourcemap_package.LineText⁔(ref li, line);
+}
+partial class sourcemapᴛGenerator {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> Sources(this ref Generator gen) => sourcemap_package.Sources⁔(ref gen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static SourceIndex AddSource(this ref Generator gen, @string fileName) => sourcemap_package.AddSource⁔(ref gen, fileName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetSourceContent(this ref Generator gen, SourceIndex sourceIndex, @string contentʗp) => sourcemap_package.SetSourceContent⁔(ref gen, sourceIndex, contentʗp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static NameIndex AddName(this ref Generator gen, @string name) => sourcemap_package.AddName⁔(ref gen, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool isNewGeneratedPosition(this ref Generator gen, nint generatedLine, core.UTF16Offset generatedCharacter) => sourcemap_package.isNewGeneratedPosition⁔(ref gen, generatedLine, generatedCharacter);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool isBacktrackingSourcePosition(this ref Generator gen, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter) => sourcemap_package.isBacktrackingSourcePosition⁔(ref gen, sourceIndex, sourceLine, sourceCharacter);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool shouldCommitMapping(this ref Generator gen) => sourcemap_package.shouldCommitMapping⁔(ref gen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void appendMappingCharCode(this ж<Generator> Ꮡgen, rune charCode) => sourcemap_package.appendMappingCharCode⁔(Ꮡgen, charCode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void appendBase64VLQ(this ж<Generator> Ꮡgen, nint inValue) => sourcemap_package.appendBase64VLQ⁔(Ꮡgen, inValue);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void commitPendingMapping(this ж<Generator> Ꮡgen) => sourcemap_package.commitPendingMapping⁔(Ꮡgen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void addMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter, NameIndex nameIndex) => sourcemap_package.addMapping⁔(Ꮡgen, generatedLine, generatedCharacter, sourceIndex, sourceLine, sourceCharacter, nameIndex);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error AddGeneratedMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter) => sourcemap_package.AddGeneratedMapping⁔(Ꮡgen, generatedLine, generatedCharacter);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error AddSourceMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter) => sourcemap_package.AddSourceMapping⁔(Ꮡgen, generatedLine, generatedCharacter, sourceIndex, sourceLine, sourceCharacter);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error AddNamedSourceMapping(this ж<Generator> Ꮡgen, nint generatedLine, core.UTF16Offset generatedCharacter, SourceIndex sourceIndex, nint sourceLine, core.UTF16Offset sourceCharacter, NameIndex nameIndex) => sourcemap_package.AddNamedSourceMapping⁔(Ꮡgen, generatedLine, generatedCharacter, sourceIndex, sourceLine, sourceCharacter, nameIndex);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<RawSourceMap> RawSourceMap(this ж<Generator> Ꮡgen) => sourcemap_package.RawSourceMap⁔(Ꮡgen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<byte> bytes(this ж<Generator> Ꮡgen) => sourcemap_package.bytes⁔(Ꮡgen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ж<Generator> Ꮡgen) => sourcemap_package.String⁔(Ꮡgen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Base64DataURL(this ж<Generator> Ꮡgen) => sourcemap_package.Base64DataURL⁔(Ꮡgen);
+}
+partial class sourcemapᴛMappedPosition {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool isSourceMappedPosition(this ref MappedPosition m) => sourcemap_package.isSourceMappedPosition⁔(ref m);
+}
+partial class sourcemapᴛMapping {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ΔEquals(this ж<Mapping> Ꮡm, ж<Mapping> Ꮡother) => sourcemap_package.ΔEquals⁔(Ꮡm, Ꮡother);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsSourceMapping(this ref Mapping m) => sourcemap_package.IsSourceMapping⁔(ref m);
+}
+partial class sourcemapᴛMappingsDecoder {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string MappingsString(this ref MappingsDecoder d) => sourcemap_package.MappingsString⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Pos(this ref MappingsDecoder d) => sourcemap_package.Pos⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Error(this ref MappingsDecoder d) => sourcemap_package.Error⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Mapping> State(this ref MappingsDecoder d) => sourcemap_package.State⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static iter.Seq<ж<Mapping>> Values(this ж<MappingsDecoder> Ꮡd) => sourcemap_package.Values⁔(Ꮡd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Mapping> value, bool done) Next(this ref MappingsDecoder d) => sourcemap_package.Next⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Mapping> captureMapping(this ref MappingsDecoder d, bool hasSource, bool hasName) => sourcemap_package.captureMapping⁔(ref d, hasSource, hasName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<Mapping>, bool) stopIterating(this ref MappingsDecoder d) => sourcemap_package.stopIterating⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void setError(this ref MappingsDecoder d, @string err) => sourcemap_package.setError⁔(ref d, err);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<Mapping>, bool) setErrorAndStopIterating(this ref MappingsDecoder d, @string err) => sourcemap_package.setErrorAndStopIterating⁔(ref d, err);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool hasReportedError(this ref MappingsDecoder d) => sourcemap_package.hasReportedError⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool isSourceMappingSegmentEnd(this ref MappingsDecoder d) => sourcemap_package.isSourceMappingSegmentEnd⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint base64VLQFormatDecode(this ref MappingsDecoder d) => sourcemap_package.base64VLQFormatDecode⁔(ref d);
+}
+// </MethodForwarders>

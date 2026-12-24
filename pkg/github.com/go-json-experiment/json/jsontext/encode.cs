@@ -12,8 +12,7 @@ using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_packag
 using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 using go.github.com.go_json_experiment.json.@internal;
 using go.math;
-using ꓸꓸꓸOptions = Span<Options>;
-using static jsontext_package;
+using ꓸꓸꓸOptions = variadic<Options>;
 
 partial class jsontext_package {
 
@@ -38,17 +37,15 @@ partial struct encodeBuffer {
 }
 
 public static ж<Encoder> NewEncoder(io.Writer w, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+    var opts = optsʗp;
 
     var e = @new<Encoder>();
     e.Reset(w, opts.ꓸꓸꓸ);
     return e;
 }
 
-} partial class jsontextᴛEncoder {
-
-public static void Reset(this ж<Encoder> Ꮡe, io.Writer w, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+internal static void Reset⁔(/*this*/ ж<Encoder> Ꮡe, io.Writer w, params ꓸꓸꓸOptions optsʗp) {
+    var opts = optsʗp;
     ref var e = ref Ꮡe.DerefOrNull();
 
     switch (ᐧ) {
@@ -72,10 +69,8 @@ public static void Reset(this ж<Encoder> Ꮡe, io.Writer w, params ꓸꓸꓸOpt
     e.s.reset(b, w, opts.ꓸꓸꓸ);
 }
 
-} partial class jsontextᴛencoderState {
-
-internal static void reset(this ref encoderState e, slice<byte> b, io.Writer w, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+internal static void reset⁔(/*this*/ ref encoderState e, slice<byte> b, io.Writer w, params ꓸꓸꓸOptions optsʗp) {
+    var opts = optsʗp;
 
     e.state.reset();
     e.encodeBuffer = new encodeBuffer(Buf: b, wr: w, availBuffer: e.availBuffer, bufStats: e.bufStats);
@@ -90,21 +85,17 @@ internal static void reset(this ref encoderState e, slice<byte> b, io.Writer w, 
     }
 }
 
-} partial class jsontextᴛEncoder {
-
-public static Options Options(this ж<Encoder> Ꮡe) {
+internal static Options Options⁔(/*this*/ ж<Encoder> Ꮡe) {
     return new jsonopts.StructжOptions(Ꮡe.Ꮡs.ᏑStruct);
 }
 
-} partial class jsontextᴛencoderState {
+internal static ж<jsonopts.Struct> options⁔(/*this*/ ж<encoderState> Ꮡe) { return Ꮡe.ᏑStruct; }
 
-internal static ж<jsonopts.Struct> options(this ж<encoderState> Ꮡe) { return Ꮡe.ᏑStruct; }
-
-public static bool NeedFlush(this ref encoderState e) {
+internal static bool NeedFlush⁔(/*this*/ ref encoderState e) {
     return e.wr != nil && (e.Tokens.Depth() == 1 || len(e.Buf) > 3 * cap(e.Buf) / 4);
 }
 
-public static error Flush(this ref encoderState e) {
+internal static partial error Flush⁔(/*this*/ ref encoderState e) {
     if (e.wr == nil || e.avoidFlush()) {
         return default;
     }
@@ -148,16 +139,11 @@ public static error Flush(this ref encoderState e) {
 
     return default;
 }
+internal static int64 offsetAt⁔(/*this*/ ref encodeBuffer e, nint pos) { return e.baseOffset + (int64)pos; }
+internal static int64 previousOffsetEnd⁔(/*this*/ ref encodeBuffer e) { return e.baseOffset + (int64)len(e.Buf); }
+internal static slice<byte> unflushedBuffer⁔(/*this*/ ref encodeBuffer e) { return e.Buf; }
 
-} partial class jsontextᴛencodeBuffer {
-
-internal static int64 offsetAt(this ref encodeBuffer e, nint pos) { return e.baseOffset + (int64)pos; }
-internal static int64 previousOffsetEnd(this ref encodeBuffer e) { return e.baseOffset + (int64)len(e.Buf); }
-internal static slice<byte> unflushedBuffer(this ref encodeBuffer e) { return e.Buf; }
-
-} partial class jsontextᴛencoderState {
-
-internal static bool avoidFlush(this ref encoderState e) {
+internal static bool avoidFlush⁔(/*this*/ ref encoderState e) {
     switch (ᐧ) {
     case {} when e.Tokens.Last.Length() is 0: {
         return true;
@@ -178,7 +164,7 @@ internal static bool avoidFlush(this ref encoderState e) {
     return false;
 }
 
-public static bool UnwriteEmptyObjectMember(this ref encoderState e, ж<@string> ᏑprevName) {
+internal static bool UnwriteEmptyObjectMember⁔(/*this*/ ref encoderState e, ж<@string> ᏑprevName) {
     ref var prevName = ref ᏑprevName.DerefOrNull();
 
     var last = e.Tokens.Last; if (!last.isObject() || !last.NeedObjectName() || last.Length() == 0) {
@@ -239,7 +225,7 @@ public static bool UnwriteEmptyObjectMember(this ref encoderState e, ж<@string>
     return true;
 }
 
-public static @string UnwriteOnlyObjectMemberName(this ref encoderState e) {
+internal static @string UnwriteOnlyObjectMemberName⁔(/*this*/ ref encoderState e) {
     var last = e.Tokens.Last; if (!last.isObject() || last.Length() != 1) {
         throw panic("BUG: must be called on an object after writing first name");
     }
@@ -259,15 +245,10 @@ public static @string UnwriteOnlyObjectMemberName(this ref encoderState e) {
     return name;
 }
 
-} partial class jsontextᴛEncoder {
-
-public static error WriteToken(this ж<Encoder> Ꮡe, Token t) {
+internal static error WriteToken⁔(/*this*/ ж<Encoder> Ꮡe, Token t) {
     return Ꮡe.Ꮡs.WriteToken(t);
 }
-
-} partial class jsontextᴛencoderState {
-
-public static error WriteToken(this ж<encoderState> Ꮡe, Token t) {
+internal static error WriteToken⁔(/*this*/ ж<encoderState> Ꮡe, Token t) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     var k = t.Kind();
@@ -373,7 +354,7 @@ public static error WriteToken(this ж<encoderState> Ꮡe, Token t) {
     return default;
 }
 
-public static error AppendRaw(this ж<encoderState> Ꮡe, Kind k, bool safeASCII, Func<slice<byte>, (slice<byte>, error)> appendFn) {
+internal static error AppendRaw⁔(/*this*/ ж<encoderState> Ꮡe, Kind k, bool safeASCII, Func<slice<byte>, (slice<byte>, error)> appendFn) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     var b = e.Buf;
@@ -442,15 +423,10 @@ public static error AppendRaw(this ж<encoderState> Ꮡe, Kind k, bool safeASCII
     return default;
 }
 
-} partial class jsontextᴛEncoder {
-
-public static error WriteValue(this ж<Encoder> Ꮡe, Value v) {
+internal static error WriteValue⁔(/*this*/ ж<Encoder> Ꮡe, Value v) {
     return Ꮡe.Ꮡs.WriteValue(v);
 }
-
-} partial class jsontextᴛencoderState {
-
-public static error WriteValue(this ж<encoderState> Ꮡe, Value v) {
+internal static error WriteValue⁔(/*this*/ ж<encoderState> Ꮡe, Value v) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     e.maxValue |= (nint)(len(v));
@@ -539,7 +515,7 @@ public static error WriteValue(this ж<encoderState> Ꮡe, Value v) {
     return default;
 }
 
-public static nint /*n*/ CountNextDelimWhitespace(this ref encoderState e) {
+internal static nint /*n*/ CountNextDelimWhitespace⁔(/*this*/ ref encoderState e) {
     nint n = default;
 
     Kind next = /* Kind('"') */ 34;
@@ -564,7 +540,7 @@ public static nint /*n*/ CountNextDelimWhitespace(this ref encoderState e) {
     return n;
 }
 
-internal static slice<byte> appendWhitespace(this ref encoderState e, slice<byte> b, Kind next) {
+internal static slice<byte> appendWhitespace⁔(/*this*/ ref encoderState e, slice<byte> b, Kind next) {
     var delim = e.Tokens.needDelim(next); if (delim == ':') {
         if (e.Flags.Get(jsonflags.SpaceAfterColon)) {
             b = append(b, (byte)' ');
@@ -580,7 +556,7 @@ internal static slice<byte> appendWhitespace(this ref encoderState e, slice<byte
     return b;
 }
 
-public static slice<byte> AppendIndent(this ref encoderState e, slice<byte> b, nint n) {
+internal static slice<byte> AppendIndent⁔(/*this*/ ref encoderState e, slice<byte> b, nint n) {
     if (n == 0) {
         return b;
     }
@@ -592,7 +568,7 @@ public static slice<byte> AppendIndent(this ref encoderState e, slice<byte> b, n
     return b;
 }
 
-internal static (slice<byte>, nint, error) reformatValue(this ж<encoderState> Ꮡe, slice<byte> dst, Value src, nint depth) {
+internal static (slice<byte>, nint, error) reformatValue⁔(/*this*/ ж<encoderState> Ꮡe, slice<byte> dst, Value src, nint depth) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     if (len(src) == 0) {
@@ -651,120 +627,114 @@ internal static (slice<byte>, nint, error) reformatValue(this ж<encoderState> �
 
 }
 
-internal static (slice<byte>, nint, error) reformatObject(this ж<encoderState> Ꮡe, slice<byte> dst, Value src, nint depth) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var e = ref Ꮡe.DerefOrNull();
+internal static (slice<byte>, nint, error) reformatObject⁔(/*this*/ ж<encoderState> Ꮡe, slice<byte> dst, Value src, nint depth) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var e = ref Ꮡe.DerefOrNull();
 
-        if (len(src) == 0 || src[0] != '{') {
-            throw panic("BUG: reformatObject must be called with a buffer that starts with '{'");
-        } else if (depth == (nint)(maxNestingDepth + 1)) {
-            return (dst, 0, errMaxDepth);
+    if (len(src) == 0 || src[0] != '{') {
+        throw panic("BUG: reformatObject must be called with a buffer that starts with '{'");
+    } else if (depth == (nint)(maxNestingDepth + 1)) {
+        return (dst, 0, errMaxDepth);
+    }
+    dst = append(dst, (byte)'{');
+    nint n = len("{");
+
+    n += jsonwire.ConsumeWhitespace(src.slice(n));
+    if ((nuint)len(src) <= (nuint)n) {
+        return (dst, n, io.ErrUnexpectedEOF);
+    }
+    if (src[n] == '}') {
+        dst = append(dst, (byte)'}');
+        n += len("}");
+        return (dst, n, default);
+    }
+
+    error err = default;
+    ж<objectNamespace> names = default;
+    if (!e.Flags.Get(jsonflags.AllowDuplicateNames)) {
+        Ꮡe.of(encoderState.ᏑNamespaces).push();
+        /* defer e.Namespaces.pop() */ ᒐd1 = true;
+        names = e.Namespaces.Last();
+    }
+    depth++;
+    for (;;) {
+        if (e.Flags.Get(jsonflags.Multiline)) {
+            dst = e.AppendIndent(dst, depth);
         }
-        dst = append(dst, (byte)'{');
-        nint n = len("{");
 
         n += jsonwire.ConsumeWhitespace(src.slice(n));
         if ((nuint)len(src) <= (nuint)n) {
             return (dst, n, io.ErrUnexpectedEOF);
         }
-        if (src[n] == '}') {
+        nint m = jsonwire.ConsumeSimpleString(src.slice(n));
+        var isVerbatim = m > 0;
+        if (isVerbatim) {
+            dst = appendꓸꓸꓸ(dst, src.slice(n, n + m));
+        } else {
+            (dst, m, err) = jsonwire.ReformatString(dst, src.slice(n), Ꮡe.of(encoderState.ᏑFlags));
+            if (err != nil) {
+                return (dst, n + m, err);
+            }
+        }
+        var quotedName = src.slice(n, n + m);
+        if (!e.Flags.Get(jsonflags.AllowDuplicateNames) && !names.insertQuoted(quotedName, isVerbatim)) {
+            return (dst, n, wrapWithObjectName(ErrDuplicateName, quotedName));
+        }
+        n += m;
+
+        n += jsonwire.ConsumeWhitespace(src.slice(n));
+        if ((nuint)len(src) <= (nuint)n) {
+            return (dst, n, wrapWithObjectName(io.ErrUnexpectedEOF, quotedName));
+        }
+        if (src[n] != ':') {
+            err = jsonwire.NewInvalidCharacterError(src.slice(n), "after object name (expecting ':')");
+            return (dst, n, wrapWithObjectName(err, quotedName));
+        }
+        dst = append(dst, (byte)':');
+        n += len(":");
+        if (e.Flags.Get(jsonflags.SpaceAfterColon)) {
+            dst = append(dst, (byte)' ');
+        }
+
+        n += jsonwire.ConsumeWhitespace(src.slice(n));
+        if ((nuint)len(src) <= (nuint)n) {
+            return (dst, n, wrapWithObjectName(io.ErrUnexpectedEOF, quotedName));
+        }
+        (dst, m, err) = Ꮡe.reformatValue(dst, src.slice(n), depth);
+        if (err != nil) {
+            return (dst, n + m, wrapWithObjectName(err, quotedName));
+        }
+        n += m;
+
+        n += jsonwire.ConsumeWhitespace(src.slice(n));
+        if ((nuint)len(src) <= (nuint)n) {
+            return (dst, n, io.ErrUnexpectedEOF);
+        }
+        switch (src[n]) {
+        case (byte)',': {
+            dst = append(dst, (byte)',');
+            if (e.Flags.Get(jsonflags.SpaceAfterComma)) {
+                dst = append(dst, (byte)' ');
+            }
+            n += len(",");
+            continue;
+            break;
+        }
+        case (byte)'}': {
+            if (e.Flags.Get(jsonflags.Multiline)) {
+                dst = e.AppendIndent(dst, depth - 1);
+            }
             dst = append(dst, (byte)'}');
             n += len("}");
             return (dst, n, default);
         }
+        default: {
+            return (dst, n, jsonwire.NewInvalidCharacterError(src.slice(n), "after object value (expecting ',' or '}')"));
+        }}
 
-        error err = default;
-        ж<objectNamespace> names = default;
-        if (!e.Flags.Get(jsonflags.AllowDuplicateNames)) {
-            Ꮡe.of(encoderState.ᏑNamespaces).push();
-            ᒐd1 = true;
-            names = e.Namespaces.Last();
-        }
-        depth++;
-        for (;;) {
-            if (e.Flags.Get(jsonflags.Multiline)) {
-                dst = e.AppendIndent(dst, depth);
-            }
-
-            n += jsonwire.ConsumeWhitespace(src.slice(n));
-            if ((nuint)len(src) <= (nuint)n) {
-                return (dst, n, io.ErrUnexpectedEOF);
-            }
-            nint m = jsonwire.ConsumeSimpleString(src.slice(n));
-            var isVerbatim = m > 0;
-            if (isVerbatim) {
-                dst = appendꓸꓸꓸ(dst, src.slice(n, n + m));
-            } else {
-                (dst, m, err) = jsonwire.ReformatString(dst, src.slice(n), Ꮡe.of(encoderState.ᏑFlags));
-                if (err != nil) {
-                    return (dst, n + m, err);
-                }
-            }
-            var quotedName = src.slice(n, n + m);
-            if (!e.Flags.Get(jsonflags.AllowDuplicateNames) && !names.insertQuoted(quotedName, isVerbatim)) {
-                return (dst, n, wrapWithObjectName(ErrDuplicateName, quotedName));
-            }
-            n += m;
-
-            n += jsonwire.ConsumeWhitespace(src.slice(n));
-            if ((nuint)len(src) <= (nuint)n) {
-                return (dst, n, wrapWithObjectName(io.ErrUnexpectedEOF, quotedName));
-            }
-            if (src[n] != ':') {
-                err = jsonwire.NewInvalidCharacterError(src.slice(n), "after object name (expecting ':')");
-                return (dst, n, wrapWithObjectName(err, quotedName));
-            }
-            dst = append(dst, (byte)':');
-            n += len(":");
-            if (e.Flags.Get(jsonflags.SpaceAfterColon)) {
-                dst = append(dst, (byte)' ');
-            }
-
-            n += jsonwire.ConsumeWhitespace(src.slice(n));
-            if ((nuint)len(src) <= (nuint)n) {
-                return (dst, n, wrapWithObjectName(io.ErrUnexpectedEOF, quotedName));
-            }
-            (dst, m, err) = Ꮡe.reformatValue(dst, src.slice(n), depth);
-            if (err != nil) {
-                return (dst, n + m, wrapWithObjectName(err, quotedName));
-            }
-            n += m;
-
-            n += jsonwire.ConsumeWhitespace(src.slice(n));
-            if ((nuint)len(src) <= (nuint)n) {
-                return (dst, n, io.ErrUnexpectedEOF);
-            }
-            switch (src[n]) {
-            case (byte)',': {
-                dst = append(dst, (byte)',');
-                if (e.Flags.Get(jsonflags.SpaceAfterComma)) {
-                    dst = append(dst, (byte)' ');
-                }
-                n += len(",");
-                continue;
-                break;
-            }
-            case (byte)'}': {
-                if (e.Flags.Get(jsonflags.Multiline)) {
-                    dst = e.AppendIndent(dst, depth - 1);
-                }
-                dst = append(dst, (byte)'}');
-                n += len("}");
-                return (dst, n, default);
-            }
-            default: {
-                return (dst, n, jsonwire.NewInvalidCharacterError(src.slice(n), "after object value (expecting ',' or '}')"));
-            }}
-
-        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡe.DerefOrNull().Namespaces.pop(); ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡe.DerefOrNull().Namespaces.pop(); ᒐ.Run(); } }
 
-internal static (slice<byte>, nint, error) reformatArray(this ж<encoderState> Ꮡe, slice<byte> dst, Value src, nint depth) {
+internal static (slice<byte>, nint, error) reformatArray⁔(/*this*/ ж<encoderState> Ꮡe, slice<byte> dst, Value src, nint depth) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     if (len(src) == 0 || src[0] != '[') {
@@ -834,13 +804,11 @@ internal static (slice<byte>, nint, error) reformatArray(this ж<encoderState> �
     }
 }
 
-} partial class jsontextᴛEncoder {
-
-public static int64 OutputOffset(this ref Encoder e) {
+internal static int64 OutputOffset⁔(/*this*/ ref Encoder e) {
     return e.s.encodeBuffer.previousOffsetEnd();
 }
 
-public static slice<byte> AvailableBuffer(this ref Encoder e) {
+internal static slice<byte> AvailableBuffer⁔(/*this*/ ref Encoder e) {
     nint n = ((nint)1).Lsh((int64)(bits.Len((nuint)(e.s.maxValue | 63))));
     if (cap(e.s.availBuffer) < n) {
         e.s.availBuffer = new slice<byte>(0, n);
@@ -848,11 +816,11 @@ public static slice<byte> AvailableBuffer(this ref Encoder e) {
     return e.s.availBuffer;
 }
 
-public static nint StackDepth(this ref Encoder e) {
+internal static nint StackDepth⁔(/*this*/ ref Encoder e) {
     return e.s.Tokens.Depth() - 1;
 }
 
-public static (Kind, int64) StackIndex(this ж<Encoder> Ꮡe, nint i) {
+internal static (Kind, int64) StackIndex⁔(/*this*/ ж<Encoder> Ꮡe, nint i) {
     var s = Ꮡe.Ꮡs.of(encoderState.ᏑTokens).index(i);
     switch (ᐧ) {
     case {} when i > 0 && s.isObject(): {
@@ -867,15 +835,13 @@ public static (Kind, int64) StackIndex(this ж<Encoder> Ꮡe, nint i) {
 
 }
 
-public static Pointer StackPointer(this ref Encoder e) {
+internal static Pointer StackPointer⁔(/*this*/ ref Encoder e) {
     return (Pointer)e.s.AppendStackPointer(default, -1);
 }
 
-} partial class jsontextᴛencoderState {
-
-public static slice<byte> AppendStackPointer(this ref encoderState e, slice<byte> b, nint where) {
+internal static slice<byte> AppendStackPointer⁔(/*this*/ ref encoderState e, slice<byte> b, nint where) {
     e.Names.copyQuotedBuffer(e.Buf);
     return e.state.appendStackPointer(b, where);
 }
 
-} // end jsontextᴛencoderState
+} // end jsontext_package

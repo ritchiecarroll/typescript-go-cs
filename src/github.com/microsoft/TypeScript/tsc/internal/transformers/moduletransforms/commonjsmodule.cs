@@ -10,7 +10,6 @@ using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transforme
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
-using static moduletransforms_package;
 
 partial class moduletransforms_package {
 
@@ -46,9 +45,7 @@ public static ж<transformers.Transformer> NewCommonJSModuleTransformer(ж<trans
     return tx.of(CommonJSModuleTransformer.ᏑTransformer).NewTransformer(tx.visit, emitContext);
 }
 
-} partial class moduletransformsᴛCommonJSModuleTransformer {
-
-internal static ж<ast.Node> /*grandparentNode*/ pushNode(this ref CommonJSModuleTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> /*grandparentNode*/ pushNode⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.Node> node) {
     ж<ast.Node> grandparentNode = default;
 
     grandparentNode = tx.parentNode;
@@ -57,75 +54,65 @@ internal static ж<ast.Node> /*grandparentNode*/ pushNode(this ref CommonJSModul
     return grandparentNode;
 }
 
-internal static void popNode(this ref CommonJSModuleTransformer tx, ж<ast.Node> grandparentNode) {
+internal static void popNode⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.Node> grandparentNode) {
     tx.currentNode = tx.parentNode;
     tx.parentNode = grandparentNode;
 }
 
-internal static ж<ast.Node> visitTopLevel(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> visitTopLevel⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(Ꮡnode);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    var grandparentNode = tx.pushNode(Ꮡnode);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
 
-        switch (node.Kind) {
-        case var ᴛ when ᴛ == ast.KindImportDeclaration: {
-            Ꮡnode = tx.visitTopLevelImportDeclaration(node.AsImportDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindImportEqualsDeclaration: {
-            Ꮡnode = tx.visitTopLevelImportEqualsDeclaration(node.AsImportEqualsDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindExportDeclaration: {
-            Ꮡnode = tx.visitTopLevelExportDeclaration(node.AsExportDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindExportAssignment: {
-            Ꮡnode = tx.visitTopLevelExportAssignment(node.AsExportAssignment()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindFunctionDeclaration: {
-            Ꮡnode = tx.visitTopLevelFunctionDeclaration(node.AsFunctionDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindClassDeclaration: {
-            Ꮡnode = tx.visitTopLevelClassDeclaration(node.AsClassDeclaration()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        case var ᴛ when ᴛ == ast.KindVariableStatement: {
-            Ꮡnode = Ꮡtx.visitTopLevelVariableStatement(node.AsVariableStatement()); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        default: {
-            Ꮡnode = Ꮡtx.visitTopLevelNestedNoStack(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }}
-
-        return Ꮡnode;
+    switch (node.Kind) {
+    case var ᴛ when ᴛ == ast.KindImportDeclaration: {
+        Ꮡnode = tx.visitTopLevelImportDeclaration(node.AsImportDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static ж<ast.Node> visitTopLevelNested(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-
-        var grandparentNode = tx.pushNode(node);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
-
-        return Ꮡtx.visitTopLevelNestedNoStack(node);
+    case var ᴛ when ᴛ == ast.KindImportEqualsDeclaration: {
+        Ꮡnode = tx.visitTopLevelImportEqualsDeclaration(node.AsImportEqualsDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    case var ᴛ when ᴛ == ast.KindExportDeclaration: {
+        Ꮡnode = tx.visitTopLevelExportDeclaration(node.AsExportDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindExportAssignment: {
+        Ꮡnode = tx.visitTopLevelExportAssignment(node.AsExportAssignment()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindFunctionDeclaration: {
+        Ꮡnode = tx.visitTopLevelFunctionDeclaration(node.AsFunctionDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindClassDeclaration: {
+        Ꮡnode = tx.visitTopLevelClassDeclaration(node.AsClassDeclaration()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    case var ᴛ when ᴛ == ast.KindVariableStatement: {
+        Ꮡnode = Ꮡtx.visitTopLevelVariableStatement(node.AsVariableStatement()); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }
+    default: {
+        Ꮡnode = Ꮡtx.visitTopLevelNestedNoStack(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }}
 
-internal static ж<ast.Node> visitTopLevelNestedNoStack(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    return Ꮡnode;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitTopLevelNested⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+
+    var grandparentNode = tx.pushNode(node);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+
+    return Ꮡtx.visitTopLevelNestedNoStack(node);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitTopLevelNestedNoStack⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -194,21 +181,16 @@ internal static ж<ast.Node> visitTopLevelNestedNoStack(this ж<CommonJSModuleTr
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> visit(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
+internal static ж<ast.Node> visit⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(node);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    var grandparentNode = tx.pushNode(node);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
 
-        return Ꮡtx.visitNoStack(node, false);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return Ꮡtx.visitNoStack(node, false);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> visitNoStack(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode, bool resultIsDiscarded) {
+internal static ж<ast.Node> visitNoStack⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode, bool resultIsDiscarded) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -281,35 +263,25 @@ internal static ж<ast.Node> visitNoStack(this ж<CommonJSModuleTransformer> Ꮡ
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> visitDiscardedValue(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
+internal static ж<ast.Node> visitDiscardedValue⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(node);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    var grandparentNode = tx.pushNode(node);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
 
-        return Ꮡtx.visitNoStack(node, true);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return Ꮡtx.visitNoStack(node, true);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> visitAssignmentPattern(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
+internal static ж<ast.Node> visitAssignmentPattern⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(node);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    var grandparentNode = tx.pushNode(node);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
 
-        return Ꮡtx.visitAssignmentPatternNoStack(node);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return Ꮡtx.visitAssignmentPatternNoStack(node);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> visitAssignmentPatternNoStack(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentPatternNoStack⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -347,7 +319,7 @@ internal static ж<ast.Node> visitAssignmentPatternNoStack(this ж<CommonJSModul
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> visitSourceFile(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -356,14 +328,15 @@ internal static ж<ast.Node> visitSourceFile(this ж<CommonJSModuleTransformer> 
     }
 
     tx.currentSourceFile = Ꮡnode;
-    tx.currentModuleInfo = collectExternalModuleInfo(Ꮡnode, tx.compilerOptions, Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext(), tx.resolver);
+    var evalᴛ1 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext();
+    tx.currentModuleInfo = collectExternalModuleInfo(Ꮡnode, tx.compilerOptions, evalᴛ1, tx.resolver);
     var updated = Ꮡtx.transformCommonJSModule(Ꮡnode);
     tx.currentSourceFile = default;
     tx.currentModuleInfo = default;
     return updated;
 }
 
-internal static bool shouldEmitUnderscoreUnderscoreESModule(this ref CommonJSModuleTransformer tx) {
+internal static bool shouldEmitUnderscoreUnderscoreESModule⁔(/*this*/ ref CommonJSModuleTransformer tx) {
     if (tspath.FileExtensionIsOneOf(tx.currentSourceFile.FileName(), tspath.SupportedJSExtensionsFlat) && tx.currentSourceFile.CommonJSModuleIndicator != nil && (tx.currentSourceFile.ExternalModuleIndicator == nil || tx.currentSourceFile.ExternalModuleIndicator.Kind == ast.KindSourceFile)) {
         return false;
     }
@@ -373,7 +346,7 @@ internal static bool shouldEmitUnderscoreUnderscoreESModule(this ref CommonJSMod
     return false;
 }
 
-internal static ж<astꓸStatement> createUnderscoreUnderscoreESModule(this ref CommonJSModuleTransformer tx) {
+internal static ж<astꓸStatement> createUnderscoreUnderscoreESModule⁔(/*this*/ ref CommonJSModuleTransformer tx) {
     var statement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
         tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
             tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
@@ -402,21 +375,23 @@ internal static ж<astꓸStatement> createUnderscoreUnderscoreESModule(this ref 
     return statement;
 }
 
-internal static ж<ast.Node> transformCommonJSModule(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
+internal static ж<ast.Node> transformCommonJSModule⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SourceFile> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().StartVariableEnvironment();
 
     var (prologue, rest) = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().SplitStandardPrologue(node.Statements.Nodes);
-    var statements = slices.Clone<slice<ж<astꓸStatement>>, ж<astꓸStatement>>(prologue);
+    ref var statements = ref heap<slice<ж<astꓸStatement>>>(slices.Clone<slice<ж<astꓸStatement>>, ж<astꓸStatement>>(prologue), out var Ꮡstatements);
 
     (var custom, rest) = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().SplitCustomPrologue(rest);
     var (ᴛ1, ᴛ2) = tx.topLevelVisitor.VisitSlice(custom);
-    statements = appendꓸꓸꓸ(statements, core.FirstResult(ᴛ1, ᴛ2));
+    var evalᴛ1 = core.FirstResult(ᴛ1, ᴛ2);
+    statements = appendꓸꓸꓸ(statements, evalᴛ1);
 
     if (tx.shouldEmitUnderscoreUnderscoreESModule()) {
-        statements = append(statements, tx.createUnderscoreUnderscoreESModule());
+        var evalᴛ2 = tx.createUnderscoreUnderscoreESModule();
+        statements = append(statements, evalᴛ2);
     }
 
     if (len(tx.currentModuleInfo.exportedNames) > 0) {
@@ -450,9 +425,16 @@ internal static ж<ast.Node> transformCommonJSModule(this ж<CommonJSModuleTrans
     }
 
     nint exportedFunctionsStart = len(statements);
-    foreach (var f in range<ж<astꓸFunctionDeclarationNode>>(tx.currentModuleInfo.ᏑexportedFunctions.Values().Invoke)) {
-        statements = tx.appendExportsOfClassOrFunctionDeclaration(statements, f.AsNode());
-    }
+    // for f := range tx.currentModuleInfo.exportedFunctions.Values()
+    var seqᴛ1 = tx.currentModuleInfo.ᏑexportedFunctions.Values();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    seqᴛ1([GoFunc("(*CommonJSModuleTransformer).transformCommonJSModule-range1")] (ж<astꓸFunctionDeclarationNode> f) => {
+        rangeᴛ1.Enter();
+        var evalᴛ3 = f.AsNode();
+        Ꮡstatements.ValueSlot = Ꮡtx.Value.appendExportsOfClassOrFunctionDeclaration(Ꮡstatements.ValueSlot, evalᴛ3);
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
     foreach (var (_, s) in range(statements.slice(exportedFunctionsStart))) {
         Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().AddEmitFlags(s, printer.EFCustomPrologue);
     }
@@ -469,7 +451,9 @@ internal static ж<ast.Node> transformCommonJSModule(this ж<CommonJSModuleTrans
     var result = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSourceFile(Ꮡnode, statementList, node.EndOfFileToken).AsSourceFile();
     Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().AddEmitHelper(result.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().ReadEmitHelpers().ꓸꓸꓸ);
 
-    var externalHelpersImportDeclaration = createExternalHelpersImportDeclarationIfNeeded(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext(), result, tx.compilerOptions, tx.getEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(Ꮡnode)), false, false, false);
+    var evalᴛ4 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext();
+    var evalᴛ5 = tx.getEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(Ꮡnode));
+    var externalHelpersImportDeclaration = createExternalHelpersImportDeclarationIfNeeded(evalᴛ4, result, tx.compilerOptions, evalᴛ5, false, false, false);
     if (externalHelpersImportDeclaration != nil) {
         var (prologueΔ1, restΔ1) = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().SplitStandardPrologue((~result).Statements.Nodes);
         (var customΔ1, restΔ1) = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().SplitCustomPrologue(restΔ1);
@@ -485,7 +469,7 @@ internal static ж<ast.Node> transformCommonJSModule(this ж<CommonJSModuleTrans
     return result.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-internal static slice<ж<astꓸStatement>> appendExportEqualsIfNeeded(this ж<CommonJSModuleTransformer> Ꮡtx, slice<ж<astꓸStatement>> statements) {
+internal static slice<ж<astꓸStatement>> appendExportEqualsIfNeeded⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, slice<ж<astꓸStatement>> statements) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     if (tx.currentModuleInfo.exportEquals != nil) {
@@ -508,21 +492,16 @@ internal static slice<ж<astꓸStatement>> appendExportEqualsIfNeeded(this ж<Co
     return statements;
 }
 
-internal static ж<astꓸExpression> visitExportEquals(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.ExportAssignment> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<astꓸExpression> visitExportEquals⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.ExportAssignment> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(Ꮡnode.of(ast.ExportAssignment.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
-        return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor().VisitNode(node.Expression);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var grandparentNode = tx.pushNode(Ꮡnode.of(ast.ExportAssignment.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor().VisitNode(node.Expression);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static slice<ж<astꓸStatement>> appendExportsOfImportDeclaration(this ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.ImportDeclaration> Ꮡdecl) {
+internal static slice<ж<astꓸStatement>> appendExportsOfImportDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.ImportDeclaration> Ꮡdecl) {
     ref var decl = ref Ꮡdecl.DerefOrNull();
 
     if (tx.currentModuleInfo.exportEquals != nil) {
@@ -558,13 +537,13 @@ internal static slice<ж<astꓸStatement>> appendExportsOfImportDeclaration(this
     return statements;
 }
 
-internal static slice<ж<astꓸStatement>> appendExportsOfVariableStatement(this ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.VariableStatement> Ꮡnode) {
+internal static slice<ж<astꓸStatement>> appendExportsOfVariableStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.VariableStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.appendExportsOfVariableDeclarationList(statements, node.DeclarationList.AsVariableDeclarationList(), false);
 }
 
-internal static slice<ж<astꓸStatement>> appendExportsOfVariableDeclarationList(this ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.VariableDeclarationList> Ꮡnode, bool isForInOrOfInitializer) {
+internal static slice<ж<astꓸStatement>> appendExportsOfVariableDeclarationList⁔(/*this*/ ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.VariableDeclarationList> Ꮡnode, bool isForInOrOfInitializer) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.currentModuleInfo.exportEquals != nil) {
@@ -578,7 +557,7 @@ internal static slice<ж<astꓸStatement>> appendExportsOfVariableDeclarationLis
     return statements;
 }
 
-internal static slice<ж<astꓸStatement>> appendExportsOfBindingElement(this ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.Node> Ꮡdecl, bool isForInOrOfInitializer) {
+internal static slice<ж<astꓸStatement>> appendExportsOfBindingElement⁔(/*this*/ ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.Node> Ꮡdecl, bool isForInOrOfInitializer) {
     ref var decl = ref Ꮡdecl.DerefOrNull();
 
     if (tx.currentModuleInfo.exportEquals != nil || decl.Name() == nil) {
@@ -598,7 +577,7 @@ internal static slice<ж<astꓸStatement>> appendExportsOfBindingElement(this re
     return statements;
 }
 
-internal static slice<ж<astꓸStatement>> appendExportsOfClassOrFunctionDeclaration(this ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<astꓸDeclaration> Ꮡdecl) {
+internal static slice<ж<astꓸStatement>> appendExportsOfClassOrFunctionDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<astꓸDeclaration> Ꮡdecl) {
     ref var decl = ref Ꮡdecl.DerefOrNull();
 
     if (tx.currentModuleInfo.exportEquals != nil) {
@@ -625,7 +604,7 @@ internal static slice<ж<astꓸStatement>> appendExportsOfClassOrFunctionDeclara
     return statements;
 }
 
-internal static slice<ж<astꓸStatement>> appendExportsOfDeclaration(this ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<astꓸDeclaration> Ꮡdecl, ж<collections.Set<@string>> Ꮡseen, bool liveBinding) {
+internal static slice<ж<astꓸStatement>> appendExportsOfDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<astꓸDeclaration> Ꮡdecl, ж<collections.Set<@string>> Ꮡseen, bool liveBinding) {
     ref var decl = ref Ꮡdecl.DerefOrNull();
     ref var seen = ref Ꮡseen.DerefOrNull();
 
@@ -639,7 +618,8 @@ internal static slice<ж<astꓸStatement>> appendExportsOfDeclaration(this ref C
 
     var name = decl.Name(); if (tx.currentModuleInfo.ᏑexportSpecifiers.Len() > 0 && name != nil && ast.IsIdentifier(name)) {
         name = tx.Transformer.Factory().GetDeclarationName(Ꮡdecl);
-        var exportSpecifiers = tx.currentModuleInfo.ᏑexportSpecifiers.Get(name.Text());
+        var evalᴛ1 = name.Text();
+        var exportSpecifiers = tx.currentModuleInfo.ᏑexportSpecifiers.Get(evalᴛ1);
         if (len(exportSpecifiers) > 0) {
             var exportValue = tx.visitExpressionIdentifier(name);
             foreach (var (_, exportSpecifier) in range(exportSpecifiers)) {
@@ -651,7 +631,7 @@ internal static slice<ж<astꓸStatement>> appendExportsOfDeclaration(this ref C
     return statements;
 }
 
-internal static slice<ж<astꓸStatement>> appendExportStatement(this ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<collections.Set<@string>> Ꮡseen, ж<astꓸModuleExportName> ᏑexportName, ж<astꓸExpression> expression, ж<core.TextRange> location, bool allowComments, bool liveBinding) {
+internal static slice<ж<astꓸStatement>> appendExportStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<collections.Set<@string>> Ꮡseen, ж<astꓸModuleExportName> ᏑexportName, ж<astꓸExpression> expression, ж<core.TextRange> location, bool allowComments, bool liveBinding) {
     ref var seen = ref Ꮡseen.DerefOrNull();
     ref var exportName = ref ᏑexportName.DerefOrNull();
 
@@ -665,7 +645,7 @@ internal static slice<ж<astꓸStatement>> appendExportStatement(this ref Common
     return statements;
 }
 
-internal static ж<astꓸStatement> createExportStatement(this ref CommonJSModuleTransformer tx, ж<astꓸModuleExportName> name, ж<astꓸExpression> value, ж<core.TextRange> Ꮡlocation, bool allowComments, bool liveBinding) {
+internal static ж<astꓸStatement> createExportStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸModuleExportName> name, ж<astꓸExpression> value, ж<core.TextRange> Ꮡlocation, bool allowComments, bool liveBinding) {
     ref var location = ref Ꮡlocation.DerefOrNull();
 
     var statement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(tx.createExportExpression(name, value, nil, liveBinding));
@@ -679,7 +659,7 @@ internal static ж<astꓸStatement> createExportStatement(this ref CommonJSModul
     return statement;
 }
 
-internal static ж<astꓸExpression> createExportExpression(this ref CommonJSModuleTransformer tx, ж<astꓸModuleExportName> Ꮡname, ж<astꓸExpression> value, ж<core.TextRange> Ꮡlocation, bool liveBinding) {
+internal static ж<astꓸExpression> createExportExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸModuleExportName> Ꮡname, ж<astꓸExpression> value, ж<core.TextRange> Ꮡlocation, bool liveBinding) {
     ref var name = ref Ꮡname.DerefOrNull();
     ref var location = ref Ꮡlocation.DerefOrNull();
 
@@ -749,7 +729,7 @@ internal static ж<astꓸExpression> createExportExpression(this ref CommonJSMod
     return expression;
 }
 
-internal static ж<ast.Node> createRequireCall(this ref CommonJSModuleTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> createRequireCall⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.Node> node) {
     slice<ж<astꓸExpression>> args = default;
     var moduleName = getExternalModuleNameLiteral(tx.Transformer.Factory(), node, ref (tx.currentSourceFile).DerefOrNull(), default, default, ref (tx.compilerOptions).DerefOrNull());
     if (moduleName != nil) {
@@ -763,14 +743,14 @@ internal static ж<ast.Node> createRequireCall(this ref CommonJSModuleTransforme
         ast.NodeFlagsNone);
 }
 
-internal static ж<astꓸExpression> getHelperExpressionForExport(this ref CommonJSModuleTransformer tx, ж<ast.ExportDeclaration> node, ж<astꓸExpression> innerExpr) {
+internal static ж<astꓸExpression> getHelperExpressionForExport⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ExportDeclaration> node, ж<astꓸExpression> innerExpr) {
     if (getExportNeedsImportStarHelper(node)) {
         return tx.Transformer.Visitor().VisitNode(tx.Transformer.Factory().NewImportStarHelper(innerExpr));
     }
     return innerExpr;
 }
 
-internal static ж<astꓸExpression> getHelperExpressionForImport(this ref CommonJSModuleTransformer tx, ж<ast.ImportDeclaration> node, ж<astꓸExpression> innerExpr) {
+internal static ж<astꓸExpression> getHelperExpressionForImport⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ImportDeclaration> node, ж<astꓸExpression> innerExpr) {
     if (getImportNeedsImportStarHelper(node)) {
         return tx.Transformer.Visitor().VisitNode(tx.Transformer.Factory().NewImportStarHelper(innerExpr));
     }
@@ -780,7 +760,7 @@ internal static ж<astꓸExpression> getHelperExpressionForImport(this ref Commo
     return innerExpr;
 }
 
-internal static ж<ast.Node> visitTopLevelImportDeclaration(this ref CommonJSModuleTransformer tx, ж<ast.ImportDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelImportDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ImportDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.ImportClause == nil) {
@@ -834,7 +814,7 @@ internal static ж<ast.Node> visitTopLevelImportDeclaration(this ref CommonJSMod
     return transformers.SingleOrMany(statements, tx.Transformer.Factory());
 }
 
-internal static ж<ast.Node> visitTopLevelImportEqualsDeclaration(this ref CommonJSModuleTransformer tx, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelImportEqualsDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!ast.IsExternalModuleImportEqualsDeclaration(Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
@@ -874,7 +854,7 @@ internal static ж<ast.Node> visitTopLevelImportEqualsDeclaration(this ref Commo
     return transformers.SingleOrMany(statements, tx.Transformer.Factory());
 }
 
-internal static ж<ast.Node> visitTopLevelExportDeclaration(this ref CommonJSModuleTransformer tx, ж<ast.ExportDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelExportDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ExportDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.ModuleSpecifier == nil) {
@@ -964,7 +944,7 @@ internal static ж<ast.Node> visitTopLevelExportDeclaration(this ref CommonJSMod
     return statement;
 }
 
-internal static ж<ast.Node> visitTopLevelExportAssignment(this ref CommonJSModuleTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelExportAssignment⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.IsExportEquals) {
@@ -979,26 +959,37 @@ internal static ж<ast.Node> visitTopLevelExportAssignment(this ref CommonJSModu
         false);
 }
 
-internal static ж<ast.Node> visitTopLevelFunctionDeclaration(this ref CommonJSModuleTransformer tx, ж<ast.FunctionDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelFunctionDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.FunctionDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.HasSyntacticModifier(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsExport)) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.EmitContext();
+        var evalᴛ3 = Ꮡnode.of(ast.FunctionDeclaration.ᏑModifiersBase).Modifiers();
+        var evalᴛ4 = transformers.ExtractModifiers(evalᴛ2, evalᴛ3, ~((ast.ModifierFlags)ast.ModifierFlagsExportDefault));
+        var evalᴛ5 = tx.Transformer.Factory();
+        var evalᴛ6 = Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ7 = evalᴛ5.GetDeclarationName(evalᴛ6);
+        var evalᴛ8 = tx.Transformer.Visitor();
+        var evalᴛ9 = evalᴛ8.VisitNodes(node.Parameters);
+        var evalᴛ10 = tx.Transformer.Visitor();
+        var evalᴛ11 = evalᴛ10.VisitNode(node.Body);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
             Ꮡnode,
-            transformers.ExtractModifiers(tx.Transformer.EmitContext(), Ꮡnode.of(ast.FunctionDeclaration.ᏑModifiersBase).Modifiers(), ~((ast.ModifierFlags)ast.ModifierFlagsExportDefault)),
+            evalᴛ4,
             node.AsteriskToken,
-            tx.Transformer.Factory().GetDeclarationName(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+            evalᴛ7,
             nil,
-            tx.Transformer.Visitor().VisitNodes(node.Parameters),
+            evalᴛ9,
             nil,
             nil,
-            tx.Transformer.Visitor().VisitNode(node.Body));
+            evalᴛ11);
     } else {
         return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     }
 }
 
-internal static ж<ast.Node> visitTopLevelClassDeclaration(this ref CommonJSModuleTransformer tx, ж<ast.ClassDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelClassDeclaration⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ClassDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     slice<ж<astꓸStatement>> statements = default;
@@ -1017,7 +1008,7 @@ internal static ж<ast.Node> visitTopLevelClassDeclaration(this ref CommonJSModu
     return transformers.SingleOrMany(statements, tx.Transformer.Factory());
 }
 
-internal static ж<ast.Node> visitTopLevelVariableStatement(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.VariableStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelVariableStatement⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.VariableStatement> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1027,16 +1018,20 @@ internal static ж<ast.Node> visitTopLevelVariableStatement(this ж<CommonJSModu
         ref var expressions = ref heap<slice<ж<astꓸExpression>>>(out var Ꮡexpressions);
         ref var modifiers = ref heap<ж<ast.ModifierList>>(out var Ꮡmodifiers);
 
-        void commitPendingVariables() {
+        [GoFunc("(*CommonJSModuleTransformer).visitTopLevelVariableStatement.func1")] void commitPendingVariables() {
             if (len(Ꮡvariables.ValueSlot) > 0) {
                 var variableList = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(Ꮡvariables.ValueSlot);
-                var statement = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableStatement(
+                var evalᴛ1 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory();
+                var evalᴛ2 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory();
+                var evalᴛ3 = Ꮡnode.Value.DeclarationList.AsVariableDeclarationList();
+                var evalᴛ4 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclarationList(
+                    evalᴛ3,
+                    variableList,
+                    Ꮡnode.Value.DeclarationList.Flags);
+                var statement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableStatement(
                     Ꮡnode,
                     Ꮡmodifiers.ValueSlot,
-                    Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclarationList(
-                        Ꮡnode.Value.DeclarationList.AsVariableDeclarationList(),
-                        variableList,
-                        Ꮡnode.Value.DeclarationList.Flags));
+                    evalᴛ4);
                 if (len(Ꮡstatements.ValueSlot) > 0) {
                     Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().AddEmitFlags(statement, printer.EFNoComments);
                 }
@@ -1045,7 +1040,7 @@ internal static ж<ast.Node> visitTopLevelVariableStatement(this ж<CommonJSModu
             }
         }
 
-        void commitPendingExpressions() {
+        [GoFunc("(*CommonJSModuleTransformer).visitTopLevelVariableStatement.func2")] void commitPendingExpressions() {
             if (len(Ꮡexpressions.ValueSlot) > 0) {
                 var statement = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().InlineExpressions(Ꮡexpressions.ValueSlot));
                 Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().AssignCommentAndSourceMapRanges(statement, Ꮡnode.of(ast.VariableStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -1058,13 +1053,13 @@ internal static ж<ast.Node> visitTopLevelVariableStatement(this ж<CommonJSModu
         }
 
         var commitPendingExpressionsʗ1 = commitPendingExpressions;
-        void pushVariable(ж<astꓸVariableDeclarationNode> variable) {
+        [GoFunc("(*CommonJSModuleTransformer).visitTopLevelVariableStatement.func3")] void pushVariable(ж<astꓸVariableDeclarationNode> variable) {
             commitPendingExpressionsʗ1();
             Ꮡvariables.ValueSlot = append(Ꮡvariables.ValueSlot, variable);
         }
 
         var commitPendingVariablesʗ1 = commitPendingVariables;
-        void pushExpression(ж<astꓸExpression> expression) {
+        [GoFunc("(*CommonJSModuleTransformer).visitTopLevelVariableStatement.func4")] void pushExpression(ж<astꓸExpression> expression) {
             commitPendingVariablesʗ1();
             Ꮡexpressions.ValueSlot = append(Ꮡexpressions.ValueSlot, expression);
         }
@@ -1094,11 +1089,15 @@ internal static ж<ast.Node> visitTopLevelVariableStatement(this ж<CommonJSModu
 
                 pushVariable(variable);
             } else if ((~v).Initializer != nil && !ast.IsBindingPattern(v.Name()) && (ast.IsArrowFunction((~v).Initializer) || ast.IsFunctionExpression((~v).Initializer) || ast.IsClassExpression((~v).Initializer))) {
-                pushVariable(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
-                    v.Name(),
+                var evalᴛ5 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory();
+                var evalᴛ6 = v.Name();
+                var evalᴛ7 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor();
+                var evalᴛ8 = evalᴛ7.VisitNode((~v).Initializer);
+                pushVariable(evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
+                    evalᴛ6,
                     v.ExclamationToken,
                     (~v).Type,
-                    Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor().VisitNode((~v).Initializer)));
+                    evalᴛ8));
 
                 var propertyAccess = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
                     Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("exports"),
@@ -1131,47 +1130,43 @@ internal static ж<ast.Node> visitTopLevelVariableStatement(this ж<CommonJSModu
         commitPendingVariables();
         commitPendingExpressions();
         statements = tx.appendExportsOfVariableStatement(statements, Ꮡnode);
-        return transformers.SingleOrMany(statements, Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory());
+        var evalᴛ9 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory();
+        return transformers.SingleOrMany(statements, evalᴛ9);
     }
     return tx.visitTopLevelNestedVariableStatement(Ꮡnode);
 }
 
-internal static ж<astꓸExpression> transformInitializedVariable(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.VariableDeclaration> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<astꓸExpression> transformInitializedVariable⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.VariableDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        if (node.Initializer == nil) {
-            return default;
-        }
-        var name = node.Name();
-        if (ast.IsBindingPattern(name)) {
-            var assignment = transformers.ConvertVariableDeclarationToAssignmentExpression(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext(), Ꮡnode);
-            var grandparentNode = tx.pushNode(assignment);
-            defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
-            return Ꮡtx.visitDestructuringAssignment(assignment.AsBinaryExpression(), true);
-        }
-        var propertyAccess = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-            Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("exports"),
-            nil,
-            name,
-            ast.NodeFlagsNone);
-        Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().AssignCommentAndSourceMapRanges(propertyAccess, name);
-        return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().NewAssignmentExpression(propertyAccess, node.Initializer);
+    if (node.Initializer == nil) {
+        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var name = node.Name();
+    if (ast.IsBindingPattern(name)) {
+        var assignment = transformers.ConvertVariableDeclarationToAssignmentExpression(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext(), Ꮡnode);
+        var grandparentNode = tx.pushNode(assignment);
+        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+        return Ꮡtx.visitDestructuringAssignment(assignment.AsBinaryExpression(), true);
+    }
+    var propertyAccess = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+        Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("exports"),
+        nil,
+        name,
+        ast.NodeFlagsNone);
+    Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext().AssignCommentAndSourceMapRanges(propertyAccess, name);
+    return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().NewAssignmentExpression(propertyAccess, node.Initializer);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static ж<ast.Node> visitTopLevelNestedVariableStatement(this ref CommonJSModuleTransformer tx, ж<ast.VariableStatement> node) {
+internal static ж<ast.Node> visitTopLevelNestedVariableStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.VariableStatement> node) {
     slice<ж<astꓸStatement>> statements = default;
     statements = append(statements, tx.Transformer.Visitor().VisitEachChild(node.of(ast.VariableStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
     statements = tx.appendExportsOfVariableStatement(statements, node);
     return transformers.SingleOrMany(statements, tx.Transformer.Factory());
 }
 
-internal static ж<ast.Node> visitTopLevelNestedForStatement(this ref CommonJSModuleTransformer tx, ж<ast.ForStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedForStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ForStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.Initializer != nil && ast.IsVariableDeclarationList(node.Initializer) && (ast.NodeFlags)(node.Initializer.Flags & ast.NodeFlagsBlockScoped) == 0) {
@@ -1203,7 +1198,7 @@ internal static ж<ast.Node> visitTopLevelNestedForStatement(this ref CommonJSMo
         tx.Transformer.EmitContext().VisitIterationBody(node.Statement, tx.topLevelNestedVisitor));
 }
 
-internal static ж<ast.Node> visitTopLevelNestedForInOrOfStatement(this ref CommonJSModuleTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedForInOrOfStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsVariableDeclarationList(node.Initializer) && (ast.NodeFlags)(node.Initializer.Flags & ast.NodeFlagsBlockScoped) == 0) {
@@ -1225,15 +1220,21 @@ internal static ж<ast.Node> visitTopLevelNestedForInOrOfStatement(this ref Comm
             return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForInOrOfStatement(Ꮡnode, node.AwaitModifier, initializer, expression, body);
         }
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForInOrOfStatement(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.discardedValueVisitor.VisitNode(node.Initializer);
+    var evalᴛ3 = tx.Transformer.Visitor();
+    var evalᴛ4 = evalᴛ3.VisitNode(node.Expression);
+    var evalᴛ5 = tx.Transformer.EmitContext();
+    var evalᴛ6 = evalᴛ5.VisitIterationBody(node.Statement, tx.topLevelNestedVisitor);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForInOrOfStatement(
         Ꮡnode,
         node.AwaitModifier,
-        tx.discardedValueVisitor.VisitNode(node.Initializer),
-        tx.Transformer.Visitor().VisitNode(node.Expression),
-        tx.Transformer.EmitContext().VisitIterationBody(node.Statement, tx.topLevelNestedVisitor));
+        evalᴛ2,
+        evalᴛ4,
+        evalᴛ6);
 }
 
-internal static ж<ast.Node> visitTopLevelNestedDoStatement(this ref CommonJSModuleTransformer tx, ж<ast.DoStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedDoStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.DoStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateDoStatement(
@@ -1242,7 +1243,7 @@ internal static ж<ast.Node> visitTopLevelNestedDoStatement(this ref CommonJSMod
         tx.Transformer.Visitor().VisitNode(node.Expression));
 }
 
-internal static ж<ast.Node> visitTopLevelNestedWhileStatement(this ref CommonJSModuleTransformer tx, ж<ast.WhileStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedWhileStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.WhileStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateWhileStatement(
@@ -1251,7 +1252,7 @@ internal static ж<ast.Node> visitTopLevelNestedWhileStatement(this ref CommonJS
         tx.Transformer.EmitContext().VisitIterationBody(node.Statement, tx.topLevelNestedVisitor));
 }
 
-internal static ж<ast.Node> visitTopLevelNestedLabeledStatement(this ref CommonJSModuleTransformer tx, ж<ast.LabeledStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedLabeledStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.LabeledStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var statement = tx.topLevelNestedVisitor.VisitEmbeddedStatement(node.Statement);
@@ -1261,7 +1262,7 @@ internal static ж<ast.Node> visitTopLevelNestedLabeledStatement(this ref Common
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateLabeledStatement(Ꮡnode, node.Label, statement);
 }
 
-internal static ж<ast.Node> visitTopLevelNestedWithStatement(this ref CommonJSModuleTransformer tx, ж<ast.WithStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedWithStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.WithStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateWithStatement(
@@ -1270,7 +1271,7 @@ internal static ж<ast.Node> visitTopLevelNestedWithStatement(this ref CommonJSM
         tx.topLevelNestedVisitor.VisitEmbeddedStatement(node.Statement));
 }
 
-internal static ж<ast.Node> visitTopLevelNestedIfStatement(this ref CommonJSModuleTransformer tx, ж<ast.IfStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedIfStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.IfStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expression = tx.Transformer.Visitor().VisitNode(node.Expression);
@@ -1282,7 +1283,7 @@ internal static ж<ast.Node> visitTopLevelNestedIfStatement(this ref CommonJSMod
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateIfStatement(Ꮡnode, expression, thenStatement, elseStatement);
 }
 
-internal static ж<ast.Node> visitTopLevelNestedSwitchStatement(this ref CommonJSModuleTransformer tx, ж<ast.SwitchStatement> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedSwitchStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.SwitchStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSwitchStatement(
@@ -1291,11 +1292,12 @@ internal static ж<ast.Node> visitTopLevelNestedSwitchStatement(this ref CommonJ
         tx.topLevelNestedVisitor.VisitNode(node.CaseBlock));
 }
 
-internal static ж<ast.Node> visitTopLevelNestedCaseBlock(this ref CommonJSModuleTransformer tx, ж<ast.CaseBlock> node) {
-    return tx.topLevelNestedVisitor.VisitEachChild(node.of(ast.CaseBlock.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+internal static partial ж<ast.Node> visitTopLevelNestedCaseBlock⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.CaseBlock> node) {
+    var evalᴛ1 = node.of(ast.CaseBlock.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    return tx.topLevelNestedVisitor.VisitEachChild(evalᴛ1);
 }
 
-internal static ж<ast.Node> visitTopLevelNestedCaseOrDefaultClause(this ref CommonJSModuleTransformer tx, ж<ast.CaseOrDefaultClause> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedCaseOrDefaultClause⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.CaseOrDefaultClause> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCaseOrDefaultClause(
@@ -1304,24 +1306,28 @@ internal static ж<ast.Node> visitTopLevelNestedCaseOrDefaultClause(this ref Com
         tx.topLevelNestedVisitor.VisitNodes(node.Statements));
 }
 
-internal static ж<ast.Node> visitTopLevelNestedTryStatement(this ref CommonJSModuleTransformer tx, ж<ast.TryStatement> node) {
-    return tx.topLevelNestedVisitor.VisitEachChild(node.of(ast.TryStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+internal static partial ж<ast.Node> visitTopLevelNestedTryStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.TryStatement> node) {
+    var evalᴛ1 = node.of(ast.TryStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    return tx.topLevelNestedVisitor.VisitEachChild(evalᴛ1);
 }
 
-internal static ж<ast.Node> visitTopLevelNestedCatchClause(this ref CommonJSModuleTransformer tx, ж<ast.CatchClause> Ꮡnode) {
+internal static ж<ast.Node> visitTopLevelNestedCatchClause⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.CatchClause> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCatchClause(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.topLevelNestedVisitor.VisitNode(node.Block);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCatchClause(
         Ꮡnode,
         node.VariableDeclaration,
-        tx.topLevelNestedVisitor.VisitNode(node.Block));
+        evalᴛ2);
 }
 
-internal static ж<ast.Node> visitTopLevelNestedBlock(this ref CommonJSModuleTransformer tx, ж<ast.Block> node) {
-    return tx.topLevelNestedVisitor.VisitEachChild(node.of(ast.Block.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+internal static partial ж<ast.Node> visitTopLevelNestedBlock⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.Block> node) {
+    var evalᴛ1 = node.of(ast.Block.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    return tx.topLevelNestedVisitor.VisitEachChild(evalᴛ1);
 }
 
-internal static ж<ast.Node> visitForStatement(this ref CommonJSModuleTransformer tx, ж<ast.ForStatement> Ꮡnode) {
+internal static ж<ast.Node> visitForStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ForStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForStatement(
@@ -1332,40 +1338,50 @@ internal static ж<ast.Node> visitForStatement(this ref CommonJSModuleTransforme
         tx.Transformer.EmitContext().VisitIterationBody(node.Statement, tx.topLevelNestedVisitor));
 }
 
-internal static ж<ast.Node> visitForInOrOfStatement(this ref CommonJSModuleTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode) {
+internal static ж<ast.Node> visitForInOrOfStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForInOrOfStatement(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.discardedValueVisitor.VisitNode(node.Initializer);
+    var evalᴛ3 = tx.Transformer.Visitor();
+    var evalᴛ4 = evalᴛ3.VisitNode(node.Expression);
+    var evalᴛ5 = tx.Transformer.EmitContext();
+    var evalᴛ6 = evalᴛ5.VisitIterationBody(node.Statement, tx.topLevelNestedVisitor);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateForInOrOfStatement(
         Ꮡnode,
         node.AwaitModifier,
-        tx.discardedValueVisitor.VisitNode(node.Initializer),
-        tx.Transformer.Visitor().VisitNode(node.Expression),
-        tx.Transformer.EmitContext().VisitIterationBody(node.Statement, tx.topLevelNestedVisitor));
+        evalᴛ2,
+        evalᴛ4,
+        evalᴛ6);
 }
 
-internal static ж<ast.Node> visitExpressionStatement(this ref CommonJSModuleTransformer tx, ж<ast.ExpressionStatement> node) {
-    return tx.discardedValueVisitor.VisitEachChild(node.of(ast.ExpressionStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+internal static partial ж<ast.Node> visitExpressionStatement⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ExpressionStatement> node) {
+    var evalᴛ1 = node.of(ast.ExpressionStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    return tx.discardedValueVisitor.VisitEachChild(evalᴛ1);
 }
 
-internal static ж<ast.Node> visitVoidExpression(this ref CommonJSModuleTransformer tx, ж<ast.VoidExpression> node) {
-    return tx.discardedValueVisitor.VisitEachChild(node.of(ast.VoidExpression.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+internal static partial ж<ast.Node> visitVoidExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.VoidExpression> node) {
+    var evalᴛ1 = node.of(ast.VoidExpression.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    return tx.discardedValueVisitor.VisitEachChild(evalᴛ1);
 }
 
-internal static ж<ast.Node> visitParenthesizedExpression(this ref CommonJSModuleTransformer tx, ж<ast.ParenthesizedExpression> Ꮡnode, bool resultIsDiscarded) {
+internal static ж<ast.Node> visitParenthesizedExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ParenthesizedExpression> Ꮡnode, bool resultIsDiscarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var expression = core.IfElse(resultIsDiscarded, tx.discardedValueVisitor, tx.Transformer.Visitor()).VisitNode(node.Expression);
+    var evalᴛ1 = tx.Transformer.Visitor();
+    var expression = core.IfElse(resultIsDiscarded, tx.discardedValueVisitor, evalᴛ1).VisitNode(node.Expression);
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParenthesizedExpression(Ꮡnode, expression);
 }
 
-internal static ж<ast.Node> visitPartiallyEmittedExpression(this ref CommonJSModuleTransformer tx, ж<ast.PartiallyEmittedExpression> Ꮡnode, bool resultIsDiscarded) {
+internal static ж<ast.Node> visitPartiallyEmittedExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.PartiallyEmittedExpression> Ꮡnode, bool resultIsDiscarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var expression = core.IfElse(resultIsDiscarded, tx.discardedValueVisitor, tx.Transformer.Visitor()).VisitNode(node.Expression);
+    var evalᴛ1 = tx.Transformer.Visitor();
+    var expression = core.IfElse(resultIsDiscarded, tx.discardedValueVisitor, evalᴛ1).VisitNode(node.Expression);
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePartiallyEmittedExpression(Ꮡnode, expression);
 }
 
-internal static ж<ast.Node> visitBinaryExpression(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.BinaryExpression> node, bool resultIsDiscarded) {
+internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.BinaryExpression> node, bool resultIsDiscarded) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     if (ast.IsDestructuringAssignment(node.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
@@ -1383,7 +1399,7 @@ internal static ж<ast.Node> visitBinaryExpression(this ж<CommonJSModuleTransfo
     return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor().VisitEachChild(node.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitAssignmentExpression(this ref CommonJSModuleTransformer tx, ж<ast.BinaryExpression> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.BinaryExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsIdentifier(node.Left) && (!transformers.IsGeneratedIdentifier(tx.Transformer.EmitContext(), node.Left) || isFileLevelReservedGeneratedIdentifier(tx.Transformer.EmitContext(), node.Left)) && !transformers.IsLocalName(tx.Transformer.EmitContext(), node.Left)) {
@@ -1400,7 +1416,7 @@ internal static ж<ast.Node> visitAssignmentExpression(this ref CommonJSModuleTr
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitDestructuringAssignment(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.BinaryExpression> Ꮡnode, bool valueIsDiscarded) {
+internal static partial ж<ast.Node> visitDestructuringAssignment⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.BinaryExpression> Ꮡnode, bool valueIsDiscarded) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1410,12 +1426,12 @@ internal static ж<ast.Node> visitDestructuringAssignment(this ж<CommonJSModule
             Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(),
             !valueIsDiscarded,
             transformers.FlattenLevelAll,
-            new Func<ж<astꓸIdentifierNode>, ж<astꓸExpression>, ж<core.TextRange>, ж<astꓸExpression>>(Ꮡtx.createAllExportExpressions));
+            new transformers.CreateAssignmentCallback(Ꮡtx.createAllExportExpressions));
     }
     return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static bool destructuringNeedsFlattening(this ref CommonJSModuleTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static bool destructuringNeedsFlattening⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsObjectLiteralExpression(Ꮡnode)) {
@@ -1470,7 +1486,7 @@ internal static bool destructuringNeedsFlattening(this ref CommonJSModuleTransfo
     return false;
 }
 
-internal static ж<astꓸExpression> createAllExportExpressions(this ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> Ꮡname, ж<astꓸExpression> value, ж<core.TextRange> location) {
+internal static ж<astꓸExpression> createAllExportExpressions⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> Ꮡname, ж<astꓸExpression> value, ж<core.TextRange> location) {
     ref var name = ref Ꮡname.DerefOrNull();
 
     var exportedNames = tx.getExports(Ꮡname);
@@ -1511,12 +1527,14 @@ internal static ж<astꓸExpression> createAllExportExpressions(this ref CommonJ
     return tx.Transformer.Factory().NewAssignmentExpression(Ꮡname, value);
 }
 
-internal static bool isDirectExport(this ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> name) {
-    var exportContainer = tx.resolver.GetReferencedExportContainer(tx.Transformer.EmitContext().MostOriginal(name), false);
+internal static partial bool isDirectExport⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> name) {
+    var evalᴛ1 = tx.Transformer.EmitContext();
+    var evalᴛ2 = evalᴛ1.MostOriginal(name);
+    var exportContainer = tx.resolver.GetReferencedExportContainer(evalᴛ2, false);
     return exportContainer != nil && ast.IsSourceFile(exportContainer);
 }
 
-internal static ж<ast.Node> visitAssignmentProperty(this ref CommonJSModuleTransformer tx, ж<ast.PropertyAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentProperty⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.PropertyAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyAssignment(
@@ -1528,19 +1546,22 @@ internal static ж<ast.Node> visitAssignmentProperty(this ref CommonJSModuleTran
         tx.assignmentPatternVisitor.VisitNode(node.Initializer));
 }
 
-internal static ж<ast.Node> visitShorthandAssignmentProperty(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.ShorthandPropertyAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitShorthandAssignmentProperty⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.ShorthandPropertyAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var target = Ꮡtx.visitDestructuringAssignmentTargetNoStack(node.Name());
     if (ast.IsIdentifier(target)) {
-        return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
+        var evalᴛ1 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor();
+        var evalᴛ3 = evalᴛ2.VisitNode(node.ObjectAssignmentInitializer);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
             Ꮡnode,
             nil,
             target,
             nil,
             nil,
             node.EqualsToken,
-            Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor().VisitNode(node.ObjectAssignmentInitializer));
+            evalᴛ3);
     }
     if (node.ObjectAssignmentInitializer != nil) {
         var equalsToken = node.EqualsToken;
@@ -1565,7 +1586,7 @@ internal static ж<ast.Node> visitShorthandAssignmentProperty(this ж<CommonJSMo
     return updated;
 }
 
-internal static ж<ast.Node> visitAssignmentRestProperty(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SpreadAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentRestProperty⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SpreadAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSpreadAssignment(
@@ -1573,7 +1594,7 @@ internal static ж<ast.Node> visitAssignmentRestProperty(this ж<CommonJSModuleT
         Ꮡtx.visitDestructuringAssignmentTarget(node.Expression));
 }
 
-internal static ж<ast.Node> visitAssignmentRestElement(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SpreadElement> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentRestElement⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.SpreadElement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSpreadElement(
@@ -1581,51 +1602,50 @@ internal static ж<ast.Node> visitAssignmentRestElement(this ж<CommonJSModuleTr
         Ꮡtx.visitDestructuringAssignmentTarget(node.Expression));
 }
 
-internal static ж<ast.Node> visitAssignmentElement(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitAssignmentElement⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsBinaryExpression(Ꮡnode)) {
         var n = node.AsBinaryExpression();
         if (n.OperatorToken.Kind == ast.KindEqualsToken) {
-            return Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBinaryExpression(
+            var evalᴛ1 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Factory();
+            var evalᴛ2 = Ꮡtx.visitDestructuringAssignmentTarget(n.Left);
+            var evalᴛ3 = Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor();
+            var evalᴛ4 = evalᴛ3.VisitNode(n.Right);
+            return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBinaryExpression(
                 n,
                 nil,
-                Ꮡtx.visitDestructuringAssignmentTarget(n.Left),
+                evalᴛ2,
                 nil,
                 n.OperatorToken,
-                Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).Visitor().VisitNode(n.Right));
+                evalᴛ4);
         }
     }
 
     return Ꮡtx.visitDestructuringAssignmentTargetNoStack(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitDestructuringAssignmentTarget(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tx = ref Ꮡtx.DerefOrNull();
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<ast.Node> visitDestructuringAssignmentTarget⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) { GoFrame ᒐ = default; try {
+    ref var tx = ref Ꮡtx.DerefOrNull();
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        var grandparentNode = tx.pushNode(Ꮡnode);
-        defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
+    var grandparentNode = tx.pushNode(Ꮡnode);
+    defer(Ꮡtx.popNode, grandparentNode, ref ᒐ);
 
-        switch (node.Kind) {
-        case var ᴛ when ᴛ == ast.KindObjectLiteralExpression || ᴛ == ast.KindArrayLiteralExpression: {
-            Ꮡnode = Ꮡtx.visitAssignmentPatternNoStack(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }
-        default: {
-            Ꮡnode = Ꮡtx.visitDestructuringAssignmentTargetNoStack(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
-            break;
-        }}
-
-        return Ꮡnode;
+    switch (node.Kind) {
+    case var ᴛ when ᴛ == ast.KindObjectLiteralExpression || ᴛ == ast.KindArrayLiteralExpression: {
+        Ꮡnode = Ꮡtx.visitAssignmentPatternNoStack(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
+        break;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    default: {
+        Ꮡnode = Ꮡtx.visitDestructuringAssignmentTargetNoStack(Ꮡnode); node = ref Ꮡnode.DerefOrNull();
+        break;
+    }}
 
-internal static ж<ast.Node> visitDestructuringAssignmentTargetNoStack(this ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) {
+    return Ꮡnode;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static ж<ast.Node> visitDestructuringAssignmentTargetNoStack⁔(/*this*/ ж<CommonJSModuleTransformer> Ꮡtx, ж<ast.Node> node) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     if (ast.IsIdentifier(node) && (!transformers.IsGeneratedIdentifier(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext(), node) || isFileLevelReservedGeneratedIdentifier(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext(), node)) && !transformers.IsLocalName(Ꮡtx.of(CommonJSModuleTransformer.ᏑTransformer).EmitContext(), node)) {
@@ -1668,21 +1688,25 @@ internal static ж<ast.Node> visitDestructuringAssignmentTargetNoStack(this ж<C
     return Ꮡtx.visitNoStack(node, false);
 }
 
-internal static ж<ast.Node> visitCommaExpression(this ref CommonJSModuleTransformer tx, ж<ast.BinaryExpression> Ꮡnode, bool resultIsDiscarded) {
+internal static ж<ast.Node> visitCommaExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.BinaryExpression> Ꮡnode, bool resultIsDiscarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var left = tx.discardedValueVisitor.VisitNode(node.Left);
-    var right = core.IfElse(resultIsDiscarded, tx.discardedValueVisitor, tx.Transformer.Visitor()).VisitNode(node.Right);
+    var evalᴛ1 = tx.Transformer.Visitor();
+    var right = core.IfElse(resultIsDiscarded, tx.discardedValueVisitor, evalᴛ1).VisitNode(node.Right);
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBinaryExpression(Ꮡnode, nil, left, nil, node.OperatorToken, right);
 }
 
-internal static ж<ast.Node> visitPrefixUnaryExpression(this ref CommonJSModuleTransformer tx, ж<ast.PrefixUnaryExpression> Ꮡnode, bool resultIsDiscarded) {
+internal static ж<ast.Node> visitPrefixUnaryExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.PrefixUnaryExpression> Ꮡnode, bool resultIsDiscarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((node.Operator == ast.KindPlusPlusToken || node.Operator == ast.KindMinusMinusToken) && ast.IsIdentifier(node.Operand) && !transformers.IsLocalName(tx.Transformer.EmitContext(), node.Operand)) {
         var exportedNames = tx.getExports(node.Operand);
         if (len(exportedNames) > 0) {
-            var expression = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePrefixUnaryExpression(Ꮡnode, node.Operator, tx.Transformer.Visitor().VisitNode(node.Operand));
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Visitor();
+            var evalᴛ3 = evalᴛ2.VisitNode(node.Operand);
+            var expression = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePrefixUnaryExpression(Ꮡnode, node.Operator, evalᴛ3);
             foreach (var (_, exportName) in range(exportedNames)) {
                 expression = tx.createExportExpression(exportName, expression, nil, false);
                 tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(expression, Ꮡnode.of(ast.PrefixUnaryExpression.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -1693,7 +1717,7 @@ internal static ж<ast.Node> visitPrefixUnaryExpression(this ref CommonJSModuleT
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.PrefixUnaryExpression.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitPostfixUnaryExpression(this ref CommonJSModuleTransformer tx, ж<ast.PostfixUnaryExpression> Ꮡnode, bool resultIsDiscarded) {
+internal static ж<ast.Node> visitPostfixUnaryExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.PostfixUnaryExpression> Ꮡnode, bool resultIsDiscarded) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((node.Operator == ast.KindPlusPlusToken || node.Operator == ast.KindMinusMinusToken) && ast.IsIdentifier(node.Operand) && !transformers.IsLocalName(tx.Transformer.EmitContext(), node.Operand)) {
@@ -1709,7 +1733,9 @@ internal static ж<ast.Node> visitPostfixUnaryExpression(this ref CommonJSModule
                 tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(expression, Ꮡnode.of(ast.PostfixUnaryExpression.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
             }
 
-            expression = tx.Transformer.Factory().NewCommaExpression(expression, node.Operand.Clone(new printer.NodeFactoryжNodeFactoryCoercible(tx.Transformer.Factory())));
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Factory();
+            expression = evalᴛ1.NewCommaExpression(expression, node.Operand.Clone(new printer.NodeFactoryжNodeFactoryCoercible(evalᴛ2)));
             tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(expression, Ꮡnode.of(ast.PostfixUnaryExpression.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 
             foreach (var (_, exportName) in range(exportedNames)) {
@@ -1729,7 +1755,7 @@ internal static ж<ast.Node> visitPostfixUnaryExpression(this ref CommonJSModule
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.PostfixUnaryExpression.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitCallExpression(this ref CommonJSModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
+internal static ж<ast.Node> visitCallExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var needsRewrite = false;
@@ -1746,12 +1772,15 @@ internal static ж<ast.Node> visitCallExpression(this ref CommonJSModuleTransfor
     }
     if (ast.IsIdentifier(node.Expression)) {
         var expression = tx.visitExpressionIdentifier(node.Expression);
-        var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCallExpression(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Visitor();
+        var evalᴛ3 = evalᴛ2.VisitNodes(node.Arguments);
+        var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCallExpression(
             Ꮡnode,
             expression,
             node.QuestionDotToken,
             nil,
-            tx.Transformer.Visitor().VisitNodes(node.Arguments),
+            evalᴛ3,
             node.Flags);
         if (!ast.IsIdentifier(expression) && !transformers.IsHelperName(tx.Transformer.EmitContext(), node.Expression)) {
             tx.Transformer.EmitContext().AddEmitFlags(updated, printer.EFIndirectCall);
@@ -1761,11 +1790,13 @@ internal static ж<ast.Node> visitCallExpression(this ref CommonJSModuleTransfor
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.CallExpression.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static bool shouldTransformImportCall(this ref CommonJSModuleTransformer tx) {
-    return ast.ShouldTransformImportCall(tx.currentSourceFile.FileName(), tx.compilerOptions, tx.getEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(tx.currentSourceFile)));
+internal static partial bool shouldTransformImportCall⁔(/*this*/ ref CommonJSModuleTransformer tx) {
+    var evalᴛ1 = tx.currentSourceFile.FileName();
+    var evalᴛ2 = tx.getEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(tx.currentSourceFile));
+    return ast.ShouldTransformImportCall(evalᴛ1, tx.compilerOptions, evalᴛ2);
 }
 
-internal static ж<ast.Node> visitImportCallExpression(this ref CommonJSModuleTransformer tx, ж<ast.CallExpression> Ꮡnode, bool rewriteOrShim) {
+internal static ж<ast.Node> visitImportCallExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.CallExpression> Ꮡnode, bool rewriteOrShim) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.moduleKind == core.ModuleKindNone && tx.languageVersion >= core.ScriptTargetES2020) {
@@ -1790,7 +1821,7 @@ internal static ж<ast.Node> visitImportCallExpression(this ref CommonJSModuleTr
     return tx.createImportCallExpressionCommonJS(argument);
 }
 
-internal static ж<astꓸExpression> createImportCallExpressionCommonJS(this ref CommonJSModuleTransformer tx, ж<astꓸExpression> arg) {
+internal static ж<astꓸExpression> createImportCallExpressionCommonJS⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸExpression> arg) {
     var needSyncEval = arg != nil && !isSimpleInlineableExpression(arg);
 
     slice<ж<astꓸExpression>> promiseResolveArguments = default;
@@ -1866,7 +1897,7 @@ internal static ж<astꓸExpression> createImportCallExpressionCommonJS(this ref
     return downleveledImport;
 }
 
-internal static ж<ast.Node> shimOrRewriteImportOrRequireCall(this ref CommonJSModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
+internal static ж<ast.Node> shimOrRewriteImportOrRequireCall⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var expression = tx.Transformer.Visitor().VisitNode(node.Expression);
@@ -1900,7 +1931,7 @@ internal static ж<ast.Node> shimOrRewriteImportOrRequireCall(this ref CommonJSM
         node.Flags);
 }
 
-internal static ж<ast.Node> visitTaggedTemplateExpression(this ref CommonJSModuleTransformer tx, ж<ast.TaggedTemplateExpression> Ꮡnode) {
+internal static ж<ast.Node> visitTaggedTemplateExpression⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.TaggedTemplateExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsIdentifier(node.Tag)) {
@@ -1920,7 +1951,7 @@ internal static ж<ast.Node> visitTaggedTemplateExpression(this ref CommonJSModu
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.TaggedTemplateExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitShorthandPropertyAssignment(this ref CommonJSModuleTransformer tx, ж<ast.ShorthandPropertyAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitShorthandPropertyAssignment⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<ast.ShorthandPropertyAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var name = node.Name();
@@ -1937,28 +1968,35 @@ internal static ж<ast.Node> visitShorthandPropertyAssignment(this ref CommonJSM
         tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(assignment, Ꮡnode.of(ast.ShorthandPropertyAssignment.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return assignment;
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.VisitNode(node.ObjectAssignmentInitializer);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
         Ꮡnode,
         nil,
         exportedOrImportedName,
         nil,
         nil,
         node.EqualsToken,
-        tx.Transformer.Visitor().VisitNode(node.ObjectAssignmentInitializer));
+        evalᴛ3);
 }
 
-internal static ж<ast.Node> visitIdentifier(this ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> node) {
+internal static ж<ast.Node> visitIdentifier⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> node) {
     if (transformers.IsIdentifierReference(node, tx.parentNode)) {
         return tx.visitExpressionIdentifier(node);
     }
     return node;
 }
 
-internal static ж<ast.Node> visitExpressionIdentifier(this ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> Ꮡnode) {
+internal static partial ж<ast.Node> visitExpressionIdentifier⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var info = tx.Transformer.EmitContext().GetAutoGenerateInfo(Ꮡnode); if (!(info != nil && !info.Flags.HasAllowNameSubstitution()) && !transformers.IsHelperName(tx.Transformer.EmitContext(), Ꮡnode) && !transformers.IsLocalName(tx.Transformer.EmitContext(), Ꮡnode) && !isDeclarationNameOfEnumOrNamespace(tx.Transformer.EmitContext(), Ꮡnode)) {
-        var exportContainer = tx.resolver.GetReferencedExportContainer(tx.Transformer.EmitContext().MostOriginal(Ꮡnode), transformers.IsExportName(tx.Transformer.EmitContext(), Ꮡnode));
+        var evalᴛ1 = tx.Transformer.EmitContext();
+        var evalᴛ2 = evalᴛ1.MostOriginal(Ꮡnode);
+        var evalᴛ3 = tx.Transformer.EmitContext();
+        var evalᴛ4 = transformers.IsExportName(evalᴛ3, Ꮡnode);
+        var exportContainer = tx.resolver.GetReferencedExportContainer(evalᴛ2, evalᴛ4);
         if (exportContainer != nil && ast.IsSourceFile(exportContainer)) {
             var reference = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
                 tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("exports"),
@@ -1970,7 +2008,9 @@ internal static ж<ast.Node> visitExpressionIdentifier(this ref CommonJSModuleTr
             return reference;
         }
 
-        var importDeclaration = tx.resolver.GetReferencedImportDeclaration(tx.Transformer.EmitContext().MostOriginal(Ꮡnode));
+        var evalᴛ5 = tx.Transformer.EmitContext();
+        var evalᴛ6 = evalᴛ5.MostOriginal(Ꮡnode);
+        var importDeclaration = tx.resolver.GetReferencedImportDeclaration(evalᴛ6);
         if (importDeclaration != nil) {
             if (ast.IsImportClause(importDeclaration)) {
                 var reference = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
@@ -2011,45 +2051,46 @@ internal static ж<ast.Node> visitExpressionIdentifier(this ref CommonJSModuleTr
     return Ꮡnode;
 }
 
-internal static slice<ж<astꓸModuleExportName>> getExports(this ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> Ꮡname) {
+internal static slice<ж<astꓸModuleExportName>> getExports⁔(/*this*/ ref CommonJSModuleTransformer tx, ж<astꓸIdentifierNode> Ꮡname) {
     ref var name = ref Ꮡname.DerefOrNull();
-    var bindingsᴷ = new stackAppend<ж<astꓸModuleExportName>>(moves: true);
-    var exportedNamesᴷ = new stackAppend<ж<astꓸModuleExportName>>(moves: true);
 
     if (!transformers.IsGeneratedIdentifier(tx.Transformer.EmitContext(), Ꮡname)) {
-        var importDeclaration = tx.resolver.GetReferencedImportDeclaration(tx.Transformer.EmitContext().MostOriginal(Ꮡname));
+        var evalᴛ1 = tx.Transformer.EmitContext();
+        var evalᴛ2 = evalᴛ1.MostOriginal(Ꮡname);
+        var importDeclaration = tx.resolver.GetReferencedImportDeclaration(evalᴛ2);
         if (importDeclaration != nil) {
             return tx.currentModuleInfo.ᏑexportedBindings.Get(importDeclaration);
         }
 
         ref var bindingsSet = ref heap(new collections.Set<ж<astꓸModuleExportName>>(), out var ᏑbindingsSet);
         slice<ж<astꓸModuleExportName>> bindings = default;
-        var declarations = tx.resolver.GetReferencedValueDeclarations(tx.Transformer.EmitContext().MostOriginal(Ꮡname));
+        var evalᴛ3 = tx.Transformer.EmitContext();
+        var evalᴛ4 = evalᴛ3.MostOriginal(Ꮡname);
+        var declarations = tx.resolver.GetReferencedValueDeclarations(evalᴛ4);
         if (declarations != nil) {
             foreach (var (_, declaration) in range(declarations)) {
                 var exportedBindings = tx.currentModuleInfo.ᏑexportedBindings.Get(declaration);
                 foreach (var (_, binding) in range(exportedBindings)) {
                     if (!ᏑbindingsSet.Has(binding)) {
                         bindingsSet.Add(binding);
-                        bindings = append(bindingsᴷ, bindings, binding);
+                        bindings = append(bindings, binding);
                     }
                 }
             }
-            bindings = move2heap(bindingsᴷ, bindings);
             return bindings;
         }
     } else if (isFileLevelReservedGeneratedIdentifier(tx.Transformer.EmitContext(), Ꮡname)) {
-        var exportSpecifiers = tx.currentModuleInfo.ᏑexportSpecifiers.Get(name.Text());
+        var evalᴛ5 = name.Text();
+        var exportSpecifiers = tx.currentModuleInfo.ᏑexportSpecifiers.Get(evalᴛ5);
         if (exportSpecifiers != nil) {
             slice<ж<astꓸModuleExportName>> exportedNames = default;
             foreach (var (_, exportSpecifier) in range(exportSpecifiers)) {
-                exportedNames = append(exportedNamesᴷ, exportedNames, exportSpecifier.Name());
+                exportedNames = append(exportedNames, exportSpecifier.Name());
             }
-            exportedNames = move2heap(exportedNamesᴷ, exportedNames);
             return exportedNames;
         }
     }
     return default;
 }
 
-} // end moduletransformsᴛCommonJSModuleTransformer
+} // end moduletransforms_package

@@ -10,8 +10,8 @@ using strings = strings_package;
 using jsonflags = go.github.com.go_json_experiment.json.@internal.jsonflags_package;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_package;
-using @internal = go.github.com.go_json_experiment.json.internal_package;
 using go.github.com.go_json_experiment.json.@internal;
+using Δinternal = go.github.com.go_json_experiment.json.internal_package;
 
 partial class jsontext_package {
 

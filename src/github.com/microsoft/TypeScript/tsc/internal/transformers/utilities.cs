@@ -93,7 +93,8 @@ internal static ж<astꓸExpression> convertBindingElementToArrayAssignmentEleme
         return elision;
     }
     if (element.DotDotDotToken != nil) {
-        var spread = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewSpreadElement(element.Name());
+        var evalᴛ1 = element.Name();
+        var spread = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewSpreadElement(evalᴛ1);
         emitContext.SetOriginal(spread, Ꮡelement.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         emitContext.AssignCommentAndSourceMapRanges(spread, Ꮡelement.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return spread;
@@ -113,7 +114,8 @@ internal static ж<astꓸObjectLiteralElement> convertBindingElementToObjectAssi
     ref var element = ref Ꮡelement.DerefOrNull();
 
     if (element.DotDotDotToken != nil) {
-        var spread = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewSpreadAssignment(element.Name());
+        var evalᴛ1 = element.Name();
+        var spread = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewSpreadAssignment(evalᴛ1);
         emitContext.SetOriginal(spread, Ꮡelement.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         emitContext.AssignCommentAndSourceMapRanges(spread, Ꮡelement.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return spread;
@@ -132,9 +134,10 @@ internal static ж<astꓸObjectLiteralElement> convertBindingElementToObjectAssi
     if (element.Initializer != nil) {
         equalsToken = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsToken);
     }
+    var evalᴛ2 = element.Name();
     var assignment = emitContext.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewShorthandPropertyAssignment(
         nil,
-        element.Name(),
+        evalᴛ2,
         nil,
         nil,
         equalsToken,

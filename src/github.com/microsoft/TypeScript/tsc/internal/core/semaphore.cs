@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using context = context_package;
-using static core_package;
 
 partial class core_package {
 
@@ -15,19 +14,15 @@ internal static Semaphore _ᴛ5ʗ = new UnlimitedSemaphore();
 partial struct UnlimitedSemaphore {
 }
 
-} partial class coreᴛUnlimitedSemaphore {
-
-public static Action /*release*/ Acquire(this UnlimitedSemaphore s) {
-    return () => {
+internal static Action /*release*/ Acquire⁔(/*this*/ UnlimitedSemaphore s) {
+    return [GoFunc("UnlimitedSemaphore.Acquire.func1")] () => {
     };
 }
 
-public static (Action release, bool acquired) TryAcquire(this UnlimitedSemaphore s, context.Context ctx) {
-    return (() => {
+internal static (Action release, bool acquired) TryAcquire⁔(/*this*/ UnlimitedSemaphore s, context.Context ctx) {
+    return ([GoFunc("UnlimitedSemaphore.TryAcquire.func1")] () => {
     }, true);
 }
-
-} partial class core_package {
 
 internal static Semaphore _ᴛ6ʗ = new LimitedSemaphoreжSemaphore(((ж<LimitedSemaphore>)nil));
 
@@ -44,20 +39,18 @@ public static ж<LimitedSemaphore> NewLimitedSemaphore(nint maxConcurrency) {
         ch: new channel<EmptyStruct>(maxConcurrency)
     ));
     var sʗ1 = s;
-    s.release = () => {
+    s.release = [GoFunc("NewLimitedSemaphore.func1")] () => {
         ᐸꟷ(sʗ1.ch);
     };
     return s;
 }
 
-} partial class coreᴛLimitedSemaphore {
-
-public static Action /*release*/ Acquire(this ref LimitedSemaphore s) {
+internal static Action /*release*/ Acquire⁔(/*this*/ ref LimitedSemaphore s) {
     s.ch.ᐸꟷ(new EmptyStruct());
     return s.release;
 }
 
-public static (Action release, bool acquired) TryAcquire(this ref LimitedSemaphore s, context.Context ctx) {
+internal static (Action release, bool acquired) TryAcquire⁔(/*this*/ ref LimitedSemaphore s, context.Context ctx) {
     var selᴛ1 = s.ch.ᐸꟷ(new EmptyStruct(), ꓸꓸꓸ);
     var selᴛ2 = ctx.Done();
     switch (select(selᴛ1, ᐸꟷ(selᴛ2, ꓸꓸꓸ))) {
@@ -65,10 +58,10 @@ public static (Action release, bool acquired) TryAcquire(this ref LimitedSemapho
         return (s.release, true);
     }
     case 1 when selᴛ2.ꟷᐳ(out _): {
-        return (() => {
+        return ([GoFunc("(*LimitedSemaphore).TryAcquire.func1")] () => {
         }, false);
     }}
     return default;
 }
 
-} // end coreᴛLimitedSemaphore
+} // end core_package

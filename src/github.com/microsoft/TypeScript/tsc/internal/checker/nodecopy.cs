@@ -7,13 +7,10 @@ using nodebuilder = go.github.com.microsoft.TypeScript.tsc.@internal.nodebuilder
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
-} partial class checkerᴛNodeBuilderImpl {
-
-internal static ж<ast.Node> reuseNode(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node) {
+internal static ж<ast.Node> reuseNode⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node) {
     if (node == nil) {
         return node;
     }
@@ -21,11 +18,11 @@ internal static ж<ast.Node> reuseNode(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Nod
     return Ꮡb.tryReuseExistingNodeHelper(node);
 }
 
-internal static ж<ast.Node> tryJSTypeNodeToTypeNode(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node) {
+internal static ж<ast.Node> tryJSTypeNodeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node) {
     return Ꮡb.reuseNode(node);
 }
 
-internal static ж<ast.Node> reuseName(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node, bool isMethod) {
+internal static ж<ast.Node> reuseName⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node, bool isMethod) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     var res = Ꮡb.reuseNode(node);
@@ -64,7 +61,7 @@ internal static ж<ast.Node> reuseName(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Nod
     return b.setTextRange(renamed, res);
 }
 
-internal static ж<ast.Node> reuseTypeNode(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node) {
+internal static partial ж<ast.Node> reuseTypeNode⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> node) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     if (node == nil) {
@@ -82,7 +79,7 @@ internal static ж<ast.Node> reuseTypeNode(this ж<NodeBuilderImpl> Ꮡb, ж<ast
     return Ꮡb.typeToTypeNode(t);
 }
 
-internal static void walkNodeForExpandability(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> Ꮡnode) {
+internal static void walkNodeForExpandability⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> Ꮡnode) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -98,13 +95,11 @@ internal static void walkNodeForExpandability(this ж<NodeBuilderImpl> Ꮡb, ж<
             }
         }
     }
-    node.ForEachChild((ж<ast.Node> child) => {
+    node.ForEachChild([GoFunc("(*NodeBuilderImpl).walkNodeForExpandability.func1")] (ж<ast.Node> child) => {
         Ꮡb.walkNodeForExpandability(child);
         return Ꮡb.Value.ctx.canIncreaseExpansionDepth;
     });
 }
-
-} partial class checker_package {
 
 partial struct recoveryBoundary {
     internal ж<NodeBuilderContext> ctx;
@@ -117,16 +112,12 @@ partial struct recoveryBoundary {
     internal nint oldApproximateLength;
 }
 
-} partial class checkerᴛrecoveryBoundary {
-
-internal static void markError(this ref recoveryBoundary b, Action f) {
+internal static void markError⁔(/*this*/ ref recoveryBoundary b, Action f) {
     b.hadError = true;
     if (f != nil) {
         b.deferredReports = append(b.deferredReports, f);
     }
 }
-
-} partial class checker_package {
 
 partial struct originalRecoveryScopeState {
     internal nint trackedSymbolsTop;
@@ -134,91 +125,83 @@ partial struct originalRecoveryScopeState {
     internal bool hadError;
 }
 
-} partial class checkerᴛrecoveryBoundary {
-
-internal static originalRecoveryScopeState startRecoveryScope(this ref recoveryBoundary b) {
+internal static originalRecoveryScopeState startRecoveryScope⁔(/*this*/ ref recoveryBoundary b) {
     nint trackedSymbolsTop = len(b.ctx.trackedSymbols);
     nint unreportedErrorsTop = len(b.deferredReports);
     return new originalRecoveryScopeState(trackedSymbolsTop: trackedSymbolsTop, unreportedErrorsTop: unreportedErrorsTop, hadError: b.hadError);
 }
 
-internal static void endRecoveryScope(this ref recoveryBoundary b, originalRecoveryScopeState state) {
+internal static void endRecoveryScope⁔(/*this*/ ref recoveryBoundary b, originalRecoveryScopeState state) {
     b.hadError = state.hadError;
     b.ctx.trackedSymbols = b.ctx.trackedSymbols.slice(0, state.trackedSymbolsTop);
     b.deferredReports = b.deferredReports.slice(0, state.unreportedErrorsTop);
 }
-
-} partial class checker_package {
 
 partial struct wrappingTracker {
     internal nodebuilder.SymbolTracker wrapped;
     internal ж<recoveryBoundary> bound;
 }
 
-} partial class checkerᴛwrappingTracker {
-
-internal static void PopErrorFallbackNode(this ref wrappingTracker w) {
+internal static partial void PopErrorFallbackNode⁔(/*this*/ ref wrappingTracker w) {
     w.wrapped.PopErrorFallbackNode();
 }
 
-internal static void PushErrorFallbackNode(this ref wrappingTracker w, ж<ast.Node> node) {
+internal static partial void PushErrorFallbackNode⁔(/*this*/ ref wrappingTracker w, ж<ast.Node> node) {
     w.wrapped.PushErrorFallbackNode(node);
 }
 
-internal static void ReportCyclicStructureError(this ref wrappingTracker w) {
+internal static void ReportCyclicStructureError⁔(/*this*/ ref wrappingTracker w) {
     w.bound.markError(w.wrapped.ReportCyclicStructureError);
 }
 
-internal static void ReportInaccessibleThisError(this ref wrappingTracker w) {
+internal static void ReportInaccessibleThisError⁔(/*this*/ ref wrappingTracker w) {
     w.bound.markError(w.wrapped.ReportInaccessibleThisError);
 }
 
-internal static void ReportInaccessibleUniqueSymbolError(this ref wrappingTracker w) {
+internal static void ReportInaccessibleUniqueSymbolError⁔(/*this*/ ref wrappingTracker w) {
     w.bound.markError(w.wrapped.ReportInaccessibleUniqueSymbolError);
 }
 
-internal static void ReportInferenceFallback(this ref wrappingTracker w, ж<ast.Node> node) {
+internal static partial void ReportInferenceFallback⁔(/*this*/ ref wrappingTracker w, ж<ast.Node> node) {
     w.wrapped.ReportInferenceFallback(node);
 }
 
-internal static void ReportLikelyUnsafeImportRequiredError(this ж<wrappingTracker> Ꮡw, @string specifier, @string symbolName) {
+internal static void ReportLikelyUnsafeImportRequiredError⁔(/*this*/ ж<wrappingTracker> Ꮡw, @string specifier, @string symbolName) {
     ref var w = ref Ꮡw.DerefOrNull();
 
-    w.bound.markError(() => {
+    w.bound.markError([GoFunc("(*wrappingTracker).ReportLikelyUnsafeImportRequiredError.func1")] () => {
         Ꮡw.Value.wrapped.ReportLikelyUnsafeImportRequiredError(specifier, symbolName);
     });
 }
 
-internal static void ReportNonSerializableProperty(this ж<wrappingTracker> Ꮡw, @string propertyName) {
+internal static void ReportNonSerializableProperty⁔(/*this*/ ж<wrappingTracker> Ꮡw, @string propertyName) {
     ref var w = ref Ꮡw.DerefOrNull();
 
-    w.bound.markError(() => {
+    w.bound.markError([GoFunc("(*wrappingTracker).ReportNonSerializableProperty.func1")] () => {
         Ꮡw.Value.wrapped.ReportNonSerializableProperty(propertyName);
     });
 }
 
-internal static void ReportNonlocalAugmentation(this ref wrappingTracker w, ж<ast.SourceFile> containingFile, ж<ast.Symbol> parentSymbol, ж<ast.Symbol> augmentingSymbol) {
+internal static partial void ReportNonlocalAugmentation⁔(/*this*/ ref wrappingTracker w, ж<ast.SourceFile> containingFile, ж<ast.Symbol> parentSymbol, ж<ast.Symbol> augmentingSymbol) {
     w.wrapped.ReportNonlocalAugmentation(containingFile, parentSymbol, augmentingSymbol);
 }
 
-internal static void ReportPrivateInBaseOfClassExpression(this ж<wrappingTracker> Ꮡw, @string propertyName) {
+internal static void ReportPrivateInBaseOfClassExpression⁔(/*this*/ ж<wrappingTracker> Ꮡw, @string propertyName) {
     ref var w = ref Ꮡw.DerefOrNull();
 
-    w.bound.markError(() => {
+    w.bound.markError([GoFunc("(*wrappingTracker).ReportPrivateInBaseOfClassExpression.func1")] () => {
         Ꮡw.Value.wrapped.ReportPrivateInBaseOfClassExpression(propertyName);
     });
 }
 
-internal static void ReportTruncationError(this ref wrappingTracker w) {
+internal static partial void ReportTruncationError⁔(/*this*/ ref wrappingTracker w) {
     w.wrapped.ReportTruncationError();
 }
 
-internal static bool TrackSymbol(this ref wrappingTracker w, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
+internal static bool TrackSymbol⁔(/*this*/ ref wrappingTracker w, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
     w.bound.trackedSymbols = append(w.bound.trackedSymbols, Ꮡ(new TrackedSymbolArgs(symbol, enclosingDeclaration, meaning)));
     return false;
 }
-
-} partial class checker_package {
 
 internal static ж<wrappingTracker> newWrappingTracker(nodebuilder.SymbolTracker inner, ж<recoveryBoundary> bound) {
     return Ꮡ(new wrappingTracker(
@@ -227,18 +210,17 @@ internal static ж<wrappingTracker> newWrappingTracker(nodebuilder.SymbolTracker
     ));
 }
 
-} partial class checkerᴛNodeBuilderImpl {
-
-internal static ж<recoveryBoundary> createRecoveryBoundary(this ref NodeBuilderImpl b) {
+internal static ж<recoveryBoundary> createRecoveryBoundary⁔(/*this*/ ref NodeBuilderImpl b) {
     b.ch.checkNotCanceled();
     var bound = Ꮡ(new recoveryBoundary(ctx: b.ctx, oldTracker: b.ctx.tracker, oldTrackedSymbols: b.ctx.trackedSymbols, oldEncounteredError: b.ctx.encounteredError, oldApproximateLength: b.ctx.approximateLength));
-    var newTracker = NewSymbolTrackerImpl(b.ctx, new wrappingTrackerжSymbolTracker(newWrappingTracker(b.ctx.tracker, bound)));
+    var evalᴛ1 = newWrappingTracker(b.ctx.tracker, bound);
+    var newTracker = NewSymbolTrackerImpl(b.ctx, new wrappingTrackerжSymbolTracker(evalᴛ1));
     b.ctx.tracker = new SymbolTrackerImplжSymbolTracker(newTracker);
     b.ctx.trackedSymbols = default;
     return bound;
 }
 
-internal static bool finalizeBoundary(this ref NodeBuilderImpl b, ж<recoveryBoundary> Ꮡbound) {
+internal static bool finalizeBoundary⁔(/*this*/ ref NodeBuilderImpl b, ж<recoveryBoundary> Ꮡbound) {
     ref var bound = ref Ꮡbound.DerefOrNull();
 
     b.ctx.tracker = bound.oldTracker;
@@ -258,7 +240,7 @@ internal static bool finalizeBoundary(this ref NodeBuilderImpl b, ж<recoveryBou
     return true;
 }
 
-internal static ж<astꓸTypeNode> tryReuseExistingNodeHelper(this ж<NodeBuilderImpl> Ꮡb, ж<astꓸTypeNode> Ꮡexisting) {
+internal static ж<astꓸTypeNode> tryReuseExistingNodeHelper⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<astꓸTypeNode> Ꮡexisting) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var existing = ref Ꮡexisting.DerefOrNull();
 
@@ -269,16 +251,19 @@ internal static ж<astꓸTypeNode> tryReuseExistingNodeHelper(this ж<NodeBuilde
     if (!b.finalizeBoundary(bound)) {
         return default;
     }
-    b.ctx.approximateLength += existing.Loc.End() - existing.Loc.Pos();
+    var evalᴛ1 = existing.Loc.End();
+    var evalᴛ2 = existing.Loc.Pos();
+    b.ctx.approximateLength += evalᴛ1 - evalᴛ2;
     return transformed;
 }
 
-internal static @string getModuleSpecifierOverride(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> Ꮡparent, ж<ast.Node> Ꮡlit) {
+internal static partial @string getModuleSpecifierOverride⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> Ꮡparent, ж<ast.Node> Ꮡlit) {
     ref var b = ref Ꮡb.DerefOrNull();
     ref var parent = ref Ꮡparent.DerefOrNull();
     ref var lit = ref Ꮡlit.DerefOrNull();
 
-    if (b.ctx.enclosingFile != ast.GetSourceFileOfNode(Ꮡlit)) {
+    var evalᴛ1 = ast.GetSourceFileOfNode(Ꮡlit);
+    if (b.ctx.enclosingFile != evalᴛ1) {
         var mode = core.ResolutionModeNone;
         if ((~parent.AsImportTypeNode()).Attributes != nil) {
             (mode, _) = (~parent.AsImportTypeNode()).Attributes.AsImportAttributes().of(ast.ImportAttributes.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).GetResolutionModeOverride(default);
@@ -313,7 +298,7 @@ internal static @string getModuleSpecifierOverride(this ж<NodeBuilderImpl> Ꮡb
     return "";
 }
 
-internal static ж<ast.Node> rewriteModuleSpecifier(this ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> parent, ж<ast.Node> lit) {
+internal static ж<ast.Node> rewriteModuleSpecifier⁔(/*this*/ ж<NodeBuilderImpl> Ꮡb, ж<ast.Node> parent, ж<ast.Node> lit) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     @string newName = Ꮡb.getModuleSpecifierOverride(parent, lit);
@@ -325,7 +310,7 @@ internal static ж<ast.Node> rewriteModuleSpecifier(this ж<NodeBuilderImpl> Ꮡ
     return res;
 }
 
-internal static ж<ast.Node> getEnclosingDeclarationIgnoringFakeScope(this ref NodeBuilderImpl b) {
+internal static ж<ast.Node> getEnclosingDeclarationIgnoringFakeScope⁔(/*this*/ ref NodeBuilderImpl b) {
     var enc = b.ctx.enclosingDeclaration;
     while (enc != nil && b.links.Get(enc).fakeScopeForSignatureDeclaration != nil) {
         enc = enc.Parent;
@@ -333,15 +318,13 @@ internal static ж<ast.Node> getEnclosingDeclarationIgnoringFakeScope(this ref N
     return enc;
 }
 
-} partial class checker_package {
-
 internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImpl> Ꮡb, ж<recoveryBoundary> bound) {
     ref var b = ref Ꮡb.DerefOrNull();
 
     ref var visitor = ref heap<ж<ast.NodeVisitor>>(out var Ꮡvisitor);
-    ж<ast.Node> attachSymbolToLeftmostIdentifier(ж<ast.Node> leftmost, ж<ast.Node> node, ж<ast.Symbol> sym) {
+    [GoFunc("getExistingNodeTreeVisitor.func1")] ж<ast.Node> attachSymbolToLeftmostIdentifier(ж<ast.Node> leftmost, ж<ast.Node> node, ж<ast.Symbol> sym) {
         ref var vis = ref heap<ж<ast.NodeVisitor>>(out var Ꮡvis);
-        var visitorFunc = (ж<ast.Node> nodeΔ1) => {
+        var visitorFunc = [GoFunc("getExistingNodeTreeVisitor.func1.1")] (ж<ast.Node> nodeΔ1) => {
             if (nodeΔ1 == leftmost) {
                 ж<Type> type_ = default;
                 ж<ast.Node> name = default;
@@ -364,7 +347,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         return visitorFunc(node);
     }
     var attachSymbolToLeftmostIdentifierʗ1 = attachSymbolToLeftmostIdentifier;
-    (bool, ж<ast.Node>, ж<ast.Symbol>) trackExistingEntityName(ж<ast.Node> node, ж<ast.Node> overrideEnclosing) {
+    [GoFunc("getExistingNodeTreeVisitor.func2")] (bool, ж<ast.Node>, ж<ast.Symbol>) trackExistingEntityName(ж<ast.Node> node, ж<ast.Node> overrideEnclosing) {
         var enclosingDeclaration = Ꮡb.Value.ctx.enclosingDeclaration;
         if (overrideEnclosing != nil) {
             enclosingDeclaration = overrideEnclosing;
@@ -378,7 +361,8 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         var meaning = getMeaningOfEntityNameReference(node);
         ж<ast.Symbol> sym = default;
         if (ast.IsThisIdentifier(leftmost)) {
-            sym = Ꮡb.Value.ch.getSymbolOfDeclaration(Ꮡb.Value.ch.getThisContainer(leftmost, false, false));
+            var evalᴛ1 = Ꮡb.Value.ch.getThisContainer(leftmost, false, false);
+            sym = Ꮡb.Value.ch.getSymbolOfDeclaration(evalᴛ1);
             if (Ꮡb.Value.ch.IsSymbolAccessible(sym, leftmost, meaning, false).Accessibility != printer.SymbolAccessibilityAccessible) {
                 introducesError = true;
                 Ꮡb.Value.ctx.tracker.ReportInaccessibleThisError();
@@ -417,14 +401,17 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         return (introducesError, Ꮡb.Value.setTextRange(Ꮡb.Value.f.DeepCloneNode(node), node), default);
     }
     ref var tryVisitSimpleTypeNode = ref heap<Func<ж<ast.Node>, ж<ast.Node>>>(out var ᏑtryVisitSimpleTypeNode);
-    ж<ast.Node> tryVisitIndexedAccess(ж<ast.Node> node) {
+    [GoFunc("getExistingNodeTreeVisitor.func3")] ж<ast.Node> tryVisitIndexedAccess(ж<ast.Node> node) {
         var resultObjectType = ᏑtryVisitSimpleTypeNode.ValueSlot(node.AsIndexedAccessTypeNode().ObjectType);
         if (resultObjectType == nil) {
             return default;
         }
-        return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateIndexedAccessTypeNode(node.AsIndexedAccessTypeNode(), resultObjectType, Ꮡvisitor.ValueSlot.VisitNode(node.AsIndexedAccessTypeNode().IndexType)), node);
+        var evalᴛ2 = node.AsIndexedAccessTypeNode();
+        var evalᴛ3 = node.AsIndexedAccessTypeNode();
+        var evalᴛ4 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ3.IndexType);
+        return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateIndexedAccessTypeNode(evalᴛ2, resultObjectType, evalᴛ4), node);
     }
-    ж<ast.Node> tryVisitKeyOf(ж<ast.Node> node) {
+    [GoFunc("getExistingNodeTreeVisitor.func4")] ж<ast.Node> tryVisitKeyOf(ж<ast.Node> node) {
         var to = node.AsTypeOperatorNode();
         var t = ᏑtryVisitSimpleTypeNode.ValueSlot((~to).Type);
         if (t == nil) {
@@ -433,23 +420,29 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateTypeOperatorNode(to, to.Operator, t), node);
     }
     var trackExistingEntityNameʗ1 = trackExistingEntityName;
-    ж<ast.Node> tryVisitTypeQuery(ж<ast.Node> node) {
+    [GoFunc("getExistingNodeTreeVisitor.func5")] ж<ast.Node> tryVisitTypeQuery(ж<ast.Node> node) {
         var (introducesError, exprName, _) = trackExistingEntityNameʗ1(node.AsTypeQueryNode().ExprName, nil);
         if (!introducesError) {
+            var evalᴛ5 = node.AsTypeQueryNode();
+            var evalᴛ6 = node.AsTypeQueryNode();
+            var evalᴛ7 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ6).TypeArguments);
             return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateTypeQueryNode(
-                node.AsTypeQueryNode(),
+                evalᴛ5,
                 exprName,
-                Ꮡvisitor.ValueSlot.VisitNodes((~node.AsTypeQueryNode()).TypeArguments)), node);
+                evalᴛ7), node);
         }
 
-        var serializedName = Ꮡb.serializeTypeName(node.AsTypeQueryNode().ExprName, true, Ꮡvisitor.ValueSlot.VisitNodes((~node.AsTypeQueryNode()).TypeArguments));
+        var evalᴛ8 = node.AsTypeQueryNode();
+        var evalᴛ9 = node.AsTypeQueryNode();
+        var evalᴛ10 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ9).TypeArguments);
+        var serializedName = Ꮡb.serializeTypeName(evalᴛ8.ExprName, true, evalᴛ10);
         if (serializedName != nil) {
             return Ꮡb.Value.setTextRange(serializedName, node.AsTypeQueryNode().ExprName);
         }
         return default;
     }
     var trackExistingEntityNameʗ2 = trackExistingEntityName;
-    ж<ast.Node> tryVisitTypeReference(ж<ast.Node> node) {
+    [GoFunc("getExistingNodeTreeVisitor.func6")] ж<ast.Node> tryVisitTypeReference(ж<ast.Node> node) {
         if (ast.IsConstTypeReference(node)) {
             return default;
         }
@@ -468,13 +461,18 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         }
         var (introducesError, newName, _) = trackExistingEntityNameʗ2(node.AsTypeReferenceNode().TypeName, nil);
         if (!introducesError) {
-            var typeArguments = Ꮡvisitor.ValueSlot.VisitNodes((~node.AsTypeReferenceNode()).TypeArguments);
+            var evalᴛ11 = node.AsTypeReferenceNode();
+            var typeArguments = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ11).TypeArguments);
+            var evalᴛ12 = node.AsTypeReferenceNode();
             return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateTypeReferenceNode(
-                node.AsTypeReferenceNode(),
+                evalᴛ12,
                 newName,
                 typeArguments), node);
         } else {
-            var serializedName = Ꮡb.serializeTypeName(node.AsTypeReferenceNode().TypeName, false, Ꮡvisitor.ValueSlot.VisitNodes((~node.AsTypeReferenceNode()).TypeArguments));
+            var evalᴛ13 = node.AsTypeReferenceNode();
+            var evalᴛ14 = node.AsTypeReferenceNode();
+            var evalᴛ15 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ14).TypeArguments);
+            var serializedName = Ꮡb.serializeTypeName(evalᴛ13.TypeName, false, evalᴛ15);
             if (serializedName != nil) {
                 return Ꮡb.Value.setTextRange(serializedName, node.AsTypeReferenceNode().TypeName);
             }
@@ -485,7 +483,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
     var tryVisitKeyOfʗ1 = tryVisitKeyOf;
     var tryVisitTypeQueryʗ1 = tryVisitTypeQuery;
     var tryVisitTypeReferenceʗ1 = tryVisitTypeReference;
-    tryVisitSimpleTypeNode = (ж<ast.Node> node) => {
+    tryVisitSimpleTypeNode = [GoFunc("getExistingNodeTreeVisitor.func7")] (ж<ast.Node> node) => {
         var innerNode = ast.SkipParentheses(node);
         switch (innerNode.Kind) {
         case var ᴛ when ᴛ == ast.KindTypeReference: {
@@ -511,33 +509,38 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
     var tryVisitKeyOfʗ2 = tryVisitKeyOf;
     var tryVisitTypeQueryʗ2 = tryVisitTypeQuery;
     var tryVisitTypeReferenceʗ2 = tryVisitTypeReference;
-    ж<ast.Node> visitExistingNodeTreeSymbolsWorker(ж<ast.Node> node) {
+    [GoFunc("getExistingNodeTreeVisitor.func8")] ж<ast.Node> visitExistingNodeTreeSymbolsWorker(ж<ast.Node> node) {
         var factory = Ꮡb.Value.f;
         if (node.Kind == ast.KindJSDocTypeExpression) {
-            return Ꮡvisitor.ValueSlot.VisitNode((~node.AsJSDocTypeExpression()).Type);
+            var evalᴛ16 = node.AsJSDocTypeExpression();
+            return Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ16).Type);
         }
         if (node.Kind == ast.KindJSDocAllType) {
             return factory.NewKeywordTypeNode(ast.KindAnyKeyword);
         }
         if (node.Kind == ast.KindJSDocNullableType) {
+            var evalᴛ17 = node.AsJSDocNullableType();
             var unionMembers = slice<ж<ast.Node>>([
-                Ꮡvisitor.ValueSlot.VisitNode((~node.AsJSDocNullableType()).Type),
+                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ17).Type),
                 factory.NewLiteralTypeNode(factory.NewKeywordExpression(ast.KindNullKeyword))
             ]);
             return factory.NewUnionTypeNode(factory.NewNodeList(unionMembers));
         }
         if (node.Kind == ast.KindJSDocOptionalType) {
+            var evalᴛ18 = node.AsJSDocOptionalType();
             var unionMembers = slice<ж<ast.Node>>([
-                Ꮡvisitor.ValueSlot.VisitNode((~node.AsJSDocOptionalType()).Type),
+                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ18).Type),
                 factory.NewKeywordTypeNode(ast.KindUndefinedKeyword)
             ]);
             return factory.NewUnionTypeNode(factory.NewNodeList(unionMembers));
         }
         if (node.Kind == ast.KindJSDocNonNullableType) {
-            return Ꮡvisitor.ValueSlot.VisitNode((~node.AsJSDocNonNullableType()).Type);
+            var evalᴛ19 = node.AsJSDocNonNullableType();
+            return Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ19).Type);
         }
         if (node.Kind == ast.KindJSDocVariadicType) {
-            return factory.NewArrayTypeNode(Ꮡvisitor.ValueSlot.VisitNode((~node.AsJSDocVariadicType()).Type));
+            var evalᴛ20 = node.AsJSDocVariadicType();
+            return factory.NewArrayTypeNode(Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ20).Type));
         }
         if (node.Kind == ast.KindJSDocTypeLiteral) {
             slice<ж<ast.Node>> members = default;
@@ -558,7 +561,8 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                 if (shouldBeOptional) {
                     question = factory.NewToken(ast.KindQuestionToken);
                 }
-                var ty = Ꮡvisitor.ValueSlot.VisitNode(t.TypeExpression());
+                var evalᴛ21 = t.TypeExpression();
+                var ty = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ21);
 
                 members = append(members, factory.NewPropertySignatureDeclaration(nil, name, question, ty, nil));
             }
@@ -575,13 +579,21 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         }
         if (ast.IsTypeParameterDeclaration(node)) {
             var (_, newName, _) = trackExistingEntityNameʗ3(node.Name(), nil);
+            var evalᴛ22 = node.AsTypeParameterDeclaration();
+            var evalᴛ23 = node.Modifiers();
+            var evalᴛ24 = Ꮡvisitor.ValueSlot.VisitModifiers(evalᴛ23);
+            var evalᴛ25 = node.AsTypeParameterDeclaration();
+            var evalᴛ26 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ25.Constraint);
+            var evalᴛ27 = node.AsTypeParameterDeclaration();
+            var evalᴛ28 = Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ27).Expression);
+            var evalᴛ29 = node.AsTypeParameterDeclaration();
             return factory.UpdateTypeParameterDeclaration(
-                node.AsTypeParameterDeclaration(),
-                Ꮡvisitor.ValueSlot.VisitModifiers(node.Modifiers()),
+                evalᴛ22,
+                evalᴛ24,
                 newName,
-                Ꮡvisitor.ValueSlot.VisitNode(node.AsTypeParameterDeclaration().Constraint),
-                Ꮡvisitor.ValueSlot.VisitNode((~node.AsTypeParameterDeclaration()).Expression),
-                Ꮡvisitor.ValueSlot.VisitNode(node.AsTypeParameterDeclaration().DefaultType));
+                evalᴛ26,
+                evalᴛ28,
+                Ꮡvisitor.ValueSlot.VisitNode(evalᴛ29.DefaultType));
         }
         if (ast.IsIndexedAccessTypeNode(node)) {
             var result = tryVisitIndexedAccessʗ2(node);
@@ -611,7 +623,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             if (node.AsTypeOperatorNode().Operator == ast.KindUniqueKeyword && (~node.AsTypeOperatorNode()).Type.Kind == ast.KindSymbolKeyword) {
                 var nonFakeEnclosing = Ꮡb.Value.getEnclosingDeclarationIgnoringFakeScope();
                 var nonFakeEnclosingʗ1 = nonFakeEnclosing;
-                var sameScope = ast.FindAncestor(node, (ж<ast.Node> a) => a == nonFakeEnclosingʗ1);
+                var sameScope = ast.FindAncestor(node, [GoFunc("getExistingNodeTreeVisitor.func8.1")] (ж<ast.Node> a) => a == nonFakeEnclosingʗ1);
                 if (sameScope == nil) {
                     bound.Value.markError(default);
                     return node;
@@ -646,13 +658,21 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             if (specifier != originalSpec) {
                 arg = factory.NewLiteralTypeNode(specifier);
             }
+            var evalᴛ30 = node.AsImportTypeNode();
+            var evalᴛ31 = node.AsImportTypeNode();
+            var evalᴛ32 = node.AsImportTypeNode();
+            var evalᴛ33 = Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ32).Attributes);
+            var evalᴛ34 = node.AsImportTypeNode();
+            var evalᴛ35 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ34.Qualifier);
+            var evalᴛ36 = node.AsImportTypeNode();
+            var evalᴛ37 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ36).TypeArguments);
             return factory.UpdateImportTypeNode(
-                node.AsImportTypeNode(),
-                node.AsImportTypeNode().IsTypeOf,
+                evalᴛ30,
+                evalᴛ31.IsTypeOf,
                 arg,
-                Ꮡvisitor.ValueSlot.VisitNode((~node.AsImportTypeNode()).Attributes),
-                Ꮡvisitor.ValueSlot.VisitNode(node.AsImportTypeNode().Qualifier),
-                Ꮡvisitor.ValueSlot.VisitNodes((~node.AsImportTypeNode()).TypeArguments));
+                evalᴛ33,
+                evalᴛ35,
+                evalᴛ37);
         }
         if (node.Name() != nil && node.Name().Kind == ast.KindComputedPropertyName && !Ꮡb.Value.ch.hasLateBindableName(node)) {
             if (!ast.HasDynamicName(node)) {
@@ -690,44 +710,63 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                     nil);
             }
             case var ᴛ when ᴛ == ast.KindParameter: {
+                var evalᴛ38 = node.AsParameterDeclaration();
+                var evalᴛ39 = node.AsParameterDeclaration();
+                var evalᴛ40 = node.Name();
+                var evalᴛ41 = node.AsParameterDeclaration();
                 return factory.UpdateParameterDeclaration(
-                    node.AsParameterDeclaration(),
+                    evalᴛ38,
                     nil,
-                    node.AsParameterDeclaration().DotDotDotToken,
-                    node.Name(),
-                    (~node.AsParameterDeclaration()).QuestionToken,
+                    evalᴛ39.DotDotDotToken,
+                    evalᴛ40,
+                    (~evalᴛ41).QuestionToken,
                     newType,
                     nil);
             }
             case var ᴛ when ᴛ == ast.KindMethodSignature: {
+                var evalᴛ42 = node.AsMethodSignatureDeclaration();
+                var evalᴛ43 = node.Modifiers();
+                var evalᴛ44 = node.Name();
+                var evalᴛ45 = node.AsMethodSignatureDeclaration();
+                var evalᴛ46 = node.AsMethodSignatureDeclaration();
+                var evalᴛ47 = node.AsMethodSignatureDeclaration();
                 return factory.UpdateMethodSignatureDeclaration(
-                    node.AsMethodSignatureDeclaration(),
-                    node.Modifiers(),
-                    node.Name(),
-                    (~node.AsMethodSignatureDeclaration()).PostfixToken,
-                    (~node.AsMethodSignatureDeclaration()).TypeParameters,
-                    (~node.AsMethodSignatureDeclaration()).Parameters,
+                    evalᴛ42,
+                    evalᴛ43,
+                    evalᴛ44,
+                    (~evalᴛ45).PostfixToken,
+                    (~evalᴛ46).TypeParameters,
+                    (~evalᴛ47).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindCallSignature: {
+                var evalᴛ48 = node.AsCallSignatureDeclaration();
+                var evalᴛ49 = node.AsCallSignatureDeclaration();
+                var evalᴛ50 = node.AsCallSignatureDeclaration();
                 return factory.UpdateCallSignatureDeclaration(
-                    node.AsCallSignatureDeclaration(),
-                    (~node.AsCallSignatureDeclaration()).TypeParameters,
-                    (~node.AsCallSignatureDeclaration()).Parameters,
+                    evalᴛ48,
+                    (~evalᴛ49).TypeParameters,
+                    (~evalᴛ50).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindJSDocSignature: {
+                var evalᴛ51 = node.AsJSDocSignature();
+                var evalᴛ52 = node.AsJSDocSignature();
+                var evalᴛ53 = node.AsJSDocSignature();
                 return factory.UpdateJSDocSignature(
-                    node.AsJSDocSignature(),
-                    (~node.AsJSDocSignature()).TypeParameters,
-                    (~node.AsJSDocSignature()).Parameters,
+                    evalᴛ51,
+                    (~evalᴛ52).TypeParameters,
+                    (~evalᴛ53).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindConstructSignature: {
+                var evalᴛ54 = node.AsConstructSignatureDeclaration();
+                var evalᴛ55 = node.AsConstructSignatureDeclaration();
+                var evalᴛ56 = node.AsConstructSignatureDeclaration();
                 return factory.UpdateConstructSignatureDeclaration(
-                    node.AsConstructSignatureDeclaration(),
-                    (~node.AsConstructSignatureDeclaration()).TypeParameters,
-                    (~node.AsConstructSignatureDeclaration()).Parameters,
+                    evalᴛ54,
+                    (~evalᴛ55).TypeParameters,
+                    (~evalᴛ56).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindIndexSignature: {
@@ -738,18 +777,25 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindFunctionType: {
+                var evalᴛ57 = node.AsFunctionTypeNode();
+                var evalᴛ58 = node.AsFunctionTypeNode();
+                var evalᴛ59 = node.AsFunctionTypeNode();
                 return factory.UpdateFunctionTypeNode(
-                    node.AsFunctionTypeNode(),
-                    (~node.AsFunctionTypeNode()).TypeParameters,
-                    (~node.AsFunctionTypeNode()).Parameters,
+                    evalᴛ57,
+                    (~evalᴛ58).TypeParameters,
+                    (~evalᴛ59).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindConstructorType: {
+                var evalᴛ60 = node.AsConstructorTypeNode();
+                var evalᴛ61 = node.Modifiers();
+                var evalᴛ62 = node.AsConstructorTypeNode();
+                var evalᴛ63 = node.AsConstructorTypeNode();
                 return factory.UpdateConstructorTypeNode(
-                    node.AsConstructorTypeNode(),
-                    node.Modifiers(),
-                    (~node.AsConstructorTypeNode()).TypeParameters,
-                    (~node.AsConstructorTypeNode()).Parameters,
+                    evalᴛ60,
+                    evalᴛ61,
+                    (~evalᴛ62).TypeParameters,
+                    (~evalᴛ63).Parameters,
                     newType);
             }}
 
@@ -774,19 +820,27 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             } else {
                 parameterName = node.AsTypePredicateNode().ParameterName.Clone(new ast.NodeFactoryжNodeFactoryCoercible(factory));
             }
+            var evalᴛ64 = node.AsTypePredicateNode();
+            var evalᴛ65 = node.AsTypePredicateNode();
+            var evalᴛ66 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ65.AssertsModifier);
+            var evalᴛ67 = node.AsTypePredicateNode();
             return factory.UpdateTypePredicateNode(
-                node.AsTypePredicateNode(),
-                Ꮡvisitor.ValueSlot.VisitNode(node.AsTypePredicateNode().AssertsModifier),
+                evalᴛ64,
+                evalᴛ66,
                 parameterName,
-                Ꮡvisitor.ValueSlot.VisitNode((~node.AsTypePredicateNode()).Type));
+                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ67).Type));
         }
         if (ast.IsConditionalTypeNode(node)) {
-            var checkType = Ꮡvisitor.ValueSlot.VisitNode(node.AsConditionalTypeNode().CheckType);
+            var evalᴛ68 = node.AsConditionalTypeNode();
+            var checkType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ68.CheckType);
             var dispose = Ꮡb.enterNewScope(node, default, Ꮡb.Value.ch.getInferTypeParameters(node), default, nil);
-            var extendsType = Ꮡvisitor.ValueSlot.VisitNode(node.AsConditionalTypeNode().ExtendsType);
-            var trueType = Ꮡvisitor.ValueSlot.VisitNode(node.AsConditionalTypeNode().TrueType);
+            var evalᴛ69 = node.AsConditionalTypeNode();
+            var extendsType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ69.ExtendsType);
+            var evalᴛ70 = node.AsConditionalTypeNode();
+            var trueType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ70.TrueType);
             dispose();
-            var falseType = Ꮡvisitor.ValueSlot.VisitNode(node.AsConditionalTypeNode().FalseType);
+            var evalᴛ71 = node.AsConditionalTypeNode();
+            var falseType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ71.FalseType);
             return factory.UpdateConditionalTypeNode(
                 node.AsConditionalTypeNode(),
                 checkType,
@@ -820,7 +874,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
     var visitExistingNodeTreeSymbolsWorkerʗ1 = visitExistingNodeTreeSymbolsWorker;
 
 
-    visitor = ast.NewNodeVisitor((ж<ast.Node> node) => {
+    visitor = ast.NewNodeVisitor([GoFunc("getExistingNodeTreeVisitor.func9")] (ж<ast.Node> node) => {
         if (bound.Value.hadError) {
             return node;
         }
@@ -837,7 +891,9 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             } else if (ast.IsConditionalTypeNode(node)) {
                 typeParams = Ꮡb.Value.ch.getInferTypeParameters(node);
             } else if (ast.IsMappedTypeNode(node)) {
-                typeParams = slice<ж<Type>>([Ꮡb.Value.ch.getDeclaredTypeOfTypeParameter(Ꮡb.Value.ch.getSymbolOfDeclaration(node.AsMappedTypeNode().TypeParameter))]);
+                var evalᴛ72 = node.AsMappedTypeNode();
+                var evalᴛ73 = Ꮡb.Value.ch.getSymbolOfDeclaration(evalᴛ72.TypeParameter);
+                typeParams = slice<ж<Type>>([Ꮡb.Value.ch.getDeclaredTypeOfTypeParameter(evalᴛ73)]);
             }
             exit = Ꮡb.enterNewScope(node, @params, typeParams, default, nil);
         }
@@ -863,7 +919,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
 
         return result;
     }, b.f, new ast.NodeVisitorHooks(
-        VisitNodes: (ж<ast.NodeList> nodes, ж<ast.NodeVisitor> v) => {
+        VisitNodes: [GoFunc("getExistingNodeTreeVisitor.func10")] (ж<ast.NodeList> nodes, ж<ast.NodeVisitor> v) => {
             var res = v.VisitNodes(nodes);
             if (nonLocalNode && res != nil) {
                 if (res == nodes) {
@@ -873,7 +929,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             }
             return res;
         },
-        VisitNode: (ж<ast.Node> node, ж<ast.NodeVisitor> v) => {
+        VisitNode: [GoFunc("getExistingNodeTreeVisitor.func11")] (ж<ast.Node> node, ж<ast.NodeVisitor> v) => {
             var oldNonLocalNode = nonLocalNode;
             nonLocalNode = Ꮡb.Value.ctx.enclosingFile == nil || Ꮡb.Value.ctx.enclosingFile != ast.GetSourceFileOfNode(Ꮡb.Value.e.MostOriginal(node));
             var res = v.VisitNode(node);

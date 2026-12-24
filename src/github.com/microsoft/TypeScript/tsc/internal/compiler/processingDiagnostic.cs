@@ -10,7 +10,6 @@ using tsoptions = go.github.com.microsoft.TypeScript.tsc.@internal.tsoptions_pac
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
-using static compiler_package;
 
 partial class compiler_package {
 
@@ -24,13 +23,9 @@ partial struct processingDiagnostic {
     internal any data;
 }
 
-} partial class compilerᴛprocessingDiagnostic {
-
-internal static ж<FileIncludeReason> asFileIncludeReason(this ref processingDiagnostic d) {
+internal static ж<FileIncludeReason> asFileIncludeReason⁔(/*this*/ ref processingDiagnostic d) {
     return d.data._<ж<FileIncludeReason>>();
 }
-
-} partial class compiler_package {
 
 partial struct includeExplainingDiagnostic {
     internal tspath.Path @file;
@@ -39,13 +34,11 @@ partial struct includeExplainingDiagnostic {
     internal slice<any> args;
 }
 
-} partial class compilerᴛprocessingDiagnostic {
-
-internal static ж<includeExplainingDiagnostic> asIncludeExplainingDiagnostic(this ref processingDiagnostic d) {
+internal static ж<includeExplainingDiagnostic> asIncludeExplainingDiagnostic⁔(/*this*/ ref processingDiagnostic d) {
     return d.data._<ж<includeExplainingDiagnostic>>();
 }
 
-internal static ж<ast.Diagnostic> toDiagnostic(this ref processingDiagnostic d, ж<Program> program) {
+internal static ж<ast.Diagnostic> toDiagnostic⁔(/*this*/ ref processingDiagnostic d, ж<Program> program) {
     switch (d.kind) {
     case var ᴛ when ᴛ == processingDiagnosticKindUnknownReference: {
         var @ref = d.asFileIncludeReason();
@@ -80,7 +73,7 @@ internal static ж<ast.Diagnostic> toDiagnostic(this ref processingDiagnostic d,
 
 }
 
-internal static ж<ast.Diagnostic> createDiagnosticExplainingFile(this ref processingDiagnostic d, ж<Program> Ꮡprogram) {
+internal static ж<ast.Diagnostic> createDiagnosticExplainingFile⁔(/*this*/ ref processingDiagnostic d, ж<Program> Ꮡprogram) {
     ref var program = ref Ꮡprogram.DerefOrNull();
 
     var diag = d.asIncludeExplainingDiagnostic();
@@ -93,7 +86,7 @@ internal static ж<ast.Diagnostic> createDiagnosticExplainingFile(this ref proce
         preferredLocation = diag.diagnosticReason;
     }
 
-    void processRelatedInfo(ж<FileIncludeReason> includeReason) {
+    [GoFunc("(*processingDiagnostic).createDiagnosticExplainingFile.func1")] void processRelatedInfo(ж<FileIncludeReason> includeReason) {
         if (ᏑpreferredLocation.ValueSlot == nil && includeReason.isReferencedFile() && !Ꮡprogram.Value.includeProcessor.getReferenceLocation(includeReason, Ꮡprogram).isSynthetic) {
             ᏑpreferredLocation.ValueSlot = includeReason;
         } else if (ᏑpreferredLocation.ValueSlot != includeReason) {
@@ -104,11 +97,12 @@ internal static ж<ast.Diagnostic> createDiagnosticExplainingFile(this ref proce
         }
     }
     var processRelatedInfoʗ1 = processRelatedInfo;
-    void processInclude(ж<FileIncludeReason> includeReason) {
+    [GoFunc("(*processingDiagnostic).createDiagnosticExplainingFile.func2")] void processInclude(ж<FileIncludeReason> includeReason) {
         if (!ᏑseenReasons.AddIfAbsent(includeReason)) {
             return;
         }
-        ᏑincludeDetails.ValueSlot = append(ᏑincludeDetails.ValueSlot, includeReason.toDiagnostic(Ꮡprogram, false));
+        var evalᴛ1 = includeReason.toDiagnostic(Ꮡprogram, false);
+        ᏑincludeDetails.ValueSlot = append(ᏑincludeDetails.ValueSlot, evalᴛ1);
         processRelatedInfoʗ1(includeReason);
     }
 
@@ -118,7 +112,7 @@ internal static ж<ast.Diagnostic> createDiagnosticExplainingFile(this ref proce
         foreach (var (_, reason) in range(reasons)) {
             processInclude(reason);
         }
-        redirectInfo = program.includeProcessor.explainRedirectAndImpliedFormat(Ꮡprogram, diag.@file, (@string fileName) => fileName);
+        redirectInfo = program.includeProcessor.explainRedirectAndImpliedFormat(Ꮡprogram, diag.@file, [GoFunc("(*processingDiagnostic).createDiagnosticExplainingFile.func3")] (@string fileName) => fileName);
     }
     if (diag.diagnosticReason != nil) {
         processInclude(diag.diagnosticReason);
@@ -149,4 +143,4 @@ internal static ж<ast.Diagnostic> createDiagnosticExplainingFile(this ref proce
     return result;
 }
 
-} // end compilerᴛprocessingDiagnostic
+} // end compiler_package

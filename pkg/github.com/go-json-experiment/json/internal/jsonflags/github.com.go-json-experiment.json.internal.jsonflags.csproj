@@ -34,7 +34,7 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-dca7741864821cd35d38f94dc2a2c6ef3b1ded71969170da2904a99ba70a3562</GoInputDigest>
+    <GoInputDigest>sha256-091cceefa07b36812ac2c2191040a5968bfc5d53e11eb425ab16f1e511afce6e</GoInputDigest>
   </PropertyGroup>
 
   <!-- Same-package Go tests run in a separate assembly but retain package-private access. -->

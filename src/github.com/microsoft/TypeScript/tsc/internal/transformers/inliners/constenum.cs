@@ -9,7 +9,6 @@ using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package
 using scanner = go.github.com.microsoft.TypeScript.tsc.@internal.scanner_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static inliners_package;
 
 partial class inliners_package {
 
@@ -32,9 +31,7 @@ public static ж<transformers.Transformer> NewConstEnumInliningTransformer(ж<tr
     return tx.of(ConstEnumInliningTransformer.ᏑTransformer).NewTransformer(tx.visit, emitContext);
 }
 
-} partial class inlinersᴛConstEnumInliningTransformer {
-
-internal static ж<ast.Node> visit(this ref ConstEnumInliningTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref ConstEnumInliningTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -96,8 +93,6 @@ internal static ж<ast.Node> visit(this ref ConstEnumInliningTransformer tx, ж<
 
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode);
 }
-
-} partial class inliners_package {
 
 internal static @string safeMultiLineComment(@string text) {
     ref var b = ref heap(new strings.Builder(), out var Ꮡb);

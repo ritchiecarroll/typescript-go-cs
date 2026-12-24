@@ -11,29 +11,24 @@ test, with native `go test` on the same machine. The module is trimmed to the pa
 Both sides are built with the tags `purego`, `math_big_pure_go`, `safe` and `noasm`. A count is every result
 `go test` reports, tests and subtests together.
 
-The numbers below are measured on go2cs master at `4a56f17a3a`, not on a release: the fixes they need are newer than
-go2cs 1.26.11.1, and the release itself is not measured here. They are measured on linux/amd64 and on windows/amd64,
-each with Go 1.26.11, the .NET 10 SDK and a Release build (tiered JIT off), at TypeScript commit
-`ba29a562991ceb942481e2a00810b4e5e4062e52`.
-These four packages need no change to TypeScript's source: none of the tests compared here reads the repository's
-test data.
+The linux/amd64 numbers are measured at go2cs commit `bff6fcd76f`, the commit release 1.26.12.1 was prepared from,
+built from source, with Go 1.26.12. The windows/amd64 numbers are older: go2cs master at `4a56f17a3a`, with Go 1.26.11,
+and they have not been measured again. Both use the .NET 10 SDK and a Release build (tiered JIT off), at TypeScript
+commit `ba29a562991ceb942481e2a00810b4e5e4062e52`.
+These four packages need no change to TypeScript's source. On linux/amd64 the `parser` package is converted with
+`-trimpath=false`, and its run has TypeScript's `testdata` beside the module: its tests find that folder from their own
+source path, as under `go test`. Without the flag the converted tests stop with "repo root cannot be found when built
+with -trimpath", which native `go test -trimpath` also does.
 
 ### linux/amd64
 
-<!-- Source: P5 20261127 refresh (COORD 20261127T134057Z). go2cs master 4a56f17a3a (train 18). Converted side:
-     go2cs -tests -recurse over the trimmed module (the four test packages and the module packages they need), run in
-     two phases on one output root, -test-action convert and then -test-action compare, so that the escape probe's
-     build cache could be removed between them for disk space; the compare phase reconverts nothing. Each package's
-     go2cs_test_comparison.json reads status validated, matched true, errors 0. Native side: go test -json -count=1
-     -tags purego,math_big_pure_go,safe,noasm -run '^Test' per package on the same box. Exclusions are benchmarks and
-     the one fuzz target, not disclosures: ast 7, checker 1, parser 2 (BenchmarkParse, FuzzParser), scanner 0.
-     Harness patch check (COORD 20261127T193818Z item 1): the only callers of internal/repo in the four packages are
-     BenchmarkParse, FuzzParser and BenchmarkNewChecker, all excluded; the module copy's internal/repo/paths.go was
-     not patched for this run.
-     Earlier reading, on a development tree before these fixes landed: P1 20261120T215925Z, relayed by COORD
-     20261120T215954Z (same counts in all four packages); platform and counting level P1 20261121T081908Z. -->
+<!-- Source: 2026-12-24 run at bff6fcd76f. go2cs -tests -recurse -test-action all -test-timeout 30m over the trimmed
+     module (65 to 66 module packages), default tags purego,math_big_pure_go,safe,noasm; parser with -trimpath=false in
+     a run of its own with tsc/testdata copied into the module. Each package's go2cs_test_comparison.json reads status
+     validated, matched true, errors 0, disclosed 0. Native side: go test -json -count=1 with the same tags and
+     -run '^Test'. Exclusions (benchmarks and the one fuzz target): ast 7, checker 1, parser 2, scanner 0. -->
 
-| Package | Native `go test` | Converted, at master `4a56f17a3a` | Status |
+| Package | Native `go test` | Converted, at `bff6fcd76f` | Status |
 |:--|:--|:--|:--|
 | `internal/scanner` | 16 pass | 16 pass | **matches** |
 | `internal/parser` | 7 pass | 7 pass | **matches** |
@@ -66,7 +61,7 @@ test data.
 `parser` also runs the seed corpus of the fuzz target `FuzzParser`, and the tables leave it out: go2cs does not run
 benchmarks or fuzz targets in converted tests yet. No test is disclosed.
 
-**Open walls:** none on linux/amd64 or windows/amd64 for these four packages at go2cs master. macOS has not been run.
+**Open walls:** none for these four packages on either platform, at the commits above. macOS has not been run.
 
 ## Compiler conformance suite
 

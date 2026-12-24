@@ -13,7 +13,6 @@ using utf8 = unicode.utf8_package;
 using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 using go.github.com.go_json_experiment.json.@internal;
 using unicode;
-using static jsontext_package;
 
 partial class jsontext_package {
 
@@ -34,25 +33,19 @@ partial struct state {
     public objectNamespaceStack Namespaces;
 }
 
-} partial class jsontextᴛstate {
-
-internal static bool needObjectValue(this ref state s) {
+internal static bool needObjectValue⁔(/*this*/ ref state s) {
     return s.Tokens.Last.needObjectValue();
 }
 
-internal static void reset(this ref state s) {
+internal static void reset⁔(/*this*/ ref state s) {
     s.Tokens.reset();
     s.Names.reset();
     s.Namespaces.reset();
 }
 
-} partial class jsontext_package {
-
 partial struct Pointer /*@string*/;
 
-} partial class jsontextᴛPointer {
-
-public static bool IsValid(this Pointer p) {
+internal static bool IsValid⁔(/*this*/ Pointer p) {
     foreach (var (i, r) in p) {
         switch (ᐧ) {
         case {} when r == '~' && (i + 1 == len(p) || (p[i + 1] != (byte)'0' && p[i + 1] != (byte)'1')): {
@@ -66,26 +59,26 @@ public static bool IsValid(this Pointer p) {
     return len(p) == 0 || p[0] == '/';
 }
 
-public static bool Contains(this Pointer p, Pointer pc) {
+internal static bool Contains⁔(/*this*/ Pointer p, Pointer pc) {
     var (suffix, ok) = strings.CutPrefix((@string)pc, (@string)p);
     return ok && (suffix == ""u8 || suffix[0] == '/');
 }
 
-public static Pointer Parent(this Pointer p) {
+internal static Pointer Parent⁔(/*this*/ Pointer p) {
     return p.slice(0, max(strings.LastIndexByte((@string)p, (byte)'/'), 0));
 }
 
-public static @string LastToken(this Pointer p) {
+internal static @string LastToken⁔(/*this*/ Pointer p) {
     Pointer last = p.slice(max(strings.LastIndexByte((@string)p, (byte)'/'), 0));
     return unescapePointerToken(strings.TrimPrefix((@string)last, "/"));
 }
 
-public static Pointer AppendToken(this Pointer p, @string tok) {
+internal static Pointer AppendToken⁔(/*this*/ Pointer p, @string tok) {
     return (Pointer)appendEscapePointerName(slice<byte>((@string)(p + "/"u8)), slice<byte>(tok));
 }
 
-public static iter.Seq<@string> Tokens(this Pointer p) {
-    return (Func<@string, bool> yield) => {
+internal static iter.Seq<@string> Tokens⁔(/*this*/ Pointer p) {
+    return [GoFunc("Pointer.Tokens.func1")] (Func<@string, bool> yield) => {
         while (len(p) > 0) {
             p = (Pointer)strings.TrimPrefix((@string)p, "/");
             nuint i = min((nuint)strings.IndexByte((@string)p, (byte)'/'), (nuint)len(p));
@@ -97,8 +90,6 @@ public static iter.Seq<@string> Tokens(this Pointer p) {
     };
 }
 
-} partial class jsontext_package {
-
 internal static @string unescapePointerToken(@string token) {
     if (strings.Contains(token, "~")) {
         token = strings.ReplaceAll(token, "~1", "/");
@@ -107,9 +98,7 @@ internal static @string unescapePointerToken(@string token) {
     return token;
 }
 
-} partial class jsontextᴛstate {
-
-internal static slice<byte> appendStackPointer(this state sʗp, slice<byte> b, nint where) {
+internal static slice<byte> appendStackPointer⁔(/*this*/ state sʗp, slice<byte> b, nint where) {
     ref var s = ref heap(sʗp, out var Ꮡs);
 
     nint objectDepth = default;
@@ -142,8 +131,6 @@ internal static slice<byte> appendStackPointer(this state sʗp, slice<byte> b, n
     return b;
 }
 
-} partial class jsontext_package {
-
 internal static slice<byte> appendEscapePointerName(slice<byte> b, slice<byte> name) {
     foreach (var (_, r) in ((@string)name)) {
         switch (r) {
@@ -169,9 +156,7 @@ public partial struct stateMachine {
     public stateEntry Last;
 }
 
-} partial class jsontextᴛstateMachine {
-
-internal static void reset(this ref stateMachine m) {
+internal static void reset⁔(/*this*/ ref stateMachine m) {
     m.Stack = m.Stack[..0];
     if (cap(m.Stack) > 1 << 10) {
         m.Stack = default;
@@ -179,11 +164,11 @@ internal static void reset(this ref stateMachine m) {
     m.Last = stateTypeArray;
 }
 
-public static nint Depth(this stateMachine m) {
+internal static nint Depth⁔(/*this*/ stateMachine m) {
     return len(m.Stack) + 1;
 }
 
-internal static ж<stateEntry> index(this ж<stateMachine> Ꮡm, nint i) {
+internal static ж<stateEntry> index⁔(/*this*/ ж<stateMachine> Ꮡm, nint i) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (i == len(m.Stack)) {
@@ -192,11 +177,11 @@ internal static ж<stateEntry> index(this ж<stateMachine> Ꮡm, nint i) {
     return Ꮡ(m.Stack, i);
 }
 
-public static (nint, int64) DepthLength(this stateMachine m) {
+internal static (nint, int64) DepthLength⁔(/*this*/ stateMachine m) {
     return (m.Depth(), m.Last.Length());
 }
 
-internal static error appendLiteral(this ref stateMachine m) {
+internal static error appendLiteral⁔(/*this*/ ref stateMachine m) {
     switch (ᐧ) {
     case {} when m.Last.NeedObjectName(): {
         return ErrNonStringName;
@@ -211,7 +196,7 @@ internal static error appendLiteral(this ref stateMachine m) {
 
 }
 
-internal static error appendString(this ref stateMachine m) {
+internal static error appendString⁔(/*this*/ ref stateMachine m) {
     switch (ᐧ) {
     case {} when !m.Last.isValidNamespace(): {
         return errInvalidNamespace;
@@ -223,11 +208,11 @@ internal static error appendString(this ref stateMachine m) {
 
 }
 
-internal static error appendNumber(this ref stateMachine m) {
+internal static error appendNumber⁔(/*this*/ ref stateMachine m) {
     return m.appendLiteral();
 }
 
-internal static error pushObject(this ref stateMachine m) {
+internal static error pushObject⁔(/*this*/ ref stateMachine m) {
     switch (ᐧ) {
     case {} when m.Last.NeedObjectName(): {
         return ErrNonStringName;
@@ -247,7 +232,7 @@ internal static error pushObject(this ref stateMachine m) {
 
 }
 
-internal static error popObject(this ref stateMachine m) {
+internal static error popObject⁔(/*this*/ ref stateMachine m) {
     switch (ᐧ) {
     case {} when !m.Last.isObject(): {
         return errMismatchDelim;
@@ -266,7 +251,7 @@ internal static error popObject(this ref stateMachine m) {
 
 }
 
-internal static error pushArray(this ref stateMachine m) {
+internal static error pushArray⁔(/*this*/ ref stateMachine m) {
     switch (ᐧ) {
     case {} when m.Last.NeedObjectName(): {
         return ErrNonStringName;
@@ -286,7 +271,7 @@ internal static error pushArray(this ref stateMachine m) {
 
 }
 
-internal static error popArray(this ref stateMachine m) {
+internal static error popArray⁔(/*this*/ ref stateMachine m) {
     switch (ᐧ) {
     case {} when !m.Last.isArray() || len(m.Stack) == 0: {
         return errMismatchDelim;
@@ -302,7 +287,7 @@ internal static error popArray(this ref stateMachine m) {
 
 }
 
-public static nint /*n*/ NeedIndent(this stateMachine m, Kind next) {
+internal static nint /*n*/ NeedIndent⁔(/*this*/ stateMachine m, Kind next) {
     var willEnd = next == (rune)'}' || next == (rune)']';
     switch (ᐧ) {
     case {} when m.Depth() is 1: {
@@ -323,7 +308,7 @@ public static nint /*n*/ NeedIndent(this stateMachine m, Kind next) {
 
 }
 
-public static slice<byte> MayAppendDelim(this stateMachine m, slice<byte> b, Kind next) {
+internal static slice<byte> MayAppendDelim⁔(/*this*/ stateMachine m, slice<byte> b, Kind next) {
     switch (ᐧ) {
     case {} when m.Last.needImplicitColon(): {
         return append(b, (byte)':');
@@ -337,7 +322,7 @@ public static slice<byte> MayAppendDelim(this stateMachine m, slice<byte> b, Kin
 
 }
 
-internal static byte /*delim*/ needDelim(this stateMachine m, Kind next) {
+internal static byte /*delim*/ needDelim⁔(/*this*/ stateMachine m, Kind next) {
     switch (ᐧ) {
     case {} when m.Last.needImplicitColon(): {
         return (byte)':';
@@ -351,7 +336,7 @@ internal static byte /*delim*/ needDelim(this stateMachine m, Kind next) {
 
 }
 
-public static void InvalidateDisabledNamespaces(this ж<stateMachine> Ꮡm) {
+internal static void InvalidateDisabledNamespaces⁔(/*this*/ ж<stateMachine> Ꮡm) {
     foreach (var i in range(Ꮡm.Depth())) {
         var e = Ꮡm.index(i);
         if (!e.isActiveNamespace()) {
@@ -359,8 +344,6 @@ public static void InvalidateDisabledNamespaces(this ж<stateMachine> Ꮡm) {
         }
     }
 }
-
-} partial class jsontext_package {
 
 public partial struct stateEntry /*num:uint64*/;
 
@@ -375,70 +358,64 @@ internal static stateEntry stateCountLSBMask => 0x0000_0000_0000_0001;
 internal static stateEntry stateCountOdd => 0x0000_0000_0000_0001;
 internal static stateEntry stateCountEven => 0x0000_0000_0000_0000;
 
-} partial class jsontextᴛstateEntry {
-
-public static int64 Length(this stateEntry e) {
+internal static int64 Length⁔(/*this*/ stateEntry e) {
     return (int64)((stateEntry)(e & stateCountMask));
 }
 
-internal static bool isObject(this stateEntry e) {
+internal static bool isObject⁔(/*this*/ stateEntry e) {
     return (stateEntry)(e & stateTypeMask) == stateTypeObject;
 }
 
-internal static bool isArray(this stateEntry e) {
+internal static bool isArray⁔(/*this*/ stateEntry e) {
     return (stateEntry)(e & stateTypeMask) == stateTypeArray;
 }
 
-public static bool NeedObjectName(this stateEntry e) {
+internal static bool NeedObjectName⁔(/*this*/ stateEntry e) {
     return (stateEntry)(e & ((stateEntry)(stateTypeMask | stateCountLSBMask))) == (stateEntry)(stateTypeObject | stateCountEven);
 }
 
-internal static bool needImplicitColon(this stateEntry e) {
+internal static bool needImplicitColon⁔(/*this*/ stateEntry e) {
     return e.needObjectValue();
 }
 
-internal static bool needObjectValue(this stateEntry e) {
+internal static bool needObjectValue⁔(/*this*/ stateEntry e) {
     return (stateEntry)(e & ((stateEntry)(stateTypeMask | stateCountLSBMask))) == (stateEntry)(stateTypeObject | stateCountOdd);
 }
 
-internal static bool needImplicitComma(this stateEntry e, Kind next) {
+internal static bool needImplicitComma⁔(/*this*/ stateEntry e, Kind next) {
     return !e.needObjectValue() && e.Length() > 0 && next != (rune)'}' && next != (rune)']';
 }
 
-public static void Increment(this ref stateEntry e) {
-    (e)++;
+internal static void Increment⁔(/*this*/ ref stateEntry e) {
+    e++;
 }
 
-internal static void decrement(this ref stateEntry e) {
-    (e)--;
+internal static void decrement⁔(/*this*/ ref stateEntry e) {
+    e--;
 }
 
-public static void DisableNamespace(this ref stateEntry e) {
+internal static void DisableNamespace⁔(/*this*/ ref stateEntry e) {
     e |= (stateEntry)(stateDisableNamespace);
 }
 
-internal static bool isActiveNamespace(this stateEntry e) {
+internal static bool isActiveNamespace⁔(/*this*/ stateEntry e) {
     return (stateEntry)(e & (stateDisableNamespace)) == 0;
 }
 
-internal static void invalidateNamespace(this ref stateEntry e) {
+internal static void invalidateNamespace⁔(/*this*/ ref stateEntry e) {
     e |= (stateEntry)(stateInvalidNamespace);
 }
 
-internal static bool isValidNamespace(this stateEntry e) {
+internal static bool isValidNamespace⁔(/*this*/ stateEntry e) {
     return (stateEntry)(e & (stateInvalidNamespace)) == 0;
 }
-
-} partial class jsontext_package {
 
 public partial struct objectNameStack {
     internal slice<nint> offsets;
     internal slice<byte> unquotedNames;
 }
 
-} partial class jsontextᴛobjectNameStack {
-
-internal static void reset(this ref objectNameStack ns) {
+internal static void reset⁔(/*this*/ ref objectNameStack ns) {
     ns.offsets = ns.offsets[..0];
     ns.unquotedNames = ns.unquotedNames[..0];
     if (cap(ns.offsets) > 1 << 6) {
@@ -449,11 +426,11 @@ internal static void reset(this ref objectNameStack ns) {
     }
 }
 
-internal static nint length(this ref objectNameStack ns) {
+internal static nint length⁔(/*this*/ ref objectNameStack ns) {
     return len(ns.offsets);
 }
 
-internal static slice<byte> getUnquoted(this ref objectNameStack ns, nint i) {
+internal static slice<byte> getUnquoted⁔(/*this*/ ref objectNameStack ns, nint i) {
     ns.ensureCopiedBuffer();
     if (i == 0) {
         return ns.unquotedNames.slice(0, ns.offsets[0]);
@@ -462,21 +439,17 @@ internal static slice<byte> getUnquoted(this ref objectNameStack ns, nint i) {
     }
 }
 
-} partial class jsontext_package {
-
 internal static UntypedInt invalidOffset => /* math.MinInt */ -9223372036854775808;
 
-} partial class jsontextᴛobjectNameStack {
-
-internal static void push(this ref objectNameStack ns) {
+internal static void push⁔(/*this*/ ref objectNameStack ns) {
     ns.offsets = append(ns.offsets, (nint)(invalidOffset));
 }
 
-public static void ReplaceLastQuotedOffset(this ref objectNameStack ns, nint i) {
+internal static void ReplaceLastQuotedOffset⁔(/*this*/ ref objectNameStack ns, nint i) {
     ns.offsets[len(ns.offsets) - 1] = ~i;
 }
 
-internal static void replaceLastUnquotedName(this ref objectNameStack ns, @string s) {
+internal static void replaceLastUnquotedName⁔(/*this*/ ref objectNameStack ns, @string s) {
     ns.ensureCopiedBuffer();
     nint startOffset = default;
     if (len(ns.offsets) > 1) {
@@ -486,15 +459,15 @@ internal static void replaceLastUnquotedName(this ref objectNameStack ns, @strin
     ns.offsets[len(ns.offsets) - 1] = len(ns.unquotedNames);
 }
 
-internal static void clearLast(this ref objectNameStack ns) {
+internal static void clearLast⁔(/*this*/ ref objectNameStack ns) {
     ns.offsets[len(ns.offsets) - 1] = invalidOffset;
 }
 
-internal static void pop(this ref objectNameStack ns) {
+internal static void pop⁔(/*this*/ ref objectNameStack ns) {
     ns.offsets = ns.offsets.slice(0, len(ns.offsets) - 1);
 }
 
-internal static void copyQuotedBuffer(this ref objectNameStack ns, slice<byte> b) {
+internal static void copyQuotedBuffer⁔(/*this*/ ref objectNameStack ns, slice<byte> b) {
     nint i = default;
     for (i = len(ns.offsets) - 1; i >= 0 && ns.offsets[i] < 0; i--) {
         continue;
@@ -528,26 +501,22 @@ internal static void copyQuotedBuffer(this ref objectNameStack ns, slice<byte> b
     }
 }
 
-internal static void ensureCopiedBuffer(this ref objectNameStack ns) {
+internal static void ensureCopiedBuffer⁔(/*this*/ ref objectNameStack ns) {
     if (len(ns.offsets) > 0 && ns.offsets[len(ns.offsets) - 1] < 0) {
         throw panic("BUG: copyQuotedBuffer not called beforehand");
     }
 }
 
-} partial class jsontext_package {
-
 public partial struct objectNamespaceStack /*[]objectNamespace*/;
 
-} partial class jsontextᴛobjectNamespaceStack {
-
-internal static void reset(this ref objectNamespaceStack nss) {
+internal static void reset⁔(/*this*/ ref objectNamespaceStack nss) {
     if (cap(nss) > 1 << 10) {
         nss = default;
     }
     nss = (nss)[..0];
 }
 
-internal static void push(this ж<objectNamespaceStack> Ꮡnss) {
+internal static void push⁔(/*this*/ ж<objectNamespaceStack> Ꮡnss) {
     ref var nss = ref Ꮡnss.DerefOrNull();
 
     if (cap(nss) > len(nss)) {
@@ -558,15 +527,13 @@ internal static void push(this ж<objectNamespaceStack> Ꮡnss) {
     }
 }
 
-public static ж<objectNamespace> Last(this objectNamespaceStack nss) {
+internal static ж<objectNamespace> Last⁔(/*this*/ objectNamespaceStack nss) {
     return Ꮡ(nss, len(nss) - 1);
 }
 
-internal static void pop(this ref objectNamespaceStack nss) {
+internal static void pop⁔(/*this*/ ref objectNamespaceStack nss) {
     nss = (nss).slice(0, len(nss) - 1);
 }
-
-} partial class jsontext_package {
 
 public partial struct objectNamespace {
     internal slice<nuint> endOffsets;
@@ -574,9 +541,7 @@ public partial struct objectNamespace {
     internal map<@string, EmptyStruct> mapNames;
 }
 
-} partial class jsontextᴛobjectNamespace {
-
-internal static void reset(this ref objectNamespace ns) {
+internal static void reset⁔(/*this*/ ref objectNamespace ns) {
     ns.endOffsets = ns.endOffsets[..0];
     ns.allUnquotedNames = ns.allUnquotedNames[..0];
     ns.mapNames = default;
@@ -588,11 +553,11 @@ internal static void reset(this ref objectNamespace ns) {
     }
 }
 
-internal static nint length(this ref objectNamespace ns) {
+internal static nint length⁔(/*this*/ ref objectNamespace ns) {
     return len(ns.endOffsets);
 }
 
-internal static slice<byte> getUnquoted(this ref objectNamespace ns, nint i) {
+internal static slice<byte> getUnquoted⁔(/*this*/ ref objectNamespace ns, nint i) {
     if (i == 0) {
         return ns.allUnquotedNames.slice(0, (nint)(ns.endOffsets[0]));
     } else {
@@ -600,20 +565,20 @@ internal static slice<byte> getUnquoted(this ref objectNamespace ns, nint i) {
     }
 }
 
-internal static slice<byte> lastUnquoted(this ref objectNamespace ns) {
+internal static slice<byte> lastUnquoted⁔(/*this*/ ref objectNamespace ns) {
     return ns.getUnquoted(ns.length() - 1);
 }
 
-internal static bool insertQuoted(this ref objectNamespace ns, slice<byte> name, bool isVerbatim) {
+internal static bool insertQuoted⁔(/*this*/ ref objectNamespace ns, slice<byte> name, bool isVerbatim) {
     if (isVerbatim) {
         name = name.slice(len(@""""), len(name) - len(@""""));
     }
     return ns.insert(name, !isVerbatim);
 }
-public static bool InsertUnquoted(this ref objectNamespace ns, slice<byte> name) {
+internal static bool InsertUnquoted⁔(/*this*/ ref objectNamespace ns, slice<byte> name) {
     return ns.insert(name, false);
 }
-internal static bool insert(this ref objectNamespace ns, slice<byte> name, bool quoted) {
+internal static bool insert⁔(/*this*/ ref objectNamespace ns, slice<byte> name, bool quoted) {
     slice<byte> allNames = default;
     if (quoted) {
         (allNames, _) = jsonwire.AppendUnquote(ns.allUnquotedNames, name);
@@ -641,7 +606,7 @@ internal static bool insert(this ref objectNamespace ns, slice<byte> name, bool 
             startOffset = endOffset;
         }
     } else {
-        var (_, ok) = ns.mapNames[tmpstring(name), ꟷ]; if (ok) {
+        var (_, ok) = ns.mapNames[builtin.tmpstring(name), ꟷ]; if (ok) {
             return false;
         }
         ns.mapNames[((@string)name)] = new EmptyStruct();
@@ -652,17 +617,20 @@ internal static bool insert(this ref objectNamespace ns, slice<byte> name, bool 
     return true;
 }
 
-internal static void removeLast(this ref objectNamespace ns) {
+internal static void removeLast⁔(/*this*/ ref objectNamespace ns) {
     if (ns.mapNames != nil) {
-        delete(ns.mapNames, (@string)ns.lastUnquoted());
+        var evalᴛ1 = ns.lastUnquoted();
+        delete(ns.mapNames, (@string)evalᴛ1);
     }
     if (ns.length() - 1 == 0) {
         ns.endOffsets = ns.endOffsets[..0];
         ns.allUnquotedNames = ns.allUnquotedNames[..0];
     } else {
-        ns.endOffsets = ns.endOffsets.slice(0, ns.length() - 1);
-        ns.allUnquotedNames = ns.allUnquotedNames.slice(0, (nint)(ns.endOffsets[ns.length() - 1]));
+        var evalᴛ2 = ns.length();
+        ns.endOffsets = ns.endOffsets.slice(0, evalᴛ2 - 1);
+        var evalᴛ3 = ns.length();
+        ns.allUnquotedNames = ns.allUnquotedNames.slice(0, (nint)(ns.endOffsets[evalᴛ3 - 1]));
     }
 }
 
-} // end jsontextᴛobjectNamespace
+} // end jsontext_package

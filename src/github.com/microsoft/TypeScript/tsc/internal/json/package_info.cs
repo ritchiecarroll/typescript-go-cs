@@ -47,6 +47,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.json_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -55,11 +60,12 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.json_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/json/json.go", "json.cs", "ABQYlKKClJSmooKUlKaigpSUpoKElKaChJSmoqaipqKmgqaCpoKmggACGpKSkpI=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/json/json.go", "json.cs", "ABMYlKKClJSmooKUlKaigpSUpoKElKaChJSmoqaipqKmgqaCpoKmggACGpKSkpI=")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("json", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/json")]
 public static partial class json_package
 {
@@ -71,6 +77,13 @@ public static partial class json_package
 
     // <TypeAccessibility>
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched

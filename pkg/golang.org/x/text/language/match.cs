@@ -8,16 +8,16 @@ using errors = errors_package;
 using strings = strings_package;
 using language = go.golang.org.x.text.@internal.language_package;
 using go.golang.org.x.text.@internal;
-using ꓸꓸꓸTag = Span<language_package.Tag>;
-using ꓸꓸꓸstring = Span<@string>;
-using static language_package;
+using ꓸꓸꓸMatchOption = variadic<language_package.MatchOption>;
+using ꓸꓸꓸTag = variadic<language_package.Tag>;
+using ꓸꓸꓸstring = variadic<@string>;
 
 partial class language_package {
 
-// type MatchOption is a methodless func type — rendered inline as its base delegate
+public delegate void MatchOption(ж<matcher> _);
 
-public static Action<ж<matcher>> PreferSameScript(bool preferSame) {
-    return (ж<matcher> m) => {
+public static MatchOption PreferSameScript(bool preferSame) {
+    return [GoFunc("PreferSameScript.func1")] (ж<matcher> m) => {
         m.preferSameScript = preferSame;
     };
 }
@@ -44,23 +44,21 @@ partial interface Matcher {
     (Tag tag, nint index, Confidence c) Match(params ꓸꓸꓸTag tʗp);
 }
 
-public static Confidence Comprehends(Tag speaker, Tag alternative) {
+public static partial Confidence Comprehends(Tag speaker, Tag alternative) {
     var (_, _, c) = NewMatcher([alternative]).Match(speaker);
     return c;
 }
 
-public static Matcher NewMatcher(slice<Tag> t, params Span<Action<ж<matcher>>> optionsʗp) {
+public static Matcher NewMatcher(slice<Tag> t, params ꓸꓸꓸMatchOption optionsʗp) {
     var options = optionsʗp.slice();
 
     return new matcherжMatcher(newMatcher(t, options));
 }
 
-} partial class languageᴛmatcher {
-
-public static (Tag t, nint index, Confidence c) Match(this ref matcher m, params ꓸꓸꓸTag wantʗp) {
+internal static (Tag t, nint index, Confidence c) Match⁔(/*this*/ ref matcher m, params ꓸꓸꓸTag wantʗp) {
     nint index = default;
     Confidence c = default;
-    var want = wantʗp.sslice();
+    var want = wantʗp.slice();
 
     ref var tt = ref heap(new language.Tag(), out var Ꮡtt);
     (var match, var w, c) = m.getBest(want.ꓸꓸꓸ);
@@ -92,7 +90,8 @@ break_outer:;
             Ꮡtt.RemakeString();
         } else {
             @string r = w.RegionID.String(); if (len(r) == 2) {
-                (tt, _) = tt.SetTypeForKey("rg", strings.ToLower(r) + "zzzz"u8);
+                var evalᴛ1 = strings.ToLower(r);
+                (tt, _) = tt.SetTypeForKey("rg", evalᴛ1 + "zzzz"u8);
             }
         }
     }
@@ -106,8 +105,6 @@ break_outer:;
     }
     return (makeTag(tt), index, c);
 }
-
-} partial class language_package {
 
 public static error ErrMissingLikelyTagsData = errors.New("missing likely tags data");
 
@@ -141,7 +138,8 @@ internal static (haveTag, language.Language) makeHaveTag(language.Tag tag, nint 
         (max, _) = max.Maximize();
         Ꮡmax.RemakeString();
     }
-    return (new haveTag(tag, index, Exact, max.RegionID, max.ScriptID, altScript(max.LangID, max.ScriptID), 0), max.LangID);
+    var evalᴛ1 = altScript(max.LangID, max.ScriptID);
+    return (new haveTag(tag, index, Exact, max.RegionID, max.ScriptID, evalᴛ1, 0), max.LangID);
 }
 
 internal static language.Script altScript(language.Language l, language.Script s) {
@@ -153,9 +151,7 @@ internal static language.Script altScript(language.Language l, language.Script s
     return 0;
 }
 
-} partial class languageᴛmatchHeader {
-
-internal static void addIfNew(this ref matchHeader h, haveTag nʗp, bool exact) {
+internal static void addIfNew⁔(/*this*/ ref matchHeader h, haveTag nʗp, bool exact) {
     ref var n = ref heap(nʗp, out var Ꮡn);
 
     h.original = h.original || exact;
@@ -178,9 +174,7 @@ internal static void addIfNew(this ref matchHeader h, haveTag nʗp, bool exact) 
     h.haveTags = append(h.haveTags, Ꮡn);
 }
 
-} partial class languageᴛmatcher {
-
-internal static ж<matchHeader> header(this ref matcher m, language.Language l) {
+internal static ж<matchHeader> header⁔(/*this*/ ref matcher m, language.Language l) {
     var hΔ1 = m.index[l]; if (hΔ1 != nil) {
         return hΔ1;
     }
@@ -188,8 +182,6 @@ internal static ж<matchHeader> header(this ref matcher m, language.Language l) 
     m.index[l] = h;
     return h;
 }
-
-} partial class language_package {
 
 internal static Confidence toConf(uint8 d) {
     if (d <= 10) {
@@ -201,7 +193,7 @@ internal static Confidence toConf(uint8 d) {
     return No;
 }
 
-internal static ж<matcher> newMatcher(slice<Tag> supported, slice<Action<ж<matcher>>> options) {
+internal static ж<matcher> newMatcher(slice<Tag> supported, slice<MatchOption> options) {
     var m = Ꮡ(new matcher(
         index: new map<language.Language, ж<matchHeader>>(),
         preferSameScript: true
@@ -236,7 +228,7 @@ internal static ж<matcher> newMatcher(slice<Tag> supported, slice<Action<ж<mat
     }
 
     var mʗ1 = m;
-    void update(uint16 want, uint16 have, Confidence conf) {
+    [GoFunc("newMatcher.func1")] void update(uint16 want, uint16 have, Confidence conf) {
         var hh = mʗ1.index[((language.Language)have)]; if (hh != nil) {
             if (!hh.original) {
                 return;
@@ -276,9 +268,7 @@ internal static ж<matcher> newMatcher(slice<Tag> supported, slice<Action<ж<mat
     return m;
 }
 
-} partial class languageᴛmatcher {
-
-internal static (ж<haveTag> got, language.Tag orig, Confidence c) getBest(this ref matcher m, params ꓸꓸꓸTag wantʗp) {
+internal static (ж<haveTag> got, language.Tag orig, Confidence c) getBest⁔(/*this*/ ref matcher m, params ꓸꓸꓸTag wantʗp) {
     var want = wantʗp.slice();
 
     var best = new bestMatch();
@@ -346,8 +336,6 @@ internal static (ж<haveTag> got, language.Tag orig, Confidence c) getBest(this 
     return (best.have, best.want, best.conf);
 }
 
-} partial class language_package {
-
 partial struct bestMatch {
     internal ж<haveTag> have;
     internal language.Tag want;
@@ -362,9 +350,7 @@ partial struct bestMatch {
     internal bool origScript;
 }
 
-} partial class languageᴛbestMatch {
-
-internal static void update(this ref bestMatch m, ж<haveTag> Ꮡhave, language.Tag tag, language.Script maxScript, language.Region maxRegion, bool pin) {
+internal static void update⁔(/*this*/ ref bestMatch m, ж<haveTag> Ꮡhave, language.Tag tag, language.Script maxScript, language.Region maxRegion, bool pin) {
     ref var have = ref Ꮡhave.DerefOrNull();
 
     Confidence c = have.conf;
@@ -457,8 +443,6 @@ internal static void update(this ref bestMatch m, ж<haveTag> Ꮡhave, language.
     }
 }
 
-} partial class language_package {
-
 internal static bool isParadigmLocale(language.Language lang, language.Region r) {
     foreach (var (_, vᴛ1) in range(paradigmLocales)) {
         var e = vᴛ1.Clone();
@@ -507,7 +491,7 @@ internal static bool isExactEquivalent(language.Language l) {
 
 internal static slice<language.Language> notEquivalent;
 
-[GoInit] internal static void init() {
+internal static void init() {
     foreach (var (_, lm) in range(language.AliasMap.ΔRangeSnapshot())) {
         var tag = new language.Tag(LangID: ((language.Language)lm.From));
         (tag, _) = canonicalize(All, tag); if (tag.ScriptID != 0 || tag.RegionID != 0) {

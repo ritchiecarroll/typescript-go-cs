@@ -14,6 +14,9 @@
 
 using go;
 using static go.golang.org.x.sync.errgroup_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -53,10 +56,12 @@ using static go.golang.org.x.sync.errgroup_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sync@v0.23.0/errgroup/errgroup.go", "errgroup.cs", "ABpIooKUAAQQgoLKooKClAACGKKCpoKiAAEcgIKSgoLovqKC2LiCopSAgpKCguiSAAIWgoKClIKU", "78-101:1;94-99:1.1;119-130:1;123-128:1.1")]
+[assembly: GoPositionMap("golang.org/x/sync@v0.23.0/errgroup/errgroup.go", "errgroup.cs", "ABdIooKUAAIQgoKqooKClAACGKKCpoKCAAEcgIKSgoLIrqKC2LiCgpSAgpKCgsiCAAIWgoKClIKU", "78-101:1;94-99:1.1;119-130:1;123-128:1.1")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sync;
+
+using static go.golang.org.x.sync.errgroup_package;
 
 [GoPackage("errgroup", ImportPath = "golang.org/x/sync/errgroup")]
 public static partial class errgroup_package
@@ -69,7 +74,7 @@ public static partial class errgroup_package
 
     // <TypeAccessibility>
     internal partial struct token {}
-    public partial struct Group {}
+    [GoBoxViews] public partial struct Group {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -92,5 +97,19 @@ public static partial class errgroup_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(errgroup_package.Group)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class errgroupᴛGroup;
+[GoMethodHost(typeof(errgroup_package.Group)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class errgroupᴛGroup;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class errgroupᴛGroup {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void done(this ж<Group> Ꮡg) => errgroup_package.done⁔(Ꮡg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Wait(this ж<Group> Ꮡg) => errgroup_package.Wait⁔(Ꮡg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Go(this ж<Group> Ꮡg, Func<error> f) => errgroup_package.Go⁔(Ꮡg, f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool TryGo(this ж<Group> Ꮡg, Func<error> f) => errgroup_package.TryGo⁔(Ꮡg, f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetLimit(this ref Group g, nint n) => errgroup_package.SetLimit⁔(ref g, n);
+}
+// </MethodForwarders>

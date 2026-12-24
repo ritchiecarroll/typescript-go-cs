@@ -2,7 +2,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using regexp = regexp_package;
 using strings = strings_package;
-using static semver_package;
 
 partial class semver_package {
 
@@ -32,15 +31,11 @@ internal static readonly comparatorOperator rangeEqual = "="u8;
 internal static readonly comparatorOperator rangeGreaterThanEqual = ">="u8;
 internal static readonly comparatorOperator rangeGreaterThan = ">"u8;
 
-} partial class semverᴛVersionRange {
-
-public static @string String(this ref VersionRange v) {
+internal static @string String⁔(/*this*/ ref VersionRange v) {
     ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);
     formatDisjunction(Ꮡsb, v.alternatives);
     return sb.String();
 }
-
-} partial class semver_package {
 
 internal static void formatDisjunction(ж<strings.Builder> Ꮡsb, slice<slice<versionComparator>> alternatives) {
     ref var sb = ref Ꮡsb.DerefOrNull();
@@ -73,13 +68,9 @@ internal static void formatComparator(ж<strings.Builder> sb, versionComparator 
     sb.WriteString(comparator.operand.String());
 }
 
-} partial class semverᴛVersionRange {
-
-public static bool Test(this ref VersionRange v, ж<Version> version) {
+internal static bool Test⁔(/*this*/ ref VersionRange v, ж<Version> version) {
     return testDisjunction(v.alternatives, version);
 }
-
-} partial class semver_package {
 
 internal static bool testDisjunction(slice<slice<versionComparator>> alternatives, ж<Version> version) {
     if (len(alternatives) == 0) {
@@ -138,8 +129,6 @@ public static (VersionRange, bool) TryParseVersionRange(@string text) {
 }
 
 internal static (slice<slice<versionComparator>>, bool) parseAlternatives(@string text) {
-    var alternativesᴷ = new stackAppend<slice<versionComparator>>(moves: true);
-
     slice<slice<versionComparator>> alternatives = default;
 
     text = strings.TrimSpace(text);
@@ -162,7 +151,8 @@ internal static (slice<slice<versionComparator>>, bool) parseAlternatives(@strin
             }
         } else {
             foreach (var (_, simple) in range(whitespaceRegExp.Split(r, -1))) {
-                var match = rangeRegExp.FindStringSubmatch(strings.TrimSpace(simple));
+                var evalᴛ1 = strings.TrimSpace(simple);
+                var match = rangeRegExp.FindStringSubmatch(evalᴛ1);
                 if (match == nil) {
                     return (default, false);
                 }
@@ -175,10 +165,9 @@ internal static (slice<slice<versionComparator>>, bool) parseAlternatives(@strin
             }
         }
 
-        alternatives = append(alternativesᴷ, alternatives, comparators);
+        alternatives = append(alternatives, comparators);
     }
 
-    alternatives = move2heap(alternativesᴷ, alternatives);
     return (alternatives, true);
 }
 
@@ -256,9 +245,7 @@ internal static (partialVersion, bool) parsePartial(@string text) {
         patchStr = "*";
     }
 
-    uint32 majorNumeric = default;
-    uint32 minorNumeric = default;
-    uint32 patchNumeric = default;
+    uint32 majorNumeric = default, minorNumeric = default, patchNumeric = default;
     error err = default;
 
     if (isWildcard(majorStr)) {

@@ -18,8 +18,7 @@ using jsonflags = go.github.com.go_json_experiment.json.@internal.jsonflags_pack
 using jsonwire = go.github.com.go_json_experiment.json.@internal.jsonwire_package;
 using go.github.com.go_json_experiment.json.@internal;
 using go.unicode;
-using ꓸꓸꓸany = Span<any>;
-using static json_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class json_package {
 
@@ -27,7 +26,8 @@ public partial interface isZeroer {
     bool IsZero();
 }
 
-internal static reflect.Type isZeroerType = reflect.TypeFor<isZeroer>();
+internal static reflect.Type isZeroerType;
+internal static void initᴛisZeroerType() { isZeroerType = reflect.TypeFor<isZeroer>(); }
 
 partial struct structFields {
     internal slice<structField> flattened;
@@ -37,10 +37,8 @@ partial struct structFields {
     internal ж<SemanticError> errUnsupportedFormat;
 }
 
-} partial class jsonᴛstructFields {
-
-internal static void reindex(this ref structFields sf) {
-    void reindex(ж<structField> f) {
+internal static void reindex⁔(/*this*/ ref structFields sf) {
+    [GoFunc("(*structFields).reindex.func1")] void reindex(ж<structField> f) {
         f.index0 = f.index[0];
         f.index = f.index[1..];
         if (len(f.index) == 0) {
@@ -55,11 +53,10 @@ internal static void reindex(this ref structFields sf) {
     }
 }
 
-internal static slice<ж<structField>> lookupByFoldedName(this ref structFields fs, slice<byte> name) {
-    return fs.byFoldedName[tmpstring(foldName(name))];
+internal static slice<ж<structField>> lookupByFoldedName⁔(/*this*/ ref structFields fs, slice<byte> name) {
+    var evalᴛ1 = foldName(name);
+    return fs.byFoldedName[builtin.tmpstring(evalᴛ1)];
 }
-
-} partial class json_package {
 
 partial struct structField {
     internal nint id;
@@ -84,8 +81,8 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
     structFields fs = default;
     ж<SemanticError> serr = default;
 
-    ж<SemanticError> orErrorf(ж<SemanticError> serrΔ1, reflect.Type t, @string f, params ꓸꓸꓸany aʗp) {
-        var a = aʗp.sslice();
+    [GoFunc("makeStructFields.func1")] ж<SemanticError> orErrorf(ж<SemanticError> serrΔ1, reflect.Type t, @string f, params ꓸꓸꓸany aʗp) {
+        var a = aʗp;
         return cmp.Or(serrΔ1, Ꮡ(new SemanticError(ΔGoType: t, Err: fmt.Errorf(f, a.ꓸꓸꓸ))));
     }
 
@@ -136,7 +133,7 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
             var seenʗ1 = seen;
             var sfʗ1 = sf;
             var tʗ1 = t;
-            handleEmbed = () => {
+            handleEmbed = [GoFunc("makeStructFields.func2")] () => {
                 if (Ꮡf.Value.fieldOptions != (new fieldOptions(name: Ꮡf.Value.name, quotedName: Ꮡf.Value.quotedName, embed: true))) {
                     serr = orErrorfʗ1(serr, tʗ1, "Go struct field %s cannot have any options other than `embed` specified", sfʗ1.Name);
                     if (Ꮡf.Value.hasName) {
@@ -183,7 +180,8 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
                 }}
 
                 if (embeddedFallbackIndex >= 0) {
-                    serr = orErrorfʗ1(serr, tʗ1, "embedded Go struct fields %s and %s cannot both be a Go map or jsontext.Value", tʗ1.Field(embeddedFallbackIndex).Name, sfʗ1.Name);
+                    var evalᴛ1 = tʗ1.Field(embeddedFallbackIndex);
+                    serr = orErrorfʗ1(serr, tʗ1, "embedded Go struct fields %s and %s cannot both be a Go map or jsontext.Value", evalᴛ1.Name, sfʗ1.Name);
                 }
                 embeddedFallbackIndex = i;
 
@@ -193,7 +191,7 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
             var orErrorfʗ2 = orErrorf;
             var sfʗ2 = sf;
             var tʗ2 = t;
-            handleField = () => {
+            handleField = [GoFunc("makeStructFields.func3")] () => {
                 if (!sfʗ2.IsExported()) {
                     var tf = indirectType(Ꮡf.Value.typ);
                     if (!(sfʗ2.Anonymous && tf.Kind() == reflect.Struct)) {
@@ -208,34 +206,35 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
 
                 switch (ᐧ) {
                 case {} when sfʗ2.Type.Kind() == reflect.Interface && sfʗ2.Type.Implements(isZeroerType): {
-                    Ꮡf.Value.isZero = (addressableValue va) => va.Value.IsNil() || (va.Value.Elem().Kind() == reflect.Pointer && va.Value.Elem().IsNil()) || va.Value.Interface()._<isZeroer>().IsZero();
+                    Ꮡf.Value.isZero = [GoFunc("makeStructFields.func3.1")] (addressableValue va) => va.Value.IsNil() || (va.Value.Elem().Kind() == reflect.Pointer && va.Value.Elem().IsNil()) || va.Value.Interface()._<isZeroer>().IsZero();
                     break;
                 }
                 case {} when sfʗ2.Type.Kind() == reflect.Pointer && sfʗ2.Type.Implements(isZeroerType): {
-                    Ꮡf.Value.isZero = (addressableValue va) => va.Value.IsNil() || va.Value.Interface()._<isZeroer>().IsZero();
+                    Ꮡf.Value.isZero = [GoFunc("makeStructFields.func3.2")] (addressableValue va) => va.Value.IsNil() || va.Value.Interface()._<isZeroer>().IsZero();
                     break;
                 }
                 case {} when sfʗ2.Type.Implements(isZeroerType): {
-                    Ꮡf.Value.isZero = (addressableValue va) => va.Value.Interface()._<isZeroer>().IsZero();
+                    Ꮡf.Value.isZero = [GoFunc("makeStructFields.func3.3")] (addressableValue va) => va.Value.Interface()._<isZeroer>().IsZero();
                     break;
                 }
                 case {} when reflect.PointerTo(sfʗ2.Type).Implements(isZeroerType): {
-                    Ꮡf.Value.isZero = (addressableValue va) => va.Value.Addr().Interface()._<isZeroer>().IsZero();
+                    Ꮡf.Value.isZero = [GoFunc("makeStructFields.func3.4")] (addressableValue va) => va.Value.Addr().Interface()._<isZeroer>().IsZero();
                     break;
                 }}
 
                 switch (sfʗ2.Type.Kind()) {
                 case var ᴛ when ᴛ == reflect.String || ᴛ == reflect.Map || ᴛ == reflect.Array || ᴛ == reflect.Slice: {
-                    Ꮡf.Value.isEmpty = (addressableValue va) => va.Value.Len() == 0;
+                    Ꮡf.Value.isEmpty = [GoFunc("makeStructFields.func3.5")] (addressableValue va) => va.Value.Len() == 0;
                     break;
                 }
                 case var ᴛ when ᴛ == reflect.Pointer || ᴛ == reflect.Interface: {
-                    Ꮡf.Value.isEmpty = (addressableValue va) => va.Value.IsNil();
+                    Ꮡf.Value.isEmpty = [GoFunc("makeStructFields.func3.6")] (addressableValue va) => va.Value.IsNil();
                     break;
                 }}
 
                 var (j, ok) = namesIndexʗ1[Ꮡf.Value.name, ꟷ]; if (ok) {
-                    serr = orErrorfʗ2(serr, tʗ2, "Go struct fields %s and %s conflict over JSON object name %q", tʗ2.Field(j).Name, sfʗ2.Name, Ꮡf.Value.name);
+                    var evalᴛ2 = tʗ2.Field(j);
+                    serr = orErrorfʗ2(serr, tʗ2, "Go struct fields %s and %s conflict over JSON object name %q", evalᴛ2.Name, sfʗ2.Name, Ꮡf.Value.name);
                 }
                 namesIndexʗ1[Ꮡf.Value.name] = i;
 
@@ -261,7 +260,7 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
     }
 
     var flattened = allFields[..0];
-    slices.SortStableFunc(allFields, (structField x, structField y) => cmp.Or(
+    slices.SortStableFunc(allFields, [GoFunc("makeStructFields.func4")] (structField x, structField y) => cmp.Or(
             strings.Compare(x.name, y.name),
             cmp.Compare(len(x.index), len(y.index)),
             boolsCompare(!x.hasName, !y.hasName)));
@@ -276,12 +275,12 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
         allFields = allFields.slice(n);
     }
 
-    slices.SortFunc(flattened, (structField x, structField y) => cmp.Compare(x.id, y.id));
+    slices.SortFunc(flattened, [GoFunc("makeStructFields.func5")] (structField x, structField y) => cmp.Compare(x.id, y.id));
     foreach (var i in range(len(flattened))) {
         flattened[i].id = i;
     }
 
-    slices.SortFunc(flattened, (structField x, structField y) => slices.Compare<slice<nint>, nint>(x.index, y.index));
+    slices.SortFunc(flattened, [GoFunc("makeStructFields.func6")] (structField x, structField y) => slices.Compare<slice<nint>, nint>(x.index, y.index));
 
     fs = new structFields(
         flattened: flattened,
@@ -297,7 +296,7 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
     }
     foreach (var (foldedName, fields) in fs.byFoldedName) {
         if (len(fields) > 1) {
-            slices.SortFunc(fields, (ж<structField> x, ж<structField> y) => cmp.Compare(x.id, y.id));
+            slices.SortFunc(fields, [GoFunc("makeStructFields.func7")] (ж<structField> x, ж<structField> y) => cmp.Compare(x.id, y.id));
             fs.byFoldedName[foldedName] = fields;
         }
     }
@@ -310,16 +309,14 @@ internal static (structFields fs, ж<SemanticError> serr) makeStructFields(refle
     return (fs, serr);
 }
 
-internal static reflect.Type indirectType(reflect.Type t) {
+internal static partial reflect.Type indirectType(reflect.Type t) {
     if (t.Kind() == reflect.Pointer && t.Name() == ""u8) {
         t = t.Elem();
     }
     return t;
 }
 
-} partial class jsonᴛstructField {
-
-internal static bool matchFoldedName(this ref structField f, slice<byte> name, ж<jsonflags.Flags> flags) {
+internal static bool matchFoldedName⁔(/*this*/ ref structField f, slice<byte> name, ж<jsonflags.Flags> flags) {
     if (f.casing == caseIgnore || (flags.Get(jsonflags.MatchCaseInsensitiveNames) && f.casing != caseStrict)) {
         if (!flags.Get(jsonflags.MatchCaseSensitiveDelimiter) || strings.EqualFold((@string)name, f.name)) {
             return true;
@@ -327,8 +324,6 @@ internal static bool matchFoldedName(this ref structField f, slice<byte> name, �
     }
     return false;
 }
-
-} partial class json_package {
 
 internal static UntypedInt caseIgnore => 1;
 internal static UntypedInt caseStrict => 2;
@@ -365,7 +360,7 @@ internal static (fieldOptions @out, bool ignored, error err) parseFieldOptions(r
 
     @out.name = sf.Name;
     if (len(tag) > 0 && !strings.HasPrefix(tag, ",")) {
-        nint n = len(tag) - len(strings.TrimLeftFunc(tag, (rune r) => !strings.ContainsRune(",\\'\"`", r)));
+        nint n = len(tag) - len(strings.TrimLeftFunc(tag, [GoFunc("parseFieldOptions.func1")] (rune r) => !strings.ContainsRune(",\\'\"`", r)));
         @string name = tag.slice(0, n);
 
         error err2 = default;
@@ -513,8 +508,6 @@ internal static (fieldOptions @out, bool ignored, error err) parseFieldOptions(r
 }
 
 internal static (@string, nint, error) consumeTagOption(@string @in, bool allowQuoted) {
-    var bᴷ = new stackAppend<byte>();
-
     nint i = strings.IndexByte(@in, (byte)',');
     if (i < 0) {
         i = len(@in);
@@ -549,7 +542,7 @@ internal static (@string, nint, error) consumeTagOption(@string @in, bool allowQ
                 break;
             }
             case {} when rΔ2 is '"': {
-                b = append(bᴷ, b, (byte)'\\');
+                b = append(b, (byte)'\\');
                 break;
             }
             case {} when rΔ2 is '\'': {

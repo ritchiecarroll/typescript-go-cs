@@ -11,8 +11,7 @@ using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using diagnostics = go.github.com.microsoft.TypeScript.tsc.@internal.diagnostics_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.sync;
-using ꓸꓸꓸKind = Span<ast_package.Kind>;
-using static ast_package;
+using ꓸꓸꓸKind = variadic<ast_package.Kind>;
 
 partial class ast_package {
 
@@ -859,7 +858,7 @@ public static ж<SourceFile> GetSourceFileOfNode(ж<Node> Ꮡnode) {
 }
 
 internal static readonly ж<sync.Pool> ᏑsetParentInChildrenPool = new StaticBox<sync.Pool>(new sync.Pool(
-    New: () => (newParentInChildrenSetter()).OrTypedNilFunc()
+    New: [GoFunc("init.func1")] () => (newParentInChildrenSetter()).OrTypedNilFunc()
 ));
 internal static ref sync.Pool setParentInChildrenPool => ref ((StaticBox<sync.Pool>)ᏑsetParentInChildrenPool).ValueSlot;
 
@@ -871,13 +870,13 @@ internal partial struct newParentInChildrenSetter_state /*dyn*/ {
 internal static Func<ж<Node>, bool> newParentInChildrenSetter() {
     ref var state = ref heap(new newParentInChildrenSetter_state(), out var Ꮡstate);
 
-    state.visit = (ж<Node> node) => {
+    state.visit = [GoFunc("newParentInChildrenSetter.func1")] (ж<Node> node) => {
         if (Ꮡstate.Value.parent != nil) {
             node.Parent = Ꮡstate.Value.parent;
         }
         var saveParent = Ꮡstate.Value.parent;
         Ꮡstate.Value.parent = node;
-        node.ForEachChild(Ꮡstate.Value.visit);
+        node.ForEachChild((Ꮡstate.Value.visit is {} fnᴛ1 ? new Visitor(fnᴛ1) : null));
         Ꮡstate.Value.parent = saveParent;
         return false;
     };
@@ -885,16 +884,11 @@ internal static Func<ж<Node>, bool> newParentInChildrenSetter() {
     return state.visit;
 }
 
-public static void SetParentInChildren(ж<Node> node) {
-    GoFrame ᒐ = default;
-    try {
-        var fn = ᏑsetParentInChildrenPool.Get()._<Func<ж<Node>, bool>>();
-        defer(ᏑsetParentInChildrenPool.Put, (fn).OrTypedNilFunc(), ref ᒐ);
-        fn(node);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+public static void SetParentInChildren(ж<Node> node) { GoFrame ᒐ = default; try {
+    var fn = ᏑsetParentInChildrenPool.Get()._ᶠ<Func<ж<Node>, bool>>();
+    defer(ᏑsetParentInChildrenPool.Put, (fn).OrTypedNilFunc(), ref ᒐ);
+    fn(node);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static void SetImportsOfSourceFile(ж<SourceFile> Ꮡnode, slice<ж<LiteralLikeNode>> imports) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -914,7 +908,7 @@ public static ж<Node> FindAncestor(ж<Node> Ꮡnode, Func<ж<Node>, bool> callb
     return default;
 }
 
-public static slice<ж<Node>> FindManyAncestors(ж<Node> Ꮡnode, params Span<Func<ж<Node>, bool>> callbacksʗp) {
+public static slice<ж<Node>> FindManyAncestors(ж<Node> Ꮡnode, params variadic<Func<ж<Node>, bool>> callbacksʗp) {
     var callbacks = callbacksʗp.sslice();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -1137,13 +1131,13 @@ public static bool IsFunctionExpressionOrArrowFunction(ж<Node> node) {
 
 public static bool ForEachReturnStatement(ж<Node> body, Func<ж<Node>, bool> visitor) {
     ref var traverse = ref heap<Func<ж<Node>, bool>>(out var Ꮡtraverse);
-    traverse = (ж<Node> node) => {
+    traverse = [GoFunc("ForEachReturnStatement.func1")] (ж<Node> node) => {
         switch (node.Kind) {
         case var ᴛ when ᴛ == KindReturnStatement: {
             return visitor(node);
         }
         case var ᴛ when ᴛ == KindCaseBlock || ᴛ == KindBlock || ᴛ == KindIfStatement || ᴛ == KindDoStatement || ᴛ == KindWhileStatement || ᴛ == KindForStatement || ᴛ == KindForInStatement || ᴛ == KindForOfStatement || ᴛ == KindWithStatement || ᴛ == KindSwitchStatement || ᴛ == KindCaseClause || ᴛ == KindDefaultClause || ᴛ == KindLabeledStatement || ᴛ == KindTryStatement || ᴛ == KindCatchClause: {
-            return node.ForEachChild(Ꮡtraverse.ValueSlot);
+            return node.ForEachChild((Ꮡtraverse.ValueSlot is {} fnᴛ1 ? new Visitor(fnᴛ1) : null));
         }}
 
         return false;
@@ -1459,8 +1453,8 @@ public static (ж<ClassLikeDeclaration> @class, bool isImplements) TryGetClassIm
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((IsExpressionWithTypeArguments(Ꮡnode) || IsTypeReferenceNode(Ꮡnode)) && IsHeritageClause(node.Parent) && IsClassLike(node.Parent.Parent)) {
-        var ᴛ1 = node.Parent.AsHeritageClause().Token == KindImplementsKeyword;
-        return (node.Parent.Parent, ᴛ1);
+        var evalᴛ1 = node.Parent.AsHeritageClause();
+        return (node.Parent.Parent, evalᴛ1.Token == KindImplementsKeyword);
     }
     return (default, false);
 }
@@ -2336,7 +2330,7 @@ public static ж<Node> GetNewTargetContainer(ж<Node> node) {
 public static ж<Node> GetEnclosingBlockScopeContainer(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return FindAncestor(node.Parent, (ж<Node> current) => IsBlockScope(current, current.Parent));
+    return FindAncestor(node.Parent, [GoFunc("GetEnclosingBlockScopeContainer.func1")] (ж<Node> current) => IsBlockScope(current, current.Parent));
 }
 
 public static bool IsBlockScope(ж<Node> Ꮡnode, ж<Node> parentNode) {
@@ -2463,7 +2457,8 @@ internal static ModuleInstanceState getModuleInstanceState(ж<Node> Ꮡnode, sli
 
     var module = node.AsModuleDeclaration();
     if ((~module).Body != nil) {
-        return getModuleInstanceStateCached((~module).Body, pushAncestor(ancestors, Ꮡnode), visited);
+        var evalᴛ1 = pushAncestor(ancestors, Ꮡnode);
+        return getModuleInstanceStateCached((~module).Body, evalᴛ1, visited);
     } else {
         return ModuleInstanceStateInstantiated;
     }
@@ -2529,7 +2524,7 @@ internal static ModuleInstanceState getModuleInstanceStateWorker(ж<Node> Ꮡnod
         ancestors = pushAncestor(ancestors, Ꮡnode);
         var ancestorsʗ1 = ancestors;
         var visitedʗ1 = visited;
-        node.ForEachChild((ж<Node> n) => {
+        node.ForEachChild([GoFunc("getModuleInstanceStateWorker.func1")] (ж<Node> n) => {
             var childState = getModuleInstanceStateCached(n, ancestorsʗ1, visitedʗ1);
             switch (childState) {
             case var ᴛ2 when ᴛ2 == ModuleInstanceStateNonInstantiated: {
@@ -2603,7 +2598,7 @@ public static bool NodeHasName(ж<Node> Ꮡstatement, ж<Node> Ꮡid) {
     }
     if (IsVariableStatement(Ꮡstatement)) {
         var declarations = statement.AsVariableStatement().DeclarationList.AsVariableDeclarationList().Declarations.Nodes;
-        return core.Some(declarations, (ж<Node> d) => NodeHasName(d, Ꮡid));
+        return core.Some(declarations, [GoFunc("NodeHasName.func1")] (ж<Node> d) => NodeHasName(d, Ꮡid));
     }
     return false;
 }
@@ -2771,7 +2766,7 @@ public static coreꓸResolutionMode GetImpliedNodeFormatForEmitWorker(@string fi
 }
 
 public static ж<Node> GetDeclarationContainer(ж<Node> node) {
-    return FindAncestor(GetRootDeclaration(node), (ж<Node> nodeΔ1) => {
+    return FindAncestor(GetRootDeclaration(node), [GoFunc("GetDeclarationContainer.func1")] (ж<Node> nodeΔ1) => {
         switch (nodeΔ1.Kind) {
         case var ᴛ when ᴛ == KindVariableDeclaration || ᴛ == KindVariableDeclarationList || ᴛ == KindImportSpecifier || ᴛ == KindNamedImports || ᴛ == KindNamespaceImport || ᴛ == KindImportClause: {
             return false;
@@ -2827,7 +2822,7 @@ public static bool IsParseTreeNode(ж<Node> Ꮡnode) {
 }
 
 public static ж<Node> GetNodeAtPosition(ж<SourceFile> @file, nint position, bool includeJSDoc) {
-    var current = @file.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    var current = @file.of(SourceFile.ᏑNodeDefault).AsNode();
     for (;;) {
         ref var child = ref heap<ж<Node>>(out var Ꮡchild);
         if (includeJSDoc) {
@@ -2839,7 +2834,7 @@ public static ж<Node> GetNodeAtPosition(ж<SourceFile> @file, nint position, bo
             }
         }
         if (child == nil) {
-            current.ForEachChild((ж<Node> node) => {
+            current.ForEachChild([GoFunc("GetNodeAtPosition.func1")] (ж<Node> node) => {
                 if (nodeContainsPosition(node, position)) {
                     Ꮡchild.ValueSlot = node;
                     return true;
@@ -2893,7 +2888,7 @@ internal static (nint index, nint size) findImportOrRequire(@string text, nint s
 public static bool ForEachDynamicImportOrRequireCall(ж<SourceFile> Ꮡfile, bool includeTypeSpaceImports, bool requireStringLiteralLikeArgument, Func<ж<Node>, ж<Expression>, bool> cb) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
-    var isJavaScriptFile = IsInJSFile(Ꮡfile.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode());
+    var isJavaScriptFile = IsInJSFile(Ꮡfile.of(SourceFile.ᏑNodeDefault).AsNode());
     var (lastIndex, size) = findImportOrRequire(@file.Text(), 0);
     while (lastIndex >= 0) {
         var node = GetNodeAtPosition(Ꮡfile, lastIndex, isJavaScriptFile && includeTypeSpaceImports);
@@ -3141,7 +3136,7 @@ public static bool IsExclusivelyTypeOnlyImportOrExport(ж<Node> Ꮡnode) {
     case var ᴛ when ᴛ == KindImportDeclaration || ᴛ == KindJSImportDeclaration: {
         {
             var importClause = node.ImportClause(); if (importClause != nil) {
-                return importClause.AsImportClause().of(ImportClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).of(NodeDefault.ᏑNode).IsTypeOnly();
+                return importClause.AsImportClause().of(ImportClause.ᏑNode).IsTypeOnly();
             }
         }
         break;
@@ -3149,7 +3144,7 @@ public static bool IsExclusivelyTypeOnlyImportOrExport(ж<Node> Ꮡnode) {
     case var ᴛ when ᴛ == KindJSDocImportTag: {
         {
             var importClause = node.ImportClause(); if (importClause != nil) {
-                return importClause.AsImportClause().of(ImportClause.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).of(NodeDefault.ᏑNode).IsTypeOnly();
+                return importClause.AsImportClause().of(ImportClause.ᏑNode).IsTypeOnly();
             }
         }
         break;
@@ -3230,7 +3225,7 @@ public static bool IsParameterPropertyModifier(Kind kind) {
     return (ModifierFlags)(ModifierToFlag(kind) & ModifierFlagsParameterPropertyModifier) != 0;
 }
 
-public static bool ForEachChildAndJSDoc(ж<Node> Ꮡnode, ж<SourceFile> sourceFile, Func<ж<Node>, bool> v) {
+public static bool ForEachChildAndJSDoc(ж<Node> Ꮡnode, ж<SourceFile> sourceFile, Visitor v) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (visitNodes(v, Ꮡnode.JSDoc(sourceFile))) {
@@ -3511,7 +3506,7 @@ public static ж<Node> GetExternalModuleImportEqualsDeclarationExpression(ж<Nod
     return node.AsImportEqualsDeclaration().ModuleReference.Expression();
 }
 
-public static slice<ж<Node>> CreateModifiersFromModifierFlags(ModifierFlags flags, Func<Kind, ж<Node>> createModifier) {
+public static partial slice<ж<Node>> CreateModifiersFromModifierFlags(ModifierFlags flags, Func<Kind, ж<Node>> createModifier) {
     slice<ж<Node>> result = default;
     if ((ModifierFlags)(flags & ModifierFlagsExport) != 0) {
         result = append(result, createModifier(KindExportKeyword));
@@ -3579,23 +3574,34 @@ public static ж<Node> ReplaceModifiers(ж<NodeFactory> Ꮡfactory, ж<Node> Ꮡ
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == KindTypeParameter: {
+        var evalᴛ1 = node.AsTypeParameterDeclaration();
+        var evalᴛ2 = node.Name();
+        var evalᴛ3 = node.AsTypeParameterDeclaration();
+        var evalᴛ4 = node.AsTypeParameterDeclaration();
+        var evalᴛ5 = node.AsTypeParameterDeclaration();
         return factory.UpdateTypeParameterDeclaration(
-            node.AsTypeParameterDeclaration(),
+            evalᴛ1,
             modifierArray,
-            node.Name(),
-            node.AsTypeParameterDeclaration().Constraint,
-            (~node.AsTypeParameterDeclaration()).Expression,
-            node.AsTypeParameterDeclaration().DefaultType);
+            evalᴛ2,
+            evalᴛ3.Constraint,
+            (~evalᴛ4).Expression,
+            evalᴛ5.DefaultType);
     }
     case var ᴛ when ᴛ == KindParameter: {
+        var evalᴛ6 = node.AsParameterDeclaration();
+        var evalᴛ7 = node.AsParameterDeclaration();
+        var evalᴛ8 = node.Name();
+        var evalᴛ9 = node.QuestionToken();
+        var evalᴛ10 = node.Type();
+        var evalᴛ11 = node.Initializer();
         return factory.UpdateParameterDeclaration(
-            node.AsParameterDeclaration(),
+            evalᴛ6,
             modifierArray,
-            node.AsParameterDeclaration().DotDotDotToken,
-            node.Name(),
-            node.QuestionToken(),
-            node.Type(),
-            node.Initializer());
+            evalᴛ7.DotDotDotToken,
+            evalᴛ8,
+            evalᴛ9,
+            evalᴛ10,
+            evalᴛ11);
     }
     case var ᴛ when ᴛ == KindConstructorType: {
         return factory.UpdateConstructorTypeNode(
@@ -3634,49 +3640,78 @@ public static ж<Node> ReplaceModifiers(ж<NodeFactory> Ꮡfactory, ж<Node> Ꮡ
             node.Type());
     }
     case var ᴛ when ᴛ == KindMethodDeclaration: {
+        var evalᴛ12 = node.AsMethodDeclaration();
+        var evalᴛ13 = node.AsMethodDeclaration();
+        var evalᴛ14 = node.Name();
+        var evalᴛ15 = node.PostfixToken();
+        var evalᴛ16 = node.TypeParameterList();
+        var evalᴛ17 = node.ParameterList();
+        var evalᴛ18 = node.Type();
+        var evalᴛ19 = node.AsMethodDeclaration();
+        var evalᴛ20 = node.Body();
         return factory.UpdateMethodDeclaration(
-            node.AsMethodDeclaration(),
+            evalᴛ12,
             modifierArray,
-            node.AsMethodDeclaration().AsteriskToken,
-            node.Name(),
-            node.PostfixToken(),
-            node.TypeParameterList(),
-            node.ParameterList(),
-            node.Type(),
-            node.AsMethodDeclaration().FullSignature,
-            node.Body());
+            evalᴛ13.AsteriskToken,
+            evalᴛ14,
+            evalᴛ15,
+            evalᴛ16,
+            evalᴛ17,
+            evalᴛ18,
+            evalᴛ19.FullSignature,
+            evalᴛ20);
     }
     case var ᴛ when ᴛ == KindConstructor: {
+        var evalᴛ21 = node.AsConstructorDeclaration();
+        var evalᴛ22 = node.TypeParameterList();
+        var evalᴛ23 = node.ParameterList();
+        var evalᴛ24 = node.Type();
+        var evalᴛ25 = node.AsConstructorDeclaration();
+        var evalᴛ26 = node.Body();
         return factory.UpdateConstructorDeclaration(
-            node.AsConstructorDeclaration(),
+            evalᴛ21,
             modifierArray,
-            node.TypeParameterList(),
-            node.ParameterList(),
-            node.Type(),
-            node.AsConstructorDeclaration().FullSignature,
-            node.Body());
+            evalᴛ22,
+            evalᴛ23,
+            evalᴛ24,
+            evalᴛ25.FullSignature,
+            evalᴛ26);
     }
     case var ᴛ when ᴛ == KindGetAccessor: {
+        var evalᴛ27 = node.AsGetAccessorDeclaration();
+        var evalᴛ28 = node.Name();
+        var evalᴛ29 = node.TypeParameterList();
+        var evalᴛ30 = node.ParameterList();
+        var evalᴛ31 = node.Type();
+        var evalᴛ32 = node.AsGetAccessorDeclaration();
+        var evalᴛ33 = node.Body();
         return factory.UpdateGetAccessorDeclaration(
-            node.AsGetAccessorDeclaration(),
+            evalᴛ27,
             modifierArray,
-            node.Name(),
-            node.TypeParameterList(),
-            node.ParameterList(),
-            node.Type(),
-            node.AsGetAccessorDeclaration().FullSignature,
-            node.Body());
+            evalᴛ28,
+            evalᴛ29,
+            evalᴛ30,
+            evalᴛ31,
+            evalᴛ32.FullSignature,
+            evalᴛ33);
     }
     case var ᴛ when ᴛ == KindSetAccessor: {
+        var evalᴛ34 = node.AsSetAccessorDeclaration();
+        var evalᴛ35 = node.Name();
+        var evalᴛ36 = node.TypeParameterList();
+        var evalᴛ37 = node.ParameterList();
+        var evalᴛ38 = node.Type();
+        var evalᴛ39 = node.AsSetAccessorDeclaration();
+        var evalᴛ40 = node.Body();
         return factory.UpdateSetAccessorDeclaration(
-            node.AsSetAccessorDeclaration(),
+            evalᴛ34,
             modifierArray,
-            node.Name(),
-            node.TypeParameterList(),
-            node.ParameterList(),
-            node.Type(),
-            node.AsSetAccessorDeclaration().FullSignature,
-            node.Body());
+            evalᴛ35,
+            evalᴛ36,
+            evalᴛ37,
+            evalᴛ38,
+            evalᴛ39.FullSignature,
+            evalᴛ40);
     }
     case var ᴛ when ᴛ == KindIndexSignature: {
         return factory.UpdateIndexSignatureDeclaration(
@@ -3686,36 +3721,56 @@ public static ж<Node> ReplaceModifiers(ж<NodeFactory> Ꮡfactory, ж<Node> Ꮡ
             node.Type());
     }
     case var ᴛ when ᴛ == KindFunctionExpression: {
+        var evalᴛ41 = node.AsFunctionExpression();
+        var evalᴛ42 = node.AsFunctionExpression();
+        var evalᴛ43 = node.Name();
+        var evalᴛ44 = node.TypeParameterList();
+        var evalᴛ45 = node.ParameterList();
+        var evalᴛ46 = node.Type();
+        var evalᴛ47 = node.AsFunctionExpression();
+        var evalᴛ48 = node.Body();
         return factory.UpdateFunctionExpression(
-            node.AsFunctionExpression(),
+            evalᴛ41,
             modifierArray,
-            node.AsFunctionExpression().AsteriskToken,
-            node.Name(),
-            node.TypeParameterList(),
-            node.ParameterList(),
-            node.Type(),
-            node.AsFunctionExpression().FullSignature,
-            node.Body());
+            evalᴛ42.AsteriskToken,
+            evalᴛ43,
+            evalᴛ44,
+            evalᴛ45,
+            evalᴛ46,
+            evalᴛ47.FullSignature,
+            evalᴛ48);
     }
     case var ᴛ when ᴛ == KindArrowFunction: {
+        var evalᴛ49 = node.AsArrowFunction();
+        var evalᴛ50 = node.TypeParameterList();
+        var evalᴛ51 = node.ParameterList();
+        var evalᴛ52 = node.Type();
+        var evalᴛ53 = node.AsArrowFunction();
+        var evalᴛ54 = node.AsArrowFunction();
+        var evalᴛ55 = node.Body();
         return factory.UpdateArrowFunction(
-            node.AsArrowFunction(),
+            evalᴛ49,
             modifierArray,
-            node.TypeParameterList(),
-            node.ParameterList(),
-            node.Type(),
-            node.AsArrowFunction().FullSignature,
-            node.AsArrowFunction().EqualsGreaterThanToken,
-            node.Body());
+            evalᴛ50,
+            evalᴛ51,
+            evalᴛ52,
+            evalᴛ53.FullSignature,
+            evalᴛ54.EqualsGreaterThanToken,
+            evalᴛ55);
     }
     case var ᴛ when ᴛ == KindClassExpression: {
+        var evalᴛ56 = node.AsClassExpression();
+        var evalᴛ57 = node.Name();
+        var evalᴛ58 = node.TypeParameterList();
+        var evalᴛ59 = node.AsClassExpression();
+        var evalᴛ60 = node.MemberList();
         return factory.UpdateClassExpression(
-            node.AsClassExpression(),
+            evalᴛ56,
             modifierArray,
-            node.Name(),
-            node.TypeParameterList(),
-            node.AsClassExpression().HeritageClauses,
-            node.MemberList());
+            evalᴛ57,
+            evalᴛ58,
+            evalᴛ59.HeritageClauses,
+            evalᴛ60);
     }
     case var ᴛ when ᴛ == KindVariableStatement: {
         return factory.UpdateVariableStatement(
@@ -3724,34 +3779,52 @@ public static ж<Node> ReplaceModifiers(ж<NodeFactory> Ꮡfactory, ж<Node> Ꮡ
             node.AsVariableStatement().DeclarationList);
     }
     case var ᴛ when ᴛ == KindFunctionDeclaration: {
+        var evalᴛ61 = node.AsFunctionDeclaration();
+        var evalᴛ62 = node.AsFunctionDeclaration();
+        var evalᴛ63 = node.Name();
+        var evalᴛ64 = node.TypeParameterList();
+        var evalᴛ65 = node.ParameterList();
+        var evalᴛ66 = node.Type();
+        var evalᴛ67 = node.AsFunctionDeclaration();
+        var evalᴛ68 = node.Body();
         return factory.UpdateFunctionDeclaration(
-            node.AsFunctionDeclaration(),
+            evalᴛ61,
             modifierArray,
-            node.AsFunctionDeclaration().AsteriskToken,
-            node.Name(),
-            node.TypeParameterList(),
-            node.ParameterList(),
-            node.Type(),
-            node.AsFunctionDeclaration().FullSignature,
-            node.Body());
+            evalᴛ62.AsteriskToken,
+            evalᴛ63,
+            evalᴛ64,
+            evalᴛ65,
+            evalᴛ66,
+            evalᴛ67.FullSignature,
+            evalᴛ68);
     }
     case var ᴛ when ᴛ == KindClassDeclaration: {
+        var evalᴛ69 = node.AsClassDeclaration();
+        var evalᴛ70 = node.Name();
+        var evalᴛ71 = node.TypeParameterList();
+        var evalᴛ72 = node.AsClassDeclaration();
+        var evalᴛ73 = node.MemberList();
         return factory.UpdateClassDeclaration(
-            node.AsClassDeclaration(),
+            evalᴛ69,
             modifierArray,
-            node.Name(),
-            node.TypeParameterList(),
-            node.AsClassDeclaration().HeritageClauses,
-            node.MemberList());
+            evalᴛ70,
+            evalᴛ71,
+            evalᴛ72.HeritageClauses,
+            evalᴛ73);
     }
     case var ᴛ when ᴛ == KindInterfaceDeclaration: {
+        var evalᴛ74 = node.AsInterfaceDeclaration();
+        var evalᴛ75 = node.Name();
+        var evalᴛ76 = node.TypeParameterList();
+        var evalᴛ77 = node.AsInterfaceDeclaration();
+        var evalᴛ78 = node.MemberList();
         return factory.UpdateInterfaceDeclaration(
-            node.AsInterfaceDeclaration(),
+            evalᴛ74,
             modifierArray,
-            node.Name(),
-            node.TypeParameterList(),
-            node.AsInterfaceDeclaration().HeritageClauses,
-            node.MemberList());
+            evalᴛ75,
+            evalᴛ76,
+            evalᴛ77.HeritageClauses,
+            evalᴛ78);
     }
     case var ᴛ when ᴛ == KindTypeAliasDeclaration: {
         return factory.UpdateTypeAliasDeclaration(
@@ -3769,13 +3842,18 @@ public static ж<Node> ReplaceModifiers(ж<NodeFactory> Ꮡfactory, ж<Node> Ꮡ
             node.MemberList());
     }
     case var ᴛ when ᴛ == KindModuleDeclaration: {
+        var evalᴛ79 = node.AsModuleDeclaration();
+        var evalᴛ80 = node.AsModuleDeclaration();
+        var evalᴛ81 = node.Name();
+        var evalᴛ82 = node.Attributes();
+        var evalᴛ83 = node.Body();
         return factory.UpdateModuleDeclaration(
-            node.AsModuleDeclaration(),
+            evalᴛ79,
             modifierArray,
-            node.AsModuleDeclaration().Keyword,
-            node.Name(),
-            node.Attributes(),
-            node.Body());
+            evalᴛ80.Keyword,
+            evalᴛ81,
+            evalᴛ82,
+            evalᴛ83);
     }
     case var ᴛ when ᴛ == KindImportEqualsDeclaration: {
         return factory.UpdateImportEqualsDeclaration(
@@ -3794,21 +3872,30 @@ public static ж<Node> ReplaceModifiers(ж<NodeFactory> Ꮡfactory, ж<Node> Ꮡ
             (~node.AsImportDeclaration()).Attributes);
     }
     case var ᴛ when ᴛ == KindExportAssignment: {
+        var evalᴛ84 = node.AsExportAssignment();
+        var evalᴛ85 = node.AsExportAssignment();
+        var evalᴛ86 = node.Type();
+        var evalᴛ87 = node.Expression();
         return factory.UpdateExportAssignment(
-            node.AsExportAssignment(),
+            evalᴛ84,
             modifierArray,
-            node.AsExportAssignment().IsExportEquals,
-            node.Type(),
-            node.Expression());
+            evalᴛ85.IsExportEquals,
+            evalᴛ86,
+            evalᴛ87);
     }
     case var ᴛ when ᴛ == KindExportDeclaration: {
+        var evalᴛ88 = node.AsExportDeclaration();
+        var evalᴛ89 = node.IsTypeOnly();
+        var evalᴛ90 = node.AsExportDeclaration();
+        var evalᴛ91 = node.ModuleSpecifier();
+        var evalᴛ92 = node.AsExportDeclaration();
         return factory.UpdateExportDeclaration(
-            node.AsExportDeclaration(),
+            evalᴛ88,
             modifierArray,
-            node.IsTypeOnly(),
-            node.AsExportDeclaration().ExportClause,
-            node.ModuleSpecifier(),
-            (~node.AsExportDeclaration()).Attributes);
+            evalᴛ89,
+            evalᴛ90.ExportClause,
+            evalᴛ91,
+            (~evalᴛ92).Attributes);
     }}
 
     throw panic(fmt.Sprintf("Node that does not have modifiers tried to have modifier replaced: %d"u8, node.Kind));
@@ -3844,7 +3931,7 @@ public static ж<SourceFile> GetSourceFileOfModule(ж<Symbol> Ꮡmodule) {
 public static ж<Node> GetNonAugmentationDeclaration(ж<Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
-    return core.Find(symbol.Declarations, (ж<Node> d) => !IsExternalModuleAugmentation(d) && !IsGlobalScopeAugmentation(d));
+    return core.Find(symbol.Declarations, [GoFunc("GetNonAugmentationDeclaration.func1")] (ж<Node> d) => !IsExternalModuleAugmentation(d) && !IsGlobalScopeAugmentation(d));
 }
 
 public static bool IsTypeDeclaration(ж<Node> Ꮡnode) {
@@ -3929,31 +4016,31 @@ internal static ж<Node> selectTagNameOfJsxOpeningLikeElement(ж<Node> Ꮡnode) 
     return default;
 }
 
-public static bool IsCallExpressionTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
+public static partial bool IsCallExpressionTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
     return isCalleeWorker(node, IsCallExpression, selectExpressionOfCallOrNewExpressionOrDecorator, includeElementAccess, skipPastOuterExpressions);
 }
 
-public static bool IsNewExpressionTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
+public static partial bool IsNewExpressionTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
     return isCalleeWorker(node, IsNewExpression, selectExpressionOfCallOrNewExpressionOrDecorator, includeElementAccess, skipPastOuterExpressions);
 }
 
-public static bool IsCallOrNewExpressionTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
+public static partial bool IsCallOrNewExpressionTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
     return isCalleeWorker(node, IsCallOrNewExpression, selectExpressionOfCallOrNewExpressionOrDecorator, includeElementAccess, skipPastOuterExpressions);
 }
 
-public static bool IsTaggedTemplateTag(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
+public static partial bool IsTaggedTemplateTag(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
     return isCalleeWorker(node, IsTaggedTemplateExpression, selectTagOfTaggedTemplateExpression, includeElementAccess, skipPastOuterExpressions);
 }
 
-public static bool IsDecoratorTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
+public static partial bool IsDecoratorTarget(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
     return isCalleeWorker(node, IsDecorator, selectExpressionOfCallOrNewExpressionOrDecorator, includeElementAccess, skipPastOuterExpressions);
 }
 
-public static bool IsJsxOpeningLikeElementTagName(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
+public static partial bool IsJsxOpeningLikeElementTagName(ж<Node> node, bool includeElementAccess, bool skipPastOuterExpressions) {
     return isCalleeWorker(node, IsJsxOpeningLikeElement, selectTagNameOfJsxOpeningLikeElement, includeElementAccess, skipPastOuterExpressions);
 }
 
-internal static bool isCalleeWorker(ж<Node> node, Func<ж<Node>, bool> pred, Func<ж<Node>, ж<Node>> calleeSelector, bool includeElementAccess, bool skipPastOuterExpressions) {
+internal static partial bool isCalleeWorker(ж<Node> node, Func<ж<Node>, bool> pred, Func<ж<Node>, ж<Node>> calleeSelector, bool includeElementAccess, bool skipPastOuterExpressions) {
     ж<Node> target = default;
     if (includeElementAccess) {
         target = climbPastPropertyOrElementAccess(node);
@@ -4079,20 +4166,16 @@ public static HasFileName NewHasFileName(@string fileName, tspath.Path path) {
     )));
 }
 
-} partial class astᴛhasFileNameImpl {
-
-internal static @string FileName(this ref hasFileNameImpl h) {
+internal static @string FileName⁔(/*this*/ ref hasFileNameImpl h) {
     return h.fileName;
 }
 
-internal static tspath.Path Path(this ref hasFileNameImpl h) {
+internal static tspath.Path Path⁔(/*this*/ ref hasFileNameImpl h) {
     return h.path;
 }
 
-} partial class ast_package {
-
 public static slice<ж<JsxChild>> GetSemanticJsxChildren(slice<ж<JsxChild>> children) {
-    return core.Filter(children, (ж<JsxChild> i) => {
+    return core.Filter(children, [GoFunc("GetSemanticJsxChildren.func1")] (ж<JsxChild> i) => {
         switch (i.Kind) {
         case var ᴛ when ᴛ == KindJsxExpression: {
             return i.Expression() != nil;
@@ -4275,13 +4358,13 @@ public static ж<Node> GetRestIndicatorOfBindingOrAssignmentElement(ж<Node> Ꮡ
 public static bool IsJSDocNameReferenceContext(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return (NodeFlags)(node.Flags & NodeFlagsJSDoc) != 0 && FindAncestor(Ꮡnode, (ж<Node> nodeΔ1) => IsJSDocNameReference(nodeΔ1) || IsJSDocLinkLike(nodeΔ1)) != nil;
+    return (NodeFlags)(node.Flags & NodeFlagsJSDoc) != 0 && FindAncestor(Ꮡnode, [GoFunc("IsJSDocNameReferenceContext.func1")] (ж<Node> nodeΔ1) => IsJSDocNameReference(nodeΔ1) || IsJSDocLinkLike(nodeΔ1)) != nil;
 }
 
 public static ж<Node> GetJSDocRoot(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return FindAncestor(node.Parent, (ж<Node> n) => n.Kind == KindJSDoc);
+    return FindAncestor(node.Parent, [GoFunc("GetJSDocRoot.func1")] (ж<Node> n) => n.Kind == KindJSDoc);
 }
 
 public static ж<Node> GetJSDocHost(ж<Node> node) {
@@ -4458,7 +4541,7 @@ public static bool HasContextSensitiveParameters(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.TypeParameters() == nil) {
-        if (core.Some(node.Parameters(), (ж<Node> p) => p.Type() == nil)) {
+        if (core.Some(node.Parameters(), [GoFunc("HasContextSensitiveParameters.func1")] (ж<Node> p) => p.Type() == nil)) {
             return true;
         }
         if (!IsArrowFunction(Ꮡnode)) {
@@ -4496,7 +4579,7 @@ public static bool IsPotentiallyExecutableNode(ж<Node> Ꮡnode) {
                 return true;
             }
             var declarations = declarationList.AsVariableDeclarationList().Declarations.Nodes;
-            return core.Some(declarations, (ж<Node> d) => d.Initializer() != nil);
+            return core.Some(declarations, [GoFunc("IsPotentiallyExecutableNode.func1")] (ж<Node> d) => d.Initializer() != nil);
         }
         return true;
     }
@@ -4601,10 +4684,10 @@ public static bool ChildIsDecorated(bool useLegacyDecorators, ж<Node> Ꮡnode, 
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == KindClassDeclaration || ᴛ == KindClassExpression: {
-        return core.Some(node.Members(), (ж<Node> m) => NodeOrChildIsDecorated(useLegacyDecorators, m, Ꮡnode, parent));
+        return core.Some(node.Members(), [GoFunc("ChildIsDecorated.func1")] (ж<Node> m) => NodeOrChildIsDecorated(useLegacyDecorators, m, Ꮡnode, parent));
     }
     case var ᴛ when ᴛ == KindMethodDeclaration || ᴛ == KindSetAccessor || ᴛ == KindConstructor: {
-        return core.Some(node.Parameters(), (ж<Node> p) => NodeIsDecorated(useLegacyDecorators, p, Ꮡnode, parent));
+        return core.Some(node.Parameters(), [GoFunc("ChildIsDecorated.func2")] (ж<Node> p) => NodeIsDecorated(useLegacyDecorators, p, Ꮡnode, parent));
     }
     default: {
         return false;
@@ -4672,7 +4755,6 @@ public static AllAccessorDeclarations GetAllAccessorDeclarationsForDeclaration(�
 
 public static AllAccessorDeclarations GetAllAccessorDeclarations(slice<ж<Node>> parentDeclarations, ж<AccessorDeclaration> Ꮡaccessor) {
     ref var accessor = ref Ꮡaccessor.DerefOrNull();
-    var matchesᴷ = new stackAppend<ж<Node>>();
 
     if (HasDynamicName(Ꮡaccessor)) {
         return GetAllAccessorDeclarationsForDeclaration(Ꮡaccessor, [Ꮡaccessor]);
@@ -4687,7 +4769,7 @@ public static AllAccessorDeclarations GetAllAccessorDeclarations(slice<ж<Node>>
         }
         @string memberName = GetPropertyNameForPropertyNameNode(member.Name());
         if (memberName == accessorName) {
-            matches = append(matchesᴷ, matches, member);
+            matches = append(matches, member);
         }
     }
     return GetAllAccessorDeclarationsForDeclaration(Ꮡaccessor, matches);
@@ -4782,17 +4864,16 @@ public static ж<Node> GetReparsedNodeForNode(ж<Node> Ꮡnode) {
     return Ꮡnode;
 }
 
-internal static ж<Node> findCloneInNode(ж<Node> Ꮡnode, ж<Node> Ꮡoriginal) {
-    ref var node = ref Ꮡnode.DerefOrNull();
+internal static ж<Node> findCloneInNode(ж<Node> node, ж<Node> Ꮡoriginal) {
     ref var original = ref Ꮡoriginal.DerefOrNull();
 
     for (;;) {
-        if (node.Kind == original.Kind && node.Loc == original.Loc) {
-            return Ꮡnode;
+        if (node.DerefOrNull().Kind == original.Kind && node.DerefOrNull().Loc == original.Loc) {
+            return node;
         }
-        var foundContainingChild = node.ForEachChild((ж<Node> n) => {
+        var foundContainingChild = node.DerefOrNull().ForEachChild([GoFunc("findCloneInNode.func1")] (ж<Node> n) => {
             if (Ꮡoriginal.Value.Loc.ContainedBy(n.Loc)) {
-                Ꮡnode = n;
+                node = n;
                 return true;
             }
             return false;

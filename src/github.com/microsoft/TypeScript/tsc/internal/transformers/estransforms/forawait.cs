@@ -6,7 +6,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static estransforms_package;
 
 partial class estransforms_package {
 
@@ -46,7 +45,7 @@ internal static ж<transformers.Transformer> newforawaitTransformer(ж<transform
     var result = tx.of(forawaitTransformer.ᏑTransformer).NewTransformer(tx.visit, opts.Context);
     tx.of(forawaitTransformer.ᏑsuperAccessState).initSuperAccessVisitor(tx.of(forawaitTransformer.ᏑTransformer).EmitContext(), tx.of(forawaitTransformer.ᏑTransformer).Factory());
     tx.fallbackNodeVisitor = tx.of(forawaitTransformer.ᏑTransformer).EmitContext().NewNodeVisitor(tx.visitFallback);
-    tx.noAsyncModifierVisitor = tx.of(forawaitTransformer.ᏑTransformer).EmitContext().NewNodeVisitor((ж<ast.Node> node) => {
+    tx.noAsyncModifierVisitor = tx.of(forawaitTransformer.ᏑTransformer).EmitContext().NewNodeVisitor([GoFunc("newforawaitTransformer.func1")] (ж<ast.Node> node) => {
         if (node.Kind == ast.KindAsyncKeyword) {
             return default;
         }
@@ -55,27 +54,25 @@ internal static ж<transformers.Transformer> newforawaitTransformer(ж<transform
     return result;
 }
 
-} partial class estransformsᴛforawaitTransformer {
-
-internal static bool affectsSubtree(this ref forawaitTransformer tx, forAwaitHierarchyFacts excludeFacts, forAwaitHierarchyFacts includeFacts) {
+internal static bool affectsSubtree⁔(/*this*/ ref forawaitTransformer tx, forAwaitHierarchyFacts excludeFacts, forAwaitHierarchyFacts includeFacts) {
     return tx.forAwaitHierarchyFacts != ((forAwaitHierarchyFacts)((forAwaitHierarchyFacts)(tx.forAwaitHierarchyFacts & ~excludeFacts) | includeFacts));
 }
 
-internal static forAwaitHierarchyFacts enterSubtree(this ref forawaitTransformer tx, forAwaitHierarchyFacts excludeFacts, forAwaitHierarchyFacts includeFacts) {
+internal static forAwaitHierarchyFacts enterSubtree⁔(/*this*/ ref forawaitTransformer tx, forAwaitHierarchyFacts excludeFacts, forAwaitHierarchyFacts includeFacts) {
     forAwaitHierarchyFacts ancestorFacts = tx.forAwaitHierarchyFacts;
     tx.forAwaitHierarchyFacts = (forAwaitHierarchyFacts)(((forAwaitHierarchyFacts)((forAwaitHierarchyFacts)(tx.forAwaitHierarchyFacts & ~excludeFacts) | includeFacts)) & (nint)forAwaitHierarchyFactsAncestorFactsMask);
     return ancestorFacts;
 }
 
-internal static void exitSubtree(this ref forawaitTransformer tx, forAwaitHierarchyFacts ancestorFacts) {
+internal static void exitSubtree⁔(/*this*/ ref forawaitTransformer tx, forAwaitHierarchyFacts ancestorFacts) {
     tx.forAwaitHierarchyFacts = ancestorFacts;
 }
 
-internal static ж<ast.ModifierList> visitModifiersNoAsync(this ref forawaitTransformer tx, ж<ast.ModifierList> modifiers) {
+internal static ж<ast.ModifierList> visitModifiersNoAsync⁔(/*this*/ ref forawaitTransformer tx, ж<ast.ModifierList> modifiers) {
     return tx.noAsyncModifierVisitor.VisitModifiers(modifiers);
 }
 
-internal static ж<ast.Node> doWithHierarchyFacts(this ж<forawaitTransformer> Ꮡtx, Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>> cb, ж<ast.Node> node, forAwaitHierarchyFacts excludeFacts, forAwaitHierarchyFacts includeFacts) {
+internal static partial ж<ast.Node> doWithHierarchyFacts⁔(/*this*/ ж<forawaitTransformer> Ꮡtx, Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>> cb, ж<ast.Node> node, forAwaitHierarchyFacts excludeFacts, forAwaitHierarchyFacts includeFacts) {
     ref var tx = ref Ꮡtx.DerefOrNull();
 
     if (tx.affectsSubtree(excludeFacts, includeFacts)) {
@@ -87,11 +84,11 @@ internal static ж<ast.Node> doWithHierarchyFacts(this ж<forawaitTransformer> �
     return cb(Ꮡtx, node);
 }
 
-internal static ж<ast.Node> visitDefault(this ref forawaitTransformer tx, ж<ast.Node> node) {
+internal static partial ж<ast.Node> visitDefault⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> node) {
     return tx.Transformer.Visitor().VisitEachChild(node);
 }
 
-internal static ж<ast.Node> fallbackVisitor(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> fallbackVisitor⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.capturedSuperProperties == nil) {
@@ -106,11 +103,11 @@ internal static ж<ast.Node> fallbackVisitor(this ref forawaitTransformer tx, ж
     return tx.fallbackNodeVisitor.VisitEachChild(Ꮡnode);
 }
 
-internal static ж<ast.Node> visitFallback(this ref forawaitTransformer tx, ж<ast.Node> node) {
+internal static ж<ast.Node> visitFallback⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> node) {
     return tx.fallbackVisitor(node);
 }
 
-internal static ж<ast.Node> visit(this ж<forawaitTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ж<forawaitTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -160,7 +157,7 @@ internal static ж<ast.Node> visit(this ж<forawaitTransformer> Ꮡtx, ж<ast.No
     }
     case var ᴛ when ᴛ == ast.KindMethodDeclaration: {
         return Ꮡtx.doWithHierarchyFacts(
-            ((Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛforawaitTransformer.visitMethodDeclaration)),
+            ((Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransforms_package.visitMethodDeclaration⁔)),
             Ꮡnode,
             forAwaitHierarchyFactsClassOrFunctionExcludes,
             forAwaitHierarchyFactsClassOrFunctionIncludes);
@@ -181,14 +178,14 @@ internal static ж<ast.Node> visit(this ж<forawaitTransformer> Ꮡtx, ж<ast.No
     }
     case var ᴛ when ᴛ == ast.KindFunctionDeclaration: {
         return Ꮡtx.doWithHierarchyFacts(
-            ((Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛforawaitTransformer.visitFunctionDeclaration)),
+            ((Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransforms_package.visitFunctionDeclaration⁔)),
             Ꮡnode,
             forAwaitHierarchyFactsClassOrFunctionExcludes,
             forAwaitHierarchyFactsClassOrFunctionIncludes);
     }
     case var ᴛ when ᴛ == ast.KindFunctionExpression: {
         return Ꮡtx.doWithHierarchyFacts(
-            ((Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransformsᴛforawaitTransformer.visitFunctionExpression)),
+            ((Func<ж<forawaitTransformer>, ж<ast.Node>, ж<ast.Node>>)(estransforms_package.visitFunctionExpression⁔)),
             Ꮡnode,
             forAwaitHierarchyFactsClassOrFunctionExcludes,
             forAwaitHierarchyFactsClassOrFunctionIncludes);
@@ -213,7 +210,7 @@ internal static ж<ast.Node> visit(this ж<forawaitTransformer> Ꮡtx, ж<ast.No
 
 }
 
-internal static ж<ast.Node> visitAwaitExpression(this ref forawaitTransformer tx, ж<ast.AwaitExpression> Ꮡnode) {
+internal static ж<ast.Node> visitAwaitExpression⁔(/*this*/ ref forawaitTransformer tx, ж<ast.AwaitExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0 && (ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
@@ -227,7 +224,7 @@ internal static ж<ast.Node> visitAwaitExpression(this ref forawaitTransformer t
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.AwaitExpression.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitYieldExpression(this ref forawaitTransformer tx, ж<ast.YieldExpression> Ꮡnode) {
+internal static ж<ast.Node> visitYieldExpression⁔(/*this*/ ref forawaitTransformer tx, ж<ast.YieldExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0 && (ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
@@ -273,7 +270,7 @@ internal static ж<ast.Node> visitYieldExpression(this ref forawaitTransformer t
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.YieldExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitReturnStatement(this ref forawaitTransformer tx, ж<ast.ReturnStatement> Ꮡnode) {
+internal static ж<ast.Node> visitReturnStatement⁔(/*this*/ ref forawaitTransformer tx, ж<ast.ReturnStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0 && (ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
@@ -291,7 +288,7 @@ internal static ж<ast.Node> visitReturnStatement(this ref forawaitTransformer t
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ReturnStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitLabeledStatement(this ref forawaitTransformer tx, ж<ast.LabeledStatement> node) {
+internal static ж<ast.Node> visitLabeledStatement⁔(/*this*/ ref forawaitTransformer tx, ж<ast.LabeledStatement> node) {
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0) {
         var statement = unwrapInnermostStatementOfLabel(node);
         if (statement.Kind == ast.KindForOfStatement && statement.AsForInOrOfStatement().AwaitModifier != nil) {
@@ -301,8 +298,6 @@ internal static ж<ast.Node> visitLabeledStatement(this ref forawaitTransformer 
     }
     return tx.Transformer.Visitor().VisitEachChild(node.of(ast.LabeledStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
-
-} partial class estransforms_package {
 
 internal static ж<ast.Node> unwrapInnermostStatementOfLabel(ж<ast.LabeledStatement> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -315,9 +310,7 @@ internal static ж<ast.Node> unwrapInnermostStatementOfLabel(ж<ast.LabeledState
     }
 }
 
-} partial class estransformsᴛforawaitTransformer {
-
-internal static ж<ast.Node> visitSourceFile(this ref forawaitTransformer tx, ж<ast.SourceFile> node) {
+internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ref forawaitTransformer tx, ж<ast.SourceFile> node) {
     forAwaitHierarchyFacts ancestorFacts = tx.enterSubtree(
         forAwaitHierarchyFactsSourceFileExcludes,
         forAwaitHierarchyFactsStrictModeSourceFileIncludes);
@@ -328,7 +321,7 @@ internal static ж<ast.Node> visitSourceFile(this ref forawaitTransformer tx, ж
     return visited;
 }
 
-internal static ж<ast.Node> visitForOfStatement(this ref forawaitTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode, ж<ast.LabeledStatement> outermostLabeledStatement) {
+internal static ж<ast.Node> visitForOfStatement⁔(/*this*/ ref forawaitTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode, ж<ast.LabeledStatement> outermostLabeledStatement) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     forAwaitHierarchyFacts ancestorFacts = tx.enterSubtree(forAwaitHierarchyFactsIterationStatementExcludes, forAwaitHierarchyFactsIterationStatementIncludes);
@@ -342,7 +335,7 @@ internal static ж<ast.Node> visitForOfStatement(this ref forawaitTransformer tx
     return result;
 }
 
-internal static ж<ast.Node> convertForOfStatementHead(this ref forawaitTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode, ж<ast.Node> boundValue, ж<ast.Node> nonUserCode) {
+internal static ж<ast.Node> convertForOfStatementHead⁔(/*this*/ ref forawaitTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode, ж<ast.Node> boundValue, ж<ast.Node> nonUserCode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -378,7 +371,7 @@ internal static ж<ast.Node> convertForOfStatementHead(this ref forawaitTransfor
     return block;
 }
 
-internal static ж<ast.Node> createDownlevelAwait(this ref forawaitTransformer tx, ж<ast.Node> expression) {
+internal static ж<ast.Node> createDownlevelAwait⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> expression) {
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
         return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewYieldExpression(
             nil,
@@ -387,7 +380,7 @@ internal static ж<ast.Node> createDownlevelAwait(this ref forawaitTransformer t
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewAwaitExpression(expression);
 }
 
-internal static ж<ast.Node> transformForAwaitOfStatement(this ref forawaitTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode, ж<ast.LabeledStatement> outermostLabeledStatement, forAwaitHierarchyFacts ancestorFacts) {
+internal static ж<ast.Node> transformForAwaitOfStatement⁔(/*this*/ ref forawaitTransformer tx, ж<ast.ForInOrOfStatement> Ꮡnode, ж<ast.LabeledStatement> outermostLabeledStatement, forAwaitHierarchyFacts ancestorFacts) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var f = tx.Transformer.Factory();
@@ -516,17 +509,21 @@ internal static ж<ast.Node> transformForAwaitOfStatement(this ref forawaitTrans
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewTryStatement(tryBlock, catchClause, finallyBlock);
 }
 
-internal static ж<ast.Node> visitConstructorDeclaration(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitConstructorDeclaration⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsConstructorDeclaration();
     var savedEnclosingFunctionFlags = tx.enclosingFunctionFlags;
     tx.enclosingFunctionFlags = ast.GetFunctionFlags(Ꮡnode);
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = decl.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers();
+    var evalᴛ3 = tx.Transformer.EmitContext();
+    var evalᴛ4 = tx.Transformer.Visitor();
+    var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
         decl,
-        decl.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers(),
+        evalᴛ2,
         nil,
-        tx.Transformer.EmitContext().VisitParameters((~decl).Parameters, tx.Transformer.Visitor()),
+        evalᴛ3.VisitParameters((~decl).Parameters, evalᴛ4),
         nil,
         nil,
         tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor()));
@@ -534,18 +531,25 @@ internal static ж<ast.Node> visitConstructorDeclaration(this ref forawaitTransf
     return updated;
 }
 
-internal static ж<ast.Node> visitGetAccessorDeclaration(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsGetAccessorDeclaration();
     var savedEnclosingFunctionFlags = tx.enclosingFunctionFlags;
     tx.enclosingFunctionFlags = ast.GetFunctionFlags(Ꮡnode);
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = decl.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ3 = tx.Transformer.Visitor();
+    var evalᴛ4 = decl.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = tx.Transformer.EmitContext();
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
         decl,
-        decl.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
-        tx.Transformer.Visitor().VisitNode(decl.Name()),
+        evalᴛ2,
+        evalᴛ5,
         nil,
-        tx.Transformer.EmitContext().VisitParameters((~decl).Parameters, tx.Transformer.Visitor()),
+        evalᴛ6.VisitParameters((~decl).Parameters, evalᴛ7),
         nil,
         nil,
         tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor()));
@@ -553,18 +557,25 @@ internal static ж<ast.Node> visitGetAccessorDeclaration(this ref forawaitTransf
     return updated;
 }
 
-internal static ж<ast.Node> visitSetAccessorDeclaration(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsSetAccessorDeclaration();
     var savedEnclosingFunctionFlags = tx.enclosingFunctionFlags;
     tx.enclosingFunctionFlags = ast.GetFunctionFlags(Ꮡnode);
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = decl.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ3 = tx.Transformer.Visitor();
+    var evalᴛ4 = decl.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = tx.Transformer.EmitContext();
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
         decl,
-        decl.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
-        tx.Transformer.Visitor().VisitNode(decl.Name()),
+        evalᴛ2,
+        evalᴛ5,
         nil,
-        tx.Transformer.EmitContext().VisitParameters((~decl).Parameters, tx.Transformer.Visitor()),
+        evalᴛ6.VisitParameters((~decl).Parameters, evalᴛ7),
         nil,
         nil,
         tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor()));
@@ -572,7 +583,8 @@ internal static ж<ast.Node> visitSetAccessorDeclaration(this ref forawaitTransf
     return updated;
 }
 
-internal static ж<ast.Node> visitMethodDeclaration(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ж<forawaitTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsMethodDeclaration();
@@ -597,17 +609,19 @@ internal static ж<ast.Node> visitMethodDeclaration(this ref forawaitTransformer
     ж<ast.Node> body = default;
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0 && (ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
         parameters = tx.transformAsyncGeneratorFunctionParameterList(Ꮡnode);
-        body = tx.transformAsyncGeneratorFunctionBody(Ꮡnode);
+        body = Ꮡtx.transformAsyncGeneratorFunctionBody(Ꮡnode);
     } else {
-        parameters = tx.Transformer.EmitContext().VisitParameters((~decl).Parameters, tx.Transformer.Visitor());
-        body = tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor());
+        var evalᴛ1 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext();
+        var evalᴛ2 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor();
+        parameters = evalᴛ1.VisitParameters((~decl).Parameters, evalᴛ2);
+        body = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().VisitFunctionBody(node.Body(), Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor());
     }
 
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
+    var updated = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
         decl,
         modifiers,
         asteriskToken,
-        tx.Transformer.Visitor().VisitNode(decl.Name()),
+        Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor().VisitNode(decl.Name()),
         nil,
         nil,
         parameters,
@@ -618,7 +632,8 @@ internal static ж<ast.Node> visitMethodDeclaration(this ref forawaitTransformer
     return updated;
 }
 
-internal static ж<ast.Node> visitFunctionDeclaration(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitFunctionDeclaration⁔(/*this*/ ж<forawaitTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsFunctionDeclaration();
@@ -643,13 +658,15 @@ internal static ж<ast.Node> visitFunctionDeclaration(this ref forawaitTransform
     ж<ast.Node> body = default;
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0 && (ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
         parameters = tx.transformAsyncGeneratorFunctionParameterList(Ꮡnode);
-        body = tx.transformAsyncGeneratorFunctionBody(Ꮡnode);
+        body = Ꮡtx.transformAsyncGeneratorFunctionBody(Ꮡnode);
     } else {
-        parameters = tx.Transformer.EmitContext().VisitParameters((~decl).Parameters, tx.Transformer.Visitor());
-        body = tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor());
+        var evalᴛ1 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext();
+        var evalᴛ2 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor();
+        parameters = evalᴛ1.VisitParameters((~decl).Parameters, evalᴛ2);
+        body = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().VisitFunctionBody(node.Body(), Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor());
     }
 
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
+    var updated = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
         decl,
         modifiers,
         asteriskToken,
@@ -663,26 +680,36 @@ internal static ж<ast.Node> visitFunctionDeclaration(this ref forawaitTransform
     return updated;
 }
 
-internal static ж<ast.Node> visitArrowFunction(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitArrowFunction⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsArrowFunction();
     var savedEnclosingFunctionFlags = tx.enclosingFunctionFlags;
     tx.enclosingFunctionFlags = ast.GetFunctionFlags(Ꮡnode);
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateArrowFunction(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = decl.of(ast.ArrowFunction.ᏑModifiersBase).Modifiers();
+    var evalᴛ3 = tx.Transformer.EmitContext();
+    var evalᴛ4 = tx.Transformer.Visitor();
+    var evalᴛ5 = evalᴛ3.VisitParameters((~decl).Parameters, evalᴛ4);
+    var evalᴛ6 = tx.Transformer.EmitContext();
+    var evalᴛ7 = node.Body();
+    var evalᴛ8 = tx.Transformer.Visitor();
+    var evalᴛ9 = evalᴛ6.VisitFunctionBody(evalᴛ7, evalᴛ8);
+    var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateArrowFunction(
         decl,
-        decl.of(ast.ArrowFunction.ᏑModifiersBase).Modifiers(),
+        evalᴛ2,
         nil,
-        tx.Transformer.EmitContext().VisitParameters((~decl).Parameters, tx.Transformer.Visitor()),
+        evalᴛ5,
         nil,
         nil,
         decl.EqualsGreaterThanToken,
-        tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor()));
+        evalᴛ9);
     tx.enclosingFunctionFlags = savedEnclosingFunctionFlags;
     return updated;
 }
 
-internal static ж<ast.Node> visitFunctionExpression(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visitFunctionExpression⁔(/*this*/ ж<forawaitTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var decl = node.AsFunctionExpression();
@@ -707,13 +734,15 @@ internal static ж<ast.Node> visitFunctionExpression(this ref forawaitTransforme
     ж<ast.Node> body = default;
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0 && (ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
         parameters = tx.transformAsyncGeneratorFunctionParameterList(Ꮡnode);
-        body = tx.transformAsyncGeneratorFunctionBody(Ꮡnode);
+        body = Ꮡtx.transformAsyncGeneratorFunctionBody(Ꮡnode);
     } else {
-        parameters = tx.Transformer.EmitContext().VisitParameters((~decl).Parameters, tx.Transformer.Visitor());
-        body = tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor());
+        var evalᴛ1 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext();
+        var evalᴛ2 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor();
+        parameters = evalᴛ1.VisitParameters((~decl).Parameters, evalᴛ2);
+        body = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().VisitFunctionBody(node.Body(), Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor());
     }
 
-    var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionExpression(
+    var updated = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionExpression(
         decl,
         modifiers,
         asteriskToken,
@@ -727,7 +756,7 @@ internal static ж<ast.Node> visitFunctionExpression(this ref forawaitTransforme
     return updated;
 }
 
-internal static ж<ast.NodeList> transformAsyncGeneratorFunctionParameterList(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.NodeList> transformAsyncGeneratorFunctionParameterList⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (isSimpleParameterList(node.Parameters())) {
@@ -753,13 +782,14 @@ internal static ж<ast.NodeList> transformAsyncGeneratorFunctionParameterList(th
     return newParametersArray;
 }
 
-internal static ж<ast.Node> transformAsyncGeneratorFunctionBody(this ref forawaitTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> transformAsyncGeneratorFunctionBody⁔(/*this*/ ж<forawaitTransformer> Ꮡtx, ж<ast.Node> Ꮡnode) {
+    ref var tx = ref Ꮡtx.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    var f = tx.Transformer.Factory();
+    var f = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory();
     ж<ast.NodeList> innerParameters = default;
     if (!isSimpleParameterList(node.Parameters())) {
-        innerParameters = tx.Transformer.EmitContext().VisitParameters(node.ParameterList(), tx.Transformer.Visitor());
+        innerParameters = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().VisitParameters(node.ParameterList(), Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor());
     }
 
     var savedCapturedSuperProperties = tx.capturedSuperProperties;
@@ -775,16 +805,16 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody(this ref forawa
 
     var asyncBody = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(
         node.Body().AsBlock(),
-        tx.Transformer.Visitor().VisitNodes(node.Body().StatementList()),
+        Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor().VisitNodes(node.Body().StatementList()),
         node.Body().AsBlock().MultiLine);
     asyncBody = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(
         asyncBody.AsBlock(),
-        tx.Transformer.EmitContext().EndAndMergeVariableEnvironmentList(asyncBody.StatementList()),
+        Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().EndAndMergeVariableEnvironmentList(asyncBody.StatementList()),
         asyncBody.AsBlock().MultiLine);
 
     var emitSuperHelpers = tx.capturedSuperProperties.Size() > 0 || tx.hasSuperElementAccess;
     if (emitSuperHelpers) {
-        asyncBody = tx.superAccessState.substituteSuperAccessesInBody(asyncBody);
+        asyncBody = Ꮡtx.of(forawaitTransformer.ᏑsuperAccessState).substituteSuperAccessesInBody(asyncBody);
     }
 
     ж<ast.NodeList> innerParams = default;
@@ -814,10 +844,10 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody(this ref forawa
             generatorFunc,
             (forAwaitHierarchyFacts)(tx.forAwaitHierarchyFacts & forAwaitHierarchyFactsHasLexicalThis) != 0));
 
-    tx.Transformer.EmitContext().StartVariableEnvironment();
+    Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().StartVariableEnvironment();
     if (emitSuperHelpers) {
         if (tx.capturedSuperProperties.Size() > 0) {
-            tx.Transformer.EmitContext().AddInitializationStatement(tx.superAccessState.createSuperAccessVariableStatement());
+            Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().AddInitializationStatement(Ꮡtx.of(forawaitTransformer.ᏑsuperAccessState).createSuperAccessVariableStatement());
         }
     }
 
@@ -825,14 +855,14 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody(this ref forawa
 
     var block = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(
         node.Body().AsBlock(),
-        tx.Transformer.EmitContext().EndAndMergeVariableEnvironmentList(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(outerStatements)),
+        Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().EndAndMergeVariableEnvironmentList(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(outerStatements)),
         node.Body().AsBlock().MultiLine);
 
     if (emitSuperHelpers && tx.hasSuperElementAccess) {
         if (tx.hasSuperPropertyAssignment) {
-            tx.Transformer.EmitContext().AddEmitHelper(block, printer.AdvancedAsyncSuperHelper);
+            Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().AddEmitHelper(block, printer.AdvancedAsyncSuperHelper);
         } else {
-            tx.Transformer.EmitContext().AddEmitHelper(block, printer.AsyncSuperHelper);
+            Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().AddEmitHelper(block, printer.AsyncSuperHelper);
         }
     }
 
@@ -845,4 +875,4 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody(this ref forawa
     return block;
 }
 
-} // end estransformsᴛforawaitTransformer
+} // end estransforms_package

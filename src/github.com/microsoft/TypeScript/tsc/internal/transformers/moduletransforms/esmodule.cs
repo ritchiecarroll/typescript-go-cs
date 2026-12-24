@@ -7,7 +7,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using printer = go.github.com.microsoft.TypeScript.tsc.@internal.printer_package;
 using transformers = go.github.com.microsoft.TypeScript.tsc.@internal.transformers_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static moduletransforms_package;
 
 partial class moduletransforms_package {
 
@@ -34,9 +33,7 @@ public static ж<transformers.Transformer> NewESModuleTransformer(ж<transformer
     return tx.of(ESModuleTransformer.ᏑTransformer).NewTransformer(tx.visit, opts.Context);
 }
 
-} partial class moduletransformsᴛESModuleTransformer {
-
-internal static ж<ast.Node> visit(this ref ESModuleTransformer tx, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Node> visit⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -72,7 +69,7 @@ internal static ж<ast.Node> visit(this ref ESModuleTransformer tx, ж<ast.Node>
     return Ꮡnode;
 }
 
-internal static ж<ast.Node> visitSourceFile(this ref ESModuleTransformer tx, ж<ast.SourceFile> Ꮡnode) {
+internal static partial ж<ast.Node> visitSourceFile⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.SourceFile> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.IsDeclarationFile || !(ast.IsExternalModule(Ꮡnode) || tx.compilerOptions.GetIsolatedModules())) {
@@ -85,7 +82,9 @@ internal static ж<ast.Node> visitSourceFile(this ref ESModuleTransformer tx, ж
     var result = tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()).AsSourceFile();
     tx.Transformer.EmitContext().AddEmitHelper(result.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.Transformer.EmitContext().ReadEmitHelpers().ꓸꓸꓸ);
 
-    var externalHelpersImportDeclaration = createExternalHelpersImportDeclarationIfNeeded(tx.Transformer.EmitContext(), result, tx.compilerOptions, tx.getEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(Ꮡnode)), false, false, false);
+    var evalᴛ1 = tx.Transformer.EmitContext();
+    var evalᴛ2 = tx.getEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(Ꮡnode));
+    var externalHelpersImportDeclaration = createExternalHelpersImportDeclarationIfNeeded(evalᴛ1, result, tx.compilerOptions, evalᴛ2, false, false, false);
     if (externalHelpersImportDeclaration != nil || tx.importRequireStatements != nil) {
         var (prologue, rest) = tx.Transformer.Factory().SplitStandardPrologue((~result).Statements.Nodes);
         (var custom, rest) = tx.Transformer.Factory().SplitCustomPrologue(rest);
@@ -116,7 +115,7 @@ internal static ж<ast.Node> visitSourceFile(this ref ESModuleTransformer tx, ж
     return result.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
 }
 
-internal static ж<ast.Node> visitImportDeclaration(this ref ESModuleTransformer tx, ж<ast.ImportDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitImportDeclaration⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.ImportDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!tx.compilerOptions.RewriteRelativeImportExtensions.IsTrue()) {
@@ -131,7 +130,7 @@ internal static ж<ast.Node> visitImportDeclaration(this ref ESModuleTransformer
         tx.Transformer.Visitor().VisitNode(node.Attributes));
 }
 
-internal static ж<ast.Node> visitImportEqualsDeclaration(this ref ESModuleTransformer tx, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitImportEqualsDeclaration⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.compilerOptions.GetEmitModuleKind() < core.ModuleKindNode16) {
@@ -162,7 +161,7 @@ internal static ж<ast.Node> visitImportEqualsDeclaration(this ref ESModuleTrans
     return transformers.SingleOrMany(statements, tx.Transformer.Factory());
 }
 
-internal static slice<ж<astꓸStatement>> appendExportsOfImportEqualsDeclaration(this ref ESModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
+internal static slice<ж<astꓸStatement>> appendExportsOfImportEqualsDeclaration⁔(/*this*/ ref ESModuleTransformer tx, slice<ж<astꓸStatement>> statements, ж<ast.ImportEqualsDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.HasSyntacticModifier(Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), ast.ModifierFlagsExport)) {
@@ -182,7 +181,7 @@ internal static slice<ж<astꓸStatement>> appendExportsOfImportEqualsDeclaratio
     return statements;
 }
 
-internal static ж<ast.Node> visitExportAssignment(this ref ESModuleTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
+internal static ж<ast.Node> visitExportAssignment⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.ExportAssignment> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (!node.IsExportEquals) {
@@ -203,7 +202,7 @@ internal static ж<ast.Node> visitExportAssignment(this ref ESModuleTransformer 
     return statement;
 }
 
-internal static ж<ast.Node> visitExportDeclaration(this ref ESModuleTransformer tx, ж<ast.ExportDeclaration> Ꮡnode) {
+internal static ж<ast.Node> visitExportDeclaration⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.ExportDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.ModuleSpecifier == nil) {
@@ -212,13 +211,16 @@ internal static ж<ast.Node> visitExportDeclaration(this ref ESModuleTransformer
 
     var updatedModuleSpecifier = rewriteModuleSpecifier(tx.Transformer.EmitContext(), node.ModuleSpecifier, tx.compilerOptions);
     if (tx.compilerOptions.Module > core.ModuleKindES2015 || node.ExportClause == nil || !ast.IsNamespaceExport(node.ExportClause)) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateExportDeclaration(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Visitor();
+        var evalᴛ3 = evalᴛ2.VisitNode(node.Attributes);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateExportDeclaration(
             Ꮡnode,
             nil,
             false,
             node.ExportClause,
             updatedModuleSpecifier,
-            tx.Transformer.Visitor().VisitNode(node.Attributes));
+            evalᴛ3);
     }
 
     var oldIdentifier = node.ExportClause.Name();
@@ -251,7 +253,7 @@ internal static ж<ast.Node> visitExportDeclaration(this ref ESModuleTransformer
     return transformers.SingleOrMany([importDecl, exportDecl], tx.Transformer.Factory());
 }
 
-internal static ж<ast.Node> visitCallExpression(this ref ESModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
+internal static ж<ast.Node> visitCallExpression⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (tx.compilerOptions.RewriteRelativeImportExtensions.IsTrue()) {
@@ -262,7 +264,7 @@ internal static ж<ast.Node> visitCallExpression(this ref ESModuleTransformer tx
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.CallExpression.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
-internal static ж<ast.Node> visitImportOrRequireCall(this ref ESModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
+internal static ж<ast.Node> visitImportOrRequireCall⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.CallExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (len(node.Arguments.Nodes) == 0) {
@@ -296,7 +298,7 @@ internal static ж<ast.Node> visitImportOrRequireCall(this ref ESModuleTransform
         node.Flags);
 }
 
-internal static ж<astꓸExpression> createRequireCall(this ref ESModuleTransformer tx, ж<ast.Node> node) {
+internal static ж<astꓸExpression> createRequireCall⁔(/*this*/ ref ESModuleTransformer tx, ж<ast.Node> node) {
     var moduleName = getExternalModuleNameLiteral(tx.Transformer.Factory(), node, ref (tx.currentSourceFile).DerefOrNull(), default, default, ref (tx.compilerOptions).DerefOrNull());
 
     slice<ж<astꓸExpression>> args = default;
@@ -361,12 +363,14 @@ internal static ж<astꓸExpression> createRequireCall(this ref ESModuleTransfor
         ));
     }
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
-        tx.importRequireStatements.requireHelperName.Clone(new printer.NodeFactoryжNodeFactoryCoercible(tx.Transformer.Factory())),
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
+        tx.importRequireStatements.requireHelperName.Clone(new printer.NodeFactoryжNodeFactoryCoercible(evalᴛ2)),
         nil,
         nil,
         tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(args),
         ast.NodeFlagsNone);
 }
 
-} // end moduletransformsᴛESModuleTransformer
+} // end moduletransforms_package

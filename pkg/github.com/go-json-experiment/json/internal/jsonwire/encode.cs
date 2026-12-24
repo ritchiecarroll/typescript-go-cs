@@ -15,7 +15,7 @@ using go.unicode;
 
 partial class jsonwire_package {
 
-[GoLazy] partial class lazyᴛescapeASCII { internal static array<uint8> escapeASCII = new uint8[]{
+[GoLazy] partial class lazyᴛescapeASCII { internal static array<uint8> escapeASCII = array<uint8>([
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -24,7 +24,7 @@ partial class jsonwire_package {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-}.array(); }
+]); }
 
 public static bool NeedEscape(slice<byte> src) {
     nint i = default;
@@ -46,8 +46,7 @@ public static bool NeedEscape(slice<byte> src) {
 }
 
 public static (slice<byte>, error) AppendQuote(slice<byte> dst, slice<byte> src, ж<jsonflags.Flags> flags) {
-    nint i = default;
-    nint n = default;
+    nint i = default, n = default;
     bool hasInvalidUTF8 = default;
     dst = slices.Grow<slice<byte>, byte>(dst, len(@"""") + len(src) + len(@""""));
     dst = append(dst, (byte)'"');
@@ -155,8 +154,7 @@ public static (slice<byte>, nint, error) ReformatString(slice<byte> dst, slice<b
     }
 
     if (flags.Get(jsonflags.PreserveRawStrings)) {
-        nint i = default;
-        nint lastAppendIndex = default;
+        nint i = default, lastAppendIndex = default;
         while (i < n) {
             var c = src[i]; if (c < utf8.RuneSelf) {
                 if ((c == '<' || c == '>' || c == '&') && flags.Get(jsonflags.EscapeForHTML)) {

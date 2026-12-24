@@ -9,8 +9,6 @@ using go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 partial class tsoptions_package {
 
 internal static map<@string, bool> getWildcardDirectories(slice<@string> include, slice<@string> exclude, tspath.ComparePathsOptions comparePathsOptions) {
-    var recursiveKeysᴷ = new stackAppend<@string>();
-
     if (len(include) == 0) {
         return default;
     }
@@ -53,7 +51,7 @@ internal static map<@string, bool> getWildcardDirectories(slice<@string> include
                 }
 
                 if (recursive) {
-                    recursiveKeys = append(recursiveKeysᴷ, recursiveKeys, key);
+                    recursiveKeys = append(recursiveKeys, key);
                 }
             }
         }

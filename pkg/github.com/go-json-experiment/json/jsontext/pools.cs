@@ -9,13 +9,13 @@ using io = io_package;
 using bits = go.math.bits_package;
 using sync = sync_package;
 using go.math;
-using ꓸꓸꓸOptions = Span<Options>;
+using ꓸꓸꓸOptions = variadic<Options>;
 
 partial class jsontext_package {
 
-internal static ж<sync.Pool> bufferedEncoderPool = Ꮡ(new sync.Pool(New: () => @new<Encoder>()));
-internal static ж<sync.Pool> streamingEncoderPool = Ꮡ(new sync.Pool(New: () => @new<Encoder>()));
-internal static ж<sync.Pool> bytesBufferEncoderPool = Ꮡ(new sync.Pool(New: () => @new<Encoder>()));
+internal static ж<sync.Pool> bufferedEncoderPool = Ꮡ(new sync.Pool(New: [GoFunc("init.func1")] () => @new<Encoder>()));
+internal static ж<sync.Pool> streamingEncoderPool = Ꮡ(new sync.Pool(New: [GoFunc("init.func2")] () => @new<Encoder>()));
+internal static ж<sync.Pool> bytesBufferEncoderPool = Ꮡ(new sync.Pool(New: [GoFunc("init.func3")] () => @new<Encoder>()));
 
 partial struct bufferStatistics {
     internal nint strikes;
@@ -23,7 +23,7 @@ partial struct bufferStatistics {
 }
 
 internal static ж<Encoder> getBufferedEncoder(params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+    var opts = optsʗp;
 
     var e = bufferedEncoderPool.Get()._<ж<Encoder>>();
     if (e.s.Buf == nil) {
@@ -64,7 +64,7 @@ internal static void putBufferedEncoder(ж<Encoder> Ꮡe) {
 }
 
 internal static ж<Encoder> getStreamingEncoder(io.Writer w, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+    var opts = optsʗp.slice();
 
     var (_, ok) = w._<ж<bytes.Buffer>>(ᐧ); if (ok) {
         var e = bytesBufferEncoderPool.Get()._<ж<Encoder>>();
@@ -94,12 +94,12 @@ internal static void putStreamingEncoder(ж<Encoder> Ꮡe) {
     }
 }
 
-internal static ж<sync.Pool> bufferedDecoderPool = Ꮡ(new sync.Pool(New: () => @new<Decoder>()));
-internal static ж<sync.Pool> streamingDecoderPool = Ꮡ(new sync.Pool(New: () => @new<Decoder>()));
+internal static ж<sync.Pool> bufferedDecoderPool = Ꮡ(new sync.Pool(New: [GoFunc("init.func4")] () => @new<Decoder>()));
+internal static ж<sync.Pool> streamingDecoderPool = Ꮡ(new sync.Pool(New: [GoFunc("init.func5")] () => @new<Decoder>()));
 internal static ж<sync.Pool> bytesBufferDecoderPool = bufferedDecoderPool;
 
 internal static ж<Decoder> getBufferedDecoder(slice<byte> b, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+    var opts = optsʗp;
 
     var d = bufferedDecoderPool.Get()._<ж<Decoder>>();
     d.Ꮡs.reset(b, default, opts.ꓸꓸꓸ);
@@ -113,7 +113,7 @@ internal static void putBufferedDecoder(ж<Decoder> Ꮡd) {
 }
 
 internal static ж<Decoder> getStreamingDecoder(io.Reader r, params ꓸꓸꓸOptions optsʗp) {
-    var opts = optsʗp.sslice();
+    var opts = optsʗp.slice();
 
     var (_, ok) = r._<ж<bytes.Buffer>>(ᐧ); if (ok) {
         var d = bytesBufferDecoderPool.Get()._<ж<Decoder>>();

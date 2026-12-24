@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.jsnum_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -41,6 +44,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.jsnum_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -49,13 +57,16 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.jsnum_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsnum/jsnum.go", "jsnum.cs", "AA4sgsaCxoLGgsaEgsiEqIKYgqqCqISEpoKogqiCqIKogqyCqIKogqaCpoKmgsa2gpSkpKSkpKiClKSmggABFISCgoKCuA==", "", "", "149=Trunc/2/2/1,IsInf/1/1/1")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsnum/pseudobigint.go", "pseudobigint.cs", "ABAggoLGgoKUgpSmgoKUgpSmgoKUgoKUgpTGgoKmgoKCgpTIgoKUpIKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsnum/string.go", "string.cs", "ABUigpSkgpSogoK6gsgAAByUlKSkpoKCuIKolIKmgqaCgqaCgpSmjJamqKaUgoKClIKSlIKUgrSClIK0gpSC2ISCgpSCpoKogoKmgqaCrMSChpimgpSCgpSClJSCgpSmgoKClIKClLiClIKClJSCgpSmprKCgoKCgpSmgoKCgqamgoKCgqamgoKUgqamgoKCpqaCgoKmpoKCgqamgoKCpqaCgqaCpoKmlKY=")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsnum/jsnum.go", "jsnum.cs", "AA0sgqaCpoKmgqaEgqiEqIKYgqqCqISEpoKogqiCqIKogqyCqIKogqaCpoKmgqaWgpSkpKSkpKiClKSmggABFISCgoKCuA==", "", "", "134=Trunc/2/2/1,IsInf/1/1/1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsnum/pseudobigint.go", "pseudobigint.cs", "AA8ggoKmgoKUgpSmgoKUgpSmgoKUgoKUgpSmgoKmgoKCgpTIgoKUpIKClA==")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/jsnum/string.go", "string.cs", "ABIigpSkgpSogoK6gqgAAByUlKSkpoKCuIKolIKmgqaCgqaCgpSmjJamqKaUgoKClIKSlIKUgrSClIK0gpSC2ISCgpSCpoKogoKmgqaCnJSChpimgpSCgpSClJSCgpSmgoKClIKClLiClIKClJSCgpSmprKCgoKCgpSmgoKCgqamgoKCgqamgoKUgqamgoKCpqaCgoKmpoKCgqamgoKCpqaCgqaCpoKmlKY=")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.jsnum_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("jsnum", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/jsnum")]
 public static partial class jsnum_package
 {
@@ -69,6 +80,13 @@ public static partial class jsnum_package
     public partial struct Number {}
     public partial struct PseudoBigInt {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -97,6 +115,38 @@ public static partial class jsnum_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(jsnum_package.Number)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsnumᴛNumber;
-[GoMethodHost(typeof(jsnum_package.PseudoBigInt)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jsnumᴛPseudoBigInt;
+[GoMethodHost(typeof(jsnum_package.Number)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsnumᴛNumber;
+[GoMethodHost(typeof(jsnum_package.PseudoBigInt)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jsnumᴛPseudoBigInt;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class jsnumᴛNumber {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsNaN(this Number n) => jsnum_package.IsNaN⁔(n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsInf(this Number n) => jsnum_package.IsInf⁔(n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint32 toUint32(this Number x) => jsnum_package.toUint32⁔(x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static int32 toInt32(this Number n) => jsnum_package.toInt32⁔(n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint32 toShiftCount(this Number x) => jsnum_package.toShiftCount⁔(x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number SignedRightShift(this Number x, Number y) => jsnum_package.SignedRightShift⁔(x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number UnsignedRightShift(this Number x, Number y) => jsnum_package.UnsignedRightShift⁔(x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number LeftShift(this Number x, Number y) => jsnum_package.LeftShift⁔(x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number BitwiseNOT(this Number x) => jsnum_package.BitwiseNOT⁔(x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number BitwiseOR(this Number x, Number y) => jsnum_package.BitwiseOR⁔(x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number BitwiseAND(this Number x, Number y) => jsnum_package.BitwiseAND⁔(x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number BitwiseXOR(this Number x, Number y) => jsnum_package.BitwiseXOR⁔(x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Number trunc(this Number x) => jsnum_package.trunc⁔(x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number Floor(this Number x) => jsnum_package.Floor⁔(x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number Abs(this Number x) => jsnum_package.Abs⁔(x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number Remainder(this Number n, Number d) => jsnum_package.Remainder⁔(n, d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Number Exponentiate(this Number @base, Number exponent) => jsnum_package.Exponentiate⁔(@base, exponent);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this Number n) => jsnum_package.String⁔(n);
+}
+partial class jsnumᴛPseudoBigInt {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this PseudoBigInt value) => jsnum_package.String⁔(value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Sign(this PseudoBigInt value) => jsnum_package.Sign⁔(value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Compare(this PseudoBigInt value, PseudoBigInt other) => jsnum_package.Compare⁔(value, other);
+}
+// </MethodForwarders>

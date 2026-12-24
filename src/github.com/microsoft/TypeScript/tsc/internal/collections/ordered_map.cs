@@ -12,7 +12,6 @@ using go.github.com.go_json_experiment.json;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
-using static collections_package;
 
 partial class collections_package {
 
@@ -25,12 +24,8 @@ partial struct OrderedMap<K, V> {
 partial struct noCopy {
 }
 
-} partial class collectionsᴛnoCopy {
-
-internal static void Lock(this ref noCopy _) { }
-internal static void Unlock(this ref noCopy _) { }
-
-} partial class collections_package {
+internal static void Lock⁔(/*this*/ ref noCopy _) { }
+internal static void Unlock⁔(/*this*/ ref noCopy _) { }
 
 public static ж<OrderedMap<K, V>> NewOrderedMapWithSizeHint<K, V>(nint hint) {
     ref var m = ref heap<OrderedMap<K, V>>(newMapWithSizeHint<K, V>(hint), out var Ꮡm);
@@ -57,62 +52,65 @@ public static ж<OrderedMap<K, V>> NewOrderedMapFromList<K, V>(slice<MapEntry<K,
     return mp;
 }
 
-} partial class collectionsᴛOrderedMap {
+internal static void Set⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, K key, V value) {
+    key = key.ΔCopy();
+    value = value.ΔCopy();
 
-public static void Set<K, V>(this ref OrderedMap<K, V> m, K key, V value) {
     if (m.mp == nil) {
         m.mp = new map<K, V>();
     }
 
     var (_, ok) = m.mp[key, ꟷ]; if (!ok) {
-        m.keys = append(m.keys, key);
+        m.keys = append(m.keys, key.ΔCopy());
     }
-    m.mp[key] = value;
+    m.mp[key] = value.ΔCopy();
 }
 
-public static (V, bool) Get<K, V>(this ref OrderedMap<K, V> m, K key) {
-    var (v, ok) = m.mp[key, ꟷ];
+internal static (V, bool) Get⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, K key) {
+    var (v, ok) = m.mp[key, builtin.GoZero<V>, ꟷ].ΔCopy();
     return (v, ok);
 }
 
-public static V GetOrZero<K, V>(this ref OrderedMap<K, V> m, K key) {
-    return m.mp[key];
+internal static V GetOrZero⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, K key) {
+    return m.mp[key, builtin.GoZero<V>].ΔCopy();
 }
 
-public static (K, V, bool) EntryAt<K, V>(this ref OrderedMap<K, V> m, nint index) {
+internal static (K, V, bool) EntryAt⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, nint index) {
     if (index < 0 || index >= len(m.keys)) {
-        K zero = GoZero<K>();
-        V zeroV = GoZero<V>();
+        K zero = builtin.GoZero<K>();
+        V zeroV = builtin.GoZero<V>();
         return (zero, zeroV, false);
     }
 
-    var key = m.keys[index];
-    var value = m.mp[key];
+    var key = m.keys[index].ΔCopy();
+    var value = m.mp[key, builtin.GoZero<V>].ΔCopy();
     return (key, value, true);
 }
 
-public static bool Has<K, V>(this ref OrderedMap<K, V> m, K key) {
+internal static bool Has⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, K key) {
     var (_, ok) = m.mp[key, ꟷ];
     return ok;
 }
 
-public static (V, bool) Delete<K, V>(this ref OrderedMap<K, V> m, K key) {
-    var (v, ok) = m.mp[key, ꟷ];
+internal static (V, bool) Delete⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, K key) {
+    key = key.ΔCopy();
+
+    var (v, ok) = m.mp[key, builtin.GoZero<V>, ꟷ].ΔCopy();
     if (!ok) {
-        V zero = GoZero<V>();
+        V zero = builtin.GoZero<V>();
         return (zero, false);
     }
 
     delete(m.mp, key);
     nint i = slices.Index(m.keys, key);
     if (i == 0) {
-        K zero = GoZero<K>();
-        m.keys[0] = zero;
+        K zero = builtin.GoZero<K>();
+        m.keys[0] = zero.ΔCopy();
         m.keys = m.keys[1..];
     } else {
         nint end = len(m.keys) - 1; if (i == end) {
-            K zero = GoZero<K>();
-            m.keys[end] = zero;
+            K zero = builtin.GoZero<K>();
+            m.keys[end] = zero.ΔCopy();
             m.keys = m.keys.slice(0, end);
         } else {
             m.keys = slices.Delete<slice<K>, K>(m.keys, i, i + 1);
@@ -122,8 +120,8 @@ public static (V, bool) Delete<K, V>(this ref OrderedMap<K, V> m, K key) {
     return (v, true);
 }
 
-public static iter.Seq<K> Keys<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
-    return (Func<K, bool> yield) => {
+internal static iter.Seq<K> Keys⁔<K, V>(/*this*/ ж<OrderedMap<K, V>> Ꮡm) {
+    return [GoFunc("(*OrderedMap[...]).Keys.func1")] (Func<K, bool> yield) => {
         if (Ꮡm == nil) {
             return;
         }
@@ -136,42 +134,42 @@ public static iter.Seq<K> Keys<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
     };
 }
 
-public static iter.Seq<V> Values<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
-    return (Func<V, bool> yield) => {
+internal static iter.Seq<V> Values⁔<K, V>(/*this*/ ж<OrderedMap<K, V>> Ꮡm) {
+    return [GoFunc("(*OrderedMap[...]).Values.func1")] (Func<V, bool> yield) => {
         if (Ꮡm == nil) {
             return;
         }
 
         for (nint i = 0; i < len(Ꮡm.Value.keys); i++) {
-            if (!yield(Ꮡm.Value.mp[Ꮡm.Value.keys[i]])) {
+            if (!yield(Ꮡm.Value.mp[Ꮡm.Value.keys[i], builtin.GoZero<V>])) {
                 break;
             }
         }
     };
 }
 
-public static iter.Seq2<K, V> Entries<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
-    return (Func<K, V, bool> yield) => {
+internal static iter.Seq2<K, V> Entries⁔<K, V>(/*this*/ ж<OrderedMap<K, V>> Ꮡm) {
+    return [GoFunc("(*OrderedMap[...]).Entries.func1")] (Func<K, V, bool> yield) => {
         if (Ꮡm == nil) {
             return;
         }
 
         for (nint i = 0; i < len(Ꮡm.Value.keys); i++) {
             var key = Ꮡm.Value.keys[i];
-            if (!yield(key, Ꮡm.Value.mp[key])) {
+            if (!yield(key, Ꮡm.Value.mp[key, builtin.GoZero<V>])) {
                 break;
             }
         }
     };
 }
 
-public static void Clear<K, V>(this ref OrderedMap<K, V> m) {
+internal static void Clear⁔<K, V>(/*this*/ ref OrderedMap<K, V> m) {
     clear(m.keys);
     m.keys = m.keys[..0];
     clear(m.mp);
 }
 
-public static nint Size<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
+internal static nint Size⁔<K, V>(/*this*/ ж<OrderedMap<K, V>> Ꮡm) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -181,7 +179,7 @@ public static nint Size<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
     return len(m.keys);
 }
 
-public static ж<OrderedMap<K, V>> Clone<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
+internal static ж<OrderedMap<K, V>> Clone⁔<K, V>(/*this*/ ж<OrderedMap<K, V>> Ꮡm) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (Ꮡm == nil) {
@@ -192,28 +190,26 @@ public static ж<OrderedMap<K, V>> Clone<K, V>(this ж<OrderedMap<K, V>> Ꮡm) {
     return Ꮡm2;
 }
 
-internal static OrderedMap<K, V> clone<K, V>(this ref OrderedMap<K, V> m) {
+internal static OrderedMap<K, V> clone⁔<K, V>(/*this*/ ref OrderedMap<K, V> m) {
     return new OrderedMap<K, V>(
         keys: slices.Clone<slice<K>, K>(m.keys),
         mp: maps.Clone<map<K, V>, K, V>(m.mp)
     );
 }
 
-} partial class collections_package {
-
 internal static jsonꓸMarshalerTo _ᴛ1ʗ = new OrderedMapжMarshalerTo<@string, @string>(((ж<OrderedMap<@string, @string>>)nil));
 
-} partial class collectionsᴛOrderedMap {
-
-public static error MarshalJSONTo<K, V>(this ref OrderedMap<K, V> m, ж<jsontext.Encoder> enc) {
+internal static error MarshalJSONTo⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, ж<jsontext.Encoder> enc) {
     {
         var err = enc.WriteToken(json.BeginObject); if (err != nil) {
             return err;
         }
     }
 
-    foreach (var (_, k) in range(m.keys)) {
-        var (keyString, err) = resolveKeyName(reflect.ValueOf((k).OrTypedNilOf()));
+    foreach (var (_, vᴛ1) in range(m.keys)) {
+        var k = vᴛ1.ΔCopy();
+
+        var (keyString, err) = resolveKeyName(reflect.ValueOf((k.ΔCopy()).OrTypedNilOf()));
         if (err != nil) {
             return err;
         }
@@ -222,15 +218,13 @@ public static error MarshalJSONTo<K, V>(this ref OrderedMap<K, V> m, ж<jsontext
             return errΔ1;
         }
 
-        var errΔ2 = json.MarshalEncode(enc, (m.mp[k]).OrTypedNilOf()); if (errΔ2 != nil) {
+        var errΔ2 = json.MarshalEncode(enc, (m.mp[k, builtin.GoZero<V>].ΔCopy()).OrTypedNilOf()); if (errΔ2 != nil) {
             return errΔ2;
         }
     }
 
     return enc.WriteToken(json.EndObject);
 }
-
-} partial class collections_package {
 
 internal static (@string, error) resolveKeyName(reflect.Value k) {
     if (k.Kind() == reflect.String) {
@@ -256,9 +250,7 @@ internal static (@string, error) resolveKeyName(reflect.Value k) {
 
 internal static jsonꓸUnmarshalerFrom _ᴛ2ʗ = new OrderedMapжUnmarshalerFrom<@string, @string>(((ж<OrderedMap<@string, @string>>)nil));
 
-} partial class collectionsᴛOrderedMap {
-
-public static error UnmarshalJSONFrom<K, V>(this ref OrderedMap<K, V> m, ж<jsontext.Decoder> dec) {
+internal static error UnmarshalJSONFrom⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, ж<jsontext.Decoder> dec) {
     var (token, err) = dec.ReadToken();
     if (err != nil) {
         return err;
@@ -270,8 +262,8 @@ public static error UnmarshalJSONFrom<K, V>(this ref OrderedMap<K, V> m, ж<json
         return errors.New("cannot unmarshal non-object JSON value into Map");
     }
     while (dec.PeekKind() != (rune)'}') {
-        ref var key = ref heap<K>(out var Ꮡkey);
-        ref var value = ref heap<V>(out var Ꮡvalue);
+        ref var key = ref heap(builtin.GoZero<K>(), out var Ꮡkey);
+        ref var value = ref heap(builtin.GoZero<V>(), out var Ꮡvalue);
         var errΔ1 = json.UnmarshalDecode(dec, Ꮡkey); if (errΔ1 != nil) {
             return errΔ1;
         }
@@ -286,30 +278,41 @@ public static error UnmarshalJSONFrom<K, V>(this ref OrderedMap<K, V> m, ж<json
     return default;
 }
 
-} partial class collections_package {
-
 public static void DiffOrderedMaps<K, V>(ж<OrderedMap<K, V>> m1, ж<OrderedMap<K, V>> m2, Action<K, V> onAdded, Action<K, V> onRemoved, Action<K, V, V> onModified) {
-    DiffOrderedMapsFunc(m1, m2, (V a, V b) => AreEqual(a, b), onAdded, onRemoved, onModified);
+    DiffOrderedMapsFunc(m1, m2, [GoFunc("DiffOrderedMaps[...].func1")] (V a, V b) => AreEqual(a, b), onAdded, onRemoved, onModified);
 }
 
-public static void DiffOrderedMapsFunc<K, V>(ж<OrderedMap<K, V>> Ꮡm1, ж<OrderedMap<K, V>> Ꮡm2, Func<V, V, bool> equalValues, Action<K, V> onAdded, Action<K, V> onRemoved, Action<K, V, V> onModified) {
-    ref var m1 = ref Ꮡm1.DerefOrNull();
-    ref var m2 = ref Ꮡm2.DerefOrNull();
-
-    foreach (var (k, v2) in range<K, V>(Ꮡm2.Entries().Invoke)) {
-        var (_, ok) = m1.Get(k); if (!ok) {
+public static void DiffOrderedMapsFunc<K, V>(ж<OrderedMap<K, V>> m1, ж<OrderedMap<K, V>> m2, Func<V, V, bool> equalValues, Action<K, V> onAdded, Action<K, V> onRemoved, Action<K, V, V> onModified) {
+    // for k, v2 := range m2.Entries()
+    var seqᴛ1 = m2.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    seqᴛ1([GoFunc("DiffOrderedMapsFunc[...]-range1")] (K k, V v2) => {
+        k = k.ΔCopy();
+        v2 = v2.ΔCopy();
+        rangeᴛ1.Enter();
+        var (_, ok) = m1.Value.Get(k); if (!ok) {
             onAdded(k, v2);
         }
-    }
-    foreach (var (k, v1) in range<K, V>(Ꮡm1.Entries().Invoke)) {
-        var (v2, ok) = m2.Get(k); if (ok) {
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    // for k, v1 := range m1.Entries()
+    var seqᴛ2 = m1.Entries();
+    var rangeᴛ2 = new golib.RangeFuncState();
+    seqᴛ2([GoFunc("DiffOrderedMapsFunc[...]-range2")] (K k, V v1) => {
+        k = k.ΔCopy();
+        v1 = v1.ΔCopy();
+        rangeᴛ2.Enter();
+        var (v2, ok) = m2.Value.Get(k); if (ok) {
             if (!equalValues(v1, v2)) {
                 onModified(k, v1, v2);
             }
         } else {
             onRemoved(k, v1);
         }
-    }
+        return rangeᴛ2.Continue();
+    });
+    rangeᴛ2.Exit();
 }
 
 } // end collections_package

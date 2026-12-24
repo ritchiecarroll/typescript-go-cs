@@ -6,7 +6,6 @@ using atomic = go.sync.atomic_package;
 using errgroup = golang.org.x.sync.errgroup_package;
 using go.sync;
 using golang.org.x.sync;
-using static core_package;
 
 partial class core_package {
 
@@ -29,29 +28,20 @@ partial struct parallelWorkGroup {
 
 internal static WorkGroup _ᴛ8ʗ = new parallelWorkGroupжWorkGroup(((ж<parallelWorkGroup>)nil));
 
-} partial class coreᴛparallelWorkGroup {
-
-internal static void Queue(this ж<parallelWorkGroup> Ꮡw, Action fn) {
+internal static void Queue⁔(/*this*/ ж<parallelWorkGroup> Ꮡw, Action fn) {
     if (Ꮡw.Ꮡdone.Load()) {
         throw panic("Queue called after RunAndWait returned");
     }
 
-    Ꮡw.Ꮡwg.Go(() => {
+    Ꮡw.Ꮡwg.Go([GoFunc("(*parallelWorkGroup).Queue.func1")] () => {
         fn();
     });
 }
 
-internal static void RunAndWait(this ж<parallelWorkGroup> Ꮡw) {
-    GoFrame ᒐ = default;
-    try {
-        defer(Ꮡw.Ꮡdone.Store, (bool)true, ref ᒐ);
-        Ꮡw.Ꮡwg.Wait();
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
-
-} partial class core_package {
+internal static void RunAndWait⁔(/*this*/ ж<parallelWorkGroup> Ꮡw) { GoFrame ᒐ = default; try {
+    defer(Ꮡw.Ꮡdone.Store, (bool)true, ref ᒐ);
+    Ꮡw.Ꮡwg.Wait();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 partial struct singleThreadedWorkGroup {
     internal atomic.Bool done;
@@ -61,64 +51,43 @@ partial struct singleThreadedWorkGroup {
 
 internal static WorkGroup _ᴛ9ʗ = new singleThreadedWorkGroupжWorkGroup(((ж<singleThreadedWorkGroup>)nil));
 
-} partial class coreᴛsingleThreadedWorkGroup {
+internal static void Queue⁔(/*this*/ ж<singleThreadedWorkGroup> Ꮡw, Action fn) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var w = ref Ꮡw.DerefOrNull();
 
-internal static void Queue(this ж<singleThreadedWorkGroup> Ꮡw, Action fn) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var w = ref Ꮡw.DerefOrNull();
-
-        if (Ꮡw.Ꮡdone.Load()) {
-            throw panic("Queue called after RunAndWait returned");
-        }
-
-        w.fnsMu.Lock();
-        ᒐd1 = true;
-        w.fns = append(w.fns, fn);
+    if (Ꮡw.Ꮡdone.Load()) {
+        throw panic("Queue called after RunAndWait returned");
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡw.DerefOrNull().fnsMu.Unlock(); ᒐ.Run(); }
-}
 
-internal static void RunAndWait(this ж<singleThreadedWorkGroup> Ꮡw) {
-    GoFrame ᒐ = default;
-    try {
-        defer(Ꮡw.Ꮡdone.Store, (bool)true, ref ᒐ);
-        for (;;) {
-            var fn = Ꮡw.pop();
-            if (fn == nil) {
-                return;
-            }
-            fn();
+    w.fnsMu.Lock();
+    /* defer w.fnsMu.Unlock() */ ᒐd1 = true;
+    w.fns = append(w.fns, fn);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡw.DerefOrNull().fnsMu.Unlock(); ᒐ.Run(); } }
+
+internal static void RunAndWait⁔(/*this*/ ж<singleThreadedWorkGroup> Ꮡw) { GoFrame ᒐ = default; try {
+    defer(Ꮡw.Ꮡdone.Store, (bool)true, ref ᒐ);
+    for (;;) {
+        var fn = Ꮡw.pop();
+        if (fn == nil) {
+            return;
         }
+        fn();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-internal static Action pop(this ж<singleThreadedWorkGroup> Ꮡw) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var w = ref Ꮡw.DerefOrNull();
+internal static Action pop⁔(/*this*/ ж<singleThreadedWorkGroup> Ꮡw) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var w = ref Ꮡw.DerefOrNull();
 
-        w.fnsMu.Lock();
-        ᒐd1 = true;
-        if (len(w.fns) == 0) {
-            return default;
-        }
-        nint end = len(w.fns) - 1;
-        var fn = w.fns[end];
-        w.fns[end] = default;
-        w.fns = w.fns.slice(0, end);
-        return fn;
+    w.fnsMu.Lock();
+    /* defer w.fnsMu.Unlock() */ ᒐd1 = true;
+    if (len(w.fns) == 0) {
+        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡw.DerefOrNull().fnsMu.Unlock(); ᒐ.Run(); }
-}
-
-} partial class core_package {
+    nint end = len(w.fns) - 1;
+    var fn = w.fns[end];
+    w.fns[end] = default;
+    w.fns = w.fns.slice(0, end);
+    return fn;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡw.DerefOrNull().fnsMu.Unlock(); ᒐ.Run(); } }
 
 partial struct ThrottleGroup {
     internal channel<EmptyStruct> semaphore;
@@ -133,27 +102,20 @@ public static ж<ThrottleGroup> NewThrottleGroup(context.Context ctx, channel<Em
     ));
 }
 
-} partial class coreᴛThrottleGroup {
-
-public static void Go(this ж<ThrottleGroup> Ꮡtg, Func<error> fn) {
+internal static partial void Go⁔(/*this*/ ж<ThrottleGroup> Ꮡtg, Func<error> fn) {
     ref var tg = ref Ꮡtg.DerefOrNull();
 
-    tg.group.Go(() => {
-        GoFrame ᒐ = default;
-        try {
-            Ꮡtg.Value.semaphore.ᐸꟷ(new EmptyStruct());
-            defer(() => {
-                ᐸꟷ(Ꮡtg.Value.semaphore);
-            }, ref ᒐ);
-            return fn();
-        }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-        finally { ᒐ.Run(); }
-    });
+    tg.group.Go([GoFunc("(*ThrottleGroup).Go.func1")] () => { GoFrame ᒐ = default; try {
+        Ꮡtg.Value.semaphore.ᐸꟷ(new EmptyStruct());
+        defer([GoFunc("(*ThrottleGroup).Go.func1.1")] () => {
+            ᐸꟷ(Ꮡtg.Value.semaphore);
+        }, ref ᒐ);
+        return fn();
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } });
 }
 
-public static error Wait(this ref ThrottleGroup tg) {
+internal static partial error Wait⁔(/*this*/ ref ThrottleGroup tg) {
     return tg.group.Wait();
 }
 
-} // end coreᴛThrottleGroup
+} // end core_package

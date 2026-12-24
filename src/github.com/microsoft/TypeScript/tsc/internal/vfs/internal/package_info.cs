@@ -10,10 +10,15 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using fs = go.io.fs_package;
+using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.internal_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -42,6 +47,11 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.internal_packa
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/microsoft/TypeScript/tsc/internal/vfs")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -50,11 +60,16 @@ using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.internal_packa
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/internal/internal.go", "internal.cs", "ABgogoKCgoKUprKCgoKCxrKCgpSmgoKClIKClKaCgqaCgqailIKCgoKUpoKUpoKUgqaEgpSmhoKCgqa4poKCgqaCgqamgoKCpoKCAAISgqaUxoKCgoKUpLaCpqaCgoKU", "71-84:1")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/vfs/internal/internal.go", "internal.cs", "ABcogoKCgoKUprKCgoKCprKCgpSmgoKClIKClKaCgqaCgqailIKCgoKUpoKUpoKUgqaEgpSmhoKCgqa4poKCgqaCgqamgoKCpoKCAAISgqaUpoKCgoKUpLaCpqaCgoKU", "71-84:1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.vfs;
 
+using static go.github.com.microsoft.TypeScript.tsc.@internal.vfs.internal_package;
+using fs = go.io.fs_package;
+using vfs = go.github.com.microsoft.TypeScript.tsc.@internal.vfs_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("internal", ImportPath = "github.com/microsoft/TypeScript/tsc/internal/vfs/internal")]
 public static partial class internal_package
 {
@@ -91,5 +106,21 @@ public static partial class internal_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(internal_package.Common)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class internalᴛCommon;
+[GoMethodHost(typeof(internal_package.Common)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class internalᴛCommon;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class internalᴛCommon {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (fs.FS fsys, @string rootName, @string rest) RootAndPath(this ref Common vfs, @string path) => internal_package.RootAndPath⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static fs.FileInfo Stat(this ref Common vfsΔ1, @string path) => internal_package.Stat⁔(ref vfsΔ1, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool FileExists(this ref Common vfs, @string path) => internal_package.FileExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool DirectoryExists(this ref Common vfs, @string path) => internal_package.DirectoryExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static vfs.Entries /*result*/ GetAccessibleEntries(this ref Common vfsΔ1, @string path) => internal_package.GetAccessibleEntries⁔(ref vfsΔ1, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<fs.DirEntry> getEntries(this ref Common vfsΔ1, @string path) => internal_package.getEntries⁔(ref vfsΔ1, path);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string contents, bool ok) ReadFile(this ref Common vfs, @string path) => internal_package.ReadFile⁔(ref vfs, path);
+}
+// </MethodForwarders>

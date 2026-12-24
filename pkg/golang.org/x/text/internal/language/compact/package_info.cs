@@ -10,10 +10,14 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using language = go.golang.org.x.text.@internal.language_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.golang.org.x.text.@internal.language.compact_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -42,6 +46,11 @@ using static go.golang.org.x.text.@internal.language.compact_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("golang.org/x/text")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -50,8 +59,8 @@ using static go.golang.org.x.text.@internal.language.compact_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/language/compact/compact.go", "compact.cs", "ABA0ooKClIaClMiCqIKClOqCgoKC", "31-33:1")]
-[assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/language/compact/language.go", "language.cs", "ABpKooKCgoSSgoKCgpSmgoKCgpTIgoKUgoKClKiCqoKqgqyCgpSsgoKUhJyCyIKCgpSCAAIQggACGILOgoKUgoKCroKCgpSChIKCgqaClMiolIKChJSCgoKCgoKClIKGgoKCgoKUlJSEgoKmpoCCpIKEgoKmiIKmpg==")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/language/compact/compact.go", "compact.cs", "AA80ooKClIaClKiCqIKClMqCgoKC", "31-33:1")]
+[assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/language/compact/language.go", "language.cs", "ABlKooKCgoSCgoKCgpSmgoKCgpSogoKUgoKClKiCqoKqgqyCgpSsgoKUhJyCqIKCgpSCAAIQggACGIKugoKUgoKCroKCgpSChIKCgqaClKiolIKChJSCgoKCgoKClIKGgoKCgoKUlJSEgoKmpoCCpIKEgoKmiIKmpg==")]
 [assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/language/compact/parents.go", "parents.cs", "zg==")]
 [assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/language/compact/tables.go", "tables.cs", "AJIGrgw=")]
 [assembly: GoPositionMap("golang.org/x/text@v0.42.0/internal/language/compact/tags.go", "tags.cs", "AAgQhJSSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpI=")]
@@ -59,6 +68,10 @@ using static go.golang.org.x.text.@internal.language.compact_package;
 
 namespace go.golang.org.x.text.@internal.language;
 
+using static go.golang.org.x.text.@internal.language.compact_package;
+using language = go.golang.org.x.text.@internal.language_package;
+
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("compact", ImportPath = "golang.org/x/text/internal/language/compact")]
 public static partial class compact_package
 {
@@ -73,6 +86,13 @@ public static partial class compact_package
     public partial struct ID {}
     public partial struct Tag {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -94,6 +114,27 @@ public static partial class compact_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(compact_package.ID)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class compactᴛID;
-[GoMethodHost(typeof(compact_package.Tag)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class compactᴛTag;
+[GoMethodHost(typeof(compact_package.ID)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class compactᴛID;
+[GoMethodHost(typeof(compact_package.Tag)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class compactᴛTag;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class compactᴛID {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ID Parent(this ID id) => compact_package.Parent⁔(id);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static language.Tag Tag(this ID id) => compact_package.Tag⁔(id);
+}
+partial class compactᴛTag {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static language.Tag Tag(this Tag t) => compact_package.Tag⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsCompact(this ref Tag t) => compact_package.IsCompact⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool MayHaveVariants(this Tag t) => compact_package.MayHaveVariants⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool MayHaveExtensions(this Tag t) => compact_package.MayHaveExtensions⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsRoot(this Tag t) => compact_package.IsRoot⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Tag Parent(this Tag t) => compact_package.Parent⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Tag LanguageTag(this Tag t) => compact_package.LanguageTag⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Tag RegionalTag(this Tag t) => compact_package.RegionalTag⁔(t);
+}
+// </MethodForwarders>

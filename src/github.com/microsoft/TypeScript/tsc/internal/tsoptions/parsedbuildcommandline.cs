@@ -6,7 +6,6 @@ using core = go.github.com.microsoft.TypeScript.tsc.@internal.core_package;
 using locale = go.github.com.microsoft.TypeScript.tsc.@internal.locale_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static tsoptions_package;
 
 partial class tsoptions_package {
 
@@ -24,25 +23,23 @@ partial struct ParsedBuildCommandLine {
     internal sync.Once localeOnce;
 }
 
-} partial class tsoptionsᴛParsedBuildCommandLine {
-
-public static slice<@string> ResolvedProjectPaths(this ж<ParsedBuildCommandLine> Ꮡp) {
+internal static slice<@string> ResolvedProjectPaths⁔(/*this*/ ж<ParsedBuildCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    Ꮡp.ᏑresolvedProjectPathsOnce.Do(() => {
-        Ꮡp.Value.resolvedProjectPaths = core.Map(Ꮡp.Value.Projects, @string (@string project) => core.ResolveConfigFileNameOfProjectReference(
+    Ꮡp.ᏑresolvedProjectPathsOnce.Do([GoFunc("(*ParsedBuildCommandLine).ResolvedProjectPaths.func1")] () => {
+        Ꮡp.Value.resolvedProjectPaths = core.Map(Ꮡp.Value.Projects, [GoFunc("(*ParsedBuildCommandLine).ResolvedProjectPaths.func1.1")] @string (@string project) => core.ResolveConfigFileNameOfProjectReference(
                 tspath.ResolvePath(Ꮡp.Value.comparePathsOptions.CurrentDirectory, project)));
     });
     return p.resolvedProjectPaths;
 }
 
-public static locale.Locale Locale(this ж<ParsedBuildCommandLine> Ꮡp) {
+internal static locale.Locale Locale⁔(/*this*/ ж<ParsedBuildCommandLine> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    Ꮡp.ᏑlocaleOnce.Do(() => {
+    Ꮡp.ᏑlocaleOnce.Do([GoFunc("(*ParsedBuildCommandLine).Locale.func1")] () => {
         (Ꮡp.Value.locale, _) = locale.Parse(Ꮡp.Value.CompilerOptions.Locale);
     });
     return p.locale;
 }
 
-} // end tsoptionsᴛParsedBuildCommandLine
+} // end tsoptions_package

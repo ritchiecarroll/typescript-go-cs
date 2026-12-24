@@ -11,7 +11,6 @@ using io = io_package;
 using slices = slices_package;
 using json = go.github.com.go_json_experiment.json_package;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
-using @internal = go.github.com.go_json_experiment.json.internal_package;
 using go.github.com.go_json_experiment;
 using go.github.com.go_json_experiment.json;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
@@ -20,7 +19,7 @@ partial class json_package {
 
 internal static slice<jsonopts.Options> allowInvalid = slices.Clip<slice<jsonopts.Options>, jsonopts.Options>(slice<jsonopts.Options>([jsontext.AllowInvalidUTF8(true)]));
 
-public static (slice<byte> @out, error err) Marshal(any @in, params Span<jsonopts.Options> optsʗp) {
+public static (slice<byte> @out, error err) Marshal(any @in, params variadic<jsonopts.Options> optsʗp) {
     var opts = optsʗp.slice();
 
     if (len(opts) == 0) {
@@ -31,7 +30,7 @@ public static (slice<byte> @out, error err) Marshal(any @in, params Span<jsonopt
     return json.Marshal(@in, opts.ꓸꓸꓸ);
 }
 
-public static error /*err*/ MarshalEncode(ж<jsontext.Encoder> @out, any @in, params Span<jsonopts.Options> optsʗp) {
+public static error /*err*/ MarshalEncode(ж<jsontext.Encoder> @out, any @in, params variadic<jsonopts.Options> optsʗp) {
     var opts = optsʗp.slice();
 
     if (len(opts) == 0) {
@@ -42,7 +41,7 @@ public static error /*err*/ MarshalEncode(ж<jsontext.Encoder> @out, any @in, pa
     return json.MarshalEncode(@out, @in, opts.ꓸꓸꓸ);
 }
 
-public static error /*err*/ MarshalWrite(io.Writer @out, any @in, params Span<jsonopts.Options> optsʗp) {
+public static error /*err*/ MarshalWrite(io.Writer @out, any @in, params variadic<jsonopts.Options> optsʗp) {
     var opts = optsʗp.slice();
 
     if (len(opts) == 0) {
@@ -67,20 +66,20 @@ public static error /*err*/ MarshalIndentWrite(io.Writer @out, any @in, @string 
     return MarshalWrite(@out, @in, jsontext.WithIndentPrefix(prefix), jsontext.WithIndent(indent));
 }
 
-public static error /*err*/ Unmarshal(slice<byte> @in, any @out, params Span<jsonopts.Options> optsʗp) {
-    var opts = optsʗp.sslice();
+public static error /*err*/ Unmarshal(slice<byte> @in, any @out, params variadic<jsonopts.Options> optsʗp) {
+    var opts = optsʗp;
 
     return json.Unmarshal(@in, @out, opts.ꓸꓸꓸ);
 }
 
-public static error /*err*/ UnmarshalDecode(ж<jsontext.Decoder> @in, any @out, params Span<jsonopts.Options> optsʗp) {
-    var opts = optsʗp.sslice();
+public static error /*err*/ UnmarshalDecode(ж<jsontext.Decoder> @in, any @out, params variadic<jsonopts.Options> optsʗp) {
+    var opts = optsʗp;
 
     return json.UnmarshalDecode(@in, @out, opts.ꓸꓸꓸ);
 }
 
-public static error /*err*/ UnmarshalRead(io.Reader @in, any @out, params Span<jsonopts.Options> optsʗp) {
-    var opts = optsʗp.sslice();
+public static error /*err*/ UnmarshalRead(io.Reader @in, any @out, params variadic<jsonopts.Options> optsʗp) {
+    var opts = optsʗp;
 
     return json.UnmarshalRead(@in, @out, opts.ꓸꓸꓸ);
 }

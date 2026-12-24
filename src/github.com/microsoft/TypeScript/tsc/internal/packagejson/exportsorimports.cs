@@ -5,7 +5,6 @@ using json = go.github.com.microsoft.TypeScript.tsc.@internal.json_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
-using static packagejson_package;
 
 partial class packagejson_package {
 
@@ -24,64 +23,73 @@ partial struct ExportsOrImports {
 
 internal static jsonꓸUnmarshalerFrom _ᴛ1ʗ = new ExportsOrImportsжUnmarshalerFrom(((ж<ExportsOrImports>)nil));
 
-} partial class packagejsonᴛExportsOrImports {
-
-public static error UnmarshalJSONFrom(this ж<ExportsOrImports> Ꮡe, ж<jsontext.Decoder> dec) {
+internal static error UnmarshalJSONFrom⁔(/*this*/ ж<ExportsOrImports> Ꮡe, ж<jsontext.Decoder> dec) {
     return unmarshalJSONValueV2<ExportsOrImports>(Ꮡe.ᏑJSONValue, dec);
 }
 
-public static ж<collections.OrderedMap<@string, ExportsOrImports>> AsObject(this ExportsOrImports e) {
+internal static ж<collections.OrderedMap<@string, ExportsOrImports>> AsObject⁔(/*this*/ ExportsOrImports e) {
     if (e.Type != JSONValueTypeObject) {
         throw panic("expected object");
     }
     return e.Value._<ж<collections.OrderedMap<@string, ExportsOrImports>>>();
 }
 
-public static slice<ExportsOrImports> AsArray(this ExportsOrImports e) {
+internal static slice<ExportsOrImports> AsArray⁔(/*this*/ ExportsOrImports e) {
     if (e.Type != JSONValueTypeArray) {
         throw panic("expected array");
     }
     return e.Value._<slice<ExportsOrImports>>();
 }
 
-public static bool IsSubpaths(this ExportsOrImports eʗp) {
+internal static bool IsSubpaths⁔(/*this*/ ExportsOrImports eʗp) {
     ref var e = ref heap(eʗp, out var Ꮡe);
 
     Ꮡe.initObjectKind();
     return e.objectKind == objectKindSubpaths;
 }
 
-public static bool IsImports(this ExportsOrImports eʗp) {
+internal static bool IsImports⁔(/*this*/ ExportsOrImports eʗp) {
     ref var e = ref heap(eʗp, out var Ꮡe);
 
     Ꮡe.initObjectKind();
     return e.objectKind == objectKindImports;
 }
 
-public static bool IsConditions(this ExportsOrImports eʗp) {
+internal static bool IsConditions⁔(/*this*/ ExportsOrImports eʗp) {
     ref var e = ref heap(eʗp, out var Ꮡe);
 
     Ꮡe.initObjectKind();
     return e.objectKind == objectKindConditions;
 }
 
-internal static void initObjectKind(this ж<ExportsOrImports> Ꮡe) {
+internal static void initObjectKind⁔(/*this*/ ж<ExportsOrImports> Ꮡe) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     if (e.objectKind == objectKindUnknown && e.Type == JSONValueTypeObject) {
         {
             var obj = Ꮡe.AsObject(); if (obj.Size() > 0) {
                 var (seenDot, seenHash, seenOther) = (false, false, false);
-                foreach (var k in range<@string>(obj.Keys().Invoke)) {
+                // for k := range obj.Keys()
+                var seqᴛ1 = obj.Keys();
+                var rangeᴛ1 = new golib.RangeFuncState();
+                nint nextᴛ1 = default;
+                seqᴛ1([GoFunc("(*ExportsOrImports).initObjectKind-range1")] (@string k) => {
+                    rangeᴛ1.Enter();
                     if (len(k) > 0) {
                         seenDot = seenDot || k[0] == '.';
                         seenHash = seenHash || k[0] == '#';
                         seenOther = seenOther || (k[0] != '.' && k[0] != '#');
                         if (seenOther && (seenDot || seenHash)) {
-                            e.objectKind = objectKindInvalid;
-                            return;
+                            Ꮡe.Value.objectKind = objectKindInvalid;
+                            nextᴛ1 = -1;
+                            return rangeᴛ1.Break();
                         }
                     }
+                    return rangeᴛ1.Continue();
+                });
+                rangeᴛ1.Exit();
+                if (nextᴛ1 == -1) {
+                    return;
                 }
                 if (seenDot) {
                     e.objectKind = objectKindSubpaths;
@@ -97,4 +105,4 @@ internal static void initObjectKind(this ж<ExportsOrImports> Ꮡe) {
     }
 }
 
-} // end packagejsonᴛExportsOrImports
+} // end packagejson_package

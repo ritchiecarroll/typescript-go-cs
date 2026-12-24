@@ -1,7 +1,6 @@
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using iter = iter_package;
-using static collections_package;
 
 partial class collections_package {
 
@@ -9,42 +8,40 @@ partial struct SyncSet<T> {
     internal SyncMap<T, EmptyStruct> m;
 }
 
-} partial class collectionsᴛSyncSet {
-
-public static bool Has<T>(this ж<SyncSet<T>> Ꮡs, T key) {
+internal static bool Has⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs, T key) {
     var (_, ok) = Ꮡs.Ꮡm.Load(key);
     return ok;
 }
 
-public static void Add<T>(this ж<SyncSet<T>> Ꮡs, T key) {
+internal static void Add⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs, T key) {
     Ꮡs.AddIfAbsent(key);
 }
 
-public static bool AddIfAbsent<T>(this ж<SyncSet<T>> Ꮡs, T key) {
+internal static bool AddIfAbsent⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs, T key) {
     var (_, loaded) = Ꮡs.Ꮡm.LoadOrStore(key, new EmptyStruct());
     return !loaded;
 }
 
-public static void Delete<T>(this ж<SyncSet<T>> Ꮡs, T key) {
+internal static void Delete⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs, T key) {
     Ꮡs.Ꮡm.Delete(key);
 }
 
-public static void Range<T>(this ж<SyncSet<T>> Ꮡs, Func<T, bool> fn) {
-    Ꮡs.Ꮡm.Range((T key, EmptyStruct value) => fn(key));
+internal static void Range⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs, Func<T, bool> fn) {
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncSet[...]).Range.func1")] (T key, EmptyStruct value) => fn(key));
 }
 
-public static nint Size<T>(this ж<SyncSet<T>> Ꮡs) {
+internal static nint Size⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs) {
     nint count = 0;
-    Ꮡs.Ꮡm.Range((T _Δp0, EmptyStruct _Δp1) => {
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncSet[...]).Size.func1")] (T _Δp0, EmptyStruct _Δp1) => {
         count++;
         return true;
     });
     return count;
 }
 
-public static bool IsEmpty<T>(this ж<SyncSet<T>> Ꮡs) {
+internal static bool IsEmpty⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs) {
     var empty = true;
-    Ꮡs.Ꮡm.Range((T _Δp0, EmptyStruct _Δp1) => {
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncSet[...]).IsEmpty.func1")] (T _Δp0, EmptyStruct _Δp1) => {
         empty = false;
         return false;
     });
@@ -52,19 +49,19 @@ public static bool IsEmpty<T>(this ж<SyncSet<T>> Ꮡs) {
     return empty;
 }
 
-public static slice<T> ToSlice<T>(this ж<SyncSet<T>> Ꮡs) {
+internal static slice<T> ToSlice⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs) {
     ref var arr = ref heap<slice<T>>(out var Ꮡarr);
     arr = new slice<T>(0, Ꮡs.Ꮡm.Size());
-    Ꮡs.Ꮡm.Range((T key, EmptyStruct value) => {
-        Ꮡarr.ValueSlot = append(Ꮡarr.ValueSlot, key);
+    Ꮡs.Ꮡm.Range([GoFunc("(*SyncSet[...]).ToSlice.func1")] (T key, EmptyStruct value) => {
+        Ꮡarr.ValueSlot = append(Ꮡarr.ValueSlot, key.ΔCopy());
         return true;
     });
     return arr;
 }
 
-public static iter.Seq<T> Keys<T>(this ж<SyncSet<T>> Ꮡs) {
-    return (Func<T, bool> yield) => {
-        Ꮡs.Ꮡm.Range((T key, EmptyStruct value) => {
+internal static iter.Seq<T> Keys⁔<T>(/*this*/ ж<SyncSet<T>> Ꮡs) {
+    return [GoFunc("(*SyncSet[...]).Keys.func1")] (Func<T, bool> yield) => {
+        Ꮡs.Ꮡm.Range([GoFunc("(*SyncSet[...]).Keys.func1.1")] (T key, EmptyStruct value) => {
             if (!yield(key)) {
                 return false;
             }
@@ -73,4 +70,4 @@ public static iter.Seq<T> Keys<T>(this ж<SyncSet<T>> Ꮡs) {
     };
 }
 
-} // end collectionsᴛSyncSet
+} // end collections_package

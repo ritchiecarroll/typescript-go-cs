@@ -41,6 +41,11 @@ using static go.github.com.go_json_experiment.json.internal_package;
 // <ImplicitConversions>
 // </ImplicitConversions>
 
+// This is a Go internal or vendored package: Go lets only code at or below the root named
+// below import it. It stays public to .NET, so go2cs-gen and go.lib's analyzer warn
+// (GO2CS0022) on hand-written C# that names its types from outside that root.
+[assembly: GoInternalRoot("github.com/go-json-experiment/json")]
+
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
 // can name the GO file and line a frame was converted from rather than the emitted C# one.
@@ -54,6 +59,7 @@ using static go.github.com.go_json_experiment.json.internal_package;
 
 namespace go.github.com.go_json_experiment.json;
 
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 [GoPackage("internal", ImportPath = "github.com/go-json-experiment/json/internal")]
 public static partial class internal_package
 {

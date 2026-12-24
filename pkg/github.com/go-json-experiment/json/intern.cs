@@ -43,7 +43,7 @@ internal static @string makeString(/*[256]*/ ж<stringCache> Ꮡc, slice<byte> b
         break;
     }}
 
-    var i = h % (uint32)len(c);
+    var i = h % (uint32)/* len(*c) */ 256;
     @string sΔ1 = (c)[i]; if (sΔ1 == ((sstring)b)) {
         return sΔ1;
     }

@@ -3,7 +3,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using nodebuilder = go.github.com.microsoft.TypeScript.tsc.@internal.nodebuilder_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static checker_package;
 
 partial class checker_package {
 
@@ -27,9 +26,7 @@ public static ж<SymbolTrackerImpl> NewSymbolTrackerImpl(ж<NodeBuilderContext> 
     return Ꮡ(new SymbolTrackerImpl(context, tracker, false));
 }
 
-} partial class checkerᴛSymbolTrackerImpl {
-
-public static bool TrackSymbol(this ref SymbolTrackerImpl @this, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
+internal static partial bool TrackSymbol⁔(/*this*/ ref SymbolTrackerImpl @this, ж<ast.Symbol> Ꮡsymbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if (!@this.DisableTrackSymbol) {
@@ -44,7 +41,7 @@ public static bool TrackSymbol(this ref SymbolTrackerImpl @this, ж<ast.Symbol> 
     return false;
 }
 
-public static void ReportInaccessibleThisError(this ref SymbolTrackerImpl @this) {
+internal static partial void ReportInaccessibleThisError⁔(/*this*/ ref SymbolTrackerImpl @this) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -52,7 +49,7 @@ public static void ReportInaccessibleThisError(this ref SymbolTrackerImpl @this)
     @this.inner.ReportInaccessibleThisError();
 }
 
-public static void ReportPrivateInBaseOfClassExpression(this ref SymbolTrackerImpl @this, @string propertyName) {
+internal static partial void ReportPrivateInBaseOfClassExpression⁔(/*this*/ ref SymbolTrackerImpl @this, @string propertyName) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -60,7 +57,7 @@ public static void ReportPrivateInBaseOfClassExpression(this ref SymbolTrackerIm
     @this.inner.ReportPrivateInBaseOfClassExpression(propertyName);
 }
 
-public static void ReportInaccessibleUniqueSymbolError(this ref SymbolTrackerImpl @this) {
+internal static partial void ReportInaccessibleUniqueSymbolError⁔(/*this*/ ref SymbolTrackerImpl @this) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -68,7 +65,7 @@ public static void ReportInaccessibleUniqueSymbolError(this ref SymbolTrackerImp
     @this.inner.ReportInaccessibleUniqueSymbolError();
 }
 
-public static void ReportCyclicStructureError(this ref SymbolTrackerImpl @this) {
+internal static partial void ReportCyclicStructureError⁔(/*this*/ ref SymbolTrackerImpl @this) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -76,7 +73,7 @@ public static void ReportCyclicStructureError(this ref SymbolTrackerImpl @this) 
     @this.inner.ReportCyclicStructureError();
 }
 
-public static void ReportLikelyUnsafeImportRequiredError(this ref SymbolTrackerImpl @this, @string specifier, @string symbolName) {
+internal static partial void ReportLikelyUnsafeImportRequiredError⁔(/*this*/ ref SymbolTrackerImpl @this, @string specifier, @string symbolName) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -84,7 +81,7 @@ public static void ReportLikelyUnsafeImportRequiredError(this ref SymbolTrackerI
     @this.inner.ReportLikelyUnsafeImportRequiredError(specifier, symbolName);
 }
 
-public static void ReportTruncationError(this ref SymbolTrackerImpl @this) {
+internal static partial void ReportTruncationError⁔(/*this*/ ref SymbolTrackerImpl @this) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -92,7 +89,7 @@ public static void ReportTruncationError(this ref SymbolTrackerImpl @this) {
     @this.inner.ReportTruncationError();
 }
 
-public static void ReportNonlocalAugmentation(this ref SymbolTrackerImpl @this, ж<ast.SourceFile> containingFile, ж<ast.Symbol> parentSymbol, ж<ast.Symbol> augmentingSymbol) {
+internal static partial void ReportNonlocalAugmentation⁔(/*this*/ ref SymbolTrackerImpl @this, ж<ast.SourceFile> containingFile, ж<ast.Symbol> parentSymbol, ж<ast.Symbol> augmentingSymbol) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -100,7 +97,7 @@ public static void ReportNonlocalAugmentation(this ref SymbolTrackerImpl @this, 
     @this.inner.ReportNonlocalAugmentation(containingFile, parentSymbol, augmentingSymbol);
 }
 
-public static void ReportNonSerializableProperty(this ref SymbolTrackerImpl @this, @string propertyName) {
+internal static partial void ReportNonSerializableProperty⁔(/*this*/ ref SymbolTrackerImpl @this, @string propertyName) {
     @this.onDiagnosticReported();
     if (@this.inner == nil) {
         return;
@@ -108,29 +105,29 @@ public static void ReportNonSerializableProperty(this ref SymbolTrackerImpl @thi
     @this.inner.ReportNonSerializableProperty(propertyName);
 }
 
-internal static void onDiagnosticReported(this ref SymbolTrackerImpl @this) {
+internal static void onDiagnosticReported⁔(/*this*/ ref SymbolTrackerImpl @this) {
     @this.context.reportedDiagnostic = true;
 }
 
-public static void ReportInferenceFallback(this ref SymbolTrackerImpl @this, ж<ast.Node> node) {
+internal static partial void ReportInferenceFallback⁔(/*this*/ ref SymbolTrackerImpl @this, ж<ast.Node> node) {
     if (@this.inner == nil) {
         return;
     }
     @this.inner.ReportInferenceFallback(node);
 }
 
-public static void PushErrorFallbackNode(this ref SymbolTrackerImpl @this, ж<ast.Node> node) {
+internal static partial void PushErrorFallbackNode⁔(/*this*/ ref SymbolTrackerImpl @this, ж<ast.Node> node) {
     if (@this.inner == nil) {
         return;
     }
     @this.inner.PushErrorFallbackNode(node);
 }
 
-public static void PopErrorFallbackNode(this ref SymbolTrackerImpl @this) {
+internal static partial void PopErrorFallbackNode⁔(/*this*/ ref SymbolTrackerImpl @this) {
     if (@this.inner == nil) {
         return;
     }
     @this.inner.PopErrorFallbackNode();
 }
 
-} // end checkerᴛSymbolTrackerImpl
+} // end checker_package

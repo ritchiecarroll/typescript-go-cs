@@ -23,8 +23,6 @@ using xxh3 = go.github.com.zeebo.xxh3_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using go.github.com.zeebo;
 using go.sync;
-using ast = ast_package;
-using static ast_package;
 
 partial class ast_package {
 
@@ -34,16 +32,16 @@ public static void SetParseJSDocForNode(Func<ж<SourceFile>, ж<Node>, slice<ж<
     parseJSDocForNode = fn;
 }
 
-// type Visitor is a methodless func type — rendered inline as its base delegate
+public delegate bool Visitor(ж<Node> _);
 
-internal static bool visit(Func<ж<Node>, bool> v, ж<Node> node) {
+internal static partial bool visit(Visitor v, ж<Node> node) {
     if (node != nil) {
         return v(node);
     }
     return false;
 }
 
-internal static bool visitNodes(Func<ж<Node>, bool> v, slice<ж<Node>> nodes) {
+internal static bool visitNodes(Visitor v, slice<ж<Node>> nodes) {
     foreach (var (_, node) in range(nodes)) {
         if (v(node)) {
             return true;
@@ -52,7 +50,7 @@ internal static bool visitNodes(Func<ж<Node>, bool> v, slice<ж<Node>> nodes) {
     return false;
 }
 
-internal static bool visitNodeList(Func<ж<Node>, bool> v, ж<NodeList> ᏑnodeList) {
+internal static bool visitNodeList(Visitor v, ж<NodeList> ᏑnodeList) {
     ref var nodeList = ref ᏑnodeList.DerefOrNull();
 
     if (ᏑnodeList != nil) {
@@ -61,7 +59,7 @@ internal static bool visitNodeList(Func<ж<Node>, bool> v, ж<NodeList> ᏑnodeL
     return false;
 }
 
-internal static bool visitModifiers(Func<ж<Node>, bool> v, ж<ModifierList> Ꮡmodifiers) {
+internal static bool visitModifiers(Visitor v, ж<ModifierList> Ꮡmodifiers) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     if (Ꮡmodifiers != nil) {
@@ -84,7 +82,7 @@ public static ж<NodeFactory> NewNodeFactory(NodeFactoryHooks hooks) {
     return Ꮡ(new NodeFactory(hooks: hooks));
 }
 
-internal static ж<Node> newNode(Kind kind, nodeData data, NodeFactoryHooks hooks) {
+internal static partial ж<Node> newNode(Kind kind, nodeData data, NodeFactoryHooks hooks) {
     var n = data.AsNode();
     n.Loc = core.UndefinedTextRange();
     n.Kind = kind;
@@ -95,28 +93,24 @@ internal static ж<Node> newNode(Kind kind, nodeData data, NodeFactoryHooks hook
     return n;
 }
 
-} partial class astᴛNodeFactory {
-
-internal static ж<Node> newNode(this ref NodeFactory f, Kind kind, nodeData data) {
+internal static ж<Node> newNode⁔(/*this*/ ref NodeFactory f, Kind kind, nodeData data) {
     f.nodeCount++;
-    return ast.newNode(kind, data, f.hooks);
+    return newNode(kind, data, f.hooks);
 }
 
-public static nint NodeCount(this ref NodeFactory f) {
+internal static nint NodeCount⁔(/*this*/ ref NodeFactory f) {
     return f.nodeCount;
 }
 
-public static nint TextCount(this ref NodeFactory f) {
+internal static nint TextCount⁔(/*this*/ ref NodeFactory f) {
     return f.textCount;
 }
 
-public static ж<NodeFactory> AsNodeFactory(this ж<NodeFactory> Ꮡf) {
+internal static ж<NodeFactory> AsNodeFactory⁔(/*this*/ ж<NodeFactory> Ꮡf) {
     return Ꮡf;
 }
 
-} partial class ast_package {
-
-internal static ж<Node> updateNode(ж<Node> Ꮡupdated, ж<Node> Ꮡoriginal, NodeFactoryHooks hooks) {
+internal static partial ж<Node> updateNode(ж<Node> Ꮡupdated, ж<Node> Ꮡoriginal, NodeFactoryHooks hooks) {
     ref var updated = ref Ꮡupdated.DerefOrNull();
     ref var original = ref Ꮡoriginal.DerefOrNull();
 
@@ -130,7 +124,7 @@ internal static ж<Node> updateNode(ж<Node> Ꮡupdated, ж<Node> Ꮡoriginal, N
     return Ꮡupdated;
 }
 
-internal static ж<Node> cloneNode(ж<Node> updated, ж<Node> original, NodeFactoryHooks hooks) {
+internal static partial ж<Node> cloneNode(ж<Node> updated, ж<Node> original, NodeFactoryHooks hooks) {
     updateNode(updated, original, hooks);
     if (updated != original && hooks.OnClone != nil) {
         hooks.OnClone(updated, original);
@@ -143,21 +137,17 @@ partial struct NodeList {
     public slice<ж<Node>> Nodes;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<NodeList> NewNodeList(this ref NodeFactory f, slice<ж<Node>> nodes) {
+internal static ж<NodeList> NewNodeList⁔(/*this*/ ref NodeFactory f, slice<ж<Node>> nodes) {
     var list = f.nodeListArena.New();
     list.Loc = core.UndefinedTextRange();
     list.Nodes = nodes;
     return list;
 }
 
-} partial class astᴛNodeList {
+internal static nint Pos⁔(/*this*/ ref NodeList list) { return list.Loc.Pos(); }
+internal static nint End⁔(/*this*/ ref NodeList list) { return list.Loc.End(); }
 
-public static nint Pos(this ref NodeList list) { return list.Loc.Pos(); }
-public static nint End(this ref NodeList list) { return list.Loc.End(); }
-
-public static bool HasTrailingComma(this ref NodeList list) {
+internal static bool HasTrailingComma⁔(/*this*/ ref NodeList list) {
     if (len(list.Nodes) == 0) {
         return false;
     }
@@ -165,22 +155,18 @@ public static bool HasTrailingComma(this ref NodeList list) {
     return last.End() < list.End();
 }
 
-public static ж<NodeList> Clone(this ref NodeList list, NodeFactoryCoercible f) {
+internal static partial ж<NodeList> Clone⁔(/*this*/ ref NodeList list, NodeFactoryCoercible f) {
     var result = f.AsNodeFactory().NewNodeList(list.Nodes);
     result.Loc = list.Loc;
     return result;
 }
-
-} partial class ast_package {
 
 partial struct ModifierList {
     /*embed*/ public NodeList NodeList;
     public ModifierFlags ModifierFlags;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<ModifierList> NewModifierList(this ref NodeFactory f, slice<ж<Node>> nodes) {
+internal static ж<ModifierList> NewModifierList⁔(/*this*/ ref NodeFactory f, slice<ж<Node>> nodes) {
     var list = f.modifierListArena.New();
     list.Loc = core.UndefinedTextRange();
     list.Nodes = nodes;
@@ -188,9 +174,7 @@ public static ж<ModifierList> NewModifierList(this ref NodeFactory f, slice<ж<
     return list;
 }
 
-} partial class astᴛModifierList {
-
-public static ж<ModifierList> Clone(this ref ModifierList list, ж<NodeFactory> Ꮡf) {
+internal static ж<ModifierList> Clone⁔(/*this*/ ref ModifierList list, ж<NodeFactory> Ꮡf) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     var res = f.modifierListArena.New();
@@ -199,8 +183,6 @@ public static ж<ModifierList> Clone(this ref ModifierList list, ж<NodeFactory>
     res.ModifierFlags = list.ModifierFlags;
     return res;
 }
-
-} partial class ast_package {
 
 partial struct Node {
     public Kind Kind;
@@ -211,59 +193,48 @@ partial struct Node {
     internal nodeData data;
 }
 
-} partial class astᴛNode {
-
-public static ж<Node> AsNode(this ж<Node> Ꮡn) { return Ꮡn; }
-public static nint Pos(this ref Node n) { return n.Loc.Pos(); }
-public static nint End(this ref Node n) { return n.Loc.End(); }
-public static iter.Seq<ж<Node>> IterChildren(this ж<Node> Ꮡn) {
-    return (Func<ж<Node>, bool> yield) => {
-        Ꮡn.Value.ForEachChild((ж<Node> child) => !yield(child));
+internal static ж<Node> AsNode⁔(/*this*/ ж<Node> Ꮡn) { return Ꮡn; }
+internal static nint Pos⁔(/*this*/ ref Node n) { return n.Loc.Pos(); }
+internal static nint End⁔(/*this*/ ref Node n) { return n.Loc.End(); }
+internal static iter.Seq<ж<Node>> IterChildren⁔(/*this*/ ж<Node> Ꮡn) {
+    return [GoFunc("(*Node).IterChildren.func1")] (Func<ж<Node>, bool> yield) => {
+        Ꮡn.Value.ForEachChild([GoFunc("(*Node).IterChildren.func1.1")] (ж<Node> child) => !yield(child));
     };
 }
-public static ж<Node> Clone(this ref Node n, NodeFactoryCoercible f) { return n.data.Clone(f); }
-public static ж<Node> VisitEachChild(this ref Node n, ж<NodeVisitor> v) { return n.data.VisitEachChild(v); }
-public static ж<DeclarationName> Name(this ref Node n) { return n.data.Name(); }
-public static ж<ModifierList> Modifiers(this ref Node n) { return n.data.Modifiers(); }
-public static ж<FlowNodeBase> FlowNodeData(this ref Node n) { return n.data.FlowNodeData(); }
-public static ж<DeclarationBase> DeclarationData(this ref Node n) { return n.data.DeclarationData(); }
-public static ж<ExportableBase> ExportableData(this ref Node n) { return n.data.ExportableData(); }
-public static ж<LocalsContainerBase> LocalsContainerData(this ref Node n) { return n.data.LocalsContainerData(); }
-public static ж<FunctionLikeBase> FunctionLikeData(this ref Node n) { return n.data.FunctionLikeData(); }
-public static ж<ParameterList> ParameterList(this ref Node n) { return n.data.FunctionLikeData().Parameters; }
-public static slice<ж<ParameterDeclarationNode>> Parameters(this ref Node n) { return n.ParameterList().Nodes; }
-public static ж<ClassLikeBase> ClassLikeData(this ref Node n) { return n.data.ClassLikeData(); }
-public static ж<BodyBase> BodyData(this ref Node n) { return n.data.BodyData(); }
-public static SubtreeFacts SubtreeFacts(this ref Node n) { return n.data.SubtreeFacts(); }
-internal static SubtreeFacts propagateSubtreeFacts(this ref Node n) { return n.data.propagateSubtreeFacts(); }
-public static ж<LiteralLikeNodeBase> LiteralLikeData(this ref Node n) { return n.data.LiteralLikeData(); }
-public static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData(this ref Node n) {
+internal static partial ж<Node> Clone⁔(/*this*/ ref Node n, NodeFactoryCoercible f) { return n.data.Clone(f); }
+internal static partial ж<Node> VisitEachChild⁔(/*this*/ ref Node n, ж<NodeVisitor> v) { return n.data.VisitEachChild(v); }
+internal static partial ж<DeclarationName> Name⁔(/*this*/ ref Node n) { return n.data.Name(); }
+internal static partial ж<ModifierList> Modifiers⁔(/*this*/ ref Node n) { return n.data.Modifiers(); }
+internal static partial ж<FlowNodeBase> FlowNodeData⁔(/*this*/ ref Node n) { return n.data.FlowNodeData(); }
+internal static partial ж<DeclarationBase> DeclarationData⁔(/*this*/ ref Node n) { return n.data.DeclarationData(); }
+internal static partial ж<ExportableBase> ExportableData⁔(/*this*/ ref Node n) { return n.data.ExportableData(); }
+internal static partial ж<LocalsContainerBase> LocalsContainerData⁔(/*this*/ ref Node n) { return n.data.LocalsContainerData(); }
+internal static partial ж<FunctionLikeBase> FunctionLikeData⁔(/*this*/ ref Node n) { return n.data.FunctionLikeData(); }
+internal static partial ж<ParameterList> ParameterList⁔(/*this*/ ref Node n) { return n.data.FunctionLikeData().Parameters; }
+internal static slice<ж<ParameterDeclarationNode>> Parameters⁔(/*this*/ ref Node n) { return n.ParameterList().Nodes; }
+internal static partial ж<ClassLikeBase> ClassLikeData⁔(/*this*/ ref Node n) { return n.data.ClassLikeData(); }
+internal static partial ж<BodyBase> BodyData⁔(/*this*/ ref Node n) { return n.data.BodyData(); }
+internal static partial SubtreeFacts SubtreeFacts⁔(/*this*/ ref Node n) { return n.data.SubtreeFacts(); }
+internal static partial SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref Node n) { return n.data.propagateSubtreeFacts(); }
+internal static partial ж<LiteralLikeNodeBase> LiteralLikeData⁔(/*this*/ ref Node n) { return n.data.LiteralLikeData(); }
+internal static partial ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData⁔(/*this*/ ref Node n) {
     return n.data.TemplateLiteralLikeData();
 }
-public static @string KindString(this ref Node n) { return n.Kind.String(); }
-public static int16 KindValue(this ref Node n) { return (int16)n.Kind; }
-public static slice<ж<Node>> Decorators(this ref Node n) {
+internal static @string KindString⁔(/*this*/ ref Node n) { return n.Kind.String(); }
+internal static int16 KindValue⁔(/*this*/ ref Node n) { return (int16)n.Kind; }
+internal static slice<ж<Node>> Decorators⁔(/*this*/ ref Node n) {
     if (n.Modifiers() == nil) {
         return default;
     }
     return core.Filter<ж<Node>>(n.Modifiers().Nodes, IsDecorator);
 }
 
-} partial class ast_package {
-
 partial struct MutableNode /*Node*/;
 
-} partial class astᴛNode {
+internal static ж<MutableNode> AsMutable⁔(/*this*/ ж<Node> Ꮡn) { return Ꮡn.Reinterpret<Node, MutableNode>(); }
+internal static partial void SetModifiers⁔(/*this*/ ref MutableNode n, ж<ModifierList> modifiers) { n.data.setModifiers(modifiers); }
 
-public static ж<MutableNode> AsMutable(this ж<Node> Ꮡn) { return Ꮡn.Reinterpret<Node, MutableNode>(); }
-
-} partial class astᴛMutableNode {
-
-public static void SetModifiers(this ref MutableNode n, ж<ModifierList> modifiers) { n.data.setModifiers(modifiers); }
-
-} partial class astᴛNode {
-
-public static ж<Symbol> Symbol(this ref Node n) {
+internal static ж<Symbol> Symbol⁔(/*this*/ ref Node n) {
     var data = n.DeclarationData();
     if (data != nil) {
         return data.Symbol;
@@ -271,7 +242,7 @@ public static ж<Symbol> Symbol(this ref Node n) {
     return default;
 }
 
-public static ж<Symbol> LocalSymbol(this ref Node n) {
+internal static ж<Symbol> LocalSymbol⁔(/*this*/ ref Node n) {
     var data = n.ExportableData();
     if (data != nil) {
         return data.LocalSymbol;
@@ -279,7 +250,7 @@ public static ж<Symbol> LocalSymbol(this ref Node n) {
     return default;
 }
 
-public static SymbolTable Locals(this ref Node n) {
+internal static SymbolTable Locals⁔(/*this*/ ref Node n) {
     var data = n.LocalsContainerData();
     if (data != nil) {
         return data.Locals;
@@ -287,7 +258,7 @@ public static SymbolTable Locals(this ref Node n) {
     return default;
 }
 
-public static ж<Node> Body(this ref Node n) {
+internal static ж<Node> Body⁔(/*this*/ ref Node n) {
     var data = n.BodyData();
     if (data != nil) {
         return data.Body;
@@ -295,7 +266,7 @@ public static ж<Node> Body(this ref Node n) {
     return default;
 }
 
-public static @string Text(this ref Node n) {
+internal static @string Text⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindIdentifier: {
         return (~n.AsIdentifier()).Text;
@@ -349,7 +320,7 @@ public static @string Text(this ref Node n) {
     throw panic(fmt.Sprintf("Unhandled case in Node.Text: %T"u8, n.data));
 }
 
-public static ж<Node> Expression(this ref Node n) {
+internal static ж<Node> Expression⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindPropertyAccessExpression: {
         return (~n.AsPropertyAccessExpression()).Expression;
@@ -460,7 +431,7 @@ public static ж<Node> Expression(this ref Node n) {
     throw panic("Unhandled case in Node.Expression: " + n.Kind.String());
 }
 
-public static @string RawText(this ref Node n) {
+internal static @string RawText⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindTemplateHead: {
         return (~n.AsTemplateHead()).RawText;
@@ -475,9 +446,7 @@ public static @string RawText(this ref Node n) {
     throw panic("Unhandled case in Node.RawText: " + n.Kind.String());
 }
 
-} partial class astᴛMutableNode {
-
-public static void SetExpression(this ж<MutableNode> Ꮡm, ж<Node> expr) {
+internal static void SetExpression⁔(/*this*/ ж<MutableNode> Ꮡm, ж<Node> expr) {
     var n = Ꮡm.Reinterpret<MutableNode, Node>();
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindPropertyAccessExpression: {
@@ -627,9 +596,7 @@ public static void SetExpression(this ж<MutableNode> Ꮡm, ж<Node> expr) {
 
 }
 
-} partial class astᴛNode {
-
-public static ж<NodeList> ArgumentList(this ref Node n) {
+internal static ж<NodeList> ArgumentList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindCallExpression: {
         return (~n.AsCallExpression()).Arguments;
@@ -641,7 +608,7 @@ public static ж<NodeList> ArgumentList(this ref Node n) {
     throw panic("Unhandled case in Node.Arguments: " + n.Kind.String());
 }
 
-public static slice<ж<Node>> Arguments(this ref Node n) {
+internal static slice<ж<Node>> Arguments⁔(/*this*/ ref Node n) {
     var list = n.ArgumentList();
     if (list != nil) {
         return list.Nodes;
@@ -649,7 +616,7 @@ public static slice<ж<Node>> Arguments(this ref Node n) {
     return default;
 }
 
-public static ж<NodeList> TypeArgumentList(this ref Node n) {
+internal static ж<NodeList> TypeArgumentList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindCallExpression: {
         return (~n.AsCallExpression()).TypeArguments;
@@ -682,7 +649,7 @@ public static ж<NodeList> TypeArgumentList(this ref Node n) {
     throw panic("Unhandled case in Node.TypeArguments");
 }
 
-public static slice<ж<Node>> TypeArguments(this ref Node n) {
+internal static slice<ж<Node>> TypeArguments⁔(/*this*/ ref Node n) {
     var list = n.TypeArgumentList();
     if (list != nil) {
         return list.Nodes;
@@ -690,7 +657,7 @@ public static slice<ж<Node>> TypeArguments(this ref Node n) {
     return default;
 }
 
-public static ж<NodeList> TypeParameterList(this ref Node n) {
+internal static ж<NodeList> TypeParameterList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindClassDeclaration: {
         return (~n.AsClassDeclaration()).TypeParameters;
@@ -718,7 +685,7 @@ public static ж<NodeList> TypeParameterList(this ref Node n) {
     throw panic("Unhandled case in Node.TypeParameterList");
 }
 
-public static slice<ж<Node>> TypeParameters(this ref Node n) {
+internal static slice<ж<Node>> TypeParameters⁔(/*this*/ ref Node n) {
     var list = n.TypeParameterList();
     if (list != nil) {
         return list.Nodes;
@@ -726,7 +693,7 @@ public static slice<ж<Node>> TypeParameters(this ref Node n) {
     return default;
 }
 
-public static ж<NodeList> MemberList(this ref Node n) {
+internal static ж<NodeList> MemberList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindClassDeclaration: {
         return (~n.AsClassDeclaration()).Members;
@@ -750,7 +717,7 @@ public static ж<NodeList> MemberList(this ref Node n) {
     throw panic("Unhandled case in Node.MemberList: " + n.Kind.String());
 }
 
-public static slice<ж<Node>> Members(this ref Node n) {
+internal static slice<ж<Node>> Members⁔(/*this*/ ref Node n) {
     var list = n.MemberList();
     if (list != nil) {
         return list.Nodes;
@@ -758,7 +725,7 @@ public static slice<ж<Node>> Members(this ref Node n) {
     return default;
 }
 
-public static ж<NodeList> StatementList(this ref Node n) {
+internal static ж<NodeList> StatementList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindSourceFile: {
         return (~n.AsSourceFile()).Statements;
@@ -776,7 +743,7 @@ public static ж<NodeList> StatementList(this ref Node n) {
     throw panic("Unhandled case in Node.StatementList: " + n.Kind.String());
 }
 
-public static slice<ж<Node>> Statements(this ref Node n) {
+internal static slice<ж<Node>> Statements⁔(/*this*/ ref Node n) {
     var list = n.StatementList();
     if (list != nil) {
         return list.Nodes;
@@ -784,7 +751,7 @@ public static slice<ж<Node>> Statements(this ref Node n) {
     return default;
 }
 
-public static bool CanHaveStatements(this ref Node n) {
+internal static bool CanHaveStatements⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindSourceFile || ᴛ == KindBlock || ᴛ == KindModuleBlock || ᴛ == KindCaseClause || ᴛ == KindDefaultClause: {
         return true;
@@ -795,7 +762,7 @@ public static bool CanHaveStatements(this ref Node n) {
 
 }
 
-public static ModifierFlags ModifierFlags(this ref Node n) {
+internal static ModifierFlags ModifierFlags⁔(/*this*/ ref Node n) {
     var modifiers = n.Modifiers();
     if (modifiers != nil) {
         return modifiers.ModifierFlags;
@@ -803,7 +770,7 @@ public static ModifierFlags ModifierFlags(this ref Node n) {
     return ModifierFlagsNone;
 }
 
-public static slice<ж<Node>> ModifierNodes(this ref Node n) {
+internal static slice<ж<Node>> ModifierNodes⁔(/*this*/ ref Node n) {
     var modifiers = n.Modifiers();
     if (modifiers != nil) {
         return modifiers.Nodes;
@@ -811,7 +778,7 @@ public static slice<ж<Node>> ModifierNodes(this ref Node n) {
     return default;
 }
 
-public static ж<Node> Type(this ref Node n) {
+internal static ж<Node> Type⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindVariableDeclaration: {
         return (~n.AsVariableDeclaration()).Type;
@@ -898,9 +865,7 @@ public static ж<Node> Type(this ref Node n) {
     return default;
 }
 
-} partial class astᴛMutableNode {
-
-public static void SetType(this ж<MutableNode> Ꮡm, ж<Node> t) {
+internal static void SetType⁔(/*this*/ ж<MutableNode> Ꮡm, ж<Node> t) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     var n = Ꮡm.Reinterpret<MutableNode, Node>();
@@ -1016,9 +981,7 @@ public static void SetType(this ж<MutableNode> Ꮡm, ж<Node> t) {
 
 }
 
-} partial class astᴛNode {
-
-public static ж<Node> Initializer(this ref Node n) {
+internal static ж<Node> Initializer⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindVariableDeclaration: {
         return (~n.AsVariableDeclaration()).Initializer;
@@ -1054,9 +1017,7 @@ public static ж<Node> Initializer(this ref Node n) {
     throw panic("Unhandled case in Node.Initializer");
 }
 
-} partial class astᴛMutableNode {
-
-public static void SetInitializer(this ж<MutableNode> Ꮡm, ж<Node> initializer) {
+internal static void SetInitializer⁔(/*this*/ ж<MutableNode> Ꮡm, ж<Node> initializer) {
     var n = Ꮡm.Reinterpret<MutableNode, Node>();
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindVariableDeclaration: {
@@ -1106,9 +1067,7 @@ public static void SetInitializer(this ж<MutableNode> Ꮡm, ж<Node> initialize
 
 }
 
-} partial class astᴛNode {
-
-public static ж<Node> TagName(this ref Node n) {
+internal static ж<Node> TagName⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindJsxOpeningElement: {
         return (~n.AsJsxOpeningElement()).TagName;
@@ -1186,7 +1145,7 @@ public static ж<Node> TagName(this ref Node n) {
     throw panic("Unhandled case in Node.TagName: " + n.Kind.String());
 }
 
-public static ж<Node> PropertyName(this ref Node n) {
+internal static ж<Node> PropertyName⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindImportSpecifier: {
         return (~n.AsImportSpecifier()).PropertyName;
@@ -1201,7 +1160,7 @@ public static ж<Node> PropertyName(this ref Node n) {
     return default;
 }
 
-public static ж<Node> PropertyNameOrName(this ref Node n) {
+internal static ж<Node> PropertyNameOrName⁔(/*this*/ ref Node n) {
     var name = n.PropertyName();
     if (name == nil) {
         name = n.Name();
@@ -1209,7 +1168,7 @@ public static ж<Node> PropertyNameOrName(this ref Node n) {
     return name;
 }
 
-public static bool IsTypeOnly(this ref Node n) {
+internal static bool IsTypeOnly⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindImportEqualsDeclaration: {
         return (~n.AsImportEqualsDeclaration()).IsTypeOnly;
@@ -1230,7 +1189,7 @@ public static bool IsTypeOnly(this ref Node n) {
     return false;
 }
 
-public static ж<NodeList> CommentList(this ref Node n) {
+internal static ж<NodeList> CommentList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindJSDoc: {
         return n.AsJSDoc().Comment;
@@ -1302,7 +1261,7 @@ public static ж<NodeList> CommentList(this ref Node n) {
     throw panic("Unhandled case in Node.CommentList: " + n.Kind.String());
 }
 
-public static slice<ж<Node>> Comments(this ref Node n) {
+internal static slice<ж<Node>> Comments⁔(/*this*/ ref Node n) {
     var list = n.CommentList();
     if (list != nil) {
         return list.Nodes;
@@ -1310,7 +1269,7 @@ public static slice<ж<Node>> Comments(this ref Node n) {
     return default;
 }
 
-public static ж<Node> Label(this ref Node n) {
+internal static ж<Node> Label⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindLabeledStatement: {
         return (~n.AsLabeledStatement()).Label;
@@ -1325,7 +1284,7 @@ public static ж<Node> Label(this ref Node n) {
     throw panic("Unhandled case in Node.Label: " + n.Kind.String());
 }
 
-public static ж<Node> Attributes(this ref Node n) {
+internal static ж<Node> Attributes⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindJsxOpeningElement: {
         return (~n.AsJsxOpeningElement()).Attributes;
@@ -1340,7 +1299,7 @@ public static ж<Node> Attributes(this ref Node n) {
     throw panic("Unhandled case in Node.Attributes: " + n.Kind.String());
 }
 
-public static ж<NodeList> Children(this ref Node n) {
+internal static ж<NodeList> Children⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindJsxElement: {
         return (~n.AsJsxElement()).Children;
@@ -1352,7 +1311,7 @@ public static ж<NodeList> Children(this ref Node n) {
     throw panic("Unhandled case in Node.Children: " + n.Kind.String());
 }
 
-public static ж<Expression> ModuleSpecifier(this ref Node n) {
+internal static ж<Expression> ModuleSpecifier⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindImportDeclaration || ᴛ == KindJSImportDeclaration: {
         return (~n.AsImportDeclaration()).ModuleSpecifier;
@@ -1367,7 +1326,7 @@ public static ж<Expression> ModuleSpecifier(this ref Node n) {
     throw panic("Unhandled case in Node.ModuleSpecifier: " + n.Kind.String());
 }
 
-public static ж<Node> ImportClause(this ref Node n) {
+internal static ж<Node> ImportClause⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindImportDeclaration || ᴛ == KindJSImportDeclaration: {
         return (~n.AsImportDeclaration()).ImportClause;
@@ -1379,7 +1338,7 @@ public static ж<Node> ImportClause(this ref Node n) {
     throw panic("Unhandled case in Node.ImportClause: " + n.Kind.String());
 }
 
-public static ж<Statement> Statement(this ref Node n) {
+internal static ж<Statement> Statement⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindDoStatement: {
         return (~n.AsDoStatement()).Statement;
@@ -1403,7 +1362,7 @@ public static ж<Statement> Statement(this ref Node n) {
     throw panic("Unhandled case in Node.Statement: " + n.Kind.String());
 }
 
-public static ж<NodeList> PropertyList(this ref Node n) {
+internal static ж<NodeList> PropertyList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindObjectLiteralExpression: {
         return (~n.AsObjectLiteralExpression()).Properties;
@@ -1415,7 +1374,7 @@ public static ж<NodeList> PropertyList(this ref Node n) {
     throw panic("Unhandled case in Node.PropertyList: " + n.Kind.String());
 }
 
-public static slice<ж<Node>> Properties(this ref Node n) {
+internal static slice<ж<Node>> Properties⁔(/*this*/ ref Node n) {
     var list = n.PropertyList();
     if (list != nil) {
         return list.Nodes;
@@ -1423,7 +1382,7 @@ public static slice<ж<Node>> Properties(this ref Node n) {
     return default;
 }
 
-public static ж<NodeList> ElementList(this ref Node n) {
+internal static ж<NodeList> ElementList⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindNamedImports: {
         return (~n.AsNamedImports()).Elements;
@@ -1444,7 +1403,7 @@ public static ж<NodeList> ElementList(this ref Node n) {
     throw panic("Unhandled case in Node.ElementList: " + n.Kind.String());
 }
 
-public static slice<ж<Node>> Elements(this ref Node n) {
+internal static slice<ж<Node>> Elements⁔(/*this*/ ref Node n) {
     var list = n.ElementList();
     if (list != nil) {
         return list.Nodes;
@@ -1452,7 +1411,7 @@ public static slice<ж<Node>> Elements(this ref Node n) {
     return default;
 }
 
-public static ж<Node> PostfixToken(this ref Node n) {
+internal static ж<Node> PostfixToken⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindMethodDeclaration: {
         return (~n.AsMethodDeclaration()).PostfixToken;
@@ -1485,7 +1444,7 @@ public static ж<Node> PostfixToken(this ref Node n) {
     return default;
 }
 
-public static ж<TokenNode> QuestionToken(this ref Node n) {
+internal static ж<TokenNode> QuestionToken⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindParameter: {
         return (~n.AsParameterDeclaration()).QuestionToken;
@@ -1507,7 +1466,7 @@ public static ж<TokenNode> QuestionToken(this ref Node n) {
     return default;
 }
 
-public static ж<Node> QuestionDotToken(this ref Node n) {
+internal static ж<Node> QuestionDotToken⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindElementAccessExpression: {
         return (~n.AsElementAccessExpression()).QuestionDotToken;
@@ -1525,7 +1484,7 @@ public static ж<Node> QuestionDotToken(this ref Node n) {
     throw panic("Unhandled case in Node.QuestionDotToken: " + n.Kind.String());
 }
 
-public static ж<Node> TypeExpression(this ref Node n) {
+internal static ж<Node> TypeExpression⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindJSDocParameterTag || ᴛ == KindJSDocPropertyTag: {
         return (~n.AsJSDocParameterOrPropertyTag()).TypeExpression;
@@ -1552,7 +1511,7 @@ public static ж<Node> TypeExpression(this ref Node n) {
     throw panic("Unhandled case in Node.TypeExpression: " + n.Kind.String());
 }
 
-public static ж<Node> ClassName(this ref Node n) {
+internal static ж<Node> ClassName⁔(/*this*/ ref Node n) {
     switch (n.Kind) {
     case var ᴛ when ᴛ == KindJSDocAugmentsTag: {
         return (~n.AsJSDocAugmentsTag()).ClassName;
@@ -1564,7 +1523,7 @@ public static ж<Node> ClassName(this ref Node n) {
     throw panic("Unhandled case in Node.ClassName: " + n.Kind.String());
 }
 
-public static bool Contains(this ж<Node> Ꮡn, ж<Node> Ꮡdescendant) {
+internal static bool Contains⁔(/*this*/ ж<Node> Ꮡn, ж<Node> Ꮡdescendant) {
     ref var descendant = ref Ꮡdescendant.DerefOrNull();
 
     while (Ꮡdescendant != nil) {
@@ -1580,19 +1539,17 @@ public static bool Contains(this ж<Node> Ꮡn, ж<Node> Ꮡdescendant) {
     return false;
 }
 
-public static ж<FlowSwitchClauseData> AsFlowSwitchClauseData(this ref Node n) {
+internal static ж<FlowSwitchClauseData> AsFlowSwitchClauseData⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<FlowSwitchClauseData>>();
 }
 
-public static ж<FlowReduceLabelData> AsFlowReduceLabelData(this ref Node n) {
+internal static ж<FlowReduceLabelData> AsFlowReduceLabelData⁔(/*this*/ ref Node n) {
     return n.data._<nodeData, ж<FlowReduceLabelData>>();
 }
 
-} partial class ast_package {
-
 partial interface nodeData {
     ж<Node> AsNode();
-    bool ForEachChild(Func<ж<Node>, bool> v);
+    bool ForEachChild(Visitor v);
     ж<Node> VisitEachChild(ж<NodeVisitor> v);
     ж<Node> Clone(NodeFactoryCoercible v);
     ж<DeclarationName> Name();
@@ -1617,42 +1574,38 @@ partial struct NodeDefault {
     /*embed*/ public Node Node;
 }
 
-} partial class astᴛNodeDefault {
+internal static ж<Node> AsNode⁔(/*this*/ ж<NodeDefault> Ꮡnode) { return Ꮡnode.ᏑNode; }
+internal static bool ForEachChild⁔(/*this*/ ref NodeDefault node, Visitor v) { return false; }
 
-public static ж<Node> AsNode(this ж<NodeDefault> Ꮡnode) { return Ꮡnode.ᏑNode; }
-public static bool ForEachChild(this ref NodeDefault node, Func<ж<Node>, bool> v) { return false; }
-
-public static ж<Node> VisitEachChild(this ж<NodeDefault> Ꮡnode, ж<NodeVisitor> v) { return Ꮡnode.AsNode(); }
-public static ж<Node> Clone(this ref NodeDefault node, NodeFactoryCoercible v) { return default; }
-public static ж<DeclarationName> Name(this ref NodeDefault node) { return default; }
-public static ж<ModifierList> Modifiers(this ref NodeDefault node) { return default; }
-internal static void setModifiers(this ref NodeDefault node, ж<ModifierList> modifiers) { }
-public static ж<FlowNodeBase> FlowNodeData(this ref NodeDefault node) { return default; }
-public static ж<DeclarationBase> DeclarationData(this ref NodeDefault node) { return default; }
-public static ж<ExportableBase> ExportableData(this ref NodeDefault node) { return default; }
-public static ж<LocalsContainerBase> LocalsContainerData(this ref NodeDefault node) { return default; }
-public static ж<FunctionLikeBase> FunctionLikeData(this ref NodeDefault node) { return default; }
-public static ж<ClassLikeBase> ClassLikeData(this ref NodeDefault node) { return default; }
-public static ж<BodyBase> BodyData(this ref NodeDefault node) { return default; }
-public static ж<LiteralLikeNodeBase> LiteralLikeData(this ref NodeDefault node) { return default; }
-public static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData(this ref NodeDefault node) { return default; }
-public static SubtreeFacts SubtreeFacts(this ref NodeDefault node) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<NodeDefault> Ꮡnode, ж<NodeVisitor> v) { return Ꮡnode.AsNode(); }
+internal static ж<Node> Clone⁔(/*this*/ ref NodeDefault node, NodeFactoryCoercible v) { return default; }
+internal static ж<DeclarationName> Name⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<ModifierList> Modifiers⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static void setModifiers⁔(/*this*/ ref NodeDefault node, ж<ModifierList> modifiers) { }
+internal static ж<FlowNodeBase> FlowNodeData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<DeclarationBase> DeclarationData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<ExportableBase> ExportableData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<LocalsContainerBase> LocalsContainerData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<FunctionLikeBase> FunctionLikeData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<ClassLikeBase> ClassLikeData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<BodyBase> BodyData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<LiteralLikeNodeBase> LiteralLikeData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData⁔(/*this*/ ref NodeDefault node) { return default; }
+internal static partial SubtreeFacts SubtreeFacts⁔(/*this*/ ref NodeDefault node) {
     return node.data.subtreeFactsWorker(node.data);
 }
 
-internal static SubtreeFacts subtreeFactsWorker(this ref NodeDefault node, nodeData self) {
+internal static partial SubtreeFacts subtreeFactsWorker⁔(/*this*/ ref NodeDefault node, nodeData self) {
     return self.computeSubtreeFacts();
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref NodeDefault node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NodeDefault node) {
     return SubtreeFactsNone;
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref NodeDefault node) {
+internal static partial SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref NodeDefault node) {
     return (SubtreeFacts)(node.data.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsNode));
 }
-
-} partial class ast_package {
 
 partial struct NodeBase {
     /*embed*/ public NodeDefault NodeDefault;
@@ -1899,11 +1852,7 @@ public static AccessKind AccessKindRead => /* iota */ 0;
 public static AccessKind AccessKindWrite => 1;
 public static AccessKind AccessKindReadWrite => 2;
 
-} partial class astᴛDeclarationBase {
-
-public static ж<DeclarationBase> DeclarationData(this ж<DeclarationBase> Ꮡnode) { return Ꮡnode; }
-
-} partial class ast_package {
+internal static ж<DeclarationBase> DeclarationData⁔(/*this*/ ж<DeclarationBase> Ꮡnode) { return Ꮡnode; }
 
 public static bool IsDeclarationNode(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1911,25 +1860,17 @@ public static bool IsDeclarationNode(ж<Node> Ꮡnode) {
     return node.DeclarationData() != nil;
 }
 
-} partial class astᴛExportableBase {
+internal static ж<ExportableBase> ExportableData⁔(/*this*/ ж<ExportableBase> Ꮡnode) { return Ꮡnode; }
 
-public static ж<ExportableBase> ExportableData(this ж<ExportableBase> Ꮡnode) { return Ꮡnode; }
+internal static ж<ModifierList> Modifiers⁔(/*this*/ ref ModifiersBase node) { return node.modifiers; }
 
-} partial class astᴛModifiersBase {
-
-public static ж<ModifierList> Modifiers(this ref ModifiersBase node) { return node.modifiers; }
-
-internal static void setModifiers(this ref ModifiersBase node, ж<ModifierList> Ꮡmodifiers) {
+internal static void setModifiers⁔(/*this*/ ref ModifiersBase node, ж<ModifierList> Ꮡmodifiers) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     node.modifiers = Ꮡmodifiers;
 }
 
-} partial class astᴛLocalsContainerBase {
-
-public static ж<LocalsContainerBase> LocalsContainerData(this ж<LocalsContainerBase> Ꮡnode) { return Ꮡnode; }
-
-} partial class ast_package {
+internal static ж<LocalsContainerBase> LocalsContainerData⁔(/*this*/ ж<LocalsContainerBase> Ꮡnode) { return Ꮡnode; }
 
 public static bool IsLocalsContainer(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -1937,35 +1878,25 @@ public static bool IsLocalsContainer(ж<Node> Ꮡnode) {
     return node.LocalsContainerData() != nil;
 }
 
-} partial class astᴛFunctionLikeBase {
-
-public static ж<LocalsContainerBase> LocalsContainerData(this ж<FunctionLikeBase> Ꮡnode) {
+internal static ж<LocalsContainerBase> LocalsContainerData⁔(/*this*/ ж<FunctionLikeBase> Ꮡnode) {
     return Ꮡnode.ᏑLocalsContainerBase;
 }
-public static ж<FunctionLikeBase> FunctionLikeData(this ж<FunctionLikeBase> Ꮡnode) { return Ꮡnode; }
+internal static ж<FunctionLikeBase> FunctionLikeData⁔(/*this*/ ж<FunctionLikeBase> Ꮡnode) { return Ꮡnode; }
 
-} partial class astᴛBodyBase {
+internal static ж<BodyBase> BodyData⁔(/*this*/ ж<BodyBase> Ꮡnode) { return Ꮡnode; }
 
-public static ж<BodyBase> BodyData(this ж<BodyBase> Ꮡnode) { return Ꮡnode; }
-
-} partial class astᴛFunctionLikeWithBodyBase {
-
-public static ж<LocalsContainerBase> LocalsContainerData(this ж<FunctionLikeWithBodyBase> Ꮡnode) {
+internal static ж<LocalsContainerBase> LocalsContainerData⁔(/*this*/ ж<FunctionLikeWithBodyBase> Ꮡnode) {
     return Ꮡnode.of(FunctionLikeWithBodyBase.ᏑLocalsContainerBase);
 }
 
-public static ж<FunctionLikeBase> FunctionLikeData(this ж<FunctionLikeWithBodyBase> Ꮡnode) {
+internal static ж<FunctionLikeBase> FunctionLikeData⁔(/*this*/ ж<FunctionLikeWithBodyBase> Ꮡnode) {
     return Ꮡnode.ᏑFunctionLikeBase;
 }
-public static ж<BodyBase> BodyData(this ж<FunctionLikeWithBodyBase> Ꮡnode) { return Ꮡnode.ᏑBodyBase; }
+internal static ж<BodyBase> BodyData⁔(/*this*/ ж<FunctionLikeWithBodyBase> Ꮡnode) { return Ꮡnode.ᏑBodyBase; }
 
-} partial class astᴛFlowNodeBase {
+internal static ж<FlowNodeBase> FlowNodeData⁔(/*this*/ ж<FlowNodeBase> Ꮡnode) { return Ꮡnode; }
 
-public static ж<FlowNodeBase> FlowNodeData(this ж<FlowNodeBase> Ꮡnode) { return Ꮡnode; }
-
-} partial class astᴛNode {
-
-public static slice<ж<Node>> JSDoc(this ж<Node> Ꮡnode, ж<SourceFile> Ꮡfile) {
+internal static slice<ж<Node>> JSDoc⁔(/*this*/ ж<Node> Ꮡnode, ж<SourceFile> Ꮡfile) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var @file = ref Ꮡfile.DerefOrNull();
 
@@ -1984,7 +1915,7 @@ public static slice<ж<Node>> JSDoc(this ж<Node> Ꮡnode, ж<SourceFile> Ꮡfil
     return @file.jsdocCache[Ꮡnode];
 }
 
-public static slice<ж<Node>> EagerJSDoc(this ж<Node> Ꮡnode, ж<SourceFile> Ꮡfile) {
+internal static slice<ж<Node>> EagerJSDoc⁔(/*this*/ ж<Node> Ꮡnode, ж<SourceFile> Ꮡfile) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var @file = ref Ꮡfile.DerefOrNull();
 
@@ -2006,9 +1937,7 @@ public static slice<ж<Node>> EagerJSDoc(this ж<Node> Ꮡnode, ж<SourceFile> �
     return @file.jsdocCache[Ꮡnode];
 }
 
-} partial class astᴛCompositeBase {
-
-internal static SubtreeFacts subtreeFactsWorker(this ж<CompositeBase> Ꮡnode, nodeData self) {
+internal static partial SubtreeFacts subtreeFactsWorker⁔(/*this*/ ж<CompositeBase> Ꮡnode, nodeData self) {
     var facts = (SubtreeFacts)Ꮡnode.Ꮡfacts.Load();
     if ((SubtreeFacts)(facts & SubtreeFactsComputed) == 0) {
         facts |= (SubtreeFacts)((SubtreeFacts)(self.computeSubtreeFacts() | SubtreeFactsComputed));
@@ -2017,19 +1946,15 @@ internal static SubtreeFacts subtreeFactsWorker(this ж<CompositeBase> Ꮡnode, 
     return (SubtreeFacts)(facts & ~SubtreeFactsComputed);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref CompositeBase node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref CompositeBase node) {
     throw panic("not implemented");
 }
 
-} partial class astᴛTypeSyntaxBase {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TypeSyntaxBase node) { return SubtreeContainsTypeScript; }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref TypeSyntaxBase node) { return SubtreeContainsTypeScript; }
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref TypeSyntaxBase node) { return SubtreeContainsTypeScript; }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref TypeSyntaxBase node) { return SubtreeContainsTypeScript; }
-
-} partial class astᴛToken {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref Token node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref Token node) {
     switch (node.Kind) {
     case var ᴛ when ᴛ == KindUsingKeyword: {
         return SubtreeContainsUsing;
@@ -2065,53 +1990,39 @@ internal static SubtreeFacts computeSubtreeFacts(this ref Token node) {
     return SubtreeFactsNone;
 }
 
-} partial class astᴛPrivateIdentifier {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref PrivateIdentifier node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref PrivateIdentifier node) {
     return SubtreeContainsClassFields;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewModifier(this ref NodeFactory f, Kind kind) {
+internal static ж<Node> NewModifier⁔(/*this*/ ref NodeFactory f, Kind kind) {
     return f.NewToken(kind);
 }
 
-} partial class astᴛDecorator {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref Decorator node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref Decorator node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript) | SubtreeContainsDecorators);
 }
 
-} partial class astᴛForInOrOfStatement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ForInOrOfStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ForInOrOfStatement node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Initializer) | propagateSubtreeFacts(node.Expression)) | propagateSubtreeFacts(node.Statement)) | core.IfElse(node.AwaitModifier != nil, SubtreeContainsForAwaitOrAsyncGenerator, SubtreeFactsNone));
 }
 
-} partial class astᴛReturnStatement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ReturnStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ReturnStatement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsForAwaitOrAsyncGenerator);
 }
 
-} partial class astᴛCatchClause {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref CatchClause node) {
-    var res = (SubtreeFacts)(ast.propagateSubtreeFacts(node.VariableDeclaration) | ast.propagateSubtreeFacts(node.Block));
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref CatchClause node) {
+    var res = (SubtreeFacts)(propagateSubtreeFacts(node.VariableDeclaration) | propagateSubtreeFacts(node.Block));
     if (node.VariableDeclaration == nil) {
         res |= (SubtreeFacts)(SubtreeContainsMissingCatchClauseVariable);
     }
     return res;
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref CatchClause node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref CatchClause node) {
     return (SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsCatchClause));
 }
 
-} partial class astᴛVariableStatement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref VariableStatement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref VariableStatement node) {
     if (node.modifiers != nil && (ModifierFlags)(node.modifiers.ModifierFlags & ModifierFlagsAmbient) != 0) {
         return SubtreeContainsTypeScript;
     } else {
@@ -2119,25 +2030,19 @@ internal static SubtreeFacts computeSubtreeFacts(this ref VariableStatement node
     }
 }
 
-} partial class astᴛVariableDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref VariableDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref VariableDeclaration node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.name) | propagateEraseableSyntaxSubtreeFacts(node.ExclamationToken)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateSubtreeFacts(node.Initializer));
 }
 
-} partial class astᴛVariableDeclarationList {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref VariableDeclarationList node) {
-    return (SubtreeFacts)(propagateNodeListSubtreeFacts(node.Declarations, ast.propagateSubtreeFacts) | core.IfElse((NodeFlags)(node.Flags & NodeFlagsUsing) != 0, SubtreeContainsUsing, SubtreeFactsNone));
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref VariableDeclarationList node) {
+    return (SubtreeFacts)(propagateNodeListSubtreeFacts(node.Declarations, propagateSubtreeFacts) | core.IfElse((NodeFlags)(node.Flags & NodeFlagsUsing) != 0, SubtreeContainsUsing, SubtreeFactsNone));
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref VariableDeclarationList node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref VariableDeclarationList node) {
     return (SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsVariableDeclarationList));
 }
 
-} partial class astᴛBindingPattern {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref BindingPattern node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref BindingPattern node) {
     switch (node.Kind) {
     case var ᴛ when ᴛ == KindObjectBindingPattern: {
         return propagateNodeListSubtreeFacts(node.Elements, propagateObjectBindingElementSubtreeFacts);
@@ -2151,53 +2056,45 @@ internal static SubtreeFacts computeSubtreeFacts(this ref BindingPattern node) {
 
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref BindingPattern node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref BindingPattern node) {
     return (SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsBindingPattern));
 }
 
-} partial class astᴛParameterDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ParameterDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ParameterDeclaration node) {
     if (node.name != nil && IsThisIdentifier(node.name)) {
         return SubtreeContainsTypeScript;
     } else {
-        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | ast.propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxSubtreeFacts(node.QuestionToken)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | ast.propagateSubtreeFacts(node.Initializer));
+        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxSubtreeFacts(node.QuestionToken)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateSubtreeFacts(node.Initializer));
     }
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref ParameterDeclaration node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ParameterDeclaration node) {
     return (SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsParameter));
 }
 
-} partial class astᴛBindingElement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref BindingElement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref BindingElement node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.PropertyName) | propagateSubtreeFacts(node.name)) | propagateSubtreeFacts(node.Initializer)) | core.IfElse(node.DotDotDotToken != nil, SubtreeContainsRestOrSpread, SubtreeFactsNone));
 }
 
-} partial class astᴛFunctionDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref FunctionDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref FunctionDeclaration node) {
     if (node.Body == nil || (ModifierFlags)(node.StatementBase.NodeBase.NodeDefault.Node.ModifierFlags() & ModifierFlagsAmbient) != 0) {
         return SubtreeContainsTypeScript;
     } else {
         var isAsync = (ModifierFlags)(node.StatementBase.NodeBase.NodeDefault.Node.ModifierFlags() & ModifierFlagsAsync) != 0;
         var isGenerator = node.AsteriskToken != nil;
-        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | ast.propagateSubtreeFacts(node.AsteriskToken)) | ast.propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, ast.propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | ast.propagateSubtreeFacts(node.Body)) | core.IfElse(isAsync && isGenerator, SubtreeContainsForAwaitOrAsyncGenerator, SubtreeFactsNone)) | core.IfElse(isAsync && !isGenerator, SubtreeContainsAnyAwait, SubtreeFactsNone));
+        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.AsteriskToken)) | propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | propagateSubtreeFacts(node.Body)) | core.IfElse(isAsync && isGenerator, SubtreeContainsForAwaitOrAsyncGenerator, SubtreeFactsNone)) | core.IfElse(isAsync && !isGenerator, SubtreeContainsAnyAwait, SubtreeFactsNone));
     }
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref FunctionDeclaration node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref FunctionDeclaration node) {
     return (SubtreeFacts)(node.StatementBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsFunction));
 }
 
-} partial class astᴛClassLikeBase {
+internal static ж<DeclarationName> Name⁔(/*this*/ ref ClassLikeBase node) { return node.name; }
 
-public static ж<DeclarationName> Name(this ref ClassLikeBase node) { return node.name; }
+internal static ж<ClassLikeBase> ClassLikeData⁔(/*this*/ ж<ClassLikeBase> Ꮡnode) { return Ꮡnode; }
 
-public static ж<ClassLikeBase> ClassLikeData(this ж<ClassLikeBase> Ꮡnode) { return Ꮡnode; }
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ClassLikeBase node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ClassLikeBase node) {
     if (node.modifiers != nil && (ModifierFlags)(node.modifiers.ModifierFlags & ModifierFlagsAmbient) != 0) {
         return SubtreeContainsTypeScript;
     } else {
@@ -2205,21 +2102,15 @@ internal static SubtreeFacts computeSubtreeFacts(this ref ClassLikeBase node) {
     }
 }
 
-} partial class astᴛClassDeclaration {
-
-internal static SubtreeFacts propagateSubtreeFacts(this ref ClassDeclaration node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ClassDeclaration node) {
     return (SubtreeFacts)(node.StatementBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsClass));
 }
 
-} partial class astᴛClassExpression {
-
-internal static SubtreeFacts propagateSubtreeFacts(this ref ClassExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ClassExpression node) {
     return (SubtreeFacts)(node.PrimaryExpressionBase.MemberExpressionBase.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsClass));
 }
 
-} partial class astᴛHeritageClause {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref HeritageClause node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref HeritageClause node) {
     switch (node.Token) {
     case var ᴛ when ᴛ == KindExtendsKeyword: {
         return propagateNodeListSubtreeFacts(node.Types, propagateSubtreeFacts);
@@ -2233,23 +2124,17 @@ internal static SubtreeFacts computeSubtreeFacts(this ref HeritageClause node) {
 
 }
 
-} partial class ast_package {
-
 public static bool IsTypeOrJSTypeAliasDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return node.Kind == KindTypeAliasDeclaration || node.Kind == KindJSTypeAliasDeclaration;
 }
 
-} partial class astᴛEnumMember {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref EnumMember node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref EnumMember node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.name) | propagateSubtreeFacts(node.Initializer)) | SubtreeContainsTypeScript);
 }
 
-} partial class astᴛEnumDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref EnumDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref EnumDeclaration node) {
     if (node.modifiers != nil && (ModifierFlags)(node.modifiers.ModifierFlags & ModifierFlagsAmbient) != 0) {
         return SubtreeContainsTypeScript;
     } else {
@@ -2257,23 +2142,19 @@ internal static SubtreeFacts computeSubtreeFacts(this ref EnumDeclaration node) 
     }
 }
 
-} partial class astᴛModuleDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ModuleDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ModuleDeclaration node) {
     if ((ModifierFlags)(node.StatementBase.NodeBase.NodeDefault.Node.ModifierFlags() & ModifierFlagsAmbient) != 0) {
         return SubtreeContainsTypeScript;
     } else {
-        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | ast.propagateSubtreeFacts(node.name)) | ast.propagateSubtreeFacts(node.Body)) | SubtreeContainsTypeScript);
+        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.name)) | propagateSubtreeFacts(node.Body)) | SubtreeContainsTypeScript);
     }
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref ModuleDeclaration node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ModuleDeclaration node) {
     return (SubtreeFacts)(node.StatementBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsModule));
 }
 
-} partial class astᴛImportEqualsDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ImportEqualsDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ImportEqualsDeclaration node) {
     if (node.IsTypeOnly || !IsExternalModuleReference(node.ModuleReference)) {
         return SubtreeContainsTypeScript;
     } else {
@@ -2281,17 +2162,13 @@ internal static SubtreeFacts computeSubtreeFacts(this ref ImportEqualsDeclaratio
     }
 }
 
-} partial class ast_package {
-
 public static bool IsImportDeclarationOrJSImportDeclaration(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return node.Kind == KindImportDeclaration || node.Kind == KindJSImportDeclaration;
 }
 
-} partial class astᴛImportSpecifier {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ImportSpecifier node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ImportSpecifier node) {
     if (node.IsTypeOnly) {
         return SubtreeContainsTypeScript;
     } else {
@@ -2299,9 +2176,7 @@ internal static SubtreeFacts computeSubtreeFacts(this ref ImportSpecifier node) 
     }
 }
 
-} partial class astᴛImportClause {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ImportClause node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ImportClause node) {
     if (node.PhaseModifier == KindTypeKeyword) {
         return SubtreeContainsTypeScript;
     } else {
@@ -2309,13 +2184,9 @@ internal static SubtreeFacts computeSubtreeFacts(this ref ImportClause node) {
     }
 }
 
-} partial class astᴛExportAssignment {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ExportAssignment node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ExportAssignment node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.Type)) | propagateSubtreeFacts(node.Expression)) | core.IfElse(node.IsExportEquals, SubtreeContainsTypeScript, SubtreeFactsNone));
 }
-
-} partial class ast_package {
 
 public static bool IsAnyExportAssignment(ж<Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
@@ -2323,15 +2194,11 @@ public static bool IsAnyExportAssignment(ж<Node> Ꮡnode) {
     return node.Kind == KindExportAssignment;
 }
 
-} partial class astᴛExportDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ExportDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ExportDeclaration node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.ExportClause)) | propagateSubtreeFacts(node.ModuleSpecifier)) | propagateSubtreeFacts(node.Attributes)) | core.IfElse(node.IsTypeOnly, SubtreeContainsTypeScript, SubtreeFactsNone));
 }
 
-} partial class astᴛExportSpecifier {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ExportSpecifier node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ExportSpecifier node) {
     if (node.IsTypeOnly) {
         return SubtreeContainsTypeScript;
     } else {
@@ -2339,83 +2206,69 @@ internal static SubtreeFacts computeSubtreeFacts(this ref ExportSpecifier node) 
     }
 }
 
-} partial class astᴛNamedMemberBase {
+internal static ж<ModifierList> Modifiers⁔(/*this*/ ref NamedMemberBase node) { return node.modifiers; }
 
-public static ж<ModifierList> Modifiers(this ref NamedMemberBase node) { return node.modifiers; }
-
-internal static void setModifiers(this ref NamedMemberBase node, ж<ModifierList> Ꮡmodifiers) {
+internal static void setModifiers⁔(/*this*/ ref NamedMemberBase node, ж<ModifierList> Ꮡmodifiers) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     node.modifiers = Ꮡmodifiers;
 }
 
-public static ж<DeclarationName> Name(this ref NamedMemberBase node) { return node.name; }
+internal static ж<DeclarationName> Name⁔(/*this*/ ref NamedMemberBase node) { return node.name; }
 
-} partial class astᴛConstructorDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ConstructorDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ConstructorDeclaration node) {
     if (node.Body == nil) {
         return SubtreeContainsTypeScript;
     } else {
-        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, ast.propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | ast.propagateSubtreeFacts(node.Body));
+        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | propagateSubtreeFacts(node.Body));
     }
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref ConstructorDeclaration node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ConstructorDeclaration node) {
     return (SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsConstructor));
 }
 
-} partial class astᴛAccessorDeclarationBase {
+internal static void IsAccessorDeclaration⁔(/*this*/ ref AccessorDeclarationBase node) { }
 
-public static void IsAccessorDeclaration(this ref AccessorDeclarationBase node) { }
-
-internal static SubtreeFacts computeSubtreeFacts(this ref AccessorDeclarationBase node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref AccessorDeclarationBase node) {
     if (node.Body == nil) {
         return SubtreeContainsTypeScript;
     } else {
-        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | ast.propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, ast.propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | ast.propagateSubtreeFacts(node.Body));
+        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | propagateSubtreeFacts(node.Body));
     }
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref AccessorDeclarationBase node) {
-    return (SubtreeFacts)((SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsAccessor)) | ast.propagateSubtreeFacts(node.name));
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref AccessorDeclarationBase node) {
+    return (SubtreeFacts)((SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsAccessor)) | propagateSubtreeFacts(node.name));
 }
 
-} partial class astᴛMethodDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref MethodDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref MethodDeclaration node) {
     if (node.Body == nil) {
         return SubtreeContainsTypeScript;
     } else {
         var isAsync = node.modifiers != nil && (ModifierFlags)(node.modifiers.ModifierFlags & ModifierFlagsAsync) != 0;
         var isGenerator = node.AsteriskToken != nil;
-        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | ast.propagateSubtreeFacts(node.AsteriskToken)) | ast.propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxSubtreeFacts(node.PostfixToken)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, ast.propagateSubtreeFacts)) | ast.propagateSubtreeFacts(node.Body)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | core.IfElse(isAsync && isGenerator, SubtreeContainsForAwaitOrAsyncGenerator, SubtreeFactsNone)) | core.IfElse(isAsync && !isGenerator, SubtreeContainsAnyAwait, SubtreeFactsNone));
+        return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.AsteriskToken)) | propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxSubtreeFacts(node.PostfixToken)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, propagateSubtreeFacts)) | propagateSubtreeFacts(node.Body)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | core.IfElse(isAsync && isGenerator, SubtreeContainsForAwaitOrAsyncGenerator, SubtreeFactsNone)) | core.IfElse(isAsync && !isGenerator, SubtreeContainsAnyAwait, SubtreeFactsNone));
     }
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref MethodDeclaration node) {
-    return (SubtreeFacts)((SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsMethod)) | ast.propagateSubtreeFacts(node.name));
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref MethodDeclaration node) {
+    return (SubtreeFacts)((SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsMethod)) | propagateSubtreeFacts(node.name));
 }
 
-} partial class astᴛPropertyDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref PropertyDeclaration node) {
-    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | ast.propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxSubtreeFacts(node.PostfixToken)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | ast.propagateSubtreeFacts(node.Initializer)) | SubtreeContainsClassFields);
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref PropertyDeclaration node) {
+    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxSubtreeFacts(node.PostfixToken)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateSubtreeFacts(node.Initializer)) | SubtreeContainsClassFields);
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref PropertyDeclaration node) {
-    return (SubtreeFacts)((SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsProperty)) | ast.propagateSubtreeFacts(node.name));
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref PropertyDeclaration node) {
+    return (SubtreeFacts)((SubtreeFacts)(node.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsProperty)) | propagateSubtreeFacts(node.name));
 }
 
-} partial class astᴛClassStaticBlockDeclaration {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ClassStaticBlockDeclaration node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ClassStaticBlockDeclaration node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.Body)) | SubtreeContainsClassFields);
 }
 
-} partial class astᴛKeywordExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref KeywordExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref KeywordExpression node) {
     switch (node.Kind) {
     case var ᴛ when ᴛ == KindThisKeyword: {
         return SubtreeContainsLexicalThis;
@@ -2427,34 +2280,24 @@ internal static SubtreeFacts computeSubtreeFacts(this ref KeywordExpression node
     return SubtreeFactsNone;
 }
 
-} partial class astᴛLiteralLikeNodeBase {
+internal static ж<LiteralLikeNodeBase> LiteralLikeData⁔(/*this*/ ж<LiteralLikeNodeBase> Ꮡnode) { return Ꮡnode; }
 
-public static ж<LiteralLikeNodeBase> LiteralLikeData(this ж<LiteralLikeNodeBase> Ꮡnode) { return Ꮡnode; }
-
-} partial class astᴛBigIntLiteral {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref BigIntLiteral node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref BigIntLiteral node) {
     return SubtreeFactsNone;
 }
 
-} partial class astᴛIdentifier {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref Identifier node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref Identifier node) {
     return SubtreeContainsIdentifier;
 }
 
-} partial class astᴛNoSubstitutionTemplateLiteral {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref NoSubstitutionTemplateLiteral node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NoSubstitutionTemplateLiteral node) {
     if ((TokenFlags)(node.TemplateFlags & TokenFlagsContainsInvalidEscape) != 0) {
         return SubtreeContainsInvalidTemplateEscape;
     }
     return SubtreeFactsNone;
 }
 
-} partial class astᴛBinaryExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref BinaryExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref BinaryExpression node) {
     var facts = (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.Left)) | propagateSubtreeFacts(node.Type)) | propagateSubtreeFacts(node.OperatorToken)) | propagateSubtreeFacts(node.Right)) | core.IfElse(node.OperatorToken.Kind == KindInKeyword && IsPrivateIdentifier(node.Left), (SubtreeFacts)(SubtreeContainsClassFields | SubtreeContainsPrivateIdentifierInExpression), SubtreeFactsNone));
     if (node.OperatorToken.Kind == KindEqualsToken) {
         if ((IsObjectLiteralExpression(node.Left) || IsArrayLiteralExpression(node.Left)) && ContainsObjectRestOrSpread(node.Left)) {
@@ -2464,179 +2307,135 @@ internal static SubtreeFacts computeSubtreeFacts(this ref BinaryExpression node)
     return facts;
 }
 
-internal static void setModifiers(this ref BinaryExpression node, ж<ModifierList> Ꮡmodifiers) {
+internal static void setModifiers⁔(/*this*/ ref BinaryExpression node, ж<ModifierList> Ꮡmodifiers) {
     ref var modifiers = ref Ꮡmodifiers.DerefOrNull();
 
     node.modifiers = Ꮡmodifiers;
 }
 
-} partial class astᴛYieldExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref YieldExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref YieldExpression node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsForAwaitOrAsyncGenerator);
 }
 
-} partial class astᴛArrowFunction {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ArrowFunction node) {
-    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, ast.propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | ast.propagateSubtreeFacts(node.Body)) | core.IfElse((ModifierFlags)(node.ExpressionBase.NodeBase.NodeDefault.Node.ModifierFlags() & ModifierFlagsAsync) != 0, SubtreeContainsAnyAwait, SubtreeFactsNone));
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ArrowFunction node) {
+    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | propagateSubtreeFacts(node.Body)) | core.IfElse((ModifierFlags)(node.ExpressionBase.NodeBase.NodeDefault.Node.ModifierFlags() & ModifierFlagsAsync) != 0, SubtreeContainsAnyAwait, SubtreeFactsNone));
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref ArrowFunction node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ArrowFunction node) {
     return (SubtreeFacts)(node.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsArrowFunction));
 }
 
-} partial class astᴛFunctionExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref FunctionExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref FunctionExpression node) {
     var isAsync = node.modifiers != nil && (ModifierFlags)(node.modifiers.ModifierFlags & ModifierFlagsAsync) != 0;
     var isGenerator = node.AsteriskToken != nil;
-    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | ast.propagateSubtreeFacts(node.AsteriskToken)) | ast.propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, ast.propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | ast.propagateSubtreeFacts(node.Body)) | core.IfElse(isAsync && isGenerator, SubtreeContainsForAwaitOrAsyncGenerator, SubtreeFactsNone)) | core.IfElse(isAsync && !isGenerator, SubtreeContainsAnyAwait, SubtreeFactsNone));
+    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateModifierListSubtreeFacts(node.modifiers) | propagateSubtreeFacts(node.AsteriskToken)) | propagateSubtreeFacts(node.name)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeParameters)) | propagateNodeListSubtreeFacts(node.Parameters, propagateSubtreeFacts)) | propagateEraseableSyntaxSubtreeFacts(node.Type)) | propagateEraseableSyntaxSubtreeFacts(node.FullSignature)) | propagateSubtreeFacts(node.Body)) | core.IfElse(isAsync && isGenerator, SubtreeContainsForAwaitOrAsyncGenerator, SubtreeFactsNone)) | core.IfElse(isAsync && !isGenerator, SubtreeContainsAnyAwait, SubtreeFactsNone));
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref FunctionExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref FunctionExpression node) {
     return (SubtreeFacts)(node.PrimaryExpressionBase.MemberExpressionBase.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsFunction));
 }
 
-} partial class astᴛAsExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref AsExpression node) {
-    return (SubtreeFacts)(ast.propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript);
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref AsExpression node) {
+    return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript);
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref AsExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref AsExpression node) {
     return (SubtreeFacts)(node.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsOuterExpression));
 }
 
-} partial class astᴛSatisfiesExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref SatisfiesExpression node) {
-    return (SubtreeFacts)(ast.propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript);
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref SatisfiesExpression node) {
+    return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript);
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref SatisfiesExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref SatisfiesExpression node) {
     return (SubtreeFacts)(node.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsOuterExpression));
 }
 
-} partial class astᴛPropertyAccessExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref PropertyAccessExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref PropertyAccessExpression node) {
     var privateName = SubtreeFactsNone;
     if (!IsIdentifier(node.name)) {
         privateName = SubtreeContainsPrivateIdentifierInExpression;
     }
-    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(ast.propagateSubtreeFacts(node.Expression) | ast.propagateSubtreeFacts(node.QuestionDotToken)) | ast.propagateSubtreeFacts(node.name)) | privateName);
+    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.QuestionDotToken)) | propagateSubtreeFacts(node.name)) | privateName);
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref PropertyAccessExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref PropertyAccessExpression node) {
     return (SubtreeFacts)(node.MemberExpressionBase.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsPropertyAccess));
 }
 
-} partial class astᴛElementAccessExpression {
-
-internal static SubtreeFacts propagateSubtreeFacts(this ref ElementAccessExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ElementAccessExpression node) {
     return (SubtreeFacts)(node.MemberExpressionBase.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsElementAccess));
 }
 
-} partial class astᴛCallExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref CallExpression node) {
-    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(ast.propagateSubtreeFacts(node.Expression) | ast.propagateSubtreeFacts(node.QuestionDotToken)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments)) | propagateNodeListSubtreeFacts(node.Arguments, ast.propagateSubtreeFacts)) | core.IfElse(node.Expression.Kind == KindImportKeyword, SubtreeContainsDynamicImport, SubtreeFactsNone));
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref CallExpression node) {
+    return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateSubtreeFacts(node.QuestionDotToken)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments)) | propagateNodeListSubtreeFacts(node.Arguments, propagateSubtreeFacts)) | core.IfElse(node.Expression.Kind == KindImportKeyword, SubtreeContainsDynamicImport, SubtreeFactsNone));
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref CallExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref CallExpression node) {
     return (SubtreeFacts)(node.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsCall));
 }
 
-} partial class astᴛNewExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref NewExpression node) {
-    return (SubtreeFacts)((SubtreeFacts)(ast.propagateSubtreeFacts(node.Expression) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments)) | propagateNodeListSubtreeFacts(node.Arguments, ast.propagateSubtreeFacts));
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NewExpression node) {
+    return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments)) | propagateNodeListSubtreeFacts(node.Arguments, propagateSubtreeFacts));
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref NewExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref NewExpression node) {
     return (SubtreeFacts)(node.PrimaryExpressionBase.MemberExpressionBase.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsNew));
 }
 
-} partial class astᴛMetaProperty {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref MetaProperty node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref MetaProperty node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.name) & ~SubtreeContainsIdentifier);
 }
 
-} partial class astᴛNonNullExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref NonNullExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref NonNullExpression node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript);
 }
 
-} partial class astᴛSpreadElement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref SpreadElement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref SpreadElement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsRestOrSpread);
 }
 
-} partial class astᴛTaggedTemplateExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref TaggedTemplateExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TaggedTemplateExpression node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Tag) | propagateSubtreeFacts(node.QuestionDotToken)) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments)) | propagateSubtreeFacts(node.Template));
 }
 
-} partial class astᴛArrayLiteralExpression {
-
-internal static SubtreeFacts propagateSubtreeFacts(this ref ArrayLiteralExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ArrayLiteralExpression node) {
     return (SubtreeFacts)(node.PrimaryExpressionBase.MemberExpressionBase.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsArrayLiteral));
 }
 
-} partial class astᴛObjectLiteralExpression {
-
-internal static SubtreeFacts propagateSubtreeFacts(this ref ObjectLiteralExpression node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref ObjectLiteralExpression node) {
     return (SubtreeFacts)(node.PrimaryExpressionBase.MemberExpressionBase.LeftHandSideExpressionBase.UpdateExpressionBase.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsObjectLiteral));
 }
 
-} partial class astᴛSpreadAssignment {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref SpreadAssignment node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref SpreadAssignment node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsESObjectRestOrSpread) | SubtreeContainsObjectRestOrSpread);
 }
 
-} partial class astᴛPropertyAssignment {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref PropertyAssignment node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref PropertyAssignment node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.name) | propagateSubtreeFacts(node.Type)) | propagateSubtreeFacts(node.Initializer));
 }
 
-} partial class astᴛShorthandPropertyAssignment {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ShorthandPropertyAssignment node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ShorthandPropertyAssignment node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.name) | propagateSubtreeFacts(node.Type)) | propagateSubtreeFacts(node.ObjectAssignmentInitializer)) | SubtreeContainsTypeScript);
 }
 
-} partial class astᴛAwaitExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref AwaitExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref AwaitExpression node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsAwait) | SubtreeContainsAnyAwait) | SubtreeContainsForAwaitOrAsyncGenerator);
 }
 
-} partial class astᴛTypeAssertion {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref TypeAssertion node) {
-    return (SubtreeFacts)(ast.propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript);
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TypeAssertion node) {
+    return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsTypeScript);
 }
 
-internal static SubtreeFacts propagateSubtreeFacts(this ref TypeAssertion node) {
+internal static SubtreeFacts propagateSubtreeFacts⁔(/*this*/ ref TypeAssertion node) {
     return (SubtreeFacts)(node.UnaryExpressionBase.ExpressionBase.NodeBase.NodeDefault.SubtreeFacts() & ~((SubtreeFacts)SubtreeExclusionsOuterExpression));
 }
 
-} partial class astᴛExpressionWithTypeArguments {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref ExpressionWithTypeArguments node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref ExpressionWithTypeArguments node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments));
 }
 
-} partial class astᴛNode {
-
-public static (coreꓸResolutionMode, bool) GetResolutionModeOverride(this ж<ImportAttributesNode> Ꮡnode, Funcꓸꓸꓸ<ж<Node>, ж<diagnostics.Message>, any, bool> grammarErrorOnNode) {
+internal static (coreꓸResolutionMode, bool) GetResolutionModeOverride⁔(/*this*/ ж<ImportAttributesNode> Ꮡnode, Funcꓸꓸꓸ<ж<Node>, ж<diagnostics.Message>, any, bool> grammarErrorOnNode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (Ꮡnode == nil) {
@@ -2645,7 +2444,7 @@ public static (coreꓸResolutionMode, bool) GetResolutionModeOverride(this ж<Im
 
     var attributes = node.AsImportAttributes().Value.Attributes;
 
-    var attribute = core.Find(attributes.Nodes, (ж<Node> attributeΔ1) => attributeΔ1.Name().Text() == "resolution-mode"u8);
+    var attribute = core.Find(attributes.Nodes, [GoFunc("(*Node).GetResolutionModeOverride.func1")] (ж<Node> attributeΔ1) => attributeΔ1.Name().Text() == "resolution-mode"u8);
     if (attribute == nil) {
         return (core.ResolutionModeNone, false);
     }
@@ -2667,128 +2466,90 @@ public static (coreꓸResolutionMode, bool) GetResolutionModeOverride(this ж<Im
     }
 }
 
-} partial class astᴛTemplateLiteralLikeNodeBase {
-
-public static ж<LiteralLikeNodeBase> LiteralLikeData(this ж<TemplateLiteralLikeNodeBase> Ꮡnode) {
+internal static ж<LiteralLikeNodeBase> LiteralLikeData⁔(/*this*/ ж<TemplateLiteralLikeNodeBase> Ꮡnode) {
     return Ꮡnode.ᏑLiteralLikeNodeBase;
 }
 
-public static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData(this ж<TemplateLiteralLikeNodeBase> Ꮡnode) {
+internal static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData⁔(/*this*/ ж<TemplateLiteralLikeNodeBase> Ꮡnode) {
     return Ꮡnode;
 }
 
-} partial class astᴛTemplateHead {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref TemplateHead node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TemplateHead node) {
     if ((TokenFlags)(node.TemplateFlags & TokenFlagsContainsInvalidEscape) != 0) {
         return SubtreeContainsInvalidTemplateEscape;
     }
     return SubtreeFactsNone;
 }
 
-} partial class astᴛTemplateMiddle {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref TemplateMiddle node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TemplateMiddle node) {
     if ((TokenFlags)(node.TemplateFlags & TokenFlagsContainsInvalidEscape) != 0) {
         return SubtreeContainsInvalidTemplateEscape;
     }
     return SubtreeFactsNone;
 }
 
-} partial class astᴛTemplateTail {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref TemplateTail node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref TemplateTail node) {
     if ((TokenFlags)(node.TemplateFlags & TokenFlagsContainsInvalidEscape) != 0) {
         return SubtreeContainsInvalidTemplateEscape;
     }
     return SubtreeFactsNone;
 }
 
-} partial class astᴛJsxElement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxElement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxElement node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.OpeningElement) | propagateNodeListSubtreeFacts(node.Children, propagateSubtreeFacts)) | propagateSubtreeFacts(node.ClosingElement)) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxAttributes {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxAttributes node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxAttributes node) {
     return (SubtreeFacts)(propagateNodeListSubtreeFacts(node.Properties, propagateSubtreeFacts) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxNamespacedName {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxNamespacedName node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxNamespacedName node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.Namespace) | propagateSubtreeFacts(node.name)) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxOpeningElement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxOpeningElement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxOpeningElement node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.TagName) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments)) | propagateSubtreeFacts(node.Attributes)) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxSelfClosingElement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxSelfClosingElement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxSelfClosingElement node) {
     return (SubtreeFacts)((SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.TagName) | propagateEraseableSyntaxListSubtreeFacts(node.TypeArguments)) | propagateSubtreeFacts(node.Attributes)) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxFragment {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxFragment node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxFragment node) {
     return (SubtreeFacts)(propagateNodeListSubtreeFacts(node.Children, propagateSubtreeFacts) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxOpeningFragment {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxOpeningFragment node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxOpeningFragment node) {
     return SubtreeContainsJsx;
 }
 
-} partial class astᴛJsxClosingFragment {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxClosingFragment node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxClosingFragment node) {
     return SubtreeContainsJsx;
 }
 
-} partial class astᴛJsxAttribute {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxAttribute node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxAttribute node) {
     return (SubtreeFacts)((SubtreeFacts)(propagateSubtreeFacts(node.name) | propagateSubtreeFacts(node.Initializer)) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxSpreadAttribute {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxSpreadAttribute node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxSpreadAttribute node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxClosingElement {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxClosingElement node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxClosingElement node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.TagName) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxExpression {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxExpression node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxExpression node) {
     return (SubtreeFacts)(propagateSubtreeFacts(node.Expression) | SubtreeContainsJsx);
 }
 
-} partial class astᴛJsxText {
-
-internal static SubtreeFacts computeSubtreeFacts(this ref JsxText node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref JsxText node) {
     return SubtreeContainsJsx;
 }
 
-} partial class astᴛNode {
-
-public static bool IsJSDoc(this ref Node node) {
+internal static bool IsJSDoc⁔(/*this*/ ref Node node) {
     return node.Kind == KindJSDoc;
 }
-
-} partial class ast_package {
 
 partial struct PatternAmbientModule {
     public core.Pattern Pattern;
@@ -2834,38 +2595,33 @@ public static ж<SourceFileDataKey<T>> NewSourceFileDataKey<T>() {
 public static T GetOrComputeSourceFileData<T>(ж<SourceFile> @file, ж<SourceFileDataKey<T>> key, Func<ж<SourceFile>, T> compute) {
     var cell = getSourceFileDataCell(@file, key);
     var cellʗ1 = cell;
-    cell.Ꮡonce.Do(() => {
+    cell.Ꮡonce.Do([GoFunc("GetOrComputeSourceFileData[...].func1")] () => {
         cellʗ1.value = compute(@file);
     });
-    return cell.value;
+    return cell.value.ΔCopy();
 }
 
-internal static ж<sourceFileDataCell<T>> getSourceFileDataCell<T>(ж<SourceFile> Ꮡfile, ж<SourceFileDataKey<T>> Ꮡkey) {
-    GoFrame ᒐ = default;
-    try {
-        ref var @file = ref Ꮡfile.DerefOrNull();
-        ref var key = ref Ꮡkey.DerefOrNull();
+internal static ж<sourceFileDataCell<T>> getSourceFileDataCell<T>(ж<SourceFile> Ꮡfile, ж<SourceFileDataKey<T>> Ꮡkey) { GoFrame ᒐ = default; try {
+    ref var @file = ref Ꮡfile.DerefOrNull();
+    ref var key = ref Ꮡkey.DerefOrNull();
 
-        if (Ꮡkey == nil || key.key == 0) {
-            throw panic("invalid SourceFileDataKey; use NewSourceFileDataKey");
-        }
-
-        @file.dataMu.Lock();
-        defer(Ꮡfile.ᏑdataMu.Unlock, ref ᒐ);
-
-        if (@file.data == nil) {
-            @file.data = new map<sourceFileDataKey, any>();
-        }
-        var (cellΔ1, ok) = @file.data[key.key, ꟷ]; if (ok) {
-            return cellΔ1._<ж<sourceFileDataCell<T>>>();
-        }
-        var cell = Ꮡ(new sourceFileDataCell<T>());
-        @file.data[key.key] = cell.OrTypedNil();
-        return cell;
+    if (Ꮡkey == nil || key.key == 0) {
+        throw panic("invalid SourceFileDataKey; use NewSourceFileDataKey");
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    @file.dataMu.Lock();
+    defer(Ꮡfile.ᏑdataMu.Unlock, ref ᒐ);
+
+    if (@file.data == nil) {
+        @file.data = new map<sourceFileDataKey, any>();
+    }
+    var (cellΔ1, ok) = @file.data[key.key, ꟷ]; if (ok) {
+        return cellΔ1._<ж<sourceFileDataCell<T>>>();
+    }
+    var cell = Ꮡ(new sourceFileDataCell<T>());
+    @file.data[key.key] = cell.OrTypedNil();
+    return cell;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 partial struct CheckJsDirective {
     public bool Enabled;
@@ -2942,9 +2698,7 @@ partial struct SourceFile {
     internal ж<PositionMap> positionMap;
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> NewSourceFile(this ref NodeFactory f, SourceFileParseOptions opts, @string text, ж<NodeList> statements, ж<TokenNode> endOfFileToken) {
+internal static ж<Node> NewSourceFile⁔(/*this*/ ref NodeFactory f, SourceFileParseOptions opts, @string text, ж<NodeList> statements, ж<TokenNode> endOfFileToken) {
     if (tspath.GetEncodedRootLength(opts.FileName) == 0 || opts.FileName != tspath.NormalizePath(opts.FileName)) {
         throw panic(fmt.Sprintf("fileName should be normalized and absolute: %q"u8, opts.FileName));
     }
@@ -2957,63 +2711,59 @@ public static ж<Node> NewSourceFile(this ref NodeFactory f, SourceFileParseOpti
     return f.newNode(KindSourceFile, new SourceFileжnodeData(data));
 }
 
-} partial class astᴛSourceFile {
-
-public static SourceFileParseOptions ParseOptions(this ref SourceFile node) {
+internal static SourceFileParseOptions ParseOptions⁔(/*this*/ ref SourceFile node) {
     return node.parseOptions;
 }
 
-public static @string Text(this ref SourceFile node) {
+internal static @string Text⁔(/*this*/ ref SourceFile node) {
     return node.text;
 }
 
-public static @string OriginalText(this ref SourceFile node) {
+internal static @string OriginalText⁔(/*this*/ ref SourceFile node) {
     if (node.ContentMapper() != ""u8) {
         return node.contentMapperInfo.OriginalText;
     }
     return node.text;
 }
 
-public static @string OriginalFileName(this ref SourceFile node) {
+internal static @string OriginalFileName⁔(/*this*/ ref SourceFile node) {
     var canonical = node.CanonicalSourceFile(); if (canonical != nil) {
         return canonical.FileName();
     }
     return node.FileName();
 }
 
-public static ж<spanmap.SpanMap> SpanMap(this ref SourceFile node) {
+internal static ж<spanmap.SpanMap> SpanMap⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return default;
     }
     return node.contentMapperInfo.SpanMap;
 }
 
-public static @string ContentMapper(this ref SourceFile node) {
+internal static @string ContentMapper⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return "";
     }
     return node.contentMapperInfo.ContentMapper;
 }
 
-public static bool IsContentMapperFailureStub(this ref SourceFile node) {
+internal static bool IsContentMapperFailureStub⁔(/*this*/ ref SourceFile node) {
     return node.ContentMapper() != ""u8 && node.SpanMap() == nil;
 }
 
-public static @string ContentMapperTransformIdentity(this ref SourceFile node) {
+internal static @string ContentMapperTransformIdentity⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return "";
     }
     return node.contentMapperInfo.TransformIdentity;
 }
 
-public static @string VirtualFileName(this ref SourceFile node) {
+internal static @string VirtualFileName⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return "";
     }
     return node.contentMapperInfo.VirtualFileName;
 }
-
-} partial class ast_package {
 
 partial struct MappedDiagnosticDirectivePolicy /*num:uint8*/;
 
@@ -3041,16 +2791,14 @@ partial struct ContentMapperSourceFileInfo {
     public ж<SourceFile> CanonicalSourceFile;
 }
 
-} partial class astᴛSourceFile {
-
-public static SourceFileParseOptions ContentMapperParseOptions(this ref SourceFile node) {
+internal static SourceFileParseOptions ContentMapperParseOptions⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return new SourceFileParseOptions();
     }
     return node.contentMapperInfo.ParseOptions;
 }
 
-public static void SetContentMapperInfo(this ref SourceFile node, ContentMapperSourceFileInfo infoʗp) {
+internal static void SetContentMapperInfo⁔(/*this*/ ref SourceFile node, ContentMapperSourceFileInfo infoʗp) {
     ref var info = ref heap(infoʗp, out var Ꮡinfo);
 
     if (node.contentMapperInfo != nil) {
@@ -3059,159 +2807,151 @@ public static void SetContentMapperInfo(this ref SourceFile node, ContentMapperS
     node.contentMapperInfo = Ꮡinfo;
 }
 
-public static slice<MappedDiagnosticDirective> DiagnosticDirectives(this ref SourceFile node) {
+internal static slice<MappedDiagnosticDirective> DiagnosticDirectives⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return default;
     }
     return node.contentMapperInfo.DiagnosticDirectives;
 }
 
-public static slice<ж<SourceFile>> SupplementalSourceFiles(this ref SourceFile node) {
+internal static slice<ж<SourceFile>> SupplementalSourceFiles⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return default;
     }
     return node.contentMapperInfo.SupplementalSourceFiles;
 }
 
-public static ж<SourceFile> CanonicalSourceFile(this ref SourceFile node) {
+internal static ж<SourceFile> CanonicalSourceFile⁔(/*this*/ ref SourceFile node) {
     if (node.contentMapperInfo == nil) {
         return default;
     }
     return node.contentMapperInfo.CanonicalSourceFile;
 }
 
-public static bool IsContentMapperSupplemental(this ref SourceFile node) {
+internal static bool IsContentMapperSupplemental⁔(/*this*/ ref SourceFile node) {
     return node.CanonicalSourceFile() != nil;
 }
 
-public static bool HasIdentifier(this ж<SourceFile> Ꮡfile, @string name) {
-    Ꮡfile.ᏑidentifiersOnce.Do(() => {
+internal static bool HasIdentifier⁔(/*this*/ ж<SourceFile> Ꮡfile, @string name) {
+    Ꮡfile.ᏑidentifiersOnce.Do([GoFunc("(*SourceFile).HasIdentifier.func1")] () => {
         Ꮡfile.Value.identifiers = collectIdentifiersForSourceFile(Ꮡfile);
     });
     return Ꮡfile.Ꮡidentifiers.Has(name);
 }
 
-} partial class ast_package {
-
 internal static collections.Set<@string> collectIdentifiersForSourceFile(ж<SourceFile> sourceFile) {
     collections.Set<@string> identifiers = default;
     ref var collect = ref heap<Func<ж<Node>, bool>>(out var Ꮡcollect);
-    collect = (ж<Node> node) => {
+    collect = [GoFunc("collectIdentifiersForSourceFile.func1")] (ж<Node> node) => {
         switch (node.Kind) {
         case var ᴛ when ᴛ == KindIdentifier || ᴛ == KindPrivateIdentifier || ᴛ == KindStringLiteral || ᴛ == KindNumericLiteral || ᴛ == KindBigIntLiteral || ᴛ == KindNoSubstitutionTemplateLiteral: {
             identifiers.Add(node.Text());
             break;
         }}
 
-        node.ForEachChild(Ꮡcollect.ValueSlot);
+        node.ForEachChild((Ꮡcollect.ValueSlot is {} fnᴛ1 ? new Visitor(fnᴛ1) : null));
         return false;
     };
-    collect(sourceFile.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode());
+    collect(sourceFile.of(SourceFile.ᏑNodeDefault).AsNode());
     return identifiers;
 }
 
-} partial class astᴛSourceFile {
-
-public static @string FileName(this ref SourceFile node) {
+internal static @string FileName⁔(/*this*/ ref SourceFile node) {
     return node.parseOptions.FileName;
 }
 
-public static tspath.Path Path(this ref SourceFile node) {
+internal static tspath.Path Path⁔(/*this*/ ref SourceFile node) {
     return node.parseOptions.Path;
 }
 
-public static slice<ж<LiteralLikeNode>> Imports(this ref SourceFile node) {
+internal static slice<ж<LiteralLikeNode>> Imports⁔(/*this*/ ref SourceFile node) {
     return node.imports;
 }
 
-public static slice<ж<Diagnostic>> Diagnostics(this ref SourceFile node) {
+internal static slice<ж<Diagnostic>> Diagnostics⁔(/*this*/ ref SourceFile node) {
     return node.diagnostics;
 }
 
-public static void SetDiagnostics(this ref SourceFile node, slice<ж<Diagnostic>> diags) {
+internal static void SetDiagnostics⁔(/*this*/ ref SourceFile node, slice<ж<Diagnostic>> diags) {
     node.diagnostics = diags;
 }
 
-public static slice<ж<Diagnostic>> JSDiagnostics(this ref SourceFile node) {
+internal static slice<ж<Diagnostic>> JSDiagnostics⁔(/*this*/ ref SourceFile node) {
     return node.jsDiagnostics;
 }
 
-public static void SetJSDiagnostics(this ref SourceFile node, slice<ж<Diagnostic>> diags) {
+internal static void SetJSDiagnostics⁔(/*this*/ ref SourceFile node, slice<ж<Diagnostic>> diags) {
     node.jsDiagnostics = diags;
 }
 
-public static slice<ж<Diagnostic>> JSDocDiagnostics(this ref SourceFile node) {
+internal static slice<ж<Diagnostic>> JSDocDiagnostics⁔(/*this*/ ref SourceFile node) {
     return node.jsdocDiagnostics;
 }
 
-public static void SetJSDocDiagnostics(this ref SourceFile node, slice<ж<Diagnostic>> diags) {
+internal static void SetJSDocDiagnostics⁔(/*this*/ ref SourceFile node, slice<ж<Diagnostic>> diags) {
     node.jsdocDiagnostics = diags;
 }
 
-public static void SetJSDocCache(this ref SourceFile node, map<ж<Node>, slice<ж<Node>>> cache) {
+internal static void SetJSDocCache⁔(/*this*/ ref SourceFile node, map<ж<Node>, slice<ж<Node>>> cache) {
     node.jsdocCache = cache;
 }
 
-public static void SetHasLazyJSDoc(this ref SourceFile node, bool lazy) {
+internal static void SetHasLazyJSDoc⁔(/*this*/ ref SourceFile node, bool lazy) {
     node.hasLazyJSDoc = lazy;
 }
 
-internal static slice<ж<Node>> resolveJSDoc(this ж<SourceFile> Ꮡnode, ж<Node> n) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var node = ref Ꮡnode.DerefOrNull();
+internal static slice<ж<Node>> resolveJSDoc⁔(/*this*/ ж<SourceFile> Ꮡnode, ж<Node> n) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-        if (parseJSDocForNode == nil) {
-            throw panic("resolveJSDoc called but parseJSDocForNode is not registered; ensure the parser package is imported");
-        }
-        Ꮡnode.ᏑjsdocMu.RLock();
-        if (node.jsdocCache[n, ꟷ] is (var jsdocsΔ1, true)) {
-            Ꮡnode.ᏑjsdocMu.RUnlock();
-            return jsdocsΔ1;
-        }
-        Ꮡnode.ᏑjsdocMu.RUnlock();
-
-        Ꮡnode.ᏑjsdocMu.Lock();
-        ᒐd1 = true;
-        if (node.jsdocCache[n, ꟷ] is (var jsdocsΔ2, true)) {
-            return jsdocsΔ2;
-        }
-        var jsdocs = parseJSDocForNode(Ꮡnode, n);
-        if (node.jsdocCache == nil) {
-            node.jsdocCache = new map<ж<Node>, slice<ж<Node>>>();
-        }
-        node.jsdocCache[n] = jsdocs;
-        return jsdocs;
+    if (parseJSDocForNode == nil) {
+        throw panic("resolveJSDoc called but parseJSDocForNode is not registered; ensure the parser package is imported");
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡnode.ᏑjsdocMu.Unlock(); ᒐ.Run(); }
-}
+    Ꮡnode.ᏑjsdocMu.RLock();
+    if (node.jsdocCache[n, ꟷ] is (var jsdocsΔ1, true)) {
+        Ꮡnode.ᏑjsdocMu.RUnlock();
+        return jsdocsΔ1;
+    }
+    Ꮡnode.ᏑjsdocMu.RUnlock();
 
-public static slice<ж<Diagnostic>> BindDiagnostics(this ref SourceFile node) {
+    Ꮡnode.ᏑjsdocMu.Lock();
+    /* defer node.jsdocMu.Unlock() */ ᒐd1 = true;
+    if (node.jsdocCache[n, ꟷ] is (var jsdocsΔ2, true)) {
+        return jsdocsΔ2;
+    }
+    var jsdocs = parseJSDocForNode(Ꮡnode, n);
+    if (node.jsdocCache == nil) {
+        node.jsdocCache = new map<ж<Node>, slice<ж<Node>>>();
+    }
+    node.jsdocCache[n] = jsdocs;
+    return jsdocs;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡnode.ᏑjsdocMu.Unlock(); ᒐ.Run(); } }
+
+internal static slice<ж<Diagnostic>> BindDiagnostics⁔(/*this*/ ref SourceFile node) {
     return node.bindDiagnostics;
 }
 
-public static void SetBindDiagnostics(this ref SourceFile node, slice<ж<Diagnostic>> diags) {
+internal static void SetBindDiagnostics⁔(/*this*/ ref SourceFile node, slice<ж<Diagnostic>> diags) {
     node.bindDiagnostics = diags;
 }
 
-public static bool ForEachChild(this ref SourceFile node, Func<ж<Node>, bool> v) {
+internal static bool ForEachChild⁔(/*this*/ ref SourceFile node, Visitor v) {
     return visitNodeList(v, node.Statements) || visit(v, node.EndOfFileToken);
 }
 
-public static ж<Node> VisitEachChild(this ж<SourceFile> Ꮡnode, ж<NodeVisitor> Ꮡv) {
+internal static ж<Node> VisitEachChild⁔(/*this*/ ж<SourceFile> Ꮡnode, ж<NodeVisitor> Ꮡv) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateSourceFile(Ꮡnode, Ꮡv.visitTopLevelStatements(node.Statements), Ꮡv.visitToken(node.EndOfFileToken));
+    var evalᴛ1 = Ꮡv.visitTopLevelStatements(node.Statements);
+    var evalᴛ2 = Ꮡv.visitToken(node.EndOfFileToken);
+    return v.Factory.UpdateSourceFile(Ꮡnode, evalᴛ1, evalᴛ2);
 }
 
-public static bool IsJS(this ж<SourceFile> Ꮡnode) {
+internal static bool IsJS⁔(/*this*/ ж<SourceFile> Ꮡnode) {
     return IsSourceFileJS(Ꮡnode);
 }
 
-internal static void copyFrom(this ref SourceFile node, ж<SourceFile> Ꮡother) {
+internal static void copyFrom⁔(/*this*/ ref SourceFile node, ж<SourceFile> Ꮡother) {
     ref var other = ref Ꮡother.DerefOrNull();
 
     if (other.contentMapperInfo != nil) {
@@ -3234,67 +2974,57 @@ internal static void copyFrom(this ref SourceFile node, ж<SourceFile> Ꮡother)
     node.Flags |= (NodeFlags)(other.Flags);
 }
 
-public static ж<Node> Clone(this ж<SourceFile> Ꮡnode, NodeFactoryCoercible f) {
+internal static partial ж<Node> Clone⁔(/*this*/ ж<SourceFile> Ꮡnode, NodeFactoryCoercible f) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var updated = f.AsNodeFactory().NewSourceFile(node.parseOptions, node.text, node.Statements, node.EndOfFileToken);
     var newFile = updated.AsSourceFile();
     newFile.copyFrom(Ꮡnode);
-    return cloneNode(updated, Ꮡnode.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
+    return cloneNode(updated, Ꮡnode.of(SourceFile.ᏑNodeDefault).AsNode(), f.AsNodeFactory().hooks);
 }
 
-internal static SubtreeFacts computeSubtreeFacts(this ref SourceFile node) {
+internal static SubtreeFacts computeSubtreeFacts⁔(/*this*/ ref SourceFile node) {
     return propagateNodeListSubtreeFacts(node.Statements, propagateSubtreeFacts);
 }
 
-} partial class astᴛNodeFactory {
-
-public static ж<Node> UpdateSourceFile(this ref NodeFactory f, ж<SourceFile> Ꮡnode, ж<StatementList> statements, ж<TokenNode> endOfFileToken) {
+internal static ж<Node> UpdateSourceFile⁔(/*this*/ ref NodeFactory f, ж<SourceFile> Ꮡnode, ж<StatementList> statements, ж<TokenNode> endOfFileToken) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (statements != node.Statements || endOfFileToken != node.EndOfFileToken) {
         var updated = f.NewSourceFile(node.parseOptions, node.text, statements, endOfFileToken).AsSourceFile();
         updated.copyFrom(Ꮡnode);
-        return updateNode(updated.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), Ꮡnode.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode(), f.hooks);
+        return updateNode(updated.of(SourceFile.ᏑNodeDefault).AsNode(), Ꮡnode.of(SourceFile.ᏑNodeDefault).AsNode(), f.hooks);
     }
-    return Ꮡnode.of(SourceFile.ᏑNodeBase).of(NodeBase.ᏑNodeDefault).AsNode();
+    return Ꮡnode.of(SourceFile.ᏑNodeDefault).AsNode();
 }
 
-} partial class astᴛSourceFile {
+internal static slice<core.TextPos> ECMALineMap⁔(/*this*/ ж<SourceFile> Ꮡnode) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-public static slice<core.TextPos> ECMALineMap(this ж<SourceFile> Ꮡnode) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        Ꮡnode.ᏑecmaLineMapMu.RLock();
-        var lineMap = node.ecmaLineMap;
-        Ꮡnode.ᏑecmaLineMapMu.RUnlock();
+    Ꮡnode.ᏑecmaLineMapMu.RLock();
+    var lineMap = node.ecmaLineMap;
+    Ꮡnode.ᏑecmaLineMapMu.RUnlock();
+    if (lineMap == nil) {
+        Ꮡnode.ᏑecmaLineMapMu.Lock();
+        /* defer node.ecmaLineMapMu.Unlock() */ ᒐd1 = true;
+        lineMap = node.ecmaLineMap;
         if (lineMap == nil) {
-            Ꮡnode.ᏑecmaLineMapMu.Lock();
-            ᒐd1 = true;
-            lineMap = node.ecmaLineMap;
-            if (lineMap == nil) {
-                lineMap = core.ComputeECMALineStarts(node.Text());
-                node.ecmaLineMap = lineMap;
-            }
+            lineMap = core.ComputeECMALineStarts(node.Text());
+            node.ecmaLineMap = lineMap;
         }
-        return lineMap;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡnode.ᏑecmaLineMapMu.Unlock(); ᒐ.Run(); }
-}
+    return lineMap;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡnode.ᏑecmaLineMapMu.Unlock(); ᒐ.Run(); } }
 
-public static map<@string, nint> GetNameTable(this ж<SourceFile> Ꮡfile) {
+internal static map<@string, nint> GetNameTable⁔(/*this*/ ж<SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
-    Ꮡfile.ᏑnameTableOnce.Do(() => {
+    Ꮡfile.ᏑnameTableOnce.Do([GoFunc("(*SourceFile).GetNameTable.func1")] () => {
         var nameTable = new map<@string, nint>(Ꮡfile.Value.IdentifierCount);
 
         ref var walk = ref heap<Func<ж<Node>, bool>>(out var Ꮡwalk);
         var nameTableʗ1 = nameTable;
-        Ꮡwalk.ValueSlot = (ж<Node> node) => {
+        Ꮡwalk.ValueSlot = [GoFunc("(*SourceFile).GetNameTable.func1.1")] (ж<Node> node) => {
             if (IsIdentifier(node) && !IsTagName(node) && node.Text() != ""u8 || IsStringOrNumericLiteralLike(node) && literalIsName(node) || IsPrivateIdentifier(node)) {
                 @string text = node.Text();
                 var (_, ok) = nameTableʗ1[text, ꟷ]; if (ok) {
@@ -3304,74 +3034,66 @@ public static map<@string, nint> GetNameTable(this ж<SourceFile> Ꮡfile) {
                 }
             }
 
-            node.ForEachChild(Ꮡwalk.ValueSlot);
+            node.ForEachChild((Ꮡwalk.ValueSlot is {} fnᴛ1 ? new Visitor(fnᴛ1) : null));
             var jsdocNodes = node.JSDoc(Ꮡfile);
             foreach (var (_, jsdoc) in range(jsdocNodes)) {
-                jsdoc.ForEachChild(Ꮡwalk.ValueSlot);
+                jsdoc.ForEachChild((Ꮡwalk.ValueSlot is {} fnᴛ2 ? new Visitor(fnᴛ2) : null));
             }
             return false;
         };
-        Ꮡfile.Value.ForEachChild(Ꮡwalk.ValueSlot);
+        Ꮡfile.Value.ForEachChild((Ꮡwalk.ValueSlot is {} fnᴛ3 ? new Visitor(fnᴛ3) : null));
 
         Ꮡfile.Value.nameTable = nameTable;
     });
     return @file.nameTable;
 }
 
-public static bool IsBound(this ж<SourceFile> Ꮡnode) {
+internal static bool IsBound⁔(/*this*/ ж<SourceFile> Ꮡnode) {
     return Ꮡnode.ᏑisBound.Load();
 }
 
-public static ж<PositionMap> GetPositionMap(this ж<SourceFile> Ꮡfile) {
+internal static ж<PositionMap> GetPositionMap⁔(/*this*/ ж<SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
-    Ꮡfile.ᏑpositionMapOnce.Do(() => {
+    Ꮡfile.ᏑpositionMapOnce.Do([GoFunc("(*SourceFile).GetPositionMap.func1")] () => {
         Ꮡfile.Value.positionMap = ComputePositionMap(Ꮡfile.Value.Text());
     });
     return @file.positionMap;
 }
 
-public static void BindOnce(this ж<SourceFile> Ꮡnode, Action bind) {
-    Ꮡnode.ᏑbindOnce.Do(() => {
+internal static void BindOnce⁔(/*this*/ ж<SourceFile> Ꮡnode, Action bind) {
+    Ꮡnode.ᏑbindOnce.Do([GoFunc("(*SourceFile).BindOnce.func1")] () => {
         bind();
         Ꮡnode.ᏑisBound.Store(true);
     });
 }
 
-public static ж<TokenNode> GetOrCreateToken(this ж<SourceFile> Ꮡnode, Kind kind, nint pos, nint end, ж<Node> Ꮡparent, TokenFlags flags) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var node = ref Ꮡnode.DerefOrNull();
-        ref var parent = ref Ꮡparent.DerefOrNull();
+internal static ж<TokenNode> GetOrCreateToken⁔(/*this*/ ж<SourceFile> Ꮡnode, Kind kind, nint pos, nint end, ж<Node> Ꮡparent, TokenFlags flags) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var node = ref Ꮡnode.DerefOrNull();
+    ref var parent = ref Ꮡparent.DerefOrNull();
 
-        node.tokenCacheMu.Lock();
-        ᒐd1 = true;
-        var loc = core.NewTextRange(pos, end);
-        var key = new TokenCacheKey(Ꮡparent, loc);
-        var (tokenΔ1, ok) = node.tokenCache[key, ꟷ]; if (ok) {
-            if (tokenΔ1.Kind != kind) {
-                throw panic(fmt.Sprintf("Token cache mismatch: %v != %v"u8, tokenΔ1.Kind, kind));
-            }
-            return tokenΔ1;
+    node.tokenCacheMu.Lock();
+    /* defer node.tokenCacheMu.Unlock() */ ᒐd1 = true;
+    var loc = core.NewTextRange(pos, end);
+    var key = new TokenCacheKey(Ꮡparent, loc);
+    var (tokenΔ1, ok) = node.tokenCache[key, ꟷ]; if (ok) {
+        if (tokenΔ1.Kind != kind) {
+            throw panic(fmt.Sprintf("Token cache mismatch: %v != %v"u8, tokenΔ1.Kind, kind));
         }
-        if ((NodeFlags)(parent.Flags & NodeFlagsReparsed) != 0) {
-            throw panic(fmt.Sprintf("Cannot create token from reparsed node of kind %v"u8, parent.Kind));
-        }
-        if (node.tokenCache == nil) {
-            node.tokenCache = new map<TokenCacheKey, ж<Node>>();
-        }
-        var token = createToken(kind, ref (Ꮡnode).DerefOrNull(), pos, end, flags);
-        token.Loc = loc;
-        token.Parent = Ꮡparent;
-        node.tokenCache[key] = token;
-        return token;
+        return tokenΔ1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡnode.DerefOrNull().tokenCacheMu.Unlock(); ᒐ.Run(); }
-}
-
-} partial class ast_package {
+    if ((NodeFlags)(parent.Flags & NodeFlagsReparsed) != 0) {
+        throw panic(fmt.Sprintf("Cannot create token from reparsed node of kind %v"u8, parent.Kind));
+    }
+    if (node.tokenCache == nil) {
+        node.tokenCache = new map<TokenCacheKey, ж<Node>>();
+    }
+    var token = createToken(kind, ref (Ꮡnode).DerefOrNull(), pos, end, flags);
+    token.Loc = loc;
+    token.Parent = Ꮡparent;
+    node.tokenCache[key] = token;
+    return token;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡnode.DerefOrNull().tokenCacheMu.Unlock(); ᒐ.Run(); } }
 
 internal static ж<Node> createToken(Kind kind, ref SourceFile @file, nint pos, nint end, TokenFlags flags) {
     if (@file.tokenFactory == nil) {
@@ -3418,32 +3140,24 @@ internal static ж<Node> createToken(Kind kind, ref SourceFile @file, nint pos, 
 
 }
 
-} partial class astᴛSourceFile {
+internal static map<@string, slice<ж<Node>>> GetDeclarationMap⁔(/*this*/ ж<SourceFile> Ꮡnode) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var node = ref Ꮡnode.DerefOrNull();
 
-public static map<@string, slice<ж<Node>>> GetDeclarationMap(this ж<SourceFile> Ꮡnode) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var node = ref Ꮡnode.DerefOrNull();
-
-        node.declarationMapMu.Lock();
-        ᒐd1 = true;
-        if (node.declarationMap == nil) {
-            node.declarationMap = Ꮡnode.computeDeclarationMap();
-        }
-        return node.declarationMap;
+    node.declarationMapMu.Lock();
+    /* defer node.declarationMapMu.Unlock() */ ᒐd1 = true;
+    if (node.declarationMap == nil) {
+        node.declarationMap = Ꮡnode.computeDeclarationMap();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡnode.DerefOrNull().declarationMapMu.Unlock(); ᒐ.Run(); }
-}
+    return node.declarationMap;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡnode.DerefOrNull().declarationMapMu.Unlock(); ᒐ.Run(); } }
 
-internal static map<@string, slice<ж<Node>>> computeDeclarationMap(this ж<SourceFile> Ꮡnode) {
+internal static map<@string, slice<ж<Node>>> computeDeclarationMap⁔(/*this*/ ж<SourceFile> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var result = new map<@string, slice<ж<Node>>>();
 
     var resultʗ1 = result;
-    void addDeclaration(ж<Node> declaration) {
+    [GoFunc("(*SourceFile).computeDeclarationMap.func1")] void addDeclaration(ж<Node> declaration) {
         @string name = GetDeclarationName(declaration);
         if (name != ""u8) {
             resultʗ1[name] = append(resultʗ1[name], declaration);
@@ -3453,7 +3167,7 @@ internal static map<@string, slice<ж<Node>>> computeDeclarationMap(this ж<Sour
     ref var visit = ref heap<Func<ж<Node>, bool>>(out var Ꮡvisit);
     var addDeclarationʗ1 = addDeclaration;
     var resultʗ2 = result;
-    visit = (ж<Node> nodeΔ1) => {
+    visit = [GoFunc("(*SourceFile).computeDeclarationMap.func2")] (ж<Node> nodeΔ1) => {
         var exprᴛ1 = nodeΔ1.Kind;
         var matchᴛ1 = false;
         if (exprᴛ1 == KindFunctionDeclaration || exprᴛ1 == KindFunctionExpression || exprᴛ1 == KindMethodDeclaration || exprᴛ1 == KindMethodSignature) { matchᴛ1 = true;
@@ -3472,11 +3186,11 @@ internal static map<@string, slice<ж<Node>>> computeDeclarationMap(this ж<Sour
                     resultʗ2[declarationName] = append(resultʗ2[declarationName], nodeΔ1);
                 }
             }
-            nodeΔ1.ForEachChild(Ꮡvisit.ValueSlot);
+            nodeΔ1.ForEachChild((Ꮡvisit.ValueSlot is {} fnᴛ1 ? new Visitor(fnᴛ1) : null));
         }
         else if (exprᴛ1 == KindClassDeclaration || exprᴛ1 == KindClassExpression || exprᴛ1 == KindInterfaceDeclaration || exprᴛ1 == KindTypeAliasDeclaration || exprᴛ1 == KindEnumDeclaration || exprᴛ1 == KindModuleDeclaration || exprᴛ1 == KindImportEqualsDeclaration || exprᴛ1 == KindImportClause || exprᴛ1 == KindNamespaceImport || exprᴛ1 == KindGetAccessor || exprᴛ1 == KindSetAccessor || exprᴛ1 == KindTypeLiteral) { matchᴛ1 = true;
             addDeclarationʗ1(nodeΔ1);
-            nodeΔ1.ForEachChild(Ꮡvisit.ValueSlot);
+            nodeΔ1.ForEachChild((Ꮡvisit.ValueSlot is {} fnᴛ2 ? new Visitor(fnᴛ2) : null));
         }
         else if (exprᴛ1 == KindImportSpecifier || exprᴛ1 == KindExportSpecifier) { matchᴛ1 = true;
             if (nodeΔ1.PropertyName() != nil) {
@@ -3495,7 +3209,7 @@ internal static map<@string, slice<ж<Node>>> computeDeclarationMap(this ж<Sour
             var name = nodeΔ1.Name();
             if (name != nil) {
                 if (IsBindingPattern(name)) {
-                    nodeΔ1.Name().ForEachChild(Ꮡvisit.ValueSlot);
+                    nodeΔ1.Name().ForEachChild((Ꮡvisit.ValueSlot is {} fnᴛ3 ? new Visitor(fnᴛ3) : null));
                 } else {
                     if (nodeΔ1.Initializer() != nil) {
                         Ꮡvisit.ValueSlot(nodeΔ1.Initializer());
@@ -3544,19 +3258,17 @@ internal static map<@string, slice<ж<Node>>> computeDeclarationMap(this ж<Sour
                 break;
             }}
 
-            nodeΔ1.ForEachChild(Ꮡvisit.ValueSlot);
+            nodeΔ1.ForEachChild((Ꮡvisit.ValueSlot is {} fnᴛ4 ? new Visitor(fnᴛ4) : null));
         }
         else if (!matchᴛ1) { /* default: */
-            nodeΔ1.ForEachChild(Ꮡvisit.ValueSlot);
+            nodeΔ1.ForEachChild((Ꮡvisit.ValueSlot is {} fnᴛ5 ? new Visitor(fnᴛ5) : null));
         }
 
         return false;
     };
-    node.ForEachChild(visit);
+    node.ForEachChild((visit is {} fnᴛ6 ? new Visitor(fnᴛ6) : null));
     return result;
 }
-
-} partial class ast_package {
 
 public static @string GetDeclarationName(ж<Node> declaration) {
     var name = GetNonAssignedNameOfDeclaration(declaration);
@@ -3586,17 +3298,13 @@ partial struct CommentRange {
     public bool HasTrailingNewLine;
 }
 
-} partial class astᴛNodeFactory {
-
-public static CommentRange NewCommentRange(this ref NodeFactory f, Kind kind, nint pos, nint end, bool hasTrailingNewLine) {
+internal static CommentRange NewCommentRange⁔(/*this*/ ref NodeFactory f, Kind kind, nint pos, nint end, bool hasTrailingNewLine) {
     return new CommentRange(
         TextRange: core.NewTextRange(pos, end),
         Kind: kind,
         HasTrailingNewLine: hasTrailingNewLine
     );
 }
-
-} partial class ast_package {
 
 partial struct FileReference {
     /*embed*/ public go.github.com.microsoft.TypeScript.tsc.@internal.core_package.TextRange TextRange;
@@ -3634,15 +3342,11 @@ partial struct PragmaSpecification {
     public PragmaKindFlags Kind;
 }
 
-} partial class astᴛPragmaSpecification {
-
-public static bool IsTripleSlash(this ref PragmaSpecification spec) {
+internal static bool IsTripleSlash⁔(/*this*/ ref PragmaSpecification spec) {
     return ((PragmaKindFlags)(spec.Kind & PragmaKindTripleSlashXML)) > 0;
 }
 
-} partial class ast_package {
-
-internal static bool forEachChild_JSDocParameterOrPropertyTag(ref JSDocParameterOrPropertyTag node, Func<ж<Node>, bool> v) {
+internal static bool forEachChild_JSDocParameterOrPropertyTag(ref JSDocParameterOrPropertyTag node, Visitor v) {
     return visit(v, node.TagName) || (node.IsNameFirst && (visit(v, node.name) || visit(v, node.TypeExpression))) || (!node.IsNameFirst && (visit(v, node.TypeExpression) || visit(v, node.name))) || visitNodeList(v, node.Comment);
 }
 
@@ -3650,12 +3354,14 @@ internal static ж<Node> visitEachChild_JSDocParameterOrPropertyTag(ж<JSDocPara
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var v = ref Ꮡv.DerefOrNull();
 
-    return v.Factory.UpdateJSDocParameterOrPropertyTag(Ꮡnode, Ꮡv.visitNode(node.TagName), Ꮡv.visitNode(node.name), node.IsBracketed, Ꮡv.visitNode(node.TypeExpression), node.IsNameFirst, Ꮡv.visitNodes(node.Comment));
+    var evalᴛ1 = Ꮡv.visitNode(node.TagName);
+    var evalᴛ2 = Ꮡv.visitNode(node.name);
+    var evalᴛ3 = Ꮡv.visitNode(node.TypeExpression);
+    var evalᴛ4 = Ꮡv.visitNodes(node.Comment);
+    return v.Factory.UpdateJSDocParameterOrPropertyTag(Ꮡnode, evalᴛ1, evalᴛ2, node.IsBracketed, evalᴛ3, node.IsNameFirst, evalᴛ4);
 }
 
-} partial class astᴛNodeFactory {
-
-public static void ReleaseArenas(this ref NodeFactory f) {
+internal static void ReleaseArenas⁔(/*this*/ ref NodeFactory f) {
     f = new NodeFactory(
         hooks: f.hooks,
         textCount: f.textCount,
@@ -3663,4 +3369,4 @@ public static void ReleaseArenas(this ref NodeFactory f) {
     );
 }
 
-} // end astᴛNodeFactory
+} // end ast_package

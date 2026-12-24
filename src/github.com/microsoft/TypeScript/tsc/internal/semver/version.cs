@@ -7,7 +7,6 @@ using slices = slices_package;
 using strconv = strconv_package;
 using strings = strings_package;
 using io = io_package;
-using static semver_package;
 
 partial class semver_package {
 
@@ -33,22 +32,20 @@ internal static Version versionZero = new Version(
     prerelease: ["0"]
 );
 
-} partial class semverᴛVersion {
-
-internal static Version incrementMajor(this ref Version v) {
+internal static Version incrementMajor⁔(/*this*/ ref Version v) {
     return new Version(
         major: v.major + 1
     );
 }
 
-internal static Version incrementMinor(this ref Version v) {
+internal static Version incrementMinor⁔(/*this*/ ref Version v) {
     return new Version(
         major: v.major,
         minor: v.minor + 1
     );
 }
 
-internal static Version incrementPatch(this ref Version v) {
+internal static Version incrementPatch⁔(/*this*/ ref Version v) {
     return new Version(
         major: v.major,
         minor: v.minor,
@@ -56,15 +53,11 @@ internal static Version incrementPatch(this ref Version v) {
     );
 }
 
-} partial class semver_package {
-
 internal static UntypedInt comparisonLessThan => -1;
 internal static UntypedInt comparisonEqualTo => 0;
 internal static UntypedInt comparisonGreaterThan => 1;
 
-} partial class semverᴛVersion {
-
-public static nint Compare(this ж<Version> Ꮡa, ж<Version> Ꮡb) {
+internal static nint Compare⁔(/*this*/ ж<Version> Ꮡa, ж<Version> Ꮡb) {
     ref var a = ref Ꮡa.DerefOrNull();
     ref var b = ref Ꮡb.DerefOrNull();
 
@@ -96,8 +89,6 @@ public static nint Compare(this ж<Version> Ꮡa, ж<Version> Ꮡb) {
 
     return comparePreReleaseIdentifiers(a.prerelease, b.prerelease);
 }
-
-} partial class semver_package {
 
 internal static nint comparePreReleaseIdentifiers(slice<@string> left, slice<@string> right) {
     if (len(left) == 0) {
@@ -147,9 +138,7 @@ internal static nint comparePreReleaseIdentifier(@string left, @string right) {
     return compareResult;
 }
 
-} partial class semverᴛVersion {
-
-public static @string String(this ref Version v) {
+internal static @string String⁔(/*this*/ ref Version v) {
     ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);
     fmt.Fprintf(new strings_BuilderжWriter(Ꮡsb), "%d.%d.%d"u8, v.major, v.minor, v.patch);
     if (len(v.prerelease) > 0) {
@@ -161,19 +150,13 @@ public static @string String(this ref Version v) {
     return sb.String();
 }
 
-} partial class semver_package {
-
 partial struct SemverParseError {
     internal @string origInput;
 }
 
-} partial class semverᴛSemverParseError {
-
-public static @string Error(this ref SemverParseError e) {
+internal static @string Error⁔(/*this*/ ref SemverParseError e) {
     return fmt.Sprintf("Could not parse version string from %q"u8, e.origInput);
 }
-
-} partial class semver_package {
 
 public static (Version, error) TryParseVersion(@string text) {
     Version result = default;

@@ -2,7 +2,6 @@ namespace go.github.com.microsoft.TypeScript.tsc.@internal;
 
 using ast = go.github.com.microsoft.TypeScript.tsc.@internal.ast_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
-using static pseudochecker_package;
 
 partial class pseudochecker_package {
 
@@ -34,7 +33,7 @@ partial struct PseudoType {
     internal pseudoTypeData data;
 }
 
-internal static ж<PseudoType> newPseudoType(PseudoTypeKind kind, pseudoTypeData data) {
+internal static partial ж<PseudoType> newPseudoType(PseudoTypeKind kind, pseudoTypeData data) {
     var n = data.AsPseudoType();
     n.Kind = kind;
     n.data = data;
@@ -49,11 +48,7 @@ partial struct PseudoTypeDefault {
     /*embed*/ public PseudoType PseudoType;
 }
 
-} partial class pseudocheckerᴛPseudoTypeDefault {
-
-public static ж<PseudoType> AsPseudoType(this ж<PseudoTypeDefault> Ꮡb) { return Ꮡb.ᏑPseudoType; }
-
-} partial class pseudochecker_package {
+internal static ж<PseudoType> AsPseudoType⁔(/*this*/ ж<PseudoTypeDefault> Ꮡb) { return Ꮡb.ᏑPseudoType; }
 
 partial struct PseudoTypeBase {
     /*embed*/ public PseudoTypeDefault PseudoTypeDefault;
@@ -74,15 +69,11 @@ partial struct PseudoTypeDirect {
     public ж<ast.Node> TypeNode;
 }
 
-public static ж<PseudoType> NewPseudoTypeDirect(ж<ast.Node> typeNode) {
+public static partial ж<PseudoType> NewPseudoTypeDirect(ж<ast.Node> typeNode) {
     return newPseudoType(PseudoTypeKindDirect, new PseudoTypeDirectжpseudoTypeData(Ꮡ(new PseudoTypeDirect(TypeNode: typeNode))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeDirect> AsPseudoTypeDirect(this ref PseudoType t) { return t.data._<pseudoTypeData, ж<PseudoTypeDirect>>(); }
-
-} partial class pseudochecker_package {
+internal static ж<PseudoTypeDirect> AsPseudoTypeDirect⁔(/*this*/ ref PseudoType t) { return t.data._<pseudoTypeData, ж<PseudoTypeDirect>>(); }
 
 partial struct PseudoTypeInferred {
     /*embed*/ public PseudoTypeBase PseudoTypeBase;
@@ -91,34 +82,26 @@ partial struct PseudoTypeInferred {
     public bool IsSignatureReturn;
 }
 
-public static ж<PseudoType> NewPseudoTypeInferred(ж<ast.Node> expr, bool isSignatureReturn) {
+public static partial ж<PseudoType> NewPseudoTypeInferred(ж<ast.Node> expr, bool isSignatureReturn) {
     return newPseudoType(PseudoTypeKindInferred, new PseudoTypeInferredжpseudoTypeData(Ꮡ(new PseudoTypeInferred(Expression: expr, IsSignatureReturn: isSignatureReturn))));
 }
 
-public static ж<PseudoType> NewPseudoTypeInferredWithErrors(ж<ast.Node> expr, bool isSignatureReturn, slice<ж<ast.Node>> errorNodes) {
+public static partial ж<PseudoType> NewPseudoTypeInferredWithErrors(ж<ast.Node> expr, bool isSignatureReturn, slice<ж<ast.Node>> errorNodes) {
     return newPseudoType(PseudoTypeKindInferred, new PseudoTypeInferredжpseudoTypeData(Ꮡ(new PseudoTypeInferred(Expression: expr, ErrorNodes: errorNodes, IsSignatureReturn: isSignatureReturn))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeInferred> AsPseudoTypeInferred(this ref PseudoType t) { return t.data._<pseudoTypeData, ж<PseudoTypeInferred>>(); }
-
-} partial class pseudochecker_package {
+internal static ж<PseudoTypeInferred> AsPseudoTypeInferred⁔(/*this*/ ref PseudoType t) { return t.data._<pseudoTypeData, ж<PseudoTypeInferred>>(); }
 
 partial struct PseudoTypeNoResult {
     /*embed*/ public PseudoTypeBase PseudoTypeBase;
     public ж<ast.Node> Declaration;
 }
 
-public static ж<PseudoType> NewPseudoTypeNoResult(ж<ast.Node> decl) {
+public static partial ж<PseudoType> NewPseudoTypeNoResult(ж<ast.Node> decl) {
     return newPseudoType(PseudoTypeKindNoResult, new PseudoTypeNoResultжpseudoTypeData(Ꮡ(new PseudoTypeNoResult(Declaration: decl))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeNoResult> AsPseudoTypeNoResult(this ref PseudoType t) { return t.data._<pseudoTypeData, ж<PseudoTypeNoResult>>(); }
-
-} partial class pseudochecker_package {
+internal static ж<PseudoTypeNoResult> AsPseudoTypeNoResult⁔(/*this*/ ref PseudoType t) { return t.data._<pseudoTypeData, ж<PseudoTypeNoResult>>(); }
 
 partial struct PseudoTypeMaybeConstLocation {
     /*embed*/ public PseudoTypeBase PseudoTypeBase;
@@ -127,34 +110,26 @@ partial struct PseudoTypeMaybeConstLocation {
     public ж<PseudoType> RegularType;
 }
 
-public static ж<PseudoType> NewPseudoTypeMaybeConstLocation(ж<ast.Node> loc, ж<PseudoType> ct, ж<PseudoType> reg) {
+public static partial ж<PseudoType> NewPseudoTypeMaybeConstLocation(ж<ast.Node> loc, ж<PseudoType> ct, ж<PseudoType> reg) {
     return newPseudoType(PseudoTypeKindMaybeConstLocation, new PseudoTypeMaybeConstLocationжpseudoTypeData(Ꮡ(new PseudoTypeMaybeConstLocation(Node: loc, ConstType: ct, RegularType: reg))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeMaybeConstLocation> AsPseudoTypeMaybeConstLocation(this ref PseudoType t) {
+internal static ж<PseudoTypeMaybeConstLocation> AsPseudoTypeMaybeConstLocation⁔(/*this*/ ref PseudoType t) {
     return t.data._<pseudoTypeData, ж<PseudoTypeMaybeConstLocation>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoTypeUnion {
     /*embed*/ public PseudoTypeBase PseudoTypeBase;
     public slice<ж<PseudoType>> Types;
 }
 
-public static ж<PseudoType> NewPseudoTypeUnion(slice<ж<PseudoType>> types) {
+public static partial ж<PseudoType> NewPseudoTypeUnion(slice<ж<PseudoType>> types) {
     return newPseudoType(PseudoTypeKindUnion, new PseudoTypeUnionжpseudoTypeData(Ꮡ(new PseudoTypeUnion(Types: types))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeUnion> AsPseudoTypeUnion(this ref PseudoType t) {
+internal static ж<PseudoTypeUnion> AsPseudoTypeUnion⁔(/*this*/ ref PseudoType t) {
     return t.data._<pseudoTypeData, ж<PseudoTypeUnion>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoParameter {
     public bool Rest;
@@ -175,7 +150,7 @@ partial struct PseudoTypeSingleCallSignature {
     public ж<PseudoType> ReturnType;
 }
 
-public static ж<PseudoType> NewPseudoTypeSingleCallSignature(ж<ast.Node> signature, slice<ж<PseudoParameter>> parameters, slice<ж<ast.TypeParameterDeclaration>> typeParameters, ж<PseudoType> returnType) {
+public static partial ж<PseudoType> NewPseudoTypeSingleCallSignature(ж<ast.Node> signature, slice<ж<PseudoParameter>> parameters, slice<ж<ast.TypeParameterDeclaration>> typeParameters, ж<PseudoType> returnType) {
     return newPseudoType(PseudoTypeKindSingleCallSignature, new PseudoTypeSingleCallSignatureжpseudoTypeData(Ꮡ(new PseudoTypeSingleCallSignature(
         Signature: signature,
         Parameters: parameters,
@@ -184,32 +159,24 @@ public static ж<PseudoType> NewPseudoTypeSingleCallSignature(ж<ast.Node> signa
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeSingleCallSignature> AsPseudoTypeSingleCallSignature(this ref PseudoType t) {
+internal static ж<PseudoTypeSingleCallSignature> AsPseudoTypeSingleCallSignature⁔(/*this*/ ref PseudoType t) {
     return t.data._<pseudoTypeData, ж<PseudoTypeSingleCallSignature>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoTypeTuple {
     /*embed*/ public PseudoTypeBase PseudoTypeBase;
     public slice<ж<PseudoType>> Elements;
 }
 
-public static ж<PseudoType> NewPseudoTypeTuple(slice<ж<PseudoType>> elements) {
+public static partial ж<PseudoType> NewPseudoTypeTuple(slice<ж<PseudoType>> elements) {
     return newPseudoType(PseudoTypeKindTuple, new PseudoTypeTupleжpseudoTypeData(Ꮡ(new PseudoTypeTuple(
         Elements: elements
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeTuple> AsPseudoTypeTuple(this ref PseudoType t) {
+internal static ж<PseudoTypeTuple> AsPseudoTypeTuple⁔(/*this*/ ref PseudoType t) {
     return t.data._<pseudoTypeData, ж<PseudoTypeTuple>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoObjectElement {
     public ж<ast.Node> Name;
@@ -218,11 +185,9 @@ partial struct PseudoObjectElement {
     internal pseudoObjectElementData data;
 }
 
-} partial class pseudocheckerᴛPseudoObjectElement {
+internal static ж<PseudoObjectElement> AsPseudoObjectElement⁔(/*this*/ ж<PseudoObjectElement> Ꮡe) { return Ꮡe; }
 
-public static ж<PseudoObjectElement> AsPseudoObjectElement(this ж<PseudoObjectElement> Ꮡe) { return Ꮡe; }
-
-public static ж<ast.Node> Signature(this ref PseudoObjectElement e) {
+internal static ж<ast.Node> Signature⁔(/*this*/ ref PseudoObjectElement e) {
     switch (e.Kind) {
     case var ᴛ when ᴛ == PseudoObjectElementKindMethod: {
         return (~e.AsPseudoObjectMethod()).Signature;
@@ -239,8 +204,6 @@ public static ж<ast.Node> Signature(this ref PseudoObjectElement e) {
 
 }
 
-} partial class pseudochecker_package {
-
 partial struct PseudoObjectElementKind /*num:int8*/;
 
 public static PseudoObjectElementKind PseudoObjectElementKindMethod => /* iota */ 0;
@@ -252,7 +215,7 @@ partial interface pseudoObjectElementData {
     ж<PseudoObjectElement> AsPseudoObjectElement();
 }
 
-internal static ж<PseudoObjectElement> newPseudoObjectElement(PseudoObjectElementKind kind, ж<ast.Node> name, bool optional, pseudoObjectElementData data) {
+internal static partial ж<PseudoObjectElement> newPseudoObjectElement(PseudoObjectElementKind kind, ж<ast.Node> name, bool optional, pseudoObjectElementData data) {
     var e = data.AsPseudoObjectElement();
     e.Kind = kind;
     e.Name = name;
@@ -269,7 +232,7 @@ partial struct PseudoObjectMethod {
     public ж<PseudoType> ReturnType;
 }
 
-public static ж<PseudoObjectElement> NewPseudoObjectMethod(ж<ast.Node> signature, ж<ast.Node> name, bool optional, slice<ж<ast.TypeParameterDeclaration>> typeParameters, slice<ж<PseudoParameter>> parameters, ж<PseudoType> returnType) {
+public static partial ж<PseudoObjectElement> NewPseudoObjectMethod(ж<ast.Node> signature, ж<ast.Node> name, bool optional, slice<ж<ast.TypeParameterDeclaration>> typeParameters, slice<ж<PseudoParameter>> parameters, ж<PseudoType> returnType) {
     return newPseudoObjectElement(PseudoObjectElementKindMethod, name, optional, new PseudoObjectMethodжpseudoObjectElementData(Ꮡ(new PseudoObjectMethod(
         Signature: signature,
         TypeParameters: typeParameters,
@@ -278,13 +241,9 @@ public static ж<PseudoObjectElement> NewPseudoObjectMethod(ж<ast.Node> signatu
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoObjectElement {
-
-public static ж<PseudoObjectMethod> AsPseudoObjectMethod(this ref PseudoObjectElement e) {
+internal static ж<PseudoObjectMethod> AsPseudoObjectMethod⁔(/*this*/ ref PseudoObjectElement e) {
     return e.data._<pseudoObjectElementData, ж<PseudoObjectMethod>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoPropertyAssignment {
     /*embed*/ public PseudoObjectElement PseudoObjectElement;
@@ -292,20 +251,16 @@ partial struct PseudoPropertyAssignment {
     public ж<PseudoType> Type;
 }
 
-public static ж<PseudoObjectElement> NewPseudoPropertyAssignment(bool @readonly, ж<ast.Node> name, bool optional, ж<PseudoType> t) {
+public static partial ж<PseudoObjectElement> NewPseudoPropertyAssignment(bool @readonly, ж<ast.Node> name, bool optional, ж<PseudoType> t) {
     return newPseudoObjectElement(PseudoObjectElementKindPropertyAssignment, name, optional, new PseudoPropertyAssignmentжpseudoObjectElementData(Ꮡ(new PseudoPropertyAssignment(
         Readonly: @readonly,
         Type: t
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoObjectElement {
-
-public static ж<PseudoPropertyAssignment> AsPseudoPropertyAssignment(this ref PseudoObjectElement e) {
+internal static ж<PseudoPropertyAssignment> AsPseudoPropertyAssignment⁔(/*this*/ ref PseudoObjectElement e) {
     return e.data._<pseudoObjectElementData, ж<PseudoPropertyAssignment>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoSetAccessor {
     /*embed*/ public PseudoObjectElement PseudoObjectElement;
@@ -313,20 +268,16 @@ partial struct PseudoSetAccessor {
     public ж<PseudoParameter> Parameter;
 }
 
-public static ж<PseudoObjectElement> NewPseudoSetAccessor(ж<ast.Node> signature, ж<ast.Node> name, bool optional, ж<PseudoParameter> p) {
+public static partial ж<PseudoObjectElement> NewPseudoSetAccessor(ж<ast.Node> signature, ж<ast.Node> name, bool optional, ж<PseudoParameter> p) {
     return newPseudoObjectElement(PseudoObjectElementKindSetAccessor, name, optional, new PseudoSetAccessorжpseudoObjectElementData(Ꮡ(new PseudoSetAccessor(
         Signature: signature,
         Parameter: p
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoObjectElement {
-
-public static ж<PseudoSetAccessor> AsPseudoSetAccessor(this ref PseudoObjectElement e) {
+internal static ж<PseudoSetAccessor> AsPseudoSetAccessor⁔(/*this*/ ref PseudoObjectElement e) {
     return e.data._<pseudoObjectElementData, ж<PseudoSetAccessor>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoGetAccessor {
     /*embed*/ public PseudoObjectElement PseudoObjectElement;
@@ -334,67 +285,57 @@ partial struct PseudoGetAccessor {
     public ж<PseudoType> Type;
 }
 
-public static ж<PseudoObjectElement> NewPseudoGetAccessor(ж<ast.Node> signature, ж<ast.Node> name, bool optional, ж<PseudoType> t) {
+public static partial ж<PseudoObjectElement> NewPseudoGetAccessor(ж<ast.Node> signature, ж<ast.Node> name, bool optional, ж<PseudoType> t) {
     return newPseudoObjectElement(PseudoObjectElementKindGetAccessor, name, optional, new PseudoGetAccessorжpseudoObjectElementData(Ꮡ(new PseudoGetAccessor(
         Signature: signature,
         Type: t
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoObjectElement {
-
-public static ж<PseudoGetAccessor> AsPseudoGetAccessor(this ref PseudoObjectElement e) {
+internal static ж<PseudoGetAccessor> AsPseudoGetAccessor⁔(/*this*/ ref PseudoObjectElement e) {
     return e.data._<pseudoObjectElementData, ж<PseudoGetAccessor>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoTypeObjectLiteral {
     /*embed*/ public PseudoTypeBase PseudoTypeBase;
     public slice<ж<PseudoObjectElement>> Elements;
 }
 
-public static ж<PseudoType> NewPseudoTypeObjectLiteral(slice<ж<PseudoObjectElement>> elements) {
+public static partial ж<PseudoType> NewPseudoTypeObjectLiteral(slice<ж<PseudoObjectElement>> elements) {
     return newPseudoType(PseudoTypeKindObjectLiteral, new PseudoTypeObjectLiteralжpseudoTypeData(Ꮡ(new PseudoTypeObjectLiteral(
         Elements: elements
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeObjectLiteral> AsPseudoTypeObjectLiteral(this ref PseudoType t) {
+internal static ж<PseudoTypeObjectLiteral> AsPseudoTypeObjectLiteral⁔(/*this*/ ref PseudoType t) {
     return t.data._<pseudoTypeData, ж<PseudoTypeObjectLiteral>>();
 }
-
-} partial class pseudochecker_package {
 
 partial struct PseudoTypeLiteral {
     /*embed*/ public PseudoTypeBase PseudoTypeBase;
     public ж<ast.Node> Node;
 }
 
-public static ж<PseudoType> NewPseudoTypeStringLiteral(ж<ast.Node> node) {
+public static partial ж<PseudoType> NewPseudoTypeStringLiteral(ж<ast.Node> node) {
     return newPseudoType(PseudoTypeKindStringLiteral, new PseudoTypeLiteralжpseudoTypeData(Ꮡ(new PseudoTypeLiteral(
         Node: node
     ))));
 }
 
-public static ж<PseudoType> NewPseudoTypeNumericLiteral(ж<ast.Node> node) {
+public static partial ж<PseudoType> NewPseudoTypeNumericLiteral(ж<ast.Node> node) {
     return newPseudoType(PseudoTypeKindNumericLiteral, new PseudoTypeLiteralжpseudoTypeData(Ꮡ(new PseudoTypeLiteral(
         Node: node
     ))));
 }
 
-public static ж<PseudoType> NewPseudoTypeBigIntLiteral(ж<ast.Node> node) {
+public static partial ж<PseudoType> NewPseudoTypeBigIntLiteral(ж<ast.Node> node) {
     return newPseudoType(PseudoTypeKindBigIntLiteral, new PseudoTypeLiteralжpseudoTypeData(Ꮡ(new PseudoTypeLiteral(
         Node: node
     ))));
 }
 
-} partial class pseudocheckerᴛPseudoType {
-
-public static ж<PseudoTypeLiteral> AsPseudoTypeLiteral(this ref PseudoType t) {
+internal static ж<PseudoTypeLiteral> AsPseudoTypeLiteral⁔(/*this*/ ref PseudoType t) {
     return t.data._<pseudoTypeData, ж<PseudoTypeLiteral>>();
 }
 
-} // end pseudocheckerᴛPseudoType
+} // end pseudochecker_package

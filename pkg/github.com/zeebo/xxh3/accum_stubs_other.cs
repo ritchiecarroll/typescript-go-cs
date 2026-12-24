@@ -16,9 +16,9 @@ internal static void accumBlockAVX512(ref array<u64> acc, ptr data, ptr key) { t
 internal static void accumNEON(ref array<u64> acc, ptr data, ptr key, u64 len) { throw panic("unreachable"); }
 internal static void accumBlockNEON(ref array<u64> acc, ptr data, ptr key) { throw panic("unreachable"); }
 
-internal static void withAVX512(Action cb) { cb(); }
-internal static void withAVX2(Action cb) { cb(); }
-internal static void withSSE2(Action cb) { cb(); }
-internal static void withGeneric(Action cb) { cb(); }
+internal static partial void withAVX512(Action cb) { cb(); }
+internal static partial void withAVX2(Action cb) { cb(); }
+internal static partial void withSSE2(Action cb) { cb(); }
+internal static partial void withGeneric(Action cb) { cb(); }
 
 } // end xxh3_package

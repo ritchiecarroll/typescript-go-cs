@@ -13,7 +13,6 @@ using go.github.com.microsoft.TypeScript.tsc.@internal;
 using io;
 using io = io_package;
 using unicode;
-using static internal_package;
 
 partial class internal_package {
 
@@ -43,9 +42,7 @@ public static (@string rootName, @string rest) SplitPath(@string p) {
     return (rootName, rest);
 }
 
-} partial class internalᴛCommon {
-
-public static (fs.FS fsys, @string rootName, @string rest) RootAndPath(this ref Common vfs, @string path) {
+internal static partial (fs.FS fsys, @string rootName, @string rest) RootAndPath⁔(/*this*/ ref Common vfs, @string path) {
     @string rootName = default;
     @string rest = default;
 
@@ -56,7 +53,7 @@ public static (fs.FS fsys, @string rootName, @string rest) RootAndPath(this ref 
     return (vfs.RootFor(rootName), rootName, rest);
 }
 
-public static fs.FileInfo Stat(this ref Common vfsΔ1, @string path) {
+internal static fs.FileInfo Stat⁔(/*this*/ ref Common vfsΔ1, @string path) {
     var (fsys, _, rest) = vfsΔ1.RootAndPath(path);
     if (fsys == nil) {
         return default;
@@ -68,22 +65,22 @@ public static fs.FileInfo Stat(this ref Common vfsΔ1, @string path) {
     return stat;
 }
 
-public static bool FileExists(this ref Common vfs, @string path) {
+internal static partial bool FileExists⁔(/*this*/ ref Common vfs, @string path) {
     var stat = vfs.Stat(path);
     return stat != nil && !stat.IsDir();
 }
 
-public static bool DirectoryExists(this ref Common vfs, @string path) {
+internal static partial bool DirectoryExists⁔(/*this*/ ref Common vfs, @string path) {
     var stat = vfs.Stat(path);
     return stat != nil && stat.IsDir();
 }
 
-public static vfs.Entries /*result*/ GetAccessibleEntries(this ref Common vfsΔ1, @string path) {
+internal static vfs.Entries /*result*/ GetAccessibleEntries⁔(/*this*/ ref Common vfsΔ1, @string path) {
     vfs.Entries result = default;
 
     result.Symlinks = new map<@string, EmptyStruct>{};
 
-    bool /*added*/ addToResult(@string name, fs.FileMode mode, bool isLink) {
+    [GoFunc("(*Common).GetAccessibleEntries.func1")] bool /*added*/ addToResult(@string name, fs.FileMode mode, bool isLink) {
         if (mode.IsDir()) {
             result.Directories = append(result.Directories, name);
         } else if (mode.IsRegular()) {
@@ -126,7 +123,7 @@ public static vfs.Entries /*result*/ GetAccessibleEntries(this ref Common vfsΔ1
     return result;
 }
 
-internal static slice<fs.DirEntry> getEntries(this ref Common vfsΔ1, @string path) {
+internal static slice<fs.DirEntry> getEntries⁔(/*this*/ ref Common vfsΔ1, @string path) {
     var (fsys, _, rest) = vfsΔ1.RootAndPath(path);
     if (fsys == nil) {
         return default;
@@ -140,7 +137,7 @@ internal static slice<fs.DirEntry> getEntries(this ref Common vfsΔ1, @string pa
     return entries;
 }
 
-public static (@string contents, bool ok) ReadFile(this ref Common vfs, @string path) {
+internal static (@string contents, bool ok) ReadFile⁔(/*this*/ ref Common vfs, @string path) {
     var (fsys, _, rest) = vfs.RootAndPath(path);
     if (fsys == nil) {
         return ("", false);
@@ -160,17 +157,15 @@ public static (@string contents, bool ok) ReadFile(this ref Common vfs, @string 
     return decodeBytes(s);
 }
 
-} partial class internal_package {
-
 internal static (@string contents, bool ok) decodeBytes(@string s) {
     array<byte> bom = new(2);
     if (len(s) >= 2) {
-        bom.Assign(new byte[]{s[0], s[1]}.array());
+        bom.Assign(array<byte>([s[0], s[1]]));
         switch (bom) {
-        case var ᴛ when ᴛ == new byte[]{0xFF, 0xFE}.array(): {
+        case var ᴛ when ᴛ == array<byte>([0xFF, 0xFE]): {
             return (decodeUtf16(s[2..], binary.LittleEndian), true);
         }
-        case var ᴛ when ᴛ == new byte[]{0xFE, 0xFF}.array(): {
+        case var ᴛ when ᴛ == array<byte>([0xFE, 0xFF]): {
             return (decodeUtf16(s[2..], binary.BigEndian), true);
         }}
 

@@ -8,7 +8,6 @@ using semver = go.github.com.microsoft.TypeScript.tsc.@internal.semver_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
-using static packagejson_package;
 
 partial class packagejson_package {
 
@@ -28,16 +27,14 @@ partial struct diagnosticAndArgs {
     internal slice<any> args;
 }
 
-} partial class packagejsonᴛPackageJson {
-
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 private static readonly object typesVersionsˢ = (@string)"typesVersions"u8;
 private static readonly object objectˢ = (@string)"object"u8;
 
-public static VersionPaths GetVersionPaths(this ж<PackageJson> Ꮡp, Actionꓸꓸꓸ<ж<diagnostics.Message>, any> trace) {
+internal static VersionPaths GetVersionPaths⁔(/*this*/ ж<PackageJson> Ꮡp, Actionꓸꓸꓸ<ж<diagnostics.Message>, any> trace) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    Ꮡp.Ꮡonce.Do(() => {
+    Ꮡp.Ꮡonce.Do([GoFunc("(*PackageJson).GetVersionPaths.func1")] () => {
         if (Ꮡp.Value.Fields.TypesVersions.Type == JSONValueTypeNotPresent) {
             Ꮡp.Value.versionTraces = append(Ꮡp.Value.versionTraces, new diagnosticAndArgs(
                 diagnostics.X_package_json_does_not_have_a_0_field,
@@ -46,9 +43,10 @@ public static VersionPaths GetVersionPaths(this ж<PackageJson> Ꮡp, Actionꓸ�
             return;
         }
         if (Ꮡp.Value.Fields.TypesVersions.Type != JSONValueTypeObject) {
+            var evalᴛ1 = Ꮡp.Value.Fields.TypesVersions.Type.String();
             Ꮡp.Value.versionTraces = append(Ꮡp.Value.versionTraces, new diagnosticAndArgs(
                 diagnostics.Expected_type_of_0_field_in_package_json_to_be_1_got_2,
-                slice<any>([typesVersionsˢ, objectˢ, Ꮡp.Value.Fields.TypesVersions.Type.String()])
+                slice<any>([typesVersionsˢ, objectˢ, evalᴛ1])
             ));
             return;
         }
@@ -58,34 +56,48 @@ public static VersionPaths GetVersionPaths(this ж<PackageJson> Ꮡp, Actionꓸ�
             [typesVersionsˢ]
         ));
 
-        foreach (var (key, value) in range<@string, JSONValue>(Ꮡp.Value.Fields.TypesVersions.AsObject().Entries().Invoke)) {
+        // for key, value := range p.Fields.TypesVersions.AsObject().Entries()
+        var seqᴛ1 = Ꮡp.Value.Fields.TypesVersions.AsObject().Entries();
+        var rangeᴛ1 = new golib.RangeFuncState();
+        nint nextᴛ1 = default;
+        seqᴛ1([GoFunc("(*PackageJson).GetVersionPaths.func1-range1")] (@string key, JSONValue value) => {
+            rangeᴛ1.Enter();
             var (keyRange, ok) = semver.TryParseVersionRange(key);
             if (!ok) {
                 Ꮡp.Value.versionTraces = append(Ꮡp.Value.versionTraces, new diagnosticAndArgs(
                     diagnostics.X_package_json_has_a_typesVersions_entry_0_that_is_not_a_valid_semver_range,
                     [key]
                 ));
-                continue;
+                return rangeᴛ1.Continue();
             }
             if (keyRange.Test(ᏑtypeScriptVersion)) {
                 if (value.Type != JSONValueTypeObject) {
+                    var evalᴛ2 = value.Type.String();
                     Ꮡp.Value.versionTraces = append(Ꮡp.Value.versionTraces, new diagnosticAndArgs(
                         diagnostics.Expected_type_of_0_field_in_package_json_to_be_1_got_2,
-                        slice<any>(["typesVersions['" + key + "']", objectˢ, value.Type.String()])
+                        slice<any>(["typesVersions['" + key + "']", objectˢ, evalᴛ2])
                     ));
-                    return;
+                    nextᴛ1 = -1;
+                    return rangeᴛ1.Break();
                 }
                 Ꮡp.Value.versionPaths = new VersionPaths(
                     Version: key,
                     pathsJSON: value.AsObject()
                 );
-                return;
+                nextᴛ1 = -1;
+                return rangeᴛ1.Break();
             }
+            return rangeᴛ1.Continue();
+        });
+        rangeᴛ1.Exit();
+        if (nextᴛ1 == -1) {
+            return;
         }
 
+        var evalᴛ3 = core.VersionMajorMinor();
         Ꮡp.Value.versionTraces = append(Ꮡp.Value.versionTraces, new diagnosticAndArgs(
             diagnostics.X_package_json_does_not_have_a_typesVersions_entry_that_matches_version_0,
-            slice<any>([core.VersionMajorMinor()])
+            slice<any>([evalᴛ3])
         ));
     });
     if (trace != nil) {
@@ -96,23 +108,19 @@ public static VersionPaths GetVersionPaths(this ж<PackageJson> Ꮡp, Actionꓸ�
     return p.versionPaths;
 }
 
-} partial class packagejson_package {
-
 partial struct VersionPaths {
     public @string Version;
     internal ж<collections.OrderedMap<@string, JSONValue>> pathsJSON;
     internal ж<collections.OrderedMap<@string, slice<@string>>> paths;
 }
 
-} partial class packagejsonᴛVersionPaths {
-
-public static bool Exists(this ж<VersionPaths> Ꮡv) {
+internal static bool Exists⁔(/*this*/ ж<VersionPaths> Ꮡv) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     return Ꮡv != nil && v.Version != ""u8 && v.pathsJSON != nil;
 }
 
-public static ж<collections.OrderedMap<@string, slice<@string>>> GetPaths(this ж<VersionPaths> Ꮡv) {
+internal static ж<collections.OrderedMap<@string, slice<@string>>> GetPaths⁔(/*this*/ ж<VersionPaths> Ꮡv) {
     ref var v = ref Ꮡv.DerefOrNull();
 
     if (!Ꮡv.Exists()) {
@@ -122,9 +130,14 @@ public static ж<collections.OrderedMap<@string, slice<@string>>> GetPaths(this 
         return v.paths;
     }
     var paths = collections.NewOrderedMapWithSizeHint<@string, slice<@string>>(v.pathsJSON.Size());
-    foreach (var (key, value) in range<@string, JSONValue>(v.pathsJSON.Entries().Invoke)) {
+    // for key, value := range v.pathsJSON.Entries()
+    var seqᴛ1 = v.pathsJSON.Entries();
+    var rangeᴛ1 = new golib.RangeFuncState();
+    var pathsʗ1 = paths;
+    seqᴛ1([GoFunc("(*VersionPaths).GetPaths-range1")] (@string key, JSONValue value) => {
+        rangeᴛ1.Enter();
         if (value.Type != JSONValueTypeArray) {
-            continue;
+            return rangeᴛ1.Continue();
         }
         var Δslice = new slice<@string>(len(value.AsArray()));
         foreach (var (i, path) in range(value.AsArray())) {
@@ -133,13 +146,13 @@ public static ж<collections.OrderedMap<@string, slice<@string>>> GetPaths(this 
             }
             Δslice[i] = path.Value._<@string>();
         }
-        paths.Set(key, Δslice);
-    }
+        pathsʗ1.Set(key, Δslice);
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
     v.paths = paths;
     return v.paths;
 }
-
-} partial class packagejson_package {
 
 partial struct InfoCacheEntry {
     public @string PackageDirectory;
@@ -147,15 +160,13 @@ partial struct InfoCacheEntry {
     public ж<PackageJson> Contents;
 }
 
-} partial class packagejsonᴛInfoCacheEntry {
-
-public static bool Exists(this ж<InfoCacheEntry> Ꮡp) {
+internal static bool Exists⁔(/*this*/ ж<InfoCacheEntry> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     return Ꮡp != nil && p.Contents != nil;
 }
 
-public static ж<PackageJson> GetContents(this ж<InfoCacheEntry> Ꮡp) {
+internal static ж<PackageJson> GetContents⁔(/*this*/ ж<InfoCacheEntry> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp == nil || p.Contents == nil) {
@@ -164,7 +175,7 @@ public static ж<PackageJson> GetContents(this ж<InfoCacheEntry> Ꮡp) {
     return p.Contents;
 }
 
-public static @string GetDirectory(this ж<InfoCacheEntry> Ꮡp) {
+internal static @string GetDirectory⁔(/*this*/ ж<InfoCacheEntry> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (Ꮡp == nil) {
@@ -173,7 +184,7 @@ public static @string GetDirectory(this ж<InfoCacheEntry> Ꮡp) {
     return p.PackageDirectory;
 }
 
-public static ж<InfoCacheEntry> WithPackageDirectory(this ж<InfoCacheEntry> Ꮡp, @string packageDirectory) {
+internal static ж<InfoCacheEntry> WithPackageDirectory⁔(/*this*/ ж<InfoCacheEntry> Ꮡp, @string packageDirectory) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     if (p.PackageDirectory == packageDirectory) {
@@ -185,8 +196,6 @@ public static ж<InfoCacheEntry> WithPackageDirectory(this ж<InfoCacheEntry> �
         Contents: p.Contents
     ));
 }
-
-} partial class packagejson_package {
 
 partial struct InfoCache {
     internal collections.SyncMap<tspath.Path, ж<InfoCacheEntry>> cache;
@@ -201,9 +210,7 @@ public static ж<InfoCache> NewInfoCache(@string currentDirectory, bool useCaseS
     ));
 }
 
-} partial class packagejsonᴛInfoCache {
-
-public static ж<InfoCacheEntry> Get(this ж<InfoCache> Ꮡp, @string packageJsonPath) {
+internal static ж<InfoCacheEntry> Get⁔(/*this*/ ж<InfoCache> Ꮡp, @string packageJsonPath) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     tspath.Path key = tspath.ToPath(packageJsonPath, p.currentDirectory, p.useCaseSensitiveFileNames);
@@ -213,7 +220,7 @@ public static ж<InfoCacheEntry> Get(this ж<InfoCache> Ꮡp, @string packageJso
     return default;
 }
 
-public static ж<InfoCacheEntry> Set(this ж<InfoCache> Ꮡp, @string packageJsonPath, ж<InfoCacheEntry> info) {
+internal static ж<InfoCacheEntry> Set⁔(/*this*/ ж<InfoCache> Ꮡp, @string packageJsonPath, ж<InfoCacheEntry> info) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     tspath.Path key = tspath.ToPath(packageJsonPath, p.currentDirectory, p.useCaseSensitiveFileNames);
@@ -221,8 +228,8 @@ public static ж<InfoCacheEntry> Set(this ж<InfoCache> Ꮡp, @string packageJso
     return actual;
 }
 
-public static void Range(this ж<InfoCache> Ꮡp, Func<tspath.Path, ж<InfoCacheEntry>, bool> f) {
+internal static void Range⁔(/*this*/ ж<InfoCache> Ꮡp, Func<tspath.Path, ж<InfoCacheEntry>, bool> f) {
     Ꮡp.Ꮡcache.Range(f);
 }
 
-} // end packagejsonᴛInfoCache
+} // end packagejson_package

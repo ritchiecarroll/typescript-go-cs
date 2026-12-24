@@ -15,20 +15,15 @@ using evaluator = go.github.com.microsoft.TypeScript.tsc.@internal.evaluator_pac
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using iter = iter_package;
 using tspath = go.github.com.microsoft.TypeScript.tsc.@internal.tspath_package;
-using static checker_package;
 
 partial class checker_package {
 
-} partial class checkerᴛChecker {
-
-public static slice<ж<ast.Symbol>> GetSymbolsInScope(this ж<Checker> Ꮡc, ж<ast.Node> location, ast.SymbolFlags meaning) {
+internal static slice<ж<ast.Symbol>> GetSymbolsInScope⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> location, ast.SymbolFlags meaning) {
     return Ꮡc.getSymbolsInScope(location, meaning);
 }
 
-internal static slice<ж<ast.Symbol>> getSymbolsInScope(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡlocation, ast.SymbolFlags meaning) {
-    ref var location = ref Ꮡlocation.DerefOrNull();
-
-    if ((ast.NodeFlags)(location.Flags & ast.NodeFlagsInWithStatement) != 0) {
+internal static slice<ж<ast.Symbol>> getSymbolsInScope⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> location, ast.SymbolFlags meaning) {
+    if ((ast.NodeFlags)(location.DerefOrNull().Flags & ast.NodeFlagsInWithStatement) != 0) {
         return default;
     }
 
@@ -36,7 +31,7 @@ internal static slice<ж<ast.Symbol>> getSymbolsInScope(this ж<Checker> Ꮡc, �
     var isStaticSymbol = false;
 
     var symbolsʗ1 = symbols;
-    void copySymbol(ж<ast.Symbol> symbol, ast.SymbolFlags meaningΔ1) {
+    [GoFunc("(*Checker).getSymbolsInScope.func1")] void copySymbol(ж<ast.Symbol> symbol, ast.SymbolFlags meaningΔ1) {
         if ((ast.SymbolFlags)(symbol.CombinedLocalAndExportSymbolFlags() & meaningΔ1) != 0) {
             @string id = symbol.Name;
             var (_, ok) = symbolsʗ1[id, ꟷ]; if (!ok) {
@@ -46,7 +41,7 @@ internal static slice<ж<ast.Symbol>> getSymbolsInScope(this ж<Checker> Ꮡc, �
     }
 
     var copySymbolʗ1 = copySymbol;
-    void copySymbols(ast.SymbolTable source, ast.SymbolFlags meaningΔ2) {
+    [GoFunc("(*Checker).getSymbolsInScope.func2")] void copySymbols(ast.SymbolTable source, ast.SymbolFlags meaningΔ2) {
         if (meaningΔ2 != 0) {
             foreach (var (_, symbol) in source) {
                 copySymbolʗ1(symbol, meaningΔ2);
@@ -55,7 +50,7 @@ internal static slice<ж<ast.Symbol>> getSymbolsInScope(this ж<Checker> Ꮡc, �
     }
 
     var copySymbolʗ2 = copySymbol;
-    void copyLocallyVisibleExportSymbols(ast.SymbolTable source, ast.SymbolFlags meaningΔ3) {
+    [GoFunc("(*Checker).getSymbolsInScope.func3")] void copyLocallyVisibleExportSymbols(ast.SymbolTable source, ast.SymbolFlags meaningΔ3) {
         if (meaningΔ3 != 0) {
             foreach (var (_, symbol) in source) {
                 if (ast.GetDeclarationOfKind(symbol, ast.KindExportSpecifier) == nil && ast.GetDeclarationOfKind(symbol, ast.KindNamespaceExport) == nil && symbol.Name != ast.InternalSymbolNameDefault) {
@@ -68,61 +63,61 @@ internal static slice<ж<ast.Symbol>> getSymbolsInScope(this ж<Checker> Ꮡc, �
     var copyLocallyVisibleExportSymbolsʗ1 = copyLocallyVisibleExportSymbols;
     var copySymbolʗ3 = copySymbol;
     var copySymbolsʗ1 = copySymbols;
-    void populateSymbols() {
+    [GoFunc("(*Checker).getSymbolsInScope.func4")] void populateSymbols() {
         ж<ast.Node> lastLocation = default;
-        while (Ꮡlocation != nil) {
-            if (ast.IsModuleDeclaration(Ꮡlocation) && (~Ꮡlocation.Value.AsModuleDeclaration()).Attributes != nil && lastLocation == (~Ꮡlocation.Value.AsModuleDeclaration()).Attributes) {
-                lastLocation = Ꮡlocation;
-                Ꮡlocation = Ꮡlocation.Value.Parent;
+        while (location != nil) {
+            if (ast.IsModuleDeclaration(location) && (~location.DerefOrNull().AsModuleDeclaration()).Attributes != nil && lastLocation == (~location.DerefOrNull().AsModuleDeclaration()).Attributes) {
+                lastLocation = location;
+                location = location.DerefOrNull().Parent;
                 continue;
             }
 
-            if (canHaveLocals(ref (Ꮡlocation).DerefOrNull()) && Ꮡlocation.Value.Locals() != nil && !ast.IsGlobalSourceFile(Ꮡlocation)) {
-                copySymbolsʗ1(Ꮡlocation.Value.Locals(), meaning);
+            if (canHaveLocals(ref (location).DerefOrNull()) && location.DerefOrNull().Locals() != nil && !ast.IsGlobalSourceFile(location)) {
+                copySymbolsʗ1(location.DerefOrNull().Locals(), meaning);
             }
 
-            var exprᴛ1 = Ꮡlocation.Value.Kind;
+            var exprᴛ1 = location.DerefOrNull().Kind;
             var matchᴛ1 = false;
             if (exprᴛ1 == ast.KindSourceFile) { matchᴛ1 = true;
                 do {
-                    if (!ast.IsExternalModule(Ꮡlocation.Value.AsSourceFile())) {
+                    if (!ast.IsExternalModule(location.DerefOrNull().AsSourceFile())) {
                         break;
                     }
                     fallthrough = true;
                 } while (false);
             }
             if (fallthrough || !matchᴛ1 && exprᴛ1 == ast.KindModuleDeclaration) { matchᴛ1 = true;
-                copyLocallyVisibleExportSymbolsʗ1(Ꮡc.getSymbolOfDeclaration(Ꮡlocation).Exports, (ast.SymbolFlags)(meaning & ast.SymbolFlagsModuleMember));
+                copyLocallyVisibleExportSymbolsʗ1(Ꮡc.getSymbolOfDeclaration(location).Exports, (ast.SymbolFlags)(meaning & ast.SymbolFlagsModuleMember));
             }
             else if (exprᴛ1 == ast.KindEnumDeclaration) { matchᴛ1 = true;
-                copySymbolsʗ1(Ꮡc.getSymbolOfDeclaration(Ꮡlocation).Exports, (ast.SymbolFlags)(meaning & ast.SymbolFlagsEnumMember));
+                copySymbolsʗ1(Ꮡc.getSymbolOfDeclaration(location).Exports, (ast.SymbolFlags)(meaning & ast.SymbolFlagsEnumMember));
             }
             else if (exprᴛ1 == ast.KindClassExpression) { matchᴛ1 = true;
-                var className = Ꮡlocation.Value.AsClassExpression().Name();
+                var className = location.DerefOrNull().AsClassExpression().Name();
                 if (className != nil) {
-                    copySymbolʗ3(Ꮡlocation.Value.Symbol(), meaning);
+                    copySymbolʗ3(location.DerefOrNull().Symbol(), meaning);
                 }
                 fallthrough = true;
             }
             if (fallthrough || !matchᴛ1 && (exprᴛ1 == ast.KindClassDeclaration || exprᴛ1 == ast.KindInterfaceDeclaration)) {
                 if (!isStaticSymbol) {
-                    copySymbolsʗ1(Ꮡc.getMembersOfSymbol(Ꮡc.getSymbolOfDeclaration(Ꮡlocation)), (ast.SymbolFlags)(meaning & ast.SymbolFlagsType));
+                    copySymbolsʗ1(Ꮡc.getMembersOfSymbol(Ꮡc.getSymbolOfDeclaration(location)), (ast.SymbolFlags)(meaning & ast.SymbolFlagsType));
                 }
             }
             else if (exprᴛ1 == ast.KindFunctionExpression) { matchᴛ1 = true;
-                var funcName = Ꮡlocation.Value.Name();
+                var funcName = location.DerefOrNull().Name();
                 if (funcName != nil) {
-                    copySymbolʗ3(Ꮡlocation.Value.Symbol(), meaning);
+                    copySymbolʗ3(location.DerefOrNull().Symbol(), meaning);
                 }
             }
 
-            if (introducesArgumentsExoticObject(ref (Ꮡlocation).DerefOrNull())) {
+            if (introducesArgumentsExoticObject(ref (location).DerefOrNull())) {
                 copySymbolʗ3(Ꮡc.Value.argumentsSymbol, meaning);
             }
 
-            isStaticSymbol = ast.IsStatic(Ꮡlocation);
-            lastLocation = Ꮡlocation;
-            Ꮡlocation = Ꮡlocation.Value.Parent;
+            isStaticSymbol = ast.IsStatic(location);
+            lastLocation = location;
+            location = location.DerefOrNull().Parent;
         }
 
         copySymbolsʗ1(Ꮡc.Value.globals, meaning);
@@ -134,11 +129,11 @@ internal static slice<ж<ast.Symbol>> getSymbolsInScope(this ж<Checker> Ꮡc, �
     return symbolsToArray(symbols);
 }
 
-public static slice<ж<ast.Symbol>> GetExportsOfModule(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
+internal static slice<ж<ast.Symbol>> GetExportsOfModule⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
     return symbolsToArray(Ꮡc.getExportsOfModule(symbol));
 }
 
-public static void ForEachExportAndPropertyOfModule(this ж<Checker> Ꮡc, ж<ast.Symbol> moduleSymbol, Action<ж<ast.Symbol>, @string> cb) {
+internal static void ForEachExportAndPropertyOfModule⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> moduleSymbol, Action<ж<ast.Symbol>, @string> cb) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     foreach (var (key, exportedSymbol) in Ꮡc.getExportsOfModule(moduleSymbol)) {
@@ -168,16 +163,20 @@ public static void ForEachExportAndPropertyOfModule(this ж<Checker> Ꮡc, ж<as
     }
 }
 
-public static bool IsValidPropertyAccess(this ж<Checker> Ꮡc, ж<ast.Node> node, @string propertyName) {
+internal static bool IsValidPropertyAccess⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, @string propertyName) {
     return Ꮡc.isValidPropertyAccess(node, propertyName);
 }
 
-internal static bool isValidPropertyAccess(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, @string propertyName) {
+internal static bool isValidPropertyAccess⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, @string propertyName) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == ast.KindPropertyAccessExpression: {
-        return Ꮡc.isValidPropertyAccessWithType(Ꮡnode, node.Expression().Kind == ast.KindSuperKeyword, propertyName, Ꮡc.getWidenedType(Ꮡc.checkExpression(node.Expression())));
+        var evalᴛ1 = node.Expression();
+        var evalᴛ2 = node.Expression();
+        var evalᴛ3 = Ꮡc.checkExpression(evalᴛ2);
+        var evalᴛ4 = Ꮡc.getWidenedType(evalᴛ3);
+        return Ꮡc.isValidPropertyAccessWithType(Ꮡnode, evalᴛ1.Kind == ast.KindSuperKeyword, propertyName, evalᴛ4);
     }
     case var ᴛ when ᴛ == ast.KindQualifiedName: {
         return Ꮡc.isValidPropertyAccessWithType(Ꮡnode, false, propertyName, Ꮡc.getWidenedType(Ꮡc.checkExpression(node.AsQualifiedName().Left)));
@@ -189,7 +188,7 @@ internal static bool isValidPropertyAccess(this ж<Checker> Ꮡc, ж<ast.Node> �
     throw panic("Unexpected node kind in isValidPropertyAccess: " + node.Kind.String());
 }
 
-internal static bool isValidPropertyAccessWithType(this ж<Checker> Ꮡc, ж<ast.Node> node, bool isSuper, @string propertyName, ж<Type> t) {
+internal static bool isValidPropertyAccessWithType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, bool isSuper, @string propertyName, ж<Type> t) {
     if (IsTypeAny(t)) {
         return true;
     }
@@ -198,7 +197,7 @@ internal static bool isValidPropertyAccessWithType(this ж<Checker> Ꮡc, ж<ast
     return prop != nil && Ꮡc.isPropertyAccessible(node, isSuper, false, t, prop);
 }
 
-public static bool IsValidPropertyAccessForCompletions(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> t, ж<ast.Symbol> property) {
+internal static bool IsValidPropertyAccessForCompletions⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> t, ж<ast.Symbol> property) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     return Ꮡc.isPropertyAccessible(
@@ -209,7 +208,7 @@ public static bool IsValidPropertyAccessForCompletions(this ж<Checker> Ꮡc, ж
         property);
 }
 
-public static slice<ж<ast.Symbol>> GetAllPossiblePropertiesOfTypes(this ж<Checker> Ꮡc, slice<ж<Type>> types) {
+internal static slice<ж<ast.Symbol>> GetAllPossiblePropertiesOfTypes⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Type>> types) {
     var unionType = Ꮡc.getUnionType(types);
     if ((TypeFlags)(unionType.flags & TypeFlagsUnion) == 0) {
         return Ꮡc.getAugmentedPropertiesOfType(unionType);
@@ -230,51 +229,51 @@ public static slice<ж<ast.Symbol>> GetAllPossiblePropertiesOfTypes(this ж<Chec
     return slices.Collect(maps.Values<ast.SymbolTable, @string, ж<ast.Symbol>>(props));
 }
 
-public static bool IsUnknownSymbol(this ref Checker c, ж<ast.Symbol> symbol) {
+internal static bool IsUnknownSymbol⁔(/*this*/ ref Checker c, ж<ast.Symbol> symbol) {
     return symbol == c.unknownSymbol;
 }
 
-public static bool IsUndefinedSymbol(this ref Checker c, ж<ast.Symbol> symbol) {
+internal static bool IsUndefinedSymbol⁔(/*this*/ ref Checker c, ж<ast.Symbol> symbol) {
     return symbol == c.undefinedSymbol;
 }
 
-public static bool IsArgumentsSymbol(this ref Checker c, ж<ast.Symbol> symbol) {
+internal static bool IsArgumentsSymbol⁔(/*this*/ ref Checker c, ж<ast.Symbol> symbol) {
     return symbol == c.argumentsSymbol;
 }
 
-public static ж<Type> GetNonOptionalType(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> GetNonOptionalType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     return Ꮡc.removeOptionalTypeMarker(t);
 }
 
-public static ж<Type> GetStringIndexType(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> GetStringIndexType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.getIndexTypeOfType(t, c.stringType);
 }
 
-public static ж<Type> GetNumberIndexType(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> GetNumberIndexType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     return Ꮡc.getIndexTypeOfType(t, c.numberType);
 }
 
-public static ж<Type> GetElementTypeOfArrayType(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static ж<Type> GetElementTypeOfArrayType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     return Ꮡc.getElementTypeOfArrayType(t);
 }
 
-public static slice<ж<Signature>> GetCallSignatures(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static slice<ж<Signature>> GetCallSignatures⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     return Ꮡc.getSignaturesOfType(t, SignatureKindCall);
 }
 
-public static slice<ж<Signature>> GetConstructSignatures(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static slice<ж<Signature>> GetConstructSignatures⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     return Ꮡc.getSignaturesOfType(t, SignatureKindConstruct);
 }
 
-public static slice<ж<ast.Symbol>> GetApparentProperties(this ж<Checker> Ꮡc, ж<Type> t) {
+internal static slice<ж<ast.Symbol>> GetApparentProperties⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t) {
     return Ꮡc.getAugmentedPropertiesOfType(t);
 }
 
-internal static slice<ж<ast.Symbol>> getAugmentedPropertiesOfType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static slice<ж<ast.Symbol>> getAugmentedPropertiesOfType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -300,7 +299,7 @@ internal static slice<ж<ast.Symbol>> getAugmentedPropertiesOfType(this ж<Check
     return Ꮡc.getNamedMembers(propsByName, nil);
 }
 
-public static ж<ast.Symbol> TryGetMemberInModuleExportsAndProperties(this ж<Checker> Ꮡc, @string memberName, ж<ast.Symbol> moduleSymbol) {
+internal static ж<ast.Symbol> TryGetMemberInModuleExportsAndProperties⁔(/*this*/ ж<Checker> Ꮡc, @string memberName, ж<ast.Symbol> moduleSymbol) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var symbol = Ꮡc.TryGetMemberInModuleExports(memberName, moduleSymbol);
@@ -320,25 +319,23 @@ public static ж<ast.Symbol> TryGetMemberInModuleExportsAndProperties(this ж<Ch
     return default;
 }
 
-public static ж<ast.Symbol> TryGetMemberInModuleExports(this ж<Checker> Ꮡc, @string memberName, ж<ast.Symbol> moduleSymbol) {
+internal static ж<ast.Symbol> TryGetMemberInModuleExports⁔(/*this*/ ж<Checker> Ꮡc, @string memberName, ж<ast.Symbol> moduleSymbol) {
     var symbolTable = Ꮡc.getExportsOfModule(moduleSymbol);
     return symbolTable[memberName];
 }
 
-internal static bool shouldTreatPropertiesOfExternalModuleAsExports(this ref Checker c, ж<Type> ᏑresolvedExternalModuleType) {
+internal static bool shouldTreatPropertiesOfExternalModuleAsExports⁔(/*this*/ ref Checker c, ж<Type> ᏑresolvedExternalModuleType) {
     ref var resolvedExternalModuleType = ref ᏑresolvedExternalModuleType.DerefOrNull();
 
     return (TypeFlags)(resolvedExternalModuleType.flags & TypeFlagsPrimitive) == 0 || (ObjectFlags)(resolvedExternalModuleType.objectFlags & ObjectFlagsClass) != 0 || c.isArrayType(ᏑresolvedExternalModuleType) || isTupleType(ᏑresolvedExternalModuleType);
 }
 
-public static ж<Type> GetContextualType(this ж<Checker> Ꮡc, ж<astꓸExpression> node, ContextFlags contextFlags) {
+internal static ж<Type> GetContextualType⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸExpression> node, ContextFlags contextFlags) {
     if ((ContextFlags)(contextFlags & ContextFlagsIgnoreNodeInferences) != 0) {
-        return runWithInferenceBlockedFromSourceNode(Ꮡc, node, ж<Type> () => Ꮡc.getContextualType(node, contextFlags));
+        return runWithInferenceBlockedFromSourceNode(Ꮡc, node, [GoFunc("(*Checker).GetContextualType.func1")] ж<Type> () => Ꮡc.getContextualType(node, contextFlags));
     }
     return Ꮡc.getContextualType(node, contextFlags);
 }
-
-} partial class checker_package {
 
 internal static T runWithInferenceBlockedFromSourceNode<T>(ж<Checker> Ꮡc, ж<ast.Node> node, Func<T> fn) {
     ref var c = ref Ꮡc.DerefOrNull();
@@ -369,7 +366,7 @@ internal partial struct GetResolvedSignatureForSignatureHelp_result /*dyn*/ {
 }
 
 public static (ж<Signature>, slice<ж<Signature>>) GetResolvedSignatureForSignatureHelp(ж<ast.Node> node, nint argumentCount, ж<Checker> c) {
-    var res = runWithoutResolvedSignatureCaching(c, node, GetResolvedSignatureForSignatureHelp_result () => {
+    var res = runWithoutResolvedSignatureCaching(c, node, [GoFunc("GetResolvedSignatureForSignatureHelp.func1")] GetResolvedSignatureForSignatureHelp_result () => {
         var (signature, candidates) = c.getResolvedSignatureWorker(node, CheckModeIsForSignatureHelp, argumentCount);
         return new GetResolvedSignatureForSignatureHelp_result(signature, candidates);
     });
@@ -407,9 +404,7 @@ internal static T runWithoutResolvedSignatureCaching<T>(ж<Checker> Ꮡc, ж<ast
     return fn();
 }
 
-} partial class checkerᴛChecker {
-
-public static ж<ast.Symbol> SkipAlias(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
+internal static ж<ast.Symbol> SkipAlias⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if ((ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsAlias) != 0) {
@@ -418,7 +413,7 @@ public static ж<ast.Symbol> SkipAlias(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡ
     return Ꮡsymbol;
 }
 
-public static slice<ж<ast.Symbol>> GetRootSymbols(this ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
+internal static slice<ж<ast.Symbol>> GetRootSymbols⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol) {
     var roots = Ꮡc.getImmediateRootSymbols(symbol);
     if (len(roots) == 0) {
         return [symbol];
@@ -430,7 +425,7 @@ public static slice<ж<ast.Symbol>> GetRootSymbols(this ж<Checker> Ꮡc, ж<ast
     return result;
 }
 
-public static ж<ast.Symbol> GetMappedTypeSymbolOfProperty(this ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
+internal static ж<ast.Symbol> GetMappedTypeSymbolOfProperty⁔(/*this*/ ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     var valueLinks = c.valueSymbolLinks.TryGet(Ꮡsymbol); if (valueLinks != nil) {
@@ -439,14 +434,14 @@ public static ж<ast.Symbol> GetMappedTypeSymbolOfProperty(this ref Checker c, �
     return default;
 }
 
-internal static slice<ж<ast.Symbol>> getImmediateRootSymbols(this ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
+internal static slice<ж<ast.Symbol>> getImmediateRootSymbols⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> Ꮡsymbol) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if ((ast.CheckFlags)(symbol.CheckFlags & ast.CheckFlagsSynthetic) != 0) {
         return core.MapNonNil(
             c.valueSymbolLinks.Get(Ꮡsymbol).containingType.Types(),
-            ж<ast.Symbol> (ж<Type> t) => Ꮡc.getPropertyOfType(t, Ꮡsymbol.Value.Name));
+            [GoFunc("(*Checker).getImmediateRootSymbols.func1")] ж<ast.Symbol> (ж<Type> t) => Ꮡc.getPropertyOfType(t, Ꮡsymbol.Value.Name));
     }
     if ((ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsTransient) != 0) {
         if (c.spreadLinks.Has(Ꮡsymbol)) {
@@ -470,7 +465,7 @@ internal static slice<ж<ast.Symbol>> getImmediateRootSymbols(this ж<Checker> �
     return default;
 }
 
-internal static ж<ast.Symbol> tryGetTarget(this ref Checker c, ж<ast.Symbol> symbol) {
+internal static ж<ast.Symbol> tryGetTarget⁔(/*this*/ ref Checker c, ж<ast.Symbol> symbol) {
     ж<ast.Symbol> target = default;
     var next = symbol;
     for (;;) {
@@ -489,13 +484,13 @@ internal static ж<ast.Symbol> tryGetTarget(this ref Checker c, ж<ast.Symbol> s
     return target;
 }
 
-public static ж<ast.Symbol> GetExportSymbolOfSymbol(this ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
+internal static ж<ast.Symbol> GetExportSymbolOfSymbol⁔(/*this*/ ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     return c.getMergedSymbol(core.IfElse(symbol.ExportSymbol != nil, symbol.ExportSymbol, Ꮡsymbol));
 }
 
-public static ж<ast.Symbol> GetExportSpecifierLocalTargetSymbol(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<ast.Symbol> GetExportSpecifierLocalTargetSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -516,7 +511,7 @@ public static ж<ast.Symbol> GetExportSpecifierLocalTargetSymbol(this ж<Checker
     throw panic("Unhandled case in getExportSpecifierLocalTargetSymbol, node should be ExportSpecifier | Identifier");
 }
 
-public static ж<ast.Symbol> GetShorthandAssignmentValueSymbol(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡlocation) {
+internal static ж<ast.Symbol> GetShorthandAssignmentValueSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡlocation) {
     ref var location = ref Ꮡlocation.DerefOrNull();
 
     if (Ꮡlocation != nil && location.Kind == ast.KindShorthandPropertyAssignment) {
@@ -525,7 +520,7 @@ public static ж<ast.Symbol> GetShorthandAssignmentValueSymbol(this ж<Checker> 
     return default;
 }
 
-public static (ж<ast.Symbol>, ж<ast.Symbol>) GetSymbolsOfParameterPropertyDeclaration(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡparameter, @string parameterName) {
+internal static (ж<ast.Symbol>, ж<ast.Symbol>) GetSymbolsOfParameterPropertyDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡparameter, @string parameterName) {
     ref var parameter = ref Ꮡparameter.DerefOrNull();
 
     var constructorDeclaration = parameter.Parent;
@@ -541,7 +536,7 @@ public static (ж<ast.Symbol>, ж<ast.Symbol>) GetSymbolsOfParameterPropertyDecl
     throw panic("There should exist two symbols, one as property declaration and one as parameter declaration");
 }
 
-public static bool IsDeclarationUsed(this ж<Checker> Ꮡc, ж<ast.SourceFile> sourceFile, ж<ast.Identifier> Ꮡidentifier, bool jsxElementsPresent, bool jsxModeNeedsExplicitImport) {
+internal static bool IsDeclarationUsed⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.SourceFile> sourceFile, ж<ast.Identifier> Ꮡidentifier, bool jsxElementsPresent, bool jsxModeNeedsExplicitImport) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var identifier = ref Ꮡidentifier.DerefOrNull();
 
@@ -565,7 +560,7 @@ public static bool IsDeclarationUsed(this ж<Checker> Ꮡc, ж<ast.SourceFile> s
     return Ꮡc.IsSymbolReferencedInFile(sourceFile, Ꮡidentifier, symbol);
 }
 
-public static bool IsSymbolReferencedInFile(this ж<Checker> Ꮡc, ж<ast.SourceFile> sourceFile, ж<ast.Identifier> Ꮡdefinition, ж<ast.Symbol> symbol) {
+internal static bool IsSymbolReferencedInFile⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.SourceFile> sourceFile, ж<ast.Identifier> Ꮡdefinition, ж<ast.Symbol> symbol) {
     ref var definition = ref Ꮡdefinition.DerefOrNull();
 
     @string identifierText = definition.Text;
@@ -597,7 +592,7 @@ public static bool IsSymbolReferencedInFile(this ж<Checker> Ꮡc, ж<ast.Source
     return false;
 }
 
-public static slice<ж<ast.Node>> GetReferencesToSymbolInFile(this ж<Checker> Ꮡc, ж<ast.SourceFile> sourceFile, ж<ast.Symbol> Ꮡsymbol) {
+internal static slice<ж<ast.Node>> GetReferencesToSymbolInFile⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.SourceFile> sourceFile, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     @string identifierText = symbol.Name;
@@ -633,7 +628,7 @@ public static slice<ж<ast.Node>> GetReferencesToSymbolInFile(this ж<Checker> �
     return result;
 }
 
-internal static ж<ast.Symbol> getLocalSymbolForExportSpecifier(this ж<Checker> Ꮡc, ж<ast.Identifier> referenceLocation, ж<ast.Symbol> referenceSymbol, ж<ast.ExportSpecifier> exportSpecifier) {
+internal static ж<ast.Symbol> getLocalSymbolForExportSpecifier⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Identifier> referenceLocation, ж<ast.Symbol> referenceSymbol, ж<ast.ExportSpecifier> exportSpecifier) {
     if (isExportSpecifierAlias(referenceLocation, exportSpecifier)) {
         var symbol = Ꮡc.GetExportSpecifierLocalTargetSymbol(exportSpecifier.of(ast.ExportSpecifier.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()); if (symbol != nil) {
             return symbol;
@@ -641,8 +636,6 @@ internal static ж<ast.Symbol> getLocalSymbolForExportSpecifier(this ж<Checker>
     }
     return referenceSymbol;
 }
-
-} partial class checker_package {
 
 internal static bool isExportSpecifierAlias(ж<ast.Identifier> referenceLocation, ж<ast.ExportSpecifier> ᏑexportSpecifier) {
     ref var exportSpecifier = ref ᏑexportSpecifier.DerefOrNull();
@@ -657,7 +650,7 @@ internal static bool isExportSpecifierAlias(ж<ast.Identifier> referenceLocation
 }
 
 internal static slice<ж<ast.Node>> getPossibleSymbolReferenceNodes(ж<ast.SourceFile> sourceFile, @string symbolName, ж<ast.Node> container) {
-    return core.MapNonNil(getPossibleSymbolReferencePositions(sourceFile, symbolName, container), ж<ast.Node> (nint pos) => {
+    return core.MapNonNil(getPossibleSymbolReferencePositions(sourceFile, symbolName, container), [GoFunc("getPossibleSymbolReferenceNodes.func1")] ж<ast.Node> (nint pos) => {
         var referenceLocation = astnav.GetTouchingPropertyName(sourceFile, pos); if (referenceLocation != sourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) {
             return referenceLocation;
         }
@@ -705,16 +698,14 @@ internal static slice<nint> getPossibleSymbolReferencePositions(ж<ast.SourceFil
     return positions;
 }
 
-} partial class checkerᴛChecker {
-
-public static ж<Type> GetTypeArgumentConstraint(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static ж<Type> GetTypeArgumentConstraint⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     if (!ast.IsTypeNode(node)) {
         return default;
     }
     return Ꮡc.getTypeArgumentConstraint(node);
 }
 
-internal static slice<ж<Signature>> getUninstantiatedSignatures(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static slice<ж<Signature>> getUninstantiatedSignatures⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     switch (node.Kind) {
@@ -740,9 +731,7 @@ internal static slice<ж<Signature>> getUninstantiatedSignatures(this ж<Checker
     return default;
 }
 
-internal static ж<Type> getTypeParameterConstraintForPositionAcrossSignatures(this ж<Checker> Ꮡc, slice<ж<Signature>> signatures, nint position) {
-    var relevantConstraintsᴷ = new stackAppend<ж<Type>>();
-
+internal static ж<Type> getTypeParameterConstraintForPositionAcrossSignatures⁔(/*this*/ ж<Checker> Ꮡc, slice<ж<Signature>> signatures, nint position) {
     slice<ж<Type>> relevantConstraints = default;
     foreach (var (_, signature) in range(signatures)) {
         if (position >= len(signature.typeParameters)) {
@@ -751,13 +740,13 @@ internal static ж<Type> getTypeParameterConstraintForPositionAcrossSignatures(t
         var relevantTypeParameter = signature.typeParameters[position];
         var relevantConstraint = Ꮡc.getConstraintOfTypeParameter(relevantTypeParameter);
         if (relevantConstraint != nil) {
-            relevantConstraints = append(relevantConstraintsᴷ, relevantConstraints, relevantConstraint);
+            relevantConstraints = append(relevantConstraints, relevantConstraint);
         }
     }
     return Ꮡc.getUnionType(relevantConstraints);
 }
 
-internal static ж<Type> getTypeArgumentConstraint(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static ж<Type> getTypeArgumentConstraint⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
     nint typeArgumentPosition = -1;
@@ -823,11 +812,11 @@ internal static ж<Type> getTypeArgumentConstraint(this ж<Checker> Ꮡc, ж<ast
     return default;
 }
 
-public static bool IsTypeInvalidDueToUnionDiscriminant(this ж<Checker> Ꮡc, ж<Type> contextualType, ж<ast.Node> Ꮡobj) {
+internal static bool IsTypeInvalidDueToUnionDiscriminant⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> contextualType, ж<ast.Node> Ꮡobj) {
     ref var obj = ref Ꮡobj.DerefOrNull();
 
     var properties = obj.Properties();
-    return core.Some(properties, (ж<ast.Node> property) => {
+    return core.Some(properties, [GoFunc("(*Checker).IsTypeInvalidDueToUnionDiscriminant.func1")] (ж<ast.Node> property) => {
         ж<Type> nameType = default;
         var propertyName = property.Name();
         if (propertyName != nil) {
@@ -849,7 +838,7 @@ public static bool IsTypeInvalidDueToUnionDiscriminant(this ж<Checker> Ꮡc, ж
     });
 }
 
-public static slice<ж<ast.Symbol>> GetExportsAndPropertiesOfModule(this ж<Checker> Ꮡc, ж<ast.Symbol> moduleSymbol) {
+internal static slice<ж<ast.Symbol>> GetExportsAndPropertiesOfModule⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> moduleSymbol) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var exports = Ꮡc.getExportsOfModuleAsArray(moduleSymbol);
@@ -863,11 +852,11 @@ public static slice<ж<ast.Symbol>> GetExportsAndPropertiesOfModule(this ж<Chec
     return exports;
 }
 
-internal static slice<ж<ast.Symbol>> getExportsOfModuleAsArray(this ж<Checker> Ꮡc, ж<ast.Symbol> moduleSymbol) {
+internal static slice<ж<ast.Symbol>> getExportsOfModuleAsArray⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> moduleSymbol) {
     return symbolsToArray(Ꮡc.getExportsOfModule(moduleSymbol));
 }
 
-public static slice<ж<ast.Symbol>> GetJsxIntrinsicTagNamesAt(this ж<Checker> Ꮡc, ж<ast.Node> location) {
+internal static slice<ж<ast.Symbol>> GetJsxIntrinsicTagNamesAt⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> location) {
     var intrinsics = Ꮡc.getJsxType(JsxNames.IntrinsicElements, location);
     if (intrinsics == nil) {
         return default;
@@ -875,11 +864,11 @@ public static slice<ж<ast.Symbol>> GetJsxIntrinsicTagNamesAt(this ж<Checker> �
     return Ꮡc.GetPropertiesOfType(intrinsics);
 }
 
-public static ж<Type> GetContextualTypeForJsxAttribute(this ж<Checker> Ꮡc, ж<astꓸJsxAttributeLike> attribute) {
+internal static ж<Type> GetContextualTypeForJsxAttribute⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸJsxAttributeLike> attribute) {
     return Ꮡc.getContextualTypeForJsxAttribute(attribute, ContextFlagsNone);
 }
 
-public static any GetConstantValue(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
+internal static any GetConstantValue⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
@@ -909,7 +898,7 @@ public static any GetConstantValue(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode) 
     return default;
 }
 
-internal static (ж<Signature>, slice<ж<Signature>>) getResolvedSignatureWorker(this ж<Checker> Ꮡc, ж<ast.Node> node, CheckMode checkMode, nint argumentCountʗp) {
+internal static (ж<Signature>, slice<ж<Signature>>) getResolvedSignatureWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, CheckMode checkMode, nint argumentCountʗp) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var argumentCount = ref heap(argumentCountʗp, out var ᏑargumentCount);
 
@@ -924,14 +913,14 @@ internal static (ж<Signature>, slice<ж<Signature>>) getResolvedSignatureWorker
     return (res, candidatesOutArray.ValueSlot);
 }
 
-public static slice<ж<Signature>> GetCandidateSignaturesForStringLiteralCompletions(this ж<Checker> Ꮡc, ж<astꓸCallLikeExpression> call, ж<ast.Node> editingArgument) {
-    var candidates = runWithInferenceBlockedFromSourceNode(Ꮡc, editingArgument, slice<ж<Signature>> () => {
+internal static slice<ж<Signature>> GetCandidateSignaturesForStringLiteralCompletions⁔(/*this*/ ж<Checker> Ꮡc, ж<astꓸCallLikeExpression> call, ж<ast.Node> editingArgument) {
+    var candidates = runWithInferenceBlockedFromSourceNode(Ꮡc, editingArgument, [GoFunc("(*Checker).GetCandidateSignaturesForStringLiteralCompletions.func1")] slice<ж<Signature>> () => {
         var (_, blockedInferenceCandidates) = Ꮡc.getResolvedSignatureWorker(call, CheckModeNormal, 0);
         return blockedInferenceCandidates;
     });
     var candidatesSet = collections.NewSetFromItems(candidates.ꓸꓸꓸ);
 
-    var otherCandidates = runWithoutResolvedSignatureCaching(Ꮡc, editingArgument, slice<ж<Signature>> () => {
+    var otherCandidates = runWithoutResolvedSignatureCaching(Ꮡc, editingArgument, [GoFunc("(*Checker).GetCandidateSignaturesForStringLiteralCompletions.func2")] slice<ж<Signature>> () => {
         var (_, inferenceCandidates) = Ꮡc.getResolvedSignatureWorker(call, CheckModeNormal, 0);
         return inferenceCandidates;
     });
@@ -946,11 +935,11 @@ public static slice<ж<Signature>> GetCandidateSignaturesForStringLiteralComplet
     return candidates;
 }
 
-public static ж<Type> GetTypeAtPosition(this ж<Checker> Ꮡc, ж<Signature> s, nint pos) {
+internal static ж<Type> GetTypeAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> s, nint pos) {
     return Ꮡc.getTypeAtPosition(s, pos);
 }
 
-public static ж<Type> GetTypeParameterAtPosition(this ж<Checker> Ꮡc, ж<Signature> s, nint pos) {
+internal static ж<Type> GetTypeParameterAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> s, nint pos) {
     var t = Ꮡc.getTypeAtPosition(s, pos);
     if (t.IsIndex() && isThisTypeParameter(t.AsIndexType().target)) {
         var constraint = Ꮡc.getBaseConstraintOfType(t.AsIndexType().target);
@@ -961,7 +950,7 @@ public static ж<Type> GetTypeParameterAtPosition(this ж<Checker> Ꮡc, ж<Sign
     return t;
 }
 
-public static ж<Type> GetContextualTypeForArrayLiteralAtPosition(this ж<Checker> Ꮡc, ж<Type> contextualArrayType, ж<ast.Node> ᏑarrayLiteral, nint position) {
+internal static ж<Type> GetContextualTypeForArrayLiteralAtPosition⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> contextualArrayType, ж<ast.Node> ᏑarrayLiteral, nint position) {
     ref var arrayLiteral = ref ᏑarrayLiteral.DerefOrNull();
 
     if (contextualArrayType == nil) {
@@ -989,8 +978,6 @@ public static ж<Type> GetContextualTypeForArrayLiteralAtPosition(this ж<Checke
         firstSpreadIndex,
         lastSpreadIndex);
 }
-
-} partial class checker_package {
 
 [GoLazy] partial class lazyᴛknownGenericTypeNames { internal static map<@string, EmptyStruct> knownGenericTypeNames = new map<@string, EmptyStruct>{
     ["Array"] = new(),
@@ -1020,9 +1007,7 @@ internal static bool isKnownGenericTypeName(@string name) {
     return exists;
 }
 
-} partial class checkerᴛChecker {
-
-public static ж<Type> GetFirstTypeArgumentFromKnownType(this ж<Checker> Ꮡc, ж<Type> Ꮡt) {
+internal static ж<Type> GetFirstTypeArgumentFromKnownType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> Ꮡt) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -1041,7 +1026,7 @@ public static ж<Type> GetFirstTypeArgumentFromKnownType(this ж<Checker> Ꮡc, 
     return default;
 }
 
-public static slice<ж<ast.Symbol>> GetPropertySymbolsFromContextualType(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> ᏑcontextualType, bool unionSymbolOk) {
+internal static slice<ж<ast.Symbol>> GetPropertySymbolsFromContextualType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡnode, ж<Type> ᏑcontextualType, bool unionSymbolOk) {
     ref var node = ref Ꮡnode.DerefOrNull();
     ref var contextualType = ref ᏑcontextualType.DerefOrNull();
 
@@ -1057,21 +1042,21 @@ public static slice<ж<ast.Symbol>> GetPropertySymbolsFromContextualType(this ж
     }
     var filteredTypes = contextualType.Types();
     if (ast.IsObjectLiteralExpression(node.Parent) || ast.IsJsxAttributes(node.Parent)) {
-        filteredTypes = core.Filter(filteredTypes, (ж<Type> t) => !Ꮡc.IsTypeInvalidDueToUnionDiscriminant(t, Ꮡnode.Value.Parent));
+        filteredTypes = core.Filter(filteredTypes, [GoFunc("(*Checker).GetPropertySymbolsFromContextualType.func1")] (ж<Type> t) => !Ꮡc.IsTypeInvalidDueToUnionDiscriminant(t, Ꮡnode.Value.Parent));
     }
-    var discriminatedPropertySymbols = core.MapNonNil(filteredTypes, ж<ast.Symbol> (ж<Type> t) => Ꮡc.getPropertyOfType(t, name));
+    var discriminatedPropertySymbols = core.MapNonNil(filteredTypes, [GoFunc("(*Checker).GetPropertySymbolsFromContextualType.func2")] ж<ast.Symbol> (ж<Type> t) => Ꮡc.getPropertyOfType(t, name));
     if (unionSymbolOk && (len(discriminatedPropertySymbols) == 0 || len(discriminatedPropertySymbols) == len(contextualType.Types()))) {
         var symbol = Ꮡc.getPropertyOfType(ᏑcontextualType, name); if (symbol != nil) {
             return [symbol];
         }
     }
     if (len(filteredTypes) == 0 && len(discriminatedPropertySymbols) == 0) {
-        return core.MapNonNil(contextualType.Types(), ж<ast.Symbol> (ж<Type> t) => Ꮡc.getPropertyOfType(t, name));
+        return core.MapNonNil(contextualType.Types(), [GoFunc("(*Checker).GetPropertySymbolsFromContextualType.func3")] ж<ast.Symbol> (ж<Type> t) => Ꮡc.getPropertyOfType(t, name));
     }
     return core.Deduplicate(discriminatedPropertySymbols);
 }
 
-public static ж<ast.Symbol> GetPropertySymbolOfDestructuringAssignment(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡlocation) {
+internal static ж<ast.Symbol> GetPropertySymbolOfDestructuringAssignment⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡlocation) {
     ref var location = ref Ꮡlocation.DerefOrNull();
 
     if (ast.IsArrayLiteralOrObjectLiteralDestructuringPattern(location.Parent.Parent)) {
@@ -1082,7 +1067,7 @@ public static ж<ast.Symbol> GetPropertySymbolOfDestructuringAssignment(this ж<
     return default;
 }
 
-internal static ж<Type> getTypeOfAssignmentPattern(this ж<Checker> Ꮡc, ж<ast.Node> Ꮡexpr) {
+internal static ж<Type> getTypeOfAssignmentPattern⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> Ꮡexpr) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var expr = ref Ꮡexpr.DerefOrNull();
 
@@ -1106,11 +1091,11 @@ internal static ж<Type> getTypeOfAssignmentPattern(this ж<Checker> Ꮡc, ж<as
     return Ꮡc.checkArrayLiteralDestructuringElementAssignment(node, typeOfArrayLiteral, slices.Index(node.Elements(), Ꮡexpr), elementType, CheckModeNormal);
 }
 
-public static ж<Signature> GetSignatureFromDeclaration(this ж<Checker> Ꮡc, ж<ast.Node> node) {
+internal static ж<Signature> GetSignatureFromDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     return Ꮡc.getSignatureFromDeclaration(node);
 }
 
-public static bool IsLibSymbolForHoverVerbosity(this ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
+internal static bool IsLibSymbolForHoverVerbosity⁔(/*this*/ ref Checker c, ж<ast.Symbol> Ꮡsymbol) {
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
     if (Ꮡsymbol == nil) {
@@ -1125,7 +1110,7 @@ public static bool IsLibSymbolForHoverVerbosity(this ref Checker c, ж<ast.Symbo
     return false;
 }
 
-public static bool IsLibTypeForHoverVerbosity(this ref Checker c, ж<Type> Ꮡt) {
+internal static bool IsLibTypeForHoverVerbosity⁔(/*this*/ ref Checker c, ж<Type> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     ж<ast.Symbol> symbol = default;
@@ -1140,4 +1125,4 @@ public static bool IsLibTypeForHoverVerbosity(this ref Checker c, ж<Type> Ꮡt)
     return isTupleType(Ꮡt);
 }
 
-} // end checkerᴛChecker
+} // end checker_package

@@ -7,7 +7,6 @@ using go.github.com.go_json_experiment.json;
 using go.github.com.microsoft.TypeScript.tsc.@internal;
 using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_package;
 using jsontext = go.github.com.go_json_experiment.json.jsontext_package;
-using static packagejson_package;
 
 partial class packagejson_package {
 
@@ -21,9 +20,7 @@ public static JSONValueType JSONValueTypeBoolean => 4;
 public static JSONValueType JSONValueTypeArray => 5;
 public static JSONValueType JSONValueTypeObject => 6;
 
-} partial class packagejsonᴛJSONValueType {
-
-public static @string String(this JSONValueType t) {
+internal static @string String⁔(/*this*/ JSONValueType t) {
     switch (t) {
     case var ᴛ when ᴛ == JSONValueTypeNull: {
         return "null";
@@ -49,20 +46,16 @@ public static @string String(this JSONValueType t) {
 
 }
 
-} partial class packagejson_package {
-
 partial struct JSONValue {
     public JSONValueType Type;
     public any Value;
 }
 
-} partial class packagejsonᴛJSONValue {
-
-public static bool IsPresent(this ref JSONValue v) {
+internal static bool IsPresent⁔(/*this*/ ref JSONValue v) {
     return v.Type != JSONValueTypeNotPresent;
 }
 
-public static bool IsFalsy(this ref JSONValue v) {
+internal static bool IsFalsy⁔(/*this*/ ref JSONValue v) {
     switch (v.Type) {
     case var ᴛ when ᴛ == JSONValueTypeNotPresent || ᴛ == JSONValueTypeNull: {
         return true;
@@ -82,38 +75,32 @@ public static bool IsFalsy(this ref JSONValue v) {
 
 }
 
-public static ж<collections.OrderedMap<@string, JSONValue>> AsObject(this JSONValue v) {
+internal static ж<collections.OrderedMap<@string, JSONValue>> AsObject⁔(/*this*/ JSONValue v) {
     if (v.Type != JSONValueTypeObject) {
         throw panic(fmt.Sprintf("expected object, got %v"u8, v.Type));
     }
     return v.Value._<ж<collections.OrderedMap<@string, JSONValue>>>();
 }
 
-public static slice<JSONValue> AsArray(this JSONValue v) {
+internal static slice<JSONValue> AsArray⁔(/*this*/ JSONValue v) {
     if (v.Type != JSONValueTypeArray) {
         throw panic(fmt.Sprintf("expected array, got %v"u8, v.Type));
     }
     return v.Value._<slice<JSONValue>>();
 }
 
-public static @string AsString(this JSONValue v) {
+internal static @string AsString⁔(/*this*/ JSONValue v) {
     if (v.Type != JSONValueTypeString) {
         throw panic(fmt.Sprintf("expected string, got %v"u8, v.Type));
     }
     return v.Value._<@string>();
 }
 
-} partial class packagejson_package {
-
 internal static jsonꓸUnmarshalerFrom _ᴛ2ʗ = new JSONValueжUnmarshalerFrom(((ж<JSONValue>)nil));
 
-} partial class packagejsonᴛJSONValue {
-
-public static error UnmarshalJSONFrom(this ж<JSONValue> Ꮡv, ж<jsontext.Decoder> dec) {
+internal static error UnmarshalJSONFrom⁔(/*this*/ ж<JSONValue> Ꮡv, ж<jsontext.Decoder> dec) {
     return unmarshalJSONValueV2<JSONValue>(Ꮡv, dec);
 }
-
-} partial class packagejson_package {
 
 internal static error unmarshalJSONValue<T>(ж<JSONValue> Ꮡv, slice<byte> data) {
     ref var v = ref Ꮡv.DerefOrNull();
@@ -181,11 +168,11 @@ internal static error unmarshalJSONValueV2<T>(ж<JSONValue> Ꮡv, ж<jsontext.De
         }
         slice<T> elements = default;
         while (dec.PeekKind() != json.EndArray.Kind()) {
-            ref var element = ref heap<T>(out var Ꮡelement);
+            ref var element = ref heap(builtin.GoZero<T>(), out var Ꮡelement);
             var err = json.UnmarshalDecode(dec, Ꮡelement); if (err != nil) {
                 return err;
             }
-            elements = append(elements, element);
+            elements = append(elements, element.ΔCopy());
         }
         {
             var (_, err) = dec.ReadToken(); if (err != nil) {
