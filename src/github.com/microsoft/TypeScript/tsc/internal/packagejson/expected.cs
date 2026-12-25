@@ -18,7 +18,7 @@ internal static error UnmarshalJSON⁔<T>(/*this*/ ж<Expected<T>> Ꮡe, slice<b
     ref var e = ref Ꮡe.DerefOrNull();
 
     if (((sstring)data) == "null"u8) {
-        e.AssignFrom(new Expected<T>(Null: true, actualJSONType: "null", Value: golib.GoTypeArgZero.Of<T>()));
+        e = new Expected<T>(Null: true, actualJSONType: "null", Value: golib.GoTypeArgZero.Of<T>());
         return default;
     }
     if (json.Unmarshal(data, Ꮡe.of(Expected<T>.ᏑValue)) == nil) {

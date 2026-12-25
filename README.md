@@ -16,8 +16,8 @@ It is pinned to the last TypeScript commit before TypeScript moved to Go 1.27, a
 
 ## Status
 
-The numbers below are measured, not projected. They come from go2cs 1.26.12.1 (go2cs commit `bff6fcd76f`), built
-against the go.* 1.26.12.1 packages and compared against go1.26.12, on linux/amd64 on 2026-12-23.
+The numbers below are measured, not projected. They come from go2cs 1.26.12.1 (go2cs commit `e7577748f5`), built
+against the go.* 1.26.12.1 packages and compared against go1.26.12, on linux/amd64 on 2026-12-25.
 Every comparison is byte-for-byte against the native Go build of the same TypeScript source; [PROOF.md](PROOF.md) has
 the method and both sides' outputs.
 
@@ -91,7 +91,7 @@ project directories). [PROOF.md](PROOF.md) shows how to run each comparison.
 
 ## Provenance
 
-- **Converted:** with `go2cs -recurse=nuget`, go2cs 1.26.12.1 (commit `bff6fcd76f`).
+- **Converted:** with `go2cs -recurse=nuget`, go2cs 1.26.12.1 (commit `e7577748f5`).
 - **Built:** against go.* `1.26.12.1` with the .NET SDK 10.0.405.
 - **Compared:** against go1.26.12 building the same Go sources, unmodified.
 

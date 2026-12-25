@@ -13,7 +13,7 @@
    "bytes": 8101,
    "lines": 211,
    "sha256": "3d40bddc3d75717f5da37d7fbcf0c25bfd6a731aaf0d51174109c070e0d002ae",
-   "seconds": 2.6,
+   "seconds": 1.4,
    "stderr_tail": ""
   },
   "match": true
@@ -25,13 +25,13 @@
   "classes": {},
   "rechecked_by_unit": [],
   "native": {
-   "seconds": 5.5,
+   "seconds": 2.1,
    "runs": [
     {
      "from": "00000",
      "rc": 0,
      "lines": 17422,
-     "seconds": 5.5,
+     "seconds": 2.1,
      "stderr_tail": ""
     }
    ],
@@ -39,13 +39,13 @@
    "sha256": "098ec1ba7a084ea95abdc50f04bfaebc955127c2d7a3e17c72117cdf7161408a"
   },
   "converted": {
-   "seconds": 27.5,
+   "seconds": 14.9,
    "runs": [
     {
      "from": "00000",
      "rc": 0,
      "lines": 17422,
-     "seconds": 27.5,
+     "seconds": 14.9,
      "stderr_tail": ""
     }
    ],

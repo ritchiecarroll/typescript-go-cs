@@ -34,7 +34,7 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-084e2bcc3dbb8826206a0bb6ec2f88e085d21ceb862160e469e0ce7fd9fe48b7</GoInputDigest>
+    <GoInputDigest>sha256-933661da1b7f343939de02c97edb979ec59c4e114de99304ef1c58eb9f7b2e31</GoInputDigest>
     <!-- Tuned change, not go2cs output: server garbage collection on and dynamic adaptation (DATAS) off. The converted
          compiler allocates heavily, and this setting shortened type-check time at the cost of more memory. See
          https://github.com/ritchiecarroll/go2cs/blob/master/docs/Tuning.md#net-runtime-settings -->

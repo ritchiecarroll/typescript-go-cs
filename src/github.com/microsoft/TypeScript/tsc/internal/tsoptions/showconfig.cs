@@ -88,7 +88,7 @@ public static ж<TSConfig> ConvertToTSConfig(ж<ParsedCommandLine> ᏑconfigPars
             var @ref = Ꮡ(new collections.OrderedMap<@string, any>());
             @ref.Set(pathˢ, r.OriginalPath);
             if (r.Circular) {
-                @ref.Set(circularˢ, true);
+                @ref.Set(circularˢ, (any)(true));
             }
             references = append(references, (any)(@ref.OrTypedNil()));
         }
@@ -240,9 +240,9 @@ internal static ж<collections.OrderedMap<@string, any>> serializeCompilerOption
         case {} when exprᴛ1 == CommandLineOptionTypeBoolean: {
             if (value._<core.Tristate>(out var t)) {
                 if (t.IsTrue()) {
-                    result.Set(name, true);
+                    result.Set(name, (any)(true));
                 } else if (t.IsFalse()) {
-                    result.Set(name, false);
+                    result.Set(name, (any)(false));
                 }
             } else {
                 result.Set(name, value);

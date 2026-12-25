@@ -59,16 +59,16 @@ using System.Runtime.CompilerServices;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/accum_generic.go", "accum_generic.cs", "7oKCgpSCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgrqCgpSCgpSCgpSCgpSCgpSCgpSCgpSCgqaClIKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgriClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoLKgoKCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaogoKUgoKUgoKUgoKUgoKUgoKUgoKUgoKogoKWgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuoKSlIKSlIKSlIKSlIKSlIKSlIKSlIKSpoKUgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuIKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgsyEgoKCgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKmuoKSlIKSlIKSlIKSlIKSlIKSlIKSlIKS")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/accum_stubs_other.go", "accum_stubs_other.cs", "AAkagoKCgoKCgpSCgoI=")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/consts.go", "consts.cs", "AA8k")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash128.go", "hash128.cs", "AAcQgqiCpqKklJSClIKUlIKUlJSClIKUppSCgoKUlIKUgoKClKaCgraCtoK2poKClIKUppSCgoKClIKCgqiClIKCgqiClIKCgqiClIKCgpSUgpSmlIKUgoKCpoKUgoKCpoKUgoKCpoKUgoKCqIKWgoKClIKCgqiClIKCgqaUgpSmgpTKgoKCgoKCgpSogpSClIKUgpSClA==")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash128_seed.go", "hash128_seed.cs", "AAcQgqiCpqKklJSClIKUlIKUlJSClIKUpoKCgoKClJSClIKCgpSmgoK2graCtoKCpoKClIKUppSCgoKClIKCgqiClIKCgqiClIKCgqiClIKCgpSUgpSmlIKUgoKCpoKUgoKCpoKUgoKCpoKUgoKCqIKWgoKClIKCgqiClIKCgoKmlIKUpoKUgoKCpsqCgoKCgoKClKiUorSitKK0orSClA==")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash64.go", "hash64.cs", "/IKogqaipJSUgoKCpoKCgoKmgoK2graCtqaCppSCgoKClIKUgpSClKaUgoKCgoKCgpaWgoKolKaUyoKCgoKCgoKUqIKCgpQ=")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hash64_seed.go", "hash64_seed.cs", "/IKqgqaipJSUgoKCpoKCgoKCpoKCtoK2gramgqaUgoKCgpSClIKUgpSmlIKCgoKCgoKWloKCqJSmlIKCgqbKgoKCgoKCgpSooqKitA==")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hasher.go", "hasher.cs", "ABEmgpiCqIKCgoKWgoKUqIK4gqqChIKWgoKClK6WmIKCoqqCgqqCgqaEpqKCgqiCgoKCgoKCgpSUgqaCgoKCgqaCgoKCgoKClKaCgrqCgoKmgoKUpoKClISCgoKCgpS4goKCgpSCoqKixpSogoKCpoKClKaCgpSEgoKCgoKUuIKClIKUgpSClIKUorSitKK0osaClA==")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/hasher128.go", "hasher128.cs", "AAocmIKogoKCqIKqgq6WmIKCqoKCqoKCqII=")]
-[assembly: GoPositionMap("github.com/zeebo/xxh3@/utils.go", "utils.cs", "ABMeggANNoLugpSCpoKmgqaCpoLKgoKCgoK4hoKCgoKmgoKCgoKCpoKCgoKCgqaCgoKCpoKCgoKCgqaCgg==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/accum_generic.go", "accum_generic.cs", "7oKCgpSCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgrqCgpSCgpSCgpSCgpSCgpSCgpSCgpSCgqaClIKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaCgriClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoLKgoKCloKCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgpSCgoKCgpSCgoKUgqaogoKUgoKUgoKUgoKUgoKUgoKUgoKUgoKogoKWgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuoKSlIKSlIKSlIKSlIKSlIKSlIKSlIKSpoKUgoKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSClIKCgoKClIKCgpSCpoKCuIKUgoKClIKCgpSCgoKUgoKClIKCgpSCgoKUgoKClIKCgsyEgoKCgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKUgoKCgoKUgoKClIKmuoKSlIKSlIKSlIKSlIKSlIKSlIKSlIKS")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/accum_stubs_other.go", "accum_stubs_other.cs", "AAkagoKCgoKCgpSCgoI=")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/consts.go", "consts.cs", "AA8k")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/hash128.go", "hash128.cs", "AAcQgqiCpqKklJSClIKUlIKUlJSClIKUppSCgoKUlIKUgoKClKaCgraCtoK2poKClIKUppSCgoKClIKCgqiClIKCgqiClIKCgqiClIKCgpSUgpSmlIKUgoKCpoKUgoKCpoKUgoKCpoKUgoKCqIKWgoKClIKCgqiClIKCgqaUgpSmgpTKgoKCgoKCgpSogpSClIKUgpSClA==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/hash128_seed.go", "hash128_seed.cs", "AAcQgqiCpqKklJSClIKUlIKUlJSClIKUpoKCgoKClJSClIKCgpSmgoK2graCtoKCpoKClIKUppSCgoKClIKCgqiClIKCgqiClIKCgqiClIKCgpSUgpSmlIKUgoKCpoKUgoKCpoKUgoKCpoKUgoKCqIKWgoKClIKCgqiClIKCgoKmlIKUpoKUgoKCpsqCgoKCgoKClKiUorSitKK0orSClA==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/hash64.go", "hash64.cs", "/IKogqaipJSUgoKCpoKCgoKmgoK2graCtqaCppSCgoKClIKUgpSClKaUgoKCgoKCgpaWgoKolKaUyoKCgoKCgoKUqIKCgpQ=")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/hash64_seed.go", "hash64_seed.cs", "/IKqgqaipJSUgoKCpoKCgoKCpoKCtoK2gramgqaUgoKCgpSClIKUgpSmlIKCgoKCgoKWloKCqJSmlIKCgqbKgoKCgoKCgpSooqKitA==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/hasher.go", "hasher.cs", "ABEmgpiCqIKCgoKWgoKUqIK4gqqChIKWgoKClK6WmIKCoqqCgqqCgqaEpqKCgqiCgoKCgoKCgpSUgqaCgoKCgqaCgoKCgoKClKaCgrqCgoKmgoKUpoKClISCgoKCgpS4goKCgpSCoqKixpSogoKCpoKClKaCgpSEgoKCgoKUuIKClIKUgpSClIKUorSitKK0osaClA==")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/hasher128.go", "hasher128.cs", "AAocmIKogoKCqIKqgq6WmIKCqoKCqoKCqII=")]
+[assembly: GoPositionMap("github.com/zeebo/xxh3@v1.1.0/utils.go", "utils.cs", "ABMeggANNoLugpSCpoKmgqaCpoLKgoKCgoK4hoKCgoKmgoKCgoKCpoKCgoKCgqaCgoKCpoKCgoKCgqaCgg==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.zeebo;

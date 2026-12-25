@@ -269,7 +269,7 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
             i++;
         } else if (opt.Kind == "boolean"u8) {
             if (optValue == "false"u8) {
-                p.options.Set(opt.Name, false);
+                p.options.Set(opt.Name, (any)(false));
                 i++;
             } else {
                 if (optValue == "true"u8) {
@@ -298,7 +298,7 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
                     p.errors = append(p.errors, evalᴛ5);
                 }
             } else {
-                p.options.Set(opt.Name, true);
+                p.options.Set(opt.Name, (any)(true));
             }
             return i;
         }
@@ -326,9 +326,9 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
                 @string optValue = args[i];
 
                 if (optValue == "false"u8) {
-                    p.options.Set(opt.Name, false);
+                    p.options.Set(opt.Name, (any)(false));
                 } else {
-                    p.options.Set(opt.Name, true);
+                    p.options.Set(opt.Name, (any)(true));
                 }
                 if (optValue == "false"u8 || optValue == "true"u8) {
                     i++;
