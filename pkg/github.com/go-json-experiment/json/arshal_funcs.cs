@@ -93,7 +93,7 @@ internal static (Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>, 
         if (vΔ1 == nil) {
             return (fnc, false);
         }
-        return (vΔ1._ᶠ<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(), true);
+        return (vΔ1._ᶠ<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(""), true);
     }
 
     slice<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>> fncs = default;
@@ -125,7 +125,7 @@ internal static (Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>, 
     };
 
     var (v, _) = Ꮡa.ᏑfncCache.LoadOrStore(t, (fnc).OrTypedNilFunc());
-    return (v._ᶠ<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(), true);
+    return (v._ᶠ<Func<ж<Coder>, addressableValue, ж<jsonopts.Struct>, error>>(""), true);
 }
 
 public static ж<Marshalers> MarshalFunc<T, Tᴺ>(Func<T, (slice<byte>, error)> fn) {

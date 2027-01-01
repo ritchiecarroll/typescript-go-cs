@@ -295,7 +295,7 @@ internal static (slice<@string>, ResultKind) computeModuleSpecifiers(slice<Modul
         ж<astꓸStringLiteralLike> existingImport = default;
         foreach (var (_, importSpecifier) in range(importingSourceFile.Imports())) {
             var resolvedModule = host.GetResolvedModuleFromModuleSpecifier(SourceFileForSpecifierGenerationᴠHasFileName.ᐧFrom(importingSourceFile), importSpecifier);
-            if (resolvedModule.IsResolved() && tspath.ToPath(resolvedModule.ResolvedFileName, host.GetCurrentDirectory(), info.UseCaseSensitiveFileNames) == targetPath) {
+            if (resolvedModule.IsResolved() && ((host.GetCurrentDirectory()) is var evalᴛ1 && tspath.ToPath(resolvedModule.ResolvedFileName, evalᴛ1, info.UseCaseSensitiveFileNames) == targetPath)) {
                 existingImport = importSpecifier;
                 break;
             }
@@ -862,7 +862,7 @@ internal static @string tryGetModuleNameFromPackageJsonImports(@string moduleFil
             if (k == "#"u8 || k == "#/"u8 || !strings.HasPrefix(k, "#")) {
                 return rangeᴛ1.Continue();
             }
-            if (strings.HasPrefix(k, "#/") && Ꮡoptions.Value.GetModuleResolutionKind() != core.ModuleResolutionKindNodeNext && Ꮡoptions.Value.GetModuleResolutionKind() != core.ModuleResolutionKindBundler) {
+            if (strings.HasPrefix(k, "#/") && Ꮡoptions.GetModuleResolutionKind() != core.ModuleResolutionKindNodeNext && Ꮡoptions.GetModuleResolutionKind() != core.ModuleResolutionKindBundler) {
                 return rangeᴛ1.Continue();
             }
             var mode = MatchingModeExact;

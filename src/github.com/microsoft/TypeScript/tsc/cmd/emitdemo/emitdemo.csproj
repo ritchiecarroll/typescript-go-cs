@@ -34,12 +34,14 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-e4cd1856027fc8131c14f8f6b61eebf2ac9a6c96d07591dcdb83a00341ed5193</GoInputDigest>
+    <GoInputDigest>sha256-3cbf1a2cfa56352d5d388749c2cb6a4540e9e0c0e354cc9af598c0964fb03ca2</GoInputDigest>
     <!-- Tuned change, not go2cs output: server garbage collection on and dynamic adaptation (DATAS) off. The converted
          compiler allocates heavily, and this setting shortened type-check time at the cost of more memory. See
          https://github.com/ritchiecarroll/go2cs/blob/master/docs/Tuning.md#net-runtime-settings -->
     <ServerGarbageCollection>true</ServerGarbageCollection>
     <GarbageCollectionAdaptationMode>0</GarbageCollectionAdaptationMode>
+    <!-- The go2cs release that converted this package; go.lib stops a build against go.* packages it is too old for (GO2CS3005) -->
+    <GoConvertedWith>1.26.12.3</GoConvertedWith>
   </PropertyGroup>
 
   <!-- Build outputs are copied to $(OutDir), so this default must also defer to an explicit
@@ -95,8 +97,24 @@
     </PropertyGroup>
     <ItemGroup>
       <PublishReadyToRunExclude Include="$(AssemblyName).dll" />
+      <_GoOwnAssembly Include="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)'=='$(AssemblyName).dll'" />
       <PublishReadyToRunExclude Include="%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)"
                                 Condition="'%(ResolvedFileToPublish.ReferenceSourceTarget)'=='ProjectReference' AND '%(ResolvedFileToPublish.Extension)'=='.dll' AND !$([System.String]::Copy('%(ResolvedFileToPublish.MSBuildSourceProjectFile)').ToLowerInvariant().StartsWith('$(_GoCoreRoot)'))" />
+    </ItemGroup>
+    <!-- The .NET 10 SDK does not read that list for a composite image: take the assemblies out of the compilation themselves. -->
+    <PropertyGroup>
+      <_GoReadyToRunExclude>;@(PublishReadyToRunExclude);</_GoReadyToRunExclude>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(PublishReadyToRunComposite)'=='true'">
+      <ResolvedFileToPublish Condition="$(_GoReadyToRunExclude.Contains(';%(Filename)%(Extension);'))" PostprocessAssembly="false" />
+    </ItemGroup>
+  </Target>
+
+  <!-- For a composite image some SDKs (11.0) take the main assembly out of the publish, in the image or not: put it back. -->
+  <Target Name="GoKeepOwnAssemblyInPublish" AfterTargets="CreateReadyToRunImages">
+    <ItemGroup>
+      <_GoOwnAssembly Remove="@(ResolvedFileToPublish)" MatchOnMetadata="RelativePath" />
+      <ResolvedFileToPublish Include="@(_GoOwnAssembly)" />
     </ItemGroup>
   </Target>
 

@@ -192,7 +192,7 @@ internal static ж<ast.Node> GetReferencedExportContainer⁔(/*this*/ ж<referen
                     return symbolFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
                 }
                 var parentSymbolʗ1 = parentSymbol;
-                var isMatchingContainer = [GoFunc("(*referenceResolver).GetReferencedExportContainer.func1")] (ж<ast.Node> n) => (n.Kind == ast.KindModuleDeclaration || n.Kind == ast.KindEnumDeclaration) && Ꮡr.Value.getSymbolOfDeclaration(n) == parentSymbolʗ1;
+                var isMatchingContainer = [GoFunc("(*referenceResolver).GetReferencedExportContainer.func1")] (ж<ast.Node> n) => (n.Kind == ast.KindModuleDeclaration || n.Kind == ast.KindEnumDeclaration) && Ꮡr.getSymbolOfDeclaration(n) == parentSymbolʗ1;
                 return ast.FindAncestor(node.Parent, isMatchingContainer);
             }
         }

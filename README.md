@@ -1,7 +1,7 @@
 # typescript-go-cs
 
 [![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-577_of_577_match,_4_packages-brightgreen?logo=go)](TESTS.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@master-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/typescript-go-cs)
-[![Go module](https://img.shields.io/badge/Go_module-@ba29a56299-00ADD8?logo=go)](https://github.com/microsoft/TypeScript/commit/ba29a562991ceb942481e2a00810b4e5e4062e52) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.1-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.1)
+[![Go module](https://img.shields.io/badge/Go_module-@ba29a56299-00ADD8?logo=go)](https://github.com/microsoft/TypeScript/commit/ba29a562991ceb942481e2a00810b4e5e4062e52) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
 
 TypeScript's native Go port (the `tsc` module of [microsoft/TypeScript](https://github.com/microsoft/TypeScript))
 converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs) and run against the native Go build's own outputs.
@@ -42,11 +42,11 @@ const p: Point = { x: 1, y: "2" };
 ```
 
 ```
-dotnet build src/github.com/microsoft/TypeScript/tsc/cmd/checkdemo/checkdemo.csproj -c Release -p:GoStdLibVersion=1.26.12.1
-dotnet run --project src/github.com/microsoft/TypeScript/tsc/cmd/checkdemo/checkdemo.csproj -c Release -p:GoStdLibVersion=1.26.12.1 -- samples/check.ts
+dotnet build src/github.com/microsoft/TypeScript/tsc/cmd/checkdemo/checkdemo.csproj -c Release -p:GoStdLibVersion=1.26.12.3
+dotnet run --project src/github.com/microsoft/TypeScript/tsc/cmd/checkdemo/checkdemo.csproj -c Release -p:GoStdLibVersion=1.26.12.3 -- samples/check.ts
 ```
 
-It prints (run on linux/amd64 on 2026-12-27; the build took 5 minutes on 4 cores):
+It prints (run on linux/amd64 on 2027-01-01; the build took 4 minutes on 4 cores):
 
 ```text
 file check.ts (181 bytes)
@@ -61,9 +61,9 @@ project directories). [PROOF.md](PROOF.md) shows how to run each comparison.
 
 ## What was tested
 
-The numbers below are measured, not projected. They come from go2cs 1.26.12.1 (go2cs commit `a6dc9887b8`), built from
-its source tree and compared against go1.26.12, on linux/amd64 on 2026-12-26. The builds, the parse comparison and the
-demos were repeated against the go.* 1.26.12.1 packages.
+The numbers below are measured, not projected. They come from go2cs 1.26.12.3 (go2cs commit `f23b0523c3`): the
+published tool converted the source, the result was built against the go.* 1.26.12.3 packages, and its output was
+compared with go1.26.12, on linux/amd64 on 2027-01-01.
 Every comparison is byte-for-byte against the native Go build of the same TypeScript source; [PROOF.md](PROOF.md) has
 the method and both sides' outputs.
 
@@ -75,8 +75,8 @@ the method and both sides' outputs.
 | The parse, type-check and emit demos | identical |
 | Two multi-file `tsconfig` projects (diagnostics and every output file) | identical |
 
-On windows/amd64 the converted TypeScript code builds, 143 of 143 projects, at go2cs commit `35cdde844d`, before the
-release; the comparisons in the table are linux/amd64.
+On windows/amd64 the converted TypeScript code builds, 143 of 143 projects, at go2cs commit `35cdde844d`, before release
+1.26.12.1; the comparisons in the table are linux/amd64.
 
 How it was measured:
 
@@ -90,7 +90,7 @@ How it was measured:
 - **No hand edits:** none of the converted C# is edited by hand.
 
 TypeScript's own Go tests, converted to C# and run against native `go test`, are tracked in [TESTS.md](TESTS.md): the
-unit tests of four compiler packages match native on linux/amd64 at go2cs 1.26.12.1's commit, and on windows/amd64
+unit tests of four compiler packages match native on linux/amd64 at go2cs 1.26.12.3's commit, and on windows/amd64
 at an earlier go2cs commit. macOS has not been run.
 
 ## Versions
@@ -98,7 +98,7 @@ at an earlier go2cs commit. macOS has not been run.
 | | |
 |:--|:--|
 | TypeScript | commit `ba29a56299`, Go module `github.com/microsoft/TypeScript/tsc` |
-| go2cs | 1.26.12.1 |
+| go2cs | 1.26.12.3 |
 | Go standard library | Go 1.26.12 |
 
 ## Differences and limits
@@ -106,8 +106,8 @@ at an earlier go2cs commit. macOS has not been run.
 Performance parity is not a _current_ goal of go2cs, nor of this proof (see the
 [FAQ](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). go2cs brings Go code to .NET with behavioral
 parity first, while keeping the converted code close to the Go it came from; performance passes come later. Expect
-the converted TypeScript code to run slower in .NET than the native Go build. Measured times, and where the time goes,
-are in [PERFORMANCE.md](PERFORMANCE.md).
+the converted TypeScript code to run slower in .NET than the native Go build. [PERFORMANCE.md](PERFORMANCE.md) has
+measured times, taken with go2cs 1.26.12.1, and where the time goes.
 
 The demo projects turn on server garbage collection with dynamic adaptation off. That makes type-check faster and uses
 more memory; go2cs's [tuning guide](https://go2cs.net/Tuning.html) explains the setting.
@@ -124,8 +124,8 @@ and [Limitations](https://go2cs.net/Limitations.html) has the differences in gen
 - `cmd/tsc`, the command-line compiler
 - watch mode
 - `internal/ls`, `internal/ls/lsconv`, `internal/ls/autoimport`, `internal/project` and `internal/fourslash`, which
-  earlier go2cs releases refused. go2cs 1.26.12.1 converts them and they build; they are not on the parse, type-check or
-  emit path measured above, and they are not in this repository.
+  go2cs releases before 1.26.12.1 refused. go2cs converts them now, and they built at 1.26.12.1; they are not on the
+  parse, type-check or emit path measured above, and they are not in this repository.
 
 ## What is converted
 
@@ -143,13 +143,13 @@ and [Limitations](https://go2cs.net/Limitations.html) has the differences in gen
 
 The conversion runs on the Go sources of TypeScript at the commit above, with the four demos of [go/](go/) added and
 the one change to `go.mod` made. [MODIFICATIONS.md](MODIFICATIONS.md) lists what was changed and added. The command is
-`go2cs -recurse=nuget`, with the go2cs tool 1.26.12.1 (`dotnet tool install -g go2cs --version 1.26.12.1`), Go 1.26.12
+`go2cs -recurse=nuget`, with the go2cs tool 1.26.12.3 (`dotnet tool install -g go2cs --version 1.26.12.3`), Go 1.26.12
 and the .NET 10 SDK.
 
 ## Provenance
 
-- **Converted:** with `go2cs -recurse=nuget`, go2cs 1.26.12.1 (commit `a6dc9887b8`).
-- **Built:** from that commit's source tree, and against go.* `1.26.12.1`, with the .NET SDK 10.0.405.
+- **Converted:** with `go2cs -recurse=nuget`, go2cs 1.26.12.3 (commit `f23b0523c3`).
+- **Built:** against go.* `1.26.12.3`, with the .NET SDK 10.0.405.
 - **Compared:** against go1.26.12 building the same Go sources, unmodified.
 
 ## License and thanks

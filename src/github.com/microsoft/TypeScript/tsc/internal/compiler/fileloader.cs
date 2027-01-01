@@ -328,7 +328,7 @@ internal static void addProjectReferenceTasks⁔(/*this*/ ж<fileLoader> Ꮡp, b
 }
 
 internal static void sortLibs⁔(/*this*/ ж<fileLoader> Ꮡp, slice<ж<ast.SourceFile>> libFiles) {
-    slices.SortFunc(libFiles, [GoFunc("(*fileLoader).sortLibs.func1")] (ж<ast.SourceFile> f1, ж<ast.SourceFile> f2) => cmp.Compare(Ꮡp.Value.getDefaultLibFilePriority(f1), Ꮡp.Value.getDefaultLibFilePriority(f2)));
+    slices.SortFunc(libFiles, [GoFunc("(*fileLoader).sortLibs.func1")] (ж<ast.SourceFile> f1, ж<ast.SourceFile> f2) => cmp.Compare(Ꮡp.getDefaultLibFilePriority(f1), Ꮡp.getDefaultLibFilePriority(f2)));
 }
 
 internal static nint getDefaultLibFilePriority⁔(/*this*/ ref fileLoader p, ж<ast.SourceFile> Ꮡa) {
@@ -918,7 +918,7 @@ internal static void resolveImportsAndModuleAugmentations⁔(/*this*/ ж<fileLoa
 
             @string resolvedFileName = resolvedModule.ResolvedFileName;
             var isFromNodeModulesSearch = resolvedModule.IsExternalLibraryImport;
-            var isJsFile = !resolvedModule.ResolvedUsingExtraExtensions && !tspath.FileExtensionIsOneOf(resolvedFileName, tspath.SupportedTSExtensionsWithJsonFlat) && p.projectReferenceFileMapper.getRedirectParsedCommandLineForResolution(ast.NewHasFileName(resolvedFileName, p.toPath(resolvedFileName))) == nil;
+            var isJsFile = !resolvedModule.ResolvedUsingExtraExtensions && !tspath.FileExtensionIsOneOf(resolvedFileName, tspath.SupportedTSExtensionsWithJsonFlat) && ((p.toPath(resolvedFileName)) is var evalᴛ2 && (ast.NewHasFileName(resolvedFileName, evalᴛ2)) is var evalᴛ3 && p.projectReferenceFileMapper.getRedirectParsedCommandLineForResolution(evalᴛ3) == nil);
             var isJsFileFromNodeModules = isFromNodeModulesSearch && isJsFile && strings.Contains(resolvedFileName, "/node_modules/");
 
             ref var importIndex = ref heap<nint>(index - importsStart, out var ᏑimportIndex);
@@ -926,7 +926,7 @@ internal static void resolveImportsAndModuleAugmentations⁔(/*this*/ ж<fileLoa
             var shouldAddFile = moduleName != ""u8 && module.GetResolutionDiagnostic(optionsForFile, resolvedModule, @file) == nil && !optionsForFile.NoResolve.IsTrue() && !(isJsFile && !optionsForFile.GetAllowJS()) && (importIndex < 0 || (importIndex < len(@file.Imports()) && (ast.IsInJSFile(@file.Imports()[importIndex]) || (ast.NodeFlags)(@file.Imports()[importIndex].Flags & ast.NodeFlagsJSDoc) == 0)));
 
             if (shouldAddFile) {
-                var evalᴛ2 = core.IfElse(importIndex < 0, entry, (ж<ast.Node>)(nil));
+                var evalᴛ4 = core.IfElse(importIndex < 0, entry, (ж<ast.Node>)(nil));
                 t.addSubTask(new resolvedRef(
                     fileName: resolvedFileName,
                     increaseDepth: resolvedModule.IsExternalLibraryImport,
@@ -936,7 +936,7 @@ internal static void resolveImportsAndModuleAugmentations⁔(/*this*/ ж<fileLoa
                         data: Ꮡ(new referencedFileData(
                             @file: t.path,
                             index: importIndex,
-                            synthetic: evalᴛ2
+                            synthetic: evalᴛ4
                         ))
                     )),
                     packageId: resolvedModule.PackageId

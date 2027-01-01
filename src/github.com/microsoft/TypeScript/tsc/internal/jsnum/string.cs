@@ -29,7 +29,7 @@ internal static @string String⁔(/*this*/ Number n) {
     }}
 
     if (MinSafeInteger <= n && n <= MaxSafeInteger) {
-        var i = (int64)n; if ((float64)i == (float64)n) {
+        var i = trunc<int64>(n); if ((float64)i == (float64)n) {
             return strconv.FormatInt(i, 10);
         }
     }

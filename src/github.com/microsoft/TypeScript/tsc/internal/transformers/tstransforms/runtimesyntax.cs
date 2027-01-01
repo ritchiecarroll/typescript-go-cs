@@ -234,13 +234,19 @@ internal static ж<astꓸExpression> getExpressionForPropertyName⁔(/*this*/ re
         return tx.Transformer.Visitor().VisitNode((~n).Expression);
     }
     case var ᴛ when ᴛ == ast.KindIdentifier: {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(name.Text(), ast.TokenFlagsNone);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = name.Text();
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ2, ast.TokenFlagsNone);
     }
     case var ᴛ when ᴛ == ast.KindStringLiteral: {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(name.Text(), ast.TokenFlagsNone);
+        var evalᴛ3 = tx.Transformer.Factory();
+        var evalᴛ4 = name.Text();
+        return evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ4, ast.TokenFlagsNone);
     }
     case var ᴛ when ᴛ == ast.KindNumericLiteral: {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(name.Text(), ast.TokenFlagsNone);
+        var evalᴛ5 = tx.Transformer.Factory();
+        var evalᴛ6 = name.Text();
+        return evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ6, ast.TokenFlagsNone);
     }
     default: {
         return name;
@@ -286,7 +292,10 @@ internal static (slice<ж<astꓸStatement>>, bool) addVarForDeclaration⁔(/*thi
     var name = tx.Transformer.Factory().GetLocalNameEx(Ꮡnode, new printer.AssignedNameOptions(AllowSourceMaps: true));
     var varDecl = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(name, nil, nil, nil);
     var varFlags = core.IfElse(tx.currentScope == tx.currentSourceFile, ast.NodeFlagsNone, ast.NodeFlagsLet);
-    var varDecls = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), varFlags);
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]);
+    var varDecls = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ3, varFlags);
     var modifierMask = ~((ast.ModifierFlags)((ast.ModifierFlags)(ast.ModifierFlagsTypeScriptModifier | ast.ModifierFlagsDecorator)));
     if (tx.currentNamespace != nil) {
         modifierMask &= unchecked((ast.ModifierFlags)~(ast.ModifierFlags)(ast.ModifierFlagsExport));
@@ -326,11 +335,20 @@ internal static ж<ast.Node> visitEnumDeclaration⁔(/*this*/ ref RuntimeSyntaxT
         emitFlags |= (printer.EmitFlags)(printer.EFNoLeadingComments);
     }
 
-    var enumArg = tx.Transformer.Factory().NewLogicalORExpression(
-        tx.getExportQualifiedReferenceToDeclaration(Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        tx.Transformer.Factory().NewAssignmentExpression(
-            tx.getExportQualifiedReferenceToDeclaration(Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), false)));
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.getExportQualifiedReferenceToDeclaration(evalᴛ2);
+    var evalᴛ4 = tx.Transformer.Factory();
+    var evalᴛ5 = Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = tx.getExportQualifiedReferenceToDeclaration(evalᴛ5);
+    var evalᴛ7 = tx.Transformer.Factory();
+    var evalᴛ8 = tx.Transformer.Factory();
+    var evalᴛ9 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+    var enumArg = evalᴛ1.NewLogicalORExpression(
+        evalᴛ3,
+        evalᴛ4.NewAssignmentExpression(
+            evalᴛ6,
+            evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ9, false)));
 
     if (tx.isExportOfNamespace(Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
         var localName = tx.Transformer.Factory().GetLocalNameEx(Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), new printer.AssignedNameOptions(AllowSourceMaps: true));
@@ -343,8 +361,16 @@ internal static ж<ast.Node> visitEnumDeclaration⁔(/*this*/ ref RuntimeSyntaxT
 
     var enumParam = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(nil, nil, enumParamName, nil, nil, nil);
     var enumBody = tx.transformEnumBody(Ꮡnode);
-    var enumFunc = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionExpression(nil, nil, nil, nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([enumParam]), nil, nil, enumBody);
-    var enumCall = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewParenthesizedExpression(enumFunc), nil, nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([enumArg]), ast.NodeFlagsNone);
+    var evalᴛ10 = tx.Transformer.Factory();
+    var evalᴛ11 = tx.Transformer.Factory();
+    var evalᴛ12 = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([enumParam]);
+    var enumFunc = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionExpression(nil, nil, nil, nil, evalᴛ12, nil, nil, enumBody);
+    var evalᴛ13 = tx.Transformer.Factory();
+    var evalᴛ14 = tx.Transformer.Factory();
+    var evalᴛ15 = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewParenthesizedExpression(enumFunc);
+    var evalᴛ16 = tx.Transformer.Factory();
+    var evalᴛ17 = evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([enumArg]);
+    var enumCall = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(evalᴛ15, nil, nil, evalᴛ17, ast.NodeFlagsNone);
     var enumStatement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(enumCall);
     tx.Transformer.EmitContext().SetOriginal(enumStatement, Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(enumStatement, Ꮡnode.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -415,9 +441,13 @@ internal static slice<ж<astꓸStatement>> transformEnumMember⁔(/*this*/ ref R
         expression);
 
     if (useExplicitReverseMapping) {
-        expression = tx.Transformer.Factory().NewAssignmentExpression(
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(
-                tx.getNamespaceContainerName(Ꮡenum.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = Ꮡenum.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ4 = tx.getNamespaceContainerName(evalᴛ3);
+        expression = evalᴛ1.NewAssignmentExpression(
+            evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(
+                evalᴛ4,
                 nil,
                 expression,
                 ast.NodeFlagsNone),
@@ -450,11 +480,20 @@ internal static ж<ast.Node> visitModuleDeclaration⁔(/*this*/ ref RuntimeSynta
         emitFlags |= (printer.EmitFlags)(printer.EFNoLeadingComments);
     }
 
-    var moduleArg = tx.Transformer.Factory().NewLogicalORExpression(
-        tx.getExportQualifiedReferenceToDeclaration(Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        tx.Transformer.Factory().NewAssignmentExpression(
-            tx.getExportQualifiedReferenceToDeclaration(Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), false)));
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.getExportQualifiedReferenceToDeclaration(evalᴛ2);
+    var evalᴛ4 = tx.Transformer.Factory();
+    var evalᴛ5 = Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = tx.getExportQualifiedReferenceToDeclaration(evalᴛ5);
+    var evalᴛ7 = tx.Transformer.Factory();
+    var evalᴛ8 = tx.Transformer.Factory();
+    var evalᴛ9 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+    var moduleArg = evalᴛ1.NewLogicalORExpression(
+        evalᴛ3,
+        evalᴛ4.NewAssignmentExpression(
+            evalᴛ6,
+            evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ9, false)));
 
     if (tx.isExportOfNamespace(Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
         var localName = tx.Transformer.Factory().GetLocalNameEx(Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), new printer.AssignedNameOptions(AllowSourceMaps: true));
@@ -467,8 +506,16 @@ internal static ж<ast.Node> visitModuleDeclaration⁔(/*this*/ ref RuntimeSynta
 
     var moduleParam = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(nil, nil, moduleParamName, nil, nil, nil);
     var moduleBody = tx.transformModuleBody(Ꮡnode, tx.getNamespaceContainerName(Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
-    var moduleFunc = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionExpression(nil, nil, nil, nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([moduleParam]), nil, nil, moduleBody);
-    var moduleCall = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewParenthesizedExpression(moduleFunc), nil, nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([moduleArg]), ast.NodeFlagsNone);
+    var evalᴛ10 = tx.Transformer.Factory();
+    var evalᴛ11 = tx.Transformer.Factory();
+    var evalᴛ12 = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([moduleParam]);
+    var moduleFunc = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionExpression(nil, nil, nil, nil, evalᴛ12, nil, nil, moduleBody);
+    var evalᴛ13 = tx.Transformer.Factory();
+    var evalᴛ14 = tx.Transformer.Factory();
+    var evalᴛ15 = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewParenthesizedExpression(moduleFunc);
+    var evalᴛ16 = tx.Transformer.Factory();
+    var evalᴛ17 = evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([moduleArg]);
+    var moduleCall = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(evalᴛ15, nil, nil, evalᴛ17, ast.NodeFlagsNone);
     var moduleStatement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(moduleCall);
     tx.Transformer.EmitContext().SetOriginal(moduleStatement, Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(moduleStatement, Ꮡnode.of(ast.ModuleDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -531,18 +578,23 @@ internal static ж<ast.Node> visitImportEqualsDeclaration⁔(/*this*/ ref Runtim
     var moduleReference = tx.Transformer.Factory().CreateExpressionFromEntityName(node.ModuleReference);
     tx.Transformer.EmitContext().SetEmitFlags(moduleReference, (printer.EmitFlags)(printer.EFNoComments | printer.EFNoNestedComments));
     if (!tx.isExportOfNamespace(Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-        var varDecl = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(node.Name(), nil, nil, moduleReference);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = node.Name();
+        var varDecl = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(evalᴛ2, nil, nil, moduleReference);
         tx.Transformer.EmitContext().SetOriginal(varDecl, Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-        var varList = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), ast.NodeFlagsNone);
+        var evalᴛ3 = tx.Transformer.Factory();
+        var evalᴛ4 = tx.Transformer.Factory();
+        var evalᴛ5 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]);
+        var varList = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ5, ast.NodeFlagsNone);
         var varModifiers = transformers.ExtractModifiers(tx.Transformer.EmitContext(), Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑModifiersBase).Modifiers(), ast.ModifierFlagsExport);
         var varStatement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(varModifiers, varList);
         tx.Transformer.EmitContext().SetOriginal(varStatement, Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(varStatement, Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return varStatement;
     } else {
-        var evalᴛ1 = node.Name();
-        var evalᴛ2 = Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-        var statement = tx.createExportStatement(evalᴛ1, moduleReference, node.Loc, node.Loc, evalᴛ2);
+        var evalᴛ6 = node.Name();
+        var evalᴛ7 = Ꮡnode.of(ast.ImportEqualsDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var statement = tx.createExportStatement(evalᴛ6, moduleReference, node.Loc, node.Loc, evalᴛ7);
         statement.Loc = node.Loc;
         return statement;
     }
@@ -560,9 +612,11 @@ internal static ж<ast.Node> visitVariableStatement⁔(/*this*/ ж<RuntimeSyntax
                 continue;
             }
             if (ast.IsBindingPattern(v.Name())) {
+                var evalᴛ1 = Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor();
+                var evalᴛ2 = evalᴛ1.VisitNode(declaration);
                 var expressionΔ1 = transformers.FlattenDestructuringAssignment(
                     Ꮡtx.ᏑTransformer,
-                    Ꮡtx.of(RuntimeSyntaxTransformer.ᏑTransformer).Visitor().VisitNode(declaration),
+                    evalᴛ2,
                     false,
                     transformers.FlattenLevelAll,
                     new transformers.CreateAssignmentCallback(Ꮡtx.createNamespaceExportExpression));
@@ -677,9 +731,13 @@ internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ref RuntimeSyntax
         slice<ж<astꓸClassElement>> newMembers = default;
         foreach (var (_, parameter) in range(parameterProperties)) {
             if (ast.IsIdentifier(parameter.Name())) {
-                var parameterProperty = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
+                var evalᴛ1 = tx.Transformer.Factory();
+                var evalᴛ2 = parameter.Name();
+                var evalᴛ3 = tx.Transformer.Factory();
+                var evalᴛ4 = evalᴛ2.Clone(new printer.NodeFactoryжNodeFactoryCoercible(evalᴛ3));
+                var parameterProperty = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
                     nil,
-                    parameter.Name().Clone(new printer.NodeFactoryжNodeFactoryCoercible(tx.Transformer.Factory())),
+                    evalᴛ4,
                     nil,
                     nil,
                     nil);
@@ -717,9 +775,13 @@ internal static ж<ast.Node> visitClassExpression⁔(/*this*/ ref RuntimeSyntaxT
         slice<ж<astꓸClassElement>> newMembers = default;
         foreach (var (_, parameter) in range(parameterProperties)) {
             if (ast.IsIdentifier(parameter.Name())) {
-                var parameterProperty = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
+                var evalᴛ1 = tx.Transformer.Factory();
+                var evalᴛ2 = parameter.Name();
+                var evalᴛ3 = tx.Transformer.Factory();
+                var evalᴛ4 = evalᴛ2.Clone(new printer.NodeFactoryжNodeFactoryCoercible(evalᴛ3));
+                var parameterProperty = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
                     nil,
-                    parameter.Name().Clone(new printer.NodeFactoryжNodeFactoryCoercible(tx.Transformer.Factory())),
+                    evalᴛ4,
                     nil,
                     nil,
                     nil);
@@ -772,14 +834,21 @@ internal static ж<ast.Node> visitConstructorBody⁔(/*this*/ ref RuntimeSyntaxT
             localName.Parent = parameter.Name().Parent;
             tx.Transformer.EmitContext().AddEmitFlags(localName, printer.EFNoComments);
 
-            var parameterProperty = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
-                tx.Transformer.Factory().NewAssignmentExpression(
-                    tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-                        tx.Transformer.Factory().NewThisExpression(),
-                        nil,
-                        propertyName,
-                        ast.NodeFlagsNone),
-                    localName));
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Factory();
+            var evalᴛ3 = tx.Transformer.Factory();
+            var evalᴛ4 = tx.Transformer.Factory();
+            var evalᴛ5 = evalᴛ4.NewThisExpression();
+            var evalᴛ6 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+                evalᴛ5,
+                nil,
+                propertyName,
+                ast.NodeFlagsNone);
+            var evalᴛ7 = evalᴛ2.NewAssignmentExpression(
+                evalᴛ6,
+                localName);
+            var parameterProperty = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
+                evalᴛ7);
             tx.Transformer.EmitContext().SetOriginal(parameterProperty, parameter.of(ast.ParameterDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
             tx.Transformer.EmitContext().AddEmitFlags(parameterProperty, printer.EFStartOnNewLine);
             parameterPropertyAssignments = append(parameterPropertyAssignments, parameterProperty);
@@ -834,11 +903,18 @@ internal static slice<ж<astꓸStatement>> transformConstructorBodyWorker⁔(/*t
 
         var tryBlockStatementList = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tryBlockStatements);
         tryBlockStatementList.Loc = tryBlock.Value.Statements.Loc;
-        statementsOut = append(statementsOut, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTryStatement(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(tryBlock, tryBlockStatementList, tryBlock.MultiLine);
+        var evalᴛ4 = tx.Transformer.Visitor();
+        var evalᴛ5 = evalᴛ4.VisitNode(tryStatement.CatchClause);
+        var evalᴛ6 = tx.Transformer.Visitor();
+        var evalᴛ7 = evalᴛ6.VisitNode(tryStatement.FinallyBlock);
+        statementsOut = append(statementsOut, evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTryStatement(
             tryStatement,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(tryBlock, tryBlockStatementList, tryBlock.MultiLine),
-            tx.Transformer.Visitor().VisitNode(tryStatement.CatchClause),
-            tx.Transformer.Visitor().VisitNode(tryStatement.FinallyBlock)));
+            evalᴛ3,
+            evalᴛ5,
+            evalᴛ7));
 
         tx.popNode(grandparentOfTryStatement);
     } else {
@@ -865,31 +941,36 @@ internal static ж<ast.Node> visitShorthandPropertyAssignment⁔(/*this*/ ref Ru
             if (equalsToken == nil) {
                 equalsToken = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsToken);
             }
-            expression = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Visitor();
+            var evalᴛ3 = evalᴛ2.VisitNode(node.ObjectAssignmentInitializer);
+            expression = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
                 nil,
                 expression,
                 nil,
                 equalsToken,
-                tx.Transformer.Visitor().VisitNode(node.ObjectAssignmentInitializer));
+                evalᴛ3);
         }
 
-        var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, node.Name(), nil, nil, expression);
+        var evalᴛ4 = tx.Transformer.Factory();
+        var evalᴛ5 = node.Name();
+        var updated = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ5, nil, nil, expression);
         updated.Loc = node.Loc;
         tx.Transformer.EmitContext().SetOriginal(updated, Ꮡnode.of(ast.ShorthandPropertyAssignment.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         tx.Transformer.EmitContext().AssignCommentAndSourceMapRanges(updated, Ꮡnode.of(ast.ShorthandPropertyAssignment.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return updated;
     }
-    var evalᴛ1 = tx.Transformer.Factory();
-    var evalᴛ2 = tx.Transformer.Visitor();
-    var evalᴛ3 = evalᴛ2.VisitNode(node.ObjectAssignmentInitializer);
-    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
+    var evalᴛ6 = tx.Transformer.Factory();
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNode(node.ObjectAssignmentInitializer);
+    return evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
         Ꮡnode,
         nil,
         exportedOrImportedName,
         nil,
         nil,
         node.EqualsToken,
-        evalᴛ3);
+        evalᴛ8);
 }
 
 internal static ж<ast.Node> visitIdentifier⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> node) {
@@ -946,7 +1027,9 @@ internal static ж<astꓸExpression> createExportAssignment⁔(/*this*/ ref Runt
 }
 
 internal static ж<astꓸStatement> createExportStatement⁔(/*this*/ ref RuntimeSyntaxTransformer tx, ж<astꓸIdentifierNode> name, ж<astꓸExpression> expression, core.TextRange exportAssignmentSourceMapRange, core.TextRange exportStatementSourceMapRange, ж<ast.Node> original) {
-    var exportStatement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(tx.createExportAssignment(name, expression, exportAssignmentSourceMapRange, original));
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.createExportAssignment(name, expression, exportAssignmentSourceMapRange, original);
+    var exportStatement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(evalᴛ2);
     tx.Transformer.EmitContext().SetOriginal(exportStatement, original);
     tx.Transformer.EmitContext().SetSourceMapRange(exportStatement, exportStatementSourceMapRange);
     return exportStatement;

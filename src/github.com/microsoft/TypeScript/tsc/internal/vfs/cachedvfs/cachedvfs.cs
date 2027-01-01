@@ -24,18 +24,18 @@ internal static vfs.FS _ᴛ1ʗ = new FSжFS(((ж<FS>)nil));
 
 public static ж<FS> From(vfs.FS fs) {
     var fsys = Ꮡ(new FS(fs: fs));
-    fsys.Ꮡenabled.Store(true);
+    fsys.enabled.Store(true);
     return fsys;
 }
 
 internal static void DisableAndClearCache⁔(/*this*/ ж<FS> Ꮡfsys) {
-    if (Ꮡfsys.Ꮡenabled.CompareAndSwap(true, false)) {
+    if (Ꮡfsys.enabled.CompareAndSwap(true, false)) {
         Ꮡfsys.ClearCache();
     }
 }
 
 internal static void Enable⁔(/*this*/ ж<FS> Ꮡfsys) {
-    Ꮡfsys.Ꮡenabled.Store(true);
+    Ꮡfsys.enabled.Store(true);
 }
 
 internal static void ClearCache⁔(/*this*/ ж<FS> Ꮡfsys) {
@@ -49,7 +49,7 @@ internal static void ClearCache⁔(/*this*/ ж<FS> Ꮡfsys) {
 internal static partial bool DirectoryExists⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         var (retΔ1, ok) = Ꮡfsys.ᏑdirectoryExistsCache.Load(path); if (ok) {
             return retΔ1;
         }
@@ -57,7 +57,7 @@ internal static partial bool DirectoryExists⁔(/*this*/ ж<FS> Ꮡfsys, @string
 
     var ret = fsys.fs.DirectoryExists(path);
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         Ꮡfsys.ᏑdirectoryExistsCache.Store(path, ret);
     }
 
@@ -67,7 +67,7 @@ internal static partial bool DirectoryExists⁔(/*this*/ ж<FS> Ꮡfsys, @string
 internal static partial bool FileExists⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         var (retΔ1, ok) = Ꮡfsys.ᏑfileExistsCache.Load(path); if (ok) {
             return retΔ1;
         }
@@ -75,7 +75,7 @@ internal static partial bool FileExists⁔(/*this*/ ж<FS> Ꮡfsys, @string path
 
     var ret = fsys.fs.FileExists(path);
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         Ꮡfsys.ᏑfileExistsCache.Store(path, ret);
     }
 
@@ -85,7 +85,7 @@ internal static partial bool FileExists⁔(/*this*/ ж<FS> Ꮡfsys, @string path
 internal static partial vfs.Entries GetAccessibleEntries⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         var (retΔ1, ok) = Ꮡfsys.ᏑgetAccessibleEntriesCache.Load(path); if (ok) {
             return retΔ1;
         }
@@ -93,7 +93,7 @@ internal static partial vfs.Entries GetAccessibleEntries⁔(/*this*/ ж<FS> Ꮡf
 
     var ret = fsys.fs.GetAccessibleEntries(path);
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         Ꮡfsys.ᏑgetAccessibleEntriesCache.Store(path, ret);
     }
 
@@ -107,7 +107,7 @@ internal static partial (@string contents, bool ok) ReadFile⁔(/*this*/ ref FS 
 internal static partial @string Realpath⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         var (retΔ1, ok) = Ꮡfsys.ᏑrealpathCache.Load(path); if (ok) {
             return retΔ1;
         }
@@ -115,7 +115,7 @@ internal static partial @string Realpath⁔(/*this*/ ж<FS> Ꮡfsys, @string pat
 
     @string ret = fsys.fs.Realpath(path);
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         Ꮡfsys.ᏑrealpathCache.Store(path, ret);
     }
 
@@ -133,7 +133,7 @@ internal static partial error Chtimes⁔(/*this*/ ref FS fsys, @string path, tim
 internal static partial fs.FileInfo Stat⁔(/*this*/ ж<FS> Ꮡfsys, @string path) {
     ref var fsys = ref Ꮡfsys.DerefOrNull();
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         var (retΔ1, ok) = Ꮡfsys.ᏑstatCache.Load(path); if (ok) {
             return retΔ1;
         }
@@ -141,7 +141,7 @@ internal static partial fs.FileInfo Stat⁔(/*this*/ ж<FS> Ꮡfsys, @string pat
 
     var ret = fsys.fs.Stat(path);
 
-    if (Ꮡfsys.Ꮡenabled.Load()) {
+    if (Ꮡfsys.enabled.Load()) {
         Ꮡfsys.ᏑstatCache.Store(path, ret);
     }
 

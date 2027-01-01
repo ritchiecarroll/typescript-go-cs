@@ -68,10 +68,14 @@ internal static ж<ast.Node> visitExponentiationAssignmentExpression⁔(/*this*/
         ch.Transformer.EmitContext().AddVariableDeclaration(expressionTemp);
         var assignment = ch.Transformer.Factory().NewAssignmentExpression(expressionTemp, left.Expression());
         assignment.Loc = left.Expression().Loc;
-        target = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(assignment, nil, left.Name(), ast.NodeFlagsNone);
+        var evalᴛ1 = ch.Transformer.Factory();
+        var evalᴛ2 = left.Name();
+        target = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(assignment, nil, evalᴛ2, ast.NodeFlagsNone);
         target.Loc = left.Loc;
 
-        value = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(expressionTemp, nil, left.Name(), ast.NodeFlagsNone);
+        var evalᴛ3 = ch.Transformer.Factory();
+        var evalᴛ4 = left.Name();
+        value = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(expressionTemp, nil, evalᴛ4, ast.NodeFlagsNone);
         value.Loc = left.Loc;
     } else {
         target = left;

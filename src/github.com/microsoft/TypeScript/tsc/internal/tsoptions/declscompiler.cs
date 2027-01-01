@@ -1050,10 +1050,10 @@ internal static bool optionsHaveChanges(ж<core.CompilerOptions> oldOptions, ж<
         var newValue = value.Interface();
         var oldValue = oldOptionsValueʗ1.Field(i).Interface();
         if (option.strictFlag) {
-            return oldOptions.Value.GetStrictOptionValue(oldValue._<core.Tristate>()) != newOptions.Value.GetStrictOptionValue(newValue._<core.Tristate>());
+            return oldOptions.GetStrictOptionValue(oldValue._<core.Tristate>()) != newOptions.GetStrictOptionValue(newValue._<core.Tristate>());
         }
         if (option.allowJsFlag) {
-            return oldOptions.Value.GetAllowJS() != newOptions.Value.GetAllowJS();
+            return oldOptions.GetAllowJS() != newOptions.GetAllowJS();
         }
         return !reflect.DeepEqual(newValue, oldValue);
     });

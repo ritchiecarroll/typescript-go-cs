@@ -65,15 +65,19 @@ internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ref logicalAssign
         }
 
         if (ast.IsPropertyAccessExpression(left)) {
-            assignmentTarget = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+            var evalᴛ1 = ch.Transformer.Factory();
+            var evalᴛ2 = left.Name();
+            assignmentTarget = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
                 propertyAccessTarget,
                 nil,
-                left.Name(),
+                evalᴛ2,
                 ast.NodeFlagsNone);
-            left = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+            var evalᴛ3 = ch.Transformer.Factory();
+            var evalᴛ4 = left.Name();
+            left = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
                 propertyAccessTargetAssignment,
                 nil,
-                left.Name(),
+                evalᴛ4,
                 ast.NodeFlagsNone);
         } else {
             var elementAccessArgumentSimpleCopiable = transformers.IsSimpleCopiableExpression(left.AsElementAccessExpression().ArgumentExpression);
@@ -100,15 +104,22 @@ internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ref logicalAssign
         }
     }
 
-    return ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
+    var evalᴛ5 = ch.Transformer.Factory();
+    var evalᴛ6 = ch.Transformer.Factory();
+    var evalᴛ7 = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(nonAssignmentOperator);
+    var evalᴛ8 = ch.Transformer.Factory();
+    var evalᴛ9 = ch.Transformer.Factory();
+    var evalᴛ10 = evalᴛ9.NewAssignmentExpression(
+        assignmentTarget,
+        right);
+    var evalᴛ11 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewParenthesizedExpression(
+        evalᴛ10);
+    return evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
         nil,
         left,
         nil,
-        ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(nonAssignmentOperator),
-        ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewParenthesizedExpression(
-            ch.Transformer.Factory().NewAssignmentExpression(
-                assignmentTarget,
-                right)));
+        evalᴛ7,
+        evalᴛ11);
 }
 
 internal static ж<transformers.Transformer> newLogicalAssignmentTransformer(ж<transformers.TransformOptions> Ꮡopts) {

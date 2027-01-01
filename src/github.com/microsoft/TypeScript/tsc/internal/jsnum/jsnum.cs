@@ -39,7 +39,7 @@ internal static uint32 toUint32⁔(/*this*/ Number x) {
 internal static int32 toInt32⁔(/*this*/ Number n) {
     var x = (float64)n;
 
-    var smi = (int32)x; if ((float64)smi == x) {
+    var smi = trunc<int32>(x); if ((float64)smi == x) {
         return smi;
     }
 
@@ -49,7 +49,7 @@ internal static int32 toInt32⁔(/*this*/ Number n) {
 
     x = math.Trunc(x);
     x = math.Mod(x, 4294967296D);
-    return (int32)(int64)x;
+    return (int32)trunc<int64>(x);
 }
 
 internal static uint32 toShiftCount⁔(/*this*/ Number x) {
@@ -134,7 +134,7 @@ internal static Number Exponentiate⁔(/*this*/ Number @base, Number exponent) {
     if (b >= math.MinInt64 && b <= math.MaxInt64 && b == math.Trunc(b) && e >= 0D && e <= math.MaxInt64 && e == math.Trunc(e) && !math.IsInf(e, 0)) {
         var magnitude = e * math.Log2(math.Abs(b));
         if (magnitude > 53D && magnitude <= math.Log2(math.MaxFloat64)) {
-            var ri = @new<big.Int>().Exp(big.NewInt((int64)b), big.NewInt((int64)e), nil);
+            var ri = @new<big.Int>().Exp(big.NewInt(trunc<int64>(b)), big.NewInt(trunc<int64>(e)), nil);
             var (result, _) = @new<big.Float>().SetPrec(256).SetInt(ri).Float64();
             return (Number)result;
         }

@@ -527,10 +527,10 @@ internal static bool equateSerializedTypeNodes⁔(/*this*/ ref metadataSerialize
         return ast.IsParenthesizedExpression(Ꮡright) && s.equateSerializedTypeNodes(left.Expression(), right.Expression());
     }
     if (ast.IsConditionalExpression(Ꮡleft)) {
-        return ast.IsConditionalExpression(Ꮡright) && s.equateSerializedTypeNodes(left.AsConditionalExpression().Condition, right.AsConditionalExpression().Condition) && s.equateSerializedTypeNodes(left.AsConditionalExpression().WhenTrue, right.AsConditionalExpression().WhenTrue) && s.equateSerializedTypeNodes(left.AsConditionalExpression().WhenFalse, right.AsConditionalExpression().WhenFalse);
+        return ast.IsConditionalExpression(Ꮡright) && ((left.AsConditionalExpression()) is var evalᴛ1 && (right.AsConditionalExpression()) is var evalᴛ2 && s.equateSerializedTypeNodes(evalᴛ1.Condition, evalᴛ2.Condition)) && ((left.AsConditionalExpression()) is var evalᴛ3 && (right.AsConditionalExpression()) is var evalᴛ4 && s.equateSerializedTypeNodes(evalᴛ3.WhenTrue, evalᴛ4.WhenTrue)) && ((left.AsConditionalExpression()) is var evalᴛ5 && (right.AsConditionalExpression()) is var evalᴛ6 && s.equateSerializedTypeNodes(evalᴛ5.WhenFalse, evalᴛ6.WhenFalse));
     }
     if (ast.IsBinaryExpression(Ꮡleft)) {
-        return ast.IsBinaryExpression(Ꮡright) && left.AsBinaryExpression().OperatorToken.Kind == right.AsBinaryExpression().OperatorToken.Kind && s.equateSerializedTypeNodes(left.AsBinaryExpression().Left, right.AsBinaryExpression().Left) && s.equateSerializedTypeNodes(left.AsBinaryExpression().Right, right.AsBinaryExpression().Right);
+        return ast.IsBinaryExpression(Ꮡright) && ((left.AsBinaryExpression()) is var evalᴛ7 && (right.AsBinaryExpression()) is var evalᴛ8 && evalᴛ7.OperatorToken.Kind == evalᴛ8.OperatorToken.Kind) && ((left.AsBinaryExpression()) is var evalᴛ9 && (right.AsBinaryExpression()) is var evalᴛ10 && s.equateSerializedTypeNodes(evalᴛ9.Left, evalᴛ10.Left)) && ((left.AsBinaryExpression()) is var evalᴛ11 && (right.AsBinaryExpression()) is var evalᴛ12 && s.equateSerializedTypeNodes(evalᴛ11.Right, evalᴛ12.Right));
     }
     return false;
 }

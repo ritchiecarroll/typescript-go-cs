@@ -100,7 +100,7 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
         if (!isInConstContext && pseudochecker.IsInConstContext(d.Node)) {
             var contextualType = b.ch.getContextualType(d.Node, ContextFlagsNone);
             var tΔ2 = b.pseudoTypeToType(d.ConstType);
-            if (tΔ2 != nil && b.ch.isLiteralOfContextualType(tΔ2, b.ch.instantiateContextualType(contextualType, d.Node, ContextFlagsNone))) {
+            if (tΔ2 != nil && ((b.ch.instantiateContextualType(contextualType, d.Node, ContextFlagsNone)) is var evalᴛ1 && b.ch.isLiteralOfContextualType(tΔ2, evalᴛ1))) {
                 isInConstContext = true;
             }
         }
@@ -150,8 +150,8 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
             }
             return b.f.NewKeywordTypeNode(ast.KindNeverKeyword);
         }
-        var evalᴛ1 = b.f.NewNodeList(res);
-        return b.f.NewUnionTypeNode(evalᴛ1);
+        var evalᴛ2 = b.f.NewNodeList(res);
+        return b.f.NewUnionTypeNode(evalᴛ2);
     }
     case var ᴛ when ᴛ == pseudochecker.PseudoTypeKindUndefined: {
         if (!b.ch.strictNullChecks) {
@@ -163,8 +163,8 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
         if (!b.ch.strictNullChecks) {
             return b.f.NewKeywordTypeNode(ast.KindAnyKeyword);
         }
-        var evalᴛ2 = b.f.NewKeywordExpression(ast.KindNullKeyword);
-        return b.f.NewLiteralTypeNode(evalᴛ2);
+        var evalᴛ3 = b.f.NewKeywordExpression(ast.KindNullKeyword);
+        return b.f.NewLiteralTypeNode(evalᴛ3);
     }
     case var ᴛ when ᴛ == pseudochecker.PseudoTypeKindAny: {
         return b.f.NewKeywordTypeNode(ast.KindAnyKeyword);
@@ -182,12 +182,12 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
         return b.f.NewKeywordTypeNode(ast.KindBooleanKeyword);
     }
     case var ᴛ when ᴛ == pseudochecker.PseudoTypeKindFalse: {
-        var evalᴛ3 = b.f.NewKeywordExpression(ast.KindFalseKeyword);
-        return b.f.NewLiteralTypeNode(evalᴛ3);
+        var evalᴛ4 = b.f.NewKeywordExpression(ast.KindFalseKeyword);
+        return b.f.NewLiteralTypeNode(evalᴛ4);
     }
     case var ᴛ when ᴛ == pseudochecker.PseudoTypeKindTrue: {
-        var evalᴛ4 = b.f.NewKeywordExpression(ast.KindTrueKeyword);
-        return b.f.NewLiteralTypeNode(evalᴛ4);
+        var evalᴛ5 = b.f.NewKeywordExpression(ast.KindTrueKeyword);
+        return b.f.NewLiteralTypeNode(evalᴛ5);
     }
     case var ᴛ when ᴛ == pseudochecker.PseudoTypeKindSingleCallSignature: {
         var d = t.AsPseudoTypeSingleCallSignature();
@@ -214,16 +214,16 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
         foreach (var (_, e) in range(elements)) {
             res = append(res, Ꮡb.pseudoTypeToNode(e));
         }
-        var evalᴛ5 = b.f.NewNodeList(res);
-        var result = b.f.NewTupleTypeNode(evalᴛ5);
+        var evalᴛ6 = b.f.NewNodeList(res);
+        var result = b.f.NewTupleTypeNode(evalᴛ6);
         b.e.AddEmitFlags(result, printer.EFSingleLine);
         return b.f.NewTypeOperatorNode(ast.KindReadonlyKeyword, result);
     }
     case var ᴛ when ᴛ == pseudochecker.PseudoTypeKindObjectLiteral: {
         var elements = t.AsPseudoTypeObjectLiteral().Elements;
         if (len(elements) == 0) {
-            var evalᴛ6 = b.f.NewNodeList(default);
-            var resultΔ1 = b.f.NewTypeLiteralNode(evalᴛ6);
+            var evalᴛ7 = b.f.NewNodeList(default);
+            var resultΔ1 = b.f.NewTypeLiteralNode(evalᴛ7);
             b.e.AddEmitFlags(resultΔ1, printer.EFSingleLine);
             return resultΔ1;
         }
@@ -236,13 +236,13 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
         foreach (var (_, e) in range(elements)) {
             ж<ast.ModifierList> modifiers = default;
             if (isConst || (e.Kind == pseudochecker.PseudoObjectElementKindPropertyAssignment && e.AsPseudoPropertyAssignment().Readonly)) {
-                var evalᴛ7 = b.f.NewModifier(ast.KindReadonlyKeyword);
-                modifiers = b.f.NewModifierList(slice<ж<ast.Node>>([evalᴛ7]));
+                var evalᴛ8 = b.f.NewModifier(ast.KindReadonlyKeyword);
+                modifiers = b.f.NewModifierList(slice<ж<ast.Node>>([evalᴛ8]));
             }
             Action cleanup = default;
             if (e.Kind != pseudochecker.PseudoObjectElementKindPropertyAssignment) {
-                var evalᴛ8 = e.Signature();
-                var signature = b.ch.getSignatureFromDeclaration(evalᴛ8);
+                var evalᴛ9 = e.Signature();
+                var signature = b.ch.getSignatureFromDeclaration(evalᴛ9);
                 var expandedParams = b.ch.getExpandedParameters(signature, true)[0];
                 cleanup = Ꮡb.enterNewScope(e.Signature(), expandedParams, signature.typeParameters, signature.parameters, signature.mapper);
             }
@@ -259,55 +259,55 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
                     typeParams = b.f.NewNodeList(res);
                 }
                 if (isConst) {
-                    var evalᴛ9 = Ꮡb.reuseName(e.Name, false);
-                    var evalᴛ10 = Ꮡb.pseudoParametersToNodeList(d.Parameters);
-                    var evalᴛ11 = Ꮡb.pseudoTypeToNode(d.ReturnType);
-                    var evalᴛ12 = b.f.NewFunctionTypeNode(
+                    var evalᴛ10 = Ꮡb.reuseName(e.Name, false);
+                    var evalᴛ11 = Ꮡb.pseudoParametersToNodeList(d.Parameters);
+                    var evalᴛ12 = Ꮡb.pseudoTypeToNode(d.ReturnType);
+                    var evalᴛ13 = b.f.NewFunctionTypeNode(
                         typeParams,
-                        evalᴛ10,
-                        evalᴛ11);
+                        evalᴛ11,
+                        evalᴛ12);
                     newProp = b.f.NewPropertySignatureDeclaration(
                         modifiers,
-                        evalᴛ9,
+                        evalᴛ10,
                         nil,
-                        evalᴛ12,
+                        evalᴛ13,
                         nil);
                     break;
                 }
-                var evalᴛ13 = Ꮡb.reuseName(e.Name, true);
-                var evalᴛ14 = Ꮡb.pseudoParametersToNodeList(d.Parameters);
-                var evalᴛ15 = Ꮡb.pseudoTypeToNode(d.ReturnType);
+                var evalᴛ14 = Ꮡb.reuseName(e.Name, true);
+                var evalᴛ15 = Ꮡb.pseudoParametersToNodeList(d.Parameters);
+                var evalᴛ16 = Ꮡb.pseudoTypeToNode(d.ReturnType);
                 newProp = b.f.NewMethodSignatureDeclaration(
                     modifiers,
-                    evalᴛ13,
+                    evalᴛ14,
                     nil,
                     typeParams,
-                    evalᴛ14,
-                    evalᴛ15);
+                    evalᴛ15,
+                    evalᴛ16);
                 break;
             }
             case var ᴛ2 when ᴛ2 == pseudochecker.PseudoObjectElementKindPropertyAssignment: {
                 var d = e.AsPseudoPropertyAssignment();
-                var evalᴛ16 = Ꮡb.reuseName(e.Name, false);
-                var evalᴛ17 = Ꮡb.pseudoTypeToNode(d.Type);
+                var evalᴛ17 = Ꮡb.reuseName(e.Name, false);
+                var evalᴛ18 = Ꮡb.pseudoTypeToNode(d.Type);
                 newProp = b.f.NewPropertySignatureDeclaration(
                     modifiers,
-                    evalᴛ16,
-                    nil,
                     evalᴛ17,
+                    nil,
+                    evalᴛ18,
                     nil);
                 break;
             }
             case var ᴛ2 when ᴛ2 == pseudochecker.PseudoObjectElementKindSetAccessor: {
                 var d = e.AsPseudoSetAccessor();
-                var evalᴛ18 = Ꮡb.reuseName(e.Name, false);
-                var evalᴛ19 = Ꮡb.pseudoParameterToNode(d.Parameter);
-                var evalᴛ20 = b.f.NewNodeList(slice<ж<ast.Node>>([evalᴛ19]));
+                var evalᴛ19 = Ꮡb.reuseName(e.Name, false);
+                var evalᴛ20 = Ꮡb.pseudoParameterToNode(d.Parameter);
+                var evalᴛ21 = b.f.NewNodeList(slice<ж<ast.Node>>([evalᴛ20]));
                 newProp = b.f.NewSetAccessorDeclaration(
                     nil,
-                    evalᴛ18,
+                    evalᴛ19,
                     nil,
-                    evalᴛ20,
+                    evalᴛ21,
                     nil,
                     nil,
                     nil);
@@ -315,21 +315,21 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
             }
             case var ᴛ2 when ᴛ2 == pseudochecker.PseudoObjectElementKindGetAccessor: {
                 var d = e.AsPseudoGetAccessor();
-                var evalᴛ21 = Ꮡb.reuseName(e.Name, false);
-                var evalᴛ22 = Ꮡb.pseudoTypeToNode(d.Type);
+                var evalᴛ22 = Ꮡb.reuseName(e.Name, false);
+                var evalᴛ23 = Ꮡb.pseudoTypeToNode(d.Type);
                 newProp = b.f.NewGetAccessorDeclaration(
                     nil,
-                    evalᴛ21,
-                    nil,
-                    nil,
                     evalᴛ22,
+                    nil,
+                    nil,
+                    evalᴛ23,
                     nil,
                     nil);
                 break;
             }}
 
-            var evalᴛ23 = ast.GetSourceFileOfNode(e.Name);
-            if (b.ctx.enclosingFile == evalᴛ23) {
+            var evalᴛ24 = ast.GetSourceFileOfNode(e.Name);
+            if (b.ctx.enclosingFile == evalᴛ24) {
                 b.e.SetCommentRange(newProp, e.Name.Parent.Loc);
             }
             newElements = append(newElements, newProp);
@@ -338,8 +338,8 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
             }
         }
         restoreObjectLiteralFlags();
-        var evalᴛ24 = b.f.NewNodeList(newElements);
-        var result = b.f.NewTypeLiteralNode(evalᴛ24);
+        var evalᴛ25 = b.f.NewNodeList(newElements);
+        var result = b.f.NewTypeLiteralNode(evalᴛ25);
         if ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsMultilineObjectLiterals) == 0) {
             b.e.AddEmitFlags(result, printer.EFSingleLine);
         }
@@ -347,8 +347,8 @@ internal static ж<ast.Node> pseudoTypeToNode⁔(/*this*/ ж<NodeBuilderImpl> �
     }
     case var ᴛ when ᴛ == pseudochecker.PseudoTypeKindStringLiteral || ᴛ == pseudochecker.PseudoTypeKindNumericLiteral || ᴛ == pseudochecker.PseudoTypeKindBigIntLiteral: {
         var source = t.AsPseudoTypeLiteral().Node;
-        var evalᴛ25 = Ꮡb.reuseNode(source);
-        return b.f.NewLiteralTypeNode(evalᴛ25);
+        var evalᴛ26 = Ꮡb.reuseNode(source);
+        return b.f.NewLiteralTypeNode(evalᴛ26);
     }
     default: {
         debug.AssertNever(t.Kind, "Unhandled pseudotype kind in pseudotype node construction");

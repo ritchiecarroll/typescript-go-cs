@@ -132,7 +132,7 @@ partial class vfsᴛwalkDirEntry {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref walkDirEntry e) => vfs_package.Name⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool IsDir(this ref walkDirEntry e) => vfs_package.IsDir⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fs.FileMode Type(this ref walkDirEntry e) => vfs_package.Type⁔(ref e);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (fs.FileInfo, error) Info(this ref walkDirEntry e) => vfs_package.Info⁔(ref e);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (fs.FileInfo, error) Info(this ref walkDirEntry e) => vfs_package.Info⁔(ref e);
 }
 partial class vfsᴛwalkDirFileInfo {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref walkDirFileInfo i) => vfs_package.Name⁔(ref i);

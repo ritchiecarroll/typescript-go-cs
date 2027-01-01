@@ -14,21 +14,34 @@ using jsonopts = go.github.com.go_json_experiment.json.@internal.jsonopts_packag
 
 partial class diagnostics_package {
 
+internal static language.Tag evalᴛ1ʗ = language.MustParse("zh-CN");
+internal static language.Tag evalᴛ2ʗ = language.MustParse("zh-TW");
+internal static language.Tag evalᴛ3ʗ = language.MustParse("cs-CZ");
+internal static language.Tag evalᴛ4ʗ = language.MustParse("de-DE");
+internal static language.Tag evalᴛ5ʗ = language.MustParse("es-ES");
+internal static language.Tag evalᴛ6ʗ = language.MustParse("fr-FR");
+internal static language.Tag evalᴛ7ʗ = language.MustParse("it-IT");
+internal static language.Tag evalᴛ8ʗ = language.MustParse("ja-JP");
+internal static language.Tag evalᴛ9ʗ = language.MustParse("ko-KR");
+internal static language.Tag evalᴛ10ʗ = language.MustParse("pl-PL");
+internal static language.Tag evalᴛ11ʗ = language.MustParse("pt-BR");
+internal static language.Tag evalᴛ12ʗ = language.MustParse("ru-RU");
+internal static language.Tag evalᴛ13ʗ = language.MustParse("tr-TR");
 internal static language.Matcher matcher = language.NewMatcher(slice<language.Tag>([
     language.English,
-    language.MustParse("zh-CN"),
-    language.MustParse("zh-TW"),
-    language.MustParse("cs-CZ"),
-    language.MustParse("de-DE"),
-    language.MustParse("es-ES"),
-    language.MustParse("fr-FR"),
-    language.MustParse("it-IT"),
-    language.MustParse("ja-JP"),
-    language.MustParse("ko-KR"),
-    language.MustParse("pl-PL"),
-    language.MustParse("pt-BR"),
-    language.MustParse("ru-RU"),
-    language.MustParse("tr-TR")
+    evalᴛ1ʗ,
+    evalᴛ2ʗ,
+    evalᴛ3ʗ,
+    evalᴛ4ʗ,
+    evalᴛ5ʗ,
+    evalᴛ6ʗ,
+    evalᴛ7ʗ,
+    evalᴛ8ʗ,
+    evalᴛ9ʗ,
+    evalᴛ10ʗ,
+    evalᴛ11ʗ,
+    evalᴛ12ʗ,
+    evalᴛ13ʗ
 ]));
 
 internal static slice<Func<map<Key, @string>>> localeFuncs;

@@ -218,12 +218,16 @@ partial struct operationTiming {
 }
 
 internal static void record⁔(/*this*/ ж<operationTiming> Ꮡt, time.Time start) {
-    Ꮡt.Ꮡcount.Add(1);
-    Ꮡt.Ꮡduration.Add((int64)time.Since(start));
+    ref var t = ref Ꮡt.DerefOrNull();
+
+    t.count.Add(1);
+    t.duration.Add((int64)time.Since(start));
 }
 
 internal static OperationTiming snapshot⁔(/*this*/ ж<operationTiming> Ꮡt) {
-    return new OperationTiming(Count: Ꮡt.Ꮡcount.Load(), Duration: ((time.Duration)Ꮡt.Ꮡduration.Load()));
+    ref var t = ref Ꮡt.DerefOrNull();
+
+    return new OperationTiming(Count: t.count.Load(), Duration: ((time.Duration)t.duration.Load()));
 }
 
 partial struct timingCollector {

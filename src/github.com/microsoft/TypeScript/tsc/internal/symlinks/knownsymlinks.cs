@@ -25,7 +25,8 @@ partial struct KnownSymlinks {
 }
 
 internal static bool HasDirectory⁔(/*this*/ ж<KnownSymlinks> Ꮡcache, tspath.Path symlinkPath) {
-    var (_, ok) = Ꮡcache.Ꮡdirectories.Load(symlinkPath.EnsureTrailingDirectorySeparator());
+    var evalᴛ1 = symlinkPath.EnsureTrailingDirectorySeparator();
+    var (_, ok) = Ꮡcache.Ꮡdirectories.Load(evalᴛ1);
     return ok;
 }
 

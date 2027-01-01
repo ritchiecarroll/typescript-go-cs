@@ -17,15 +17,18 @@ internal static ж<astꓸExpression> constantExpression(any value, ж<printer.No
             if (valueΔ1 > 0D) {
                 return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity");
             }
-            return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity"));
+            var evalᴛ1 = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity");
+            return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, evalᴛ1);
         }
         if (valueΔ1.IsNaN()) {
             return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("NaN");
         }
         if (valueΔ1 < 0D) {
-            return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, constantExpression(-valueΔ1, factory));
+            var evalᴛ2 = constantExpression(-valueΔ1, factory);
+            return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, evalᴛ2);
         }
-        return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(valueΔ1.String(), ast.TokenFlagsNone);
+        var evalᴛ3 = valueΔ1.String();
+        return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ3, ast.TokenFlagsNone);
     }}
     return default;
 }

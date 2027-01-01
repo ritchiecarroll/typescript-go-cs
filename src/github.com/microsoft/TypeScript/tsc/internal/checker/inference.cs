@@ -194,14 +194,14 @@ internal static void inferFromTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceSt
         }
     }
     switch (ᐧ) {
-    case {} when (ObjectFlags)(source.objectFlags & ObjectFlagsReference) != 0 && (ObjectFlags)(target.objectFlags & ObjectFlagsReference) != 0 && (source.AsTypeReference().target == target.AsTypeReference().target || c.isArrayType(Ꮡsource) && c.isArrayType(Ꮡtarget)) && !(source.AsTypeReference().node != nil && target.AsTypeReference().node != nil): {
+    case {} when (ObjectFlags)(source.objectFlags & ObjectFlagsReference) != 0 && (ObjectFlags)(target.objectFlags & ObjectFlagsReference) != 0 && (((source.AsTypeReference()) is var evalᴛ1 && (target.AsTypeReference()) is var evalᴛ2 && evalᴛ1.target == evalᴛ2.target) || c.isArrayType(Ꮡsource) && c.isArrayType(Ꮡtarget)) && !(source.AsTypeReference().node != nil && target.AsTypeReference().node != nil): {
         Ꮡc.inferFromTypeArguments(Ꮡn, Ꮡc.getTypeArguments(Ꮡsource), Ꮡc.getTypeArguments(Ꮡtarget), Ꮡc.getVariances(source.AsTypeReference().target));
         break;
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsIndex) != 0 && (TypeFlags)(target.flags & TypeFlagsIndex) != 0: {
-        var evalᴛ1 = source.AsIndexType();
-        var evalᴛ2 = target.AsIndexType();
-        Ꮡc.inferFromContravariantTypes(Ꮡn, evalᴛ1.target, evalᴛ2.target);
+        var evalᴛ3 = source.AsIndexType();
+        var evalᴛ4 = target.AsIndexType();
+        Ꮡc.inferFromContravariantTypes(Ꮡn, evalᴛ3.target, evalᴛ4.target);
         break;
     }
     case {} when (isLiteralType(Ꮡsource) || (TypeFlags)(source.flags & TypeFlagsString) != 0) && (TypeFlags)(target.flags & TypeFlagsIndex) != 0: {
@@ -210,19 +210,19 @@ internal static void inferFromTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<InferenceSt
         break;
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsIndexedAccess) != 0 && (TypeFlags)(target.flags & TypeFlagsIndexedAccess) != 0: {
-        var evalᴛ3 = source.AsIndexedAccessType();
-        var evalᴛ4 = target.AsIndexedAccessType();
-        Ꮡc.inferFromTypes(Ꮡn, evalᴛ3.objectType, evalᴛ4.objectType);
         var evalᴛ5 = source.AsIndexedAccessType();
         var evalᴛ6 = target.AsIndexedAccessType();
-        Ꮡc.inferFromTypes(Ꮡn, evalᴛ5.indexType, evalᴛ6.indexType);
+        Ꮡc.inferFromTypes(Ꮡn, evalᴛ5.objectType, evalᴛ6.objectType);
+        var evalᴛ7 = source.AsIndexedAccessType();
+        var evalᴛ8 = target.AsIndexedAccessType();
+        Ꮡc.inferFromTypes(Ꮡn, evalᴛ7.indexType, evalᴛ8.indexType);
         break;
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsStringMapping) != 0 && (TypeFlags)(target.flags & TypeFlagsStringMapping) != 0: {
         if (source.symbol == target.symbol) {
-            var evalᴛ7 = source.AsStringMappingType();
-            var evalᴛ8 = target.AsStringMappingType();
-            Ꮡc.inferFromTypes(Ꮡn, evalᴛ7.target, evalᴛ8.target);
+            var evalᴛ9 = source.AsStringMappingType();
+            var evalᴛ10 = target.AsStringMappingType();
+            Ꮡc.inferFromTypes(Ꮡn, evalᴛ9.target, evalᴛ10.target);
         }
         break;
     }
@@ -581,7 +581,7 @@ internal static void inferToTemplateLiteralType⁔(/*this*/ ж<Checker> Ꮡc, ж
                                         case {} when (TypeFlags)(left.flags & TypeFlagsTemplateLiteral) != 0: {
                                             return left;
                                         }
-                                        case {} when (TypeFlags)(right.flags & TypeFlagsTemplateLiteral) != 0 && Ꮡc.isTypeMatchedByTemplateLiteralType(ᏑsourceΔ1.ValueSlot, right.AsTemplateLiteralType(), Ꮡc.Value.compareTypesAssignable): {
+                                        case {} when (TypeFlags)(right.flags & TypeFlagsTemplateLiteral) != 0 && ((right.AsTemplateLiteralType()) is var evalᴛ1 && Ꮡc.isTypeMatchedByTemplateLiteralType(ᏑsourceΔ1.ValueSlot, evalᴛ1, Ꮡc.Value.compareTypesAssignable)): {
                                             return ᏑsourceΔ1.ValueSlot;
                                         }
                                         case {} when (TypeFlags)(left.flags & TypeFlagsStringMapping) != 0: {

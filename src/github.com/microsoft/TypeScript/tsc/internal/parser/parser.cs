@@ -2062,9 +2062,11 @@ internal static ж<ast.Node> convertEntityNameExpressionToEntityName⁔(/*this*/
         return Ꮡnode;
     }
     var propertyAccess = node.AsPropertyAccessExpression();
+    var evalᴛ1 = p.convertEntityNameExpressionToEntityName((~propertyAccess).Expression);
+    var evalᴛ2 = propertyAccess.Name();
     var result = p.factory.NewQualifiedName(
-        p.convertEntityNameExpressionToEntityName((~propertyAccess).Expression),
-        propertyAccess.Name());
+        evalᴛ1,
+        evalᴛ2);
     return p.finishNodeWithEnd(result, node.Pos(), node.End());
 }
 
@@ -2934,7 +2936,8 @@ internal static ж<ast.Node> parseTypeOperator⁔(/*this*/ ж<Parser> Ꮡp, ast.
 
     nint pos = p.nodePos();
     p.parseExpected(@operator);
-    return p.finishNode(p.factory.NewTypeOperatorNode(@operator, Ꮡp.parseTypeOperatorOrHigher()), pos);
+    var evalᴛ1 = Ꮡp.parseTypeOperatorOrHigher();
+    return p.finishNode(p.factory.NewTypeOperatorNode(@operator, evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseInferType⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -2942,7 +2945,8 @@ internal static ж<ast.Node> parseInferType⁔(/*this*/ ж<Parser> Ꮡp) {
 
     nint pos = p.nodePos();
     p.parseExpected(ast.KindInferKeyword);
-    return p.finishNode(p.factory.NewInferTypeNode(Ꮡp.parseTypeParameterOfInferType()), pos);
+    var evalᴛ1 = Ꮡp.parseTypeParameterOfInferType();
+    return p.finishNode(p.factory.NewInferTypeNode(evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseTypeParameterOfInferType⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -3120,7 +3124,8 @@ internal static ж<ast.Node> parseThisTypePredicate⁔(/*this*/ ж<Parser> Ꮡp,
     ref var lhs = ref Ꮡlhs.DerefOrNull();
 
     p.nextToken();
-    return p.finishNode(p.factory.NewTypePredicateNode(nil, Ꮡlhs, Ꮡp.parseType()), lhs.Pos());
+    var evalᴛ1 = Ꮡp.parseType();
+    return p.finishNode(p.factory.NewTypePredicateNode(nil, Ꮡlhs, evalᴛ1), lhs.Pos());
 }
 
 internal static ж<ast.Node> parseJSDocAllType⁔(/*this*/ ref Parser p) {
@@ -3134,7 +3139,8 @@ internal static ж<astꓸTypeNode> parseJSDocNonNullableType⁔(/*this*/ ж<Pars
 
     nint pos = p.nodePos();
     p.nextToken();
-    return p.finishNode(p.factory.NewJSDocNonNullableType(Ꮡp.parseTypeOperatorOrHigher()), pos);
+    var evalᴛ1 = Ꮡp.parseTypeOperatorOrHigher();
+    return p.finishNode(p.factory.NewJSDocNonNullableType(evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseJSDocNullableType⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -3142,7 +3148,8 @@ internal static ж<ast.Node> parseJSDocNullableType⁔(/*this*/ ж<Parser> Ꮡp)
 
     nint pos = p.nodePos();
     p.nextToken();
-    return p.finishNode(p.factory.NewJSDocNullableType(Ꮡp.parseTypeOperatorOrHigher()), pos);
+    var evalᴛ1 = Ꮡp.parseTypeOperatorOrHigher();
+    return p.finishNode(p.factory.NewJSDocNullableType(evalᴛ1), pos);
 }
 
 internal static ж<astꓸTypeNode> parseJSDocType⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -3185,7 +3192,9 @@ internal static ж<ast.Node> parseTypeReference⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewTypeReferenceNode(Ꮡp.parseEntityNameOfTypeReference(), Ꮡp.parseTypeArgumentsOfTypeReference()), pos);
+    var evalᴛ1 = Ꮡp.parseEntityNameOfTypeReference();
+    var evalᴛ2 = Ꮡp.parseTypeArgumentsOfTypeReference();
+    return p.finishNode(p.factory.NewTypeReferenceNode(evalᴛ1, evalᴛ2), pos);
 }
 
 internal static ж<ast.Node> parseEntityNameOfTypeReference⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -3831,7 +3840,8 @@ internal static ж<ast.Node> parseTypeLiteral⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    var result = p.finishNode(p.factory.NewTypeLiteralNode(Ꮡp.parseObjectTypeMembers()), pos);
+    var evalᴛ1 = Ꮡp.parseObjectTypeMembers();
+    var result = p.finishNode(p.factory.NewTypeLiteralNode(evalᴛ1), pos);
     return result;
 }
 
@@ -3850,7 +3860,8 @@ internal static ж<ast.Node> parseTupleType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewTupleTypeNode(Ꮡp.parseBracketedList(PCTupleElementTypes, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseTupleElementNameOrTupleElementType⁔)), ast.KindOpenBracketToken, ast.KindCloseBracketToken)), pos);
+    var evalᴛ1 = Ꮡp.parseBracketedList(PCTupleElementTypes, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseTupleElementNameOrTupleElementType⁔)), ast.KindOpenBracketToken, ast.KindCloseBracketToken);
+    return p.finishNode(p.factory.NewTupleTypeNode(evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseTupleElementNameOrTupleElementType⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -3887,11 +3898,13 @@ internal static ж<astꓸTypeNode> parseTupleElementType⁔(/*this*/ ж<Parser> 
 
     nint pos = p.nodePos();
     if (p.parseOptional(ast.KindDotDotDotToken)) {
-        return p.finishNode(p.factory.NewRestTypeNode(Ꮡp.parseType()), pos);
+        var evalᴛ1 = Ꮡp.parseType();
+        return p.finishNode(p.factory.NewRestTypeNode(evalᴛ1), pos);
     }
     var typeNode = Ꮡp.parseType();
     if (ast.IsJSDocNullableType(typeNode) && typeNode.Pos() == typeNode.Type().Pos()) {
-        var node = p.factory.NewOptionalTypeNode(typeNode.Type());
+        var evalᴛ2 = typeNode.Type();
+        var node = p.factory.NewOptionalTypeNode(evalᴛ2);
         node.Flags = typeNode.Flags;
         node.Loc = typeNode.Loc;
         typeNode.Type().Parent = node;
@@ -3932,7 +3945,9 @@ internal static ж<ast.Node> parseTemplateType⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewTemplateLiteralTypeNode(p.parseTemplateHead(false), Ꮡp.parseTemplateTypeSpans()), pos);
+    var evalᴛ1 = p.parseTemplateHead(false);
+    var evalᴛ2 = Ꮡp.parseTemplateTypeSpans();
+    return p.finishNode(p.factory.NewTemplateLiteralTypeNode(evalᴛ1, evalᴛ2), pos);
 }
 
 internal static ж<ast.Node> parseTemplateHead⁔(/*this*/ ref Parser p, bool isTaggedTemplate) {
@@ -3940,7 +3955,10 @@ internal static ж<ast.Node> parseTemplateHead⁔(/*this*/ ref Parser p, bool is
         p.reScanTemplateToken(false);
     }
     nint pos = p.nodePos();
-    var result = p.factory.NewTemplateHead(p.scanner.TokenValue(), p.getTemplateLiteralRawText(2), p.scanner.TokenFlags());
+    var evalᴛ1 = p.scanner.TokenValue();
+    var evalᴛ2 = p.getTemplateLiteralRawText(2);
+    var evalᴛ3 = p.scanner.TokenFlags();
+    var result = p.factory.NewTemplateHead(evalᴛ1, evalᴛ2, evalᴛ3);
     p.nextToken();
     return p.finishNode(result, pos);
 }
@@ -3972,7 +3990,9 @@ internal static ж<ast.Node> parseTemplateTypeSpan⁔(/*this*/ ж<Parser> Ꮡp) 
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewTemplateLiteralTypeSpan(Ꮡp.parseType(), p.parseLiteralOfTemplateSpan(false)), pos);
+    var evalᴛ1 = Ꮡp.parseType();
+    var evalᴛ2 = p.parseLiteralOfTemplateSpan(false);
+    return p.finishNode(p.factory.NewTemplateLiteralTypeSpan(evalᴛ1, evalᴛ2), pos);
 }
 
 internal static ж<ast.Node> parseLiteralOfTemplateSpan⁔(/*this*/ ref Parser p, bool isTaggedTemplate) {
@@ -4384,7 +4404,9 @@ internal static ж<ast.Node> parseYieldExpression⁔(/*this*/ ж<Parser> Ꮡp) {
     p.nextToken();
     ж<ast.Node> result = default;
     if (!p.hasPrecedingLineBreak() && (p.token == ast.KindAsteriskToken || Ꮡp.isStartOfExpression())) {
-        result = p.factory.NewYieldExpression(p.parseOptionalToken(ast.KindAsteriskToken), Ꮡp.parseAssignmentExpressionOrHigher());
+        var evalᴛ1 = p.parseOptionalToken(ast.KindAsteriskToken);
+        var evalᴛ2 = Ꮡp.parseAssignmentExpressionOrHigher();
+        result = p.factory.NewYieldExpression(evalᴛ1, evalᴛ2);
     } else {
         result = p.factory.NewYieldExpression(nil, nil);
     }
@@ -4885,7 +4907,9 @@ internal static ж<astꓸExpression> parseJsxElementOrSelfClosingElementOrFragme
         break;
     }
     case var ᴛ when ᴛ == ast.KindJsxOpeningFragment: {
-        result = p.finishNode(p.factory.NewJsxFragment(opening, Ꮡp.parseJsxChildren(opening), p.parseJsxClosingFragment(inExpressionContext)), pos);
+        var evalᴛ9 = Ꮡp.parseJsxChildren(opening);
+        var evalᴛ10 = p.parseJsxClosingFragment(inExpressionContext);
+        result = p.finishNode(p.factory.NewJsxFragment(opening, evalᴛ9, evalᴛ10), pos);
         break;
     }
     case var ᴛ when ᴛ == ast.KindJsxSelfClosingElement: {
@@ -4972,7 +4996,8 @@ internal static ж<astꓸExpression> parseJsxChild⁔(/*this*/ ж<Parser> Ꮡp, 
 
 internal static ж<ast.Node> parseJsxText⁔(/*this*/ ref Parser p) {
     nint pos = p.nodePos();
-    var result = p.factory.NewJsxText(p.scanner.TokenValue(), p.token == ast.KindJsxTextAllWhiteSpaces);
+    var evalᴛ1 = p.scanner.TokenValue();
+    var result = p.factory.NewJsxText(evalᴛ1, p.token == ast.KindJsxTextAllWhiteSpaces);
     p.scanJsxText();
     return p.finishNode(result, pos);
 }
@@ -5075,7 +5100,8 @@ internal static ж<astꓸExpression> parseJsxElementName⁔(/*this*/ ж<Parser> 
     }
     var expression = initialExpression;
     while (p.parseOptional(ast.KindDotToken)) {
-        expression = p.finishNode(p.factory.NewPropertyAccessExpression(expression, nil, Ꮡp.parseRightSideOfDot(true, false, false), ast.NodeFlagsNone), pos);
+        var evalᴛ1 = Ꮡp.parseRightSideOfDot(true, false, false);
+        expression = p.finishNode(p.factory.NewPropertyAccessExpression(expression, nil, evalᴛ1, ast.NodeFlagsNone), pos);
     }
     return expression;
 }
@@ -5100,7 +5126,8 @@ internal static ж<ast.Node> parseJsxAttributes⁔(/*this*/ ж<Parser> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewJsxAttributes(Ꮡp.parseList(PCJsxAttributes, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseJsxAttribute⁔)))), pos);
+    var evalᴛ1 = Ꮡp.parseList(PCJsxAttributes, ((Func<ж<Parser>, ж<ast.Node>>)(parser_package.parseJsxAttribute⁔)));
+    return p.finishNode(p.factory.NewJsxAttributes(evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseJsxAttribute⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -5130,7 +5157,8 @@ internal static ж<ast.Node> parseJsxAttributeName⁔(/*this*/ ref Parser p) {
     var attrName = p.parseIdentifierNameErrorOnUnicodeEscapeSequence();
     if (p.parseOptional(ast.KindColonToken)) {
         p.scanJsxIdentifier();
-        return p.finishNode(p.factory.NewJsxNamespacedName(attrName, p.parseIdentifierNameErrorOnUnicodeEscapeSequence()), pos);
+        var evalᴛ1 = p.parseIdentifierNameErrorOnUnicodeEscapeSequence();
+        return p.finishNode(p.factory.NewJsxNamespacedName(attrName, evalᴛ1), pos);
     }
     return attrName;
 }
@@ -5216,7 +5244,8 @@ internal static ж<ast.Node> parseDeleteExpression⁔(/*this*/ ж<Parser> Ꮡp) 
 
     nint pos = p.nodePos();
     p.nextToken();
-    return p.finishNode(p.factory.NewDeleteExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
+    var evalᴛ1 = Ꮡp.parseSimpleUnaryExpression();
+    return p.finishNode(p.factory.NewDeleteExpression(evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseTypeOfExpression⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -5224,7 +5253,8 @@ internal static ж<ast.Node> parseTypeOfExpression⁔(/*this*/ ж<Parser> Ꮡp) 
 
     nint pos = p.nodePos();
     p.nextToken();
-    return p.finishNode(p.factory.NewTypeOfExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
+    var evalᴛ1 = Ꮡp.parseSimpleUnaryExpression();
+    return p.finishNode(p.factory.NewTypeOfExpression(evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseVoidExpression⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -5232,7 +5262,8 @@ internal static ж<ast.Node> parseVoidExpression⁔(/*this*/ ж<Parser> Ꮡp) {
 
     nint pos = p.nodePos();
     p.nextToken();
-    return p.finishNode(p.factory.NewVoidExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
+    var evalᴛ1 = Ꮡp.parseSimpleUnaryExpression();
+    return p.finishNode(p.factory.NewVoidExpression(evalᴛ1), pos);
 }
 
 internal static bool isAwaitExpression⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -5252,7 +5283,8 @@ internal static ж<ast.Node> parseAwaitExpression⁔(/*this*/ ж<Parser> Ꮡp) {
 
     nint pos = p.nodePos();
     p.nextToken();
-    return p.finishNode(p.factory.NewAwaitExpression(Ꮡp.parseSimpleUnaryExpression()), pos);
+    var evalᴛ1 = Ꮡp.parseSimpleUnaryExpression();
+    return p.finishNode(p.factory.NewAwaitExpression(evalᴛ1), pos);
 }
 
 internal static ж<ast.Node> parseTypeAssertion⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -5435,16 +5467,17 @@ internal static ж<ast.Node> parsePropertyAccessExpressionRest⁔(/*this*/ ж<Pa
 
     var name = Ꮡp.parseRightSideOfDot(true, true, true);
     var isOptionalChain = questionDotToken != nil || p.tryReparseOptionalChain(Ꮡexpression);
-    var propertyAccess = p.factory.NewPropertyAccessExpression(Ꮡexpression, questionDotToken, name, core.IfElse(isOptionalChain, ast.NodeFlagsOptionalChain, ast.NodeFlagsNone));
+    var evalᴛ1 = core.IfElse(isOptionalChain, ast.NodeFlagsOptionalChain, ast.NodeFlagsNone);
+    var propertyAccess = p.factory.NewPropertyAccessExpression(Ꮡexpression, questionDotToken, name, evalᴛ1);
     if (isOptionalChain && ast.IsPrivateIdentifier(name)) {
         p.parseErrorAtRange(p.skipRangeTrivia(name.Loc), diagnostics.An_optional_chain_cannot_contain_private_identifiers);
     }
     if (ast.IsExpressionWithTypeArguments(Ꮡexpression)) {
         var typeArguments = expression.TypeArgumentList();
         if (typeArguments != nil) {
-            var evalᴛ1 = typeArguments.Pos();
-            var evalᴛ2 = typeArguments.End();
-            var loc = core.NewTextRange(evalᴛ1 - 1, scanner.SkipTrivia(p.sourceText, evalᴛ2) + 1);
+            var evalᴛ2 = typeArguments.Pos();
+            var evalᴛ3 = typeArguments.End();
+            var loc = core.NewTextRange(evalᴛ2 - 1, scanner.SkipTrivia(p.sourceText, evalᴛ3) + 1);
             p.parseErrorAtRange(loc, diagnostics.An_instantiation_expression_cannot_be_followed_by_a_property_access);
         }
     }
@@ -5510,7 +5543,8 @@ internal static ж<astꓸExpression> parseCallExpressionRest⁔(/*this*/ ж<Pars
             var inner = Ꮡexpression;
             var argumentList = Ꮡp.parseArgumentList();
             var isOptionalChain = questionDotToken != nil || p.tryReparseOptionalChain(Ꮡexpression);
-            Ꮡexpression = p.checkJSSyntax(p.finishNode(p.factory.NewCallExpression(Ꮡexpression, questionDotToken, typeArguments, argumentList, core.IfElse(isOptionalChain, ast.NodeFlagsOptionalChain, ast.NodeFlagsNone)), pos)); expression = ref Ꮡexpression.DerefOrNull();
+            var evalᴛ1 = core.IfElse(isOptionalChain, ast.NodeFlagsOptionalChain, ast.NodeFlagsNone);
+            Ꮡexpression = p.checkJSSyntax(p.finishNode(p.factory.NewCallExpression(Ꮡexpression, questionDotToken, typeArguments, argumentList, evalᴛ1), pos)); expression = ref Ꮡexpression.DerefOrNull();
             p.unparseExpressionWithTypeArguments(inner, typeArguments, Ꮡexpression);
             continue;
         }
@@ -5579,7 +5613,9 @@ internal static ж<astꓸExpression> parseTemplateExpression⁔(/*this*/ ж<Pars
     ref var p = ref Ꮡp.DerefOrNull();
 
     nint pos = p.nodePos();
-    return p.finishNode(p.factory.NewTemplateExpression(p.parseTemplateHead(isTaggedTemplate), Ꮡp.parseTemplateSpans(isTaggedTemplate)), pos);
+    var evalᴛ1 = p.parseTemplateHead(isTaggedTemplate);
+    var evalᴛ2 = Ꮡp.parseTemplateSpans(isTaggedTemplate);
+    return p.finishNode(p.factory.NewTemplateExpression(evalᴛ1, evalᴛ2), pos);
 }
 
 internal static ж<ast.NodeList> parseTemplateSpans⁔(/*this*/ ж<Parser> Ꮡp, bool isTaggedTemplate) {

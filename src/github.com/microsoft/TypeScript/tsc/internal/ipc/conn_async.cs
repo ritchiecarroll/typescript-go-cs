@@ -106,7 +106,7 @@ internal static error /*err*/ Run⁔(/*this*/ ж<AsyncConn> Ꮡc, context.Contex
             var handlerCtxʗ2 = handlerCtx;
             var msgʗ2 = msg;
             Ꮡc.Ꮡhandlers.Go([MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*AsyncConn).Run.func3")] () => {
-                Ꮡc.Value.handleNotification(handlerCtxʗ2, msgʗ2);
+                Ꮡc.handleNotification(handlerCtxʗ2, msgʗ2);
             });
         }
     }
@@ -266,7 +266,7 @@ internal static partial void handleNotification⁔(/*this*/ ref AsyncConn c, con
 internal static (jsontext.Value, error) Call⁔(/*this*/ ж<AsyncConn> Ꮡc, context.Context ctx, @string method, any @params) { GoFrame ᒐ = default; try {
     ref var c = ref Ꮡc.DerefOrNull();
 
-    var id = jsonrpc.NewIDString(fmt.Sprintf("api%d"u8, Ꮡc.Ꮡseq.Add(1)));
+    var id = jsonrpc.NewIDString(fmt.Sprintf("api%d"u8, Ꮡc.seq.Add(1)));
 
     var responseChan = new channel<ж<Message>>(1);
     c.pendingMu.Lock();

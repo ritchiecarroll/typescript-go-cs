@@ -91,7 +91,10 @@ internal static void reparseUnhosted⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> �
         if (isNamespace) {
             modifiers = p.createExportModifier(Ꮡtag);
         }
-        var typeAlias = p.factory.NewJSTypeAliasDeclaration(modifiers, Ꮡp.addDeepCloneReparse(p.checkNonIdentifierName(p.getInnermostNameOfJSDocNamespace(fullName))), nil, nil);
+        var evalᴛ1 = p.getInnermostNameOfJSDocNamespace(fullName);
+        var evalᴛ2 = p.checkNonIdentifierName(evalᴛ1);
+        var evalᴛ3 = Ꮡp.addDeepCloneReparse(evalᴛ2);
+        var typeAlias = p.factory.NewJSTypeAliasDeclaration(modifiers, evalᴛ3, nil, nil);
         typeAlias.AsTypeAliasDeclaration().Value.TypeParameters = Ꮡp.gatherTypeParameters(jsDoc, true);
         ж<ast.Node> t = default;
         switch (typeExpression.Kind) {
@@ -128,7 +131,9 @@ internal static void reparseUnhosted⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> �
             modifiers = p.createExportModifier(Ꮡtag);
         }
         var functionType = Ꮡp.reparseJSDocSignature(typeExpression, Ꮡtag, jsDoc, Ꮡtag, nil);
-        var typeAlias = p.factory.NewJSTypeAliasDeclaration(modifiers, Ꮡp.addDeepCloneReparse(p.getInnermostNameOfJSDocNamespace(fullName)), nil, functionType);
+        var evalᴛ4 = p.getInnermostNameOfJSDocNamespace(fullName);
+        var evalᴛ5 = Ꮡp.addDeepCloneReparse(evalᴛ4);
+        var typeAlias = p.factory.NewJSTypeAliasDeclaration(modifiers, evalᴛ5, nil, functionType);
         typeAlias.AsTypeAliasDeclaration().Value.TypeParameters = Ꮡp.gatherTypeParameters(jsDoc, true);
         p.finishReparsedNode(typeAlias, Ꮡtag);
         p.jsdocInfos = append(p.jsdocInfos, new JSDocInfo(parent: typeAlias, jsDocs: [jsDoc]));
@@ -144,21 +149,25 @@ internal static void reparseUnhosted⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> �
         }
         var importClause = Ꮡp.addDeepCloneReparse((~importTag).ImportClause);
         importClause.AsImportClause().PhaseModifier = ast.KindTypeKeyword;
+        var evalᴛ6 = importTag.of(ast.JSDocImportTag.ᏑJSDocTagBase).of(ast.JSDocTagBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).Modifiers();
+        var evalᴛ7 = Ꮡp.Ꮡfactory.DeepCloneReparseModifiers(evalᴛ6);
+        var evalᴛ8 = Ꮡp.addDeepCloneReparse((~importTag).ModuleSpecifier);
+        var evalᴛ9 = Ꮡp.addDeepCloneReparse((~importTag).Attributes);
         var importDeclaration = p.factory.NewJSImportDeclaration(
-            Ꮡp.Ꮡfactory.DeepCloneReparseModifiers(importTag.of(ast.JSDocImportTag.ᏑJSDocTagBase).of(ast.JSDocTagBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).Modifiers()),
+            evalᴛ7,
             importClause,
-            Ꮡp.addDeepCloneReparse((~importTag).ModuleSpecifier),
-            Ꮡp.addDeepCloneReparse((~importTag).Attributes));
+            evalᴛ8,
+            evalᴛ9);
         p.finishReparsedNode(importDeclaration, Ꮡtag);
         p.reparseList = append(p.reparseList, importDeclaration);
         break;
     }
     case var ᴛ when ᴛ == ast.KindJSDocOverloadTag: {
         if ((ast.IsFunctionDeclaration(Ꮡparent) || ast.IsMethodDeclaration(Ꮡparent) || ast.IsConstructorDeclaration(Ꮡparent)) && (ParsingContexts)(p.parsingContexts & ((ParsingContexts)(nint)(1 << (int)(PCObjectLiteralMembers)))) == 0) {
-            var evalᴛ1 = tag.AsJSDocOverloadTag();
-            var evalᴛ2 = parent.Modifiers();
-            var evalᴛ3 = Ꮡp.reparseJSDocSignature((~evalᴛ1).TypeExpression, Ꮡparent, jsDoc, Ꮡtag, evalᴛ2);
-            p.reparseList = append(p.reparseList, evalᴛ3);
+            var evalᴛ10 = tag.AsJSDocOverloadTag();
+            var evalᴛ11 = parent.Modifiers();
+            var evalᴛ12 = Ꮡp.reparseJSDocSignature((~evalᴛ10).TypeExpression, Ꮡparent, jsDoc, Ꮡtag, evalᴛ11);
+            p.reparseList = append(p.reparseList, evalᴛ12);
         }
         break;
     }}
@@ -325,7 +334,8 @@ internal static void reparseJSDocComment⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Nod
 
     {
         var comment = tag.CommentList(); if (comment != nil) {
-            var newComment = p.factory.NewNodeList(core.Map<ж<ast.Node>, ж<ast.Node>>(comment.Nodes, Ꮡp.Ꮡfactory.DeepCloneReparse));
+            var evalᴛ1 = core.Map<ж<ast.Node>, ж<ast.Node>>(comment.Nodes, Ꮡp.Ꮡfactory.DeepCloneReparse);
+            var newComment = p.factory.NewNodeList(evalᴛ1);
             newComment.Loc = comment.Loc;
             var propJSDoc = p.factory.NewJSDoc(newComment, nil);
             p.finishReparsedNode(propJSDoc, Ꮡtag);
@@ -361,12 +371,21 @@ internal static ж<ast.NodeList> gatherTypeParameters⁔(/*this*/ ж<Parser> Ꮡ
         foreach (var (_, tp) in range(tag.TypeParameters())) {
             ж<ast.Node> reparse = default;
             if (constraint != nil && firstTypeParameter) {
+                var evalᴛ1 = tp.Modifiers();
+                var evalᴛ2 = Ꮡp.Ꮡfactory.DeepCloneReparseModifiers(evalᴛ1);
+                var evalᴛ3 = tp.Name();
+                var evalᴛ4 = p.checkNonIdentifierName(evalᴛ3);
+                var evalᴛ5 = Ꮡp.addDeepCloneReparse(evalᴛ4);
+                var evalᴛ6 = constraint.Type();
+                var evalᴛ7 = Ꮡp.addDeepCloneReparse(evalᴛ6);
+                var evalᴛ8 = tp.AsTypeParameterDeclaration();
+                var evalᴛ9 = Ꮡp.addDeepCloneReparse(evalᴛ8.DefaultType);
                 reparse = p.factory.NewTypeParameterDeclaration(
-                    Ꮡp.Ꮡfactory.DeepCloneReparseModifiers(tp.Modifiers()),
-                    Ꮡp.addDeepCloneReparse(p.checkNonIdentifierName(tp.Name())),
-                    Ꮡp.addDeepCloneReparse(constraint.Type()),
+                    evalᴛ2,
+                    evalᴛ5,
+                    evalᴛ7,
                     nil,
-                    Ꮡp.addDeepCloneReparse(tp.AsTypeParameterDeclaration().DefaultType));
+                    evalᴛ9);
                 p.finishReparsedNode(reparse, tp);
             } else {
                 reparse = Ꮡp.addDeepCloneReparse(tp);
@@ -566,10 +585,11 @@ internal static void reparseHosted⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡ
             var fun = getFunctionLikeHost(Ꮡparent); if (fun != nil) {
                 var @params = fun.Parameters();
                 if (len(@params) == 0 || (@params[0].Name().Kind != ast.KindThisKeyword && !ast.IsThisIdentifier(@params[0].Name()))) {
+                    var evalᴛ1 = p.factory.NewIdentifier("this");
                     var thisParam = p.factory.NewParameterDeclaration(
                         nil,
                         nil,
-                        p.factory.NewIdentifier("this"),
+                        evalᴛ1,
                         nil,
                         nil,
                         nil);
@@ -665,25 +685,25 @@ internal static void reparseHosted⁔(/*this*/ ж<Parser> Ꮡp, ж<ast.Node> Ꮡ
                 if (@class.HeritageClauses != nil) {
                     {
                         var implementsClause = core.Find(@class.HeritageClauses.Nodes, [GoFunc("(*Parser).reparseHosted.func2")] (ж<ast.Node> node) => node.AsHeritageClause().Token == ast.KindImplementsKeyword); if (implementsClause != nil) {
-                            var evalᴛ1 = implementsClause.AsHeritageClause();
                             var evalᴛ2 = implementsClause.AsHeritageClause();
-                            var evalᴛ3 = Ꮡp.addDeepCloneReparse((~implementsTag).ClassName);
-                            evalᴛ1.Types.Nodes = append(evalᴛ2.Types.Nodes, evalᴛ3);
+                            var evalᴛ3 = implementsClause.AsHeritageClause();
+                            var evalᴛ4 = Ꮡp.addDeepCloneReparse((~implementsTag).ClassName);
+                            evalᴛ2.Types.Nodes = append(evalᴛ3.Types.Nodes, evalᴛ4);
                             p.finishMutatedNode(implementsClause);
                             return;
                         }
                     }
                 }
-                var evalᴛ4 = Ꮡp.addDeepCloneReparse((~implementsTag).ClassName);
-                var evalᴛ5 = p.nodeSliceArena.NewSlice1(evalᴛ4);
-                var typesList = p.newNodeList((~implementsTag).ClassName.Loc, evalᴛ5);
+                var evalᴛ5 = Ꮡp.addDeepCloneReparse((~implementsTag).ClassName);
+                var evalᴛ6 = p.nodeSliceArena.NewSlice1(evalᴛ5);
+                var typesList = p.newNodeList((~implementsTag).ClassName.Loc, evalᴛ6);
 
                 var heritageClause = p.factory.NewHeritageClause(ast.KindImplementsKeyword, typesList);
                 p.finishReparsedNode(heritageClause, (~implementsTag).ClassName);
 
                 if (@class.HeritageClauses == nil) {
-                    var evalᴛ6 = p.nodeSliceArena.NewSlice1(heritageClause);
-                    var heritageClauses = p.newNodeList((~implementsTag).ClassName.Loc, evalᴛ6);
+                    var evalᴛ7 = p.nodeSliceArena.NewSlice1(heritageClause);
+                    var heritageClauses = p.newNodeList((~implementsTag).ClassName.Loc, evalᴛ7);
                     @class.HeritageClauses = heritageClauses;
                 } else {
                     @class.HeritageClauses.Nodes = append(@class.HeritageClauses.Nodes, heritageClause);
@@ -864,7 +884,8 @@ internal static ж<ast.Node> wrapInJSDocNamespace⁔(/*this*/ ж<Parser> Ꮡp, �
     }
     var wrapped = Ꮡp.wrapInJSDocNamespace(fullName.Body(), statement, true);
     var evalᴛ1 = p.nodeSliceArena.NewSlice1(wrapped);
-    var block = p.factory.NewModuleBlock(p.newNodeList(fullName.Loc, evalᴛ1));
+    var evalᴛ2 = p.newNodeList(fullName.Loc, evalᴛ1);
+    var block = p.factory.NewModuleBlock(evalᴛ2);
     p.finishReparsedNode(block, ᏑfullName);
     ж<ast.ModifierList> modifiers = default;
     if (nested) {

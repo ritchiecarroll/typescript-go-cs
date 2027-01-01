@@ -288,7 +288,7 @@ internal static FlowType getTypeAtFlowAssignment⁔(/*this*/ ж<Checker> Ꮡc, �
         }
         return new FlowType(t: f.declaredType);
     }
-    if (ast.IsVariableDeclaration(node) && ast.IsForInStatement(node.Parent.Parent) && (Ꮡc.isMatchingReference(f.reference, node.Parent.Parent.Expression()) || Ꮡc.optionalChainContainsReference(node.Parent.Parent.Expression(), f.reference))) {
+    if (ast.IsVariableDeclaration(node) && ast.IsForInStatement(node.Parent.Parent) && (((node.Parent.Parent.Expression()) is var evalᴛ1 && Ꮡc.isMatchingReference(f.reference, evalᴛ1)) || Ꮡc.optionalChainContainsReference(node.Parent.Parent.Expression(), f.reference))) {
         return new FlowType(t: Ꮡc.getNonNullableTypeIfNeeded(Ꮡc.finalizeEvolvingArrayType(Ꮡc.getTypeAtFlowNode(Ꮡf, flow.Antecedent).t)));
     }
     return new FlowType();
@@ -326,7 +326,7 @@ internal static FlowType getTypeAtFlowCall⁔(/*this*/ ж<Checker> Ꮡc, ж<Flow
                 narrowedType = Ꮡc.narrowTypeByTypePredicate(f, t, predicate, flow.Node, true);
                 break;
             }
-            case {} when predicate.kind == TypePredicateKindAssertsIdentifier && predicate.parameterIndex >= 0 && (nint)predicate.parameterIndex < len(flow.Node.Arguments()): {
+            case {} when predicate.kind == TypePredicateKindAssertsIdentifier && predicate.parameterIndex >= 0 && ((flow.Node.Arguments()) is var evalᴛ1 && (nint)predicate.parameterIndex < len(evalᴛ1)): {
                 narrowedType = Ꮡc.narrowTypeByAssertion(f, t, flow.Node.Arguments()[predicate.parameterIndex]);
                 break;
             }
@@ -687,7 +687,7 @@ internal static ж<Type> narrowTypeByTypeof⁔(/*this*/ ж<Checker> Ꮡc, ж<Flo
     }
     var target = c.getReferenceCandidate(typeOfExpr.Expression);
     if (!Ꮡc.isMatchingReference(f.reference, target)) {
-        if (c.strictNullChecks && Ꮡc.optionalChainContainsReference(target, f.reference) && assumeTrue == (literal.Text() != "undefined"u8)) {
+        if (c.strictNullChecks && Ꮡc.optionalChainContainsReference(target, f.reference) && ((literal.Text()) is var evalᴛ1 && assumeTrue == (evalᴛ1 != "undefined"u8))) {
             Ꮡt = Ꮡc.getAdjustedTypeWithFacts(Ꮡt, TypeFactsNEUndefinedOrNull); t = ref Ꮡt.DerefOrNull();
         }
         var propertyAccess = Ꮡc.getDiscriminantPropertyAccess(Ꮡf, target, Ꮡt);
@@ -844,7 +844,7 @@ internal static bool isMatchingConstructorReference⁔(/*this*/ ж<Checker> Ꮡc
     } else if (ast.IsElementAccessExpression(Ꮡexpr) && ast.IsStringLiteralLike(expr.AsElementAccessExpression().ArgumentExpression)) {
         name = expr.AsElementAccessExpression().ArgumentExpression;
     }
-    return name != nil && name.Text() == "constructor"u8 && Ꮡc.isMatchingReference(f.reference, expr.Expression());
+    return name != nil && name.Text() == "constructor"u8 && ((expr.Expression()) is var evalᴛ1 && Ꮡc.isMatchingReference(f.reference, evalᴛ1));
 }
 
 internal static ж<Type> narrowTypeByConstructor⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, ast.Kind @operator, ж<ast.Node> identifier, bool assumeTrue) {
@@ -1025,7 +1025,7 @@ internal static ж<Type> getNarrowedTypeWorker⁔(/*this*/ ж<Checker> Ꮡc, ж<
         }
         var isRelatedʗ1 = isRelated;
         return Ꮡc.mapType(Ꮡt, [GoFunc("(*Checker).getNarrowedTypeWorker.func3.3")] (ж<Type> tΔ5) => {
-            if (Ꮡc.Value.maybeTypeOfKind(tΔ5, TypeFlagsInstantiable)) {
+            if (Ꮡc.maybeTypeOfKind(tΔ5, TypeFlagsInstantiable)) {
                 var constraint = Ꮡc.getBaseConstraintOfType(tΔ5);
                 if (constraint == nil || isRelatedʗ1(n, constraint)) {
                     return Ꮡc.getIntersectionType([tΔ5, n]);
@@ -1143,7 +1143,7 @@ internal static FlowType getTypeAtSwitchClause⁔(/*this*/ ж<Checker> Ꮡc, ж<
         t = Ꮡc.narrowTypeBySwitchOnDiscriminant(t, data);
         break;
     }
-    case {} when expr.Kind == ast.KindTypeOfExpression && Ꮡc.isMatchingReference(f.reference, expr.Expression()): {
+    case {} when expr.Kind == ast.KindTypeOfExpression && ((expr.Expression()) is var evalᴛ1 && Ꮡc.isMatchingReference(f.reference, evalᴛ1)): {
         t = Ꮡc.narrowTypeBySwitchOnTypeOf(t, data);
         break;
     }
@@ -1225,7 +1225,7 @@ internal static ж<Type> narrowTypeBySwitchOnDiscriminant⁔(/*this*/ ж<Checker
         }
         var u = Ꮡc.Value.undefinedType;
         if ((TypeFlags)(tΔ2.flags & TypeFlagsUndefined) == 0) {
-            u = Ꮡc.getRegularTypeOfLiteralType(Ꮡc.Value.extractUnitType(tΔ2));
+            u = Ꮡc.getRegularTypeOfLiteralType(Ꮡc.extractUnitType(tΔ2));
         }
         var uʗ1 = u;
         return !slices.ContainsFunc(switchTypesʗ1, [GoFunc("(*Checker).narrowTypeBySwitchOnDiscriminant.func2.1")] (ж<Type> st) => isUnitType(st) && Ꮡc.areTypesComparable(st, uʗ1));
@@ -1389,7 +1389,7 @@ internal static ж<Type> getUnionOrEvolvingArrayType⁔(/*this*/ ж<Checker> Ꮡ
         return Ꮡc.getEvolvingArrayType(Ꮡc.getUnionType(core.Map<ж<Type>, ж<Type>>(types, Ꮡc.getElementTypeOfEvolvingArrayType)));
     }
     var result = c.recombineUnknownType(Ꮡc.getUnionTypeEx(core.SameMap<ж<Type>>(types, Ꮡc.finalizeEvolvingArrayType), subtypeReduction, nil, nil));
-    if (result != f.declaredType && (TypeFlags)((TypeFlags)(result.flags & f.declaredType.flags) & TypeFlagsUnion) != 0 && slices.Equal<slice<ж<Type>>, ж<Type>>(result.AsUnionType().types, f.declaredType.AsUnionType().types)) {
+    if (result != f.declaredType && (TypeFlags)((TypeFlags)(result.flags & f.declaredType.flags) & TypeFlagsUnion) != 0 && ((result.AsUnionType()) is var evalᴛ1 && (f.declaredType.AsUnionType()) is var evalᴛ2 && slices.Equal<slice<ж<Type>>, ж<Type>>(evalᴛ1.types, evalᴛ2.types))) {
         return f.declaredType;
     }
     return result;
@@ -1537,7 +1537,7 @@ internal static ж<ast.Node> getCandidateDiscriminantPropertyAccess⁔(/*this*/ 
         if (c.isConstantVariable(symbol)) {
             var declaration = symbol.ValueDeclaration;
             var initializer = getCandidateVariableDeclarationInitializer(declaration);
-            if (initializer != nil && ast.IsAccessExpression(initializer) && Ꮡc.isMatchingReference(f.reference, initializer.Expression())) {
+            if (initializer != nil && ast.IsAccessExpression(initializer) && ((initializer.Expression()) is var evalᴛ2 && Ꮡc.isMatchingReference(f.reference, evalᴛ2))) {
                 return initializer;
             }
             if (ast.IsBindingElement(declaration) && declaration.Initializer() == nil) {
@@ -1676,7 +1676,7 @@ internal static bool isMatchingReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.No
 
     switch (source.Kind) {
     case var ᴛ when ᴛ == ast.KindMetaProperty: {
-        return ast.IsMetaProperty(Ꮡtarget) && source.AsMetaProperty().KeywordToken == target.AsMetaProperty().KeywordToken && source.Name().Text() == target.Name().Text();
+        return ast.IsMetaProperty(Ꮡtarget) && ((source.AsMetaProperty()) is var evalᴛ1 && (target.AsMetaProperty()) is var evalᴛ2 && evalᴛ1.KeywordToken == evalᴛ2.KeywordToken) && source.Name().Text() == target.Name().Text();
     }
     case var ᴛ when ᴛ == ast.KindIdentifier || ᴛ == ast.KindPrivateIdentifier: {
         if (ast.IsThisInTypeQuery(Ꮡsource)) {
@@ -1718,7 +1718,7 @@ internal static bool isMatchingReference⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.No
     case var ᴛ when ᴛ == ast.KindQualifiedName: {
         if (ast.IsAccessExpression(Ꮡtarget)) {
             var (targetPropertyName, ok) = Ꮡc.getAccessedPropertyName(Ꮡtarget); if (ok) {
-                return source.AsQualifiedName().Right.Text() == targetPropertyName && Ꮡc.isMatchingReference(source.AsQualifiedName().Left, target.Expression());
+                return source.AsQualifiedName().Right.Text() == targetPropertyName && ((source.AsQualifiedName()) is var evalᴛ3 && (target.Expression()) is var evalᴛ4 && Ꮡc.isMatchingReference(evalᴛ3.Left, evalᴛ4));
             }
         }
         break;
@@ -2032,7 +2032,7 @@ internal static ж<Type> replacePrimitivesWithLiterals⁔(/*this*/ ж<Checker> �
             case {} when (TypeFlags)(t.flags & TypeFlagsString) != 0: {
                 return Ꮡc.extractTypesOfKind(typeWithLiterals, (TypeFlags)((TypeFlags)((TypeFlags)(TypeFlagsString | TypeFlagsStringLiteral) | TypeFlagsTemplateLiteral) | TypeFlagsStringMapping));
             }
-            case {} when Ꮡc.isPatternLiteralType(t) && !Ꮡc.Value.maybeTypeOfKind(typeWithLiterals, (TypeFlags)((TypeFlags)(TypeFlagsString | TypeFlagsTemplateLiteral) | TypeFlagsStringMapping)): {
+            case {} when Ꮡc.isPatternLiteralType(t) && !Ꮡc.maybeTypeOfKind(typeWithLiterals, (TypeFlags)((TypeFlags)(TypeFlagsString | TypeFlagsTemplateLiteral) | TypeFlagsStringMapping)): {
                 return Ꮡc.extractTypesOfKind(typeWithLiterals, TypeFlagsStringLiteral);
             }
             case {} when (TypeFlags)(t.flags & TypeFlagsNumber) != 0: {
@@ -2667,15 +2667,16 @@ internal static ж<Type> getFlowTypeInConstructor⁔(/*this*/ ж<Checker> Ꮡc, 
     } else {
         accessName = c.factory.NewIdentifier(symbol.Name);
     }
-    var reference = c.factory.NewPropertyAccessExpression(c.factory.NewKeywordExpression(ast.KindThisKeyword), nil, accessName, ast.NodeFlagsNone);
+    var evalᴛ2 = c.factory.NewKeywordExpression(ast.KindThisKeyword);
+    var reference = c.factory.NewPropertyAccessExpression(evalᴛ2, nil, accessName, ast.NodeFlagsNone);
     reference.Expression().Parent = reference;
     reference.Parent = Ꮡconstructor;
     reference.FlowNodeData().FlowNode = constructor.AsConstructorDeclaration().ReturnFlowNode;
     var flowType = Ꮡc.getFlowTypeOfProperty(reference, Ꮡsymbol);
     if (c.noImplicitAny && (flowType == c.autoType || flowType == c.autoArrayType)) {
-        var evalᴛ2 = Ꮡc.symbolToString(Ꮡsymbol);
-        var evalᴛ3 = Ꮡc.TypeToString(flowType);
-        Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, evalᴛ2, evalᴛ3);
+        var evalᴛ3 = Ꮡc.symbolToString(Ꮡsymbol);
+        var evalᴛ4 = Ꮡc.TypeToString(flowType);
+        Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, evalᴛ3, evalᴛ4);
     }
     if (everyType(flowType, Ꮡc.IsNullableType)) {
         return default;
@@ -2695,15 +2696,16 @@ internal static ж<Type> getFlowTypeInStaticBlocks⁔(/*this*/ ж<Checker> Ꮡc,
         accessName = c.factory.NewIdentifier(symbol.Name);
     }
     foreach (var (_, staticBlock) in range(staticBlocks)) {
-        var reference = c.factory.NewPropertyAccessExpression(c.factory.NewKeywordExpression(ast.KindThisKeyword), nil, accessName, ast.NodeFlagsNone);
+        var evalᴛ2 = c.factory.NewKeywordExpression(ast.KindThisKeyword);
+        var reference = c.factory.NewPropertyAccessExpression(evalᴛ2, nil, accessName, ast.NodeFlagsNone);
         reference.Expression().Parent = reference;
         reference.Parent = staticBlock;
         reference.FlowNodeData().FlowNode = staticBlock.AsClassStaticBlockDeclaration().ReturnFlowNode;
         var flowType = Ꮡc.getFlowTypeOfProperty(reference, Ꮡsymbol);
         if (c.noImplicitAny && (flowType == c.autoType || flowType == c.autoArrayType)) {
-            var evalᴛ2 = Ꮡc.symbolToString(Ꮡsymbol);
-            var evalᴛ3 = Ꮡc.TypeToString(flowType);
-            Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, evalᴛ2, evalᴛ3);
+            var evalᴛ3 = Ꮡc.symbolToString(Ꮡsymbol);
+            var evalᴛ4 = Ꮡc.TypeToString(flowType);
+            Ꮡc.error(symbol.ValueDeclaration, diagnostics.Member_0_implicitly_has_an_1_type, evalᴛ3, evalᴛ4);
         }
         if (everyType(flowType, Ꮡc.IsNullableType)) {
             continue;

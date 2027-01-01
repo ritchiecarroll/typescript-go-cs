@@ -305,7 +305,7 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
         if (args[i] != "null") {
             var exprᴛ1 = opt.Kind;
             switch (ᐧ) {
-            case {} when exprᴛ1 == (CommandLineOptionKind)("number"u8): {
+            case {} when exprᴛ1 == "number"u8: {
                 var (num, e) = strconv.Atoi(args[i]);
                 if (e == nil) {
                     if (num >= opt.minValue) {
@@ -322,7 +322,7 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
                 i++;
                 break;
             }
-            case {} when exprᴛ1 == (CommandLineOptionKind)("boolean"u8): {
+            case {} when exprᴛ1 == "boolean"u8: {
                 @string optValue = args[i];
 
                 if (optValue == "false"u8) {
@@ -335,7 +335,7 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
                 }
                 break;
             }
-            case {} when exprᴛ1 == (CommandLineOptionKind)("string"u8): {
+            case {} when exprᴛ1 == "string"u8: {
                 var (val, err) = validateJsonOptionValue(ref (Ꮡopt).DerefOrNull(), args[i], nil, nil);
                 if (err == nil) {
                     p.options.Set(opt.Name, val);
@@ -345,7 +345,7 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
                 i++;
                 break;
             }
-            case {} when exprᴛ1 == (CommandLineOptionKind)("list"u8): {
+            case {} when exprᴛ1 == "list"u8: {
                 var (result, err) = p.parseListTypeOption(Ꮡopt, args[i]);
                 p.options.Set(opt.Name, result);
                 p.errors = appendꓸꓸꓸ(p.errors, err);
@@ -354,7 +354,7 @@ internal static nint parseOptionValue⁔(/*this*/ ref commandLineParser p, slice
                 }
                 break;
             }
-            case {} when exprᴛ1 == (CommandLineOptionKind)("listOrElement"u8): {
+            case {} when exprᴛ1 == "listOrElement"u8: {
                 throw panic("listOrElement not supported here");
                 break;
             }
@@ -399,9 +399,9 @@ public static (slice<any>, slice<ж<ast.Diagnostic>>) ParseListTypeOption(ж<Com
     var values = strings.Split(value, ",");
     var exprᴛ1 = opt.Elements().Kind;
     switch (ᐧ) {
-    case {} when exprᴛ1 == (CommandLineOptionKind)("string"u8): {
+    case {} when exprᴛ1 == "string"u8: {
         var elements = core.MapFiltered(values, [GoFunc("ParseListTypeOption.func1")] (any, bool) (@string v) => {
-            var (val, err) = validateJsonOptionValue(ref (Ꮡopt.Value.Elements()).DerefOrNull(), v, nil, nil);
+            var (val, err) = validateJsonOptionValue(ref (Ꮡopt.Elements()).DerefOrNull(), v, nil, nil);
             var (s, ok) = val._<@string>(ᐧ); if (ok && len(err) == 0 && s != ""u8) {
                 return (s, true);
             }
@@ -410,13 +410,13 @@ public static (slice<any>, slice<ж<ast.Diagnostic>>) ParseListTypeOption(ж<Com
         });
         return (elements, errors);
     }
-    case {} when exprᴛ1 == (CommandLineOptionKind)("boolean"u8) || exprᴛ1 == (CommandLineOptionKind)("object"u8) || exprᴛ1 == (CommandLineOptionKind)("number"u8): {
+    case {} when exprᴛ1 == "boolean"u8 || exprᴛ1 == "object"u8 || exprᴛ1 == "number"u8: {
         throw panic("List of "u8 + opt.Elements().Kind + " is not yet supported."u8);
         break;
     }
     default: {
         var result = core.MapFiltered(values, [GoFunc("ParseListTypeOption.func2")] (any, bool) (@string v) => {
-            var (val, err) = convertJsonOptionOfEnumType(Ꮡopt.Value.Elements(), strings.TrimFunc(v, stringutil.IsWhiteSpaceLike), nil, nil);
+            var (val, err) = convertJsonOptionOfEnumType(Ꮡopt.Elements(), strings.TrimFunc(v, stringutil.IsWhiteSpaceLike), nil, nil);
             var (s, ok) = val._<@string>(ᐧ); if (ok && len(err) == 0 && s != ""u8) {
                 return (s, true);
             }

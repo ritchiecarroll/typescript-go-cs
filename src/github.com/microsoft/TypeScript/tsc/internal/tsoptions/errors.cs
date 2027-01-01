@@ -27,7 +27,7 @@ internal static @string formatEnumTypeKeys(ж<CommandLineOption> Ꮡopt, slice<@
     ref var opt = ref Ꮡopt.DerefOrNull();
 
     if (opt.DeprecatedKeys() != nil) {
-        keys = core.Filter(keys, [GoFunc("formatEnumTypeKeys.func1")] (@string key) => !Ꮡopt.Value.DeprecatedKeys().Has(key));
+        keys = core.Filter(keys, [GoFunc("formatEnumTypeKeys.func1")] (@string key) => !Ꮡopt.DeprecatedKeys().Has(key));
     }
     return "'"u8 + strings.Join(keys, "', '") + "'"u8;
 }

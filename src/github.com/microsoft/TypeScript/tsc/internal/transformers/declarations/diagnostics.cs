@@ -182,8 +182,8 @@ internal static GetSymbolAccessibilityDiagnostic createGetSymbolAccessibilityDia
                 symbolAccessibilityResult,
                 diagnostics.Exported_type_alias_0_has_or_is_using_private_name_1_from_module_2,
                 diagnostics.Exported_type_alias_0_has_or_is_using_private_name_1);
-            var errorNode = Ꮡnode.Value.Type();
-            var typeName = Ꮡnode.Value.Name();
+            var errorNode = Ꮡnode.Type();
+            var typeName = Ꮡnode.Name();
             return Ꮡ(new SymbolAccessibilityDiagnostic(
                 errorNode: errorNode,
                 diagnosticMessage: diagnosticMessage,
@@ -197,8 +197,8 @@ internal static GetSymbolAccessibilityDiagnostic createGetSymbolAccessibilityDia
                 diagnostics.Exported_variable_0_has_or_is_using_name_1_from_external_module_2_but_cannot_be_named,
                 diagnostics.Exported_variable_0_has_or_is_using_name_1_from_private_module_2,
                 diagnostics.Exported_variable_0_has_or_is_using_private_name_1);
-            var errorNode = Ꮡnode.Value.Arguments()[1];
-            var typeName = Ꮡnode.Value.Arguments()[1];
+            var errorNode = Ꮡnode.Arguments()[1];
+            var typeName = Ꮡnode.Arguments()[1];
             return Ꮡ(new SymbolAccessibilityDiagnostic(
                 errorNode: errorNode,
                 diagnosticMessage: diagnosticMessage,

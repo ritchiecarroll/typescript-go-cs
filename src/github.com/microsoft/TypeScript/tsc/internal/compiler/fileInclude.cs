@@ -165,7 +165,7 @@ internal static ж<ast.Diagnostic> toDiagnostic⁔(/*this*/ ж<FileIncludeReason
 
     if (relativeFileName) {
         Ꮡr.ᏑrelativeFileNameDiagOnce.Do([GoFunc("(*FileIncludeReason).toDiagnostic.func1")] () => {
-            Ꮡr.Value.relativeFileNameDiag = Ꮡr.computeDiagnostic(program, [GoFunc("(*FileIncludeReason).toDiagnostic.func1.1")] (@string fileName) => tspath.GetRelativePathFromDirectory(program.Value.GetCurrentDirectory(), fileName, program.Value.comparePathsOptions));
+            Ꮡr.Value.relativeFileNameDiag = Ꮡr.computeDiagnostic(program, [GoFunc("(*FileIncludeReason).toDiagnostic.func1.1")] (@string fileName) => tspath.GetRelativePathFromDirectory(program.GetCurrentDirectory(), fileName, program.Value.comparePathsOptions));
         });
         return r.relativeFileNameDiag;
     } else {

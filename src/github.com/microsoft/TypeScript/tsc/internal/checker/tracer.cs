@@ -37,7 +37,7 @@ internal static Action Push⁔(/*this*/ ж<Tracer> Ꮡt, tracing.Phase phase, @s
     var argsʗ1 = args;
     var popʗ1 = pop;
     return [GoFunc("(*Tracer).Push.func1")] () => { GoFrame ᒐ = default; try {
-        var (_, restoreEndArgs) = Ꮡt.Value.temporarilyAddCheckerIndex(argsʗ1);
+        var (_, restoreEndArgs) = Ꮡt.temporarilyAddCheckerIndex(argsʗ1);
         var restoreEndArgsʗ1 = restoreEndArgs;
         defer(restoreEndArgsʗ1, ref ᒐ);
         popʗ1();

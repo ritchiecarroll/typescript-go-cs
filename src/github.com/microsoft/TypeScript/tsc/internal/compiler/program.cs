@@ -68,7 +68,7 @@ internal static ж<T> getValue⁔<T>(/*this*/ ж<lazyValue<T>> Ꮡl, Func<ж<T>>
         if (Ꮡl.Value.value == nil) {
             Ꮡl.Value.value = compute();
         }
-        Ꮡl.Ꮡinitialized.Store(true);
+        Ꮡl.initialized.Store(true);
     });
     return l.value;
 }
@@ -77,9 +77,9 @@ internal static void tryReuse⁔<T>(/*this*/ ж<lazyValue<T>> Ꮡl, ж<lazyValue
     ref var l = ref Ꮡl.DerefOrNull();
     ref var from = ref Ꮡfrom.DerefOrNull();
 
-    if (Ꮡfrom.Ꮡinitialized.Load()) {
+    if (Ꮡfrom.initialized.Load()) {
         l.value = from.value;
-        Ꮡl.Ꮡinitialized.Store(true);
+        Ꮡl.initialized.Store(true);
     }
 }
 
@@ -319,10 +319,12 @@ internal static (ж<Program>, ж<ast.SourceFile>, bool) ReuseProgram⁔(/*this*/
     if (!Ꮡp.canReplaceFileInProgram(oldFile, newFile)) {
         return (default, newFile, false);
     }
-    if (p.importHelpersImportSpecifiers[oldFile.Path()] != nil || p.needsImportHelpersImportSpecifier(newFile)) {
+    var evalᴛ1 = oldFile.Path();
+    if (p.importHelpersImportSpecifiers[evalᴛ1] != nil || p.needsImportHelpersImportSpecifier(newFile)) {
         return (default, newFile, false);
     }
-    if (p.jsxRuntimeImportSpecifiers[oldFile.Path()] != nil || p.jsxRuntimeImportSpecifier(newFile) != ""u8) {
+    var evalᴛ2 = oldFile.Path();
+    if (p.jsxRuntimeImportSpecifiers[evalᴛ2] != nil || p.jsxRuntimeImportSpecifier(newFile) != ""u8) {
         return (default, newFile, false);
     }
     if (len(oldSupplementalFiles) != len(newSupplementalFiles)) {
@@ -333,14 +335,16 @@ internal static (ж<Program>, ж<ast.SourceFile>, bool) ReuseProgram⁔(/*this*/
         if (oldSupplemental.Path() != newSupplemental.Path() || !Ꮡp.canReplaceFileInProgram(oldSupplemental, newSupplemental)) {
             return (default, newFile, false);
         }
-        if (p.importHelpersImportSpecifiers[oldSupplemental.Path()] != nil || p.needsImportHelpersImportSpecifier(newSupplemental)) {
+        var evalᴛ3 = oldSupplemental.Path();
+        if (p.importHelpersImportSpecifiers[evalᴛ3] != nil || p.needsImportHelpersImportSpecifier(newSupplemental)) {
             return (default, newFile, false);
         }
-        if (p.jsxRuntimeImportSpecifiers[oldSupplemental.Path()] != nil || p.jsxRuntimeImportSpecifier(newSupplemental) != ""u8) {
+        var evalᴛ4 = oldSupplemental.Path();
+        if (p.jsxRuntimeImportSpecifiers[evalᴛ4] != nil || p.jsxRuntimeImportSpecifier(newSupplemental) != ""u8) {
             return (default, newFile, false);
         }
     }
-    var evalᴛ1 = slices.Clone<slice<ж<ast.Diagnostic>>, ж<ast.Diagnostic>>(p.contentMapperOptionDiagnostics);
+    var evalᴛ5 = slices.Clone<slice<ж<ast.Diagnostic>>, ж<ast.Diagnostic>>(p.contentMapperOptionDiagnostics);
     var result = Ꮡ(new Program(
         opts: newOpts,
         comparePathsOptions: p.comparePathsOptions,
@@ -348,7 +352,7 @@ internal static (ж<Program>, ж<ast.SourceFile>, bool) ReuseProgram⁔(/*this*/
         usesUriStyleNodeCoreModules: p.usesUriStyleNodeCoreModules,
         programDiagnostics: p.programDiagnostics,
         hasEmitBlockingDiagnostics: p.hasEmitBlockingDiagnostics,
-        contentMapperOptionDiagnostics: evalᴛ1
+        contentMapperOptionDiagnostics: evalᴛ5
     ));
     result.ᏑunresolvedImports.tryReuse(Ꮡp.ᏑunresolvedImports);
     result.ᏑknownSymlinks.tryReuse(Ꮡp.ᏑknownSymlinks);
@@ -359,16 +363,16 @@ internal static (ж<Program>, ж<ast.SourceFile>, bool) ReuseProgram⁔(/*this*/
     result.files = slices.Clone<slice<ж<ast.SourceFile>>, ж<ast.SourceFile>>(result.files);
     result.files[index] = newFile;
     result.filesByPath = maps.Clone<map<tspath.Path, ж<ast.SourceFile>>, tspath.Path, ж<ast.SourceFile>>(result.filesByPath);
-    var evalᴛ2 = newFile.Path();
-    result.filesByPath[evalᴛ2] = newFile;
+    var evalᴛ6 = newFile.Path();
+    result.filesByPath[evalᴛ6] = newFile;
     if (len(oldSupplementalFiles) != 0) {
         foreach (var (i, oldSupplemental) in range(oldSupplementalFiles)) {
             var newSupplemental = newSupplementalFiles[i];
             var oldSupplementalʗ1 = oldSupplemental;
             nint supplementalIndex = core.FindIndex(result.files, [GoFunc("(*Program).ReuseProgram.func2")] (ж<ast.SourceFile> @file) => @file == oldSupplementalʗ1);
             result.files[supplementalIndex] = newSupplemental;
-            var evalᴛ3 = newSupplemental.Path();
-            result.filesByPath[evalᴛ3] = newSupplemental;
+            var evalᴛ7 = newSupplemental.Path();
+            result.filesByPath[evalᴛ7] = newSupplemental;
         }
     }
     updateFileIncludeProcessor(ref (result).DerefOrNull());
@@ -399,7 +403,7 @@ internal static bool canReplaceFileInProgram⁔(/*this*/ ж<Program> Ꮡp, ж<as
     ref var file1 = ref Ꮡfile1.DerefOrNull();
     ref var file2 = ref Ꮡfile2.DerefOrNull();
 
-    return Ꮡfile2 != nil && file1.ParseOptions() == file2.ParseOptions() && file1.ScriptKind == file2.ScriptKind && ast.IsExternalOrCommonJSModule(Ꮡfile1) == ast.IsExternalOrCommonJSModule(Ꮡfile2) && file1.UsesUriStyleNodeCoreModules == file2.UsesUriStyleNodeCoreModules && slices.EqualFunc(file1.Imports(), file2.Imports(), [GoFunc("(*Program).canReplaceFileInProgram.func1")] (ж<ast.Node> n1, ж<ast.Node> n2) => equalModuleSpecifiers(n1, n2) && Ꮡp.Value.GetModeForUsageLocation(new ast.SourceFileжHasFileName(Ꮡfile1), n1) == Ꮡp.Value.GetModeForUsageLocation(new ast.SourceFileжHasFileName(Ꮡfile2), n2)) && slices.EqualFunc<slice<ж<astꓸModuleName>>, slice<ж<astꓸModuleName>>, ж<ast.Node>, ж<ast.Node>>(file1.ModuleAugmentations, file2.ModuleAugmentations, equalModuleAugmentationNames) && slices.Equal<slice<@string>, @string>(file1.AmbientModuleNames, file2.AmbientModuleNames) && slices.EqualFunc<slice<ж<ast.FileReference>>, slice<ж<ast.FileReference>>, ж<ast.FileReference>, ж<ast.FileReference>>(file1.ReferencedFiles, file2.ReferencedFiles, equalFileReferences) && slices.EqualFunc<slice<ж<ast.FileReference>>, slice<ж<ast.FileReference>>, ж<ast.FileReference>, ж<ast.FileReference>>(file1.TypeReferenceDirectives, file2.TypeReferenceDirectives, equalFileReferences) && slices.EqualFunc<slice<ж<ast.FileReference>>, slice<ж<ast.FileReference>>, ж<ast.FileReference>, ж<ast.FileReference>>(file1.LibReferenceDirectives, file2.LibReferenceDirectives, equalFileReferences) && equalCheckJSDirectives(file1.CheckJsDirective, file2.CheckJsDirective);
+    return Ꮡfile2 != nil && file1.ParseOptions() == file2.ParseOptions() && file1.ScriptKind == file2.ScriptKind && ast.IsExternalOrCommonJSModule(Ꮡfile1) == ast.IsExternalOrCommonJSModule(Ꮡfile2) && file1.UsesUriStyleNodeCoreModules == file2.UsesUriStyleNodeCoreModules && slices.EqualFunc(file1.Imports(), file2.Imports(), [GoFunc("(*Program).canReplaceFileInProgram.func1")] (ж<ast.Node> n1, ж<ast.Node> n2) => equalModuleSpecifiers(n1, n2) && Ꮡp.GetModeForUsageLocation(new ast.SourceFileжHasFileName(Ꮡfile1), n1) == Ꮡp.GetModeForUsageLocation(new ast.SourceFileжHasFileName(Ꮡfile2), n2)) && slices.EqualFunc<slice<ж<astꓸModuleName>>, slice<ж<astꓸModuleName>>, ж<ast.Node>, ж<ast.Node>>(file1.ModuleAugmentations, file2.ModuleAugmentations, equalModuleAugmentationNames) && slices.Equal<slice<@string>, @string>(file1.AmbientModuleNames, file2.AmbientModuleNames) && slices.EqualFunc<slice<ж<ast.FileReference>>, slice<ж<ast.FileReference>>, ж<ast.FileReference>, ж<ast.FileReference>>(file1.ReferencedFiles, file2.ReferencedFiles, equalFileReferences) && slices.EqualFunc<slice<ж<ast.FileReference>>, slice<ж<ast.FileReference>>, ж<ast.FileReference>, ж<ast.FileReference>>(file1.TypeReferenceDirectives, file2.TypeReferenceDirectives, equalFileReferences) && slices.EqualFunc<slice<ж<ast.FileReference>>, slice<ж<ast.FileReference>>, ж<ast.FileReference>, ж<ast.FileReference>>(file1.LibReferenceDirectives, file2.LibReferenceDirectives, equalFileReferences) && equalCheckJSDirectives(file1.CheckJsDirective, file2.CheckJsDirective);
 }
 
 internal static bool needsImportHelpersImportSpecifier⁔(/*this*/ ref Program p, ж<ast.SourceFile> Ꮡfile) {
@@ -694,8 +698,8 @@ internal static partial slice<ж<ast.Diagnostic>> GetSyntacticDiagnostics⁔(/*t
 
     return p.collectDiagnostics(ctx, sourceFile, false, [GoFunc("(*Program).GetSyntacticDiagnostics.func1")] (context.Context _, ж<ast.SourceFile> @file) => {
         var diags = core.Concatenate(@file.Diagnostics(), @file.JSDiagnostics());
-        if (ast.IsSourceFileJS(@file) && !ast.IsCheckJSEnabledForFile(@file, Ꮡp.Value.Options())) {
-            diags = appendꓸꓸꓸ(diags, getAdditionalJSSyntacticDiagnostics(@file, ref (Ꮡp.Value.Options()).DerefOrNull()));
+        if (ast.IsSourceFileJS(@file) && !ast.IsCheckJSEnabledForFile(@file, Ꮡp.Options())) {
+            diags = appendꓸꓸꓸ(diags, getAdditionalJSSyntacticDiagnostics(@file, ref (Ꮡp.Options()).DerefOrNull()));
         }
         return diags;
     });
@@ -1313,24 +1317,24 @@ internal static void verifyCompilerOptions⁔(/*this*/ ж<Program> Ꮡp) {
         var configFilePathʗ1 = configFilePath;
         [GoFunc("(*Program).verifyCompilerOptions.func15")] void verifyEmitFilePath(@string emitFileName) {
             if (emitFileName != ""u8) {
-                tspath.Path emitFilePath = Ꮡp.Value.toPath(emitFileName);
+                tspath.Path emitFilePath = Ꮡp.toPath(emitFileName);
                 var (_, ok) = Ꮡp.Value.filesByPath[emitFilePath, ꟷ]; if (ok) {
                     var diag = ast.NewCompilerDiagnostic(diagnostics.Cannot_write_file_0_because_it_would_overwrite_input_file, emitFileName);
                     if (configFilePathʗ1() == ""u8) {
                         diag.AddMessageChain(ast.NewCompilerDiagnostic(diagnostics.Adding_a_tsconfig_json_file_will_help_organize_projects_that_contain_both_TypeScript_and_JavaScript_files_Learn_more_at_https_Colon_Slash_Slashaka_ms_Slashtsconfig));
                     }
-                    Ꮡp.Value.blockEmittingOfFile(emitFileName, diag);
+                    Ꮡp.blockEmittingOfFile(emitFileName, diag);
                 }
 
                 @string emitFileKey = default;
-                if (!Ꮡp.Value.Host().FS().UseCaseSensitiveFileNames()) {
+                if (!Ꮡp.Host().FS().UseCaseSensitiveFileNames()) {
                     emitFileKey = tspath.ToFileNameLowerCase((@string)emitFilePath);
                 } else {
                     emitFileKey = (@string)emitFilePath;
                 }
 
                 if (ᏑemitFilesSeen.Has(emitFileKey)) {
-                    Ꮡp.Value.blockEmittingOfFile(emitFileName, ast.NewCompilerDiagnostic(diagnostics.Cannot_write_file_0_because_it_would_be_overwritten_by_multiple_input_files, emitFileName));
+                    Ꮡp.blockEmittingOfFile(emitFileName, ast.NewCompilerDiagnostic(diagnostics.Cannot_write_file_0_because_it_would_be_overwritten_by_multiple_input_files, emitFileName));
                 } else {
                     ᏑemitFilesSeen.Value.Add(emitFileKey);
                 }
@@ -1350,14 +1354,16 @@ internal static void verifyCompilerOptions⁔(/*this*/ ж<Program> Ꮡp) {
 }
 
 internal static void blockEmittingOfFile⁔(/*this*/ ref Program p, @string emitFileName, ж<ast.Diagnostic> diag) {
-    p.hasEmitBlockingDiagnostics.Add(p.toPath(emitFileName));
+    var evalᴛ1 = p.toPath(emitFileName);
+    p.hasEmitBlockingDiagnostics.Add(evalᴛ1);
     p.programDiagnostics = append(p.programDiagnostics, diag);
 }
 
 internal static bool IsEmitBlocked⁔(/*this*/ ж<Program> Ꮡp, @string emitFileName) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    return Ꮡp.ᏑhasEmitBlockingDiagnostics.Has(p.toPath(emitFileName));
+    var evalᴛ1 = p.toPath(emitFileName);
+    return Ꮡp.ᏑhasEmitBlockingDiagnostics.Has(evalᴛ1);
 }
 
 internal static void verifyProjectReferences⁔(/*this*/ ж<Program> Ꮡp) {
@@ -1393,7 +1399,7 @@ internal static void verifyProjectReferences⁔(/*this*/ ж<Program> Ꮡp) {
         }
         if (buildInfoFileName != ""u8 && buildInfoFileName == config.GetBuildInfoFileName()) {
             createDiagnosticForReferenceʗ1(parent, index, diagnostics.Cannot_write_file_0_because_it_will_overwrite_tsbuildinfo_file_generated_by_referenced_project_1, buildInfoFileName, @ref.Path);
-            Ꮡp.Value.hasEmitBlockingDiagnostics.Add(Ꮡp.Value.toPath(buildInfoFileName));
+            Ꮡp.Value.hasEmitBlockingDiagnostics.Add(Ꮡp.toPath(buildInfoFileName));
         }
         return true;
     });
@@ -1757,10 +1763,10 @@ internal static @string CommonSourceDirectory⁔(/*this*/ ж<Program> Ꮡp) {
     Ꮡp.ᏑcommonSourceDirectoryOnce.Do([GoFunc("(*Program).CommonSourceDirectory.func1")] () => {
         var files = [GoFunc("(*Program).CommonSourceDirectory.func1.1")] () => core.MapFiltered(Ꮡp.Value.files, [GoFunc("(*Program).CommonSourceDirectory.func1.1.1")] (@string, bool) (ж<ast.SourceFile> @file) => (@file.FileName(), sourceFileMayBeEmitted(@file, new ProgramжSourceFileMayBeEmittedHost(Ꮡp), false, false) && !@file.IsDeclarationFile));
         Ꮡp.Value.commonSourceDirectory = outputpaths.GetCommonSourceDirectory(
-            Ꮡp.Value.Options(),
+            Ꮡp.Options(),
             files,
-            Ꮡp.Value.GetCurrentDirectory(),
-            Ꮡp.Value.UseCaseSensitiveFileNames(),
+            Ꮡp.GetCurrentDirectory(),
+            Ꮡp.UseCaseSensitiveFileNames(),
             Ꮡp.checkSourceFilesBelongToPath);
     });
     return p.commonSourceDirectory;
@@ -2044,13 +2050,13 @@ internal static map<tspath.Path, slice<ж<FileIncludeReason>>> GetIncludeReasons
 internal static bool IsMissingPath⁔(/*this*/ ж<Program> Ꮡp, tspath.Path path) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    return slices.ContainsFunc(p.missingFiles, [GoFunc("(*Program).IsMissingPath.func1")] (@string missingPath) => Ꮡp.Value.toPath(missingPath) == path);
+    return slices.ContainsFunc(p.missingFiles, [GoFunc("(*Program).IsMissingPath.func1")] (@string missingPath) => Ꮡp.toPath(missingPath) == path);
 }
 
 internal static void ExplainFiles⁔(/*this*/ ж<Program> Ꮡp, io.Writer w, locale.Locale localeΔ1) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    var toRelativeFileName = [GoFunc("(*Program).ExplainFiles.func1")] @string (@string fileName) => tspath.GetRelativePathFromDirectory(Ꮡp.Value.GetCurrentDirectory(), fileName, Ꮡp.Value.comparePathsOptions);
+    var toRelativeFileName = [GoFunc("(*Program).ExplainFiles.func1")] @string (@string fileName) => tspath.GetRelativePathFromDirectory(Ꮡp.GetCurrentDirectory(), fileName, Ꮡp.Value.comparePathsOptions);
     nint filesExplained = 0;
     var localeʗ1 = localeΔ1;
     var toRelativeFileNameʗ1 = toRelativeFileName;
@@ -2135,7 +2141,8 @@ internal static partial coreꓸResolutionMode getModeForTypeReferenceDirectiveIn
 internal static bool IsSourceFileFromExternalLibrary⁔(/*this*/ ж<Program> Ꮡp, ж<ast.SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
-    return Ꮡp.of(Program.ᏑsourceFilesFoundSearchingNodeModules).Has(@file.Path());
+    var evalᴛ1 = @file.Path();
+    return Ꮡp.of(Program.ᏑsourceFilesFoundSearchingNodeModules).Has(evalᴛ1);
 }
 
 internal static (@string moduleReference, ж<ast.Node> specifier) GetJSXRuntimeImportSpecifier⁔(/*this*/ ref Program p, tspath.Path path) {
@@ -2169,7 +2176,7 @@ internal static ж<packageNamesInfo> collectPackageNames⁔(/*this*/ ж<Program>
     return Ꮡp.ᏑpackageNames.getValue([GoFunc("(*Program).collectPackageNames.func1")] () => {
         var packageNames = Ꮡ(new packageNamesInfo(Ꮡ(new collections.Set<@string>()), Ꮡ(new collections.Set<@string>()), Ꮡ(new collections.Set<@string>())));
         foreach (var (_, @file) in range(Ꮡp.Value.files)) {
-            if (Ꮡp.Value.IsSourceFileDefaultLibrary(@file.Path()) || Ꮡp.IsSourceFileFromExternalLibrary(@file) || strings.Contains(@file.FileName(), "/node_modules/")) {
+            if (Ꮡp.IsSourceFileDefaultLibrary(@file.Path()) || Ꮡp.IsSourceFileFromExternalLibrary(@file) || strings.Contains(@file.FileName(), "/node_modules/")) {
                 continue;
             }
             foreach (var (_, imp) in range(@file.Imports())) {
@@ -2178,7 +2185,7 @@ internal static ж<packageNamesInfo> collectPackageNames⁔(/*this*/ ж<Program>
                 }
                 var evalᴛ1 = @file.Path();
                 var (resolvedModules, ok) = Ꮡp.Value.resolvedModules[evalᴛ1, ꟷ]; if (ok) {
-                    var key = new module.ModeAwareCacheKey(Name: imp.Text(), Mode: Ꮡp.Value.GetModeForUsageLocation(new ast.SourceFileжHasFileName(@file), imp));
+                    var key = new module.ModeAwareCacheKey(Name: imp.Text(), Mode: Ꮡp.GetModeForUsageLocation(new ast.SourceFileжHasFileName(@file), imp));
                     var (resolvedModule, okΔ1) = resolvedModules[key, ꟷ]; if (okΔ1 && resolvedModule.IsResolved()) {
                         if (!resolvedModule.IsExternalLibraryImport) {
                             continue;
@@ -2239,7 +2246,7 @@ internal static bool HasTSFile⁔(/*this*/ ж<Program> Ꮡp) {
 
 internal static ж<symlinks.KnownSymlinks> GetSymlinkCache⁔(/*this*/ ж<Program> Ꮡp) {
     return Ꮡp.ᏑknownSymlinks.getValue([GoFunc("(*Program).GetSymlinkCache.func1")] () => {
-        var knownSymlinks = symlinks.NewKnownSymlink(Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames());
+        var knownSymlinks = symlinks.NewKnownSymlink(Ꮡp.GetCurrentDirectory(), Ꮡp.UseCaseSensitiveFileNames());
 
         if (len(Ꮡp.Value.resolvedModules) > 0 || len(Ꮡp.Value.typeResolutionsInFile) > 0) {
             knownSymlinks.SetSymlinksFromResolutions(Ꮡp.ForEachResolvedModule, Ꮡp.ForEachResolvedTypeReferenceDirective);
@@ -2247,22 +2254,22 @@ internal static ж<symlinks.KnownSymlinks> GetSymlinkCache⁔(/*this*/ ж<Progra
 
         ref var seenPackageJsons = ref heap(new collections.Set<tspath.Path>(), out var ᏑseenPackageJsons);
         foreach (var (filePath, meta) in Ꮡp.Value.sourceFileMetaDatas) {
-            if (meta.PackageJsonDirectory == ""u8 || !Ꮡp.SourceFileMayBeEmitted(Ꮡp.Value.GetSourceFileByPath(filePath), false) || !ᏑseenPackageJsons.AddIfAbsent(Ꮡp.Value.toPath(meta.PackageJsonDirectory))) {
+            if (meta.PackageJsonDirectory == ""u8 || !Ꮡp.SourceFileMayBeEmitted(Ꮡp.GetSourceFileByPath(filePath), false) || !ᏑseenPackageJsons.AddIfAbsent(Ꮡp.toPath(meta.PackageJsonDirectory))) {
                 continue;
             }
             @string packageJsonName = tspath.CombinePaths(meta.PackageJsonDirectory, "package.json");
-            var info = Ꮡp.Value.GetPackageJsonInfo(packageJsonName);
+            var info = Ꮡp.GetPackageJsonInfo(packageJsonName);
             if (info.GetContents() == nil) {
                 continue;
             }
 
             foreach (var (dep, _) in info.GetContents().of(packagejson.PackageJson.ᏑFields).of(packagejson.Fields.ᏑDependencyFields).GetRuntimeDependencyNames().Keys()) {
-                tspath.Path possibleDirectoryPath = Ꮡp.Value.toPath(tspath.CombinePaths(meta.PackageJsonDirectory, "node_modules", dep));
+                tspath.Path possibleDirectoryPath = Ꮡp.toPath(tspath.CombinePaths(meta.PackageJsonDirectory, "node_modules", dep));
                 if (knownSymlinks.HasDirectory(possibleDirectoryPath)) {
                     continue;
                 }
                 if (!strings.HasPrefix(dep, "@types")) {
-                    tspath.Path possibleTypesDirectoryPath = Ꮡp.Value.toPath(tspath.CombinePaths(meta.PackageJsonDirectory, "node_modules", module.GetTypesPackageName(dep)));
+                    tspath.Path possibleTypesDirectoryPath = Ꮡp.toPath(tspath.CombinePaths(meta.PackageJsonDirectory, "node_modules", module.GetTypesPackageName(dep)));
                     if (knownSymlinks.HasDirectory(possibleTypesDirectoryPath)) {
                         continue;
                     }

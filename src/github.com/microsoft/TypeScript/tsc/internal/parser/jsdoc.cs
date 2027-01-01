@@ -22,7 +22,8 @@ internal static slice<ж<ast.Node>> parseJSDocForNode(ж<ast.SourceFile> Ꮡsour
     var p = getParser();
     defer(putParser, p, ref ᒐ);
     p.initializeState(sourceFile.ParseOptions(), sourceFile.Text(), sourceFile.ScriptKind);
-    var ranges = GetJSDocCommentRanges(p.Ꮡfactory, default, Ꮡnode, sourceFile.Text());
+    var evalᴛ1 = sourceFile.Text();
+    var ranges = GetJSDocCommentRanges(p.Ꮡfactory, default, Ꮡnode, evalᴛ1);
     if (len(ranges) == 0) {
         return default;
     }
@@ -827,7 +828,9 @@ internal static bool isJSDocLinkTag(@string kind) {
 internal static ж<ast.Node> parseUnknownTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    return p.finishNode(p.factory.NewJSDocUnknownTag(tagName, Ꮡp.parseTrailingTagComments(start, p.nodePos(), indent, indentText)), start);
+    var evalᴛ1 = p.nodePos();
+    var evalᴛ2 = Ꮡp.parseTrailingTagComments(start, evalᴛ1, indent, indentText);
+    return p.finishNode(p.factory.NewJSDocUnknownTag(tagName, evalᴛ2), start);
 }
 
 internal static ж<ast.Node> tryParseTypeExpression⁔(/*this*/ ж<Parser> Ꮡp) {
@@ -943,7 +946,8 @@ internal static ж<ast.Node> parseNestedTypeLiteral⁔(/*this*/ ж<Parser> Ꮡp,
 
         }
         if (children != nil) {
-            var literal = p.finishNode(p.factory.NewJSDocTypeLiteral(children, typeExpression.Type().Kind == ast.KindArrayType), pos);
+            var evalᴛ1 = typeExpression.Type();
+            var literal = p.finishNode(p.factory.NewJSDocTypeLiteral(children, evalᴛ1.Kind == ast.KindArrayType), pos);
             return p.finishNode(p.factory.NewJSDocTypeExpression(literal), pos);
         }
     }
@@ -962,7 +966,9 @@ internal static ж<ast.Node> parseReturnTag⁔(/*this*/ ж<Parser> Ꮡp, slice<�
     }
 
     var typeExpression = Ꮡp.tryParseTypeExpression();
-    return p.finishNode(p.factory.NewJSDocReturnTag(ᏑtagName, typeExpression, Ꮡp.parseTrailingTagComments(start, p.nodePos(), indent, indentText)), start);
+    var evalᴛ4 = p.nodePos();
+    var evalᴛ5 = Ꮡp.parseTrailingTagComments(start, evalᴛ4, indent, indentText);
+    return p.finishNode(p.factory.NewJSDocReturnTag(ᏑtagName, typeExpression, evalᴛ5), start);
 }
 
 internal static ж<ast.Node> parseTypeTag⁔(/*this*/ ж<Parser> Ꮡp, slice<ж<ast.Node>> previousTags, nint start, ж<astꓸIdentifierNode> ᏑtagName, nint indent, @string indentText) {
@@ -987,7 +993,7 @@ internal static ж<ast.Node> parseTypeTag⁔(/*this*/ ж<Parser> Ꮡp, slice<ж<
 internal static ж<ast.Node> parseSeeTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint indent, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    var hasNameReference = p.isIdentifier() && !strings.HasPrefix(p.sourceText.slice(p.scanner.TokenEnd()), "://") || p.token == ast.KindOpenBraceToken && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsIdentifierOrKeyword)));
+    var hasNameReference = p.isIdentifier() && ((p.scanner.TokenEnd()) is var evalᴛ1 && !strings.HasPrefix(p.sourceText.slice(evalᴛ1), "://")) || p.token == ast.KindOpenBraceToken && Ꮡp.lookAhead(((Func<ж<Parser>, bool>)(parserᴛParser.nextTokenIsIdentifierOrKeyword)));
     ж<ast.Node> nameExpression = default;
     if (hasNameReference) {
         nameExpression = p.parseJSDocNameReference();
@@ -1000,14 +1006,18 @@ internal static ж<ast.Node> parseImplementsTag⁔(/*this*/ ж<Parser> Ꮡp, nin
     ref var p = ref Ꮡp.DerefOrNull();
 
     var className = Ꮡp.parseExpressionWithTypeArgumentsForAugments();
-    return p.finishNode(p.factory.NewJSDocImplementsTag(tagName, className, Ꮡp.parseTrailingTagComments(start, p.nodePos(), margin, indentText)), start);
+    var evalᴛ1 = p.nodePos();
+    var evalᴛ2 = Ꮡp.parseTrailingTagComments(start, evalᴛ1, margin, indentText);
+    return p.finishNode(p.factory.NewJSDocImplementsTag(tagName, className, evalᴛ2), start);
 }
 
 internal static ж<ast.Node> parseAugmentsTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     var className = Ꮡp.parseExpressionWithTypeArgumentsForAugments();
-    return p.finishNode(p.factory.NewJSDocAugmentsTag(tagName, className, Ꮡp.parseTrailingTagComments(start, p.nodePos(), margin, indentText)), start);
+    var evalᴛ1 = p.nodePos();
+    var evalᴛ2 = Ꮡp.parseTrailingTagComments(start, evalᴛ1, margin, indentText);
+    return p.finishNode(p.factory.NewJSDocAugmentsTag(tagName, className, evalᴛ2), start);
 }
 
 internal static ж<ast.Node> parseSatisfiesTag⁔(/*this*/ ж<Parser> Ꮡp, nint start, ж<astꓸIdentifierNode> tagName, nint margin, @string indentText) {
@@ -1082,7 +1092,9 @@ internal static ж<ast.Node> parseThisTag⁔(/*this*/ ж<Parser> Ꮡp, nint star
 
     var typeExpression = Ꮡp.parseJSDocTypeExpression(true);
     Ꮡp.skipWhitespace();
-    var result = p.factory.NewJSDocThisTag(tagName, typeExpression, Ꮡp.parseTrailingTagComments(start, p.nodePos(), margin, indentText));
+    var evalᴛ1 = p.nodePos();
+    var evalᴛ2 = Ꮡp.parseTrailingTagComments(start, evalᴛ1, margin, indentText);
+    var result = p.factory.NewJSDocThisTag(tagName, typeExpression, evalᴛ2);
     return p.finishNode(result, start);
 }
 

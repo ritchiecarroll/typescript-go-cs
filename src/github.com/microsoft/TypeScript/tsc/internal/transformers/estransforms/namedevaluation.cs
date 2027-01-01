@@ -24,7 +24,7 @@ internal static bool isClassNamedEvaluationHelperBlock(ж<printer.EmitContext> �
         var expression = statement.Expression();
         if (emitContext.IsCallToHelper(expression, "__setFunctionName")) {
             var arguments = expression.AsCallExpression().Value.Arguments;
-            return len(arguments.Nodes) >= 2 && arguments.Nodes[1] == emitContext.AssignedName(Ꮡnode.AsNode());
+            return len(arguments.Nodes) >= 2 && ((Ꮡnode.AsNode()) is var evalᴛ1 && (emitContext.AssignedName(evalᴛ1)) is var evalᴛ2 && arguments.Nodes[1] == evalᴛ2);
         }
     }
     return false;
@@ -153,7 +153,8 @@ internal static (ж<astꓸExpression> assignedName, ж<astꓸPropertyName> updat
 
     var key = factory.NewPropKeyHelper(expression);
     var assignment = factory.NewAssignmentExpression(assignedName, key);
-    updatedName = factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateComputedPropertyName(name.AsComputedPropertyName(), assignment);
+    var evalᴛ1 = name.AsComputedPropertyName();
+    updatedName = factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateComputedPropertyName(evalᴛ1, assignment);
     return (assignedName, updatedName);
 }
 
@@ -168,7 +169,8 @@ internal static ж<ast.Node> createClassNamedEvaluationHelperBlock(ж<printer.Em
     var factory = emitContext.Factory;
     var expression = factory.NewSetFunctionNameHelper(ᏑthisExpression, assignedName, "");
     var statement = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(expression);
-    var body = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([statement]), false);
+    var evalᴛ1 = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([statement]);
+    var body = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ1, false);
     var block = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewClassStaticBlockDeclaration(nil, body);
 
     emitContext.SetAssignedName(block, assignedName);
@@ -205,20 +207,30 @@ internal static ж<astꓸClassLikeDeclaration> injectClassNamedEvaluationHelperB
 
     var oldNode = Ꮡnode;
     if (ast.IsClassDeclaration(Ꮡnode)) {
+        var evalᴛ4 = node.AsClassDeclaration();
+        var evalᴛ5 = node.Modifiers();
+        var evalᴛ6 = node.Name();
+        var evalᴛ7 = node.TypeParameterList();
+        var evalᴛ8 = node.AsClassDeclaration();
         Ꮡnode = factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
-            node.AsClassDeclaration(),
-            node.Modifiers(),
-            node.Name(),
-            node.TypeParameterList(),
-            node.AsClassDeclaration().HeritageClauses,
+            evalᴛ4,
+            evalᴛ5,
+            evalᴛ6,
+            evalᴛ7,
+            evalᴛ8.HeritageClauses,
             membersList); node = ref Ꮡnode.DerefOrNull();
     } else {
+        var evalᴛ9 = node.AsClassExpression();
+        var evalᴛ10 = node.Modifiers();
+        var evalᴛ11 = node.Name();
+        var evalᴛ12 = node.TypeParameterList();
+        var evalᴛ13 = node.AsClassExpression();
         Ꮡnode = factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
-            node.AsClassExpression(),
-            node.Modifiers(),
-            node.Name(),
-            node.TypeParameterList(),
-            node.AsClassExpression().HeritageClauses,
+            evalᴛ9,
+            evalᴛ10,
+            evalᴛ11,
+            evalᴛ12,
+            evalᴛ13.HeritageClauses,
             membersList); node = ref Ꮡnode.DerefOrNull();
     }
 
@@ -274,10 +286,11 @@ internal static ж<astꓸExpression> transformNamedEvaluationOfShorthandAssignme
         assignedName = getAssignedNameOfIdentifier(ᏑemitContext, node.Name(), node.ObjectAssignmentInitializer);
     }
     var objectAssignmentInitializer = finishTransformNamedEvaluation(ᏑemitContext, node.ObjectAssignmentInitializer, assignedName, ignoreEmptyStringLiteral);
+    var evalᴛ1 = node.Name();
     return factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateShorthandPropertyAssignment(
         Ꮡnode,
         nil,
-        node.Name(),
+        evalᴛ1,
         nil,
         nil,
         node.EqualsToken,
@@ -296,9 +309,10 @@ internal static ж<astꓸExpression> transformNamedEvaluationOfVariableDeclarati
         assignedName = getAssignedNameOfIdentifier(ᏑemitContext, node.Name(), node.Initializer);
     }
     var initializer = finishTransformNamedEvaluation(ᏑemitContext, node.Initializer, assignedName, ignoreEmptyStringLiteral);
+    var evalᴛ1 = node.Name();
     return factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(
         Ꮡnode,
-        node.Name(),
+        evalᴛ1,
         nil,
         nil,
         initializer);
@@ -355,9 +369,10 @@ internal static ж<astꓸExpression> transformNamedEvaluationOfPropertyDeclarati
     var factory = emitContext.Factory;
     var (assignedName, name) = getAssignedNameOfPropertyName(ᏑemitContext, node.Name(), assignedNameText);
     var initializer = finishTransformNamedEvaluation(ᏑemitContext, node.Initializer, assignedName, ignoreEmptyStringLiteral);
+    var evalᴛ1 = Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers();
     return factory.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
         Ꮡnode,
-        Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers(),
+        evalᴛ1,
         name,
         nil,
         nil,

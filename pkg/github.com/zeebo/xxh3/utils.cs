@@ -48,19 +48,19 @@ internal static uint8 readU8(ptr p, ui o) {
 }
 
 internal static uint16 readU16(ptr p, ui o) {
-    return binary.LittleEndian.Uint16(p.b.slice((nint)(p.o + o)));
+    return binary.LittleEndian.Uint16(p.b.slice(p.o + o));
 }
 
 internal static uint32 readU32(ptr p, ui o) {
-    return binary.LittleEndian.Uint32(p.b.slice((nint)(p.o + o)));
+    return binary.LittleEndian.Uint32(p.b.slice(p.o + o));
 }
 
 internal static uint64 readU64(ptr p, ui o) {
-    return binary.LittleEndian.Uint64(p.b.slice((nint)(p.o + o)));
+    return binary.LittleEndian.Uint64(p.b.slice(p.o + o));
 }
 
 internal static void writeU64(ptr p, ui o, u64 v) {
-    binary.LittleEndian.PutUint64(p.b.slice((nint)(p.o + o)), v);
+    binary.LittleEndian.PutUint64(p.b.slice(p.o + o), v);
 }
 
 internal static UntypedInt secretSize => 192;

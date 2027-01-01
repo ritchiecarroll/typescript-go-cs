@@ -396,9 +396,9 @@ internal static (slice<any>, slice<ж<ast.Diagnostic>>) convertJsonOptionOfListT
         var (valuesΔ1, ok) = values._<slice<any>>(ᐧ); if (ok) {
             var mappedValues = core.MapIndex(valuesΔ1, [GoFunc("convertJsonOptionOfListType.func1")] any (any v, nint index) => {
                 if (valueExpression != nil) {
-                    Ꮡexpression.ValueSlot = valueExpression.Value.Elements()[index];
+                    Ꮡexpression.ValueSlot = valueExpression.Elements()[index];
                 }
-                var (result, err) = convertJsonOption(Ꮡoption.Value.Elements(), v, basePath, propertyAssignment, Ꮡexpression.ValueSlot, sourceFile);
+                var (result, err) = convertJsonOption(Ꮡoption.Elements(), v, basePath, propertyAssignment, Ꮡexpression.ValueSlot, sourceFile);
                 Ꮡerrors.ValueSlot = appendꓸꓸꓸ(Ꮡerrors.ValueSlot, err);
                 return result;
             });
@@ -1002,7 +1002,8 @@ internal static (ж<parsedTsconfig>, slice<ж<ast.Diagnostic>>) getExtendedConfi
 
     if (cacheEntry.extendedResult != nil) {
         if (sourceFile != nil) {
-            result.extendedSourceFiles.Add(cacheEntry.extendedResult.SourceFile.FileName());
+            var evalᴛ1 = cacheEntry.extendedResult.SourceFile.FileName();
+            result.extendedSourceFiles.Add(evalᴛ1);
             foreach (var (_, extendedSourceFile) in range(cacheEntry.extendedResult.ExtendedSourceFiles)) {
                 result.extendedSourceFiles.Add(extendedSourceFile);
             }

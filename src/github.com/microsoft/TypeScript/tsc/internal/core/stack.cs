@@ -17,7 +17,7 @@ internal static T Pop⁔<T>(/*this*/ ref Stack<T> s) {
     }
     var item = s.data[l - 1].ΔCopy();
     T zero = builtin.GoZero<T>();
-    s.data[l - 1] = zero.ΔCopy();
+    assign(ref s.data[l - 1], zero);
     s.data = s.data.slice(0, l - 1);
     return item;
 }

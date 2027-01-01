@@ -140,7 +140,7 @@ public static partial (ж<Tracing>, error) StartTracing(vfs.FS fs, @string trace
         deterministic: deterministic,
         startTime: time.Now()
     ));
-    tr.ᏑtraceStarted.Store(true);
+    tr.traceStarted.Store(true);
 
     tr.ᏑtraceContent.WriteString("[\n");
 
@@ -197,14 +197,14 @@ internal static partial void maybeFlushLocked⁔(/*this*/ ref Tracing tr) {
 internal static void Instant⁔(/*this*/ ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
     ref var tr = ref Ꮡtr.DerefOrNull();
 
-    if (Ꮡtr == nil || !Ꮡtr.ᏑtraceStarted.Load()) {
+    if (Ꮡtr == nil || !Ꮡtr.traceStarted.Load()) {
         return;
     }
 
     tr.mu.Lock();
     /* defer tr.mu.Unlock() */ ᒐd1 = true;
 
-    if (!Ꮡtr.ᏑtraceStarted.Load()) {
+    if (!Ꮡtr.traceStarted.Load()) {
         return;
     }
 
@@ -218,14 +218,14 @@ internal static void Instant⁔(/*this*/ ж<Tracing> Ꮡtr, Phase phase, @string
 internal static Action Push⁔(/*this*/ ж<Tracing> Ꮡtr, Phase phase, @string name, map<@string, any> args, bool separateBeginAndEnd) {
     ref var tr = ref Ꮡtr.DerefOrNull();
 
-    if (Ꮡtr == nil || !Ꮡtr.ᏑtraceStarted.Load()) {
+    if (Ꮡtr == nil || !Ꮡtr.traceStarted.Load()) {
         return [GoFunc("(*Tracing).Push.func1")] () => {
         };
     }
 
     if (separateBeginAndEnd) {
         tr.mu.Lock();
-        if (!Ꮡtr.ᏑtraceStarted.Load()) {
+        if (!Ꮡtr.traceStarted.Load()) {
             tr.mu.Unlock();
             return [GoFunc("(*Tracing).Push.func2")] () => {
             };
@@ -240,13 +240,13 @@ internal static Action Push⁔(/*this*/ ж<Tracing> Ꮡtr, Phase phase, @string 
         return [GoFunc("(*Tracing).Push.func3")] () => { GoFrame ᒐ = default; try {
             Ꮡtr.Value.mu.Lock();
             defer(Ꮡtr.Ꮡmu.Unlock, ref ᒐ);
-            if (!Ꮡtr.ᏑtraceStarted.Load()) {
+            if (!Ꮡtr.traceStarted.Load()) {
                 return;
             }
-            var endTs = Ꮡtr.Value.timestamp();
+            var endTs = Ꮡtr.timestamp();
             Ꮡtr.ᏑtraceContent.WriteString(",\n");
             Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "E", Cat: ((@string)phase), TS: endTs, Name: name, Args: args));
-            Ꮡtr.Value.maybeFlushLocked();
+            Ꮡtr.maybeFlushLocked();
         } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } };
     }
 
@@ -266,13 +266,13 @@ internal static Action Push⁔(/*this*/ ж<Tracing> Ꮡtr, Phase phase, @string 
         }
         Ꮡtr.Value.mu.Lock();
         defer(Ꮡtr.Ꮡmu.Unlock, ref ᒐ);
-        if (!Ꮡtr.ᏑtraceStarted.Load()) {
+        if (!Ꮡtr.traceStarted.Load()) {
             return;
         }
         nint tid = Ꮡtr.threadIDLocked(args);
         Ꮡtr.ᏑtraceContent.WriteString(",\n");
         Ꮡtr.writeEvent(new traceEvent(PID: 1, TID: tid, PH: "X", Cat: ((@string)phase), TS: startMicros, Name: name, Dur: Ꮡdur, Args: args));
-        Ꮡtr.Value.maybeFlushLocked();
+        Ꮡtr.maybeFlushLocked();
     } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } };
 }
 
@@ -402,10 +402,10 @@ internal static error StopTracing⁔(/*this*/ ж<Tracing> Ꮡtr) { GoFrame ᒐ =
     tr.mu.Lock();
     /* defer tr.mu.Unlock() */ ᒐd1 = true;
 
-    if (Ꮡtr.ᏑtraceStarted.Load()) {
+    if (Ꮡtr.traceStarted.Load()) {
         if (tr.flushErr != nil) {
             tr.traceContent.Reset();
-            Ꮡtr.ᏑtraceStarted.Store(false);
+            Ꮡtr.traceStarted.Store(false);
             return tr.flushErr;
         }
         var evalᴛ1 = tr.traceContent.String();
@@ -413,7 +413,7 @@ internal static error StopTracing⁔(/*this*/ ж<Tracing> Ꮡtr) { GoFrame ᒐ =
             return fmt.Errorf("failed to write trace file: %w"u8, errΔ2);
         }
         tr.traceContent.Reset();
-        Ꮡtr.ᏑtraceStarted.Store(false);
+        Ꮡtr.traceStarted.Store(false);
     }
 
     slices.SortFunc(tr.legend, [GoFunc("(*Tracing).StopTracing.func1")] (TraceRecord a, TraceRecord b) => strings.Compare(a.TypesPath, b.TypesPath));

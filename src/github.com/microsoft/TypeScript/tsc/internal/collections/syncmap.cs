@@ -20,7 +20,7 @@ internal static (V value, bool ok) Load⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs
     if (!ok || val == nil) {
         return (value, ok);
     }
-    return (val._<V>(), true);
+    return (val._<V>([]), true);
 }
 
 internal static void Store⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, K key, V value) {
@@ -41,7 +41,7 @@ internal static (V actual, bool loaded) LoadOrStore⁔<K, V>(/*this*/ ж<SyncMap
         return (actual, loaded);
     }
 
-    return (actualAny._<V>(), loaded);
+    return (actualAny._<V>([]), loaded);
 }
 
 internal static void Delete⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, K key) {
@@ -58,12 +58,12 @@ internal static void Range⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs, Func<K, V, 
     Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).Range.func1")] (any key, any value) => {
         K k = builtin.GoZero<K>();
         if (key != nil) {
-            k = key._<K>();
+            k = key._<K>([]);
         }
 
         V v = builtin.GoZero<V>();
         if (value != nil) {
-            v = value._<V>();
+            v = value._<V>([]);
         }
 
         return f(k, v);
@@ -83,7 +83,7 @@ internal static map<K, V> ToMap⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
     var m = new map<K, V>(Ꮡs.Size());
     var mʗ1 = m;
     Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).ToMap.func1")] (any key, any value) => {
-        mʗ1[key._<K>()] = value._<V>();
+        mʗ1[key._<K>([])] = value._<V>([]);
         return true;
     });
     return m;
@@ -92,7 +92,7 @@ internal static map<K, V> ToMap⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
 internal static iter.Seq<K> Keys⁔<K, V>(/*this*/ ж<SyncMap<K, V>> Ꮡs) {
     return [GoFunc("(*SyncMap[...]).Keys.func1")] (Func<K, bool> yield) => {
         Ꮡs.Ꮡm.Range([GoFunc("(*SyncMap[...]).Keys.func1.1")] (any key, any value) => {
-            if (!yield(key._<K>())) {
+            if (!yield(key._<K>([]))) {
                 return false;
             }
             return true;

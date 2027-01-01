@@ -165,14 +165,20 @@ internal static ж<ast.Node> visitContructorDeclaration⁔(/*this*/ ж<objectRes
 
     var old = ch.enterParameterListContext(Ꮡnode.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-    return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
+    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers();
+    var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = evalᴛ3.VisitNodes(node.Parameters);
+    var evalᴛ5 = Ꮡnode.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = Ꮡch.transformFunctionBody(evalᴛ5);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
         Ꮡnode,
-        Ꮡnode.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers(),
+        evalᴛ2,
         nil,
-        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
+        evalᴛ4,
         nil,
         nil,
-        Ꮡch.transformFunctionBody(Ꮡnode.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        evalᴛ6);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.GetAccessorDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
@@ -181,15 +187,24 @@ internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ж<objectRe
 
     var old = ch.enterParameterListContext(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-    return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
+    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.Parameters);
+    var evalᴛ8 = Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ9 = Ꮡch.transformFunctionBody(evalᴛ8);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
         Ꮡnode,
-        Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
-        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
+        evalᴛ2,
+        evalᴛ5,
         nil,
-        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
+        evalᴛ7,
         nil,
         nil,
-        Ꮡch.transformFunctionBody(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        evalᴛ9);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.SetAccessorDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
@@ -198,15 +213,24 @@ internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ж<objectRe
 
     var old = ch.enterParameterListContext(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     defer(Ꮡch.exitParameterListContext, old, ref ᒐ);
-    return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
+    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.Parameters);
+    var evalᴛ8 = Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ9 = Ꮡch.transformFunctionBody(evalᴛ8);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
         Ꮡnode,
-        Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers(),
-        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
+        evalᴛ2,
+        evalᴛ5,
         nil,
-        Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitNodes(node.Parameters),
+        evalᴛ7,
         nil,
         nil,
-        Ꮡch.transformFunctionBody(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        evalᴛ9);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.MethodDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
@@ -328,7 +352,10 @@ internal static ж<ast.Node> transformFunctionBody⁔(/*this*/ ж<objectRestSpre
     }
 
     if (body == nil) {
-        body = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), true);
+        var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        body = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ3, true);
     }
     slice<ж<ast.Node>> prefix = default;
     slice<ж<ast.Node>> suffix = default;
@@ -356,7 +383,10 @@ internal static ж<ast.Node> transformFunctionBody⁔(/*this*/ ж<objectRestSpre
 
     var newStatementList = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(appendꓸꓸꓸ(appendꓸꓸꓸ(appendꓸꓸꓸ(prefix, extras), newStatements), suffix));
     newStatementList.Loc = body.StatementList().Loc;
-    return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(body.AsBlock(), newStatementList, body.AsBlock().MultiLine);
+    var evalᴛ4 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+    var evalᴛ5 = body.AsBlock();
+    var evalᴛ6 = body.AsBlock();
+    return evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(evalᴛ5, newStatementList, evalᴛ6.MultiLine);
 }
 
 internal static slice<ж<ast.Node>> collectObjectRestAssignments⁔(/*this*/ ж<objectRestSpreadTransformer> Ꮡch, ж<ast.Node> Ꮡnode) {
@@ -368,19 +398,24 @@ internal static slice<ж<ast.Node>> collectObjectRestAssignments⁔(/*this*/ ж<
         if (containsPrecedingObjectRestOrSpread) {
             if (ast.IsBindingPattern(parameter.Name())) {
                 if (len(parameter.Name().Elements()) > 0) {
+                    var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                    var evalᴛ2 = evalᴛ1.NewGeneratedNameForNode(parameter);
                     var declarations = transformers.FlattenDestructuringBinding(
                         Ꮡch.ᏑTransformer,
-                        parameter, Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().NewGeneratedNameForNode(parameter),
+                        parameter, evalᴛ2,
                         transformers.FlattenLevelAll, false, false);
                     if (declarations != nil) {
-                        var declarationList = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), ast.NodeFlagsNone);
+                        var evalᴛ3 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                        var evalᴛ4 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                        var evalᴛ5 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+                        var declarationList = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ5, ast.NodeFlagsNone);
                         var decls = slice<ж<ast.Node>>([declarations]);
                         if (declarations.Kind == ast.KindSyntaxList) {
                             decls = declarations.AsSyntaxList().Value.Children;
                         }
-                        var evalᴛ1 = declarationList.AsVariableDeclarationList();
-                        var evalᴛ2 = declarationList.AsVariableDeclarationList();
-                        evalᴛ1.Declarations.Nodes = appendꓸꓸꓸ(evalᴛ2.Declarations.Nodes, decls);
+                        var evalᴛ6 = declarationList.AsVariableDeclarationList();
+                        var evalᴛ7 = declarationList.AsVariableDeclarationList();
+                        evalᴛ6.Declarations.Nodes = appendꓸꓸꓸ(evalᴛ7.Declarations.Nodes, decls);
                         var statement = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, declarationList);
                         Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).EmitContext().AddEmitFlags(statement, printer.EFCustomPrologue);
                         results = append(results, statement);
@@ -405,7 +440,12 @@ internal static slice<ж<ast.Node>> collectObjectRestAssignments⁔(/*this*/ ж<
                 assignment.Loc = parameter.Loc;
                 Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).EmitContext().AddEmitFlags(assignment, printer.EFNoComments);
 
-                var block = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(assignment)])), false);
+                var evalᴛ8 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                var evalᴛ9 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                var evalᴛ10 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                var evalᴛ11 = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(assignment);
+                var evalᴛ12 = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ11]));
+                var block = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ12, false);
                 block.Loc = parameter.Loc;
                 Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).EmitContext().AddEmitFlags(block, (printer.EmitFlags)((printer.EmitFlags)((printer.EmitFlags)(printer.EFSingleLine | printer.EFNoTrailingSourceMap) | printer.EFNoTokenSourceMaps) | printer.EFNoComments));
 
@@ -417,19 +457,24 @@ internal static slice<ж<ast.Node>> collectObjectRestAssignments⁔(/*this*/ ж<
             }
         } else if ((ast.SubtreeFacts)(parameter.SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread) != 0) {
             containsPrecedingObjectRestOrSpread = true;
+            var evalᴛ13 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+            var evalᴛ14 = evalᴛ13.NewGeneratedNameForNode(parameter);
             var declarations = transformers.FlattenDestructuringBinding(
                 Ꮡch.ᏑTransformer,
-                parameter, Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().NewGeneratedNameForNode(parameter),
+                parameter, evalᴛ14,
                 transformers.FlattenLevelObjectRest, false, true);
             if (declarations != nil) {
-                var declarationList = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), ast.NodeFlagsNone);
+                var evalᴛ15 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                var evalᴛ16 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+                var evalᴛ17 = evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+                var declarationList = evalᴛ15.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ17, ast.NodeFlagsNone);
                 var decls = slice<ж<ast.Node>>([declarations]);
                 if (declarations.Kind == ast.KindSyntaxList) {
                     decls = declarations.AsSyntaxList().Value.Children;
                 }
-                var evalᴛ3 = declarationList.AsVariableDeclarationList();
-                var evalᴛ4 = declarationList.AsVariableDeclarationList();
-                evalᴛ3.Declarations.Nodes = appendꓸꓸꓸ(evalᴛ4.Declarations.Nodes, decls);
+                var evalᴛ18 = declarationList.AsVariableDeclarationList();
+                var evalᴛ19 = declarationList.AsVariableDeclarationList();
+                evalᴛ18.Declarations.Nodes = appendꓸꓸꓸ(evalᴛ19.Declarations.Nodes, decls);
                 var statement = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, declarationList);
                 Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).EmitContext().AddEmitFlags(statement, printer.EFCustomPrologue);
                 results = append(results, statement);
@@ -445,7 +490,10 @@ internal static ж<ast.Node> visitCatchClause⁔(/*this*/ ж<objectRestSpreadTra
 
     if (node.VariableDeclaration != nil && ast.IsBindingPattern(node.VariableDeclaration.Name()) && (ast.SubtreeFacts)(node.VariableDeclaration.Name().SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread) != 0) {
         var name = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().NewGeneratedNameForNode(node.VariableDeclaration.Name());
-        var updatedDecl = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(node.VariableDeclaration.AsVariableDeclaration(), node.VariableDeclaration.Name(), nil, nil, name);
+        var evalᴛ1 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = node.VariableDeclaration.AsVariableDeclaration();
+        var evalᴛ3 = node.VariableDeclaration.Name();
+        var updatedDecl = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(evalᴛ2, evalᴛ3, nil, nil, name);
         var visitedBindings = transformers.FlattenDestructuringBinding(
             Ꮡch.ᏑTransformer,
             updatedDecl, nil,
@@ -458,17 +506,29 @@ internal static ж<ast.Node> visitCatchClause⁔(/*this*/ ж<objectRestSpreadTra
             } else {
                 decls = [visitedBindings];
             }
-            var newStatement = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(decls), ast.NodeFlagsNone));
+            var evalᴛ4 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+            var evalᴛ5 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+            var evalᴛ6 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+            var evalᴛ7 = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(decls);
+            var evalᴛ8 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ7, ast.NodeFlagsNone);
+            var newStatement = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, evalᴛ8);
             var statements = slice<ж<ast.Node>>([newStatement]);
             statements = appendꓸꓸꓸ(statements, block.Statements());
             var statementList = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(statements);
             statementList.Loc = block.StatementList().Loc;
 
-            block = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(block.AsBlock(), statementList, block.AsBlock().MultiLine);
+            var evalᴛ9 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+            var evalᴛ10 = block.AsBlock();
+            var evalᴛ11 = block.AsBlock();
+            block = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(evalᴛ10, statementList, evalᴛ11.MultiLine);
         }
-        return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCatchClause(
+        var evalᴛ12 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+        var evalᴛ13 = Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory();
+        var evalᴛ14 = node.VariableDeclaration.AsVariableDeclaration();
+        var evalᴛ15 = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(evalᴛ14, name, nil, nil, nil);
+        return evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCatchClause(
             Ꮡnode,
-            Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(node.VariableDeclaration.AsVariableDeclaration(), name, nil, nil, nil),
+            evalᴛ15,
             block);
     }
     return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.CatchClause.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -501,9 +561,10 @@ internal static partial ж<ast.Node> visitVariableDeclarationWorker⁔(/*this*/ 
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsBindingPattern(node.Name()) && (ast.SubtreeFacts)(Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).SubtreeFacts() & ast.SubtreeContainsObjectRestOrSpread) != 0) {
+        var evalᴛ1 = Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
         return transformers.FlattenDestructuringBinding(
             Ꮡch.ᏑTransformer,
-            Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), nil,
+            evalᴛ1, nil,
             transformers.FlattenLevelObjectRest, exported, false);
     }
     return Ꮡch.of(objectRestSpreadTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -538,8 +599,13 @@ internal static ж<ast.Node> visitForOftatement⁔(/*this*/ ref objectRestSpread
                 statementsLocation = node.Statement.Loc;
             }
 
-            var list = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
-                ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(temp, nil, nil, nil)])),
+            var evalᴛ1 = ch.Transformer.Factory();
+            var evalᴛ2 = ch.Transformer.Factory();
+            var evalᴛ3 = ch.Transformer.Factory();
+            var evalᴛ4 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(temp, nil, nil, nil);
+            var evalᴛ5 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ4]));
+            var list = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
+                evalᴛ5,
                 ast.NodeFlagsLet);
             list.Loc = node.Initializer.Loc;
 
@@ -567,9 +633,10 @@ internal static ж<ast.Node> visitBinaryExpression⁔(/*this*/ ж<objectRestSpre
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (ast.IsDestructuringAssignment(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && ast.ContainsObjectRestOrSpread(node.Left)) {
+        var evalᴛ1 = Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
         return transformers.FlattenDestructuringAssignment(
             Ꮡch.ᏑTransformer,
-            Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), !expressionResultIsUnused,
+            evalᴛ1, !expressionResultIsUnused,
             transformers.FlattenLevelObjectRest, default);
     }
     if (node.OperatorToken.Kind == ast.KindCommaToken) {
@@ -591,7 +658,10 @@ internal static ж<ast.Node> visitObjectLiteralExpression⁔(/*this*/ ref object
 
     var objects = ch.chunkObjectLiteralElements(node.Properties);
     if (len(objects) > 0 && objects[0].Kind != ast.KindObjectLiteralExpression) {
-        objects = appendꓸꓸꓸ(slice<ж<ast.Node>>([ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default), false)]), objects);
+        var evalᴛ1 = ch.Transformer.Factory();
+        var evalᴛ2 = ch.Transformer.Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default);
+        objects = appendꓸꓸꓸ(slice<ж<ast.Node>>([evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false)]), objects);
     }
     var expression = objects[0];
     if (len(objects) > 1) {
@@ -618,7 +688,10 @@ internal static slice<ж<ast.Node>> chunkObjectLiteralElements⁔(/*this*/ ref o
     foreach (var (_, e) in range(elements)) {
         if (e.Kind == ast.KindSpreadAssignment) {
             if (len(chunkObject) > 0) {
-                objects = append(objects, ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(chunkObject), false));
+                var evalᴛ1 = ch.Transformer.Factory();
+                var evalᴛ2 = ch.Transformer.Factory();
+                var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(chunkObject);
+                objects = append(objects, evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false));
                 chunkObject = default;
             }
             var target = e.Expression();
@@ -626,7 +699,12 @@ internal static slice<ж<ast.Node>> chunkObjectLiteralElements⁔(/*this*/ ref o
         } else {
             ж<ast.Node> elem = default;
             if (e.Kind == ast.KindPropertyAssignment) {
-                elem = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, e.Name(), nil, nil, ch.Transformer.Visitor().VisitNode(e.Initializer()));
+                var evalᴛ4 = ch.Transformer.Factory();
+                var evalᴛ5 = e.Name();
+                var evalᴛ6 = ch.Transformer.Visitor();
+                var evalᴛ7 = e.Initializer();
+                var evalᴛ8 = evalᴛ6.VisitNode(evalᴛ7);
+                elem = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ5, nil, nil, evalᴛ8);
             } else {
                 elem = ch.Transformer.Visitor().VisitNode(e);
             }
@@ -634,7 +712,10 @@ internal static slice<ж<ast.Node>> chunkObjectLiteralElements⁔(/*this*/ ref o
         }
     }
     if (len(chunkObject) > 0) {
-        objects = append(objects, ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(chunkObject), false));
+        var evalᴛ9 = ch.Transformer.Factory();
+        var evalᴛ10 = ch.Transformer.Factory();
+        var evalᴛ11 = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(chunkObject);
+        objects = append(objects, evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ11, false));
     }
     return objects;
 }

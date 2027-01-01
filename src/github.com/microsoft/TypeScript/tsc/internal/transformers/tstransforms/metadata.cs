@@ -108,13 +108,23 @@ internal static ж<ast.Node> visitClassExpression⁔(/*this*/ ж<MetadataTransfo
         return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     }
     var modifiers = tx.injectClassTypeMetadata(Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitModifiers(Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers()), Ꮡnode.of(ast.ClassExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-    return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
+    var evalᴛ2 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory();
+    var evalᴛ3 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.TypeParameters);
+    var evalᴛ8 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ9 = evalᴛ8.VisitNodes(node.HeritageClauses);
+    var evalᴛ10 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ11 = evalᴛ10.VisitNodes(node.Members);
+    return evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
         Ꮡnode,
         modifiers,
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.TypeParameters),
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses),
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members));
+        evalᴛ5,
+        evalᴛ7,
+        evalᴛ9,
+        evalᴛ11);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ж<MetadataTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) { GoFrame ᒐ = default; try {
@@ -130,13 +140,23 @@ internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ж<MetadataTransf
         return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     }
     var modifiers = tx.injectClassTypeMetadata(Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitModifiers(Ꮡnode.of(ast.ClassDeclaration.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers()), Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
-    return Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
+    var evalᴛ2 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Factory();
+    var evalᴛ3 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Name();
+    var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
+    var evalᴛ6 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.TypeParameters);
+    var evalᴛ8 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ9 = evalᴛ8.VisitNodes(node.HeritageClauses);
+    var evalᴛ10 = Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor();
+    var evalᴛ11 = evalᴛ10.VisitNodes(node.Members);
+    return evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
         Ꮡnode,
         modifiers,
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNode(node.Name()),
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.TypeParameters),
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.HeritageClauses),
-        Ꮡtx.of(MetadataTransformer.ᏑTransformer).Visitor().VisitNodes(node.Members));
+        evalᴛ5,
+        evalᴛ7,
+        evalᴛ9,
+        evalᴛ11);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static ж<ast.Node> visitPropertyDeclaration⁔(/*this*/ ref MetadataTransformer tx, ж<ast.PropertyDeclaration> Ꮡnode) {
@@ -147,13 +167,23 @@ internal static ж<ast.Node> visitPropertyDeclaration⁔(/*this*/ ref MetadataTr
     }
 
     var modifiers = tx.injectClassElementTypeMetadata(tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers()), Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.parent);
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = node.Name();
+    var evalᴛ4 = evalᴛ2.VisitNode(evalᴛ3);
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = evalᴛ5.VisitNode(node.PostfixToken);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNode(node.Type);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNode(node.Initializer);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
         Ꮡnode,
         modifiers,
-        tx.Transformer.Visitor().VisitNode(node.Name()),
-        tx.Transformer.Visitor().VisitNode(node.PostfixToken),
-        tx.Transformer.Visitor().VisitNode(node.Type),
-        tx.Transformer.Visitor().VisitNode(node.Initializer));
+        evalᴛ4,
+        evalᴛ6,
+        evalᴛ8,
+        evalᴛ10);
 }
 
 internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ref MetadataTransformer tx, ж<ast.MethodDeclaration> Ꮡnode) {
@@ -164,17 +194,35 @@ internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ref MetadataTran
     }
 
     var modifiers = tx.injectClassElementTypeMetadata(tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.MethodDeclaration.ᏑNamedMemberBase).Modifiers()), Ꮡnode.of(ast.MethodDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.parent);
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.VisitNode(node.AsteriskToken);
+    var evalᴛ4 = tx.Transformer.Visitor();
+    var evalᴛ5 = node.Name();
+    var evalᴛ6 = evalᴛ4.VisitNode(evalᴛ5);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNode(node.PostfixToken);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNodes(node.TypeParameters);
+    var evalᴛ11 = tx.Transformer.Visitor();
+    var evalᴛ12 = evalᴛ11.VisitNodes(node.Parameters);
+    var evalᴛ13 = tx.Transformer.Visitor();
+    var evalᴛ14 = evalᴛ13.VisitNode(node.Type);
+    var evalᴛ15 = tx.Transformer.Visitor();
+    var evalᴛ16 = evalᴛ15.VisitNode(node.FullSignature);
+    var evalᴛ17 = tx.Transformer.Visitor();
+    var evalᴛ18 = evalᴛ17.VisitNode(node.Body);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
         Ꮡnode,
         modifiers,
-        tx.Transformer.Visitor().VisitNode(node.AsteriskToken),
-        tx.Transformer.Visitor().VisitNode(node.Name()),
-        tx.Transformer.Visitor().VisitNode(node.PostfixToken),
-        tx.Transformer.Visitor().VisitNodes(node.TypeParameters),
-        tx.Transformer.Visitor().VisitNodes(node.Parameters),
-        tx.Transformer.Visitor().VisitNode(node.Type),
-        tx.Transformer.Visitor().VisitNode(node.FullSignature),
-        tx.Transformer.Visitor().VisitNode(node.Body));
+        evalᴛ3,
+        evalᴛ6,
+        evalᴛ8,
+        evalᴛ10,
+        evalᴛ12,
+        evalᴛ14,
+        evalᴛ16,
+        evalᴛ18);
 }
 
 internal static ж<ast.Node> visitSetAccessor⁔(/*this*/ ref MetadataTransformer tx, ж<ast.SetAccessorDeclaration> Ꮡnode) {
@@ -185,15 +233,29 @@ internal static ж<ast.Node> visitSetAccessor⁔(/*this*/ ref MetadataTransforme
     }
 
     var modifiers = tx.injectClassElementTypeMetadata(tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers()), Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.parent);
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = node.Name();
+    var evalᴛ4 = evalᴛ2.VisitNode(evalᴛ3);
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = evalᴛ5.VisitNodes(node.TypeParameters);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNodes(node.Parameters);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNode(node.Type);
+    var evalᴛ11 = tx.Transformer.Visitor();
+    var evalᴛ12 = evalᴛ11.VisitNode(node.FullSignature);
+    var evalᴛ13 = tx.Transformer.Visitor();
+    var evalᴛ14 = evalᴛ13.VisitNode(node.Body);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
         Ꮡnode,
         modifiers,
-        tx.Transformer.Visitor().VisitNode(node.Name()),
-        tx.Transformer.Visitor().VisitNodes(node.TypeParameters),
-        tx.Transformer.Visitor().VisitNodes(node.Parameters),
-        tx.Transformer.Visitor().VisitNode(node.Type),
-        tx.Transformer.Visitor().VisitNode(node.FullSignature),
-        tx.Transformer.Visitor().VisitNode(node.Body));
+        evalᴛ4,
+        evalᴛ6,
+        evalᴛ8,
+        evalᴛ10,
+        evalᴛ12,
+        evalᴛ14);
 }
 
 internal static ж<ast.Node> visitGetAccessor⁔(/*this*/ ref MetadataTransformer tx, ж<ast.GetAccessorDeclaration> Ꮡnode) {
@@ -204,15 +266,29 @@ internal static ж<ast.Node> visitGetAccessor⁔(/*this*/ ref MetadataTransforme
     }
 
     var modifiers = tx.injectClassElementTypeMetadata(tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers()), Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), tx.parent);
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = node.Name();
+    var evalᴛ4 = evalᴛ2.VisitNode(evalᴛ3);
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = evalᴛ5.VisitNodes(node.TypeParameters);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNodes(node.Parameters);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNode(node.Type);
+    var evalᴛ11 = tx.Transformer.Visitor();
+    var evalᴛ12 = evalᴛ11.VisitNode(node.FullSignature);
+    var evalᴛ13 = tx.Transformer.Visitor();
+    var evalᴛ14 = evalᴛ13.VisitNode(node.Body);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
         Ꮡnode,
         modifiers,
-        tx.Transformer.Visitor().VisitNode(node.Name()),
-        tx.Transformer.Visitor().VisitNodes(node.TypeParameters),
-        tx.Transformer.Visitor().VisitNodes(node.Parameters),
-        tx.Transformer.Visitor().VisitNode(node.Type),
-        tx.Transformer.Visitor().VisitNode(node.FullSignature),
-        tx.Transformer.Visitor().VisitNode(node.Body));
+        evalᴛ4,
+        evalᴛ6,
+        evalᴛ8,
+        evalᴛ10,
+        evalᴛ12,
+        evalᴛ14);
 }
 
 internal static ж<ast.ModifierList> injectClassTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.ModifierList> Ꮡlist, ж<ast.Node> node) {
@@ -316,52 +392,86 @@ internal static slice<ж<ast.Node>> getOldTypeMetadata⁔(/*this*/ ref MetadataT
 internal static slice<ж<ast.Node>> getNewTypeMetadata⁔(/*this*/ ref MetadataTransformer tx, ж<ast.Node> node, ж<ast.Node> container) {
     slice<ж<ast.Node>> properties = default;
     if (tx.shouldAddTypeMetadata(node)) {
-        properties = append(properties, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("type");
+        var evalᴛ4 = tx.Transformer.Factory();
+        var evalᴛ5 = tx.Transformer.Factory();
+        var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        var evalᴛ7 = tx.Transformer.Factory();
+        var evalᴛ8 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken);
+        var evalᴛ9 = tx.serializer.SerializeTypeOfNode(new metadataSerializerContext(currentLexicalScope: tx.currentLexicalScope, currentNameScope: container), node, container);
+        var evalᴛ10 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
             nil,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("type"),
+            nil,
+            evalᴛ6,
             nil,
             nil,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
-                nil,
-                nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]),
-                nil,
-                nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
-                tx.serializer.SerializeTypeOfNode(new metadataSerializerContext(currentLexicalScope: tx.currentLexicalScope, currentNameScope: container), node, container))));
+            evalᴛ8,
+            evalᴛ9);
+        properties = append(properties, evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(
+            nil,
+            evalᴛ3,
+            nil,
+            nil,
+            evalᴛ10));
     }
     if (tx.shouldAddParamTypesMetadata(node)) {
-        properties = append(properties, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(
+        var evalᴛ11 = tx.Transformer.Factory();
+        var evalᴛ12 = tx.Transformer.Factory();
+        var evalᴛ13 = evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("paramTypes");
+        var evalᴛ14 = tx.Transformer.Factory();
+        var evalᴛ15 = tx.Transformer.Factory();
+        var evalᴛ16 = evalᴛ15.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        var evalᴛ17 = tx.Transformer.Factory();
+        var evalᴛ18 = evalᴛ17.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken);
+        var evalᴛ19 = tx.serializer.SerializeParameterTypesOfNode(new metadataSerializerContext(currentLexicalScope: tx.currentLexicalScope, currentNameScope: container), node, container);
+        var evalᴛ20 = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
             nil,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("paramTypes"),
+            nil,
+            evalᴛ16,
             nil,
             nil,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
-                nil,
-                nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]),
-                nil,
-                nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
-                tx.serializer.SerializeParameterTypesOfNode(new metadataSerializerContext(currentLexicalScope: tx.currentLexicalScope, currentNameScope: container), node, container))));
+            evalᴛ18,
+            evalᴛ19);
+        properties = append(properties, evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(
+            nil,
+            evalᴛ13,
+            nil,
+            nil,
+            evalᴛ20));
     }
     if (tx.shouldAddReturnTypeMetadata(node)) {
-        properties = append(properties, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(
+        var evalᴛ21 = tx.Transformer.Factory();
+        var evalᴛ22 = tx.Transformer.Factory();
+        var evalᴛ23 = evalᴛ22.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("returnType");
+        var evalᴛ24 = tx.Transformer.Factory();
+        var evalᴛ25 = tx.Transformer.Factory();
+        var evalᴛ26 = evalᴛ25.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        var evalᴛ27 = tx.Transformer.Factory();
+        var evalᴛ28 = evalᴛ27.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken);
+        var evalᴛ29 = tx.serializer.SerializeReturnTypeOfNode(new metadataSerializerContext(currentLexicalScope: tx.currentLexicalScope, currentNameScope: container), node);
+        var evalᴛ30 = evalᴛ24.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
             nil,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("returnType"),
+            nil,
+            evalᴛ26,
             nil,
             nil,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
-                nil,
-                nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]),
-                nil,
-                nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
-                tx.serializer.SerializeReturnTypeOfNode(new metadataSerializerContext(currentLexicalScope: tx.currentLexicalScope, currentNameScope: container), node))));
+            evalᴛ28,
+            evalᴛ29);
+        properties = append(properties, evalᴛ21.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(
+            nil,
+            evalᴛ23,
+            nil,
+            nil,
+            evalᴛ30));
     }
     if (len(properties) > 0) {
-        var typeInfoMetadata = tx.Transformer.Factory().NewMetadataHelper("design:typeinfo", tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(properties), true));
+        var evalᴛ31 = tx.Transformer.Factory();
+        var evalᴛ32 = tx.Transformer.Factory();
+        var evalᴛ33 = tx.Transformer.Factory();
+        var evalᴛ34 = evalᴛ33.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(properties);
+        var typeInfoMetadata = evalᴛ31.NewMetadataHelper("design:typeinfo", evalᴛ32.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ34, true));
         return slice<ж<ast.Node>>([tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewDecorator(typeInfoMetadata)]);
     }
     return default;

@@ -77,43 +77,43 @@ public static (T, bool) GetOption<T>(Options opts, Func<T, Options> setter) {
         var v = structOpts.Flags.Get(opt);
         var okΔ1 = structOpts.Flags.Has(opt);
         if (!okΔ1 && opt == jsonflags.StringifyNumbers && structOpts.Flags.Get(jsonflags.StringTag)) {
-            return (((any)true)._<T>(), true);
+            return (((any)true)._<T>([]), true);
         }
-        return (((any)v)._<T>(), okΔ1);
+        return (((any)v)._<T>([]), okΔ1);
     }
     case {} Δopt when Δopt._<experimentalFormatTagSupporter>(out var opt): {
         var v = structOpts.Flags.Get(jsonflags.FormatTagSupported);
         var okΔ2 = structOpts.Flags.Has(jsonflags.FormatTagSupported);
-        return (((any)v)._<T>(), okΔ2);
+        return (((any)v)._<T>([]), okΔ2);
     }
     case Indent opt: {
         if (!structOpts.Flags.Has(jsonflags.Indent)) {
             return (zero, false);
         }
-        return (((any)structOpts.Indent)._<T>(), true);
+        return (((any)structOpts.Indent)._<T>([]), true);
     }
     case IndentPrefix opt: {
         if (!structOpts.Flags.Has(jsonflags.IndentPrefix)) {
             return (zero, false);
         }
-        return (((any)structOpts.IndentPrefix)._<T>(), true);
+        return (((any)structOpts.IndentPrefix)._<T>([]), true);
     }
     case ByteLimit opt: {
         if (!structOpts.Flags.Has(jsonflags.ByteLimit)) {
             return (zero, false);
         }
-        return (((any)structOpts.ByteLimit)._<T>(), true);
+        return (((any)structOpts.ByteLimit)._<T>([]), true);
     }
     case DepthLimit opt: {
         if (!structOpts.Flags.Has(jsonflags.DepthLimit)) {
             return (zero, false);
         }
-        return (((any)structOpts.DepthLimit)._<T>(), true);
+        return (((any)structOpts.DepthLimit)._<T>([]), true);
     }
     default: {
         var opt = switchᴛ1;
         var (v, okΔ3) = GetUnknownOption(structOpts.Value, opt);
-        return (v._<T>(), okΔ3);
+        return (v._<T>([]), okΔ3);
     }}
 }
 

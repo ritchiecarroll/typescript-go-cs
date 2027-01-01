@@ -67,11 +67,17 @@ internal static ж<flattener> newFlattener(ж<Transformer> tx, FlattenLevel leve
 }
 
 internal static ж<ast.Node> createArrayAssignmentPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
-    return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements), false);
+    var evalᴛ1 = f.tx.Factory();
+    var evalᴛ2 = f.tx.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ3, false);
 }
 
 internal static ж<ast.Node> createObjectAssignmentPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
-    return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements), false);
+    var evalᴛ1 = f.tx.Factory();
+    var evalᴛ2 = f.tx.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false);
 }
 
 internal static ж<ast.Node> createArrayAssignmentElement⁔(/*this*/ ref flattener f, ж<ast.Node> expr) {
@@ -93,11 +99,17 @@ internal static partial void emitAssignment⁔(/*this*/ ref flattener f, ж<ast.
 }
 
 internal static ж<ast.Node> createArrayBindingPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
-    return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindArrayBindingPattern, f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements));
+    var evalᴛ1 = f.tx.Factory();
+    var evalᴛ2 = f.tx.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindArrayBindingPattern, evalᴛ3);
 }
 
 internal static ж<ast.Node> createObjectBindingPattern⁔(/*this*/ ref flattener f, slice<ж<ast.Node>> elements) {
-    return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindObjectBindingPattern, f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements));
+    var evalᴛ1 = f.tx.Factory();
+    var evalᴛ2 = f.tx.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(elements);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindObjectBindingPattern, evalᴛ3);
 }
 
 internal static ж<ast.Node> createArrayBindingElement⁔(/*this*/ ref flattener f, ж<ast.Node> expr) {
@@ -146,11 +158,18 @@ internal static ж<ast.Node> createDefaultValueCheck⁔(/*this*/ ж<flattener> �
     ref var value = ref Ꮡvalue.DerefOrNull();
 
     Ꮡvalue = Ꮡf.ensureIdentifier(Ꮡvalue, true, location); value = ref Ꮡvalue.DerefOrNull();
-    return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
-        f.tx.Factory().NewTypeCheck(Ꮡvalue, "undefined"),
-        f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken),
+    var evalᴛ1 = f.tx.Factory();
+    var evalᴛ2 = f.tx.Factory();
+    var evalᴛ3 = evalᴛ2.NewTypeCheck(Ꮡvalue, "undefined");
+    var evalᴛ4 = f.tx.Factory();
+    var evalᴛ5 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken);
+    var evalᴛ6 = f.tx.Factory();
+    var evalᴛ7 = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
+        evalᴛ3,
+        evalᴛ5,
         defaultValue,
-        f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken),
+        evalᴛ7,
         Ꮡvalue);
 }
 
@@ -165,7 +184,9 @@ internal static ж<ast.Node> createDestructuringPropertyAccess⁔(/*this*/ ж<fl
         var argumentExpression = propertyName.Clone(new printer.NodeFactoryжNodeFactoryCoercible(f.tx.Factory()));
         return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(value, nil, argumentExpression, ast.NodeFlagsNone);
     } else {
-        var name = f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(propertyName.Text());
+        var evalᴛ1 = f.tx.Factory();
+        var evalᴛ2 = propertyName.Text();
+        var name = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(evalᴛ2);
         return f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(value, nil, name, ast.NodeFlagsNone);
     }
 }
@@ -224,7 +245,10 @@ internal static ж<ast.Node> flattenDestructuringBinding⁔(/*this*/ ж<flattene
         var initializer = GetInitializerOfBindingOrAssignmentElement(Ꮡnode);
         if (initializer != nil && (ast.IsIdentifier(initializer) && BindingOrAssignmentElementAssignsToName(Ꮡnode, initializer.Text()) || BindingOrAssignmentElementContainsNonLiteralComputedName(Ꮡnode))) {
             initializer = Ꮡf.ensureIdentifier(f.tx.Visitor().VisitNode(initializer), false, initializer.Loc);
-            Ꮡnode = f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(node.AsVariableDeclaration(), node.Name(), nil, nil, initializer); node = ref Ꮡnode.DerefOrNull();
+            var evalᴛ1 = f.tx.Factory();
+            var evalᴛ2 = node.AsVariableDeclaration();
+            var evalᴛ3 = node.Name();
+            Ꮡnode = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(evalᴛ2, evalᴛ3, nil, nil, initializer); node = ref Ꮡnode.DerefOrNull();
         }
     }
 
@@ -239,9 +263,9 @@ internal static ж<ast.Node> flattenDestructuringBinding⁔(/*this*/ ж<flattene
         } else {
             f.tx.EmitContext().AddVariableDeclaration(temp);
             var last = Ꮡ(f.declarations, len(f.declarations) - 1);
-            var evalᴛ1 = f.tx.Factory();
-            var evalᴛ2 = evalᴛ1.NewAssignmentExpression(temp, last.value);
-            last.pendingExpressions = append(last.pendingExpressions, evalᴛ2);
+            var evalᴛ4 = f.tx.Factory();
+            var evalᴛ5 = evalᴛ4.NewAssignmentExpression(temp, last.value);
+            last.pendingExpressions = append(last.pendingExpressions, evalᴛ5);
             last.pendingExpressions = appendꓸꓸꓸ(last.pendingExpressions, f.expressions);
             last.value = temp;
         }
@@ -379,7 +403,11 @@ internal static void flattenArrayBindingOrAssignmentPattern⁔(/*this*/ ж<flatt
         } else if (ast.IsOmittedExpression(element)) {
             continue;
         } else if (ast.GetRestIndicatorOfBindingOrAssignmentElement(element) == nil) {
-            var rhsValue = f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(Ꮡvalue, nil, f.tx.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(strconv.Itoa(i), ast.TokenFlagsNone), ast.NodeFlagsNone);
+            var evalᴛ1 = f.tx.Factory();
+            var evalᴛ2 = f.tx.Factory();
+            var evalᴛ3 = strconv.Itoa(i);
+            var evalᴛ4 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ3, ast.TokenFlagsNone);
+            var rhsValue = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(Ꮡvalue, nil, evalᴛ4, ast.NodeFlagsNone);
             Ꮡf.flattenBindingOrAssignmentElement(element, rhsValue, element.Loc, false);
         } else if (i == numElements - 1) {
             var rhsValue = f.tx.Factory().NewArraySliceCall(Ꮡvalue, i);

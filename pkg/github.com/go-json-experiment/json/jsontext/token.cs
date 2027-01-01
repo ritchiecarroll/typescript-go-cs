@@ -384,7 +384,7 @@ internal static int64 f64toi64(float64 f64) {
         return minInt64;
     }
     default: {
-        return (int64)f64;
+        return trunc<int64>(f64);
     }}
 
 }
@@ -456,7 +456,7 @@ internal static uint64 f64tou64(float64 f64) {
         return minUint64;
     }
     default: {
-        return (uint64)f64;
+        return trunc<uint64>(f64);
     }}
 
 }

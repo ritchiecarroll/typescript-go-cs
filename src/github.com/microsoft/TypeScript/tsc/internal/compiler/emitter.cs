@@ -77,7 +77,7 @@ internal static ж<ast.SourceFile> runScriptTransformers⁔(/*this*/ ж<emitter>
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
     if (e.tr != nil) {
-        var evalᴛ1 = new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Value.Path())};
+        var evalᴛ1 = new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Path())};
         defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "transformNodes", evalᴛ1, false), ref ᒐ);
     }
     foreach (var (_, transformer) in range(getScriptTransformers(emitContext, e.host, ᏑsourceFile))) {
@@ -91,7 +91,7 @@ internal static (ж<ast.SourceFile>, slice<ж<ast.Diagnostic>>) runDeclarationTr
     ref var sourceFile = ref ᏑsourceFile.DerefOrNull();
 
     if (e.tr != nil) {
-        var evalᴛ1 = new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Value.Path())};
+        var evalᴛ1 = new map<@string, any>{["path"] = ((@string)ᏑsourceFile.Path())};
         defer(Ꮡe.Value.tr.Push(tracing.PhaseEmit, "transformNodes", evalᴛ1, false), ref ᒐ);
     }
     slice<ж<ast.Diagnostic>> diags = default;

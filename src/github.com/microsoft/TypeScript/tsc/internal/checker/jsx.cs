@@ -319,17 +319,17 @@ internal static ж<Type> discriminateContextualTypeByJSXAttributes⁔(/*this*/ �
             return false;
         }
         var initializer = p.Initializer();
-        return (initializer == nil || Ꮡc.Value.isPossiblyDiscriminantValue(initializer)) && Ꮡc.isDiscriminantProperty(ᏑcontextualType, symbol.Name);
+        return (initializer == nil || Ꮡc.isPossiblyDiscriminantValue(initializer)) && Ꮡc.isDiscriminantProperty(ᏑcontextualType, symbol.Name);
     });
     var discriminantMembers = core.Filter(Ꮡc.getPropertiesOfType(ᏑcontextualType), [GoFunc("(*Checker).discriminateContextualTypeByJSXAttributes.func2")] (ж<ast.Symbol> s) => {
-        if ((ast.SymbolFlags)(s.Flags & ast.SymbolFlagsOptional) == 0 || Ꮡnode.Value.Symbol() == nil) {
+        if ((ast.SymbolFlags)(s.Flags & ast.SymbolFlagsOptional) == 0 || Ꮡnode.Symbol() == nil) {
             return false;
         }
         var element = Ꮡnode.Value.Parent.Parent;
         if (s.Name == jsxChildrenPropertyName && ast.IsJsxElement(element) && len(ast.GetSemanticJsxChildren(element.Children().Nodes)) != 0) {
             return false;
         }
-        return Ꮡnode.Value.Symbol().Members[s.Name] == nil && Ꮡc.isDiscriminantProperty(ᏑcontextualType, s.Name);
+        return Ꮡnode.Symbol().Members[s.Name] == nil && Ꮡc.isDiscriminantProperty(ᏑcontextualType, s.Name);
     });
     var discriminator = Ꮡ(new ObjectLiteralDiscriminator(c: Ꮡc, props: discriminantProperties, members: discriminantMembers));
     var discriminated = Ꮡc.discriminateTypeByDiscriminableItems(ᏑcontextualType, new ObjectLiteralDiscriminatorжDiscriminator(discriminator));
@@ -431,9 +431,9 @@ partial struct JsxElaborationElement {
 internal static iter.Seq<JsxElaborationElement> generateJsxChildren⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node, Func<(ж<diagnostics.Message>, slice<any>)> getInvalidTextDiagnostic) {
     return [GoFunc("(*Checker).generateJsxChildren.func1")] (Func<JsxElaborationElement, bool> yield) => {
         nint memberOffset = 0;
-        foreach (var (i, child) in range(node.Value.Children().Nodes)) {
+        foreach (var (i, child) in range(node.Children().Nodes)) {
             var nameType = Ꮡc.getNumberLiteralType((jsnum.Number)(float64)(i - memberOffset));
-            var e = Ꮡc.Value.getElaborationElementForJsxChild(child, nameType, getInvalidTextDiagnostic);
+            var e = Ꮡc.getElaborationElementForJsxChild(child, nameType, getInvalidTextDiagnostic);
             if (e.errorNode != nil) {
                 if (!yield(e)) {
                     return;
@@ -511,7 +511,7 @@ internal static bool elaborateIterableOrArrayLikeTargetElementwise⁔(/*this*/ �
         if (sourcePropType == nil) {
             return rangeᴛ1.Continue();
         }
-        @string propName = Ꮡc.Value.getPropertyNameFromIndex(nameType, nil);
+        @string propName = Ꮡc.getPropertyNameFromIndex(nameType, nil);
         if (!Ꮡc.checkTypeRelatedTo(sourcePropType, targetPropType, relation, nil)) {
             var elaborated = next != nil && Ꮡc.elaborateError(next, sourcePropType, targetPropType, relation, nil, diagnosticOutput);
             reportedError = true;
@@ -522,7 +522,7 @@ internal static bool elaborateIterableOrArrayLikeTargetElementwise⁔(/*this*/ �
                 }
                 if (e.createDiagnostic != nil) {
                     Ꮡc.reportDiagnostic(e.createDiagnostic(prop), diagnosticOutput);
-                } else if (Ꮡc.Value.exactOptionalPropertyTypes && Ꮡc.Value.isExactOptionalPropertyMismatch(specificSource, targetPropType)) {
+                } else if (Ꮡc.Value.exactOptionalPropertyTypes && Ꮡc.isExactOptionalPropertyMismatch(specificSource, targetPropType)) {
                     var evalᴛ1 = Ꮡc.TypeToString(specificSource);
                     var evalᴛ2 = Ꮡc.TypeToString(targetPropType);
                     var diag = createDiagnosticForNode(prop, diagnostics.Type_0_is_not_assignable_to_type_1_with_exactOptionalPropertyTypes_Colon_true_Consider_adding_undefined_to_the_type_of_the_target, evalᴛ1, evalᴛ2);
@@ -567,7 +567,8 @@ internal static ж<ast.Symbol> getSuggestedSymbolForNonexistentJSXAttribute⁔(/
 internal static partial ж<Type> getJSXFragmentType⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
-    var links = c.sourceFileLinks.Get(ast.GetSourceFileOfNode(node));
+    var evalᴛ1 = ast.GetSourceFileOfNode(node);
+    var links = c.sourceFileLinks.Get(evalᴛ1);
     if (links.jsxFragmentType != nil) {
         return links.jsxFragmentType;
     }
@@ -673,8 +674,8 @@ internal static bool checkApplicableSignatureForJsxCallLikeElement⁔(/*this*/ �
             return true;
         }
         ж<Type> tagType = default;
-        if ((ast.IsJsxOpeningElement(Ꮡnode) || ast.IsJsxSelfClosingElement(Ꮡnode)) && !(isJsxIntrinsicTagName(Ꮡnode.Value.TagName()) || ast.IsJsxNamespacedName(Ꮡnode.Value.TagName()))) {
-            tagType = Ꮡc.checkExpression(Ꮡnode.Value.TagName());
+        if ((ast.IsJsxOpeningElement(Ꮡnode) || ast.IsJsxSelfClosingElement(Ꮡnode)) && !(isJsxIntrinsicTagName(Ꮡnode.TagName()) || ast.IsJsxNamespacedName(Ꮡnode.TagName()))) {
+            tagType = Ꮡc.checkExpression(Ꮡnode.TagName());
         }
         if (tagType == nil) {
             return true;
@@ -683,7 +684,7 @@ internal static bool checkApplicableSignatureForJsxCallLikeElement⁔(/*this*/ �
         if (len(tagCallSignatures) == 0) {
             return true;
         }
-        var factory = Ꮡc.Value.getJsxFactoryEntity(Ꮡnode);
+        var factory = Ꮡc.getJsxFactoryEntity(Ꮡnode);
         if (factory == nil) {
             return true;
         }
@@ -730,7 +731,7 @@ internal static bool checkApplicableSignatureForJsxCallLikeElement⁔(/*this*/ �
             return true;
         }
         if (reportErrors) {
-            var tagName = Ꮡnode.Value.TagName();
+            var tagName = Ꮡnode.TagName();
             var evalᴛ1 = entityNameToString(tagName);
             var evalᴛ2 = entityNameToString(factory);
             var diag = NewDiagnosticForNode(tagName, diagnostics.Tag_0_expects_at_least_1_arguments_but_the_JSX_factory_2_provides_at_most_3, evalᴛ1, absoluteMinArgCount, evalᴛ2, maxParamCount);
@@ -1470,7 +1471,8 @@ internal static @string getLocalJsxNamespace⁔(/*this*/ ref Checker c, ж<ast.S
 internal static ж<ast.Node> getJsxFactoryEntity⁔(/*this*/ ref Checker c, ж<ast.Node> location) {
     if (location != nil) {
         c.getJsxNamespace(location);
-        var localJsxFactory = c.sourceFileLinks.Get(ast.GetSourceFileOfNode(location)).localJsxFactory; if (localJsxFactory != nil) {
+        var evalᴛ1 = ast.GetSourceFileOfNode(location);
+        var localJsxFactory = c.sourceFileLinks.Get(evalᴛ1).localJsxFactory; if (localJsxFactory != nil) {
             return localJsxFactory;
         }
     }
@@ -1518,7 +1520,8 @@ internal static ж<ast.Symbol> getJsxNamespaceContainerForImplicitImport⁔(/*th
     ref var c = ref Ꮡc.DerefOrNull();
 
     var @file = ast.GetSourceFileOfNode(location);
-    var links = c.jsxElementLinks.Get(@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
+    var evalᴛ1 = @file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var links = c.jsxElementLinks.Get(evalᴛ1);
     if (links.jsxImplicitImportContainer != nil) {
         return core.IfElse(links.jsxImplicitImportContainer == c.unknownSymbol, (ж<ast.Symbol>)(nil), links.jsxImplicitImportContainer);
     }

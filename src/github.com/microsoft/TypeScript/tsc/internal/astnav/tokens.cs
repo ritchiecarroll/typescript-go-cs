@@ -538,12 +538,12 @@ internal static ж<ast.Node> findRightmostValidToken(nint endPos, ж<ast.SourceF
 public static ж<ast.Node> FindNextToken(ж<ast.Node> previousToken, ж<ast.Node> parent, ж<ast.SourceFile> @file) {
     ref var find = ref heap<Func<ж<ast.Node>, ж<ast.Node>>>(out var Ꮡfind);
     find = [GoFunc("FindNextToken.func1")] (ж<ast.Node> n) => {
-        if (ast.IsTokenKind(n.Kind) && n.Pos() == previousToken.Value.End()) {
+        if (ast.IsTokenKind(n.Kind) && n.Pos() == previousToken.End()) {
             return n;
         }
         ref var foundNode = ref heap<ж<ast.Node>>(out var ᏑfoundNode);
         var visitNode = [GoFunc("FindNextToken.func1.1")] (ж<ast.Node> node, ж<ast.NodeVisitor> _) => {
-            if (node != nil && (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) == 0 && node.Pos() <= previousToken.Value.End() && node.End() > previousToken.Value.End()) {
+            if (node != nil && (ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) == 0 && node.Pos() <= previousToken.End() && node.End() > previousToken.End()) {
                 ᏑfoundNode.ValueSlot = node;
             }
             return node;
@@ -555,10 +555,10 @@ public static ж<ast.Node> FindNextToken(ж<ast.Node> previousToken, ж<ast.Node
                     if ((ast.NodeFlags)(node.Flags & ast.NodeFlagsReparsed) != 0) {
                         return comparisonLessThan;
                     }
-                    if (node.Pos() > previousToken.Value.End()) {
+                    if (node.Pos() > previousToken.End()) {
                         return comparisonGreaterThan;
                     }
-                    if (node.End() <= previousToken.Value.Pos()) {
+                    if (node.End() <= previousToken.Pos()) {
                         return comparisonLessThan;
                     }
                     return comparisonEqualTo;
@@ -574,17 +574,17 @@ public static ж<ast.Node> FindNextToken(ж<ast.Node> previousToken, ж<ast.Node
         if (ᏑfoundNode.ValueSlot != nil) {
             return Ꮡfind.ValueSlot(ᏑfoundNode.ValueSlot);
         }
-        nint startPos = previousToken.Value.End();
+        nint startPos = previousToken.End();
         if (startPos >= n.Pos() && startPos < n.End()) {
             var scannerΔ1 = scanner.GetScannerForSourceFile(@file, startPos);
             var token = scannerΔ1.Token();
             nint tokenFullStart = scannerΔ1.TokenFullStart();
             nint tokenEnd = scannerΔ1.TokenEnd();
             var flags = scannerΔ1.TokenFlags();
-            if (tokenFullStart == previousToken.Value.End()) {
+            if (tokenFullStart == previousToken.End()) {
                 return @file.GetOrCreateToken(token, tokenFullStart, tokenEnd, n, flags);
             }
-            throw panic(fmt.Sprintf("Expected to find next token at %d, got token %s at %d"u8, previousToken.Value.End(), token, tokenFullStart));
+            throw panic(fmt.Sprintf("Expected to find next token at %d, got token %s at %d"u8, previousToken.End(), token, tokenFullStart));
         }
         return default;
     };

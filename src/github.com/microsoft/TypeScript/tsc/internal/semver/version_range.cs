@@ -316,7 +316,7 @@ internal static (slice<versionComparator>, bool) parseComparator(@string op, @st
 
     if (!isWildcard(result.majorStr)) {
         switch (ᐧ) {
-        case {} when @operator == (comparatorOperator)("~"u8): {
+        case {} when @operator == "~"u8: {
             var first = new versionComparator(rangeGreaterThanEqual, result.version);
 
             Version secondVersion = default;
@@ -330,7 +330,7 @@ internal static (slice<versionComparator>, bool) parseComparator(@string op, @st
             comparatorsResult = [first, second];
             break;
         }
-        case {} when @operator == (comparatorOperator)("^"u8): {
+        case {} when @operator == "^"u8: {
             var first = new versionComparator(rangeGreaterThanEqual, result.version);
 
             Version secondVersion = default;
@@ -345,7 +345,7 @@ internal static (slice<versionComparator>, bool) parseComparator(@string op, @st
             comparatorsResult = [first, second];
             break;
         }
-        case {} when @operator == (comparatorOperator)("<"u8) || @operator == (comparatorOperator)(">="u8): {
+        case {} when @operator == "<"u8 || @operator == ">="u8: {
             var version = result.version;
             if (isWildcard(result.minorStr) || isWildcard(result.patchStr)) {
                 version.prerelease = ["0"];
@@ -355,7 +355,7 @@ internal static (slice<versionComparator>, bool) parseComparator(@string op, @st
             ];
             break;
         }
-        case {} when @operator == (comparatorOperator)("<="u8) || @operator == (comparatorOperator)(">"u8): {
+        case {} when @operator == "<="u8 || @operator == ">"u8: {
             var version = result.version;
             if (isWildcard(result.minorStr)) {
                 if (@operator == rangeLessThanEqual) {
@@ -382,7 +382,7 @@ internal static (slice<versionComparator>, bool) parseComparator(@string op, @st
             ];
             break;
         }
-        case {} when @operator == (comparatorOperator)("="u8) || @operator == (comparatorOperator)(""u8): {
+        case {} when @operator == "="u8 || @operator == ""u8: {
             @operator = rangeEqual;
 
             if (isWildcard(result.minorStr) || isWildcard(result.patchStr)) {

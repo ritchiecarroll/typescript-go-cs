@@ -50,14 +50,24 @@ internal static ж<ast.Node> visit⁔(/*this*/ ref ConstEnumInliningTransformer 
                         if (v.Abs() == v) {
                             replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity");
                         } else {
-                            replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity"));
+                            var evalᴛ1 = tx.Transformer.Factory();
+                            var evalᴛ2 = tx.Transformer.Factory();
+                            var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity");
+                            replacement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, evalᴛ3);
                         }
                     } else if (v.IsNaN()) {
                         replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("NaN");
                     } else if (v.Abs() == v) {
-                        replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(v.String(), ast.TokenFlagsNone);
+                        var evalᴛ4 = tx.Transformer.Factory();
+                        var evalᴛ5 = v.String();
+                        replacement = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ5, ast.TokenFlagsNone);
                     } else {
-                        replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(v.Abs().String(), ast.TokenFlagsNone));
+                        var evalᴛ6 = tx.Transformer.Factory();
+                        var evalᴛ7 = tx.Transformer.Factory();
+                        var evalᴛ8 = v.Abs();
+                        var evalᴛ9 = evalᴛ8.String();
+                        var evalᴛ10 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ9, ast.TokenFlagsNone);
+                        replacement = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, evalᴛ10);
                     }
                     break;
                 }
@@ -71,7 +81,10 @@ internal static ж<ast.Node> visit⁔(/*this*/ ref ConstEnumInliningTransformer 
                     } else if (!v.Negative) {
                         replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBigIntLiteral(v.Base10Value, ast.TokenFlagsNone);
                     } else {
-                        replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBigIntLiteral(v.Base10Value, ast.TokenFlagsNone));
+                        var evalᴛ11 = tx.Transformer.Factory();
+                        var evalᴛ12 = tx.Transformer.Factory();
+                        var evalᴛ13 = evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).NewBigIntLiteral(v.Base10Value, ast.TokenFlagsNone);
+                        replacement = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, evalᴛ13);
                     }
                     break;
                 }}

@@ -282,7 +282,9 @@ internal static slice<ж<ast.Symbol>> getContainersOfSymbol⁔(/*this*/ ж<Check
                 continue;
             }
             Ꮡc.checkExpressionCached(d.Parent.AsBinaryExpression().Left.Expression());
-            var sym = c.symbolNodeLinks.Get(d.Parent.AsBinaryExpression().Left.Expression()).resolvedSymbol;
+            var evalᴛ1 = d.Parent.AsBinaryExpression();
+            var evalᴛ2 = evalᴛ1.Left.Expression();
+            var sym = c.symbolNodeLinks.Get(evalᴛ2).resolvedSymbol;
             if (sym != nil && !slices.Contains(candidates, sym)) {
                 candidates = append(candidates, sym);
             }
@@ -588,7 +590,7 @@ internal static bool isAccessible⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbol
 internal static bool canQualifySymbol⁔(/*this*/ ж<Checker> Ꮡc, accessibleSymbolChainContext ctx, ж<ast.Symbol> ᏑsymbolFromSymbolTable, ast.SymbolFlags meaning) {
     ref var symbolFromSymbolTable = ref ᏑsymbolFromSymbolTable.DerefOrNull();
 
-    return !Ꮡc.needsQualification(ᏑsymbolFromSymbolTable, ctx.enclosingDeclaration, meaning) || len(Ꮡc.getAccessibleSymbolChainEx(new accessibleSymbolChainContext(symbolFromSymbolTable.Parent, ctx.enclosingDeclaration, getQualifiedLeftMeaning(meaning), ctx.useOnlyExternalAliasing, ctx.visitedSymbolTablesMap))) > 0;
+    return !Ꮡc.needsQualification(ᏑsymbolFromSymbolTable, ctx.enclosingDeclaration, meaning) || ((getQualifiedLeftMeaning(meaning)) is var evalᴛ1 && len(Ꮡc.getAccessibleSymbolChainEx(new accessibleSymbolChainContext(symbolFromSymbolTable.Parent, ctx.enclosingDeclaration, evalᴛ1, ctx.useOnlyExternalAliasing, ctx.visitedSymbolTablesMap))) > 0);
 }
 
 internal static bool needsQualification⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Symbol> symbol, ж<ast.Node> enclosingDeclaration, ast.SymbolFlags meaning) {
@@ -598,7 +600,7 @@ internal static bool needsQualification⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Sym
         if (!ok || res == nil) {
             return false;
         }
-        var symbolFromSymbolTable = Ꮡc.Value.getMergedSymbol(res);
+        var symbolFromSymbolTable = Ꮡc.getMergedSymbol(res);
         if (symbolFromSymbolTable == nil) {
             return false;
         }

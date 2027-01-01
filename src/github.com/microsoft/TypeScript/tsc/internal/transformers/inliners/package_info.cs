@@ -63,7 +63,7 @@ using System.Runtime.CompilerServices;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/inliners/constenum.go", "constenum.cs", "ABUsooKCgpSCpqKUgoKClIKCgpSCgpSUgoKClMa0goKClMiCgoKCgqaUxqaCgoKCgoKClIKClIKC")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/transformers/inliners/constenum.go", "constenum.cs", "ABUsooKCgpSCpqKUgoKClIKCgpSCgpTEgoKCtAAJBrSCgoKU+IKCgoKCppTGpoKCgoKCgoKUgoKUgoI=")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal.transformers;

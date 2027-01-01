@@ -29,7 +29,9 @@ partial struct parallelWorkGroup {
 internal static WorkGroup _ᴛ8ʗ = new parallelWorkGroupжWorkGroup(((ж<parallelWorkGroup>)nil));
 
 internal static void Queue⁔(/*this*/ ж<parallelWorkGroup> Ꮡw, Action fn) {
-    if (Ꮡw.Ꮡdone.Load()) {
+    ref var w = ref Ꮡw.DerefOrNull();
+
+    if (w.done.Load()) {
         throw panic("Queue called after RunAndWait returned");
     }
 
@@ -54,7 +56,7 @@ internal static WorkGroup _ᴛ9ʗ = new singleThreadedWorkGroupжWorkGroup(((ж<
 internal static void Queue⁔(/*this*/ ж<singleThreadedWorkGroup> Ꮡw, Action fn) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
     ref var w = ref Ꮡw.DerefOrNull();
 
-    if (Ꮡw.Ꮡdone.Load()) {
+    if (Ꮡw.done.Load()) {
         throw panic("Queue called after RunAndWait returned");
     }
 

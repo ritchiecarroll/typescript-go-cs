@@ -43,10 +43,12 @@ internal static ж<astꓸExpression> rewriteModuleSpecifier(ж<printer.EmitConte
 }
 
 internal static ж<astꓸStatement> createEmptyImports(ж<printer.NodeFactory> factory) {
+    var evalᴛ1 = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default);
+    var evalᴛ2 = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(evalᴛ1);
     return factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(
         nil,
         false,
-        factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(default)),
+        evalᴛ2,
         nil,
         nil);
 }
@@ -59,7 +61,8 @@ internal static ж<astꓸStringLiteralNode> getExternalModuleNameLiteral(ж<prin
             name = tryRenameExternalModule(ref (factory).DerefOrNull(), ref (moduleName).DerefOrNull(), ref sourceFile);
         }
         if (name == nil) {
-            name = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(moduleName.Text(), ast.TokenFlagsNone);
+            var evalᴛ1 = moduleName.Text();
+            name = factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ1, ast.TokenFlagsNone);
         }
         return name;
     }

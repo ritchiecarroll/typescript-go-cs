@@ -45,13 +45,19 @@ internal static ж<ast.Node> getCurrentFileNameExpression⁔(/*this*/ ref JSXTra
     if (tx.filenameDeclaration != nil) {
         return tx.filenameDeclaration.AsVariableDeclaration().Name();
     }
-    var d = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
-        tx.Transformer.Factory().NewUniqueNameEx("_jsxFileName", new printer.AutoGenerateOptions(
-            Flags: (printer.GeneratedIdentifierFlags)((nint)printer.GeneratedIdentifierFlagsOptimistic | (nint)printer.GeneratedIdentifierFlagsFileLevel)
-        )),
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = evalᴛ2.NewUniqueNameEx("_jsxFileName", new printer.AutoGenerateOptions(
+        Flags: (printer.GeneratedIdentifierFlags)((nint)printer.GeneratedIdentifierFlagsOptimistic | (nint)printer.GeneratedIdentifierFlagsFileLevel)
+    ));
+    var evalᴛ4 = tx.Transformer.Factory();
+    var evalᴛ5 = tx.currentSourceFile.FileName();
+    var evalᴛ6 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ5, ast.TokenFlagsNone);
+    var d = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
+        evalᴛ3,
         nil,
         nil,
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(tx.currentSourceFile.FileName(), ast.TokenFlagsNone));
+        evalᴛ6);
     tx.filenameDeclaration = d;
     return d.AsVariableDeclaration().Name();
 }
@@ -94,7 +100,10 @@ internal static partial ж<ast.Node> getImplicitImportForName⁔(/*this*/ ref JS
     var generatedName = tx.Transformer.Factory().NewUniqueNameEx("_"u8 + name, new printer.AutoGenerateOptions(
         Flags: (printer.GeneratedIdentifierFlags)((UntypedInt)(printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsFileLevel) | (nint)printer.GeneratedIdentifierFlagsAllowNameSubstitution)
     ));
-    var specifier = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), generatedName);
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name);
+    var specifier = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, evalᴛ3, generatedName);
     tx.emitResolver.SetReferencedImportDeclaration(generatedName, specifier);
     existing[name] = specifier;
     return specifier.Name();
@@ -229,9 +238,14 @@ internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<JSXTransformer> Ꮡt
     var statements = visited.Statements();
     var statementsUpdated = false;
     if (tx.filenameDeclaration != nil) {
-        statements = Ꮡtx.insertStatementAfterCustomPrologue(statements, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
-            Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([tx.filenameDeclaration]),
-            ast.NodeFlagsConst)));
+        var evalᴛ1 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ3 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ4 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([tx.filenameDeclaration]);
+        var evalᴛ5 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
+            evalᴛ4,
+            ast.NodeFlagsConst);
+        statements = Ꮡtx.insertStatementAfterCustomPrologue(statements, evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, evalᴛ5));
         statementsUpdated = true;
     }
 
@@ -244,10 +258,20 @@ internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<JSXTransformer> Ꮡt
             var rangeᴛ1 = new golib.RangeFuncState();
             seqᴛ1([GoFunc("(*JSXTransformer).visitSourceFile-range1")] (@string importSource, map<@string, ж<ast.Node>> importSpecifiersMap) => {
                 rangeᴛ1.Enter();
-                var s = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportDeclaration(
+                var evalᴛ6 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ7 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ8 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ9 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ10 = getSortedSpecifiers(importSpecifiersMap);
+                var evalᴛ11 = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(evalᴛ10);
+                var evalᴛ12 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedImports(evalᴛ11);
+                var evalᴛ13 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportClause(ast.KindUnknown, nil, evalᴛ12);
+                var evalᴛ14 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ15 = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(importSource, ast.TokenFlagsNone);
+                var s = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportDeclaration(
                     nil,
-                    Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportClause(ast.KindUnknown, nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedImports(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(getSortedSpecifiers(importSpecifiersMap)))),
-                    Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(importSource, ast.TokenFlagsNone),
+                    evalᴛ13,
+                    evalᴛ15,
                     nil);
                 ast.SetParentInChildren(s);
                 ᏑnewStatements.ValueSlot = append(ᏑnewStatements.ValueSlot, s);
@@ -269,18 +293,41 @@ internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<JSXTransformer> Ꮡt
                 var sorted = getSortedSpecifiers(importSpecifiersMap);
                 var asBindingElems = new slice<ж<ast.Node>>(0, len(sorted));
                 foreach (var (_, elem) in range(sorted)) {
-                    asBindingElems = append(asBindingElems, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingElement(nil, elem.PropertyName(), elem.AsImportSpecifier().Name(), nil));
+                    var evalᴛ16 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                    var evalᴛ17 = elem.PropertyName();
+                    var evalᴛ18 = elem.AsImportSpecifier();
+                    var evalᴛ19 = evalᴛ18.Name();
+                    asBindingElems = append(asBindingElems, evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingElement(nil, evalᴛ17, evalᴛ19, nil));
                 }
-                var s = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
-                    Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindObjectBindingPattern, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(asBindingElems)),
+                var evalᴛ20 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ21 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ22 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ23 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ24 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ25 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ26 = evalᴛ25.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(asBindingElems);
+                var evalᴛ27 = evalᴛ24.of(printer.NodeFactory.ᏑΔNodeFactory).NewBindingPattern(ast.KindObjectBindingPattern, evalᴛ26);
+                var evalᴛ28 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ29 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ30 = evalᴛ29.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("require");
+                var evalᴛ31 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ32 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+                var evalᴛ33 = evalᴛ32.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(importSource, ast.TokenFlagsNone);
+                var evalᴛ34 = evalᴛ31.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ33]));
+                var evalᴛ35 = evalᴛ28.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
+                    evalᴛ30,
                     nil,
                     nil,
-                    Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
-                        Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("require"),
-                        nil,
-                        nil,
-                        Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(importSource, ast.TokenFlagsNone)])), ast.NodeFlagsNone))
-                ])), ast.NodeFlagsConst));
+                    evalᴛ34, ast.NodeFlagsNone);
+                var evalᴛ36 = evalᴛ23.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
+                    evalᴛ27,
+                    nil,
+                    nil,
+                    evalᴛ35);
+                var evalᴛ37 = evalᴛ22.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ36
+                ]));
+                var evalᴛ38 = evalᴛ21.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ37, ast.NodeFlagsConst);
+                var s = evalᴛ20.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, evalᴛ38);
                 ast.SetParentInChildren(s);
                 ᏑnewStatements.ValueSlot = append(ᏑnewStatements.ValueSlot, s);
                 return rangeᴛ2.Continue();
@@ -294,7 +341,10 @@ internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ж<JSXTransformer> Ꮡt
     }
 
     if (statementsUpdated) {
-        visited = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSourceFile(Ꮡfile, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(statements), @file.EndOfFileToken);
+        var evalᴛ39 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ40 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ41 = evalᴛ40.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(statements);
+        visited = evalᴛ39.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSourceFile(Ꮡfile, evalᴛ41, @file.EndOfFileToken);
     }
 
     tx.currentSourceFile = default;
@@ -345,7 +395,10 @@ internal static ж<ast.Node> convertJsxChildrenToChildrenPropObject⁔(/*this*/ 
     if (prop == nil) {
         return default;
     }
-    return Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([prop]), false);
+    var evalᴛ1 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([prop]);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false);
 }
 
 internal static ж<ast.Node> transformJsxChildToExpression⁔(/*this*/ ж<JSXTransformer> Ꮡtx, ж<ast.Node> node) { GoFrame ᒐ = default; try {
@@ -364,7 +417,10 @@ internal static ж<ast.Node> convertJsxChildrenToChildrenPropAssignment⁔(/*thi
         if (result == nil) {
             return default;
         }
-        return Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("children"), nil, nil, result);
+        var evalᴛ1 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("children");
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ3, nil, nil, result);
     }
     var results = new slice<ж<ast.Node>>(0, len(nonWhitespceChildren));
     foreach (var (_, child) in range(nonWhitespceChildren)) {
@@ -378,7 +434,14 @@ internal static ж<ast.Node> convertJsxChildrenToChildrenPropAssignment⁔(/*thi
     if (len(results) == 0) {
         return default;
     }
-    return Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("children"), nil, nil, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(results), false));
+    var evalᴛ4 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ5 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("children");
+    var evalᴛ7 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ8 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ9 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(results);
+    var evalᴛ10 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ9, false);
+    return evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ6, nil, nil, evalᴛ10);
 }
 
 internal static ж<ast.Node> getTagName⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> Ꮡnode) {
@@ -389,10 +452,18 @@ internal static ж<ast.Node> getTagName⁔(/*this*/ ref JSXTransformer tx, ж<as
     } else if (ast.IsJsxOpeningLikeElement(Ꮡnode)) {
         var tagName = node.TagName();
         if (ast.IsIdentifier(tagName) && scanner.IsIntrinsicJsxName(tagName.Text())) {
-            return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(tagName.Text(), ast.TokenFlagsNone);
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tagName.Text();
+            return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ2, ast.TokenFlagsNone);
         } else if (ast.IsJsxNamespacedName(tagName)) {
-            return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(
-                tagName.AsJsxNamespacedName().Namespace.Text() + ":"u8 + tagName.AsJsxNamespacedName().Name().Text(), ast.TokenFlagsNone);
+            var evalᴛ3 = tx.Transformer.Factory();
+            var evalᴛ4 = tagName.AsJsxNamespacedName();
+            var evalᴛ5 = evalᴛ4.Namespace.Text();
+            var evalᴛ6 = tagName.AsJsxNamespacedName();
+            var evalᴛ7 = evalᴛ6.Name();
+            var evalᴛ8 = evalᴛ7.Text();
+            return evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(
+                evalᴛ5 + ":"u8 + evalᴛ8, ast.TokenFlagsNone);
         } else {
             return tx.Transformer.Factory().CreateExpressionFromEntityName(tagName);
         }
@@ -429,7 +500,10 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementJSX⁔(/*this*/ ж<JSXTra
         if (childrenProp != nil) {
             objectChildren = append(objectChildren, childrenProp);
         }
-        @object = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(objectChildren), false);
+        var evalᴛ1 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(objectChildren);
+        @object = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false);
     }
     return tx.visitJsxOpeningLikeElementOrFragmentJSX(
         tagName,
@@ -442,7 +516,11 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementJSX⁔(/*this*/ ж<JSXTra
 internal static ж<ast.Node> transformJsxAttributesToObjectProps⁔(/*this*/ ref JSXTransformer tx, slice<ж<ast.Node>> attrs, ж<ast.Node> childrenProp) {
     var target = tx.compilerOptions.GetEmitScriptTarget();
     if (target >= core.ScriptTargetES2018) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tx.transformJsxAttributesToProps(attrs, childrenProp)), false);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = tx.transformJsxAttributesToProps(attrs, childrenProp);
+        var evalᴛ4 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(evalᴛ3);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ4, false);
     }
     return tx.transformJsxAttributesToExpression(attrs, childrenProp);
 }
@@ -478,7 +556,10 @@ internal static ж<ast.Node> transformJsxAttributesToExpression⁔(/*this*/ ref 
     (expressions, _) = tx.combinePropertiesIntoNewExpression(expressions, properties);
 
     if (len(expressions) > 0 && !ast.IsObjectLiteralExpression(expressions[0])) {
-        expressions = appendꓸꓸꓸ(slice<ж<astꓸExpression>>([tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), false)]), expressions);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        expressions = appendꓸꓸꓸ(slice<ж<astꓸExpression>>([evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false)]), expressions);
     }
 
     if (len(expressions) == 1) {
@@ -491,7 +572,10 @@ internal static (slice<ж<astꓸExpression>>, slice<ж<astꓸObjectLiteralElemen
     if (len(props) == 0) {
         return (expressions, props);
     }
-    var newObj = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(props), false);
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(props);
+    var newObj = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false);
     expressions = append(expressions, newObj);
     return (expressions, default);
 }
@@ -528,7 +612,10 @@ internal static partial slice<ж<ast.Node>> transformJsxSpreadAttributesToProps�
         var (res, _) = tx.Transformer.Visitor().VisitSlice(node.Expression.Properties());
         return res;
     }
-    return slice<ж<ast.Node>>([tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSpreadAssignment(tx.Transformer.Visitor().Visit(node.Expression))]);
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.Visit(node.Expression);
+    return slice<ж<ast.Node>>([evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewSpreadAssignment(evalᴛ3)]);
 }
 
 internal static ж<ast.Node> transformJsxAttributeToObjectLiteralElement⁔(/*this*/ ref JSXTransformer tx, ж<ast.JsxAttribute> Ꮡnode) {
@@ -550,8 +637,14 @@ internal static ж<ast.Node> getAttributeName⁔(/*this*/ ref JSXTransformer tx,
         }
         return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(text, ast.TokenFlagsNone);
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(
-        name.AsJsxNamespacedName().Namespace.Text() + ":"u8 + name.AsJsxNamespacedName().Name().Text(), ast.TokenFlagsNone);
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = name.AsJsxNamespacedName();
+    var evalᴛ3 = evalᴛ2.Namespace.Text();
+    var evalᴛ4 = name.AsJsxNamespacedName();
+    var evalᴛ5 = evalᴛ4.Name();
+    var evalᴛ6 = evalᴛ5.Text();
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(
+        evalᴛ3 + ":"u8 + evalᴛ6, ast.TokenFlagsNone);
 }
 
 internal static partial ж<ast.Node> transformJsxAttributeInitializer⁔(/*this*/ ref JSXTransformer tx, ж<ast.Node> Ꮡnode) {
@@ -561,7 +654,11 @@ internal static partial ж<ast.Node> transformJsxAttributeInitializer⁔(/*this*
         return tx.Transformer.Factory().NewTrueExpression();
     }
     if (node.Kind == ast.KindStringLiteral) {
-        var res = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(decodeEntities(node.Text()), node.AsStringLiteral().TokenFlags);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = node.Text();
+        var evalᴛ3 = decodeEntities(evalᴛ2);
+        var evalᴛ4 = node.AsStringLiteral();
+        var res = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ3, evalᴛ4.TokenFlags);
         res.Loc = node.Loc;
         res.AsStringLiteral().TokenFlags = node.AsStringLiteral().TokenFlags;
         return res;
@@ -606,16 +703,42 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementOrFragmentJSX⁔(/*this*/
                 args = append(args, tx.Transformer.Factory().NewFalseExpression());
             }
             var (line, col) = scanner.GetECMALineAndUTF16CharacterOfPosition(new ast.SourceFileжSourceFileLike(originalFile.AsSourceFile()), location.Pos());
-            args = append(args, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("fileName"), nil, nil, tx.getCurrentFileNameExpression()),
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("lineNumber"), nil, nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(strconv.FormatInt((int64)(line + 1), 10), ast.TokenFlagsNone)),
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("columnNumber"), nil, nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(strconv.FormatInt((int64)col + 1, 10), ast.TokenFlagsNone))
-            ])), false));
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Factory();
+            var evalᴛ3 = tx.Transformer.Factory();
+            var evalᴛ4 = tx.Transformer.Factory();
+            var evalᴛ5 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("fileName");
+            var evalᴛ6 = tx.getCurrentFileNameExpression();
+            var evalᴛ7 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ5, nil, nil, evalᴛ6);
+            var evalᴛ8 = tx.Transformer.Factory();
+            var evalᴛ9 = tx.Transformer.Factory();
+            var evalᴛ10 = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("lineNumber");
+            var evalᴛ11 = tx.Transformer.Factory();
+            var evalᴛ12 = strconv.FormatInt((int64)(line + 1), 10);
+            var evalᴛ13 = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ12, ast.TokenFlagsNone);
+            var evalᴛ14 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ10, nil, nil, evalᴛ13);
+            var evalᴛ15 = tx.Transformer.Factory();
+            var evalᴛ16 = tx.Transformer.Factory();
+            var evalᴛ17 = evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("columnNumber");
+            var evalᴛ18 = tx.Transformer.Factory();
+            var evalᴛ19 = strconv.FormatInt((int64)col + 1, 10);
+            var evalᴛ20 = evalᴛ18.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ19, ast.TokenFlagsNone);
+            var evalᴛ21 = evalᴛ15.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ17, nil, nil, evalᴛ20);
+            var evalᴛ22 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+                evalᴛ7,
+                evalᴛ14,
+                evalᴛ21
+            ]));
+            args = append(args, evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ22, false));
             args = append(args, tx.Transformer.Factory().NewThisExpression());
         }
     }
 
-    var element = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(tx.getJsxFactoryCallee(isStaticChildren), nil, nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(args), ast.NodeFlagsNone);
+    var evalᴛ23 = tx.Transformer.Factory();
+    var evalᴛ24 = tx.getJsxFactoryCallee(isStaticChildren);
+    var evalᴛ25 = tx.Transformer.Factory();
+    var evalᴛ26 = evalᴛ25.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(args);
+    var element = evalᴛ23.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(evalᴛ24, nil, nil, evalᴛ26, ast.NodeFlagsNone);
     element.Loc = location;
 
     if (tx.inJsxChild) {
@@ -637,7 +760,10 @@ internal static ж<ast.Node> visitJsxOpeningFragmentJSX⁔(/*this*/ ж<JSXTransf
         }
     }
     if (childrenProps == nil) {
-        childrenProps = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]), false);
+        var evalᴛ1 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        childrenProps = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ3, false);
     }
     return tx.visitJsxOpeningLikeElementOrFragmentJSX(
         tx.getImplicitJsxFragmentReference(),
@@ -669,7 +795,10 @@ internal static ж<ast.Node> createJsxFactoryExpressionFromEntityName⁔(/*this*
 
     if (ast.IsQualifiedName(Ꮡe)) {
         var left = tx.createJsxFactoryExpressionFromEntityName(e.AsQualifiedName().Left, parent);
-        var right = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(e.AsQualifiedName().Right.Text());
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = e.AsQualifiedName();
+        var evalᴛ3 = evalᴛ2.Right.Text();
+        var right = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(evalᴛ3);
         return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(left, nil, right, ast.NodeFlagsNone);
     }
     return tx.createReactNamespace(e.Text(), parent);
@@ -679,10 +808,14 @@ internal static ж<ast.Node> createJsxPseudoFactoryExpression⁔(/*this*/ ref JS
     if (e != nil) {
         return tx.createJsxFactoryExpressionFromEntityName(e, parent);
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-        tx.createReactNamespace(tx.compilerOptions.ReactNamespace, parent),
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.createReactNamespace(tx.compilerOptions.ReactNamespace, parent);
+    var evalᴛ3 = tx.Transformer.Factory();
+    var evalᴛ4 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(target);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+        evalᴛ2,
         nil,
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(target),
+        evalᴛ4,
         ast.NodeFlagsNone);
 }
 
@@ -740,11 +873,14 @@ internal static ж<ast.Node> visitJsxOpeningLikeElementCreateElement⁔(/*this*/
     args = append(args, objectProperties);
     args = appendꓸꓸꓸ(args, newChildren);
 
-    var result = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
+    var evalᴛ1 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(args);
+    var result = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
         callee,
         nil,
         nil,
-        Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(args),
+        evalᴛ3,
         ast.NodeFlagsNone);
     result.Loc = location;
 
@@ -782,11 +918,14 @@ internal static ж<ast.Node> visitJsxOpeningFragmentCreateElement⁔(/*this*/ ж
     args = append(args, Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindNullKeyword));
     args = appendꓸꓸꓸ(args, newChildren);
 
-    var result = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
+    var evalᴛ1 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(args);
+    var result = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
         callee,
         nil,
         nil,
-        Ꮡtx.of(JSXTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(args),
+        evalᴛ3,
         ast.NodeFlagsNone);
     result.Loc = location;
 

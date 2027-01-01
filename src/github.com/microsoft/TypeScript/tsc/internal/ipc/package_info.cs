@@ -178,7 +178,7 @@ partial class ipcᴛAsyncConn {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void closePendingCallsLocked(this ref AsyncConn c) => ipc_package.closePendingCallsLocked⁔(ref c);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void handleResponse(this ж<AsyncConn> Ꮡc, ж<Message> Ꮡmsg) => ipc_package.handleResponse⁔(Ꮡc, Ꮡmsg);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*retErr*/ handleRequest(this ж<AsyncConn> Ꮡc, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleRequest⁔(Ꮡc, ctx, Ꮡmsg);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void handleNotification(this ref AsyncConn c, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleNotification⁔(ref c, ctx, Ꮡmsg);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static void handleNotification(this ref AsyncConn c, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleNotification⁔(ref c, ctx, Ꮡmsg);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (jsontext.Value, error) Call(this ж<AsyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Call⁔(Ꮡc, ctx, method, @params);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Notify(this ж<AsyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Notify⁔(Ꮡc, ctx, method, @params);
 }
@@ -190,9 +190,9 @@ partial class ipcᴛJSONRPCProtocol {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error WriteError(this ref JSONRPCProtocol p, ж<jsonrpc.ID> Ꮡid, ж<jsonrpc.ResponseError> ᏑrespErr) => ipc_package.WriteError⁔(ref p, Ꮡid, ᏑrespErr);
 }
 partial class ipcᴛPipeTransport {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (io.ReadWriteCloser, error) Accept(this ref PipeTransport t) => ipc_package.Accept⁔(ref t);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Close(this ref PipeTransport t) => ipc_package.Close⁔(ref t);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Path(this ref PipeTransport t) => ipc_package.Path⁔(ref t);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (io.ReadWriteCloser, error) Accept(this ref PipeTransport t) => ipc_package.Accept⁔(ref t);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Close(this ref PipeTransport t) => ipc_package.Close⁔(ref t);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string Path(this ref PipeTransport t) => ipc_package.Path⁔(ref t);
 }
 partial class ipcᴛStdioTransport {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (io.ReadWriteCloser, error) Accept(this ref StdioTransport t) => ipc_package.Accept⁔(ref t);
@@ -202,12 +202,12 @@ partial class ipcᴛSyncConn {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetCollectTiming(this ref SyncConn c, bool enabled) => ipc_package.SetCollectTiming⁔(ref c, enabled);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Run(this ж<SyncConn> Ꮡc, context.Context ctx) => ipc_package.Run⁔(Ꮡc, ctx);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*retErr*/ handleRequest(this ж<SyncConn> Ꮡc, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleRequest⁔(Ꮡc, ctx, Ꮡmsg);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void handleNotification(this ref SyncConn c, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleNotification⁔(ref c, ctx, Ꮡmsg);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static void handleNotification(this ref SyncConn c, context.Context ctx, ж<Message> Ꮡmsg) => ipc_package.handleNotification⁔(ref c, ctx, Ꮡmsg);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (jsontext.Value, error) Call(this ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Call⁔(Ꮡc, ctx, method, @params);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Notify(this ж<SyncConn> Ꮡc, context.Context ctx, @string method, any @params) => ipc_package.Notify⁔(Ꮡc, ctx, method, @params);
 }
 partial class ipcᴛstdioConn {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref stdioConn c) => ipc_package.Close⁔(ref c);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error Close(this ref stdioConn c) => ipc_package.Close⁔(ref c);
 }
 partial class ipcᴛtimingCollector {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void record(this ж<timingCollector> Ꮡc, @string method, time.Duration d) => ipc_package.record⁔(Ꮡc, method, d);

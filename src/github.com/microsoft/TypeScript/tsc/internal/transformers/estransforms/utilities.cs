@@ -188,55 +188,75 @@ internal static ж<ast.Node> createSuperAccessVariableStatement⁔(/*this*/ ж<s
         rangeᴛ1.Enter();
         slice<ж<ast.Node>> descriptorProperties = default;
 
+        var evalᴛ1 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword);
+        var evalᴛ2 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name);
         var getterBody = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword), nil,
-            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), ast.NodeFlagsNone);
+            evalᴛ1, nil,
+            evalᴛ2, ast.NodeFlagsNone);
+        var evalᴛ3 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+        var evalᴛ4 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken);
         var getterArrow = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
             nil, nil,
-            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]),
+            evalᴛ3,
             nil, nil,
-            fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
+            evalᴛ4,
             getterBody);
-        var getter = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("get"), nil, nil, getterArrow);
+        var evalᴛ5 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("get");
+        var getter = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ5, nil, nil, getterArrow);
         descriptorProperties = append(descriptorProperties, getter);
 
         if (Ꮡs.Value.hasSuperPropertyAssignment) {
-            var vParam = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(nil, nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("v"), nil, nil, nil);
+            var evalᴛ6 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("v");
+            var vParam = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(nil, nil, evalᴛ6, nil, nil, nil);
+            var evalᴛ7 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword);
+            var evalᴛ8 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name);
             var superProp = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindSuperKeyword), nil,
-                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), ast.NodeFlagsNone);
+                evalᴛ7, nil,
+                evalᴛ8, ast.NodeFlagsNone);
             var assignExpr = fʗ1.NewAssignmentExpression(superProp, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("v"));
+            var evalᴛ9 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([vParam]);
+            var evalᴛ10 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken);
             var setterArrow = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrowFunction(
                 nil, nil,
-                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([vParam]),
+                evalᴛ9,
                 nil, nil,
-                fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindEqualsGreaterThanToken),
+                evalᴛ10,
                 assignExpr);
-            var setter = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("set"), nil, nil, setterArrow);
+            var evalᴛ11 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("set");
+            var setter = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ11, nil, nil, setterArrow);
             descriptorProperties = append(descriptorProperties, setter);
         }
 
-        var descriptor = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(descriptorProperties), false);
-        var accessor = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name), nil, nil, descriptor);
+        var evalᴛ12 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(descriptorProperties);
+        var descriptor = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ12, false);
+        var evalᴛ13 = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name);
+        var accessor = fʗ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ13, nil, nil, descriptor);
         Ꮡaccessors.ValueSlot = append(Ꮡaccessors.ValueSlot, accessor);
         return rangeᴛ1.Continue();
     });
     rangeᴛ1.Exit();
 
-    var descriptorsObject = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(accessors), true);
+    var evalᴛ14 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(accessors);
+    var descriptorsObject = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ14, true);
 
+    var evalᴛ15 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object");
+    var evalᴛ16 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("create");
+    var evalᴛ17 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+        evalᴛ15, nil,
+        evalᴛ16, ast.NodeFlagsNone);
+    var evalᴛ18 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindNullKeyword);
+    var evalᴛ19 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ18,
+        descriptorsObject
+    ]));
     var objectCreateCall = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Object"), nil,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("create"), ast.NodeFlagsNone), nil, nil,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindNullKeyword),
-            descriptorsObject
-        ])),
+        evalᴛ17, nil, nil,
+        evalᴛ19,
         ast.NodeFlagsNone);
 
     var decl = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(s.superBinding, nil, nil, objectCreateCall);
-    var declList = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([decl]), ast.NodeFlagsConst);
+    var evalᴛ20 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([decl]);
+    var declList = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ20, ast.NodeFlagsConst);
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, declList);
 }
 
@@ -286,10 +306,12 @@ internal static ж<ast.Node> createAccessorPropertyBackingField(ж<printer.NodeF
     ref var f = ref Ꮡf.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
+    var evalᴛ1 = node.Name();
+    var evalᴛ2 = f.NewGeneratedPrivateNameForNodeEx(evalᴛ1, new printer.AutoGenerateOptions(Suffix: "_accessor_storage"));
     return Ꮡf.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
         Ꮡnode,
         modifiers,
-        f.NewGeneratedPrivateNameForNodeEx(node.Name(), new printer.AutoGenerateOptions(Suffix: "_accessor_storage")),
+        evalᴛ2,
         nil,
         nil,
         initializer);

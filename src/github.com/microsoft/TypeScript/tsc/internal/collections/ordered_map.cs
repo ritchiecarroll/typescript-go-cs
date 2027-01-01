@@ -105,12 +105,12 @@ internal static (V, bool) Delete⁔<K, V>(/*this*/ ref OrderedMap<K, V> m, K key
     nint i = slices.Index(m.keys, key);
     if (i == 0) {
         K zero = builtin.GoZero<K>();
-        m.keys[0] = zero.ΔCopy();
+        assign(ref m.keys[0], zero);
         m.keys = m.keys[1..];
     } else {
         nint end = len(m.keys) - 1; if (i == end) {
             K zero = builtin.GoZero<K>();
-            m.keys[end] = zero.ΔCopy();
+            assign(ref m.keys[end], zero);
             m.keys = m.keys.slice(0, end);
         } else {
             m.keys = slices.Delete<slice<K>, K>(m.keys, i, i + 1);
@@ -290,7 +290,7 @@ public static void DiffOrderedMapsFunc<K, V>(ж<OrderedMap<K, V>> m1, ж<Ordered
         k = k.ΔCopy();
         v2 = v2.ΔCopy();
         rangeᴛ1.Enter();
-        var (_, ok) = m1.Value.Get(k); if (!ok) {
+        var (_, ok) = m1.Get(k); if (!ok) {
             onAdded(k, v2);
         }
         return rangeᴛ1.Continue();
@@ -303,7 +303,7 @@ public static void DiffOrderedMapsFunc<K, V>(ж<OrderedMap<K, V>> m1, ж<Ordered
         k = k.ΔCopy();
         v1 = v1.ΔCopy();
         rangeᴛ2.Enter();
-        var (v2, ok) = m2.Value.Get(k); if (ok) {
+        var (v2, ok) = m2.Get(k); if (ok) {
             if (!equalValues(v1, v2)) {
                 onModified(k, v1, v2);
             }

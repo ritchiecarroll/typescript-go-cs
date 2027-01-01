@@ -107,9 +107,9 @@ public static partial class errgroup_package
 // <MethodForwarders>
 partial class errgroupᴛGroup {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void done(this ж<Group> Ꮡg) => errgroup_package.done⁔(Ꮡg);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Wait(this ж<Group> Ꮡg) => errgroup_package.Wait⁔(Ꮡg);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Go(this ж<Group> Ꮡg, Func<error> f) => errgroup_package.Go⁔(Ꮡg, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool TryGo(this ж<Group> Ꮡg, Func<error> f) => errgroup_package.TryGo⁔(Ꮡg, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Wait(this ж<Group> Ꮡg) => errgroup_package.Wait⁔(Ꮡg);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static void Go(this ж<Group> Ꮡg, Func<error> f) => errgroup_package.Go⁔(Ꮡg, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool TryGo(this ж<Group> Ꮡg, Func<error> f) => errgroup_package.TryGo⁔(Ꮡg, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetLimit(this ref Group g, nint n) => errgroup_package.SetLimit⁔(ref g, n);
 }
 // </MethodForwarders>

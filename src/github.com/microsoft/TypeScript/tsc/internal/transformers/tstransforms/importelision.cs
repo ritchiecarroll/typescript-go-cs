@@ -109,7 +109,12 @@ internal static ж<ast.Node> visit⁔(/*this*/ ref ImportElisionTransformer tx, 
                 return default;
             }
         }
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateExportDeclaration(n, nil, false, exportClause, tx.Transformer.Visitor().VisitNode((~n).ModuleSpecifier), tx.Transformer.Visitor().VisitNode((~n).Attributes));
+        var evalᴛ8 = tx.Transformer.Factory();
+        var evalᴛ9 = tx.Transformer.Visitor();
+        var evalᴛ10 = evalᴛ9.VisitNode((~n).ModuleSpecifier);
+        var evalᴛ11 = tx.Transformer.Visitor();
+        var evalᴛ12 = evalᴛ11.VisitNode((~n).Attributes);
+        return evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateExportDeclaration(n, nil, false, exportClause, evalᴛ10, evalᴛ12);
     }
     case var ᴛ when ᴛ == ast.KindNamedExports: {
         var n = node.AsNamedExports();

@@ -130,14 +130,14 @@ internal static void ParseInputOutputNames⁔(/*this*/ ж<ParsedCommandLine> Ꮡ
         var sourceToOutputʗ1 = sourceToOutput;
         seqᴛ1([GoFunc("(*ParsedCommandLine).ParseInputOutputNames.func1-range1")] (@string outputDts, @string source) => {
             rangeᴛ1.Enter();
-            tspath.Path path = tspath.ToPath(source, Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames());
+            tspath.Path path = tspath.ToPath(source, Ꮡp.GetCurrentDirectory(), Ꮡp.UseCaseSensitiveFileNames());
             var projectReference = Ꮡ(new SourceOutputAndProjectReference(
                 Source: source,
                 OutputDts: outputDts,
                 Resolved: Ꮡp
             ));
             if (outputDts != ""u8) {
-                outputDtsToSourceʗ1[tspath.ToPath(outputDts, Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames())] = projectReference;
+                outputDtsToSourceʗ1[tspath.ToPath(outputDts, Ꮡp.GetCurrentDirectory(), Ꮡp.UseCaseSensitiveFileNames())] = projectReference;
             }
             sourceToOutputʗ1[path] = projectReference;
             return rangeᴛ1.Continue();
@@ -154,8 +154,8 @@ internal static @string CommonSourceDirectory⁔(/*this*/ ж<ParsedCommandLine> 
     Ꮡp.ᏑcommonSourceDirectoryOnce.Do([GoFunc("(*ParsedCommandLine).CommonSourceDirectory.func1")] () => {
         var files = [GoFunc("(*ParsedCommandLine).CommonSourceDirectory.func1.1")] () => core.Filter(Ꮡp.Value.ParsedConfig.FileNames, [GoFunc("(*ParsedCommandLine).CommonSourceDirectory.func1.1.1")] (@string @file) => !(Ꮡp.Value.ParsedConfig.CompilerOptions.NoEmitForJsFiles.IsTrue() && tspath.HasJSFileExtension(@file)) && !tspath.IsDeclarationFileName(@file));
 
-        var evalᴛ1 = Ꮡp.Value.GetCurrentDirectory();
-        var evalᴛ2 = Ꮡp.Value.UseCaseSensitiveFileNames();
+        var evalᴛ1 = Ꮡp.GetCurrentDirectory();
+        var evalᴛ2 = Ꮡp.UseCaseSensitiveFileNames();
         Ꮡp.Value.commonSourceDirectory = outputpaths.GetCommonSourceDirectory(
             Ꮡp.Value.ParsedConfig.CompilerOptions,
             files,
@@ -338,7 +338,7 @@ internal static map<tspath.Path, @string> FileNamesByPath⁔(/*this*/ ж<ParsedC
     Ꮡp.ᏑfileNamesByPathOnce.Do([GoFunc("(*ParsedCommandLine).FileNamesByPath.func1")] () => {
         Ꮡp.Value.fileNamesByPath = new map<tspath.Path, @string>(len(Ꮡp.Value.ParsedConfig.FileNames));
         foreach (var (_, fileName) in range(Ꮡp.Value.ParsedConfig.FileNames)) {
-            tspath.Path path = tspath.ToPath(fileName, Ꮡp.Value.GetCurrentDirectory(), Ꮡp.Value.UseCaseSensitiveFileNames());
+            tspath.Path path = tspath.ToPath(fileName, Ꮡp.GetCurrentDirectory(), Ꮡp.UseCaseSensitiveFileNames());
             Ꮡp.Value.fileNamesByPath[path] = fileName;
         }
     });

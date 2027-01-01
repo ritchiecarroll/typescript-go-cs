@@ -21,22 +21,22 @@ internal static readonly ж<atomic.Uint64> ᏑnextSymbolId = new StaticBox<atomi
 internal static ref atomic.Uint64 nextSymbolId => ref ((StaticBox<atomic.Uint64>)ᏑnextSymbolId).ValueSlot;
 
 public static NodeId GetNodeId(ж<Node> node) {
-    var id = node.Ꮡid.Load();
+    var id = node.id.Load();
     if (id == 0) {
         id = ᏑnextNodeId.Add(1);
-        if (!node.Ꮡid.CompareAndSwap(0, id)) {
-            id = node.Ꮡid.Load();
+        if (!node.id.CompareAndSwap(0, id)) {
+            id = node.id.Load();
         }
     }
     return (NodeId)id;
 }
 
 public static SymbolId GetSymbolId(ж<Symbol> symbol) {
-    var id = symbol.Ꮡid.Load();
+    var id = symbol.id.Load();
     if (id == 0) {
         id = ᏑnextSymbolId.Add(1);
-        if (!symbol.Ꮡid.CompareAndSwap(0, id)) {
-            id = symbol.Ꮡid.Load();
+        if (!symbol.id.CompareAndSwap(0, id)) {
+            id = symbol.id.Load();
         }
     }
     return (SymbolId)id;

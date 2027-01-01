@@ -39,7 +39,7 @@ internal static slice<T> NewSlice1⁔<T>(/*this*/ ref Arena<T> a, T t) {
     t = t.ΔCopy();
 
     var Δslice = a.NewSlice(1);
-    Δslice[0] = t.ΔCopy();
+    assign(ref Δslice[0], t);
     return Δslice;
 }
 

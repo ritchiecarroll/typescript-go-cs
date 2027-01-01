@@ -122,17 +122,17 @@ public static partial class iovfs_package
 // <MethodForwarders>
 partial class iovfsᴛioFS {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool UseCaseSensitiveFileNames(this ref ioFS vfs) => iovfs_package.UseCaseSensitiveFileNames⁔(ref vfs);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool DirectoryExists(this ref ioFS vfs, @string path) => iovfs_package.DirectoryExists⁔(ref vfs, path);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool FileExists(this ref ioFS vfs, @string path) => iovfs_package.FileExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static bool DirectoryExists(this ref ioFS vfs, @string path) => iovfs_package.DirectoryExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static bool FileExists(this ref ioFS vfs, @string path) => iovfs_package.FileExists⁔(ref vfs, path);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static vfs.Entries GetAccessibleEntries(this ref ioFS vfsΔ1, @string path) => iovfs_package.GetAccessibleEntries⁔(ref vfsΔ1, path);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fs.FileInfo Stat(this ref ioFS vfsΔ1, @string path) => iovfs_package.Stat⁔(ref vfsΔ1, path);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string contents, bool ok) ReadFile(this ref ioFS vfs, @string path) => iovfs_package.ReadFile⁔(ref vfs, path);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Remove(this ref ioFS vfs, @string path) => iovfs_package.Remove⁔(ref vfs, path);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Chtimes(this ref ioFS vfs, @string path, time.Time aTime, time.Time mTime) => iovfs_package.Chtimes⁔(ref vfs, path, aTime, mTime);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Realpath(this ref ioFS vfs, @string path) => iovfs_package.Realpath⁔(ref vfs, path);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error writeFileEnsuringDir(this ref ioFS vfs, @string path, @string content, Func<@string, @string, error> write) => iovfs_package.writeFileEnsuringDir⁔(ref vfs, path, content, write);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error WriteFile(this ref ioFS vfs, @string path, @string content) => iovfs_package.WriteFile⁔(ref vfs, path, content);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error AppendFile(this ref ioFS vfs, @string path, @string content) => iovfs_package.AppendFile⁔(ref vfs, path, content);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error Remove(this ref ioFS vfs, @string path) => iovfs_package.Remove⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error Chtimes(this ref ioFS vfs, @string path, time.Time aTime, time.Time mTime) => iovfs_package.Chtimes⁔(ref vfs, path, aTime, mTime);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Realpath(this ref ioFS vfs, @string path) => iovfs_package.Realpath⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error writeFileEnsuringDir(this ref ioFS vfs, @string path, @string content, Func<@string, @string, error> write) => iovfs_package.writeFileEnsuringDir⁔(ref vfs, path, content, write);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error WriteFile(this ref ioFS vfs, @string path, @string content) => iovfs_package.WriteFile⁔(ref vfs, path, content);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error AppendFile(this ref ioFS vfs, @string path, @string content) => iovfs_package.AppendFile⁔(ref vfs, path, content);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fs.FS FSys(this ref ioFS vfs) => iovfs_package.FSys⁔(ref vfs);
 }
 // </MethodForwarders>

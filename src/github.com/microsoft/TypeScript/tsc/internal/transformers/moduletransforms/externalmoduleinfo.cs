@@ -303,7 +303,7 @@ internal static ж<ast.Node> createExternalHelpersImportDeclarationIfNeeded(ж<p
                 slices.SortFunc<slice<@string>, @string>(helperNames, stringutil.CompareStringsCaseSensitive);
 
                 var importSpecifiers = core.Map(helperNames, [GoFunc("createExternalHelpersImportDeclarationIfNeeded.func1")] ж<astꓸImportSpecifierNode> (@string name) => {
-                    if (ᏑemitContext.Value.IsFileLevelUniqueName(sourceFile, name, default)) {
+                    if (ᏑemitContext.IsFileLevelUniqueName(sourceFile, name, default)) {
                         var evalᴛ3 = ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name);
                         return ᏑemitContext.Value.Factory.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, nil, evalᴛ3);
                     } else {

@@ -192,31 +192,38 @@ internal static ж<astꓸExpression> NewFalseExpression⁔(/*this*/ ref NodeFact
 }
 
 internal static ж<astꓸExpression> NewCommaExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
-    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindCommaToken), right);
+    var evalᴛ1 = f.ΔNodeFactory.NewToken(ast.KindCommaToken);
+    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, evalᴛ1, right);
 }
 
 internal static ж<astꓸExpression> NewAssignmentExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
-    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindEqualsToken), right);
+    var evalᴛ1 = f.ΔNodeFactory.NewToken(ast.KindEqualsToken);
+    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, evalᴛ1, right);
 }
 
 internal static ж<astꓸExpression> NewLogicalORExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
-    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindBarBarToken), right);
+    var evalᴛ1 = f.ΔNodeFactory.NewToken(ast.KindBarBarToken);
+    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, evalᴛ1, right);
 }
 
 internal static ж<astꓸExpression> NewLogicalANDExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
-    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindAmpersandAmpersandToken), right);
+    var evalᴛ1 = f.ΔNodeFactory.NewToken(ast.KindAmpersandAmpersandToken);
+    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, evalᴛ1, right);
 }
 
 internal static ж<astꓸExpression> NewStrictEqualityExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
-    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindEqualsEqualsEqualsToken), right);
+    var evalᴛ1 = f.ΔNodeFactory.NewToken(ast.KindEqualsEqualsEqualsToken);
+    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, evalᴛ1, right);
 }
 
 internal static ж<astꓸExpression> NewStrictInequalityExpression⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> left, ж<astꓸExpression> right) {
-    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, f.ΔNodeFactory.NewToken(ast.KindExclamationEqualsEqualsToken), right);
+    var evalᴛ1 = f.ΔNodeFactory.NewToken(ast.KindExclamationEqualsEqualsToken);
+    return f.ΔNodeFactory.NewBinaryExpression(nil, left, nil, evalᴛ1, right);
 }
 
 internal static ж<astꓸExpression> NewVoidZeroExpression⁔(/*this*/ ref NodeFactory f) {
-    return f.ΔNodeFactory.NewVoidExpression(f.ΔNodeFactory.NewNumericLiteral("0", ast.TokenFlagsNone));
+    var evalᴛ1 = f.ΔNodeFactory.NewNumericLiteral("0", ast.TokenFlagsNone);
+    return f.ΔNodeFactory.NewVoidExpression(evalᴛ1);
 }
 
 internal static slice<ж<astꓸExpression>> flattenCommaElement(ж<astꓸExpression> Ꮡnode, slice<ж<astꓸExpression>> expressions) {
@@ -295,18 +302,24 @@ internal static ж<ast.Node> CreateForOfBindingStatement⁔(/*this*/ ref NodeFac
 
     if (ast.IsVariableDeclarationList(Ꮡnode)) {
         var firstDeclaration = node.AsVariableDeclarationList().Declarations.Nodes[0];
+        var evalᴛ1 = firstDeclaration.AsVariableDeclaration();
+        var evalᴛ2 = firstDeclaration.Name();
         var updatedDeclaration = f.ΔNodeFactory.UpdateVariableDeclaration(
-            firstDeclaration.AsVariableDeclaration(),
-            firstDeclaration.Name(),
+            evalᴛ1,
+            evalᴛ2,
             nil,
             nil,
             boundValue);
+        var evalᴛ3 = node.AsVariableDeclarationList();
+        var evalᴛ4 = f.ΔNodeFactory.NewNodeList([updatedDeclaration]);
+        var evalᴛ5 = node.AsVariableDeclarationList();
+        var evalᴛ6 = f.ΔNodeFactory.UpdateVariableDeclarationList(
+            evalᴛ3,
+            evalᴛ4,
+            evalᴛ5.Flags);
         var statementΔ1 = f.ΔNodeFactory.NewVariableStatement(
             nil,
-            f.ΔNodeFactory.UpdateVariableDeclarationList(
-                node.AsVariableDeclarationList(),
-                f.ΔNodeFactory.NewNodeList([updatedDeclaration]),
-                node.AsVariableDeclarationList().Flags));
+            evalᴛ6);
         statementΔ1.Loc = node.Loc;
         return statementΔ1;
     }
@@ -331,18 +344,22 @@ internal static ж<ast.Node> NewMethodCall⁔(/*this*/ ref NodeFactory f, ж<ast
     ref var @object = ref Ꮡobject.DerefOrNull();
 
     if (ast.IsCallExpression(Ꮡobject) && ((ast.NodeFlags)(@object.Flags & ast.NodeFlagsOptionalChain) != 0)) {
+        var evalᴛ1 = f.ΔNodeFactory.NewPropertyAccessExpression(Ꮡobject, nil, methodName, ast.NodeFlagsNone);
+        var evalᴛ2 = f.ΔNodeFactory.NewNodeList(argumentsList);
         return f.ΔNodeFactory.NewCallExpression(
-            f.ΔNodeFactory.NewPropertyAccessExpression(Ꮡobject, nil, methodName, ast.NodeFlagsNone),
+            evalᴛ1,
             nil,
             nil,
-            f.ΔNodeFactory.NewNodeList(argumentsList),
+            evalᴛ2,
             ast.NodeFlagsOptionalChain);
     }
+    var evalᴛ3 = f.ΔNodeFactory.NewPropertyAccessExpression(Ꮡobject, nil, methodName, ast.NodeFlagsNone);
+    var evalᴛ4 = f.ΔNodeFactory.NewNodeList(argumentsList);
     return f.ΔNodeFactory.NewCallExpression(
-        f.ΔNodeFactory.NewPropertyAccessExpression(Ꮡobject, nil, methodName, ast.NodeFlagsNone),
+        evalᴛ3,
         nil,
         nil,
-        f.ΔNodeFactory.NewNodeList(argumentsList),
+        evalᴛ4,
         ast.NodeFlagsNone);
 }
 
@@ -361,7 +378,8 @@ internal static ж<ast.Node> NewFunctionCallCall⁔(/*this*/ ref NodeFactory f, 
 internal static ж<ast.Node> NewArraySliceCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> Δarray, nint start) {
     slice<ж<ast.Node>> args = default;
     if (start != 0) {
-        args = append(args, f.ΔNodeFactory.NewNumericLiteral(strconv.Itoa(start), ast.TokenFlagsNone));
+        var evalᴛ1 = strconv.Itoa(start);
+        args = append(args, f.ΔNodeFactory.NewNumericLiteral(evalᴛ1, ast.TokenFlagsNone));
     }
     return f.NewMethodCall(Δarray, f.ΔNodeFactory.NewIdentifier("slice"), args);
 }
@@ -375,25 +393,36 @@ internal static ж<astꓸExpression> updateOuterExpression⁔(/*this*/ ref NodeF
 
     switch (outerExpression.Kind) {
     case var ᴛ when ᴛ == ast.KindParenthesizedExpression: {
-        return f.ΔNodeFactory.UpdateParenthesizedExpression(outerExpression.AsParenthesizedExpression(), expression);
+        var evalᴛ1 = outerExpression.AsParenthesizedExpression();
+        return f.ΔNodeFactory.UpdateParenthesizedExpression(evalᴛ1, expression);
     }
     case var ᴛ when ᴛ == ast.KindTypeAssertionExpression: {
-        return f.ΔNodeFactory.UpdateTypeAssertion(outerExpression.AsTypeAssertion(), outerExpression.Type(), expression);
+        var evalᴛ2 = outerExpression.AsTypeAssertion();
+        var evalᴛ3 = outerExpression.Type();
+        return f.ΔNodeFactory.UpdateTypeAssertion(evalᴛ2, evalᴛ3, expression);
     }
     case var ᴛ when ᴛ == ast.KindAsExpression: {
-        return f.ΔNodeFactory.UpdateAsExpression(outerExpression.AsAsExpression(), expression, outerExpression.Type());
+        var evalᴛ4 = outerExpression.AsAsExpression();
+        var evalᴛ5 = outerExpression.Type();
+        return f.ΔNodeFactory.UpdateAsExpression(evalᴛ4, expression, evalᴛ5);
     }
     case var ᴛ when ᴛ == ast.KindSatisfiesExpression: {
-        return f.ΔNodeFactory.UpdateSatisfiesExpression(outerExpression.AsSatisfiesExpression(), expression, outerExpression.Type());
+        var evalᴛ6 = outerExpression.AsSatisfiesExpression();
+        var evalᴛ7 = outerExpression.Type();
+        return f.ΔNodeFactory.UpdateSatisfiesExpression(evalᴛ6, expression, evalᴛ7);
     }
     case var ᴛ when ᴛ == ast.KindNonNullExpression: {
-        return f.ΔNodeFactory.UpdateNonNullExpression(outerExpression.AsNonNullExpression(), expression, outerExpression.Flags);
+        var evalᴛ8 = outerExpression.AsNonNullExpression();
+        return f.ΔNodeFactory.UpdateNonNullExpression(evalᴛ8, expression, outerExpression.Flags);
     }
     case var ᴛ when ᴛ == ast.KindExpressionWithTypeArguments: {
-        return f.ΔNodeFactory.UpdateExpressionWithTypeArguments(outerExpression.AsExpressionWithTypeArguments(), expression, outerExpression.TypeArgumentList());
+        var evalᴛ9 = outerExpression.AsExpressionWithTypeArguments();
+        var evalᴛ10 = outerExpression.TypeArgumentList();
+        return f.ΔNodeFactory.UpdateExpressionWithTypeArguments(evalᴛ9, expression, evalᴛ10);
     }
     case var ᴛ when ᴛ == ast.KindPartiallyEmittedExpression: {
-        return f.ΔNodeFactory.UpdatePartiallyEmittedExpression(outerExpression.AsPartiallyEmittedExpression(), expression);
+        var evalᴛ11 = outerExpression.AsPartiallyEmittedExpression();
+        return f.ΔNodeFactory.UpdatePartiallyEmittedExpression(evalᴛ11, expression);
     }
     default: {
         throw panic(fmt.Sprintf("Unexpected outer expression kind: %s"u8, outerExpression.Kind));
@@ -421,7 +450,8 @@ internal static slice<ж<astꓸStatement>> EnsureUseStrict⁔(/*this*/ ref NodeF
             break;
         }
     }
-    var useStrictPrologue = f.ΔNodeFactory.NewExpressionStatement(f.ΔNodeFactory.NewStringLiteral("use strict", ast.TokenFlagsNone));
+    var evalᴛ1 = f.ΔNodeFactory.NewStringLiteral("use strict", ast.TokenFlagsNone);
+    var useStrictPrologue = f.ΔNodeFactory.NewExpressionStatement(evalᴛ1);
     statements = appendꓸꓸꓸ(slice<ж<astꓸStatement>>([useStrictPrologue]), statements);
     return statements;
 }
@@ -655,41 +685,53 @@ internal static ж<astꓸExpression> NewClassPrivateFieldInHelper⁔(/*this*/ re
 }
 
 internal static ж<astꓸExpression> NewObjectDefinePropertyCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> name, ж<astꓸExpression> descriptor) {
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("Object");
+    var evalᴛ2 = f.ΔNodeFactory.NewIdentifier("defineProperty");
+    var evalᴛ3 = f.ΔNodeFactory.NewPropertyAccessExpression(
+        evalᴛ1,
+        nil,
+        evalᴛ2,
+        ast.NodeFlagsNone);
+    var evalᴛ4 = f.ΔNodeFactory.NewNodeList([target, name, descriptor]);
     return f.ΔNodeFactory.NewCallExpression(
-        f.ΔNodeFactory.NewPropertyAccessExpression(
-            f.ΔNodeFactory.NewIdentifier("Object"),
-            nil,
-            f.ΔNodeFactory.NewIdentifier("defineProperty"),
-            ast.NodeFlagsNone),
+        evalᴛ3,
         nil,
         nil,
-        f.ΔNodeFactory.NewNodeList([target, name, descriptor]),
+        evalᴛ4,
         ast.NodeFlagsNone);
 }
 
 internal static ж<astꓸExpression> NewReflectGetCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> propertyKey, ж<astꓸExpression> receiver) {
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("Reflect");
+    var evalᴛ2 = f.ΔNodeFactory.NewIdentifier("get");
+    var evalᴛ3 = f.ΔNodeFactory.NewPropertyAccessExpression(
+        evalᴛ1,
+        nil,
+        evalᴛ2,
+        ast.NodeFlagsNone);
+    var evalᴛ4 = f.ΔNodeFactory.NewNodeList([target, propertyKey, receiver]);
     return f.ΔNodeFactory.NewCallExpression(
-        f.ΔNodeFactory.NewPropertyAccessExpression(
-            f.ΔNodeFactory.NewIdentifier("Reflect"),
-            nil,
-            f.ΔNodeFactory.NewIdentifier("get"),
-            ast.NodeFlagsNone),
+        evalᴛ3,
         nil,
         nil,
-        f.ΔNodeFactory.NewNodeList([target, propertyKey, receiver]),
+        evalᴛ4,
         ast.NodeFlagsNone);
 }
 
 internal static ж<astꓸExpression> NewReflectSetCall⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> target, ж<astꓸExpression> propertyKey, ж<astꓸExpression> value, ж<astꓸExpression> receiver) {
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("Reflect");
+    var evalᴛ2 = f.ΔNodeFactory.NewIdentifier("set");
+    var evalᴛ3 = f.ΔNodeFactory.NewPropertyAccessExpression(
+        evalᴛ1,
+        nil,
+        evalᴛ2,
+        ast.NodeFlagsNone);
+    var evalᴛ4 = f.ΔNodeFactory.NewNodeList([target, propertyKey, value, receiver]);
     return f.ΔNodeFactory.NewCallExpression(
-        f.ΔNodeFactory.NewPropertyAccessExpression(
-            f.ΔNodeFactory.NewIdentifier("Reflect"),
-            nil,
-            f.ΔNodeFactory.NewIdentifier("set"),
-            ast.NodeFlagsNone),
+        evalᴛ3,
         nil,
         nil,
-        f.ΔNodeFactory.NewNodeList([target, propertyKey, value, receiver]),
+        evalᴛ4,
         ast.NodeFlagsNone);
 }
 
@@ -701,19 +743,25 @@ internal static ж<astꓸExpression> NewFunctionBindCall⁔(/*this*/ ref NodeFac
 }
 
 internal static ж<astꓸExpression> NewImmediatelyInvokedArrowFunction⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸStatement>> statements) {
+    var evalᴛ1 = f.ΔNodeFactory.NewNodeList([]);
+    var evalᴛ2 = f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken);
+    var evalᴛ3 = f.ΔNodeFactory.NewNodeList(statements);
+    var evalᴛ4 = f.ΔNodeFactory.NewBlock(evalᴛ3, true);
     var arrow = f.ΔNodeFactory.NewArrowFunction(
         nil,
         nil,
-        f.ΔNodeFactory.NewNodeList([]),
+        evalᴛ1,
         nil,
         nil,
-        f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken),
-        f.ΔNodeFactory.NewBlock(f.ΔNodeFactory.NewNodeList(statements), true));
+        evalᴛ2,
+        evalᴛ4);
+    var evalᴛ5 = f.ΔNodeFactory.NewParenthesizedExpression(arrow);
+    var evalᴛ6 = f.ΔNodeFactory.NewNodeList([]);
     return f.ΔNodeFactory.NewCallExpression(
-        f.ΔNodeFactory.NewParenthesizedExpression(arrow),
+        evalᴛ5,
         nil,
         nil,
-        f.ΔNodeFactory.NewNodeList([]),
+        evalᴛ6,
         ast.NodeFlagsNone);
 }
 
@@ -723,12 +771,17 @@ internal static ж<astꓸStatement> NewExportDefault⁔(/*this*/ ref NodeFactory
 
 internal static ж<astꓸStatement> NewExternalModuleExport⁔(/*this*/ ref NodeFactory f, ж<astꓸIdentifierNode> name) {
     var specifier = f.ΔNodeFactory.NewExportSpecifier(false, nil, name);
-    var namedExports = f.ΔNodeFactory.NewNamedExports(f.ΔNodeFactory.NewNodeList([specifier]));
+    var evalᴛ1 = f.ΔNodeFactory.NewNodeList([specifier]);
+    var namedExports = f.ΔNodeFactory.NewNamedExports(evalᴛ1);
     return f.ΔNodeFactory.NewExportDeclaration(nil, false, namedExports, nil, nil);
 }
 
 internal static ж<astꓸExpression> NewAssignHelper⁔(/*this*/ ref NodeFactory f, slice<ж<astꓸExpression>> attributesSegments, core.ScriptTarget scriptTarget) {
-    return f.ΔNodeFactory.NewCallExpression(f.ΔNodeFactory.NewPropertyAccessExpression(f.ΔNodeFactory.NewIdentifier("Object"), nil, f.ΔNodeFactory.NewIdentifier("assign"), ast.NodeFlagsNone), nil, nil, f.ΔNodeFactory.NewNodeList(attributesSegments), ast.NodeFlagsNone);
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("Object");
+    var evalᴛ2 = f.ΔNodeFactory.NewIdentifier("assign");
+    var evalᴛ3 = f.ΔNodeFactory.NewPropertyAccessExpression(evalᴛ1, nil, evalᴛ2, ast.NodeFlagsNone);
+    var evalᴛ4 = f.ΔNodeFactory.NewNodeList(attributesSegments);
+    return f.ΔNodeFactory.NewCallExpression(evalᴛ3, nil, nil, evalᴛ4, ast.NodeFlagsNone);
 }
 
 internal static ж<astꓸExpression> NewRestHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> value, slice<ж<ast.Node>> elements, slice<ж<ast.Node>> computedTempVariables, core.TextRange location) {
@@ -875,57 +928,78 @@ internal static ж<astꓸExpression> NewAwaiterHelper⁔(/*this*/ ref NodeFactor
 }
 
 internal static ж<astꓸExpression> NewESDecorateClassContextObject⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> nameExpr, ж<astꓸIdentifierNode> metadata) {
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("kind");
+    var evalᴛ2 = f.ΔNodeFactory.NewStringLiteral("class", 0);
+    var evalᴛ3 = f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ1, nil, nil, evalᴛ2);
+    var evalᴛ4 = f.ΔNodeFactory.NewIdentifier("name");
+    var evalᴛ5 = f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ4, nil, nil, nameExpr);
+    var evalᴛ6 = f.ΔNodeFactory.NewIdentifier("metadata");
     var props = slice<ж<ast.Node>>([
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("kind"), nil, nil, f.ΔNodeFactory.NewStringLiteral("class", 0)),
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("name"), nil, nil, nameExpr),
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("metadata"), nil, nil, metadata)
+        evalᴛ3,
+        evalᴛ5,
+        f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ6, nil, nil, metadata)
     ]);
-    return f.ΔNodeFactory.NewObjectLiteralExpression(f.ΔNodeFactory.NewNodeList(props), false);
+    var evalᴛ7 = f.ΔNodeFactory.NewNodeList(props);
+    return f.ΔNodeFactory.NewObjectLiteralExpression(evalᴛ7, false);
 }
 
 internal static ж<ast.Node> NewESDecorateClassElementAccessGetMethod⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
     ж<astꓸExpression> accessor = default;
     if (nameComputed) {
-        accessor = f.ΔNodeFactory.NewElementAccessExpression(f.ΔNodeFactory.NewIdentifier("obj"), nil, nameExpr, ast.NodeFlagsNone);
+        var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("obj");
+        accessor = f.ΔNodeFactory.NewElementAccessExpression(evalᴛ1, nil, nameExpr, ast.NodeFlagsNone);
     } else {
-        accessor = f.ΔNodeFactory.NewPropertyAccessExpression(f.ΔNodeFactory.NewIdentifier("obj"), nil, nameExpr, ast.NodeFlagsNone);
+        var evalᴛ2 = f.ΔNodeFactory.NewIdentifier("obj");
+        accessor = f.ΔNodeFactory.NewPropertyAccessExpression(evalᴛ2, nil, nameExpr, ast.NodeFlagsNone);
     }
 
-    var objParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, f.ΔNodeFactory.NewIdentifier("obj"), nil, nil, nil);
+    var evalᴛ3 = f.ΔNodeFactory.NewIdentifier("obj");
+    var objParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, evalᴛ3, nil, nil, nil);
 
+    var evalᴛ4 = f.ΔNodeFactory.NewNodeList([objParam]);
+    var evalᴛ5 = f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken);
     var arrow = f.ΔNodeFactory.NewArrowFunction(
         nil, nil,
-        f.ΔNodeFactory.NewNodeList([objParam]),
+        evalᴛ4,
         nil, nil,
-        f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken),
+        evalᴛ5,
         accessor);
 
-    return f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("get"), nil, nil, arrow);
+    var evalᴛ6 = f.ΔNodeFactory.NewIdentifier("get");
+    return f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ6, nil, nil, arrow);
 }
 
 internal static ж<ast.Node> NewESDecorateClassElementAccessSetMethod⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
     ж<astꓸExpression> accessor = default;
     if (nameComputed) {
-        accessor = f.ΔNodeFactory.NewElementAccessExpression(f.ΔNodeFactory.NewIdentifier("obj"), nil, nameExpr, ast.NodeFlagsNone);
+        var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("obj");
+        accessor = f.ΔNodeFactory.NewElementAccessExpression(evalᴛ1, nil, nameExpr, ast.NodeFlagsNone);
     } else {
-        accessor = f.ΔNodeFactory.NewPropertyAccessExpression(f.ΔNodeFactory.NewIdentifier("obj"), nil, nameExpr, ast.NodeFlagsNone);
+        var evalᴛ2 = f.ΔNodeFactory.NewIdentifier("obj");
+        accessor = f.ΔNodeFactory.NewPropertyAccessExpression(evalᴛ2, nil, nameExpr, ast.NodeFlagsNone);
     }
 
     var assignment = f.NewAssignmentExpression(accessor, f.ΔNodeFactory.NewIdentifier("value"));
     var stmt = f.ΔNodeFactory.NewExpressionStatement(assignment);
-    var body = f.ΔNodeFactory.NewBlock(f.ΔNodeFactory.NewNodeList([stmt]), false);
+    var evalᴛ3 = f.ΔNodeFactory.NewNodeList([stmt]);
+    var body = f.ΔNodeFactory.NewBlock(evalᴛ3, false);
 
-    var objParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, f.ΔNodeFactory.NewIdentifier("obj"), nil, nil, nil);
-    var valueParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, f.ΔNodeFactory.NewIdentifier("value"), nil, nil, nil);
+    var evalᴛ4 = f.ΔNodeFactory.NewIdentifier("obj");
+    var objParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, evalᴛ4, nil, nil, nil);
+    var evalᴛ5 = f.ΔNodeFactory.NewIdentifier("value");
+    var valueParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, evalᴛ5, nil, nil, nil);
 
+    var evalᴛ6 = f.ΔNodeFactory.NewNodeList([objParam, valueParam]);
+    var evalᴛ7 = f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken);
     var arrow = f.ΔNodeFactory.NewArrowFunction(
         nil, nil,
-        f.ΔNodeFactory.NewNodeList([objParam, valueParam]),
+        evalᴛ6,
         nil, nil,
-        f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken),
+        evalᴛ7,
         body);
 
-    return f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("set"), nil, nil, arrow);
+    var evalᴛ8 = f.ΔNodeFactory.NewIdentifier("set");
+    return f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ8, nil, nil, arrow);
 }
 
 internal static ж<ast.Node> NewESDecorateClassElementAccessHasMethod⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr) {
@@ -936,17 +1010,23 @@ internal static ж<ast.Node> NewESDecorateClassElementAccessHasMethod⁔(/*this*
         propertyName = nameExpr;
     }
 
-    var objParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, f.ΔNodeFactory.NewIdentifier("obj"), nil, nil, nil);
-    var inExpr = f.ΔNodeFactory.NewBinaryExpression(nil, propertyName, nil, f.ΔNodeFactory.NewToken(ast.KindInKeyword), f.ΔNodeFactory.NewIdentifier("obj"));
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("obj");
+    var objParam = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, evalᴛ1, nil, nil, nil);
+    var evalᴛ2 = f.ΔNodeFactory.NewToken(ast.KindInKeyword);
+    var evalᴛ3 = f.ΔNodeFactory.NewIdentifier("obj");
+    var inExpr = f.ΔNodeFactory.NewBinaryExpression(nil, propertyName, nil, evalᴛ2, evalᴛ3);
 
+    var evalᴛ4 = f.ΔNodeFactory.NewNodeList([objParam]);
+    var evalᴛ5 = f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken);
     var arrow = f.ΔNodeFactory.NewArrowFunction(
         nil, nil,
-        f.ΔNodeFactory.NewNodeList([objParam]),
+        evalᴛ4,
         nil, nil,
-        f.ΔNodeFactory.NewToken(ast.KindEqualsGreaterThanToken),
+        evalᴛ5,
         inExpr);
 
-    return f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("has"), nil, nil, arrow);
+    var evalᴛ6 = f.ΔNodeFactory.NewIdentifier("has");
+    return f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ6, nil, nil, arrow);
 }
 
 internal static ж<astꓸExpression> NewESDecorateClassElementAccessObject⁔(/*this*/ ref NodeFactory f, bool nameComputed, ж<astꓸExpression> nameExpr, bool hasGet, bool hasSet) {
@@ -962,7 +1042,8 @@ internal static ж<astꓸExpression> NewESDecorateClassElementAccessObject⁔(/*
         accessProps = append(accessProps, f.NewESDecorateClassElementAccessSetMethod(nameComputed, nameExpr));
     }
 
-    return f.ΔNodeFactory.NewObjectLiteralExpression(f.ΔNodeFactory.NewNodeList(accessProps), false);
+    var evalᴛ1 = f.ΔNodeFactory.NewNodeList(accessProps);
+    return f.ΔNodeFactory.NewObjectLiteralExpression(evalᴛ1, false);
 }
 
 internal static ж<astꓸExpression> NewESDecorateClassElementContextObject⁔(/*this*/ ref NodeFactory f, @string kind, bool nameComputed, ж<astꓸExpression> nameExpr, bool isStatic, bool isPrivate, bool hasGet, bool hasSet, ж<astꓸIdentifierNode> metadata) {
@@ -989,15 +1070,28 @@ internal static ж<astꓸExpression> NewESDecorateClassElementContextObject⁔(/
         privateExpr = f.NewFalseExpression();
     }
 
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("kind");
+    var evalᴛ2 = f.ΔNodeFactory.NewStringLiteral(kind, 0);
+    var evalᴛ3 = f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ1, nil, nil, evalᴛ2);
+    var evalᴛ4 = f.ΔNodeFactory.NewIdentifier("name");
+    var evalᴛ5 = f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ4, nil, nil, nameValue);
+    var evalᴛ6 = f.ΔNodeFactory.NewIdentifier("static");
+    var evalᴛ7 = f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ6, nil, nil, staticExpr);
+    var evalᴛ8 = f.ΔNodeFactory.NewIdentifier("private");
+    var evalᴛ9 = f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ8, nil, nil, privateExpr);
+    var evalᴛ10 = f.ΔNodeFactory.NewIdentifier("access");
+    var evalᴛ11 = f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ10, nil, nil, accessObj);
+    var evalᴛ12 = f.ΔNodeFactory.NewIdentifier("metadata");
     var props = slice<ж<ast.Node>>([
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("kind"), nil, nil, f.ΔNodeFactory.NewStringLiteral(kind, 0)),
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("name"), nil, nil, nameValue),
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("static"), nil, nil, staticExpr),
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("private"), nil, nil, privateExpr),
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("access"), nil, nil, accessObj),
-        f.ΔNodeFactory.NewPropertyAssignment(nil, f.ΔNodeFactory.NewIdentifier("metadata"), nil, nil, metadata)
+        evalᴛ3,
+        evalᴛ5,
+        evalᴛ7,
+        evalᴛ9,
+        evalᴛ11,
+        f.ΔNodeFactory.NewPropertyAssignment(nil, evalᴛ12, nil, nil, metadata)
     ]);
-    return f.ΔNodeFactory.NewObjectLiteralExpression(f.ΔNodeFactory.NewNodeList(props), false);
+    var evalᴛ13 = f.ΔNodeFactory.NewNodeList(props);
+    return f.ΔNodeFactory.NewObjectLiteralExpression(evalᴛ13, false);
 }
 
 internal static ж<astꓸExpression> NewESDecorateHelper⁔(/*this*/ ref NodeFactory f, ж<astꓸExpression> ctor, ж<astꓸExpression> descriptorIn, ж<astꓸExpression> decorators, ж<astꓸExpression> contextIn, ж<astꓸExpression> initializers, ж<astꓸExpression> extraInitializers) {
@@ -1093,23 +1187,32 @@ internal static ж<astꓸExpression> NewExportStarHelper⁔(/*this*/ ref NodeFac
 }
 
 internal static ж<ast.Node> NewAssignmentTargetWrapper⁔(/*this*/ ref NodeFactory f, ж<astꓸIdentifierNode> paramName, ж<astꓸExpression> expression) {
+    var evalᴛ1 = f.ΔNodeFactory.NewIdentifier("value");
+    var evalᴛ2 = f.ΔNodeFactory.NewParameterDeclaration(nil, nil, paramName, nil, nil, nil);
+    var evalᴛ3 = f.ΔNodeFactory.NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ2
+    ]));
+    var evalᴛ4 = f.ΔNodeFactory.NewExpressionStatement(expression);
+    var evalᴛ5 = f.ΔNodeFactory.NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ4
+    ]));
+    var evalᴛ6 = f.ΔNodeFactory.NewBlock(evalᴛ5, false);
     var setAccessor = f.ΔNodeFactory.NewSetAccessorDeclaration(
         nil,
-        f.ΔNodeFactory.NewIdentifier("value"),
+        evalᴛ1,
         nil,
-        f.ΔNodeFactory.NewNodeList(slice<ж<ast.Node>>([
-            f.ΔNodeFactory.NewParameterDeclaration(nil, nil, paramName, nil, nil, nil)
-        ])),
+        evalᴛ3,
         nil,
         nil,
-        f.ΔNodeFactory.NewBlock(f.ΔNodeFactory.NewNodeList(slice<ж<ast.Node>>([
-            f.ΔNodeFactory.NewExpressionStatement(expression)
-        ])), false));
-    var objLiteral = f.ΔNodeFactory.NewObjectLiteralExpression(f.ΔNodeFactory.NewNodeList([setAccessor]), false);
+        evalᴛ6);
+    var evalᴛ7 = f.ΔNodeFactory.NewNodeList([setAccessor]);
+    var objLiteral = f.ΔNodeFactory.NewObjectLiteralExpression(evalᴛ7, false);
+    var evalᴛ8 = f.ΔNodeFactory.NewParenthesizedExpression(objLiteral);
+    var evalᴛ9 = f.ΔNodeFactory.NewIdentifier("value");
     return f.ΔNodeFactory.NewPropertyAccessExpression(
-        f.ΔNodeFactory.NewParenthesizedExpression(objLiteral),
+        evalᴛ8,
         nil,
-        f.ΔNodeFactory.NewIdentifier("value"),
+        evalᴛ9,
         ast.NodeFlagsNone);
 }
 

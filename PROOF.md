@@ -3,22 +3,18 @@
 TypeScript's Go compiler packages, converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs), compared with the
 native Go build of the same sources.
 
-*Measured 2026-12-26, linux/amd64.*
+*Measured 2027-01-01, linux/amd64.*
 
 | Side | Build |
 |:--|:--|
 | Native | go1.26.12 |
-| Converted | go2cs `a6dc9887b8` (release 1.26.12.1), .NET SDK 10.0.405 |
+| Converted | go2cs `f23b0523c3`, go.* `1.26.12.3`, .NET SDK 10.0.405 |
 
 TypeScript is [microsoft/TypeScript](https://github.com/microsoft/TypeScript/tree/ba29a562991ceb942481e2a00810b4e5e4062e52/tsc) at `ba29a562991ceb942481e2a00810b4e5e4062e52`.
 
 Every figure on this page is counted from the two sides' outputs, which are in `proof/`. None is estimated.
 The run times were taken on a shared 4-core machine with other work running, so they are not performance
 figures. PERFORMANCE.md holds those.
-
-The runs on this page were built from that commit's source tree. The builds, the parse comparison and the three
-demos were repeated against the `go.*` packages the same commit built (`1.26.12.1-ci.51875726870`), with the same
-results.
 
 **Hand edits to the converted C#:** None. Every C# file under `src/` and `pkg/` is the converter's output, unedited.
 
@@ -493,7 +489,7 @@ the unit's full dump (the same dump as the demo's), its diagnostic count and its
 two lines are equal.
 
 **Result: 17,422 of 17,422 units match.** On the native side the corpus holds 2,583,651 syntax nodes and 3,815
-parse diagnostics. Native run: 2.4 s. Converted run: 18.8 s.
+parse diagnostics. Native run: 1.4 s. Converted run: 16.4 s.
 
 | Mismatch class | Units |
 |:--|--:|
@@ -540,7 +536,7 @@ The pool is every single-file `.ts` unit from `tests/cases/compiler` in the pars
 Each side's output is split per file and compared file by file. A converted process that dies has its missing files
 re-run one at a time, so a crash is charged to the file that causes it; the native side gets the same treatment.
 
-**Type-check: 7,404 of 7,404 files match.** Native 357.7 s, converted 5,692.9 s.
+**Type-check: 7,404 of 7,404 files match.** Native 283.6 s, converted 4,639.6 s.
 
 | Mismatch class | Files |
 |:--|--:|
@@ -548,7 +544,7 @@ re-run one at a time, so a crash is charged to the file that causes it; the nati
 
 No file differs.
 
-**Emit: 7,404 of 7,404 files match.** Native 300.3 s, converted 5,465.4 s.
+**Emit: 7,404 of 7,404 files match.** Native 307.5 s, converted 4,788.7 s.
 
 | Mismatch class | Files |
 |:--|--:|

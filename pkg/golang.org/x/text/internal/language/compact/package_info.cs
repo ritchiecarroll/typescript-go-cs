@@ -132,8 +132,8 @@ partial class compactᴛTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsCompact(this ref Tag t) => compact_package.IsCompact⁔(ref t);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool MayHaveVariants(this Tag t) => compact_package.MayHaveVariants⁔(t);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool MayHaveExtensions(this Tag t) => compact_package.MayHaveExtensions⁔(t);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsRoot(this Tag t) => compact_package.IsRoot⁔(t);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Tag Parent(this Tag t) => compact_package.Parent⁔(t);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool IsRoot(this Tag t) => compact_package.IsRoot⁔(t);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static Tag Parent(this Tag t) => compact_package.Parent⁔(t);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Tag LanguageTag(this Tag t) => compact_package.LanguageTag⁔(t);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Tag RegionalTag(this Tag t) => compact_package.RegionalTag⁔(t);
 }

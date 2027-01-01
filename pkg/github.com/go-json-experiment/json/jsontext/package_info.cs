@@ -249,7 +249,7 @@ partial class jsontextᴛPointer {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static iter.Seq<@string> Tokens(this Pointer p) => jsontext_package.Tokens⁔(p);
 }
 partial class jsontextᴛSyntacticError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref SyntacticError e) => jsontext_package.Error⁔(ref e);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string Error(this ref SyntacticError e) => jsontext_package.Error⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Unwrap(this ref SyntacticError e) => jsontext_package.Unwrap⁔(ref e);
 }
 partial class jsontextᴛToken {
@@ -324,7 +324,7 @@ partial class jsontextᴛencoderState {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void reset(this ref encoderState e, slice<byte> b, io.Writer w, params ꓸꓸꓸOptions optsʗp) => jsontext_package.reset⁔(ref e, b, w, optsʗp);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<jsonopts.Struct> options(this ж<encoderState> Ꮡe) => jsontext_package.options⁔(Ꮡe);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool NeedFlush(this ref encoderState e) => jsontext_package.NeedFlush⁔(ref e);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Flush(this ref encoderState e) => jsontext_package.Flush⁔(ref e);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Flush(this ref encoderState e) => jsontext_package.Flush⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool avoidFlush(this ref encoderState e) => jsontext_package.avoidFlush⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool UnwriteEmptyObjectMember(this ref encoderState e, ж<@string> ᏑprevName) => jsontext_package.UnwriteEmptyObjectMember⁔(ref e, ᏑprevName);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string UnwriteOnlyObjectMemberName(this ref encoderState e) => jsontext_package.UnwriteOnlyObjectMemberName⁔(ref e);
@@ -356,11 +356,11 @@ partial class jsontextᴛexporter {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static export Export(this exporter _, ж<Δinternal.NotForPublicUse> Ꮡp) => jsontext_package.Export⁔(_, Ꮡp);
 }
 partial class jsontextᴛioError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref ioError e) => jsontext_package.Error⁔(ref e);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref ioError e) => jsontext_package.Error⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Unwrap(this ref ioError e) => jsontext_package.Unwrap⁔(ref e);
 }
 partial class jsontextᴛnumError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref numError e) => jsontext_package.Error⁔(ref e);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref numError e) => jsontext_package.Error⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Unwrap(this ref numError e) => jsontext_package.Unwrap⁔(ref e);
 }
 partial class jsontextᴛobjectMember {

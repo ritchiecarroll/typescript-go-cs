@@ -82,10 +82,10 @@ internal static iter.Seq<@string> Tokens⁔(/*this*/ Pointer p) {
         while (len(p) > 0) {
             p = (Pointer)strings.TrimPrefix((@string)p, "/");
             nuint i = min((nuint)strings.IndexByte((@string)p, (byte)'/'), (nuint)len(p));
-            if (!yield(unescapePointerToken(((@string)p).slice(0, (nint)(i))))) {
+            if (!yield(unescapePointerToken(((@string)p).slice(0, i)))) {
                 return;
             }
-            p = p.slice((nint)(i));
+            p = p.slice(i);
         }
     };
 }
@@ -559,9 +559,9 @@ internal static nint length⁔(/*this*/ ref objectNamespace ns) {
 
 internal static slice<byte> getUnquoted⁔(/*this*/ ref objectNamespace ns, nint i) {
     if (i == 0) {
-        return ns.allUnquotedNames.slice(0, (nint)(ns.endOffsets[0]));
+        return ns.allUnquotedNames.slice(0, ns.endOffsets[0]);
     } else {
-        return ns.allUnquotedNames.slice((nint)(ns.endOffsets[i - 1]), (nint)(ns.endOffsets[i]));
+        return ns.allUnquotedNames.slice(ns.endOffsets[i - 1], ns.endOffsets[i]);
     }
 }
 
@@ -591,7 +591,7 @@ internal static bool insert⁔(/*this*/ ref objectNamespace ns, slice<byte> name
         ns.mapNames = new map<@string, EmptyStruct>();
         nuint startOffset = default;
         foreach (var (_, endOffset) in range(ns.endOffsets)) {
-            var nameΔ1 = ns.allUnquotedNames.slice((nint)(startOffset), (nint)(endOffset));
+            var nameΔ1 = ns.allUnquotedNames.slice(startOffset, endOffset);
             ns.mapNames[((@string)nameΔ1)] = new EmptyStruct();
             startOffset = endOffset;
         }
@@ -600,7 +600,7 @@ internal static bool insert⁔(/*this*/ ref objectNamespace ns, slice<byte> name
     if (ns.mapNames == nil) {
         nuint startOffset = default;
         foreach (var (_, endOffset) in range(ns.endOffsets)) {
-            if (((sstring)(ns.allUnquotedNames.slice((nint)(startOffset), (nint)(endOffset)))) == ((sstring)name)) {
+            if (((sstring)(ns.allUnquotedNames.slice(startOffset, endOffset))) == ((sstring)name)) {
                 return false;
             }
             startOffset = endOffset;
@@ -629,7 +629,7 @@ internal static void removeLast⁔(/*this*/ ref objectNamespace ns) {
         var evalᴛ2 = ns.length();
         ns.endOffsets = ns.endOffsets.slice(0, evalᴛ2 - 1);
         var evalᴛ3 = ns.length();
-        ns.allUnquotedNames = ns.allUnquotedNames.slice(0, (nint)(ns.endOffsets[evalᴛ3 - 1]));
+        ns.allUnquotedNames = ns.allUnquotedNames.slice(0, ns.endOffsets[evalᴛ3 - 1]);
     }
 }
 

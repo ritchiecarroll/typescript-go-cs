@@ -503,7 +503,7 @@ internal static ж<packagejson.InfoCacheEntry> getPackageScopeForPath⁔(/*this*
         r.resolver.typingsLocation,
         directory,
         [GoFunc("(*resolutionState).getPackageScopeForPath.func1")] (ж<packagejson.InfoCacheEntry>, bool) (@string directoryΔ1) => {
-            var resultΔ1 = Ꮡr.Value.getPackageJsonInfo(directoryΔ1); if (resultΔ1 != nil) {
+            var resultΔ1 = Ꮡr.getPackageJsonInfo(directoryΔ1); if (resultΔ1 != nil) {
                 return (resultΔ1, true);
             }
             return (default, false);
@@ -861,7 +861,7 @@ internal static ж<resolved> loadModuleFromTargetExportOrImport⁔(/*this*/ ж<r
         var targetʗ1 = target;
         seqᴛ1([GoFunc("(*resolutionState).loadModuleFromTargetExportOrImport-range1")] (@string condition) => {
             rangeᴛ1.Enter();
-            if (Ꮡr.Value.conditionMatches(condition)) {
+            if (Ꮡr.conditionMatches(condition)) {
                 if (Ꮡr.Value.tracer != nil) {
                     var evalᴛ2 = core.IfElse(isImports, importsˢ, exportsˢ);
                     Ꮡr.Value.tracer.write(diagnostics.Matched_0_condition_1, evalᴛ2, condition);
@@ -924,13 +924,13 @@ internal static ж<resolved> loadModuleFromTargetExportOrImport⁔(/*this*/ ж<r
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return retᴛ1; } finally { ᒐ.Run(); } }
 
 internal static ж<resolved> tryLoadInputFileForPath⁔(/*this*/ ref resolutionState r, @string finalPath, @string entry, @string packagePath, bool isImports) {
-    if (!r.isConfigLookup && (r.compilerOptions.DeclarationDir != ""u8 || r.compilerOptions.OutDir != ""u8) && !strings.Contains(finalPath, "/node_modules/") && (r.compilerOptions.ConfigFilePath == ""u8 || tspath.ContainsPath(
-        tspath.GetDirectoryPath(packagePath),
+    if (!r.isConfigLookup && (r.compilerOptions.DeclarationDir != ""u8 || r.compilerOptions.OutDir != ""u8) && !strings.Contains(finalPath, "/node_modules/") && (r.compilerOptions.ConfigFilePath == ""u8 || ((tspath.GetDirectoryPath(packagePath)) is var evalᴛ1 && (r.resolver.host.FS()) is var evalᴛ2 && (evalᴛ2.UseCaseSensitiveFileNames()) is var evalᴛ3 && (r.resolver.host.GetCurrentDirectory()) is var evalᴛ4 && tspath.ContainsPath(
+        evalᴛ1,
         r.compilerOptions.ConfigFilePath,
         new tspath.ComparePathsOptions(
-            UseCaseSensitiveFileNames: r.resolver.host.FS().UseCaseSensitiveFileNames(),
-            CurrentDirectory: r.resolver.host.GetCurrentDirectory()
-        )))) {
+            UseCaseSensitiveFileNames: evalᴛ3,
+            CurrentDirectory: evalᴛ4
+        ))))) {
         @string rootDir = default;
         if (r.compilerOptions.RootDir != ""u8) {
             rootDir = r.compilerOptions.RootDir;
@@ -1109,18 +1109,18 @@ internal static ж<resolved> loadModuleFromSpecificNodeModulesDirectory⁔(/*thi
 
     var loader = [GoFunc("(*resolutionState).loadModuleFromSpecificNodeModulesDirectory.func1")] (extensions extensions, @string candidateΔ1) => {
         if (rest != ""u8 || !Ꮡr.Value.esmMode) {
-            var fromFile = Ꮡr.Value.loadModuleFromFile(extensions, candidateΔ1); if (!fromFile.shouldContinueSearching()) {
-                fromFile.packageId = Ꮡr.Value.getPackageId(fromFile.path, ᏑpackageInfo.ValueSlot);
+            var fromFile = Ꮡr.loadModuleFromFile(extensions, candidateΔ1); if (!fromFile.shouldContinueSearching()) {
+                fromFile.packageId = Ꮡr.getPackageId(fromFile.path, ᏑpackageInfo.ValueSlot);
                 return fromFile;
             }
         }
         var fromDirectory = Ꮡr.loadNodeModuleFromDirectoryWorker(extensions, candidateΔ1, ᏑpackageInfo.ValueSlot); if (!fromDirectory.shouldContinueSearching()) {
-            fromDirectory.packageId = Ꮡr.Value.getPackageId(fromDirectory.path, ᏑpackageInfo.ValueSlot);
+            fromDirectory.packageId = Ꮡr.getPackageId(fromDirectory.path, ᏑpackageInfo.ValueSlot);
             return fromDirectory;
         }
         if (rest == ""u8 && ᏑpackageInfo.ValueSlot.Exists() && (ᏑpackageInfo.ValueSlot.Contents.Exports.Type == packagejson.JSONValueTypeNotPresent || ᏑpackageInfo.ValueSlot.Contents.Exports.Type == packagejson.JSONValueTypeNull) && Ꮡr.Value.esmMode) {
-            var indexResult = Ꮡr.Value.loadModuleFromFile(extensions, tspath.CombinePaths(candidateΔ1, "index.js")); if (!indexResult.shouldContinueSearching()) {
-                indexResult.packageId = Ꮡr.Value.getPackageId(indexResult.path, ᏑpackageInfo.ValueSlot);
+            var indexResult = Ꮡr.loadModuleFromFile(extensions, tspath.CombinePaths(candidateΔ1, "index.js")); if (!indexResult.shouldContinueSearching()) {
+                indexResult.packageId = Ꮡr.getPackageId(indexResult.path, ᏑpackageInfo.ValueSlot);
                 return indexResult;
             }
         }
@@ -1660,7 +1660,7 @@ internal static ж<resolved> loadNodeModuleFromDirectoryWorker⁔(/*this*/ ж<re
     }
 
     var loader = [GoFunc("(*resolutionState).loadNodeModuleFromDirectoryWorker.func1")] (extensions extensions, @string candidateΔ1) => {
-        var fromFile = Ꮡr.Value.loadFileNameFromPackageJSONField(extensions, candidateΔ1, packageFile); if (!fromFile.shouldContinueSearching()) {
+        var fromFile = Ꮡr.loadFileNameFromPackageJSONField(extensions, candidateΔ1, packageFile); if (!fromFile.shouldContinueSearching()) {
             return fromFile;
         }
 
@@ -2304,7 +2304,7 @@ internal static slice<ж<ResolvedEntrypoint>> loadEntrypointsFromExportMap⁔(/*
                     ]),
                     vfsmatch.UnlimitedDepth);
                 foreach (var (_, @file) in range(files)) {
-                    var (matchedStar, ok) = Ꮡr.Value.getMatchedStarForPatternEntrypoint(@file, leadingSlice, trailingSlice, caseSensitive);
+                    var (matchedStar, ok) = Ꮡr.getMatchedStarForPatternEntrypoint(@file, leadingSlice, trailingSlice, caseSensitive);
                     if (!ok) {
                         continue;
                     }
@@ -2328,7 +2328,7 @@ internal static slice<ж<ResolvedEntrypoint>> loadEntrypointsFromExportMap⁔(/*
                 var evalᴛ12 = exportsΔ1.AsString();
                 @string resolvedTarget = tspath.ResolvePath(packageJson.Value.PackageDirectory, evalᴛ12);
                 var evalᴛ13 = exportsΔ1.AsString();
-                var result = Ꮡr.Value.loadFileNameFromPackageJSONField(Ꮡr.Value.extensions, resolvedTarget, evalᴛ13); if (result.isResolved()) {
+                var result = Ꮡr.loadFileNameFromPackageJSONField(Ꮡr.Value.extensions, resolvedTarget, evalᴛ13); if (result.isResolved()) {
                     var evalᴛ14 = tspath.ResolvePath(packageName, subpath);
                     var evalᴛ15 = exportsΔ1.AsString();
                     var evalᴛ16 = strings.HasSuffix(evalᴛ15, "*");

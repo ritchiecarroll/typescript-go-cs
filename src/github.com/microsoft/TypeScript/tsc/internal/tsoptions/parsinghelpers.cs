@@ -81,7 +81,7 @@ internal static ж<nint> parseNumber(any value) {
     }
     {
         var (num, ok) = value._<float64>(ᐧ); if (ok) {
-            ref var n = ref heap<nint>((nint)num, out var Ꮡn);
+            ref var n = ref heap<nint>(trunc<nint>(num), out var Ꮡn);
             return Ꮡn;
         }
     }
@@ -1070,7 +1070,7 @@ internal static ж<collections.OrderedMap<@string, any>> convertToOptionsWithAbs
         rangeᴛ1.Enter();
         var (result, ok) = ConvertOptionToAbsolutePath(o, v, optionMapʗ1, cwd);
         if (ok) {
-            optionsBase.Value.Set(o, result);
+            optionsBase.Set(o, result);
         }
         return rangeᴛ1.Continue();
     });

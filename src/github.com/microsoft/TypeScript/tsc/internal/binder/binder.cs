@@ -981,7 +981,7 @@ internal static void bindCallExpression⁔(/*this*/ ref Binder b, ж<ast.Node> n
 }
 
 internal static bool setCommonJSModuleIndicator⁔(/*this*/ ref Binder b, ж<ast.Node> node) {
-    if (b.@file.ExternalModuleIndicator != nil && b.@file.ExternalModuleIndicator != b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) {
+    if (b.@file.ExternalModuleIndicator != nil && ((b.@file.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) is var evalᴛ1 && b.@file.ExternalModuleIndicator != evalᴛ1)) {
         return false;
     }
     if (b.@file.CommonJSModuleIndicator == nil) {

@@ -472,7 +472,7 @@ internal static bool typesAreSameReference(ж<Type> Ꮡa, ж<Type> Ꮡb) {
 }
 
 internal static void setCommentRange⁔(/*this*/ ref NodeBuilderImpl b, ж<ast.Node> node, ж<ast.Node> range_) {
-    if (range_ != nil && b.ctx.enclosingFile != nil && b.ctx.enclosingFile == ast.GetSourceFileOfNode(range_)) {
+    if (range_ != nil && b.ctx.enclosingFile != nil && ((ast.GetSourceFileOfNode(range_)) is var evalᴛ1 && b.ctx.enclosingFile == evalᴛ1)) {
         b.e.AssignCommentRange(node, range_);
     }
 }
@@ -815,21 +815,21 @@ internal static ж<ast.Node> createAccessFromSymbolChain⁔(/*this*/ ж<NodeBuil
     }
     b.ctx.approximateLength += len(symbolName) + 1;
 
-    if (((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsForbidIndexedAccessSymbolReferences) == 0) && parent != nil && b.ch.getMembersOfSymbol(parent) != nil && b.ch.getMembersOfSymbol(parent)[symbol.Name] != nil && b.ch.getSymbolIfSameReference(b.ch.getMembersOfSymbol(parent)[symbol.Name], symbol) != nil) {
+    if (((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsForbidIndexedAccessSymbolReferences) == 0) && parent != nil && b.ch.getMembersOfSymbol(parent) != nil && b.ch.getMembersOfSymbol(parent)[symbol.Name] != nil && ((b.ch.getMembersOfSymbol(parent)) is var evalᴛ5 && b.ch.getSymbolIfSameReference(evalᴛ5[symbol.Name], symbol) != nil)) {
         var lhs = Ꮡb.createAccessFromSymbolChain(chain, index - 1, stopper, overrideTypeArguments);
         if (ast.IsIndexedAccessTypeNode(lhs)) {
-            var evalᴛ5 = b.newStringLiteral(symbolName);
-            var evalᴛ6 = b.f.NewLiteralTypeNode(evalᴛ5);
+            var evalᴛ6 = b.newStringLiteral(symbolName);
+            var evalᴛ7 = b.f.NewLiteralTypeNode(evalᴛ6);
             return b.f.NewIndexedAccessTypeNode(
                 lhs,
-                evalᴛ6);
+                evalᴛ7);
         }
-        var evalᴛ7 = b.f.NewTypeReferenceNode(lhs, typeParameterNodes);
-        var evalᴛ8 = b.newStringLiteral(symbolName);
-        var evalᴛ9 = b.f.NewLiteralTypeNode(evalᴛ8);
+        var evalᴛ8 = b.f.NewTypeReferenceNode(lhs, typeParameterNodes);
+        var evalᴛ9 = b.newStringLiteral(symbolName);
+        var evalᴛ10 = b.f.NewLiteralTypeNode(evalᴛ9);
         return b.f.NewIndexedAccessTypeNode(
-            evalᴛ7,
-            evalᴛ9);
+            evalᴛ8,
+            evalᴛ10);
     }
 
     var identifier = b.newIdentifier(symbolName, symbol);
@@ -840,8 +840,8 @@ internal static ж<ast.Node> createAccessFromSymbolChain⁔(/*this*/ ж<NodeBuil
         if ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsUseInstantiationExpressions) == 0 || ast.IsEntityName(lhs) && (typeParameterNodes == nil || len(typeParameterNodes.Nodes) == 0)) {
             return b.f.NewQualifiedName(lhs, identifier);
         }
-        var evalᴛ10 = b.createAccessExpression(lhs);
-        return b.createExpressionWithTypeArguments(b.f.NewPropertyAccessExpression(evalᴛ10, nil, identifier, ast.NodeFlagsNone), typeParameterNodes);
+        var evalᴛ11 = b.createAccessExpression(lhs);
+        return b.createExpressionWithTypeArguments(b.f.NewPropertyAccessExpression(evalᴛ11, nil, identifier, ast.NodeFlagsNone), typeParameterNodes);
     }
     return identifier;
 }
@@ -1427,7 +1427,7 @@ internal static ж<ast.Node> setTextRange⁔(/*this*/ ref NodeBuilderImpl b, ж<
     if (Ꮡrange_ == nil) {
         return Ꮡrange_;
     }
-    if (!ast.NodeIsSynthesized(Ꮡrange_) || ((ast.NodeFlags)(range_.Flags & ast.NodeFlagsSynthesized) == 0) || b.ctx.enclosingFile == nil || b.ctx.enclosingFile != ast.GetSourceFileOfNode(b.e.MostOriginal(Ꮡrange_))) {
+    if (!ast.NodeIsSynthesized(Ꮡrange_) || ((ast.NodeFlags)(range_.Flags & ast.NodeFlagsSynthesized) == 0) || b.ctx.enclosingFile == nil || ((b.e.MostOriginal(Ꮡrange_)) is var evalᴛ1 && (ast.GetSourceFileOfNode(evalᴛ1)) is var evalᴛ2 && b.ctx.enclosingFile != evalᴛ2)) {
         var originalΔ1 = Ꮡrange_;
         Ꮡrange_ = range_.Clone(new ast.NodeFactoryжNodeFactoryCoercible(b.f)); range_ = ref Ꮡrange_.DerefOrNull();
         range_.Loc = core.NewTextRange(-1, -1);
@@ -1446,7 +1446,7 @@ internal static ж<ast.Node> setTextRange⁔(/*this*/ ref NodeBuilderImpl b, ж<
         b.e.SetOriginalEx(Ꮡrange_, Ꮡlocation, true);
     }
 
-    if (b.ctx.enclosingFile != nil && b.ctx.enclosingFile == ast.GetSourceFileOfNode(b.e.MostOriginal(Ꮡlocation))) {
+    if (b.ctx.enclosingFile != nil && ((b.e.MostOriginal(Ꮡlocation)) is var evalᴛ3 && (ast.GetSourceFileOfNode(evalᴛ3)) is var evalᴛ4 && b.ctx.enclosingFile == evalᴛ4)) {
         range_.Loc = location.Loc;
         return Ꮡrange_;
     } else {
@@ -1539,22 +1539,22 @@ internal static partial ж<astꓸTypeNode> createMappedTypeNodeFromType⁔(/*thi
     var templateType = b.ch.getTemplateTypeFromMappedType(Ꮡt);
     var typeParameter = b.ch.getTypeParameterFromMappedType(Ꮡt);
 
-    var needsModifierPreservingWrapper = !b.ch.isMappedTypeWithKeyofConstraintDeclaration(Ꮡt) && (TypeFlags)(b.ch.getModifiersTypeFromMappedType(Ꮡt).flags & TypeFlagsUnknown) == 0 && (nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsGenerateNamesForShadowedTypeParams) != 0 && !((TypeFlags)(b.ch.getConstraintTypeFromMappedType(Ꮡt).flags & TypeFlagsTypeParameter) != 0 && (TypeFlags)(b.ch.getConstraintOfTypeParameter(b.ch.getConstraintTypeFromMappedType(Ꮡt)).flags & TypeFlagsIndex) != 0);
+    var needsModifierPreservingWrapper = !b.ch.isMappedTypeWithKeyofConstraintDeclaration(Ꮡt) && (TypeFlags)(b.ch.getModifiersTypeFromMappedType(Ꮡt).flags & TypeFlagsUnknown) == 0 && (nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsGenerateNamesForShadowedTypeParams) != 0 && !((TypeFlags)(b.ch.getConstraintTypeFromMappedType(Ꮡt).flags & TypeFlagsTypeParameter) != 0 && ((b.ch.getConstraintTypeFromMappedType(Ꮡt)) is var evalᴛ1 && (TypeFlags)(b.ch.getConstraintOfTypeParameter(evalᴛ1).flags & TypeFlagsIndex) != 0));
 
     if (b.ch.isMappedTypeWithKeyofConstraintDeclaration(Ꮡt)) {
         if ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsGenerateNamesForShadowedTypeParams) != 0 && b.isHomomorphicMappedTypeWithNonHomomorphicInstantiation(mapped)) {
-            var evalᴛ1 = b.ch.newSymbol(ast.SymbolFlagsTypeParameter, "T");
+            var evalᴛ2 = b.ch.newSymbol(ast.SymbolFlagsTypeParameter, "T");
             var newConstraintParam = b.ch.newTypeParameter(
-                evalᴛ1);
+                evalᴛ2);
             var name = Ꮡb.typeParameterToName(newConstraintParam);
             var target = t.Target();
-            var evalᴛ2 = name.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-            newTypeVariable = b.f.NewTypeReferenceNode(evalᴛ2, nil);
-            var evalᴛ3 = b.ch.getTemplateTypeFromMappedType(target);
-            var evalᴛ4 = b.ch.getTypeParameterFromMappedType(target);
-            var evalᴛ5 = b.ch.getModifiersTypeFromMappedType(target);
-            var evalᴛ6 = newTypeMapper(slice<ж<Type>>([evalᴛ4, evalᴛ5]), [typeParameter, newConstraintParam]);
-            templateType = b.ch.instantiateType(evalᴛ3, evalᴛ6);
+            var evalᴛ3 = name.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            newTypeVariable = b.f.NewTypeReferenceNode(evalᴛ3, nil);
+            var evalᴛ4 = b.ch.getTemplateTypeFromMappedType(target);
+            var evalᴛ5 = b.ch.getTypeParameterFromMappedType(target);
+            var evalᴛ6 = b.ch.getModifiersTypeFromMappedType(target);
+            var evalᴛ7 = newTypeMapper(slice<ж<Type>>([evalᴛ5, evalᴛ6]), [typeParameter, newConstraintParam]);
+            templateType = b.ch.instantiateType(evalᴛ4, evalᴛ7);
         }
         var indexTarget = newTypeVariable;
         if (indexTarget == nil) {
@@ -1562,12 +1562,12 @@ internal static partial ж<astꓸTypeNode> createMappedTypeNodeFromType⁔(/*thi
         }
         appropriateConstraintTypeNode = b.f.NewTypeOperatorNode(ast.KindKeyOfKeyword, indexTarget);
     } else if (needsModifierPreservingWrapper) {
-        var evalᴛ7 = b.ch.newSymbol(ast.SymbolFlagsTypeParameter, "T");
+        var evalᴛ8 = b.ch.newSymbol(ast.SymbolFlagsTypeParameter, "T");
         var newParam = b.ch.newTypeParameter(
-            evalᴛ7);
+            evalᴛ8);
         var name = Ꮡb.typeParameterToName(newParam);
-        var evalᴛ8 = name.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-        newTypeVariable = b.f.NewTypeReferenceNode(evalᴛ8, nil);
+        var evalᴛ9 = name.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        newTypeVariable = b.f.NewTypeReferenceNode(evalᴛ9, nil);
         appropriateConstraintTypeNode = newTypeVariable;
     } else {
         appropriateConstraintTypeNode = Ꮡb.typeToTypeNode(b.ch.getConstraintTypeFromMappedType(Ꮡt));
@@ -1579,10 +1579,10 @@ internal static partial ж<astꓸTypeNode> createMappedTypeNodeFromType⁔(/*thi
     if (mapped.declaration.NameType != nil) {
         nameTypeNode = Ꮡb.typeToTypeNode(b.ch.getNameTypeFromMappedType(Ꮡt));
     }
-    var evalᴛ9 = getMappedTypeModifiers(Ꮡt);
+    var evalᴛ10 = getMappedTypeModifiers(Ꮡt);
     var templateTypeNode = Ꮡb.typeToTypeNode(b.ch.removeMissingType(
         templateType,
-        (MappedTypeModifiers)(evalᴛ9 & MappedTypeModifiersIncludeOptional) != 0));
+        (MappedTypeModifiers)(evalᴛ10 & MappedTypeModifiersIncludeOptional) != 0));
     cleanup();
     var result = b.f.NewMappedTypeNode(
         readonlyToken,
@@ -1609,34 +1609,34 @@ internal static partial ж<astꓸTypeNode> createMappedTypeNodeFromType⁔(/*thi
             originalConstraintNode = Ꮡb.typeToTypeNode(originalConstraint);
         }
 
-        var evalᴛ10 = b.ch.getModifiersTypeFromMappedType(Ꮡt);
-        var evalᴛ11 = Ꮡb.typeToTypeNode(evalᴛ10);
-        var evalᴛ12 = newTypeVariable.AsTypeReferenceNode();
-        var evalᴛ13 = evalᴛ12.TypeName.Clone(new ast.NodeFactoryжNodeFactoryCoercible(b.f));
-        var evalᴛ14 = b.f.NewTypeParameterDeclaration(nil, evalᴛ13, originalConstraintNode, nil, nil);
-        var evalᴛ15 = b.f.NewInferTypeNode(evalᴛ14);
-        var evalᴛ16 = b.f.NewKeywordTypeNode(ast.KindNeverKeyword);
+        var evalᴛ11 = b.ch.getModifiersTypeFromMappedType(Ꮡt);
+        var evalᴛ12 = Ꮡb.typeToTypeNode(evalᴛ11);
+        var evalᴛ13 = newTypeVariable.AsTypeReferenceNode();
+        var evalᴛ14 = evalᴛ13.TypeName.Clone(new ast.NodeFactoryжNodeFactoryCoercible(b.f));
+        var evalᴛ15 = b.f.NewTypeParameterDeclaration(nil, evalᴛ14, originalConstraintNode, nil, nil);
+        var evalᴛ16 = b.f.NewInferTypeNode(evalᴛ15);
+        var evalᴛ17 = b.f.NewKeywordTypeNode(ast.KindNeverKeyword);
         return b.f.NewConditionalTypeNode(
-            evalᴛ11,
-            evalᴛ15,
+            evalᴛ12,
+            evalᴛ16,
             result,
-            evalᴛ16);
+            evalᴛ17);
     } else if (needsModifierPreservingWrapper) {
-        var evalᴛ17 = b.ch.getConstraintTypeFromMappedType(Ꮡt);
-        var evalᴛ18 = Ꮡb.typeToTypeNode(evalᴛ17);
-        var evalᴛ19 = newTypeVariable.AsTypeReferenceNode();
-        var evalᴛ20 = evalᴛ19.TypeName.Clone(new ast.NodeFactoryжNodeFactoryCoercible(b.f));
-        var evalᴛ21 = b.ch.getModifiersTypeFromMappedType(Ꮡt);
-        var evalᴛ22 = Ꮡb.typeToTypeNode(evalᴛ21);
-        var evalᴛ23 = b.f.NewTypeOperatorNode(ast.KindKeyOfKeyword, evalᴛ22);
-        var evalᴛ24 = b.f.NewTypeParameterDeclaration(nil, evalᴛ20, evalᴛ23, nil, nil);
-        var evalᴛ25 = b.f.NewInferTypeNode(evalᴛ24);
-        var evalᴛ26 = b.f.NewKeywordTypeNode(ast.KindNeverKeyword);
+        var evalᴛ18 = b.ch.getConstraintTypeFromMappedType(Ꮡt);
+        var evalᴛ19 = Ꮡb.typeToTypeNode(evalᴛ18);
+        var evalᴛ20 = newTypeVariable.AsTypeReferenceNode();
+        var evalᴛ21 = evalᴛ20.TypeName.Clone(new ast.NodeFactoryжNodeFactoryCoercible(b.f));
+        var evalᴛ22 = b.ch.getModifiersTypeFromMappedType(Ꮡt);
+        var evalᴛ23 = Ꮡb.typeToTypeNode(evalᴛ22);
+        var evalᴛ24 = b.f.NewTypeOperatorNode(ast.KindKeyOfKeyword, evalᴛ23);
+        var evalᴛ25 = b.f.NewTypeParameterDeclaration(nil, evalᴛ21, evalᴛ24, nil, nil);
+        var evalᴛ26 = b.f.NewInferTypeNode(evalᴛ25);
+        var evalᴛ27 = b.f.NewKeywordTypeNode(ast.KindNeverKeyword);
         return b.f.NewConditionalTypeNode(
-            evalᴛ18,
-            evalᴛ25,
+            evalᴛ19,
+            evalᴛ26,
             result,
-            evalᴛ26);
+            evalᴛ27);
     }
 
     return result;
@@ -2041,7 +2041,7 @@ internal static slice<slice<ж<ast.Symbol>>> getExpandedParameters⁔(/*this*/ �
         var restSymbol = sig.parameters[restIndex];
         var restType = Ꮡc.getTypeOfSymbol(restSymbol);
         [GoFunc("(*Checker).getExpandedParameters.func1")] slice<@string> getUniqAssociatedNamesFromTupleType(ж<Type> t, ж<ast.Symbol> restSymbolΔ1) {
-            var names = core.MapIndex(t.Target().AsTupleType().elementInfos, [GoFunc("(*Checker).getExpandedParameters.func1.1")] @string (TupleElementInfo info, nint i) => Ꮡc.Value.getTupleElementLabel(info, restSymbolΔ1, i));
+            var names = core.MapIndex(t.Target().AsTupleType().elementInfos, [GoFunc("(*Checker).getExpandedParameters.func1.1")] @string (TupleElementInfo info, nint i) => Ꮡc.getTupleElementLabel(info, restSymbolΔ1, i));
             if (len(names) > 0) {
                 var duplicates = slice<nint>([]);
                 var uniqueNames = new map<@string, bool>();
@@ -2096,7 +2096,7 @@ internal static slice<slice<ж<ast.Symbol>>> getExpandedParameters⁔(/*this*/ �
                     break;
                 }}
 
-                var symbol = Ꮡc.Value.newSymbolEx(ast.SymbolFlagsFunctionScopedVariable, name, checkFlags);
+                var symbol = Ꮡc.newSymbolEx(ast.SymbolFlagsFunctionScopedVariable, name, checkFlags);
                 var links = Ꮡc.Value.valueSymbolLinks.Get(symbol);
                 if ((ElementFlags)(flags & ElementFlagsRest) != 0) {
                     links.resolvedType = Ꮡc.createArrayType(t);
@@ -2125,7 +2125,7 @@ internal static ж<ast.Node> tryGetThisParameterDeclaration⁔(/*this*/ ж<NodeB
     if (signature.thisParameter != nil) {
         return Ꮡb.symbolToParameterDeclaration(signature.thisParameter, false);
     }
-    if (signature.declaration != nil && ast.IsInJSFile(signature.declaration)) {
+    if (builtin.nonnil(ref signature).declaration != nil && ast.IsInJSFile(signature.declaration)) {
     }
     return default;
 }
@@ -2207,7 +2207,7 @@ internal static slice<ж<ast.Node>> indexInfoToObjectComputedNamesOrSignatureDec
             var results = core.Map(newComponents, [GoFunc("(*NodeBuilderImpl).indexInfoToObjectComputedNamesOrSignatureDeclaration.func2")] ж<ast.Node> (ж<ast.Node> e) => {
                 var name = Ꮡb.reuseNode(e.Name());
                 if (name != nil) {
-                    Ꮡb.Value.trackComputedName(e.Name().Expression(), Ꮡb.Value.ctx.enclosingDeclaration);
+                    Ꮡb.trackComputedName(e.Name().Expression(), Ꮡb.Value.ctx.enclosingDeclaration);
                     ж<ast.ModifierList> mods = default;
                     if (ᏑindexInfo.Value.isReadonly) {
                         var evalᴛ1 = Ꮡb.Value.f.NewModifier(ast.KindReadonlyKeyword);
@@ -2905,7 +2905,7 @@ internal static (bool, ж<ast.Symbol>) shouldWriteTypeOfFunctionSymbol⁔(/*this
     ref var b = ref Ꮡb.DerefOrNull();
     ref var symbol = ref Ꮡsymbol.DerefOrNull();
 
-    var isStaticMethodSymbol = (ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsMethod) != 0 && scanner.IsIdentifierText(symbol.Name, core.LanguageVariantStandard) && core.Some(symbol.Declarations, [GoFunc("(*NodeBuilderImpl).shouldWriteTypeOfFunctionSymbol.func1")] (ж<ast.Node> declaration) => ast.IsStatic(declaration) && !Ꮡb.Value.ch.isLateBindableIndexSignature(ast.GetNameOfDeclaration(declaration)));
+    var isStaticMethodSymbol = (ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsMethod) != 0 && scanner.IsIdentifierText(symbol.Name, core.LanguageVariantStandard) && core.Some(symbol.Declarations, [GoFunc("(*NodeBuilderImpl).shouldWriteTypeOfFunctionSymbol.func1")] (ж<ast.Node> declaration) => ast.IsStatic(declaration) && ((ast.GetNameOfDeclaration(declaration)) is var evalᴛ1 && !Ꮡb.Value.ch.isLateBindableIndexSignature(evalᴛ1)));
     var isNonLocalFunctionSymbol = false;
     var isFunctionExpressionSymbol = false;
     if ((ast.SymbolFlags)(symbol.Flags & ast.SymbolFlagsFunction) != 0) {
@@ -2927,8 +2927,8 @@ internal static (bool, ж<ast.Symbol>) shouldWriteTypeOfFunctionSymbol⁔(/*this
     }
     if (isStaticMethodSymbol || isNonLocalFunctionSymbol) {
         if (isFunctionExpressionSymbol && symbol.ValueDeclaration != nil && symbol.ValueDeclaration.Parent != nil && symbol.ValueDeclaration.Parent != b.ctx.enclosingDeclaration) {
-            var evalᴛ1 = symbol.ValueDeclaration.Parent.Symbol();
-            Ꮡsymbol = b.ch.getMergedSymbol(evalᴛ1); symbol = ref Ꮡsymbol.DerefOrNull();
+            var evalᴛ2 = symbol.ValueDeclaration.Parent.Symbol();
+            Ꮡsymbol = b.ch.getMergedSymbol(evalᴛ2); symbol = ref Ꮡsymbol.DerefOrNull();
         }
         return (((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsUseTypeOfFunction) != 0 || b.ctx.ᏑvisitedTypes.Has(typeId)) && ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsUseStructuralFallback) == 0 || b.ch.IsValueSymbolAccessible(Ꮡsymbol, b.ctx.enclosingDeclaration)), Ꮡsymbol);
     }
@@ -3135,8 +3135,8 @@ internal static ж<astꓸTypeNode> typeReferenceToTypeNode⁔(/*this*/ ж<NodeBu
     } else if ((ObjectFlags)(t.Target().objectFlags & ObjectFlagsTuple) != 0) {
         typeArguments = core.SameMapIndex(typeArguments, [GoFunc("(*NodeBuilderImpl).typeReferenceToTypeNode.func1")] ж<Type> (ж<Type> arg, nint i) => {
             var isOptional = false;
-            if (i < len(Ꮡt.Value.Target().AsTupleType().elementInfos)) {
-                isOptional = (ElementFlags)(Ꮡt.Value.Target().AsTupleType().elementInfos[i].flags & ElementFlagsOptional) != 0;
+            if (i < len(Ꮡt.Target().AsTupleType().elementInfos)) {
+                isOptional = (ElementFlags)(Ꮡt.Target().AsTupleType().elementInfos[i].flags & ElementFlagsOptional) != 0;
             }
             return Ꮡb.Value.ch.removeMissingType(arg, isOptional);
         });
@@ -3239,7 +3239,8 @@ internal static ж<astꓸTypeNode> typeReferenceToTypeNode⁔(/*this*/ ж<NodeBu
             if (typeParams != nil) {
                 typeParameterCount = min(len(typeParams), len(typeArguments));
 
-                if (b.ch.isReferenceToType(Ꮡt, b.ch.getGlobalIterableType()) || b.ch.isReferenceToType(Ꮡt, b.ch.getGlobalIterableIteratorType()) || b.ch.isReferenceToType(Ꮡt, b.ch.getGlobalAsyncIterableType()) || b.ch.isReferenceToType(Ꮡt, b.ch.getGlobalAsyncIterableIteratorType())) {
+                var evalᴛ22 = b.ch.getGlobalIterableType();
+                if (b.ch.isReferenceToType(Ꮡt, evalᴛ22) || ((b.ch.getGlobalIterableIteratorType()) is var evalᴛ23 && b.ch.isReferenceToType(Ꮡt, evalᴛ23)) || ((b.ch.getGlobalAsyncIterableType()) is var evalᴛ24 && b.ch.isReferenceToType(Ꮡt, evalᴛ24)) || ((b.ch.getGlobalAsyncIterableIteratorType()) is var evalᴛ25 && b.ch.isReferenceToType(Ꮡt, evalᴛ25))) {
                     if (t.AsTypeReference().node == nil || !ast.IsTypeReferenceNode(t.AsTypeReference().node) || t.AsTypeReference().node.TypeArguments() == nil || len(t.AsTypeReference().node.TypeArguments()) < typeParameterCount) {
                         while (typeParameterCount > 0) {
                             var typeArgument = typeArguments[typeParameterCount - 1];
@@ -3532,13 +3533,13 @@ internal static ж<astꓸTypeNode> typeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl
         return b.f.NewThisTypeNode();
     }
 
-    if (inTypeAlias == 0 && t.alias != nil && ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsUseAliasDefinedOutsideCurrentScope) != 0 || b.ch.IsTypeSymbolAccessible(t.alias.Symbol(), b.ctx.enclosingDeclaration))) {
+    if (inTypeAlias == 0 && t.alias != nil && ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsUseAliasDefinedOutsideCurrentScope) != 0 || ((t.alias.Symbol()) is var evalᴛ27 && b.ch.IsTypeSymbolAccessible(evalᴛ27, b.ctx.enclosingDeclaration)))) {
         if (!b.shouldExpandType(Ꮡt, true)) {
             var sym = t.alias.Symbol();
             var typeArgumentNodes = Ꮡb.mapToTypeNodes(t.alias.TypeArguments(), false);
             if (isReservedMemberName(sym.Name) && (ast.SymbolFlags)(sym.Flags & ast.SymbolFlagsClass) == 0) {
-                var evalᴛ27 = b.f.NewIdentifier("");
-                return b.f.NewTypeReferenceNode(evalᴛ27, typeArgumentNodes);
+                var evalᴛ28 = b.f.NewIdentifier("");
+                return b.f.NewTypeReferenceNode(evalᴛ28, typeArgumentNodes);
             }
             if (typeArgumentNodes != nil && len(typeArgumentNodes.Nodes) == 1 && sym == b.ch.globalArrayType.symbol) {
                 return b.f.NewArrayTypeNode(typeArgumentNodes.Nodes[0]);
@@ -3575,8 +3576,8 @@ internal static ж<astꓸTypeNode> typeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl
             return result;
         }
         if ((TypeFlags)(t.flags & TypeFlagsTypeParameter) != 0 && slices.Contains(b.ctx.inferTypeParameters, Ꮡt)) {
-            var evalᴛ28 = ast.SymbolName(t.symbol);
-            b.ctx.approximateLength += len(evalᴛ28) + 6;
+            var evalᴛ29 = ast.SymbolName(t.symbol);
+            b.ctx.approximateLength += len(evalᴛ29) + 6;
             ж<astꓸTypeNode> constraintNode = default;
             var constraint = b.ch.getConstraintOfTypeParameter(Ꮡt);
             if (constraint != nil) {
@@ -3586,14 +3587,14 @@ internal static ж<astꓸTypeNode> typeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl
                     constraintNode = Ꮡb.typeToTypeNode(constraint);
                 }
             }
-            var evalᴛ29 = Ꮡb.typeParameterToDeclarationWithConstraint(Ꮡt, constraintNode);
-            return b.f.NewInferTypeNode(evalᴛ29);
+            var evalᴛ30 = Ꮡb.typeParameterToDeclarationWithConstraint(Ꮡt, constraintNode);
+            return b.f.NewInferTypeNode(evalᴛ30);
         }
         if ((nodebuilder.Flags)(b.ctx.flags & nodebuilder.FlagsGenerateNamesForShadowedTypeParams) != 0 && (TypeFlags)(t.flags & TypeFlagsTypeParameter) != 0) {
             var nameΔ1 = Ꮡb.typeParameterToName(Ꮡt);
             b.ctx.approximateLength += len((~nameΔ1).Text);
-            var evalᴛ30 = b.newIdentifier((~nameΔ1).Text, t.symbol);
-            return b.f.NewTypeReferenceNode(evalᴛ30, nil);
+            var evalᴛ31 = b.newIdentifier((~nameΔ1).Text, t.symbol);
+            return b.f.NewTypeReferenceNode(evalᴛ31, nil);
         }
         if (t.symbol != nil) {
             return Ꮡb.symbolToTypeNode(t.symbol, ast.SymbolFlagsType, nil);
@@ -3604,8 +3605,8 @@ internal static ж<astꓸTypeNode> typeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl
         } else {
             name = "?";
         }
-        var evalᴛ31 = b.newIdentifier(name, nil);
-        return b.f.NewTypeReferenceNode(evalᴛ31, nil);
+        var evalᴛ32 = b.newIdentifier(name, nil);
+        return b.f.NewTypeReferenceNode(evalᴛ32, nil);
     }
     if ((TypeFlags)(t.flags & TypeFlagsUnion) != 0 && t.AsUnionType().origin != nil) {
         Ꮡt = t.AsUnionType().origin; t = ref Ꮡt.DerefOrNull();
@@ -3613,8 +3614,8 @@ internal static ж<astꓸTypeNode> typeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl
     if ((TypeFlags)(t.flags & ((TypeFlags)(TypeFlagsUnion | TypeFlagsIntersection))) != 0) {
         slice<ж<Type>> types = default;
         if ((TypeFlags)(t.flags & TypeFlagsUnion) != 0) {
-            var evalᴛ32 = t.AsUnionType();
-            types = b.ch.formatUnionTypes(evalᴛ32.types, expandingEnum);
+            var evalᴛ33 = t.AsUnionType();
+            types = b.ch.formatUnionTypes(evalᴛ33.types, expandingEnum);
         } else {
             types = t.AsIntersectionType().types;
         }
@@ -3652,7 +3653,7 @@ internal static ж<astꓸTypeNode> typeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl
         b.e.AddEmitFlags(templateHead, printer.EFNoAsciiEscaping);
         var textsʗ1 = texts;
         var typesʗ1 = types;
-        var evalᴛ34 = core.MapIndex(types, [GoFunc("(*NodeBuilderImpl).typeToTypeNode.func3")] ж<ast.Node> (ж<Type> tΔ1, nint i) => {
+        var evalᴛ35 = core.MapIndex(types, [GoFunc("(*NodeBuilderImpl).typeToTypeNode.func3")] ж<ast.Node> (ж<Type> tΔ1, nint i) => {
             ж<astꓸTemplateMiddleOrTail> res = default;
             if (i < len(typesʗ1) - 1) {
                 res = Ꮡb.Value.f.NewTemplateMiddle(textsʗ1[i + 1], "", ast.TokenFlagsNone);
@@ -3660,18 +3661,18 @@ internal static ж<astꓸTypeNode> typeToTypeNode⁔(/*this*/ ж<NodeBuilderImpl
                 res = Ꮡb.Value.f.NewTemplateTail(textsʗ1[i + 1], "", ast.TokenFlagsNone);
             }
             Ꮡb.Value.e.AddEmitFlags(res, printer.EFNoAsciiEscaping);
-            var evalᴛ33 = Ꮡb.typeToTypeNode(tΔ1);
-            return Ꮡb.Value.f.NewTemplateLiteralTypeSpan(evalᴛ33, res);
+            var evalᴛ34 = Ꮡb.typeToTypeNode(tΔ1);
+            return Ꮡb.Value.f.NewTemplateLiteralTypeSpan(evalᴛ34, res);
         });
-        var templateSpans = b.f.NewNodeList(evalᴛ34);
+        var templateSpans = b.f.NewNodeList(evalᴛ35);
         b.ctx.approximateLength += 2;
         return b.f.NewTemplateLiteralTypeNode(templateHead, templateSpans);
     }
     if ((TypeFlags)(t.flags & TypeFlagsStringMapping) != 0) {
         var typeNode = Ꮡb.typeToTypeNode(t.Target());
-        var evalᴛ35 = t.AsStringMappingType();
-        var evalᴛ36 = b.f.NewNodeList([typeNode]);
-        return Ꮡb.symbolToTypeNode(evalᴛ35.symbol, ast.SymbolFlagsType, evalᴛ36);
+        var evalᴛ36 = t.AsStringMappingType();
+        var evalᴛ37 = b.f.NewNodeList([typeNode]);
+        return Ꮡb.symbolToTypeNode(evalᴛ36.symbol, ast.SymbolFlagsType, evalᴛ37);
     }
     if ((TypeFlags)(t.flags & TypeFlagsIndexedAccess) != 0) {
         var objectTypeNode = Ꮡb.typeToTypeNode(t.AsIndexedAccessType().objectType);

@@ -335,13 +335,13 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                     }
                 }
                 if (name == nil) {
-                    name = Ꮡb.Value.newIdentifier(nodeΔ1.Text(), sym);
+                    name = Ꮡb.newIdentifier(nodeΔ1.Text(), sym);
                 }
-                name = Ꮡb.Value.setTextRange(name, nodeΔ1);
+                name = Ꮡb.setTextRange(name, nodeΔ1);
                 Ꮡb.Value.e.AddEmitFlags(name, printer.EFNoAsciiEscaping);
                 return name;
             }
-            return Ꮡb.Value.setTextRange(nodeΔ1.VisitEachChild(Ꮡvis.ValueSlot), nodeΔ1);
+            return Ꮡb.setTextRange(nodeΔ1.VisitEachChild(Ꮡvis.ValueSlot), nodeΔ1);
         };
         Ꮡvis.ValueSlot = ast.NewNodeVisitor(visitorFunc, Ꮡb.Value.f, new ast.NodeVisitorHooks());
         return visitorFunc(node);
@@ -356,7 +356,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         var leftmost = ast.GetFirstIdentifier(node);
         if (ast.IsInJSFile(node) && (ast.IsExportsIdentifier(leftmost) || ast.IsModuleExportsAccessExpression(leftmost.Parent) || (ast.IsQualifiedName(leftmost.Parent) && ast.IsModuleIdentifier(leftmost.Parent.AsQualifiedName().Left) && ast.IsExportsIdentifier(leftmost.Parent.AsQualifiedName().Right)))) {
             introducesError = true;
-            return (introducesError, Ꮡb.Value.setTextRange(Ꮡb.Value.f.DeepCloneNode(node), node), default);
+            return (introducesError, Ꮡb.setTextRange(Ꮡb.Value.f.DeepCloneNode(node), node), default);
         }
         var meaning = getMeaningOfEntityNameReference(node);
         ж<ast.Symbol> sym = default;
@@ -373,12 +373,12 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         if (Ꮡb.Value.ctx.enclosingDeclaration != nil && !(sym != nil && (ast.SymbolFlags)(sym.Flags & ast.SymbolFlagsTypeParameter) != 0)) {
             sym = Ꮡb.Value.ch.getExportSymbolOfValueSymbolIfExported(sym);
             var symAtLocation = Ꮡb.Value.ch.resolveEntityName(leftmost, meaning, true, true, Ꮡb.Value.ctx.enclosingDeclaration);
-            if (symAtLocation == Ꮡb.Value.ch.unknownSymbol || (symAtLocation == nil && sym != nil) || (symAtLocation != nil && sym != nil && Ꮡb.Value.ch.getSymbolIfSameReference(Ꮡb.Value.ch.getExportSymbolOfValueSymbolIfExported(symAtLocation), sym) == nil)) {
+            if (symAtLocation == Ꮡb.Value.ch.unknownSymbol || (symAtLocation == nil && sym != nil) || (symAtLocation != nil && sym != nil && ((Ꮡb.Value.ch.getExportSymbolOfValueSymbolIfExported(symAtLocation)) is var evalᴛ2 && Ꮡb.Value.ch.getSymbolIfSameReference(evalᴛ2, sym) == nil))) {
                 if (symAtLocation != Ꮡb.Value.ch.unknownSymbol) {
                     Ꮡb.Value.ctx.tracker.ReportInferenceFallback(node);
                 }
                 introducesError = true;
-                return (introducesError, Ꮡb.Value.setTextRange(Ꮡb.Value.f.DeepCloneNode(node), node), sym);
+                return (introducesError, Ꮡb.setTextRange(Ꮡb.Value.f.DeepCloneNode(node), node), sym);
             } else {
                 sym = symAtLocation;
             }
@@ -398,7 +398,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             }
             return (introducesError, attachSymbolToLeftmostIdentifierʗ1(leftmost, node, sym), default);
         }
-        return (introducesError, Ꮡb.Value.setTextRange(Ꮡb.Value.f.DeepCloneNode(node), node), default);
+        return (introducesError, Ꮡb.setTextRange(Ꮡb.Value.f.DeepCloneNode(node), node), default);
     }
     ref var tryVisitSimpleTypeNode = ref heap<Func<ж<ast.Node>, ж<ast.Node>>>(out var ᏑtryVisitSimpleTypeNode);
     [GoFunc("getExistingNodeTreeVisitor.func3")] ж<ast.Node> tryVisitIndexedAccess(ж<ast.Node> node) {
@@ -406,10 +406,10 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         if (resultObjectType == nil) {
             return default;
         }
-        var evalᴛ2 = node.AsIndexedAccessTypeNode();
         var evalᴛ3 = node.AsIndexedAccessTypeNode();
-        var evalᴛ4 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ3.IndexType);
-        return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateIndexedAccessTypeNode(evalᴛ2, resultObjectType, evalᴛ4), node);
+        var evalᴛ4 = node.AsIndexedAccessTypeNode();
+        var evalᴛ5 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ4.IndexType);
+        return Ꮡb.setTextRange(Ꮡb.Value.f.UpdateIndexedAccessTypeNode(evalᴛ3, resultObjectType, evalᴛ5), node);
     }
     [GoFunc("getExistingNodeTreeVisitor.func4")] ж<ast.Node> tryVisitKeyOf(ж<ast.Node> node) {
         var to = node.AsTypeOperatorNode();
@@ -417,27 +417,27 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         if (t == nil) {
             return default;
         }
-        return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateTypeOperatorNode(to, to.Operator, t), node);
+        return Ꮡb.setTextRange(Ꮡb.Value.f.UpdateTypeOperatorNode(to, to.Operator, t), node);
     }
     var trackExistingEntityNameʗ1 = trackExistingEntityName;
     [GoFunc("getExistingNodeTreeVisitor.func5")] ж<ast.Node> tryVisitTypeQuery(ж<ast.Node> node) {
         var (introducesError, exprName, _) = trackExistingEntityNameʗ1(node.AsTypeQueryNode().ExprName, nil);
         if (!introducesError) {
-            var evalᴛ5 = node.AsTypeQueryNode();
             var evalᴛ6 = node.AsTypeQueryNode();
-            var evalᴛ7 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ6).TypeArguments);
-            return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateTypeQueryNode(
-                evalᴛ5,
+            var evalᴛ7 = node.AsTypeQueryNode();
+            var evalᴛ8 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ7).TypeArguments);
+            return Ꮡb.setTextRange(Ꮡb.Value.f.UpdateTypeQueryNode(
+                evalᴛ6,
                 exprName,
-                evalᴛ7), node);
+                evalᴛ8), node);
         }
 
-        var evalᴛ8 = node.AsTypeQueryNode();
         var evalᴛ9 = node.AsTypeQueryNode();
-        var evalᴛ10 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ9).TypeArguments);
-        var serializedName = Ꮡb.serializeTypeName(evalᴛ8.ExprName, true, evalᴛ10);
+        var evalᴛ10 = node.AsTypeQueryNode();
+        var evalᴛ11 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ10).TypeArguments);
+        var serializedName = Ꮡb.serializeTypeName(evalᴛ9.ExprName, true, evalᴛ11);
         if (serializedName != nil) {
-            return Ꮡb.Value.setTextRange(serializedName, node.AsTypeQueryNode().ExprName);
+            return Ꮡb.setTextRange(serializedName, node.AsTypeQueryNode().ExprName);
         }
         return default;
     }
@@ -446,7 +446,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         if (ast.IsConstTypeReference(node)) {
             return default;
         }
-        var s = Ꮡb.Value.tryGetResolvedSymbolFromTypeNode(node);
+        var s = Ꮡb.tryGetResolvedSymbolFromTypeNode(node);
         if (s == nil) {
             return default;
         }
@@ -456,25 +456,25 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                 return default;
             }
         }
-        if (!Ꮡb.Value.canReuseExistingJSTypeNode(node, Ꮡb.Value.getTypeFromTypeNode(node, false))) {
+        if (!Ꮡb.canReuseExistingJSTypeNode(node, Ꮡb.getTypeFromTypeNode(node, false))) {
             return default;
         }
         var (introducesError, newName, _) = trackExistingEntityNameʗ2(node.AsTypeReferenceNode().TypeName, nil);
         if (!introducesError) {
-            var evalᴛ11 = node.AsTypeReferenceNode();
-            var typeArguments = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ11).TypeArguments);
             var evalᴛ12 = node.AsTypeReferenceNode();
-            return Ꮡb.Value.setTextRange(Ꮡb.Value.f.UpdateTypeReferenceNode(
-                evalᴛ12,
+            var typeArguments = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ12).TypeArguments);
+            var evalᴛ13 = node.AsTypeReferenceNode();
+            return Ꮡb.setTextRange(Ꮡb.Value.f.UpdateTypeReferenceNode(
+                evalᴛ13,
                 newName,
                 typeArguments), node);
         } else {
-            var evalᴛ13 = node.AsTypeReferenceNode();
             var evalᴛ14 = node.AsTypeReferenceNode();
-            var evalᴛ15 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ14).TypeArguments);
-            var serializedName = Ꮡb.serializeTypeName(evalᴛ13.TypeName, false, evalᴛ15);
+            var evalᴛ15 = node.AsTypeReferenceNode();
+            var evalᴛ16 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ15).TypeArguments);
+            var serializedName = Ꮡb.serializeTypeName(evalᴛ14.TypeName, false, evalᴛ16);
             if (serializedName != nil) {
-                return Ꮡb.Value.setTextRange(serializedName, node.AsTypeReferenceNode().TypeName);
+                return Ꮡb.setTextRange(serializedName, node.AsTypeReferenceNode().TypeName);
             }
             return default;
         }
@@ -512,35 +512,35 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
     [GoFunc("getExistingNodeTreeVisitor.func8")] ж<ast.Node> visitExistingNodeTreeSymbolsWorker(ж<ast.Node> node) {
         var factory = Ꮡb.Value.f;
         if (node.Kind == ast.KindJSDocTypeExpression) {
-            var evalᴛ16 = node.AsJSDocTypeExpression();
-            return Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ16).Type);
+            var evalᴛ17 = node.AsJSDocTypeExpression();
+            return Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ17).Type);
         }
         if (node.Kind == ast.KindJSDocAllType) {
             return factory.NewKeywordTypeNode(ast.KindAnyKeyword);
         }
         if (node.Kind == ast.KindJSDocNullableType) {
-            var evalᴛ17 = node.AsJSDocNullableType();
+            var evalᴛ18 = node.AsJSDocNullableType();
             var unionMembers = slice<ж<ast.Node>>([
-                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ17).Type),
+                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ18).Type),
                 factory.NewLiteralTypeNode(factory.NewKeywordExpression(ast.KindNullKeyword))
             ]);
             return factory.NewUnionTypeNode(factory.NewNodeList(unionMembers));
         }
         if (node.Kind == ast.KindJSDocOptionalType) {
-            var evalᴛ18 = node.AsJSDocOptionalType();
+            var evalᴛ19 = node.AsJSDocOptionalType();
             var unionMembers = slice<ж<ast.Node>>([
-                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ18).Type),
+                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ19).Type),
                 factory.NewKeywordTypeNode(ast.KindUndefinedKeyword)
             ]);
             return factory.NewUnionTypeNode(factory.NewNodeList(unionMembers));
         }
         if (node.Kind == ast.KindJSDocNonNullableType) {
-            var evalᴛ19 = node.AsJSDocNonNullableType();
-            return Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ19).Type);
+            var evalᴛ20 = node.AsJSDocNonNullableType();
+            return Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ20).Type);
         }
         if (node.Kind == ast.KindJSDocVariadicType) {
-            var evalᴛ20 = node.AsJSDocVariadicType();
-            return factory.NewArrayTypeNode(Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ20).Type));
+            var evalᴛ21 = node.AsJSDocVariadicType();
+            return factory.NewArrayTypeNode(Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ21).Type));
         }
         if (node.Kind == ast.KindJSDocTypeLiteral) {
             slice<ж<ast.Node>> members = default;
@@ -561,8 +561,8 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                 if (shouldBeOptional) {
                     question = factory.NewToken(ast.KindQuestionToken);
                 }
-                var evalᴛ21 = t.TypeExpression();
-                var ty = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ21);
+                var evalᴛ22 = t.TypeExpression();
+                var ty = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ22);
 
                 members = append(members, factory.NewPropertySignatureDeclaration(nil, name, question, ty, nil));
             }
@@ -579,28 +579,28 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         }
         if (ast.IsTypeParameterDeclaration(node)) {
             var (_, newName, _) = trackExistingEntityNameʗ3(node.Name(), nil);
-            var evalᴛ22 = node.AsTypeParameterDeclaration();
-            var evalᴛ23 = node.Modifiers();
-            var evalᴛ24 = Ꮡvisitor.ValueSlot.VisitModifiers(evalᴛ23);
-            var evalᴛ25 = node.AsTypeParameterDeclaration();
-            var evalᴛ26 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ25.Constraint);
-            var evalᴛ27 = node.AsTypeParameterDeclaration();
-            var evalᴛ28 = Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ27).Expression);
-            var evalᴛ29 = node.AsTypeParameterDeclaration();
+            var evalᴛ23 = node.AsTypeParameterDeclaration();
+            var evalᴛ24 = node.Modifiers();
+            var evalᴛ25 = Ꮡvisitor.ValueSlot.VisitModifiers(evalᴛ24);
+            var evalᴛ26 = node.AsTypeParameterDeclaration();
+            var evalᴛ27 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ26.Constraint);
+            var evalᴛ28 = node.AsTypeParameterDeclaration();
+            var evalᴛ29 = Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ28).Expression);
+            var evalᴛ30 = node.AsTypeParameterDeclaration();
             return factory.UpdateTypeParameterDeclaration(
-                evalᴛ22,
-                evalᴛ24,
+                evalᴛ23,
+                evalᴛ25,
                 newName,
-                evalᴛ26,
-                evalᴛ28,
-                Ꮡvisitor.ValueSlot.VisitNode(evalᴛ29.DefaultType));
+                evalᴛ27,
+                evalᴛ29,
+                Ꮡvisitor.ValueSlot.VisitNode(evalᴛ30.DefaultType));
         }
         if (ast.IsIndexedAccessTypeNode(node)) {
             var result = tryVisitIndexedAccessʗ2(node);
             if (result != nil) {
                 return result;
             }
-            bound.Value.markError(default);
+            bound.markError(default);
             return node;
         }
         if (ast.IsTypeReferenceNode(node)) {
@@ -608,7 +608,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             if (result != nil) {
                 return result;
             }
-            bound.Value.markError(default);
+            bound.markError(default);
             return node;
         }
         if (ast.IsTypeQueryNode(node)) {
@@ -616,16 +616,16 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             if (result != nil) {
                 return result;
             }
-            bound.Value.markError(default);
+            bound.markError(default);
             return node;
         }
         if (ast.IsTypeOperatorNode(node)) {
             if (node.AsTypeOperatorNode().Operator == ast.KindUniqueKeyword && (~node.AsTypeOperatorNode()).Type.Kind == ast.KindSymbolKeyword) {
-                var nonFakeEnclosing = Ꮡb.Value.getEnclosingDeclarationIgnoringFakeScope();
+                var nonFakeEnclosing = Ꮡb.getEnclosingDeclarationIgnoringFakeScope();
                 var nonFakeEnclosingʗ1 = nonFakeEnclosing;
                 var sameScope = ast.FindAncestor(node, [GoFunc("getExistingNodeTreeVisitor.func8.1")] (ж<ast.Node> a) => a == nonFakeEnclosingʗ1);
                 if (sameScope == nil) {
-                    bound.Value.markError(default);
+                    bound.markError(default);
                     return node;
                 }
             } else if (node.AsTypeOperatorNode().Operator == ast.KindKeyOfKeyword) {
@@ -633,18 +633,18 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                 if (result != nil) {
                     return result;
                 }
-                bound.Value.markError(default);
+                bound.markError(default);
                 return node;
             }
         }
         if (ast.IsLiteralImportTypeNode(node)) {
             if ((~node.AsImportTypeNode()).Attributes != nil && (~node.AsImportTypeNode()).Attributes.AsImportAttributes().Token == ast.KindAssertKeyword) {
-                bound.Value.markError(default);
+                bound.markError(default);
                 return node;
             }
-            var t = Ꮡb.Value.getTypeFromTypeNode(node, true);
+            var t = Ꮡb.getTypeFromTypeNode(node, true);
             if (t == nil) {
-                bound.Value.markError(default);
+                bound.markError(default);
                 return node;
             }
             if (ast.IsInJSFile(node)) {
@@ -658,27 +658,27 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             if (specifier != originalSpec) {
                 arg = factory.NewLiteralTypeNode(specifier);
             }
-            var evalᴛ30 = node.AsImportTypeNode();
             var evalᴛ31 = node.AsImportTypeNode();
             var evalᴛ32 = node.AsImportTypeNode();
-            var evalᴛ33 = Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ32).Attributes);
-            var evalᴛ34 = node.AsImportTypeNode();
-            var evalᴛ35 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ34.Qualifier);
-            var evalᴛ36 = node.AsImportTypeNode();
-            var evalᴛ37 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ36).TypeArguments);
+            var evalᴛ33 = node.AsImportTypeNode();
+            var evalᴛ34 = Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ33).Attributes);
+            var evalᴛ35 = node.AsImportTypeNode();
+            var evalᴛ36 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ35.Qualifier);
+            var evalᴛ37 = node.AsImportTypeNode();
+            var evalᴛ38 = Ꮡvisitor.ValueSlot.VisitNodes((~evalᴛ37).TypeArguments);
             return factory.UpdateImportTypeNode(
-                evalᴛ30,
-                evalᴛ31.IsTypeOf,
+                evalᴛ31,
+                evalᴛ32.IsTypeOf,
                 arg,
-                evalᴛ33,
-                evalᴛ35,
-                evalᴛ37);
+                evalᴛ34,
+                evalᴛ36,
+                evalᴛ38);
         }
         if (node.Name() != nil && node.Name().Kind == ast.KindComputedPropertyName && !Ꮡb.Value.ch.hasLateBindableName(node)) {
             if (!ast.HasDynamicName(node)) {
                 return Ꮡvisitor.ValueSlot.VisitEachChild(node);
             }
-            var shouldRemoveDeclaration = !(((nodebuilder.InternalFlags)(Ꮡb.Value.ctx.internalFlags & nodebuilder.InternalFlagsAllowUnresolvedNames) != 0) && ast.IsEntityNameExpression((~node.Name().AsComputedPropertyName()).Expression) && ((TypeFlags)(Ꮡb.Value.ch.checkComputedPropertyName(node.Name()).flags & TypeFlagsAny) != 0));
+            var shouldRemoveDeclaration = !(((nodebuilder.InternalFlags)(Ꮡb.Value.ctx.internalFlags & nodebuilder.InternalFlagsAllowUnresolvedNames) != 0) && ast.IsEntityNameExpression((~node.Name().AsComputedPropertyName()).Expression) && ((node.Name()) is var evalᴛ39 && ((TypeFlags)(Ꮡb.Value.ch.checkComputedPropertyName(evalᴛ39).flags & TypeFlagsAny) != 0)));
             if (shouldRemoveDeclaration) {
                 return default;
             }
@@ -686,7 +686,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         if ((ast.IsFunctionLike(node) && node.Type() == nil) || (ast.IsPropertyDeclaration(node) && node.Type() == nil && node.Initializer() == nil) || (ast.IsPropertySignatureDeclaration(node) && node.Type() == nil && node.Initializer() == nil) || (ast.IsParameterDeclaration(node) && node.Type() == nil && node.Initializer() == nil)) {
             var visited = Ꮡvisitor.ValueSlot.VisitEachChild(node);
             if (visited == node) {
-                visited = Ꮡb.Value.setTextRange(node.Clone(new ast.NodeFactoryжNodeFactoryCoercible(factory)), node);
+                visited = Ꮡb.setTextRange(node.Clone(new ast.NodeFactoryжNodeFactoryCoercible(factory)), node);
             }
             node = visited;
             var newType = factory.NewKeywordTypeNode(ast.KindAnyKeyword);
@@ -710,63 +710,63 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                     nil);
             }
             case var ᴛ when ᴛ == ast.KindParameter: {
-                var evalᴛ38 = node.AsParameterDeclaration();
-                var evalᴛ39 = node.AsParameterDeclaration();
-                var evalᴛ40 = node.Name();
+                var evalᴛ40 = node.AsParameterDeclaration();
                 var evalᴛ41 = node.AsParameterDeclaration();
+                var evalᴛ42 = node.Name();
+                var evalᴛ43 = node.AsParameterDeclaration();
                 return factory.UpdateParameterDeclaration(
-                    evalᴛ38,
-                    nil,
-                    evalᴛ39.DotDotDotToken,
                     evalᴛ40,
-                    (~evalᴛ41).QuestionToken,
+                    nil,
+                    evalᴛ41.DotDotDotToken,
+                    evalᴛ42,
+                    (~evalᴛ43).QuestionToken,
                     newType,
                     nil);
             }
             case var ᴛ when ᴛ == ast.KindMethodSignature: {
-                var evalᴛ42 = node.AsMethodSignatureDeclaration();
-                var evalᴛ43 = node.Modifiers();
-                var evalᴛ44 = node.Name();
-                var evalᴛ45 = node.AsMethodSignatureDeclaration();
-                var evalᴛ46 = node.AsMethodSignatureDeclaration();
+                var evalᴛ44 = node.AsMethodSignatureDeclaration();
+                var evalᴛ45 = node.Modifiers();
+                var evalᴛ46 = node.Name();
                 var evalᴛ47 = node.AsMethodSignatureDeclaration();
+                var evalᴛ48 = node.AsMethodSignatureDeclaration();
+                var evalᴛ49 = node.AsMethodSignatureDeclaration();
                 return factory.UpdateMethodSignatureDeclaration(
-                    evalᴛ42,
-                    evalᴛ43,
                     evalᴛ44,
-                    (~evalᴛ45).PostfixToken,
-                    (~evalᴛ46).TypeParameters,
-                    (~evalᴛ47).Parameters,
+                    evalᴛ45,
+                    evalᴛ46,
+                    (~evalᴛ47).PostfixToken,
+                    (~evalᴛ48).TypeParameters,
+                    (~evalᴛ49).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindCallSignature: {
-                var evalᴛ48 = node.AsCallSignatureDeclaration();
-                var evalᴛ49 = node.AsCallSignatureDeclaration();
                 var evalᴛ50 = node.AsCallSignatureDeclaration();
+                var evalᴛ51 = node.AsCallSignatureDeclaration();
+                var evalᴛ52 = node.AsCallSignatureDeclaration();
                 return factory.UpdateCallSignatureDeclaration(
-                    evalᴛ48,
-                    (~evalᴛ49).TypeParameters,
-                    (~evalᴛ50).Parameters,
+                    evalᴛ50,
+                    (~evalᴛ51).TypeParameters,
+                    (~evalᴛ52).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindJSDocSignature: {
-                var evalᴛ51 = node.AsJSDocSignature();
-                var evalᴛ52 = node.AsJSDocSignature();
                 var evalᴛ53 = node.AsJSDocSignature();
+                var evalᴛ54 = node.AsJSDocSignature();
+                var evalᴛ55 = node.AsJSDocSignature();
                 return factory.UpdateJSDocSignature(
-                    evalᴛ51,
-                    (~evalᴛ52).TypeParameters,
-                    (~evalᴛ53).Parameters,
+                    evalᴛ53,
+                    (~evalᴛ54).TypeParameters,
+                    (~evalᴛ55).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindConstructSignature: {
-                var evalᴛ54 = node.AsConstructSignatureDeclaration();
-                var evalᴛ55 = node.AsConstructSignatureDeclaration();
                 var evalᴛ56 = node.AsConstructSignatureDeclaration();
+                var evalᴛ57 = node.AsConstructSignatureDeclaration();
+                var evalᴛ58 = node.AsConstructSignatureDeclaration();
                 return factory.UpdateConstructSignatureDeclaration(
-                    evalᴛ54,
-                    (~evalᴛ55).TypeParameters,
-                    (~evalᴛ56).Parameters,
+                    evalᴛ56,
+                    (~evalᴛ57).TypeParameters,
+                    (~evalᴛ58).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindIndexSignature: {
@@ -777,25 +777,25 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindFunctionType: {
-                var evalᴛ57 = node.AsFunctionTypeNode();
-                var evalᴛ58 = node.AsFunctionTypeNode();
                 var evalᴛ59 = node.AsFunctionTypeNode();
+                var evalᴛ60 = node.AsFunctionTypeNode();
+                var evalᴛ61 = node.AsFunctionTypeNode();
                 return factory.UpdateFunctionTypeNode(
-                    evalᴛ57,
-                    (~evalᴛ58).TypeParameters,
-                    (~evalᴛ59).Parameters,
+                    evalᴛ59,
+                    (~evalᴛ60).TypeParameters,
+                    (~evalᴛ61).Parameters,
                     newType);
             }
             case var ᴛ when ᴛ == ast.KindConstructorType: {
-                var evalᴛ60 = node.AsConstructorTypeNode();
-                var evalᴛ61 = node.Modifiers();
                 var evalᴛ62 = node.AsConstructorTypeNode();
-                var evalᴛ63 = node.AsConstructorTypeNode();
+                var evalᴛ63 = node.Modifiers();
+                var evalᴛ64 = node.AsConstructorTypeNode();
+                var evalᴛ65 = node.AsConstructorTypeNode();
                 return factory.UpdateConstructorTypeNode(
-                    evalᴛ60,
-                    evalᴛ61,
-                    (~evalᴛ62).TypeParameters,
-                    (~evalᴛ63).Parameters,
+                    evalᴛ62,
+                    evalᴛ63,
+                    (~evalᴛ64).TypeParameters,
+                    (~evalᴛ65).Parameters,
                     newType);
             }}
 
@@ -805,7 +805,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             if (!introducesError) {
                 return factory.UpdateComputedPropertyName(node.AsComputedPropertyName(), result);
             } else {
-                bound.Value.markError(default);
+                bound.markError(default);
                 return Ꮡvisitor.ValueSlot.VisitEachChild(node);
             }
         }
@@ -814,33 +814,33 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             if (ast.IsIdentifier(node.AsTypePredicateNode().ParameterName)) {
                 var (introducesError, result, _) = trackExistingEntityNameʗ3(node.AsTypePredicateNode().ParameterName, nil);
                 if (introducesError) {
-                    bound.Value.markError(default);
+                    bound.markError(default);
                 }
                 parameterName = result;
             } else {
                 parameterName = node.AsTypePredicateNode().ParameterName.Clone(new ast.NodeFactoryжNodeFactoryCoercible(factory));
             }
-            var evalᴛ64 = node.AsTypePredicateNode();
-            var evalᴛ65 = node.AsTypePredicateNode();
-            var evalᴛ66 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ65.AssertsModifier);
+            var evalᴛ66 = node.AsTypePredicateNode();
             var evalᴛ67 = node.AsTypePredicateNode();
+            var evalᴛ68 = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ67.AssertsModifier);
+            var evalᴛ69 = node.AsTypePredicateNode();
             return factory.UpdateTypePredicateNode(
-                evalᴛ64,
                 evalᴛ66,
+                evalᴛ68,
                 parameterName,
-                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ67).Type));
+                Ꮡvisitor.ValueSlot.VisitNode((~evalᴛ69).Type));
         }
         if (ast.IsConditionalTypeNode(node)) {
-            var evalᴛ68 = node.AsConditionalTypeNode();
-            var checkType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ68.CheckType);
-            var dispose = Ꮡb.enterNewScope(node, default, Ꮡb.Value.ch.getInferTypeParameters(node), default, nil);
-            var evalᴛ69 = node.AsConditionalTypeNode();
-            var extendsType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ69.ExtendsType);
             var evalᴛ70 = node.AsConditionalTypeNode();
-            var trueType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ70.TrueType);
-            dispose();
+            var checkType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ70.CheckType);
+            var dispose = Ꮡb.enterNewScope(node, default, Ꮡb.Value.ch.getInferTypeParameters(node), default, nil);
             var evalᴛ71 = node.AsConditionalTypeNode();
-            var falseType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ71.FalseType);
+            var extendsType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ71.ExtendsType);
+            var evalᴛ72 = node.AsConditionalTypeNode();
+            var trueType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ72.TrueType);
+            dispose();
+            var evalᴛ73 = node.AsConditionalTypeNode();
+            var falseType = Ꮡvisitor.ValueSlot.VisitNode(evalᴛ73.FalseType);
             return factory.UpdateConditionalTypeNode(
                 node.AsConditionalTypeNode(),
                 checkType,
@@ -853,7 +853,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             var res = Ꮡvisitor.ValueSlot.VisitEachChild(node);
             if (res == node) {
                 res = res.Clone(new ast.NodeFactoryжNodeFactoryCoercible(factory));
-                res = Ꮡb.Value.setTextRange(res, node);
+                res = Ꮡb.setTextRange(res, node);
             }
             Ꮡb.Value.e.AddEmitFlags(res, printer.EFSingleLine);
             return res;
@@ -878,7 +878,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         if (bound.Value.hadError) {
             return node;
         }
-        var recover_ = bound.Value.startRecoveryScope();
+        var recover_ = bound.startRecoveryScope();
         var introducesNewScope = ast.IsFunctionLike(node) || ast.IsMappedTypeNode(node);
         Action exit = default;
         if (introducesNewScope) {
@@ -891,9 +891,9 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             } else if (ast.IsConditionalTypeNode(node)) {
                 typeParams = Ꮡb.Value.ch.getInferTypeParameters(node);
             } else if (ast.IsMappedTypeNode(node)) {
-                var evalᴛ72 = node.AsMappedTypeNode();
-                var evalᴛ73 = Ꮡb.Value.ch.getSymbolOfDeclaration(evalᴛ72.TypeParameter);
-                typeParams = slice<ж<Type>>([Ꮡb.Value.ch.getDeclaredTypeOfTypeParameter(evalᴛ73)]);
+                var evalᴛ74 = node.AsMappedTypeNode();
+                var evalᴛ75 = Ꮡb.Value.ch.getSymbolOfDeclaration(evalᴛ74.TypeParameter);
+                typeParams = slice<ж<Type>>([Ꮡb.Value.ch.getDeclaredTypeOfTypeParameter(evalᴛ75)]);
             }
             exit = Ꮡb.enterNewScope(node, @params, typeParams, default, nil);
         }
@@ -906,15 +906,15 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
             result = Ꮡb.Value.f.DeepCloneNode(node);
         }
 
-        result = Ꮡb.Value.setTextRange(result, node);
+        result = Ꮡb.setTextRange(result, node);
 
         if (bound.Value.hadError) {
             if (ast.IsTypeNode(node) && !ast.IsTypePredicateNode(node)) {
-                bound.Value.endRecoveryScope(recover_);
-                var t = Ꮡb.Value.getTypeFromTypeNode(node, false);
+                bound.endRecoveryScope(recover_);
+                var t = Ꮡb.getTypeFromTypeNode(node, false);
                 return Ꮡb.typeToTypeNode(t);
             }
-            return Ꮡb.Value.setTextRange(node.Clone(new ast.NodeFactoryжNodeFactoryCoercible(Ꮡb.Value.f)), node);
+            return Ꮡb.setTextRange(node.Clone(new ast.NodeFactoryжNodeFactoryCoercible(Ꮡb.Value.f)), node);
         }
 
         return result;
@@ -931,7 +931,7 @@ internal static ж<ast.NodeVisitor> getExistingNodeTreeVisitor(ж<NodeBuilderImp
         },
         VisitNode: [GoFunc("getExistingNodeTreeVisitor.func11")] (ж<ast.Node> node, ж<ast.NodeVisitor> v) => {
             var oldNonLocalNode = nonLocalNode;
-            nonLocalNode = Ꮡb.Value.ctx.enclosingFile == nil || Ꮡb.Value.ctx.enclosingFile != ast.GetSourceFileOfNode(Ꮡb.Value.e.MostOriginal(node));
+            nonLocalNode = Ꮡb.Value.ctx.enclosingFile == nil || ((Ꮡb.Value.e.MostOriginal(node)) is var evalᴛ76 && (ast.GetSourceFileOfNode(evalᴛ76)) is var evalᴛ77 && Ꮡb.Value.ctx.enclosingFile != evalᴛ77);
             var res = v.VisitNode(node);
             nonLocalNode = oldNonLocalNode;
             return res;

@@ -92,7 +92,6 @@ using System.Runtime.CompilerServices;
 [assembly: GoFieldAccess(typeof(host))]
 [assembly: GoFieldAccess(typeof(mapperConn))]
 [assembly: GoFieldAccess(typeof(mapperTimingCollector))]
-[assembly: GoFieldAccess(typeof(operationTiming))]
 [assembly: GoFieldAccess(typeof(positionNormalizer))]
 [assembly: GoFieldAccess(typeof(projectEntry))]
 [assembly: GoFieldAccess(typeof(projectLease))]
@@ -109,7 +108,7 @@ using System.Runtime.CompilerServices;
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/contentmapper/contentmapper.go", "contentmapper.cs", "ABE0ABZAqIKogpSkpMyCgqSmgpSkpAAEFIKCgoKCgoKCgqyCgoKUgoKCgoKUgoKUgoKUlKiCgoKCgoKm")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/contentmapper/host.go", "host.cs", "ABtAgqaCpgAQKoIABhCCAA4mgpSkpKSkpAAeRoKmgpSkpKSkpKSkpAA/qAGCuIKCAAcQpoI=", "", "", "228=operationTimingSince/1/5/1,operationTimingSince/2/5/2,operationTimingSince/3/5/3,operationTimingSince/4/5/4,operationTimingSince/5/5/5")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/contentmapper/hostimpl.go", "hostimpl.cs", "AHm4AoKWgoKClKaigoCCpIKUgoKCgqaCgoKCpgA8lgGCgqaCABMoooKCgpSCgqaigoKClIKCgoKCAAcQpoKCgqSCgqaCgoKCgqSmAAsgggAOIoKCgoKUpoKCgpSmgoKCpoKCgqaCgoKmgoKCAAkUooKCgoKCgpSClKaigoKCgpSUggAPEIKCggAQEqKAkqaCgpSugqiCgoKigpSCgoKCgoKClIKCgqSClIKCgpSCooKUgoKCgoKCgoKCgpSCgoKUgpSClJS4goKCkJKmgqaigoKClJSCgoKClIKCgoKUgpSCgpSUooKUgoKCgpSClIKCgoKCgoKSgoKkgpSCpoKCgoKUpqKCgoKCgoKCgoKCpqKClIKClIKClJKC3IKClIKClIKUgpSClIKCgqaCgoKCgpSCgpS0goKUgrS2AAcQgqaikoKCgqaigoKCgoKCgpSCgoKCgpSmgpC4griCprKClIKClJKCyoKClIKClKqigoKCgoKCgoKmgoKCgoKCgqaqooKCpqKClIKCgoKUgpSCgoKCgoIAECKigqaigJKmooKCgoKClIKCgoKUkpSUpqKCgoKCgpSCgoKCgpSCgpSUgqamsoKCgoKClIKClIKClIKClJSCpqKCgoKCgpSCgoKClIKCppSCpqKCgoKCgpSCgoKClIKUlKaigoKCgoKClIKCgpSUgoKmgoKClKaigoKCgoKCgoKClIKClIKUgoKClIKSpoKUgpSmooKCgoKCgpSCgoKCyoKCuIK4gpSCgpSClIKUgpSCgqSUpoKCgpSCgpTcgoKCgpSUlIKClIKClIKClAAHEqaCgpS4goKUgoKagoKClIKCppSCgpT2woKUgoKy3oKUtIKCgoKUgpSCgoK0goKkgpSCgpSCgpSCgoKCgoKUpoKUlIqClIaCgqamsoKCgoKCgpSCgpSCgpSCgqYACRSCgpS0grSkpoKCpoKClIKUgqS0tIKU3oKmgg==", "472-472:1;495-552:1;522-525:1.1;558-558:1;757-757:1;873-873:1;1023-1025:1;1113-1115:1;1215-1221:1;1280-1282:2", "", "272=snapshot/1/5/1,snapshot/2/5/2,snapshot/3/5/3,snapshot/4/5/4,snapshot/5/5/5;1128=String/1/1/1;1195=NewTextRange/1/1/2")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/contentmapper/hostimpl.go", "hostimpl.cs", "AHm4AoKWgoKClKaigoCCpIKUgoKCgqaCgoKCpgA8lgGigqaiABMoooKCgpSCgqaigoKClIKCgoKCAAcQpoKCgqSCgqaCgoKCgqSmAAsgggAOIoKCgoKUpoKCgpSmgoKCpoKCgqaCgoKmgoKCAAkUooKCgoKCgpSClKaigoKCgpSUggAPEIKCggAQEqKAkqaCgpSugqiCgoKigpSCgoKCgoKClIKCgqSClIKCgpSCooKUgoKCgoKCgoKCgpSCgoKUgpSClJS4goKCkJKmgqaigoKClJSCgoKClIKCgoKUgpSCgpSUooKUgoKCgpSClIKCgoKCgoKSgoKkgpSCpoKCgoKUpqKCgoKCgoKCgoKCpqKClIKClIKClJKC3IKClIKClIKUgpSClIKCgqaCgoKCgpSCgpS0goKUgrS2AAcQgqaikoKCgqaigoKCgoKCgpSCgoKCgpSmgpC4griCprKClIKClJKCyoKClIKClKqigoKCgoKCgoKmgoKCgoKCgqaqooKCpqKClIKCgoKUgpSCgoKCgoIAECKigqaigJKmooKCgoKClIKCgoKUkpSUpqKCgoKCgpSCgoKCgpSCgpSUgqamsoKCgoKClIKClIKClIKClJSCpqKCgoKCgpSCgoKClIKCppSCpqKCgoKCgpSCgoKClIKUlKaigoKCgoKClIKCgpSUgoKmgoKClKaigoKCgoKCgoKClIKClIKUgoKClIKSpoKUgpSmooKCgoKCgpSCgoKCyoKCuIK4gpSCgpSClIKUgpSCgqSUpoKCgpSCgpTcgoKCgpSUlIKClIKClIKClAAHEqaCgpS4goKUgoKagoKClIKCppSCgpT2woKUgoKy3oKUtIKCgoKUgpSCgoK0goKkgpSCgpSCgpSCgoKCgoKUpoKUlIqClIaCgqamsoKCgoKCgpSCgpSCgpSCgqYACRSCgpS0grSkpoKCpoKClIKUgqS0tIKU3oKmgg==", "472-472:1;495-552:1;522-525:1.1;558-558:1;757-757:1;873-873:1;1023-1025:1;1113-1115:1;1215-1221:1;1280-1282:2", "", "276=snapshot/1/5/1,snapshot/2/5/2,snapshot/3/5/3,snapshot/4/5/4,snapshot/5/5/5;1132=String/1/1/1;1199=NewTextRange/1/1/2")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/contentmapper/transform.go", "transform.cs", "ABI0jIKClLiClKiigpSAgqSCgpSCgoKClIKGgpSUgoKClIKUgoKUgoKCgqaUlIIACRSCggAKFqaCqIKCgqY=", "", "", "98=FileName/1/1/4")]
 // </GoSourcePositionMaps>
 
@@ -145,8 +144,8 @@ public static partial class contentmapper_package
     internal partial struct loggingProtocol {}
     internal partial struct mapperConn {}
     [GoBoxViews] internal partial struct mapperTimingCollector {}
-    [GoLocalName("indexedDirective")] internal partial struct normalizeDiagnosticDirectives_indexedDirective {}
-    [GoBoxViews] internal partial struct operationTiming {}
+    [GoLocalName("indexedDirective", Number = 1)] internal partial struct normalizeDiagnosticDirectives_indexedDirective {}
+    internal partial struct operationTiming {}
     internal partial struct positionNormalizer {}
     internal partial struct projectEntry {}
     [GoBoxViews] internal partial struct projectLease {}
@@ -302,7 +301,7 @@ partial class contentmapperᴛProjectError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref ProjectError e) => contentmapper_package.Error⁔(ref e);
 }
 partial class contentmapperᴛSpawnerFunc {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (io.ReadWriteCloser, error) Spawn(this SpawnerFunc f, slice<@string> command, @string dir, io.Writer stderr) => contentmapper_package.Spawn⁔(f, command, dir, stderr);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (io.ReadWriteCloser, error) Spawn(this SpawnerFunc f, slice<@string> command, @string dir, io.Writer stderr) => contentmapper_package.Spawn⁔(f, command, dir, stderr);
 }
 partial class contentmapperᴛSupplementalFileCollisionError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref SupplementalFileCollisionError e) => contentmapper_package.Error⁔(ref e);
@@ -318,34 +317,34 @@ partial class contentmapperᴛcloseOnceReadWriteCloser {
     [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) Read(this closeOnceReadWriteCloser recvᴛ, slice<byte> p) => contentmapper_package.Read⁔(recvᴛ, p);
     [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) Write(this closeOnceReadWriteCloser recvᴛ, slice<byte> p) => contentmapper_package.Write⁔(recvᴛ, p);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ж<closeOnceReadWriteCloser> Ꮡc) => contentmapper_package.Close⁔(Ꮡc);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, bool) ExitCode(this ref closeOnceReadWriteCloser c) => contentmapper_package.ExitCode⁔(ref c);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (nint, bool) ExitCode(this ref closeOnceReadWriteCloser c) => contentmapper_package.ExitCode⁔(ref c);
 }
 partial class contentmapperᴛhost {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Timings Timings(this ref host h) => contentmapper_package.Timings⁔(ref h);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void SetLocale(this ж<host> Ꮡh, locale.Locale diagnosticLocale) => contentmapper_package.SetLocale⁔(Ꮡh, diagnosticLocale);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Project Project(this ж<host> Ꮡh, ProjectSpec spec) => contentmapper_package.Project⁔(Ꮡh, spec);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error openProjectLocked(this ref host h, context.Context ctx, ж<projectEntry> Ꮡentry) => contentmapper_package.openProjectLocked⁔(ref h, ctx, Ꮡentry);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error closeProject(this ref host h, ж<Mapper> Ꮡmapper, ipc.Conn conn, @string projectHandle) => contentmapper_package.closeProject⁔(ref h, Ꮡmapper, conn, projectHandle);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error closeProject(this ref host h, ж<Mapper> Ꮡmapper, ipc.Conn conn, @string projectHandle) => contentmapper_package.closeProject⁔(ref h, Ꮡmapper, conn, projectHandle);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static Action Acquire(this ж<host> Ꮡh, slice<ж<Mapper>> mappers) => contentmapper_package.Acquire⁔(Ꮡh, mappers);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (Result, error) Transform(this ж<host> Ꮡh, ж<Mapper> Ꮡmapper, Request request) => contentmapper_package.Transform⁔(Ꮡh, Ꮡmapper, request);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (Result, error) transformLocked(this ж<host> Ꮡh, ж<Mapper> Ꮡmapper, Request request, @string projectHandle) => contentmapper_package.transformLocked⁔(Ꮡh, Ꮡmapper, request, projectHandle);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (Result, error) transformLocked(this ж<host> Ꮡh, ж<Mapper> Ꮡmapper, Request request, @string projectHandle) => contentmapper_package.transformLocked⁔(Ꮡh, Ꮡmapper, request, projectHandle);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ж<host> Ꮡh) => contentmapper_package.Close⁔(Ꮡh);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ipc.Conn, PositionEncoding, @string, error) connFor(this ж<host> Ꮡh, ж<Mapper> Ꮡmapper) => contentmapper_package.connFor⁔(Ꮡh, Ꮡmapper);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ipc.Conn, PositionEncoding, @string, error) connForLocked(this ref host h, ж<Mapper> Ꮡmapper) => contentmapper_package.connForLocked⁔(ref h, Ꮡmapper);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (ipc.Conn, PositionEncoding, @string, error) connForLocked(this ref host h, ж<Mapper> Ꮡmapper) => contentmapper_package.connForLocked⁔(ref h, Ꮡmapper);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void release(this ж<host> Ꮡh, slice<@string> identities) => contentmapper_package.release⁔(Ꮡh, identities);
 }
 partial class contentmapperᴛloggedProcess {
     [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) Read(this loggedProcess recvᴛ, slice<byte> p) => contentmapper_package.Read⁔(recvᴛ, p);
     [global::go.GoPromoted(Depth = 1)] [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) Write(this loggedProcess recvᴛ, slice<byte> p) => contentmapper_package.Write⁔(recvᴛ, p);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref loggedProcess p) => contentmapper_package.Close⁔(ref p);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error Close(this ref loggedProcess p) => contentmapper_package.Close⁔(ref p);
 }
 partial class contentmapperᴛloggingProtocol {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void log(this ref loggingProtocol p, @string direction, any message) => contentmapper_package.log⁔(ref p, direction, message);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<jsonrpc.Message>, error) ReadMessage(this ref loggingProtocol p) => contentmapper_package.ReadMessage⁔(ref p);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error WriteRequest(this ref loggingProtocol p, ж<jsonrpc.ID> Ꮡid, @string method, any @params) => contentmapper_package.WriteRequest⁔(ref p, Ꮡid, method, @params);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error WriteNotification(this ref loggingProtocol p, @string method, any @params) => contentmapper_package.WriteNotification⁔(ref p, method, @params);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error WriteResponse(this ref loggingProtocol p, ж<jsonrpc.ID> Ꮡid, any result) => contentmapper_package.WriteResponse⁔(ref p, Ꮡid, result);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error WriteError(this ref loggingProtocol p, ж<jsonrpc.ID> Ꮡid, ж<jsonrpc.ResponseError> ᏑresponseError) => contentmapper_package.WriteError⁔(ref p, Ꮡid, ᏑresponseError);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static void log(this ref loggingProtocol p, @string direction, any message) => contentmapper_package.log⁔(ref p, direction, message);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (ж<jsonrpc.Message>, error) ReadMessage(this ref loggingProtocol p) => contentmapper_package.ReadMessage⁔(ref p);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error WriteRequest(this ref loggingProtocol p, ж<jsonrpc.ID> Ꮡid, @string method, any @params) => contentmapper_package.WriteRequest⁔(ref p, Ꮡid, method, @params);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error WriteNotification(this ref loggingProtocol p, @string method, any @params) => contentmapper_package.WriteNotification⁔(ref p, method, @params);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error WriteResponse(this ref loggingProtocol p, ж<jsonrpc.ID> Ꮡid, any result) => contentmapper_package.WriteResponse⁔(ref p, Ꮡid, result);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error WriteError(this ref loggingProtocol p, ж<jsonrpc.ID> Ꮡid, ж<jsonrpc.ResponseError> ᏑresponseError) => contentmapper_package.WriteError⁔(ref p, Ꮡid, ᏑresponseError);
 }
 partial class contentmapperᴛmapperTimingCollector {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static time.Time startRequest(this ref mapperTimingCollector t) => contentmapper_package.startRequest⁔(ref t);
@@ -380,7 +379,7 @@ partial class contentmapperᴛretainedProject {
 partial class contentmapperᴛstderrLogger {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) Write(this ж<stderrLogger> Ꮡw, slice<byte> data) => contentmapper_package.Write⁔(Ꮡw, data);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void flush(this ж<stderrLogger> Ꮡw) => contentmapper_package.flush⁔(Ꮡw);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void log(this ref stderrLogger w, @string message) => contentmapper_package.log⁔(ref w, message);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static void log(this ref stderrLogger w, @string message) => contentmapper_package.log⁔(ref w, message);
 }
 partial class contentmapperᴛtimingCollector {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<mapperTimingCollector> mapper(this ж<timingCollector> Ꮡt, @string identity) => contentmapper_package.mapper⁔(Ꮡt, identity);

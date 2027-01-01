@@ -440,7 +440,7 @@ internal static bool checkGrammarModifiers⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.
                 break;
             }
             case var ᴛ when ᴛ == ast.KindExportKeyword: {
-                if (c.compilerOptions.VerbatimModuleSyntax == core.TSTrue && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && node.Kind != ast.KindTypeAliasDeclaration && node.Kind != ast.KindInterfaceDeclaration && node.Kind != ast.KindModuleDeclaration && node.Parent.Kind == ast.KindSourceFile && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindCommonJS) {
+                if (c.compilerOptions.VerbatimModuleSyntax == core.TSTrue && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && node.Kind != ast.KindTypeAliasDeclaration && node.Kind != ast.KindInterfaceDeclaration && node.Kind != ast.KindModuleDeclaration && node.Parent.Kind == ast.KindSourceFile && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ6 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ6)) == core.ModuleKindCommonJS)) {
                     return Ꮡc.grammarErrorOnNode(modifier, diagnostics.A_top_level_export_modifier_cannot_be_used_on_value_declarations_in_a_CommonJS_module_when_verbatimModuleSyntax_is_enabled);
                 }
                 if ((ast.ModifierFlags)(flags & ast.ModifierFlagsExport) != 0) {
@@ -1694,7 +1694,9 @@ internal static bool checkGrammarVariableDeclaration⁔(/*this*/ ж<Checker> Ꮡ
         return Ꮡc.grammarErrorOnNode(node.ExclamationToken, message);
     }
 
-    if (c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()))) < core.ModuleKindSystem && ((ast.NodeFlags)(node.Parent.Parent.Flags & ast.NodeFlagsAmbient) == 0) && ast.HasSyntacticModifier(node.Parent.Parent, ast.ModifierFlagsExport)) {
+    var evalᴛ1 = Ꮡnode.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ2 = ast.GetSourceFileOfNode(evalᴛ1);
+    if (c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ2)) < core.ModuleKindSystem && ((ast.NodeFlags)(node.Parent.Parent.Flags & ast.NodeFlagsAmbient) == 0) && ast.HasSyntacticModifier(node.Parent.Parent, ast.ModifierFlagsExport)) {
         Ꮡc.checkGrammarForEsModuleMarkerInBindingName(node.Name());
     }
 

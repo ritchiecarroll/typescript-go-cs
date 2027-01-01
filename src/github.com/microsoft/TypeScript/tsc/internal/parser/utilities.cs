@@ -67,7 +67,7 @@ public static slice<ast.CommentRange> GetJSDocCommentRanges(ж<ast.NodeFactory> 
     return slices.DeleteFunc(commentRanges, [GoFunc("GetJSDocCommentRanges.func1")] (ast.CommentRange comment) => {
         nint commentStart = comment.TextRange.Pos();
         nint commentLen = comment.TextRange.End() - commentStart;
-        return comment.TextRange.End() > Ꮡnode.Value.End() || commentLen < 4 || text[commentStart + 1] != '*' || text[commentStart + 2] != '*' || text[commentStart + 3] == '/';
+        return comment.TextRange.End() > Ꮡnode.End() || commentLen < 4 || text[commentStart + 1] != '*' || text[commentStart + 2] != '*' || text[commentStart + 3] == '/';
     });
 }
 

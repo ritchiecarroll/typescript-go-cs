@@ -589,7 +589,7 @@ internal static (time.Duration, error) parseDurationISO8601(slice<byte> b) {
             } else {
                 var (f, err) = strconv.ParseFloat("0."u8 + ((sstring)frac), 64);
                 invalid = invalid || err != nil || len(bytes.Trim(frac[(int)(len("."))..], "0123456789")) > 0;
-                n = (uint64)math.Round(f * (float64)unit);
+                n = trunc<uint64>(math.Round(f * (float64)unit));
             }
             (sumNanos, co) = bits.Add64(sumNanos, n, 0);
             overflow = overflow || co > 0;
@@ -699,7 +699,7 @@ internal static (time.Time, error) parseTimeUnix(slice<byte> b, uint64 pow10) {
         break;
     }
     case {} when !okWhole && whole == math.MaxUint64: {
-        nint width = (nint)math.Log10((float64)pow10);
+        nint width = trunc<nint>(math.Log10((float64)pow10));
         (whole, okWhole) = jsonwire.ParseUint(wholeBytes.slice(0, len(wholeBytes) - width));
         var (mid, _) = parsePaddedBase10(wholeBytes.slice(len(wholeBytes) - width), pow10);
         sec = (int64)whole;

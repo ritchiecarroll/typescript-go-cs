@@ -48,7 +48,7 @@ internal static ж<V> Get⁔<V>(/*this*/ ref PagedLinkStore<V> s, uint64 key) {
     var pageIndex = key >> (int)(pageShift);
     if (pageIndex < maxPageCount) {
         if ((nint)pageIndex >= len(s.pageList)) {
-            s.pageList = GoReflect.WithElemDims(slices.Grow<slice<ж<array<V>>>, ж<array<V>>>(s.pageList, (nint)pageIndex - len(s.pageList) + 1).slice(0, (nint)(pageIndex + 1)), 256);
+            s.pageList = GoReflect.WithElemDims(slices.Grow<slice<ж<array<V>>>, ж<array<V>>>(s.pageList, (nint)pageIndex - len(s.pageList) + 1).slice(0, pageIndex + 1), 256);
         }
         page = s.pageList[pageIndex];
         if (page == nil) {

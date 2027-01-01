@@ -54,13 +54,19 @@ internal static ж<ast.Node> visitSourceFile⁔(/*this*/ ref taggedTemplateTrans
 
     if (len(tx.taggedTemplateStringDeclarations) > 0) {
         var visitedSourceFile = visited.AsSourceFile();
+        var evalᴛ1 = slices.Clip<slice<ж<ast.Node>>, ж<ast.Node>>((~visitedSourceFile).Statements.Nodes);
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = tx.Transformer.Factory();
+        var evalᴛ4 = tx.Transformer.Factory();
+        var evalᴛ5 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tx.taggedTemplateStringDeclarations);
+        var evalᴛ6 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
+            evalᴛ5,
+            ast.NodeFlagsNone);
         var statements = append(
-            slices.Clip<slice<ж<ast.Node>>, ж<ast.Node>>((~visitedSourceFile).Statements.Nodes),
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
+            evalᴛ1,
+            evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
                 nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
-                    tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(tx.taggedTemplateStringDeclarations),
-                    ast.NodeFlagsNone)));
+                evalᴛ6));
         var stmtList = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(statements);
         stmtList.Loc = node.Statements.Loc;
         visited = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSourceFile(visitedSourceFile, stmtList, visitedSourceFile.EndOfFileToken);
@@ -105,16 +111,19 @@ internal static ж<ast.Node> processTaggedTemplateExpression⁔(/*this*/ ref tag
         }
     }
 
+    var evalᴛ1 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(cookedStrings);
+    var evalᴛ2 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ1, false);
+    var evalᴛ3 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(rawStrings);
     var helperCall = f.NewTemplateObjectHelper(
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(cookedStrings), false),
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(rawStrings), false));
+        evalᴛ2,
+        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayLiteralExpression(evalᴛ3, false));
 
     if (ast.IsExternalModule(tx.currentSourceFile)) {
         var tempVar = f.NewUniqueName("templateObject");
-        var evalᴛ1 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(tempVar, nil, nil, nil);
+        var evalᴛ4 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(tempVar, nil, nil, nil);
         tx.taggedTemplateStringDeclarations = append(
             tx.taggedTemplateStringDeclarations,
-            evalᴛ1);
+            evalᴛ4);
         templateArguments[0] = f.NewLogicalORExpression(
             tempVar,
             f.NewAssignmentExpression(tempVar, helperCall));
@@ -122,7 +131,8 @@ internal static ж<ast.Node> processTaggedTemplateExpression⁔(/*this*/ ref tag
         templateArguments[0] = helperCall;
     }
 
-    var call = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(tag, nil, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(templateArguments), ast.NodeFlagsNone);
+    var evalᴛ5 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(templateArguments);
+    var call = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(tag, nil, nil, evalᴛ5, ast.NodeFlagsNone);
     call.Loc = node.Loc;
     return call;
 }

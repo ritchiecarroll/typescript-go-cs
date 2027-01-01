@@ -69,7 +69,7 @@ using System.Runtime.CompilerServices;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/symlinks/knownsymlinks.go", "knownsymlinks.cs", "ABo+goKogqaCqIKogqaigoKCpqaigoKClKaC3IiClIK4ooKUgoKCgoIAChiCgoKCiIKClIKUpoI=", "85-87:1;88-90:2", "", "98=EnsureTrailingDirectorySeparator/1/3/2,EnsureTrailingDirectorySeparator/2/3/4,ToPath/1/1/5,EnsureTrailingDirectorySeparator/3/3/5")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/symlinks/knownsymlinks.go", "knownsymlinks.cs", "ABo+gpKogqaCqIKogqaigoKCpqaigoKClKaC3IiClIK4ooKUgoKCgoIAChiCgoKCiIKClIKUpoI=", "85-87:1;88-90:2", "", "99=EnsureTrailingDirectorySeparator/1/3/2,EnsureTrailingDirectorySeparator/2/3/4,ToPath/1/1/5,EnsureTrailingDirectorySeparator/3/3/5")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;

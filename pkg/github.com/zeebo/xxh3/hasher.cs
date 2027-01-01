@@ -109,7 +109,7 @@ internal static void updateString⁔(/*this*/ ж<Hasher> Ꮡh, @string buf) {
 
     while (len(buf) > 0) {
         if (h.len < ((u64)len(h.buf))) {
-            nint n = copy(h.buf.slice((nint)(h.len)), buf);
+            nint n = copy(h.buf.slice(h.len), buf);
             h.len += ((u64)n);
             buf = buf.slice(n);
             continue;
@@ -141,9 +141,9 @@ internal static uint64 Sum64⁔(/*this*/ ref Hasher h) {
 
     if (h.blk == 0) {
         if (h.seed == 0) {
-            return Hash(h.buf.slice(0, (nint)(h.len)));
+            return Hash(h.buf.slice(0, h.len));
         }
-        return HashSeed(h.buf.slice(0, (nint)(h.len)), h.seed);
+        return HashSeed(h.buf.slice(0, h.len), h.seed);
     }
 
     var l = h.blk * (uint64)_block + h.len;
@@ -196,9 +196,9 @@ internal static Uint128 Sum128⁔(/*this*/ ref Hasher h) {
 
     if (h.blk == 0) {
         if (h.seed == 0) {
-            return Hash128(h.buf.slice(0, (nint)(h.len)));
+            return Hash128(h.buf.slice(0, h.len));
         }
-        return Hash128Seed(h.buf.slice(0, (nint)(h.len)), h.seed);
+        return Hash128Seed(h.buf.slice(0, h.len), h.seed);
     }
 
     var l = h.blk * (uint64)_block + h.len;

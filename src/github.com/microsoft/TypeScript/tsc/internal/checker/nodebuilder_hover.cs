@@ -161,7 +161,7 @@ internal static ж<ast.Node> expandClassDecl⁔(/*this*/ ж<NodeBuilderImpl> Ꮡ
     instanceMembers = typeElementsToClassElements(b.f, instanceMembers);
     instanceMembers = b.addClassModifiers(instanceMembers, false);
 
-    var staticProps = core.Filter(b.ch.getPropertiesOfType(staticType), [GoFunc("(*NodeBuilderImpl).expandClassDecl.func4")] (ж<ast.Symbol> p) => (ast.SymbolFlags)(p.Flags & ast.SymbolFlagsPrototype) == 0 && p.Name != "prototype"u8 && !Ꮡb.Value.isNamespaceMember(p));
+    var staticProps = core.Filter(b.ch.getPropertiesOfType(staticType), [GoFunc("(*NodeBuilderImpl).expandClassDecl.func4")] (ж<ast.Symbol> p) => (ast.SymbolFlags)(p.Flags & ast.SymbolFlagsPrototype) == 0 && p.Name != "prototype"u8 && !Ꮡb.isNamespaceMember(p));
     slice<ж<ast.Node>> staticMembers = default;
     staticMembers = Ꮡb.serializePropertiesWithTruncation(staticProps, staticMembers);
     staticMembers = typeElementsToClassElements(b.f, staticMembers);

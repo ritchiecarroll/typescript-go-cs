@@ -618,8 +618,12 @@ internal static ж<ast.Node> visitDeclarationSubtree⁔(/*this*/ ж<DeclarationT
                         return default;
                     }
                 }
-            } else if (!tx.resolver.IsLateBound(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).EmitContext().ParseNode(Ꮡinput)) || !ast.IsEntityNameExpression(input.Name().Expression())) {
-                return default;
+            } else {
+                var evalᴛ5 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).EmitContext();
+                var evalᴛ6 = evalᴛ5.ParseNode(Ꮡinput);
+                if (!tx.resolver.IsLateBound(evalᴛ6) || !ast.IsEntityNameExpression(input.Name().Expression())) {
+                    return default;
+                }
             }
         }
     }
@@ -735,10 +739,10 @@ internal static ж<ast.Node> visitDeclarationSubtree⁔(/*this*/ ж<DeclarationT
     }
     case var ᴛ when ᴛ == ast.KindQualifiedName: {
         if (input.AsQualifiedName().Right.Kind == ast.KindPrivateIdentifier) {
-            var evalᴛ5 = input.AsQualifiedName();
-            var evalᴛ6 = evalᴛ5.Right.Text();
-            var evalᴛ7 = createDiagnosticForNode(Ꮡinput, diagnostics.Declaration_emit_elides_private_members_but_0_refers_to_a_private_member_Write_an_explicit_type_here, evalᴛ6);
-            tx.state.addDiagnostic(evalᴛ7);
+            var evalᴛ7 = input.AsQualifiedName();
+            var evalᴛ8 = evalᴛ7.Right.Text();
+            var evalᴛ9 = createDiagnosticForNode(Ꮡinput, diagnostics.Declaration_emit_elides_private_members_but_0_refers_to_a_private_member_Write_an_explicit_type_here, evalᴛ8);
+            tx.state.addDiagnostic(evalᴛ9);
         }
         result = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Visitor().VisitEachChild(Ꮡinput);
         break;
@@ -893,22 +897,38 @@ internal static ж<ast.Node> transformImportTypeNode⁔(/*this*/ ref Declaration
 internal static partial ж<ast.Node> transformConstructorTypeNode⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.ConstructorTypeNode> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorTypeNode(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(ast.FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureModifiers(evalᴛ2);
+    var evalᴛ4 = tx.Transformer.Visitor();
+    var evalᴛ5 = evalᴛ4.VisitNodes(input.TypeParameters);
+    var evalᴛ6 = Ꮡinput.of(ast.ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(ast.FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ7 = tx.updateParamList(evalᴛ6, input.Parameters);
+    var evalᴛ8 = tx.Transformer.Visitor();
+    var evalᴛ9 = evalᴛ8.Visit(input.Type);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorTypeNode(
         Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(ast.FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        tx.Transformer.Visitor().VisitNodes(input.TypeParameters),
-        tx.updateParamList(Ꮡinput.of(ast.ConstructorTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(ast.FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.Parameters),
-        tx.Transformer.Visitor().Visit(input.Type));
+        evalᴛ3,
+        evalᴛ5,
+        evalᴛ7,
+        evalᴛ9);
 }
 
 internal static partial ж<ast.Node> transformFunctionTypeNode⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.FunctionTypeNode> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionTypeNode(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.VisitNodes(input.TypeParameters);
+    var evalᴛ4 = Ꮡinput.of(ast.FunctionTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(ast.FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.updateParamList(evalᴛ4, input.Parameters);
+    var evalᴛ6 = tx.Transformer.Visitor();
+    var evalᴛ7 = evalᴛ6.Visit(input.Type);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionTypeNode(
         Ꮡinput,
-        tx.Transformer.Visitor().VisitNodes(input.TypeParameters),
-        tx.updateParamList(Ꮡinput.of(ast.FunctionTypeNode.ᏑFunctionOrConstructorTypeNodeBase).of(ast.FunctionOrConstructorTypeNodeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.Parameters),
-        tx.Transformer.Visitor().Visit(input.Type));
+        evalᴛ3,
+        evalᴛ5,
+        evalᴛ7);
 }
 
 internal static partial ж<ast.Node> transformConditionalTypeNode⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.ConditionalTypeNode> Ꮡinput) {
@@ -950,10 +970,13 @@ internal static partial ж<ast.Node> transformTypeParameterDeclaration⁔(/*this
     ref var input = ref Ꮡinput.DerefOrNull();
 
     if (isPrivateMethodTypeParameter(tx.host, Ꮡinput) && (input.DefaultType != nil || input.Constraint != nil)) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTypeParameterDeclaration(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = Ꮡinput.of(ast.TypeParameterDeclaration.ᏑModifiersBase).Modifiers();
+        var evalᴛ3 = input.Name();
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTypeParameterDeclaration(
             Ꮡinput,
-            Ꮡinput.of(ast.TypeParameterDeclaration.ᏑModifiersBase).Modifiers(),
-            input.Name(),
+            evalᴛ2,
+            evalᴛ3,
             nil,
             input.Expression,
             nil);
@@ -973,12 +996,17 @@ internal static ж<ast.Node> transformVariableDeclaration⁔(/*this*/ ref Declar
     tx.suppressNewDiagnosticContexts = true;
     var evalᴛ1 = tx.Transformer.Factory();
     var evalᴛ2 = input.Name();
+    var evalᴛ3 = tx.bindingNameVisitor.VisitNode(evalᴛ2);
+    var evalᴛ4 = Ꮡinput.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.ensureType(evalᴛ4, false);
+    var evalᴛ6 = Ꮡinput.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ7 = tx.ensureNoInitializer(evalᴛ6);
     return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclaration(
         Ꮡinput,
-        tx.bindingNameVisitor.VisitNode(evalᴛ2),
+        evalᴛ3,
         nil,
-        tx.ensureType(Ꮡinput.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false),
-        tx.ensureNoInitializer(Ꮡinput.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        evalᴛ5,
+        evalᴛ7);
 }
 
 internal static bool hasAnyBindingInitializers(ref ast.BindingPattern bindingPattern) {
@@ -1002,7 +1030,11 @@ internal static ж<ast.Node> transformCjsRequireVariableDeclaration⁔(/*this*/ 
 
     var specifier = tx.rewriteModuleSpecifier(Ꮡinput.of(ast.VariableDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), (~input.Initializer.AsCallExpression()).Arguments.Nodes[0]);
     if (ast.IsIdentifier(input.Name())) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportEqualsDeclaration(nil, false, input.Name(), tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExternalModuleReference(specifier));
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = input.Name();
+        var evalᴛ3 = tx.Transformer.Factory();
+        var evalᴛ4 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewExternalModuleReference(specifier);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportEqualsDeclaration(nil, false, evalᴛ2, evalᴛ4);
     } else if (ast.IsArrayBindingPattern(input.Name())) {
         return default;
     } else {
@@ -1012,14 +1044,24 @@ internal static ж<ast.Node> transformCjsRequireVariableDeclaration⁔(/*this*/ 
             if (!ast.IsIdentifier(elem.Name())) {
                 continue;
             }
-            importSpecifiers = append(importSpecifiers, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, elem.PropertyName(), elem.Name()));
+            var evalᴛ5 = tx.Transformer.Factory();
+            var evalᴛ6 = elem.PropertyName();
+            var evalᴛ7 = elem.Name();
+            importSpecifiers = append(importSpecifiers, evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportSpecifier(false, evalᴛ6, evalᴛ7));
         }
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportDeclaration(
+        var evalᴛ8 = tx.Transformer.Factory();
+        var evalᴛ9 = tx.Transformer.Factory();
+        var evalᴛ10 = tx.Transformer.Factory();
+        var evalᴛ11 = tx.Transformer.Factory();
+        var evalᴛ12 = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(importSpecifiers);
+        var evalᴛ13 = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedImports(evalᴛ12);
+        var evalᴛ14 = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportClause(
+            ast.KindUnknown,
             nil,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportClause(
-                ast.KindUnknown,
-                nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedImports(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(importSpecifiers))),
+            evalᴛ13);
+        return evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewImportDeclaration(
+            nil,
+            evalᴛ14,
             specifier,
             nil);
     }
@@ -1062,10 +1104,14 @@ internal static ж<ast.Node> recreateBindingElement⁔(/*this*/ ref DeclarationT
     if (ast.IsBindingPattern(e.Name())) {
         return tx.recreateBindingPattern(e.Name().AsBindingPattern());
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
-        e.Name(),
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = e.Name();
+    var evalᴛ4 = Ꮡe.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.ensureType(evalᴛ4, false);
+    return evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
+        evalᴛ3,
         nil,
-        tx.ensureType(Ꮡe.of(ast.BindingElement.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false),
+        evalᴛ5,
         nil);
 }
 
@@ -1076,21 +1122,33 @@ internal static partial ж<ast.Node> transformIndexSignatureDeclaration⁔(/*thi
     if (t == nil) {
         t = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordTypeNode(ast.KindAnyKeyword);
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateIndexSignatureDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.IndexSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureModifiers(evalᴛ2);
+    var evalᴛ4 = Ꮡinput.of(ast.IndexSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.updateParamList(evalᴛ4, input.Parameters);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateIndexSignatureDeclaration(
         Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.IndexSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        tx.updateParamList(Ꮡinput.of(ast.IndexSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.Parameters),
+        evalᴛ3,
+        evalᴛ5,
         t);
 }
 
 internal static ж<ast.Node> transformCallSignatureDeclaration⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.CallSignatureDeclaration> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCallSignatureDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.CallSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureTypeParams(evalᴛ2, input.TypeParameters);
+    var evalᴛ4 = Ꮡinput.of(ast.CallSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.updateParamList(evalᴛ4, input.Parameters);
+    var evalᴛ6 = Ꮡinput.of(ast.CallSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ7 = tx.ensureType(evalᴛ6, false);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateCallSignatureDeclaration(
         Ꮡinput,
-        tx.ensureTypeParams(Ꮡinput.of(ast.CallSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.TypeParameters),
-        tx.updateParamList(Ꮡinput.of(ast.CallSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.Parameters),
-        tx.ensureType(Ꮡinput.of(ast.CallSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false));
+        evalᴛ3,
+        evalᴛ5,
+        evalᴛ7);
 }
 
 internal static ж<ast.Node> transformPropertySignatureDeclaration⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.PropertySignatureDeclaration> Ꮡinput) {
@@ -1128,13 +1186,21 @@ internal static ж<ast.Node> transformPropertyDeclaration⁔(/*this*/ ref Declar
     if (postfixToken != nil && postfixToken.Kind == ast.KindExclamationToken) {
         postfixToken = default;
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureModifiers(evalᴛ2);
+    var evalᴛ4 = input.Name();
+    var evalᴛ5 = Ꮡinput.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = tx.ensureType(evalᴛ5, false);
+    var evalᴛ7 = Ꮡinput.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ8 = tx.ensureNoInitializer(evalᴛ7);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
         Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        input.Name(),
+        evalᴛ3,
+        evalᴛ4,
         postfixToken,
-        tx.ensureType(Ꮡinput.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false),
-        tx.ensureNoInitializer(Ꮡinput.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()));
+        evalᴛ6,
+        evalᴛ8);
 }
 
 internal static partial ж<ast.Node> transformSetAccessorDeclaration⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.SetAccessorDeclaration> Ꮡinput) {
@@ -1152,12 +1218,14 @@ internal static partial ж<ast.Node> transformSetAccessorDeclaration⁔(/*this*/
     var evalᴛ6 = tx.Transformer.EmitContext();
     var evalᴛ7 = Ꮡinput.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
     var evalᴛ8 = evalᴛ6.ParseNode(evalᴛ7);
+    var evalᴛ9 = tx.host.GetEffectiveDeclarationFlags(evalᴛ8, ast.ModifierFlagsPrivate);
+    var evalᴛ10 = tx.updateAccessorParamList(evalᴛ5, evalᴛ9 != 0);
     return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
         Ꮡinput,
         evalᴛ3,
         evalᴛ4,
         nil,
-        tx.updateAccessorParamList(evalᴛ5, tx.host.GetEffectiveDeclarationFlags(evalᴛ8, ast.ModifierFlagsPrivate) != 0),
+        evalᴛ10,
         nil,
         nil,
         nil);
@@ -1177,13 +1245,17 @@ internal static partial ж<ast.Node> transformGetAccesorDeclaration⁔(/*this*/ 
     var evalᴛ6 = tx.Transformer.EmitContext();
     var evalᴛ7 = Ꮡinput.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
     var evalᴛ8 = evalᴛ6.ParseNode(evalᴛ7);
+    var evalᴛ9 = tx.host.GetEffectiveDeclarationFlags(evalᴛ8, ast.ModifierFlagsPrivate);
+    var evalᴛ10 = tx.updateAccessorParamList(evalᴛ5, evalᴛ9 != 0);
+    var evalᴛ11 = Ꮡinput.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ12 = tx.ensureType(evalᴛ11, false);
     return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
         Ꮡinput,
         evalᴛ3,
         evalᴛ4,
         nil,
-        tx.updateAccessorParamList(evalᴛ5, tx.host.GetEffectiveDeclarationFlags(evalᴛ8, ast.ModifierFlagsPrivate) != 0),
-        tx.ensureType(Ꮡinput.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false),
+        evalᴛ10,
+        evalᴛ12,
         nil,
         nil);
 }
@@ -1212,10 +1284,13 @@ internal static ж<astꓸParameterList> updateAccessorParamList⁔(/*this*/ ref 
             if (!isPrivate) {
                 t = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordTypeNode(ast.KindAnyKeyword);
             }
-            valueParam = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = tx.Transformer.Factory();
+            var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value");
+            valueParam = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(
                 nil,
                 nil,
-                tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value"),
+                evalᴛ3,
                 nil,
                 t,
                 nil);
@@ -1228,11 +1303,16 @@ internal static ж<astꓸParameterList> updateAccessorParamList⁔(/*this*/ ref 
 internal static ж<ast.Node> transformConstructorDeclaration⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.ConstructorDeclaration> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureModifiers(evalᴛ2);
+    var evalᴛ4 = Ꮡinput.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.updateParamList(evalᴛ4, input.Parameters);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
         Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+        evalᴛ3,
         nil,
-        tx.updateParamList(Ꮡinput.of(ast.ConstructorDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.Parameters),
+        evalᴛ5,
         nil,
         nil,
         nil);
@@ -1241,11 +1321,18 @@ internal static ж<ast.Node> transformConstructorDeclaration⁔(/*this*/ ref Dec
 internal static ж<ast.Node> transformConstructSignatureDeclaration⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.ConstructSignatureDeclaration> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructSignatureDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.ConstructSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureTypeParams(evalᴛ2, input.TypeParameters);
+    var evalᴛ4 = Ꮡinput.of(ast.ConstructSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.updateParamList(evalᴛ4, input.Parameters);
+    var evalᴛ6 = Ꮡinput.of(ast.ConstructSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ7 = tx.ensureType(evalᴛ6, false);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructSignatureDeclaration(
         Ꮡinput,
-        tx.ensureTypeParams(Ꮡinput.of(ast.ConstructSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.TypeParameters),
-        tx.updateParamList(Ꮡinput.of(ast.ConstructSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.Parameters),
-        tx.ensureType(Ꮡinput.of(ast.ConstructSignatureDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false));
+        evalᴛ3,
+        evalᴛ5,
+        evalᴛ7);
 }
 
 internal static ж<ast.Node> omitPrivateMethodType⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.Node> Ꮡinput) {
@@ -1256,16 +1343,22 @@ internal static ж<ast.Node> omitPrivateMethodType⁔(/*this*/ ref DeclarationTr
     }
     ж<ast.Node> result = default;
     if (ast.IsMethodSignatureDeclaration(Ꮡinput)) {
-        result = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertySignatureDeclaration(
-            tx.ensureModifiers(Ꮡinput),
-            input.Name(),
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.ensureModifiers(Ꮡinput);
+        var evalᴛ3 = input.Name();
+        result = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertySignatureDeclaration(
+            evalᴛ2,
+            evalᴛ3,
             nil,
             nil,
             nil);
     } else {
-        result = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
-            tx.ensureModifiers(Ꮡinput),
-            input.Name(),
+        var evalᴛ4 = tx.Transformer.Factory();
+        var evalᴛ5 = tx.ensureModifiers(Ꮡinput);
+        var evalᴛ6 = input.Name();
+        result = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
+            evalᴛ5,
+            evalᴛ6,
             nil,
             nil,
             nil);
@@ -1477,11 +1570,19 @@ internal static ж<ast.Node> transformExportAssignment⁔(/*this*/ ж<Declaratio
     tx.tracker.PopErrorFallbackNode();
     ж<ast.ModifierList> modList = default;
     if (tx.needsDeclare) {
-        modList = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword)]));
+        var evalᴛ4 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ5 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword);
+        modList = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([evalᴛ6]));
     } else {
         modList = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList([]);
     }
-    var statement = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modList, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), ast.NodeFlagsConst));
+    var evalᴛ7 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ8 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ9 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ10 = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]);
+    var evalᴛ11 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ10, ast.NodeFlagsConst);
+    var statement = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modList, evalᴛ11);
     var exportAssignment = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportAssignment(nil, isExportEquals, nil, newId);
     tx.preserveJsDoc(statement, Ꮡinput);
     return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList([statement, exportAssignment]);
@@ -1496,19 +1597,34 @@ internal static ж<ast.Node> transformFunctionLikeToDeclaration⁔(/*this*/ ref 
         sig = fullSignatureType;
     }
     if (sig == nil) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionDeclaration(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.ensureTypeParams(Ꮡunwrapped, d.TypeParameters);
+        var evalᴛ3 = tx.updateParamList(Ꮡunwrapped, d.Parameters);
+        var evalᴛ4 = tx.ensureType(Ꮡunwrapped, false);
+        var evalᴛ5 = tx.Transformer.Visitor();
+        var evalᴛ6 = evalᴛ5.VisitNode(sig);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionDeclaration(
             mods,
             nil,
             funcName,
-            tx.ensureTypeParams(Ꮡunwrapped, d.TypeParameters),
-            tx.updateParamList(Ꮡunwrapped, d.Parameters),
-            tx.ensureType(Ꮡunwrapped, false),
-            tx.Transformer.Visitor().VisitNode(sig),
+            evalᴛ2,
+            evalᴛ3,
+            evalᴛ4,
+            evalᴛ6,
             nil);
     } else {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
+        var evalᴛ7 = tx.Transformer.Factory();
+        var evalᴛ8 = tx.Transformer.Factory();
+        var evalᴛ9 = tx.Transformer.Factory();
+        var evalᴛ10 = tx.Transformer.Factory();
+        var evalᴛ11 = tx.Transformer.Visitor();
+        var evalᴛ12 = evalᴛ11.VisitNode(sig);
+        var evalᴛ13 = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(funcName, nil, evalᴛ12, nil);
+        var evalᴛ14 = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ13]));
+        var evalᴛ15 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ14, ast.NodeFlagsConst);
+        return evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
             mods,
-            tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(funcName, nil, tx.Transformer.Visitor().VisitNode(sig), nil)])), ast.NodeFlagsConst));
+            evalᴛ15);
     }
 }
 
@@ -1525,10 +1641,17 @@ internal static partial ж<ast.Node> transformBinaryExpressionToExportDeclaratio
         propertyName = default;
     }
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = tx.Transformer.Factory();
+    var evalᴛ4 = tx.Transformer.Factory();
+    var evalᴛ5 = tx.Transformer.Factory();
+    var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, propertyName, Ꮡname);
+    var evalᴛ7 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ6]));
+    var evalᴛ8 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(evalᴛ7);
+    return evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(
         nil,
         false,
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, propertyName, Ꮡname)]))),
+        evalᴛ8,
         nil,
         nil);
 }
@@ -1578,7 +1701,9 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
                         Ꮡtx.Value.tracker.classSymbolTracked = false;
                     }, ref ᒐ);
 
-                    var classNameΔ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(classExprName.Text());
+                    var evalᴛ2 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ3 = classExprName.Text();
+                    var classNameΔ1 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(evalᴛ3);
                     var classMods = slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindExportKeyword)]);
                     var classDeclΔ1 = Ꮡtx.transformClassExpressionToDeclaration(rhs, classNameΔ1, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(classMods));
                     tx.preserveJsDoc(classDeclΔ1, Ꮡinput);
@@ -1592,12 +1717,19 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
                         if (tx.needsDeclare) {
                             nsMods = append(nsMods, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword));
                         }
-                        var nsDecl = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleDeclaration(
-                            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(nsMods),
+                        var evalᴛ4 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                        var evalᴛ5 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                        var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(nsMods);
+                        var evalᴛ7 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                        var evalᴛ8 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                        var evalᴛ9 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([classDeclΔ1]);
+                        var evalᴛ10 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleBlock(evalᴛ9);
+                        var nsDecl = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleDeclaration(
+                            evalᴛ6,
                             ast.KindNamespaceKeyword,
                             nsName,
                             nil,
-                            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleBlock(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([classDeclΔ1])));
+                            evalᴛ10);
 
                         @string aliasBase = "_exported";
                         @string nameTextΔ1 = name.Text(); if (ast.IsIdentifier(Ꮡname) && scanner.IsIdentifierText("_"u8 + nameTextΔ1, core.LanguageVariantStandard)) {
@@ -1608,7 +1740,12 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
                         var importDecl = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewImportEqualsDeclaration(nil, false, importAlias, qualifiedName);
 
                         var exportSpecifier = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, importAlias, Ꮡname);
-                        var exportDecl = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(nil, false, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([exportSpecifier])), nil, nil);
+                        var evalᴛ11 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                        var evalᴛ12 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                        var evalᴛ13 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                        var evalᴛ14 = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([exportSpecifier]);
+                        var evalᴛ15 = evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(evalᴛ14);
+                        var exportDecl = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(nil, false, evalᴛ15, nil, nil);
                         tx.removeAllComments(exportDecl);
 
                         return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(append(slice<ж<ast.Node>>([nsDecl, importDecl]), exportDecl));
@@ -1619,22 +1756,22 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
                     if (tx.needsDeclare) {
                         modsΔ1 = append(modsΔ1, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword));
                     }
-                    var evalᴛ2 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
-                    var evalᴛ3 = classDeclΔ1.AsClassDeclaration();
-                    var evalᴛ4 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
-                    var evalᴛ5 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(modsΔ1);
-                    var evalᴛ6 = classDeclΔ1.AsClassDeclaration();
-                    var evalᴛ7 = evalᴛ6.Name();
-                    var evalᴛ8 = classDeclΔ1.AsClassDeclaration();
-                    var evalᴛ9 = classDeclΔ1.AsClassDeclaration();
-                    var evalᴛ10 = classDeclΔ1.AsClassDeclaration();
-                    classDeclΔ1 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
-                        evalᴛ3,
-                        evalᴛ5,
-                        evalᴛ7,
-                        (~evalᴛ8).TypeParameters,
-                        evalᴛ9.HeritageClauses,
-                        (~evalᴛ10).Members);
+                    var evalᴛ16 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ17 = classDeclΔ1.AsClassDeclaration();
+                    var evalᴛ18 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ19 = evalᴛ18.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(modsΔ1);
+                    var evalᴛ20 = classDeclΔ1.AsClassDeclaration();
+                    var evalᴛ21 = evalᴛ20.Name();
+                    var evalᴛ22 = classDeclΔ1.AsClassDeclaration();
+                    var evalᴛ23 = classDeclΔ1.AsClassDeclaration();
+                    var evalᴛ24 = classDeclΔ1.AsClassDeclaration();
+                    classDeclΔ1 = evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
+                        evalᴛ17,
+                        evalᴛ19,
+                        evalᴛ21,
+                        (~evalᴛ22).TypeParameters,
+                        evalᴛ23.HeritageClauses,
+                        (~evalᴛ24).Members);
                     return classDeclΔ1;
                 }
                 slice<ж<ast.Node>> mods = default;
@@ -1649,7 +1786,14 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
                 var classDecl = Ꮡtx.transformClassExpressionToDeclaration(rhs, className, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(mods));
                 tx.preserveJsDoc(classDecl, Ꮡinput);
                 if (!ast.IsIdentifier(Ꮡname)) {
-                    var exportDecl = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(nil, false, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, className, Ꮡname)]))), nil, nil);
+                    var evalᴛ25 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ26 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ27 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ28 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ29 = evalᴛ28.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, className, Ꮡname);
+                    var evalᴛ30 = evalᴛ27.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ29]));
+                    var evalᴛ31 = evalᴛ26.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(evalᴛ30);
+                    var exportDecl = evalᴛ25.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(nil, false, evalᴛ31, nil, nil);
                     tx.removeAllComments(exportDecl);
                     return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList([classDecl, exportDecl]);
                 }
@@ -1671,13 +1815,23 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
             tx.tracker.PopErrorFallbackNode();
             ж<ast.ModifierList> modListΔ1 = default;
             if (tx.needsDeclare) {
-                modListΔ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword)]));
+                var evalᴛ32 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ33 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ34 = evalᴛ33.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword);
+                modListΔ1 = evalᴛ32.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([evalᴛ34]));
             } else {
                 modListΔ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList([]);
             }
-            var statementΔ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modListΔ1, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDeclΔ1]), ast.NodeFlagsConst));
+            var evalᴛ35 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ36 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ37 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ38 = evalᴛ37.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDeclΔ1]);
+            var evalᴛ39 = evalᴛ36.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ38, ast.NodeFlagsConst);
+            var statementΔ1 = evalᴛ35.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modListΔ1, evalᴛ39);
 
-            var assignmentΔ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportAssignment(input.Modifiers(), false, nil, newIdΔ1);
+            var evalᴛ40 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ41 = input.Modifiers();
+            var assignmentΔ1 = evalᴛ40.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportAssignment(evalᴛ41, false, nil, newIdΔ1);
             tx.preserveJsDoc(statementΔ1, Ꮡinput);
             tx.removeAllComments(assignmentΔ1);
             return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList([statementΔ1, assignmentΔ1]);
@@ -1688,11 +1842,24 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
             tx.tracker.PopErrorFallbackNode();
             ж<ast.ModifierList> modListΔ2 = default;
             if (tx.needsDeclare) {
-                modListΔ2 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindExportKeyword), Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword)]));
+                var evalᴛ42 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ43 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ44 = evalᴛ43.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindExportKeyword);
+                var evalᴛ45 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ46 = evalᴛ45.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword);
+                modListΔ2 = evalᴛ42.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([evalᴛ44, evalᴛ46]));
             } else {
-                modListΔ2 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindExportKeyword)]));
+                var evalᴛ47 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ48 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ49 = evalᴛ48.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindExportKeyword);
+                modListΔ2 = evalᴛ47.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([evalᴛ49]));
             }
-            return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modListΔ2, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDeclΔ2]), ast.NodeFlagsNone));
+            var evalᴛ50 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ51 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ52 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ53 = evalᴛ52.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDeclΔ2]);
+            var evalᴛ54 = evalᴛ51.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ53, ast.NodeFlagsNone);
+            return evalᴛ50.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modListΔ2, evalᴛ54);
         }
     }
     var newId = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().NewUniqueNameEx("_exported", new printer.AutoGenerateOptions(Flags: printer.GeneratedIdentifierFlagsOptimistic));
@@ -1706,13 +1873,28 @@ internal static ж<ast.Node> transformCommonJSExportWorker⁔(/*this*/ ж<Declar
     tx.tracker.PopErrorFallbackNode();
     ж<ast.ModifierList> modList = default;
     if (tx.needsDeclare) {
-        modList = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword)]));
+        var evalᴛ55 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ56 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ57 = evalᴛ56.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword);
+        modList = evalᴛ55.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([evalᴛ57]));
     } else {
         modList = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList([]);
     }
-    var statement = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modList, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), ast.NodeFlagsConst));
+    var evalᴛ58 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ59 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ60 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ61 = evalᴛ60.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]);
+    var evalᴛ62 = evalᴛ59.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ61, ast.NodeFlagsConst);
+    var statement = evalᴛ58.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(modList, evalᴛ62);
 
-    var assignment = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(nil, false, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, newId, Ꮡname)]))), nil, nil);
+    var evalᴛ63 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ64 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ65 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ66 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ67 = evalᴛ66.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, newId, Ꮡname);
+    var evalᴛ68 = evalᴛ65.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ67]));
+    var evalᴛ69 = evalᴛ64.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(evalᴛ68);
+    var assignment = evalᴛ63.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(nil, false, evalᴛ69, nil, nil);
     tx.preserveJsDoc(statement, Ꮡinput);
     tx.removeAllComments(assignment);
     return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList([statement, assignment]);
@@ -1736,12 +1918,19 @@ internal static ж<ast.Node> wrapInCJSExportNamespace⁔(/*this*/ ref Declaratio
         nsMods = append(nsMods, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword));
     }
     (members, _) = tx.declareStrippingVisitor.VisitSlice(members);
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleDeclaration(
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(nsMods),
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(nsMods);
+    var evalᴛ4 = tx.Transformer.Factory();
+    var evalᴛ5 = tx.Transformer.Factory();
+    var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(members);
+    var evalᴛ7 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleBlock(evalᴛ6);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleDeclaration(
+        evalᴛ3,
         ast.KindNamespaceKeyword,
         nsName,
         nil,
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleBlock(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(members)));
+        evalᴛ7);
 }
 
 internal static bool isCommonJSAliasExport(ж<ast.Node> Ꮡnode) {
@@ -1824,7 +2013,7 @@ internal static void removeAllComments⁔(/*this*/ ref DeclarationTransformer tx
 internal static partial ж<ast.Node> ensureType⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.Node> Ꮡnode, bool ignorePrivate) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    if (!ignorePrivate && tx.host.GetEffectiveDeclarationFlags(tx.Transformer.EmitContext().ParseNode(Ꮡnode), ast.ModifierFlagsPrivate) != 0) {
+    if (!ignorePrivate && ((tx.Transformer.EmitContext()) is var evalᴛ1 && (evalᴛ1.ParseNode(Ꮡnode)) is var evalᴛ2 && tx.host.GetEffectiveDeclarationFlags(evalᴛ2, ast.ModifierFlagsPrivate) != 0)) {
         return default;
     }
 
@@ -1838,9 +2027,9 @@ internal static partial ж<ast.Node> ensureType⁔(/*this*/ ref DeclarationTrans
             if (tx.inClassExpressionDeclaration) {
                 jsFlags &= unchecked((nodebuilder.Flags)~(nodebuilder.Flags)(nodebuilder.FlagsWriteClassExpressionAsTypeLiteral));
             }
-            var evalᴛ1 = tx.Transformer.EmitContext();
-            var evalᴛ2 = node.Type();
-            var res = tx.resolver.TryJSTypeNodeToTypeNode(evalᴛ1, evalᴛ2, tx.enclosingDeclaration, jsFlags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker));
+            var evalᴛ3 = tx.Transformer.EmitContext();
+            var evalᴛ4 = node.Type();
+            var res = tx.resolver.TryJSTypeNodeToTypeNode(evalᴛ3, evalᴛ4, tx.enclosingDeclaration, jsFlags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker));
             if (res != nil) {
                 return res;
             }
@@ -1850,14 +2039,14 @@ internal static partial ж<ast.Node> ensureType⁔(/*this*/ ref DeclarationTrans
     }
 
     var oldErrorNameNode = tx.state.errorNameNode;
-    var evalᴛ3 = node.Name();
-    tx.state.errorNameNode = evalᴛ3;
+    var evalᴛ5 = node.Name();
+    tx.state.errorNameNode = evalᴛ5;
     GetSymbolAccessibilityDiagnostic oldDiag = default;
     if (!tx.suppressNewDiagnosticContexts) {
         oldDiag = tx.state.getSymbolAccessibilityDiagnostic;
         if (canProduceDiagnostics(Ꮡnode)) {
-            var evalᴛ4 = createGetSymbolAccessibilityDiagnosticForNode(Ꮡnode);
-            tx.state.getSymbolAccessibilityDiagnostic = evalᴛ4;
+            var evalᴛ6 = createGetSymbolAccessibilityDiagnosticForNode(Ꮡnode);
+            tx.state.getSymbolAccessibilityDiagnostic = evalᴛ6;
         }
     }
     ж<ast.Node> typeNode = default;
@@ -1867,11 +2056,11 @@ internal static partial ж<ast.Node> ensureType⁔(/*this*/ ref DeclarationTrans
         flags &= unchecked((nodebuilder.Flags)~(nodebuilder.Flags)(nodebuilder.FlagsWriteClassExpressionAsTypeLiteral));
     }
     if (ast.HasInferredType(Ꮡnode)) {
-        var evalᴛ5 = tx.Transformer.EmitContext();
-        typeNode = tx.resolver.CreateTypeOfDeclaration(evalᴛ5, Ꮡnode, tx.enclosingDeclaration, flags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker));
+        var evalᴛ7 = tx.Transformer.EmitContext();
+        typeNode = tx.resolver.CreateTypeOfDeclaration(evalᴛ7, Ꮡnode, tx.enclosingDeclaration, flags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker));
     } else if (ast.IsFunctionLike(Ꮡnode)) {
-        var evalᴛ6 = tx.Transformer.EmitContext();
-        typeNode = tx.resolver.CreateReturnTypeOfSignatureDeclaration(evalᴛ6, Ꮡnode, tx.enclosingDeclaration, flags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker));
+        var evalᴛ8 = tx.Transformer.EmitContext();
+        typeNode = tx.resolver.CreateReturnTypeOfSignatureDeclaration(evalᴛ8, Ꮡnode, tx.enclosingDeclaration, flags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker));
     } else {
         debug.AssertNever(Ꮡnode.OrTypedNil());
     }
@@ -1889,7 +2078,7 @@ internal static partial ж<ast.Node> ensureType⁔(/*this*/ ref DeclarationTrans
 internal static partial bool shouldPrintWithInitializer⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.Node> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return canHaveLiteralInitializer(tx.host, Ꮡnode) && node.Initializer() != nil && tx.resolver.IsLiteralConstDeclaration(tx.Transformer.EmitContext().MostOriginal(Ꮡnode));
+    return canHaveLiteralInitializer(tx.host, Ꮡnode) && node.Initializer() != nil && ((tx.Transformer.EmitContext()) is var evalᴛ1 && (evalᴛ1.MostOriginal(Ꮡnode)) is var evalᴛ2 && tx.resolver.IsLiteralConstDeclaration(evalᴛ2));
 }
 
 internal static partial void checkEntityNameVisibility⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.Node> entityName, ж<ast.Node> enclosingDeclaration) {
@@ -1995,24 +2184,42 @@ internal static partial ж<ast.Node> transformTypeAliasDeclaration⁔(/*this*/ r
     ref var input = ref Ꮡinput.DerefOrNull();
 
     tx.needsDeclare = false;
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTypeAliasDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.TypeAliasDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureModifiers(evalᴛ2);
+    var evalᴛ4 = input.Name();
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = evalᴛ5.VisitNodes(input.TypeParameters);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.Visit(input.Type);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateTypeAliasDeclaration(
         Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.TypeAliasDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        input.Name(),
-        tx.Transformer.Visitor().VisitNodes(input.TypeParameters),
-        tx.Transformer.Visitor().Visit(input.Type));
+        evalᴛ3,
+        evalᴛ4,
+        evalᴛ6,
+        evalᴛ8);
 }
 
 internal static ж<ast.Node> transformInterfaceDeclaration⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.InterfaceDeclaration> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateInterfaceDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.InterfaceDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureModifiers(evalᴛ2);
+    var evalᴛ4 = input.Name();
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = evalᴛ5.VisitNodes(input.TypeParameters);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNodes(input.HeritageClauses);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNodes(input.Members);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateInterfaceDeclaration(
         Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.InterfaceDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        input.Name(),
-        tx.Transformer.Visitor().VisitNodes(input.TypeParameters),
-        tx.Transformer.Visitor().VisitNodes(input.HeritageClauses),
-        tx.Transformer.Visitor().VisitNodes(input.Members));
+        evalᴛ3,
+        evalᴛ4,
+        evalᴛ6,
+        evalᴛ8,
+        evalᴛ10);
 }
 
 internal static partial ж<ast.Node> transformFunctionDeclaration⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.FunctionDeclaration> Ꮡinput) {
@@ -2023,14 +2230,24 @@ internal static partial ж<ast.Node> transformFunctionDeclaration⁔(/*this*/ re
         var evalᴛ2 = Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
         tx.state.reportExpandoFunctionErrors(evalᴛ2);
     }
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
+    var evalᴛ3 = tx.Transformer.Factory();
+    var evalᴛ4 = Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ5 = tx.ensureModifiers(evalᴛ4);
+    var evalᴛ6 = input.Name();
+    var evalᴛ7 = Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ8 = tx.ensureTypeParams(evalᴛ7, input.TypeParameters);
+    var evalᴛ9 = Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ10 = tx.updateParamList(evalᴛ9, input.Parameters);
+    var evalᴛ11 = Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ12 = tx.ensureType(evalᴛ11, false);
+    return evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
         Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+        evalᴛ5,
         nil,
-        input.Name(),
-        tx.ensureTypeParams(Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.TypeParameters),
-        tx.updateParamList(Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), input.Parameters),
-        tx.ensureType(Ꮡinput.of(ast.FunctionDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false),
+        evalᴛ6,
+        evalᴛ8,
+        evalᴛ10,
+        evalᴛ12,
         nil,
         nil);
 }
@@ -2071,16 +2288,20 @@ internal static partial ж<ast.Node> transformModuleDeclaration⁔(/*this*/ ж<D
             }
         }
 
-        var body = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleBlock(inner.AsModuleBlock(), lateStatements);
+        var evalᴛ5 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ6 = inner.AsModuleBlock();
+        var body = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleBlock(evalᴛ6, lateStatements);
         tx.needsDeclare = saveNeedsDeclare;
         tx.needsScopeFixMarker = oldNeedsScopeFix;
         tx.resultHasScopeMarker = oldHasScopeFix;
 
-        return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleDeclaration(
+        var evalᴛ7 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ8 = input.Name();
+        return evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleDeclaration(
             Ꮡinput,
             mods,
             keyword,
-            input.Name(),
+            evalᴛ8,
             attributes,
             body);
     }
@@ -2090,19 +2311,23 @@ internal static partial ж<ast.Node> transformModuleDeclaration⁔(/*this*/ ж<D
         var id = ast.GetNodeId(original);
         var (body, _) = tx.lateStatementReplacementMap[id, ꟷ];
         delete(tx.lateStatementReplacementMap, id);
-        return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleDeclaration(
+        var evalᴛ9 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ10 = input.Name();
+        return evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleDeclaration(
             Ꮡinput,
             mods,
             keyword,
-            input.Name(),
+            evalᴛ10,
             attributes,
             body);
     }
-    return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleDeclaration(
+    var evalᴛ11 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ12 = input.Name();
+    return evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateModuleDeclaration(
         Ꮡinput,
         mods,
         keyword,
-        input.Name(),
+        evalᴛ12,
         attributes,
         nil);
 }
@@ -2121,7 +2346,7 @@ internal static partial ж<ast.Node> stripExportModifiers⁔(/*this*/ ref Declar
         return statement;
     }
     var newFlags = (ast.ModifierFlags)(oldFlags & ((ast.ModifierFlags)(ast.ModifierFlagsAll ^ ast.ModifierFlagsExport)));
-    var modifiers = ast.CreateModifiersFromModifierFlags(newFlags, tx.Transformer.Factory().NewModifier);
+    var modifiers = ast.CreateModifiersFromModifierFlags(newFlags, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier);
     return ast.ReplaceModifiers(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).AsNodeFactory(), statement, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(modifiers));
 }
 
@@ -2140,12 +2365,18 @@ internal static ж<ast.NodeList> buildClassMembers⁔(/*this*/ ref DeclarationTr
             var evalᴛ1 = createGetSymbolAccessibilityDiagnosticForNode(param);
             tx.state.getSymbolAccessibilityDiagnostic = evalᴛ1;
             if (param.Name().Kind == ast.KindIdentifier) {
-                var updated = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
-                    tx.ensureModifiers(param),
-                    param.Name(),
-                    param.QuestionToken(),
-                    tx.ensureType(param, false),
-                    tx.ensureNoInitializer(param));
+                var evalᴛ2 = tx.Transformer.Factory();
+                var evalᴛ3 = tx.ensureModifiers(param);
+                var evalᴛ4 = param.Name();
+                var evalᴛ5 = param.QuestionToken();
+                var evalᴛ6 = tx.ensureType(param, false);
+                var evalᴛ7 = tx.ensureNoInitializer(param);
+                var updated = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
+                    evalᴛ3,
+                    evalᴛ4,
+                    evalᴛ5,
+                    evalᴛ6,
+                    evalᴛ7);
                 tx.preserveJsDoc(updated, param);
                 parameterProperties = append(parameterProperties, updated);
             } else {
@@ -2157,12 +2388,15 @@ internal static ж<ast.NodeList> buildClassMembers⁔(/*this*/ ref DeclarationTr
 
     ж<ast.Node> privateIdentifier = default;
     if (core.Some(classNode.ClassLikeData().Members.Nodes, [GoFunc("(*DeclarationTransformer).buildClassMembers.func1")] (ж<ast.Node> member) => member.Name() != nil && ast.IsPrivateIdentifier(member.Name()))) {
-        privateIdentifier = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(nil, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPrivateIdentifier("#private"), nil, nil, nil);
+        var evalᴛ8 = tx.Transformer.Factory();
+        var evalᴛ9 = tx.Transformer.Factory();
+        var evalᴛ10 = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrivateIdentifier("#private");
+        privateIdentifier = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(nil, evalᴛ10, nil, nil, nil);
     }
 
-    var evalᴛ2 = tx.Transformer.EmitContext();
+    var evalᴛ11 = tx.Transformer.EmitContext();
     var lateIndexes = tx.resolver.CreateLateBoundIndexSignatures(
-        evalᴛ2,
+        evalᴛ11,
         ᏑclassNode,
         tx.enclosingDeclaration,
         declarationEmitNodeBuilderFlags,
@@ -2222,7 +2456,7 @@ internal static ж<ast.Node> transformClassDeclaration⁔(/*this*/ ж<Declaratio
         var newId = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().NewUniqueNameEx(oldId + "_base"u8, new printer.AutoGenerateOptions(Flags: printer.GeneratedIdentifierFlagsOptimistic));
         var extendsClauseʗ1 = extendsClause;
         tx.state.getSymbolAccessibilityDiagnostic = [GoFunc("(*DeclarationTransformer).transformClassDeclaration.func2")] (printer.SymbolAccessibilityResult _) => {
-            var evalᴛ4 = Ꮡinput.Value.Name();
+            var evalᴛ4 = Ꮡinput.Name();
             return Ꮡ(new SymbolAccessibilityDiagnostic(
                 diagnosticMessage: diagnostics.X_extends_clause_of_exported_class_0_has_or_is_using_private_name_1,
                 errorNode: extendsClauseʗ1,
@@ -2234,38 +2468,47 @@ internal static ж<ast.Node> transformClassDeclaration⁔(/*this*/ ж<Declaratio
         var evalᴛ6 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).EmitContext();
         var evalᴛ7 = extendsClause.Expression();
         var evalᴛ8 = Ꮡinput.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ9 = tx.resolver.CreateTypeOfExpression(evalᴛ6, evalᴛ7, evalᴛ8, declarationEmitNodeBuilderFlags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker));
         var varDecl = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(
             newId,
             nil,
-            tx.resolver.CreateTypeOfExpression(evalᴛ6, evalᴛ7, evalᴛ8, declarationEmitNodeBuilderFlags, declarationEmitInternalNodeBuilderFlags, new SymbolTrackerImplжSymbolTracker(tx.tracker)),
+            evalᴛ9,
             nil);
         ж<ast.ModifierList> mods = default;
         if (tx.needsDeclare) {
-            mods = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword)]));
+            var evalᴛ10 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ11 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ12 = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindDeclareKeyword);
+            mods = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([evalᴛ12]));
         }
-        var statement = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
-            mods,
-            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), ast.NodeFlagsConst));
-        var evalᴛ9 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
-        var evalᴛ10 = extendsClause.Parent.AsHeritageClause();
-        var evalᴛ11 = extendsClause.Parent.AsHeritageClause();
-        var evalᴛ12 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
         var evalᴛ13 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
-        var evalᴛ14 = extendsClause.AsExpressionWithTypeArguments();
-        var evalᴛ15 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Visitor();
-        var evalᴛ16 = extendsClause.AsExpressionWithTypeArguments();
-        var evalᴛ17 = evalᴛ15.VisitNodes((~evalᴛ16).TypeArguments);
-        var evalᴛ18 = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateExpressionWithTypeArguments(
-            evalᴛ14,
-            newId,
+        var evalᴛ14 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ15 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ16 = evalᴛ15.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]);
+        var evalᴛ17 = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ16, ast.NodeFlagsConst);
+        var statement = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
+            mods,
             evalᴛ17);
-        var evalᴛ19 = evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-            evalᴛ18
+        var evalᴛ18 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ19 = extendsClause.Parent.AsHeritageClause();
+        var evalᴛ20 = extendsClause.Parent.AsHeritageClause();
+        var evalᴛ21 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ22 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ23 = extendsClause.AsExpressionWithTypeArguments();
+        var evalᴛ24 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Visitor();
+        var evalᴛ25 = extendsClause.AsExpressionWithTypeArguments();
+        var evalᴛ26 = evalᴛ24.VisitNodes((~evalᴛ25).TypeArguments);
+        var evalᴛ27 = evalᴛ22.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateExpressionWithTypeArguments(
+            evalᴛ23,
+            newId,
+            evalᴛ26);
+        var evalᴛ28 = evalᴛ21.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+            evalᴛ27
         ]));
-        var newHeritageClause = evalᴛ9.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateHeritageClause(
-            evalᴛ10,
-            evalᴛ11.Token,
-            evalᴛ19);
+        var newHeritageClause = evalᴛ18.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateHeritageClause(
+            evalᴛ19,
+            evalᴛ20.Token,
+            evalᴛ28);
         var retainedHeritageClauses = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Visitor().VisitNodes(input.HeritageClauses);
         var heritageList = slice<ж<ast.Node>>([
             newHeritageClause
@@ -2275,24 +2518,32 @@ internal static ж<ast.Node> transformClassDeclaration⁔(/*this*/ ж<Declaratio
         }
         var heritageClauses = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(heritageList);
 
-        return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(slice<ж<ast.Node>>([
+        var evalᴛ29 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ30 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ31 = input.Name();
+        var evalᴛ32 = evalᴛ30.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
+            Ꮡinput,
+            modifiers,
+            evalᴛ31,
+            typeParameters,
+            heritageClauses,
+            members);
+        return evalᴛ29.of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(slice<ж<ast.Node>>([
             statement,
-            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
-                Ꮡinput,
-                modifiers,
-                input.Name(),
-                typeParameters,
-                heritageClauses,
-                members)
+            evalᴛ32
         ]));
     }
 
-    return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
+    var evalᴛ33 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ34 = input.Name();
+    var evalᴛ35 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Visitor();
+    var evalᴛ36 = evalᴛ35.VisitNodes(input.HeritageClauses);
+    return evalᴛ33.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassDeclaration(
         Ꮡinput,
         modifiers,
-        input.Name(),
+        evalᴛ34,
         typeParameters,
-        Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Visitor().VisitNodes(input.HeritageClauses),
+        evalᴛ36,
         members);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
@@ -2333,7 +2584,10 @@ caseBlock:
 
         ж<ast.ModifierList> mods = default;
         if (isStatic) {
-            mods = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindStaticKeyword)]));
+            var evalᴛ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ2 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier(ast.KindStaticKeyword);
+            mods = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(slice<ж<ast.Node>>([evalᴛ3]));
         }
         if (ast.HasDynamicName(Ꮡnode)) {
             if (!transformers.IsSimpleInlineableExpression(name)) {
@@ -2348,11 +2602,13 @@ caseBlock:
         if (ast.IsIdentifier(name) && !scanner.IsIdentifierText(name.Text(), core.LanguageVariantStandard)) {
             name = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().NewStringLiteralFromNode(name);
         }
-        var prop = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
+        var evalᴛ4 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ5 = tx.ensureType(Ꮡnode, false);
+        var prop = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
             mods,
             name,
             nil,
-            tx.ensureType(Ꮡnode, false),
+            evalᴛ5,
             nil);
         if (ast.IsExpressionStatement(node.Parent)) {
             tx.preserveJsDoc(prop, node.Parent);
@@ -2418,11 +2674,15 @@ internal static slice<ж<ast.Node>> walkBindingPattern⁔(/*this*/ ref Declarati
             elems = appendꓸꓸꓸ(elems, tx.walkBindingPattern(elem.Name().AsBindingPattern(), param));
             continue;
         }
-        elems = append(elems, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
-            tx.ensureModifiers(param),
-            elem.Name(),
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.ensureModifiers(param);
+        var evalᴛ3 = elem.Name();
+        var evalᴛ4 = tx.ensureType(elem, false);
+        elems = append(elems, evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyDeclaration(
+            evalᴛ2,
+            evalᴛ3,
             nil,
-            tx.ensureType(elem, false),
+            evalᴛ4,
             nil));
     }
     return elems;
@@ -2476,7 +2736,9 @@ internal static ж<ast.Node> transformVariableStatement⁔(/*this*/ ref Declarat
         tx.Transformer.EmitContext().SetCommentRange(declList, input.DeclarationList.Loc);
         declList.Loc = input.DeclarationList.Loc;
     } else {
-        declList = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclarationList(input.DeclarationList.AsVariableDeclarationList(), nodeList, input.DeclarationList.Flags);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = input.DeclarationList.AsVariableDeclarationList();
+        declList = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableDeclarationList(evalᴛ2, nodeList, input.DeclarationList.Flags);
     }
     var res = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateVariableStatement(Ꮡinput, modifiers, declList);
     if (len(extraImports) > 0) {
@@ -2489,55 +2751,74 @@ internal static ж<ast.Node> transformEnumDeclaration⁔(/*this*/ ж<Declaration
     ref var tx = ref Ꮡtx.DerefOrNull();
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateEnumDeclaration(
-        Ꮡinput,
-        tx.ensureModifiers(Ꮡinput.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
-        input.Name(),
-        Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(core.MapNonNil(input.Members.Nodes, [GoFunc("(*DeclarationTransformer).transformEnumDeclaration.func1")] ж<ast.Node> (ж<ast.Node> m) => {
-            if (Ꮡtx.Value.shouldStripInternal(m)) {
-                return default;
-            }
+    var evalᴛ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡinput.of(ast.EnumDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ3 = tx.ensureModifiers(evalᴛ2);
+    var evalᴛ4 = input.Name();
+    var evalᴛ5 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ19 = core.MapNonNil(input.Members.Nodes, [GoFunc("(*DeclarationTransformer).transformEnumDeclaration.func1")] ж<ast.Node> (ж<ast.Node> m) => {
+        if (Ꮡtx.shouldStripInternal(m)) {
+            return default;
+        }
 
-            var enumValue = Ꮡtx.Value.resolver.GetEnumMemberValue(m);
+        var enumValue = Ꮡtx.Value.resolver.GetEnumMemberValue(m);
 
-            if (Ꮡtx.Value.state.isolatedDeclarations && m.Initializer() != nil && enumValue.HasExternalReferences && !ast.IsComputedPropertyName(m.Name())) {
-                var evalᴛ1 = createDiagnosticForNode(m, diagnostics.Enum_member_initializers_must_be_computable_without_references_to_external_symbols_with_isolatedDeclarations);
-                Ꮡtx.Value.state.addDiagnostic(evalᴛ1);
-            }
+        if (Ꮡtx.Value.state.isolatedDeclarations && m.Initializer() != nil && enumValue.HasExternalReferences && !ast.IsComputedPropertyName(m.Name())) {
+            var evalᴛ6 = createDiagnosticForNode(m, diagnostics.Enum_member_initializers_must_be_computable_without_references_to_external_symbols_with_isolatedDeclarations);
+            Ꮡtx.Value.state.addDiagnostic(evalᴛ6);
+        }
 
-            ж<ast.Node> newInitializer = default;
-            switch (enumValue.Value.type()) {
-            case jsnum.Number value: {
-                if (value.IsInf()) {
-                    if (value > 0D) {
-                        newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity");
-                    } else {
-                        newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity"));
-                    }
-                } else if (value.IsNaN()) {
-                    newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("NaN");
-                } else if (value >= 0D) {
-                    newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(value.String(), ast.TokenFlagsNone);
+        ж<ast.Node> newInitializer = default;
+        switch (enumValue.Value.type()) {
+        case jsnum.Number value: {
+            if (value.IsInf()) {
+                if (value > 0D) {
+                    newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity");
                 } else {
-                    newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(
-                        ast.KindMinusToken,
-                        Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral((-value).String(), ast.TokenFlagsNone));
+                    var evalᴛ7 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ8 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                    var evalᴛ9 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("Infinity");
+                    newInitializer = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindMinusToken, evalᴛ9);
                 }
-                break;
+            } else if (value.IsNaN()) {
+                newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("NaN");
+            } else if (value >= 0D) {
+                var evalᴛ10 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ11 = value.String();
+                newInitializer = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ11, ast.TokenFlagsNone);
+            } else {
+                var evalᴛ12 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ13 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+                var evalᴛ14 = (-value).String();
+                var evalᴛ15 = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).NewNumericLiteral(evalᴛ14, ast.TokenFlagsNone);
+                newInitializer = evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(
+                    ast.KindMinusToken,
+                    evalᴛ15);
             }
-            case @string value: {
-                newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(value, ast.TokenFlagsNone);
-                break;
-            }
-            default: {
-                var value = enumValue.Value;
-                newInitializer = default;
-                break;
-            }}
-            var result = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateEnumMember(m.AsEnumMember(), m.Name(), newInitializer);
-            Ꮡtx.Value.preserveJsDoc(result, m);
-            return result;
-        })));
+            break;
+        }
+        case @string value: {
+            newInitializer = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(value, ast.TokenFlagsNone);
+            break;
+        }
+        default: {
+            var value = enumValue.Value;
+            newInitializer = default;
+            break;
+        }}
+        var evalᴛ16 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ17 = m.AsEnumMember();
+        var evalᴛ18 = m.Name();
+        var result = evalᴛ16.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateEnumMember(evalᴛ17, evalᴛ18, newInitializer);
+        Ꮡtx.preserveJsDoc(result, m);
+        return result;
+    });
+    var evalᴛ20 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(evalᴛ19);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateEnumDeclaration(
+        Ꮡinput,
+        evalᴛ3,
+        evalᴛ4,
+        evalᴛ20);
 }
 
 internal static ж<ast.ModifierList> ensureModifiers⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.Node> Ꮡnode) {
@@ -2551,10 +2832,12 @@ internal static ж<ast.ModifierList> ensureModifiers⁔(/*this*/ ref Declaration
             return mods;
         }
         if (canReuseModifierNodes(mods.Nodes)) {
-            return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(core.Filter<ж<ast.Node>>(mods.Nodes, ast.IsModifier));
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = core.Filter<ж<ast.Node>>(mods.Nodes, ast.IsModifier);
+            return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(evalᴛ2);
         }
     }
-    var result = ast.CreateModifiersFromModifierFlags(newFlags, tx.Transformer.Factory().NewModifier);
+    var result = ast.CreateModifiersFromModifierFlags(newFlags, tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier);
     if (len(result) == 0) {
         return default;
     }
@@ -2624,7 +2907,9 @@ internal static partial ж<astꓸTypeParameterList> ensureTypeParams⁔(/*this*/
 internal static ж<astꓸParameterList> updateParamList⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.Node> node, ж<astꓸParameterList> Ꮡparams) {
     ref var @params = ref Ꮡparams.DerefOrNull();
 
-    if (tx.host.GetEffectiveDeclarationFlags(tx.Transformer.EmitContext().ParseNode(node), ast.ModifierFlagsPrivate) != 0 || len(@params.Nodes) == 0) {
+    var evalᴛ1 = tx.Transformer.EmitContext();
+    var evalᴛ2 = evalᴛ1.ParseNode(node);
+    if (tx.host.GetEffectiveDeclarationFlags(evalᴛ2, ast.ModifierFlagsPrivate) != 0 || len(@params.Nodes) == 0) {
         return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
     }
     var results = new slice<ж<ast.Node>>(len(@params.Nodes));
@@ -2777,35 +3062,49 @@ internal static ж<ast.Node> transformImportDeclaration⁔(/*this*/ ж<Declarati
         if (visibleDefaultBinding == nil) {
             return default;
         }
-        return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
+        var evalᴛ5 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ6 = Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers();
+        var evalᴛ7 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ8 = decl.ImportClause.AsImportClause();
+        var evalᴛ9 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportClause(
+            evalᴛ8,
+            phaseModifier,
+            visibleDefaultBinding,
+            nil);
+        var evalᴛ10 = Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ11 = tx.rewriteModuleSpecifier(evalᴛ10, decl.ModuleSpecifier);
+        return evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
             Ꮡdecl,
-            Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers(),
-            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportClause(
-                decl.ImportClause.AsImportClause(),
-                phaseModifier,
-                visibleDefaultBinding,
-                nil),
-            tx.rewriteModuleSpecifier(Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), decl.ModuleSpecifier),
+            evalᴛ6,
+            evalᴛ9,
+            evalᴛ11,
             decl.Attributes);
     }
     if (decl.ImportClause.AsImportClause().NamedBindings.Kind == ast.KindNamespaceImport) {
         ж<ast.Node> namedBindings = default;
-        var evalᴛ5 = decl.ImportClause.AsImportClause();
-        if (tx.resolver.IsDeclarationVisible(evalᴛ5.NamedBindings)) {
+        var evalᴛ12 = decl.ImportClause.AsImportClause();
+        if (tx.resolver.IsDeclarationVisible(evalᴛ12.NamedBindings)) {
             namedBindings = decl.ImportClause.AsImportClause().NamedBindings;
         }
         if (visibleDefaultBinding == nil && namedBindings == nil) {
             return default;
         }
-        return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
+        var evalᴛ13 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ14 = Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers();
+        var evalᴛ15 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ16 = decl.ImportClause.AsImportClause();
+        var evalᴛ17 = evalᴛ15.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportClause(
+            evalᴛ16,
+            phaseModifier,
+            visibleDefaultBinding,
+            namedBindings);
+        var evalᴛ18 = Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ19 = tx.rewriteModuleSpecifier(evalᴛ18, decl.ModuleSpecifier);
+        return evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
             Ꮡdecl,
-            Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers(),
-            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportClause(
-                decl.ImportClause.AsImportClause(),
-                phaseModifier,
-                visibleDefaultBinding,
-                namedBindings),
-            tx.rewriteModuleSpecifier(Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), decl.ModuleSpecifier),
+            evalᴛ14,
+            evalᴛ17,
+            evalᴛ19,
             decl.Attributes);
     }
     var bindingList = core.Filter(
@@ -2814,32 +3113,48 @@ internal static ж<ast.Node> transformImportDeclaration⁔(/*this*/ ж<Declarati
     if (len(bindingList) > 0 || visibleDefaultBinding != nil) {
         ж<ast.Node> namedImports = default;
         if (len(bindingList) > 0) {
-            namedImports = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateNamedImports(
-                decl.ImportClause.AsImportClause().NamedBindings.AsNamedImports(),
-                Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(bindingList));
+            var evalᴛ20 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ21 = decl.ImportClause.AsImportClause();
+            var evalᴛ22 = evalᴛ21.NamedBindings.AsNamedImports();
+            var evalᴛ23 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ24 = evalᴛ23.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(bindingList);
+            namedImports = evalᴛ20.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateNamedImports(
+                evalᴛ22,
+                evalᴛ24);
         }
-        return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
+        var evalᴛ25 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ26 = Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers();
+        var evalᴛ27 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ28 = decl.ImportClause.AsImportClause();
+        var evalᴛ29 = evalᴛ27.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportClause(
+            evalᴛ28,
+            phaseModifier,
+            visibleDefaultBinding,
+            namedImports);
+        var evalᴛ30 = Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ31 = tx.rewriteModuleSpecifier(evalᴛ30, decl.ModuleSpecifier);
+        return evalᴛ25.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
             Ꮡdecl,
-            Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers(),
-            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportClause(
-                decl.ImportClause.AsImportClause(),
-                phaseModifier,
-                visibleDefaultBinding,
-                namedImports),
-            tx.rewriteModuleSpecifier(Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), decl.ModuleSpecifier),
+            evalᴛ26,
+            evalᴛ29,
+            evalᴛ31,
             decl.Attributes);
     }
     if (tx.resolver.IsImportRequiredByAugmentation(Ꮡdecl)) {
         if (tx.state.isolatedDeclarations) {
-            var evalᴛ6 = Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-            var evalᴛ7 = createDiagnosticForNode(evalᴛ6, diagnostics.Declaration_emit_for_this_file_requires_preserving_this_import_for_augmentations_This_is_not_supported_with_isolatedDeclarations);
-            tx.state.addDiagnostic(evalᴛ7);
+            var evalᴛ32 = Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            var evalᴛ33 = createDiagnosticForNode(evalᴛ32, diagnostics.Declaration_emit_for_this_file_requires_preserving_this_import_for_augmentations_This_is_not_supported_with_isolatedDeclarations);
+            tx.state.addDiagnostic(evalᴛ33);
         }
-        return Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
+        var evalᴛ34 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ35 = Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers();
+        var evalᴛ36 = Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        var evalᴛ37 = tx.rewriteModuleSpecifier(evalᴛ36, decl.ModuleSpecifier);
+        return evalᴛ34.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateImportDeclaration(
             Ꮡdecl,
-            Ꮡdecl.of(ast.ImportDeclaration.ᏑModifiersBase).Modifiers(),
+            evalᴛ35,
             nil,
-            tx.rewriteModuleSpecifier(Ꮡdecl.of(ast.ImportDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), decl.ModuleSpecifier),
+            evalᴛ37,
             decl.Attributes);
     }
     return default;
@@ -2855,7 +3170,10 @@ internal static ж<ast.Node> transformJSDocTypeLiteral⁔(/*this*/ ref Declarati
     ref var input = ref Ꮡinput.DerefOrNull();
 
     var (members, _) = tx.Transformer.Visitor().VisitSlice(input.JSDocPropertyTags);
-    var replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewTypeLiteralNode(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(members));
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(members);
+    var replacement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewTypeLiteralNode(evalᴛ3);
     tx.Transformer.EmitContext().SetOriginal(replacement, Ꮡinput.of(ast.JSDocTypeLiteral.ᏑJSDocTypeBase).of(ast.JSDocTypeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     return replacement;
 }
@@ -2863,11 +3181,16 @@ internal static ж<ast.Node> transformJSDocTypeLiteral⁔(/*this*/ ref Declarati
 internal static partial ж<ast.Node> transformJSDocPropertyTag⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.JSDocParameterOrPropertyTag> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    var replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertySignatureDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.Visit(input.TagName);
+    var evalᴛ4 = tx.Transformer.Visitor();
+    var evalᴛ5 = evalᴛ4.Visit(input.TypeExpression);
+    var replacement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertySignatureDeclaration(
         nil,
-        tx.Transformer.Visitor().Visit(input.TagName),
+        evalᴛ3,
         nil,
-        tx.Transformer.Visitor().Visit(input.TypeExpression),
+        evalᴛ5,
         nil);
     tx.Transformer.EmitContext().SetOriginal(replacement, Ꮡinput.of(ast.JSDocParameterOrPropertyTag.ᏑJSDocTagBase).of(ast.JSDocTagBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     return replacement;
@@ -2882,10 +3205,19 @@ internal static ж<ast.Node> transformJSDocAllType⁔(/*this*/ ref DeclarationTr
 internal static partial ж<ast.Node> transformJSDocNullableType⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.JSDocNullableType> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    var replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewUnionTypeNode(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-        tx.Transformer.Visitor().Visit(input.Type),
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewLiteralTypeNode(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindNullKeyword))
-    ])));
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = tx.Transformer.Visitor();
+    var evalᴛ4 = evalᴛ3.Visit(input.Type);
+    var evalᴛ5 = tx.Transformer.Factory();
+    var evalᴛ6 = tx.Transformer.Factory();
+    var evalᴛ7 = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindNullKeyword);
+    var evalᴛ8 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewLiteralTypeNode(evalᴛ7);
+    var evalᴛ9 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ4,
+        evalᴛ8
+    ]));
+    var replacement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewUnionTypeNode(evalᴛ9);
     tx.Transformer.EmitContext().SetOriginal(replacement, Ꮡinput.of(ast.JSDocNullableType.ᏑJSDocTypeBase).of(ast.JSDocTypeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     return replacement;
 }
@@ -2899,7 +3231,10 @@ internal static partial ж<ast.Node> transformJSDocNonNullableType⁔(/*this*/ r
 internal static partial ж<ast.Node> transformJSDocVariadicType⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.JSDocVariadicType> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    var replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayTypeNode(tx.Transformer.Visitor().Visit(input.Type));
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = evalᴛ2.Visit(input.Type);
+    var replacement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewArrayTypeNode(evalᴛ3);
     tx.Transformer.EmitContext().SetOriginal(replacement, Ꮡinput.of(ast.JSDocVariadicType.ᏑJSDocTypeBase).of(ast.JSDocTypeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     return replacement;
 }
@@ -2907,10 +3242,17 @@ internal static partial ж<ast.Node> transformJSDocVariadicType⁔(/*this*/ ref 
 internal static partial ж<ast.Node> transformJSDocOptionalType⁔(/*this*/ ref DeclarationTransformer tx, ж<ast.JSDocOptionalType> Ꮡinput) {
     ref var input = ref Ꮡinput.DerefOrNull();
 
-    var replacement = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewUnionTypeNode(tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-        tx.Transformer.Visitor().Visit(input.Type),
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordTypeNode(ast.KindUndefinedKeyword)
-    ])));
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = tx.Transformer.Visitor();
+    var evalᴛ4 = evalᴛ3.Visit(input.Type);
+    var evalᴛ5 = tx.Transformer.Factory();
+    var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordTypeNode(ast.KindUndefinedKeyword);
+    var evalᴛ7 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ4,
+        evalᴛ6
+    ]));
+    var replacement = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewUnionTypeNode(evalᴛ7);
     tx.Transformer.EmitContext().SetOriginal(replacement, Ꮡinput.of(ast.JSDocOptionalType.ᏑJSDocTypeBase).of(ast.JSDocTypeBase.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     return replacement;
 }
@@ -2919,10 +3261,14 @@ internal static ж<ast.Node> getNameExpressionPreferringIdentifier⁔(/*this*/ r
     ref var nameExpr = ref ᏑnameExpr.DerefOrNull();
 
     if (ast.IsNumericLiteral(ᏑnameExpr)) {
-        ᏑnameExpr = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(nameExpr.Text(), ast.TokenFlagsNone); nameExpr = ref ᏑnameExpr.DerefOrNull();
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = nameExpr.Text();
+        ᏑnameExpr = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ2, ast.TokenFlagsNone); nameExpr = ref ᏑnameExpr.DerefOrNull();
     }
     if (ast.IsStringLiteralLike(ᏑnameExpr) && scanner.IsIdentifierText(nameExpr.Text(), core.LanguageVariantStandard)) {
-        var result = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(nameExpr.Text());
+        var evalᴛ3 = tx.Transformer.Factory();
+        var evalᴛ4 = nameExpr.Text();
+        var result = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(evalᴛ4);
         var kwKind = scanner.IdentifierToKeywordKind(result.AsIdentifier());
         if (kwKind == ast.KindUnknown || kwKind == ast.KindDefaultKeyword) {
             result.Parent = nameExpr.Parent;
@@ -3062,7 +3408,9 @@ internal static void transformExpandoAssignment⁔(/*this*/ ж<DeclarationTransf
         return;
     }
 
-    var name = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(ns.Text());
+    var evalᴛ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = ns.Text();
+    var name = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(evalᴛ2);
     @string property = tx.tryGetPropertyName(left);
     if (property == ""u8 || !scanner.IsIdentifierText(property, core.LanguageVariantStandard)) {
         return;
@@ -3104,17 +3452,25 @@ internal static void transformExpandoAssignment⁔(/*this*/ ж<DeclarationTransf
     ж<ast.ModifierList> varModifiers = default;
 
     if (preexistingExpandoHasExport) {
-        varModifiers = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(ast.CreateModifiersFromModifierFlags(ast.ModifierFlagsExport, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().NewModifier));
+        var evalᴛ3 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ4 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ5 = ast.CreateModifiersFromModifierFlags(ast.ModifierFlagsExport, evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier);
+        varModifiers = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(evalᴛ5);
     }
 
-    var synthesizedNamespace = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleDeclaration(nil, ast.KindNamespaceKeyword, name, nil, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleBlock(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([])));
+    var evalᴛ6 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ7 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ8 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ9 = evalᴛ8.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
+    var evalᴛ10 = evalᴛ7.of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleBlock(evalᴛ9);
+    var synthesizedNamespace = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewModuleDeclaration(nil, ast.KindNamespaceKeyword, name, nil, evalᴛ10);
     synthesizedNamespace.Parent = tx.enclosingDeclaration;
     var declarationData = synthesizedNamespace.DeclarationData();
     declarationData.Symbol = host;
     var containerData = synthesizedNamespace.LocalsContainerData();
     containerData.Locals = new ast.SymbolTable(0);
-    var evalᴛ1 = localName.Text();
-    containerData.Locals[evalᴛ1] = symbol;
+    var evalᴛ11 = localName.Text();
+    containerData.Locals[evalᴛ11] = symbol;
 
     var oldEnclosing = tx.enclosingDeclaration;
     tx.enclosingDeclaration = synthesizedNamespace;
@@ -3123,28 +3479,46 @@ internal static void transformExpandoAssignment⁔(/*this*/ ж<DeclarationTransf
         Ꮡtx.Value.enclosingDeclaration = oldEnclosingʗ1;
     }, ref ᒐ);
 
+    var evalᴛ12 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ13 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ14 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ15 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ16 = Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ17 = tx.ensureType(evalᴛ16, false);
+    var evalᴛ18 = evalᴛ15.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(localName, nil, evalᴛ17, nil);
+    var evalᴛ19 = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ18
+    ]));
+    var evalᴛ20 = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
+        evalᴛ19,
+        ast.NodeFlagsNone);
     var statements = slice<ж<astꓸStatement>>([
-        Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
+        evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(
             varModifiers,
-            Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(
-                Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-                    Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(localName, nil, tx.ensureType(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), false), nil)
-                ])),
-                ast.NodeFlagsNone))
+            evalᴛ20)
     ]);
 
     if (localName.Text() != exportName.Text()) {
-        var namedExports = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(
+        var evalᴛ21 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ22 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ23 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ24 = evalᴛ23.of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, localName, exportName);
+        var evalᴛ25 = evalᴛ22.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(
             slice<ж<ast.Node>>([
-                Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportSpecifier(false, localName, exportName)
-            ])));
+                evalᴛ24
+            ]));
+        var namedExports = evalᴛ21.of(printer.NodeFactory.ᏑΔNodeFactory).NewNamedExports(evalᴛ25);
         statements = append(statements, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportDeclaration(nil, false, namedExports, nil, nil));
     }
 
     if (len(statements) > 1 && !preexistingExpandoHasExport) {
         foreach (var (_, decl) in range(tx.expandoMembers[hostId])) {
             var modifierFlags = (ast.ModifierFlags)(ast.ModifierFlagsExport | ast.GetCombinedModifierFlags(decl));
-            decl.AsMutable().SetModifiers(Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(ast.CreateModifiersFromModifierFlags(modifierFlags, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().NewModifier)));
+            var evalᴛ26 = decl.AsMutable();
+            var evalᴛ27 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ28 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+            var evalᴛ29 = ast.CreateModifiersFromModifierFlags(modifierFlags, evalᴛ28.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier);
+            evalᴛ26.SetModifiers(evalᴛ27.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(evalᴛ29));
         }
     }
     tx.expandoMembers[hostId] = appendꓸꓸꓸ(tx.expandoMembers[hostId], statements);
@@ -3188,19 +3562,35 @@ internal static void transformExpandoHost⁔(/*this*/ ж<DeclarationTransformer>
     var cleanupDiagnosticContextʗ1 = cleanupDiagnosticContext;
     defer(cleanupDiagnosticContextʗ1, ref ᒐ);
 
-    var modifiers = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(ast.CreateModifiersFromModifierFlags(modifierFlags, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().NewModifier));
+    var evalᴛ1 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ2 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ3 = ast.CreateModifiersFromModifierFlags(modifierFlags, evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifier);
+    var modifiers = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewModifierList(evalᴛ3);
     var replacement = new slice<ж<ast.Node>>(0);
 
     if (ast.IsFunctionDeclaration(Ꮡdeclaration)) {
         var (typeParameters, parameters, asteriskToken) = extractExpandoHostParams(Ꮡdeclaration);
-        replacement = append(replacement, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(declaration.AsFunctionDeclaration(), modifiers, asteriskToken, declaration.Name(), tx.ensureTypeParams(Ꮡdeclaration, typeParameters), tx.updateParamList(Ꮡdeclaration, parameters), tx.ensureType(Ꮡdeclaration, false), nil, nil));
+        var evalᴛ4 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ5 = declaration.AsFunctionDeclaration();
+        var evalᴛ6 = declaration.Name();
+        var evalᴛ7 = tx.ensureTypeParams(Ꮡdeclaration, typeParameters);
+        var evalᴛ8 = tx.updateParamList(Ꮡdeclaration, parameters);
+        var evalᴛ9 = tx.ensureType(Ꮡdeclaration, false);
+        replacement = append(replacement, evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(evalᴛ5, modifiers, asteriskToken, evalᴛ6, evalᴛ7, evalᴛ8, evalᴛ9, nil, nil));
     } else if (ast.IsVariableDeclaration(Ꮡdeclaration) && ast.IsFunctionExpressionOrArrowFunction(declaration.Initializer())) {
         var fn = declaration.Initializer();
         var (typeParameters, parameters, asteriskToken) = extractExpandoHostParams(fn);
-        replacement = append(replacement, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionDeclaration(modifiers, asteriskToken, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(name.Text()), tx.ensureTypeParams(fn, typeParameters), tx.updateParamList(fn, parameters), tx.ensureType(fn, false), nil, nil));
+        var evalᴛ10 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ11 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+        var evalᴛ12 = name.Text();
+        var evalᴛ13 = evalᴛ11.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier(evalᴛ12);
+        var evalᴛ14 = tx.ensureTypeParams(fn, typeParameters);
+        var evalᴛ15 = tx.updateParamList(fn, parameters);
+        var evalᴛ16 = tx.ensureType(fn, false);
+        replacement = append(replacement, evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionDeclaration(modifiers, asteriskToken, evalᴛ13, evalᴛ14, evalᴛ15, evalᴛ16, nil, nil));
     } else {
-        var evalᴛ1 = Ꮡtx.transformTopLevelDeclaration(Ꮡdeclaration);
-        tx.expandoHosts[id] = evalᴛ1;
+        var evalᴛ17 = Ꮡtx.transformTopLevelDeclaration(Ꮡdeclaration);
+        tx.expandoHosts[id] = evalᴛ17;
         return;
     }
 
@@ -3214,12 +3604,12 @@ internal static void transformExpandoHost⁔(/*this*/ ж<DeclarationTransformer>
         replacement = append(replacement, Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExportAssignment(nil, false, nil, Ꮡname));
     }
 
-    var evalᴛ2 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
-    var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(replacement);
-    tx.expandoHosts[id] = evalᴛ3;
+    var evalᴛ18 = Ꮡtx.of(DeclarationTransformer.ᏑTransformer).Factory();
+    var evalᴛ19 = evalᴛ18.of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntaxList(replacement);
+    tx.expandoHosts[id] = evalᴛ19;
     if (tx.lateStatementReplacementMap[id, ꟷ] is (_, true)) {
-        var evalᴛ4 = Ꮡtx.createFullExpandoBlock(id);
-        tx.lateStatementReplacementMap[id] = evalᴛ4;
+        var evalᴛ20 = Ꮡtx.createFullExpandoBlock(id);
+        tx.lateStatementReplacementMap[id] = evalᴛ20;
     }
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 

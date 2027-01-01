@@ -111,9 +111,9 @@ internal static void load⁔(/*this*/ ж<parseTask> Ꮡt, ж<fileLoader> Ꮡload
         }
     }
 
-    Ꮡloader.ᏑtotalFileCount.Add(1);
+    Ꮡloader.totalFileCount.Add(1);
     if (t.libFile != nil) {
-        Ꮡloader.ᏑlibFileCount.Add(1);
+        Ꮡloader.libFileCount.Add(1);
         t.metadata = new ast.SourceFileMetaData(ImpliedNodeFormat: core.ResolutionModeCommonJS);
     } else {
         t.metadata = loader.loadSourceFileMetaData(t.normalizedFilePath);
@@ -346,8 +346,8 @@ internal static void start⁔(/*this*/ ж<filesParser> Ꮡw, ж<fileLoader> Ꮡl
 internal static processedFiles getProcessedFiles⁔(/*this*/ ж<filesParser> Ꮡw, ж<fileLoader> Ꮡloader) {
     ref var loader = ref Ꮡloader.DerefOrNull();
 
-    nint totalFileCount = (nint)Ꮡloader.ᏑtotalFileCount.Load();
-    nint libFileCount = (nint)Ꮡloader.ᏑlibFileCount.Load();
+    nint totalFileCount = (nint)Ꮡloader.totalFileCount.Load();
+    nint libFileCount = (nint)Ꮡloader.libFileCount.Load();
 
     ref var missingFiles = ref heap<slice<@string>>(out var ᏑmissingFiles);
     ref var duplicateSourceFiles = ref heap<slice<ж<DuplicateSourceFile>>>(out var ᏑduplicateSourceFiles);
@@ -404,7 +404,7 @@ internal static processedFiles getProcessedFiles⁔(/*this*/ ж<filesParser> Ꮡ
                 if (task.loadedTask != nil) {
                     task = task.loadedTask;
                 }
-                Ꮡw.Value.addIncludeReason(includeProcessorʗ1, task, includeReason);
+                Ꮡw.addIncludeReason(includeProcessorʗ1, task, includeReason);
             }
             var (data, _) = Ꮡw.ᏑtaskDataByPath.Load(task.path);
             if (!task.loaded) {

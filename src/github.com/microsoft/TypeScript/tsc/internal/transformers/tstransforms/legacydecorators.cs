@@ -85,9 +85,9 @@ internal static ж<ast.Node> visit⁔(/*this*/ ж<LegacyDecoratorsTransformer> �
 internal static ж<ast.Node> visitIdentifier⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.Identifier> node) {
     foreach (var (_, d) in range(tx.enclosingClasses)) {
         var evalᴛ1 = d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-        var (_, ok) = tx.classAliases[evalᴛ1, ꟷ]; if (ok && tx.referenceResolver.GetReferencedValueDeclaration(tx.Transformer.EmitContext().MostOriginal(node.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) == tx.Transformer.EmitContext().MostOriginal(d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
-            var evalᴛ2 = d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-            return tx.classAliases[evalᴛ2];
+        var (_, ok) = tx.classAliases[evalᴛ1, ꟷ]; if (ok && ((tx.Transformer.EmitContext()) is var evalᴛ2 && (node.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) is var evalᴛ3 && (evalᴛ2.MostOriginal(evalᴛ3)) is var evalᴛ4 && tx.referenceResolver.GetReferencedValueDeclaration(evalᴛ4) == tx.Transformer.EmitContext().MostOriginal(d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()))) {
+            var evalᴛ5 = d.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            return tx.classAliases[evalᴛ5];
         }
     }
     return node.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
@@ -183,7 +183,12 @@ internal static ж<ast.Node> visitPropertyNameOfClassElement⁔(/*this*/ ref Leg
         if (!transformers.IsSimpleInlineableExpression(innerExpression)) {
             var generatedName = tx.Transformer.Factory().NewGeneratedNameForNode(name);
             tx.Transformer.EmitContext().AddVariableDeclaration(generatedName);
-            return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateComputedPropertyName(name.AsComputedPropertyName(), tx.Transformer.Factory().NewAssignmentExpression(generatedName.AsNode(), expression));
+            var evalᴛ1 = tx.Transformer.Factory();
+            var evalᴛ2 = name.AsComputedPropertyName();
+            var evalᴛ3 = tx.Transformer.Factory();
+            var evalᴛ4 = generatedName.AsNode();
+            var evalᴛ5 = evalᴛ3.NewAssignmentExpression(evalᴛ4, expression);
+            return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateComputedPropertyName(evalᴛ2, evalᴛ5);
         }
     }
     return tx.Transformer.Visitor().VisitNode(name);
@@ -199,46 +204,74 @@ internal static ж<ast.Node> visitPropertyDeclaration⁔(/*this*/ ref LegacyDeco
         return default;
     }
 
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ4 = evalᴛ2.VisitModifiers(evalᴛ3);
+    var evalᴛ5 = Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = tx.visitPropertyNameOfClassElement(evalᴛ5);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNode(node.Initializer);
     return tx.finishClassElement(
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
+        evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyDeclaration(
             Ꮡnode,
-            tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.PropertyDeclaration.ᏑNamedMemberBase).Modifiers()),
-            tx.visitPropertyNameOfClassElement(Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+            evalᴛ4,
+            evalᴛ6,
             nil,
             nil,
-            tx.Transformer.Visitor().VisitNode(node.Initializer)),
+            evalᴛ8),
         Ꮡnode.of(ast.PropertyDeclaration.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
 internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.GetAccessorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ4 = evalᴛ2.VisitModifiers(evalᴛ3);
+    var evalᴛ5 = Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = tx.visitPropertyNameOfClassElement(evalᴛ5);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNodes(node.Parameters);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNode(node.Body);
     return tx.finishClassElement(
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
+        evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
             Ꮡnode,
-            tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers()),
-            tx.visitPropertyNameOfClassElement(Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+            evalᴛ4,
+            evalᴛ6,
             nil,
-            tx.Transformer.Visitor().VisitNodes(node.Parameters),
+            evalᴛ8,
             nil,
             nil,
-            tx.Transformer.Visitor().VisitNode(node.Body)),
+            evalᴛ10),
         Ꮡnode.of(ast.GetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
 internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.SetAccessorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers();
+    var evalᴛ4 = evalᴛ2.VisitModifiers(evalᴛ3);
+    var evalᴛ5 = Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ6 = tx.visitPropertyNameOfClassElement(evalᴛ5);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNodes(node.Parameters);
+    var evalᴛ9 = tx.Transformer.Visitor();
+    var evalᴛ10 = evalᴛ9.VisitNode(node.Body);
     return tx.finishClassElement(
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
+        evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
             Ꮡnode,
-            tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNamedMemberBase).Modifiers()),
-            tx.visitPropertyNameOfClassElement(Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+            evalᴛ4,
+            evalᴛ6,
             nil,
-            tx.Transformer.Visitor().VisitNodes(node.Parameters),
+            evalᴛ8,
             nil,
             nil,
-            tx.Transformer.Visitor().VisitNode(node.Body)),
+            evalᴛ10),
         Ꮡnode.of(ast.SetAccessorDeclaration.ᏑAccessorDeclarationBase).of(ast.AccessorDeclarationBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }
 
@@ -273,26 +306,43 @@ internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ref LegacyDecora
 internal static ж<ast.Node> visitConstructorDeclaration⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ConstructorDeclaration> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = Ꮡnode.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers();
+    var evalᴛ4 = evalᴛ2.VisitModifiers(evalᴛ3);
+    var evalᴛ5 = tx.Transformer.Visitor();
+    var evalᴛ6 = evalᴛ5.VisitNodes(node.Parameters);
+    var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ7.VisitNode(node.Body);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
         Ꮡnode,
-        tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers()),
+        evalᴛ4,
         nil,
-        tx.Transformer.Visitor().VisitNodes(node.Parameters),
+        evalᴛ6,
         nil,
         nil,
-        tx.Transformer.Visitor().VisitNode(node.Body));
+        evalᴛ8);
 }
 
 internal static ж<ast.Node> visitClassExpression⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ClassExpression> Ꮡnode) {
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Visitor();
+    var evalᴛ3 = Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers();
+    var evalᴛ4 = evalᴛ2.VisitModifiers(evalᴛ3);
+    var evalᴛ5 = node.Name();
+    var evalᴛ6 = tx.Transformer.Visitor();
+    var evalᴛ7 = evalᴛ6.VisitNodes(node.HeritageClauses);
+    var evalᴛ8 = tx.Transformer.Visitor();
+    var evalᴛ9 = evalᴛ8.VisitNodes(node.Members);
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateClassExpression(
         Ꮡnode,
-        tx.Transformer.Visitor().VisitModifiers(Ꮡnode.of(ast.ClassExpression.ᏑClassLikeBase).of(ast.ClassLikeBase.ᏑModifiersBase).Modifiers()),
-        node.Name(),
+        evalᴛ4,
+        evalᴛ5,
         nil,
-        tx.Transformer.Visitor().VisitNodes(node.HeritageClauses),
-        tx.Transformer.Visitor().VisitNodes(node.Members));
+        evalᴛ7,
+        evalᴛ9);
 }
 
 internal static ж<ast.Node> visitClassDeclaration⁔(/*this*/ ж<LegacyDecoratorsTransformer> Ꮡtx, ж<ast.ClassDeclaration> Ꮡnode) {
@@ -378,11 +428,22 @@ internal static ж<ast.Node> transformClassDeclarationWithClassDecorators⁔(/*t
     var assignClassAliasInStaticBlock = tx.languageVersion >= core.ScriptTargetES2022 && classAlias != nil && members != nil && len(members.Nodes) > 0 && core.Some<ж<ast.Node>>(members.Nodes, isClassStaticBlockDeclarationOrStaticProperty);
     if (assignClassAliasInStaticBlock) {
         var memberList = slice<ж<ast.Node>>([]);
-        memberList = append(memberList, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewClassStaticBlockDeclaration(nil, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(
-            Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
-                Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().NewAssignmentExpression(classAlias, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindThisKeyword)))
-            ])),
-            false)));
+        var evalᴛ1 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ3 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ4 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ5 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ6 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ7 = evalᴛ6.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindThisKeyword);
+        var evalᴛ8 = evalᴛ5.NewAssignmentExpression(classAlias, evalᴛ7);
+        var evalᴛ9 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
+            evalᴛ8);
+        var evalᴛ10 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([evalᴛ9
+        ]));
+        var evalᴛ11 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(
+            evalᴛ10,
+            false);
+        memberList = append(memberList, evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewClassStaticBlockDeclaration(nil, evalᴛ11));
         memberList = appendꓸꓸꓸ(memberList, members.Nodes);
         var newList = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(memberList);
         newList.Loc = members.Loc;
@@ -414,7 +475,10 @@ internal static ж<ast.Node> transformClassDeclarationWithClassDecorators⁔(/*t
         varInitializer);
     Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(varDecl, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 
-    var varDeclList = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]), ast.NodeFlagsLet);
+    var evalᴛ12 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+    var evalᴛ13 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+    var evalᴛ14 = evalᴛ13.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([varDecl]);
+    var varDeclList = evalᴛ12.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ14, ast.NodeFlagsLet);
     var varStatement = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableStatement(nil, varDeclList);
     Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().SetOriginal(varStatement, Ꮡnode.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     varStatement.Loc = location;
@@ -447,7 +511,7 @@ internal static bool hasInternalStaticReference⁔(/*this*/ ж<LegacyDecoratorsT
     ref var isOrContainsStaticSelfReference = ref heap<Func<ж<ast.Node>, bool>>(out var ᏑisOrContainsStaticSelfReference);
     var classNodeʗ1 = classNode;
     isOrContainsStaticSelfReference = [GoFunc("(*LegacyDecoratorsTransformer).hasInternalStaticReference.func1")] (ж<ast.Node> n) => {
-        if (ast.IsIdentifier(n) && Ꮡtx.Value.referenceResolver.GetReferencedValueDeclaration(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext().MostOriginal(n)) == classNodeʗ1) {
+        if (ast.IsIdentifier(n) && ((Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).EmitContext()) is var evalᴛ1 && (evalᴛ1.MostOriginal(n)) is var evalᴛ2 && Ꮡtx.Value.referenceResolver.GetReferencedValueDeclaration(evalᴛ2) == classNodeʗ1)) {
             return true;
         }
         if (ast.IsPropertyAccessExpression(n)) {
@@ -706,10 +770,18 @@ internal static (ж<ast.NodeList>, slice<ж<ast.Node>>) transformDecoratorsOfCla
         if (Ꮡmembers != nil && len(members.Nodes) > 0) {
             memberNodes = members.Nodes;
         }
-        Ꮡmembers = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(
+        var evalᴛ1 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ2 = appendꓸꓸꓸ(slice<ж<ast.Node>>([]), memberNodes);
+        var evalᴛ3 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ4 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ5 = Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory();
+        var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(decorationStatements);
+        var evalᴛ7 = evalᴛ4.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ6, true);
+        var evalᴛ8 = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).NewClassStaticBlockDeclaration(nil, evalᴛ7);
+        Ꮡmembers = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(
             append(
-                appendꓸꓸꓸ(slice<ж<ast.Node>>([]), memberNodes),
-                Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewClassStaticBlockDeclaration(nil, Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(Ꮡtx.of(LegacyDecoratorsTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(decorationStatements), true)))); members = ref Ꮡmembers.DerefOrNull();
+                evalᴛ2,
+                evalᴛ8)); members = ref Ꮡmembers.DerefOrNull();
         decorationStatements = default;
     }
 
@@ -844,10 +916,16 @@ internal static ж<ast.Node> getClassMemberPrefix⁔(/*this*/ ref LegacyDecorato
 }
 
 internal static ж<ast.Node> getClassPrototype⁔(/*this*/ ref LegacyDecoratorsTransformer tx, ж<ast.ClassDeclaration> node) {
-    return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-        tx.Transformer.Factory().GetDeclarationName(node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()),
+    var evalᴛ1 = tx.Transformer.Factory();
+    var evalᴛ2 = tx.Transformer.Factory();
+    var evalᴛ3 = node.of(ast.ClassDeclaration.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+    var evalᴛ4 = evalᴛ2.GetDeclarationName(evalᴛ3);
+    var evalᴛ5 = tx.Transformer.Factory();
+    var evalᴛ6 = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("prototype");
+    return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
+        evalᴛ4,
         nil,
-        tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("prototype"),
+        evalᴛ6,
         ast.NodeFlagsNone);
 }
 
@@ -863,7 +941,9 @@ internal static ж<ast.Node> getExpressionForPropertyName⁔(/*this*/ ref Legacy
         }
         return (~name.AsComputedPropertyName()).Expression;
     } else if (ast.IsIdentifier(name)) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(name.Text(), ast.TokenFlagsNone);
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = name.Text();
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewStringLiteral(evalᴛ2, ast.TokenFlagsNone);
     } else {
         return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).DeepCloneNode(name);
     }

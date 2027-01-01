@@ -643,7 +643,6 @@ using System.Runtime.CompilerServices;
 [assembly: GoFieldAccess(typeof(ClassDeclaration))]
 [assembly: GoFieldAccess(typeof(ClassExpression))]
 [assembly: GoFieldAccess(typeof(ClassStaticBlockDeclaration))]
-[assembly: GoFieldAccess(typeof(CompositeBase))]
 [assembly: GoFieldAccess(typeof(ConditionalExpression))]
 [assembly: GoFieldAccess(typeof(ConditionalTypeNode))]
 [assembly: GoFieldAccess(typeof(ConstructorDeclaration))]
@@ -799,7 +798,7 @@ using System.Runtime.CompilerServices;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ast/ast.go", "ast.cs", "AB4ugs6CgpSmgoKCpqaigpSmooKUAAwagqaCgoKCgoKUpoKCpoKmgqaCprKCgoKCpqaCgoKUAAcUgoKCgqaClIKClIKmgoKCAAcUgoKCgoKmooKCgoIACyiCgoKMgqqCgoKCgoKCgoKCgoKCgoKCgpSCgoKClMqClIKCgpSmgoKClKaCgoKUpoKCgpSmgpSkpKSkpKSkpKSkpKSkpKSkpoKUpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSmgpSkpKSmgoKUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLTYgpSkpKaCgoKUpoKUpKSkpKSkpKSkpoKCgpSmgpSkpKSkpIKCxqaCgoKUpoKUpKSkpKSkpoKCgpSmgpSkpKSkpoKCgpSmgpSkyIKCgpSmgoKClKaClKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSCxqaigpS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gpTqgpSkpKSkpKSkpKSkpoKClLS0tLS0tLS0tLTYgpSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSmgpSkpKSmgoKClKaClKSkpKSkqIKUpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKaCgoKUpoKUpKSkpoKUpKSkpoKUpKSmgpSkpKSmgpSkpKaClKSkpKSkpKaClKSkpoKCgpSmgpSkpKSkpKaCgoKUpoKUpKSkpKSkpKSkpoKUpKSkpIKClKaClKSkpKSmgpSkpKSkpKSkpoKUpKSqooKClIKClJSqgqaCAB1EgpSCgoKCgoKCgoKCgoKCgoKmiqaCpoIABiqCpoKmooKmooKUgqSClKSCgpSUgoKClJSChIKClIKC2oK2pqKCloKmAAEyqKiUpKakpKSkqIKUtLSmqNiigpSGgpiCloKYpqKCgpSUpIKClKSCgpSkgoKCgpSmpIKUpISClKaClKSkgpSkyIKUpKSkAAgalKKqmJKgqJSiqoKUmJiCpoKUmJaygpSCgoKmgpSqsoKUgoKCpoKCgoKUqoSCgoKUpoSqlJSClAACLqSkpKSkpKSkpKaCpoKmgqqCrISmgoSClKaCpoKClLqCrIKogqaClKSkyIKmgoKUAAMQgqaCrIKClIKCAAMagqqUlIKClAADEIKmgqaClKSkyKKmgqqCgpS+goKUvoKmgoKUvKKmgoKUuoKClLqCpqKmgq6CgpS+kqCilIKClAADEoKmlIKClAADFIKogoKUgoIAAxyCqIIAAhCCqIKqgpSkpKqUgqaCpoKClKaCjIKCpqagpIKmggACEoKmgoKCAAIYgqaCpoKmgqaCpoKCgpSqgqaCpoKugqaCqoKmgqaCpoKmggACEIKmgqaCpoKqgqyEpoKmgqaCqKKCppSGgqaCgpSCgpSUgpS8gqaCpoKClKaCgpSmgoKUpoKsgqiCqoKsgqyCqIKmgqaCqoKmgqaCpoKuggAnYoKmgoKSlKaygqaClIKUgpSCggBNxAGCgpSCgoKCgoKmgqaCqIKClKiCgpSsgoKUqoKClKqCpoKClKaCgpQAHECCgpSoooKUpoKClKiCgpSogoKUqIKmgoKUpoKCgoKetIKUgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmooKWgoKClJaChIKUgoKUgqaCpoKmgqayxoKmpIKUgoKCgoKCgoKCgoKCgoKmooKCgqaCpqKCgoKUpqKCgoKCgoKCgoKmqqKClIKShoKClLiCgoKUlJSUpoKoooKUpoKCgry+goKCgoKClJSClIKUgoKCgqiCgpSClKSkpKSkpKSkpKSkyKKCgoKUpqKUkoKCuIKipIKCgoKCloSCpqamgqSCyIKUtIKCgpSClMiogoKCgqbIgoaCmoKCgpSC7JS0pKSUgqaCgoKCgpSClIKmAA0cggAqXoKsggACELLmgg==", "202-206:1;203-205:1.1;2224-2226:1;2406-2408:1;2675-2677:1;2684-2696:1;2853-2879:1;2857-2875:1.1;2889-2891:1;2896-2899:1;2980-2985:1;2988-3082:2", "", "2006=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2,IfElse/1/1/3;2014=propagateSubtreeFacts/2/2/1;2029=propagateSubtreeFacts/1/1/1;2034=propagateEraseableSyntaxSubtreeFacts/1/2/1,propagateEraseableSyntaxSubtreeFacts/2/2/2,propagateSubtreeFacts/2/2/3;2038=IfElse/1/1/1;2067=propagateSubtreeFacts/1/2/1,propagateEraseableSyntaxSubtreeFacts/1/2/2,propagateEraseableSyntaxSubtreeFacts/2/2/3,propagateSubtreeFacts/2/2/4;2076=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2,IfElse/1/1/3;2085=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateEraseableSyntaxListSubtreeFacts/1/1/3,propagateNodeListSubtreeFacts/1/1/4,propagateEraseableSyntaxSubtreeFacts/1/2/5,propagateEraseableSyntaxSubtreeFacts/2/2/6,propagateSubtreeFacts/3/3/7,IfElse/1/2/8,IfElse/2/2/9;2101=propagateSubtreeFacts/1/1/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateNodeListSubtreeFacts/1/2/3,propagateNodeListSubtreeFacts/2/2/4;2134=propagateSubtreeFacts/2/2/1;2141=propagateSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2;2149=propagateSubtreeFacts/1/2/1,propagateSubtreeFacts/2/2/2;2161=propagateSubtreeFacts/1/2/1,propagateSubtreeFacts/2/2/2;2175=propagateSubtreeFacts/2/2/1;2183=propagateSubtreeFacts/2/2/1;2198=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateSubtreeFacts/3/3/3,IfElse/1/1/4;2205=propagateSubtreeFacts/2/2/1;2223=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2,propagateEraseableSyntaxSubtreeFacts/1/2/3,propagateEraseableSyntaxSubtreeFacts/2/2/4,propagateSubtreeFacts/1/1/5;2237=propagateSubtreeFacts/1/2/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateNodeListSubtreeFacts/1/1/3,propagateEraseableSyntaxSubtreeFacts/1/2/4,propagateEraseableSyntaxSubtreeFacts/2/2/5,propagateSubtreeFacts/2/2/6;2242=propagateSubtreeFacts/1/1/1;2251=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateEraseableSyntaxSubtreeFacts/1/3/3,propagateEraseableSyntaxListSubtreeFacts/1/1/4,propagateNodeListSubtreeFacts/1/1/5,propagateSubtreeFacts/3/3/6,propagateEraseableSyntaxSubtreeFacts/2/3/7,propagateEraseableSyntaxSubtreeFacts/3/3/8,IfElse/1/2/9,IfElse/2/2/10;2256=propagateSubtreeFacts/1/1/1;2260=propagateSubtreeFacts/1/2/1,propagateEraseableSyntaxSubtreeFacts/1/2/2,propagateEraseableSyntaxSubtreeFacts/2/2/3,propagateSubtreeFacts/2/2/4;2264=propagateSubtreeFacts/1/1/1;2268=propagateSubtreeFacts/1/1/1;2301=propagateSubtreeFacts/1/4/1,propagateSubtreeFacts/2/4/2,propagateSubtreeFacts/3/4/3,propagateSubtreeFacts/4/4/4,IsPrivateIdentifier/1/1/5,IfElse/1/1/5;2321=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2,propagateEraseableSyntaxSubtreeFacts/1/2/3,propagateEraseableSyntaxSubtreeFacts/2/2/4,propagateSubtreeFacts/1/1/5,ModifierFlags/1/1/6,IfElse/1/1/6;2331=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateEraseableSyntaxListSubtreeFacts/1/1/3,propagateNodeListSubtreeFacts/1/1/4,propagateEraseableSyntaxSubtreeFacts/1/2/5,propagateEraseableSyntaxSubtreeFacts/2/2/6,propagateSubtreeFacts/3/3/7,IfElse/1/2/8,IfElse/2/2/9;2359=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;2371=propagateSubtreeFacts/2/2/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateNodeListSubtreeFacts/1/1/3,IfElse/1/1/4;2379=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2;2399=propagateSubtreeFacts/2/3/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateSubtreeFacts/3/3/3;2415=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;2419=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;2435=propagateEraseableSyntaxListSubtreeFacts/1/1/1;2499=propagateNodeListSubtreeFacts/1/1/1,propagateSubtreeFacts/2/2/2;2507=propagateSubtreeFacts/2/2/1;2511=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateSubtreeFacts/2/2/2;2515=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateSubtreeFacts/2/2/2;2531=propagateSubtreeFacts/2/2/1;3028=IsStringOrNumericLiteralLike/1/1/1,literalIsName/1/1/1,IsPrivateIdentifier/1/1/2;3302=NewTextRange/1/1/1;3350=visit/2/5/2,visit/3/5/2,visit/4/5/4,visit/5/5/4,visitNodeList/1/1/5")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ast/ast.go", "ast.cs", "AB4ugs6CgpSmgoKCpqaigpSmooKUAAwagqaCgoKCgoKUpoKCpoKmgqaCprKCgoKCpqaCgoKUAAcUgoKCgqaClIKClIKmgoKCAAcUgoKCgoKmooKCgoIACyiCgoKMgqqCgoKCgoKCgoKCgoKCgoKCgpSCgoKClMqClIKCgpSmgoKClKaCgoKUpoKCgpSmgpSkpKSkpKSkpKSkpKSkpKSkpoKUpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSmgpSkpKSmgoKUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLTYgpSkpKaCgoKUpoKUpKSkpKSkpKSkpoKCgpSmgpSkpKSkpIKCxqaCgoKUpoKUpKSkpKSkpoKCgpSmgpSkpKSkpoKCgpSmgpSkyIKCgpSmgoKClKaClKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSCxqaigpS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gpTqgpSkpKSkpKSkpKSkpoKClLS0tLS0tLS0tLTYgpSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSmgpSkpKSmgoKClKaClKSkpKSkqIKUpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKaCgoKUpoKUpKSkpoKUpKSkpoKUpKSmgpSkpKSmgpSkpKaClKSkpKSkpKaClKSkpoKCgpSmgpSkpKSkpKaCgoKUpoKUpKSkpKSkpKSkpoKUpKSkpIKClKaClKSkpKSmgpSkpKSkpKSkpoKUpKSqooKClIKClJSqgqaCAB1EgpSCgoKCgoKCgoKCgoKCgoKmiqaCpoIABiqCpoKmooKmooKUgqSClKSCgpSUgoKClJSChIKClIKC2oK2pqKCloKmAAEyqKiUpKakpKSkqIKUtLSmqNiigpSGgpiCloKYpqKCgpSUpIKClKSCgpSkgoKCgpSmpIKUpISClKaClKSkgpSkyIKUpKSkAAgalKKqmJKgqJSiqoKUmJiCpoKUmJaygpSCgoKmgpSqsoKUgoKCpoKCgoKUqqSCgoKUpoSqlJSClAACLqSkpKSkpKSkpKaCpoKmgqqCrISmgoSClKaCpoKClLqCrIKogqaClKSkyIKmgoKUAAMQgqaCrIKClIKCAAMagqqUlIKClAADEIKmgqaClKSkyKKmgqqCgpS+goKUvoKmgoKUvKKmgoKUuoKClLqCpqKmgq6CgpS+kqCilIKClAADEoKmlIKClAADFIKogoKUgoIAAxyCqIIAAhCCqIKqgpSkpKqUgqaCpoKClKaCjIKCpqagpIKmggACEoKmgoKCAAIYgqaCpoKmgqaCpoKCgpSqgqaCpoKugqaCqoKmgqaCpoKmggACEIKmgqaCpoKqgqyEpoKmgqaCqKKCppSGgqaCgpSCgpSUgpS8gqaCpoKClKaCgpSmgoKUpoKsgqiCqoKsgqyCqIKmgqaCqoKmgqaCpoKuggAnYoKmgoKSlKaygqaClIKUgpSCggBNxAGCgpSCgoKCgoKmgqaCqIKClKiCgpSsgoKUqoKClKqCpoKClKaCgpQAHECCgpSoooKUpoKClKiCgpSogoKUqIKmgoKUpoKCgoKetIKUgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmooKWgoKClJaChIKUgoKUgqaCpoKmgqayxoKmpIKUgoKCgoKCgoKCgoKCgoKmooKCgqaCpqKCgoKUpqKCgoKCgoKCgoKmqqKClIKShoKClLiCgoKUlJSUpoKoooKUpoKCgry+goKCgoKClJSClIKUgoKCgqiCgpSClKSkpKSkpKSkpKSkyKKCgoKUpqKUkoKCuIKipIKCgoKCloSCpqamgqSCyIKUtIKCgpSClMiogoKCgqbIgoaCmoKCgpSC7JS0pKSUgqaCgoKCgpSClIKmAA0cggAqXoKsggACELLmgg==", "202-206:1;203-205:1.1;2224-2226:1;2406-2408:1;2675-2677:1;2684-2696:1;2853-2879:1;2857-2875:1.1;2889-2891:1;2896-2899:1;2980-2985:1;2988-3082:2", "", "2008=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2,IfElse/1/1/3;2016=propagateSubtreeFacts/2/2/1;2031=propagateSubtreeFacts/1/1/1;2036=propagateEraseableSyntaxSubtreeFacts/1/2/1,propagateEraseableSyntaxSubtreeFacts/2/2/2,propagateSubtreeFacts/2/2/3;2040=IfElse/1/1/1;2069=propagateSubtreeFacts/1/2/1,propagateEraseableSyntaxSubtreeFacts/1/2/2,propagateEraseableSyntaxSubtreeFacts/2/2/3,propagateSubtreeFacts/2/2/4;2078=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2,IfElse/1/1/3;2087=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateEraseableSyntaxListSubtreeFacts/1/1/3,propagateNodeListSubtreeFacts/1/1/4,propagateEraseableSyntaxSubtreeFacts/1/2/5,propagateEraseableSyntaxSubtreeFacts/2/2/6,propagateSubtreeFacts/3/3/7,IfElse/1/2/8,IfElse/2/2/9;2103=propagateSubtreeFacts/1/1/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateNodeListSubtreeFacts/1/2/3,propagateNodeListSubtreeFacts/2/2/4;2136=propagateSubtreeFacts/2/2/1;2143=propagateSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2;2151=propagateSubtreeFacts/1/2/1,propagateSubtreeFacts/2/2/2;2163=propagateSubtreeFacts/1/2/1,propagateSubtreeFacts/2/2/2;2177=propagateSubtreeFacts/2/2/1;2185=propagateSubtreeFacts/2/2/1;2200=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateSubtreeFacts/3/3/3,IfElse/1/1/4;2207=propagateSubtreeFacts/2/2/1;2225=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2,propagateEraseableSyntaxSubtreeFacts/1/2/3,propagateEraseableSyntaxSubtreeFacts/2/2/4,propagateSubtreeFacts/1/1/5;2239=propagateSubtreeFacts/1/2/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateNodeListSubtreeFacts/1/1/3,propagateEraseableSyntaxSubtreeFacts/1/2/4,propagateEraseableSyntaxSubtreeFacts/2/2/5,propagateSubtreeFacts/2/2/6;2244=propagateSubtreeFacts/1/1/1;2253=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateEraseableSyntaxSubtreeFacts/1/3/3,propagateEraseableSyntaxListSubtreeFacts/1/1/4,propagateNodeListSubtreeFacts/1/1/5,propagateSubtreeFacts/3/3/6,propagateEraseableSyntaxSubtreeFacts/2/3/7,propagateEraseableSyntaxSubtreeFacts/3/3/8,IfElse/1/2/9,IfElse/2/2/10;2258=propagateSubtreeFacts/1/1/1;2262=propagateSubtreeFacts/1/2/1,propagateEraseableSyntaxSubtreeFacts/1/2/2,propagateEraseableSyntaxSubtreeFacts/2/2/3,propagateSubtreeFacts/2/2/4;2266=propagateSubtreeFacts/1/1/1;2270=propagateSubtreeFacts/1/1/1;2303=propagateSubtreeFacts/1/4/1,propagateSubtreeFacts/2/4/2,propagateSubtreeFacts/3/4/3,propagateSubtreeFacts/4/4/4,IsPrivateIdentifier/1/1/5,IfElse/1/1/5;2323=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2,propagateEraseableSyntaxSubtreeFacts/1/2/3,propagateEraseableSyntaxSubtreeFacts/2/2/4,propagateSubtreeFacts/1/1/5,ModifierFlags/1/1/6,IfElse/1/1/6;2333=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateEraseableSyntaxListSubtreeFacts/1/1/3,propagateNodeListSubtreeFacts/1/1/4,propagateEraseableSyntaxSubtreeFacts/1/2/5,propagateEraseableSyntaxSubtreeFacts/2/2/6,propagateSubtreeFacts/3/3/7,IfElse/1/2/8,IfElse/2/2/9;2361=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;2373=propagateSubtreeFacts/2/2/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateNodeListSubtreeFacts/1/1/3,IfElse/1/1/4;2381=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateNodeListSubtreeFacts/1/1/2;2401=propagateSubtreeFacts/2/3/1,propagateEraseableSyntaxListSubtreeFacts/1/1/2,propagateSubtreeFacts/3/3/3;2417=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;2421=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;2437=propagateEraseableSyntaxListSubtreeFacts/1/1/1;2501=propagateNodeListSubtreeFacts/1/1/1,propagateSubtreeFacts/2/2/2;2509=propagateSubtreeFacts/2/2/1;2513=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateSubtreeFacts/2/2/2;2517=propagateEraseableSyntaxListSubtreeFacts/1/1/1,propagateSubtreeFacts/2/2/2;2533=propagateSubtreeFacts/2/2/1;3030=IsStringOrNumericLiteralLike/1/1/1,literalIsName/1/1/1,IsPrivateIdentifier/1/1/2;3304=NewTextRange/1/1/1;3352=visit/2/5/2,visit/3/5/2,visit/4/5/4,visit/5/5/4,visitNodeList/1/1/5")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ast/ast_generated.go", "ast_generated.cs", "ANMCGADoAZgJgoKmoqailKQACBqCgoKCpqKmogAHGIKCgoKmoqaiAAoegoKCgqaigpSmgqayxqKmgqiiAAgagoKCpqKClKaCprK2oqaCpqIACBqCgoKmooKUpoKmsraipqIABhaCgqaCpqIACh6CgoKCgqaigpSmgqay1qKmgqqiAAgagoKCgqaigpSmgqayxqKmgqiiAAgagoKCgqaigpSmgqayxqKmgqiiAAsggoKCgoKCpqKClKaCrLLmoqaCrKIADCKCgoKCgoKmooKUpoKssuaipqKmogAHGIKCgqaigpSmgqaytqKmogAHGIKCgqaigpSmgqaytqKmogAIGoKCgqaigpSmgqaytqKmogAJHIKCgoKmooKUpoKmssaipoKoogAJHIKCgoKmooKUpoKmssaipoKoogAJHIKCgqaigpSmgqaytqKmgqaiAAoegoKCgqaigpSmgqayxqKmgqiipqIACBqCgoKmooKUpoKmsraipoKmogAKHoKCgoKCpqKClKaCprLWoqaCqqIACh6CgoKCpqKClKaCprLGoqaiAAYWgoKmgqaiAAgagoKCgqaigpSmgqayxqKmgqiiAAcYgoKCpqKClKaCprK2oqaCpqIACh6CgoKCpqKClKaCprK2oqaCpqIACRyigoKCprKClKaCprLGoqaiAA0kooKCgoKCprKClKaCrLLmoqaCpqIACBqCgoKCgqaigpSmgqaytqKmogAIGoKCgqaigpSmgqaytqKmoqaiAA4msoKCgoKCgoKmwoKUpoIAAhCyAAgGoqaCpqIADiaigoKCgoKmsoKUpoKssuaipoKmogAIGqKCgqaygpSmgqaytoKmogANJLKCgoKCgoKCgoKmwoKUpoIAAhSyAAoGoqaCpqIACBqygoKCgoKCpsKClKaCrrL2oqaCpqIACBqygoKCgoKCpsKClKaCrrL2oqaCpqIACRyCgoKCpqKClKaCprK2oqaiAA4msoKCgoKCgqbCgpSmgq6y9qKmgqaiAA4msoKCgoKCprKCgoKCgqbCgpSkpMamgqyy5qKUpKTYgqaipqIACh6igoKCprKClKaCprLGoqaCpqIADCKygoKCgqbCgpSmgqay1qKmgqaiAAgagoKCpqKClKaCprK2oqaCpqIABhaCgqaCpqIABxiCgqaCpqIADCKigoKCgoKmooKCgoKCprKClKSkxqaCrLLmopSkpNiCrKKmogAHGIKCgqaigpSmgqaytqKmgqaiAAkcooKCprKClKaCprK2oqaCpoKmogAIGoKCgqaigpSmgqaytqKmgqaiAAwiooKCgoKCprKClKaCprLWoqaiAAoesoKCgqbCgpSmgqayxqKmgqaiAAgaooKCprKClKaCprK2oqaCpoKmogAIGoKCgqaigpSmgqaytqKmgqaiAAwiooKCgoKmsoKUpoKmssaipoKmogAKHoKCgoKCpqKClKaCprLWoqaiAAoegoKCgoKmooKUpoKmstaipqIADCKigoKCgoKCgqaygpSmggACELIACAaipqIABhaygoKCgoKCgoKmwoKUpoIAAhKyAAkGoqaCpqIABhaygoKCgoKCgoKmwoKUpoIAAhKyAAkGoqaCpqIADCKigoKCgqaygpSmgqay1qKmogALILKCgoKCgoKCpsKClKaCAAIQsgAIBqKmgqaiAA0ksoKCgoKCgoKCgoKmwoKUpoIAAhayAAsGoqaCpqIADCKygoKCgoKCpsKClKaCrrL2oqaCpqIADCKygoKCgoKCpsKClKaCrrL2oqaCpqIACBqCgqaCpqIADSSigoKCprKClKaCprLGoqaiAAYWgoKmgqaiAAcYgoKmoqailKQABhaCgoKCgqaipqIABhaCgoKCgqaipqIABhaCgoKCgqaipqIABhaCgoKCgqaipqIACBqCgoKCgqaipqIADSSigoKCgoKCprKClKaCrrL2oqaiAAgagoKCgqaigpSmgqaytqKmgqaiAAgagoKCgqaigpSmgqaytqKmgqaiAAgagoKCgqaigpSmgqayxqKmogAMIqKCgoKCgoKCgqaygpSmggACErIACQaipqIADSSygoKCgoKCgoKCpsKClKaCAAIUsgAKBqKmgqaiAAgagoKCgqaigpSmgqayxqKmogAIGoKCgoKmooKUpoKmssaipqIADCKCgoKCgoKCpqKClKaCrrL2oqaCrqIACyCigoKCgoKCprKClKaCprLWoqaCpqIACyCCgoKCgoKCpqKClKaCprLWoqaCqqIADCKCgoKCgoKCgqaigpSmgqyy5qKmogAKHoKCgoKCpqKClKaCprLWoqaiAAoeooKCgqaygpSmgqaytqKmgqaiAAcYgoKCgoKmooKUpoKmsraipqIABxiCgoKmooKUpoKmsraipqIACRyCgoKCpqKClKaCprLGoqaCqKIACBqCgoKCpqKClKaCprLGoqaCqKIACyCCgoKCgoKCgqaigpSmgqyy5qKmogAHGIKCgqaigpSmgqaytqKmgqaiAAkcgoKCgqaigpSmgqaytqKmgqaiAAoegoKCgqaigpSmgqaytqKmgqaiAAkcgoKCpqKClKaCprK2oqaiAAwisoKCgoKCgqbCgpSmgq6y9qKmgqaiAA0ksoKCgoKCgoKmwoKUpoIAAhCyAAgGoqaCpqIABxiCgoKmooKUpoKmsraipoKmogAHGIKCgqaigpSmgqaytqKmgqaiAAcYgoKCpqKClKaCprK2oqaCpqIABxiCgoKmooKUpoKmsraipqIACBqCgoKCpqKClKaCprLGoqaiAAYWgoKmoqailKQABhaCgoKmooKUpoKmsraipqIABhaCgoKmooKUpoKmsraipqIACyCCgoKCgoKmooKUpoKssuaipqIACBqCgoKCpqKClKaCprK2oqaiAAcYgoKCpqKClKaCprK2oqaiAAcYgoKCpqKClKaCprK2oqaiAAgagoKCgqaigpSmgqayxqKmogAHGIKCgoKmooKUpoKmssaipqIACRyCgoKCpqKClKaCprLGoqaiAAcYgoKCpqKClKaCprK2oqaiAAYWgoKmgqaiAAkcgoKCgoKmooKUpoKmstaipqIACRyigoKCprKClKaCprLGoqaCqIKmogAKHoKCgoKCpqKClKaCprK2oqaCpqIABxiCgoKCpqKClKaCprLGoqaiAA4mgoKCgoKCgoKmooKUpoIAAhCyAAgGoqaiAAgagoKCpqKClKaCprK2oqaiAAcYgoKCpqKClKaCprK2oqaiAAsgooKCgoKCprKClKaCrLLmoqaCpqIABxiCgoKmooKUpoKmsraipqIABxiCgoKmooKUpoKmsraipqIABxiCgoKmooKUpoKmsraipqIABhaCgoKCgqaigpSmgqay1qKmogAGFqKCgoKCgqaygpSmgqyy5qKmogAHGIKCgoKCgqaipqIABxiCgoKCgoKmoqaiAAcYgoKCgoKCpqKmogAIGoKCgoKmooKUpoKmssaipqIACBqCgoKCpqKClKaCprLGoqaiAAkcgoKCgoKmooKUpoKmsraipqIABxiCgoKmooKUpoKmsraipoKmogAKHoKCgoKCpqKClKaCprLWoqaiAAkcgoKCpqKClKaCprK2oqaiAAkcooKCgqaygpSmgqayxqKmgqaiAAoegoKCgoKmooKUpoKmstaipqIACh6CgoKCgqaigpSmgqay1qKmogAKHoKCgoKCpqKClKaCprLWoqaiAAYWgoKmgqaiAAYWgoKmgqaiAAoeooKCgqaygpSmgqayxqKmgqaiAAgagoKCpqKClKaCprK2oqaiAAcYgoKCpqKClKaCprK2oqaiAAgagoKCgqaigpSmgqayxqKmogAIGoKCgoKCpqKmogAHGIKCgqaigpSmgqaygqaipqIACBqCgoKCpqKClKaCprLGoqaiAAcYgoKCpqKClKaCprK2oqaiAAcYgoKCpqKClKaCprK2oqaiAAcYgoKCpqKClKaCprK2oqaiAAYWgoKmgqaiAAcYgoKCpqKClKaCprK2oqaiAAcYgoKCpqKClKaCprK2oqaiAAcYgoKCgoKmooKUpoKmstaipqIABhaCgoKCpqKClKaCprLGoqaiAAgagoKCgoKCpqKClKaCrLLmoqaiAAcYgoKCgoKmooKUpoKmstaipqIABhaCgoKCpqKClKaCprLGoqaiAAYWgoKCgqaigpSmgqayxqKmogAGFoKCgoKmooKUpoKmssaipqIABhaCgoKCpqKClKaCprLGoqaiAAYWgoKCgqaigpSmgqayxqKmogAGFoKCgoKmooKUpoKmssaipqIABxiCgoKCgqaigpSmgqay1qKmogAHGIKCgoKCpqKClKaCprLWoqaiAAcYgoKCgoKmooKUpoKmstaipqIABxiCgoKCgqaigpSmgqay1qKmogAHGIKCgoKCpqKClKaCprLWoqaiAAcYgoKCgoKmooKUpoKmstaipqIACRyCgoKCgoKCpqKClKaCrrL2oqaiAAgaooKCgoKCprKClKaCrLLmoqaCpqIABxiCgoKCgqaigpSmgqay1qKmogAIGqKCgoKCgqaygpSmgqyy5qKmgqaiAAgagoKCgoKmooKUpoKmstaipqIABxiigoKmsoKUpoKmsraipoKmoq6iAA8qsoKCgoKCgqbCgpSmgqyy5qKmgqaiAA0ksoKCgoKCpsKClKaCprLWoqaCpqIADSSigoKCgoKCprKClKaCrLLmoqaiAAoegoKCgoKCgqaigpSmgqyy5qKmogAMIqKCgoKCprKClKaCprLGoqaCpqIADCKigoKCgqaygpSmgqayxqKmgqaiAAYWgoKCgqaipqIABxiigoKCgqaygpSmgqaytqKmgqaiAAcYooKCgoKmsoKUpoKmsraipoKmogAHGKKCgoKCprKClKaCprK2oqaCpqIADSSygoKCgoKCpsKClKaCrrL2oqaCpqIACBqCgoKCpqKClKaCprLGoqaCqKIACRyCgoKCpqKClKaCprKCpqKmogAKHqKCgoKCgoKCprKClKaCpoKmoqaCpqKmoq6ClKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkAAQQgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKmgqaCpoKugpSkpoKmgpSkpoKmgqaClKSmgpSkpoKUpKaCpoKUpKaCpoKUpKaClKSmgpSkpoKUpKaClKSmgpSkpoKUpKaClKSmgpSkpoKUpKaClKSmgpSkpoKUpKaClKSmgpSkpoKUpKaClKSmgpSkpoKUpKaClKSmgpSkpoKUpKaClKQ=", "6858-6858:1;8621-8621:1", "", "688=propagateSubtreeFacts/2/2/1;856=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;907=propagateSubtreeFacts/2/2/1;958=propagateSubtreeFacts/2/2/1;995=visit/2/4/1,visit/3/4/2,visit/4/4/3;1016=propagateSubtreeFacts/2/4/1,propagateSubtreeFacts/3/4/2,propagateSubtreeFacts/4/4/3;1054=visit/2/4/1,visit/3/4/2,visit/4/4/3;1262=propagateSubtreeFacts/2/2/1;1314=propagateSubtreeFacts/2/2/1;1417=propagateNodeListSubtreeFacts/1/1/1;1527=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;1646=propagateSubtreeFacts/2/2/1;1839=visit/2/4/1,visit/3/4/2,visit/4/4/3;2005=visit/1/5/1,visit/2/5/2,visit/3/5/3,visit/4/5/4,visit/5/5/5;2071=visit/2/4/1,visit/3/4/2,visit/4/4/3;2186=visit/1/5/1,visit/2/5/2,visitNodeList/1/2/3,visitNodeList/2/2/4,visit/3/5/5,visit/4/5/6,visit/5/5/7;2251=visit/1/1/1,visitNodeList/1/3/2,visitNodeList/2/3/3,visitNodeList/3/3/4;2313=visit/1/1/1,visitNodeList/1/3/2,visitNodeList/2/3/3,visitNodeList/3/3/4;2428=visit/1/1/1,visitNodeList/1/3/2,visitNodeList/2/3/3,visitNodeList/3/3/4;2518=visit/1/2/1,visitNodeList/1/1/2,visit/2/2/3;2825=visit/1/3/1,visit/2/3/2,visit/3/3/3;2857=propagateSubtreeFacts/1/3/1,propagateSubtreeFacts/2/3/2,propagateSubtreeFacts/3/3/3;3441=visitNodeList/1/2/1,visitNodeList/2/2/2,visit/1/3/3,visit/2/3/4,visit/3/3/5;3500=visit/1/4/1,visitNodeList/1/2/2,visitNodeList/2/2/3,visit/2/4/4,visit/3/4/5,visit/4/4/6;3564=visit/1/4/1,visitNodeList/1/2/2,visitNodeList/2/2/3,visit/2/4/4,visit/3/4/5,visit/4/4/6;3688=visit/1/3/1,visit/2/3/2,visitNodeList/1/2/3,visitNodeList/2/2/4,visit/3/3/5;3760=visit/1/6/1,visit/2/6/2,visit/3/6/3,visitNodeList/1/2/4,visitNodeList/2/2/5,visit/4/6/6,visit/5/6/7,visit/6/6/8;3830=visit/1/4/1,visit/2/4/2,visit/3/4/3,visit/4/4/4;3896=visit/1/4/1,visit/2/4/2,visit/3/4/3,visit/4/4/4;4205=visit/1/4/1,visit/2/4/2,visit/3/4/3,visit/4/4/4;4414=visitNodeList/1/2/1,visitNodeList/2/2/2,visit/1/4/3,visit/2/4/4,visit/3/4/5,visit/4/4/6;4482=visit/1/5/1,visit/2/5/2,visitNodeList/1/2/3,visitNodeList/2/2/4,visit/3/5/5,visit/4/5/6,visit/5/5/7;4640=visit/2/5/1,visit/3/5/2,visit/4/5/3,visit/5/5/4;4662=propagateSubtreeFacts/2/5/1,propagateSubtreeFacts/3/5/2,propagateSubtreeFacts/4/5/3,propagateSubtreeFacts/5/5/4;4781=propagateSubtreeFacts/2/3/1,propagateSubtreeFacts/3/3/2;4821=visit/2/2/1,visitNodeList/1/2/2,visitNodeList/2/2/3;5086=propagateNodeListSubtreeFacts/1/1/1;5137=propagateSubtreeFacts/2/2/1;5176=visit/2/3/1,visitNodeList/1/1/2,visit/3/3/3;5434=visit/1/4/1,visit/2/4/2,visit/3/4/3,visit/4/4/4;5502=visit/1/5/1,visit/2/5/2,visit/3/5/3,visit/4/5/4,visit/5/5/5;5909=visit/2/4/1,visit/3/4/2,visit/4/4/3;6369=propagateSubtreeFacts/2/2/1;6514=visit/2/5/1,visit/3/5/2,visit/4/5/3,visit/5/5/4,visitNodeList/1/1/5;6662=visit/2/4/1,visit/3/4/2,visit/4/4/3;6897=visitNodeList/1/2/1,visitNodeList/2/2/2,visit/1/1/3;8200=visit/2/2/1,visitNodeList/1/2/2,visitNodeList/2/2/3;8859=visit/2/4/1,visit/3/4/2,visit/4/4/3,visitNodeList/1/1/4;8914=visit/2/3/1,visit/3/3/2,visitNodeList/1/1/3;9020=visit/2/3/1,visit/3/3/2,visitNodeList/1/1/3;9194=visit/1/3/1,visit/2/3/2,visit/3/3/3;9322=visit/1/3/1,visit/2/3/2,visit/3/3/3;9376=visit/2/3/1,visit/3/3/2,visitNodeList/1/1/3;9738=visit/1/4/1,visit/2/4/2,visit/3/4/3,visit/4/4/4;9811=propagateSubtreeFacts/2/2/1")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ast/deepclone.go", "deepclone.cs", "/IKClIKCgpSUiIKUyoKUgoKClJSCgoLGpoKUgoKClJSCgoLGqKaCpqKCgoKUpoI=", "9-25:1;28-46:2;47-65:3")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/ast/diagnostic.go", "diagnostic.cs", "AC50goKCgoKCgoKCgoKCgoKCgpSgooKCgpSigoKmooKmsoKUpqKCprKClKaCgqaCgpS4goKUuoKClIKClIKChJSCgoKCgpSClJSClKYAABoADh4AABYADBqyAAwasoKUpqKuggAUKrKClIKCgpSCgriClIKUgpSmlIKCgpSClIKUAAgSooKClO6ygpSCgpSUgpSmooKUpoKCgpSmooKUprKCgoKUpqKClIKCgpSCpqKClKaygpSosoKUAAIUooKUgpSmsoKUqoKCgpSCgoKmpoKCgoKUgoKCuKaCgoKUgoKCpqaygpSCgpSCgpSCgpSCgpSCgpSCgpSCgpSCgpSCgpSCgpQ=", "", "", "187=NewAdHocMessage/1/1/5;204=Code/1/1/3,Category/1/1/4,Key/1/1/6,StringifyArgs/1/1/7,ReportsUnnecessary/1/1/8,ReportsDeprecated/1/1/9;314=Loc/1/1/2,Code/1/1/3;409=RelatedInformation/1/2/1,RelatedInformation/2/2/1,EqualFunc/1/1/1;419=Loc/1/2/1,Loc/2/2/1,Code/1/2/2,Code/2/2/2,Category/1/2/3,Category/2/2/3,Source/1/2/4,Source/2/2/4,getDiagnosticMessageIdentity/1/2/5,getDiagnosticMessageIdentity/2/2/5,MessageArgs/1/2/6,MessageArgs/2/2/6,Equal/1/1/6,MessageChain/1/2/7,MessageChain/2/2/7,EqualFunc/1/1/7;441=MessageArgs/1/2/1,MessageArgs/2/2/1,Equal/1/1/1,MessageChain/1/2/2,MessageChain/2/2/2,EqualFunc/1/1/2")]
@@ -876,7 +875,7 @@ public static partial class ast_package
     public partial struct CommentDirective {}
     public partial struct CommentDirectiveKind {}
     public partial struct CommentRange {}
-    [GoBoxViews] public partial struct CompositeBase {}
+    public partial struct CompositeBase {}
     [GoBoxViews] public partial struct ComputedPropertyName {}
     [GoBoxViews] public partial struct ConditionalExpression {}
     [GoBoxViews] public partial struct ConditionalTypeNode {}
@@ -1024,7 +1023,7 @@ public static partial class ast_package
     [GoBoxViews] public partial struct NamespaceImport {}
     [GoBoxViews] public partial struct NewExpression {}
     [GoBoxViews] public partial struct NoSubstitutionTemplateLiteral {}
-    [GoBoxViews] public partial struct Node {}
+    public partial struct Node {}
     public partial struct NodeBase {}
     [GoBoxViews] public partial struct NodeDefault {}
     public partial struct NodeFactory {}
@@ -1413,50 +1412,50 @@ partial class astᴛArrayLiteralExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ArrayLiteralExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ArrayLiteralExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ArrayLiteralExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ArrayLiteralExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ArrayLiteralExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ArrayLiteralExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛArrayTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ArrayTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ArrayTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ArrayTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ArrayTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ArrayTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛArrowFunction {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ArrowFunction node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ArrowFunction node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ArrowFunction node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ArrowFunction> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ArrowFunction> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ArrowFunction> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛAsExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref AsExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref AsExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref AsExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<AsExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<AsExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<AsExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛAwaitExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref AwaitExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref AwaitExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref AwaitExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<AwaitExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<AwaitExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<AwaitExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛBigIntLiteral {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref BigIntLiteral node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<BigIntLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<BigIntLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛBinaryExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref BinaryExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void setModifiers(this ref BinaryExpression node, ж<ModifierList> Ꮡmodifiers) => ast_package.setModifiers⁔(ref node, Ꮡmodifiers);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref BinaryExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<BinaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<BinaryExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<BinaryExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛBindingElement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref BindingElement node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref BindingElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<BindingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<BindingElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<BindingElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref BindingElement node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛBindingPattern {
@@ -1464,44 +1463,44 @@ partial class astᴛBindingPattern {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref BindingPattern node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref BindingPattern node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<BindingPattern> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<BindingPattern> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<BindingPattern> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛBlock {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref Block node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<Block> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<Block> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<Block> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref Block node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛBodyBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<BodyBase> BodyData(this ж<BodyBase> Ꮡnode) => ast_package.BodyData⁔(Ꮡnode);
 }
 partial class astᴛBreakStatement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref BreakStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref BreakStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<BreakStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<BreakStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<BreakStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛCallExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref CallExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref CallExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref CallExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<CallExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<CallExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<CallExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛCallSignatureDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref CallSignatureDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<CallSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<CallSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<CallSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛCaseBlock {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref CaseBlock node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<CaseBlock> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<CaseBlock> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<CaseBlock> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref CaseBlock node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛCaseOrDefaultClause {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref CaseOrDefaultClause node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<CaseOrDefaultClause> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<CaseOrDefaultClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<CaseOrDefaultClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref CaseOrDefaultClause node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛCatchClause {
@@ -1509,20 +1508,20 @@ partial class astᴛCatchClause {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref CatchClause node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref CatchClause node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<CatchClause> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<CatchClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<CatchClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛClassDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ClassDeclaration node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ClassDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ClassDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ClassDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ClassDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ClassDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛClassExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ClassExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ClassExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ClassExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ClassExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ClassExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ClassExpression node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛClassLikeBase {
@@ -1534,68 +1533,68 @@ partial class astᴛClassStaticBlockDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ClassStaticBlockDeclaration node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ClassStaticBlockDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ClassStaticBlockDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ClassStaticBlockDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ClassStaticBlockDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛCompositeBase {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts subtreeFactsWorker(this ж<CompositeBase> Ꮡnode, nodeData self) => ast_package.subtreeFactsWorker⁔(Ꮡnode, self);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts subtreeFactsWorker(this ж<CompositeBase> Ꮡnode, nodeData self) => ast_package.subtreeFactsWorker⁔(Ꮡnode, self);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref CompositeBase node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛComputedPropertyName {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ComputedPropertyName node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ComputedPropertyName node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ComputedPropertyName> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ComputedPropertyName> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ComputedPropertyName node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ComputedPropertyName> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref ComputedPropertyName node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛConditionalExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ConditionalExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ConditionalExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ConditionalExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ConditionalExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ConditionalExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛConditionalTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ConditionalTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ConditionalTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ConditionalTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ConditionalTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛConstructSignatureDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ConstructSignatureDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ConstructSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ConstructSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ConstructSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛConstructorDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ConstructorDeclaration node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ConstructorDeclaration node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ConstructorDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ConstructorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ConstructorDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ConstructorDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛConstructorTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ConstructorTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ConstructorTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ConstructorTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ConstructorTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛContinueStatement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ContinueStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ContinueStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ContinueStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ContinueStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ContinueStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛDebuggerStatement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<DebuggerStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<DebuggerStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛDeclarationBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationBase> DeclarationData(this ж<DeclarationBase> Ꮡnode) => ast_package.DeclarationData⁔(Ꮡnode);
 }
 partial class astᴛDecorator {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref Decorator node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref Decorator node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref Decorator node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<Decorator> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<Decorator> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<Decorator> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛDeleteExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref DeleteExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref DeleteExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<DeleteExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<DeleteExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref DeleteExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<DeleteExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref DeleteExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛDiagnostic {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<SourceFile> File(this ref Diagnostic d) => ast_package.File⁔(ref d);
@@ -1642,72 +1641,72 @@ partial class astᴛDiagnosticsCollection {
 partial class astᴛDoStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref DoStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<DoStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<DoStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<DoStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref DoStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛElementAccessExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ElementAccessExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ElementAccessExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ElementAccessExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ElementAccessExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ElementAccessExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ElementAccessExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛEmptyStatement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<EmptyStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<EmptyStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛEnumDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref EnumDeclaration node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref EnumDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<EnumDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<EnumDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<EnumDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref EnumDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛEnumMember {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref EnumMember node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref EnumMember node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<EnumMember> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<EnumMember> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<EnumMember> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref EnumMember node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛExportAssignment {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ExportAssignment node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ExportAssignment node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ExportAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ExportAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ExportAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛExportDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ExportDeclaration node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ExportDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ExportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ExportDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ExportDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛExportSpecifier {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ExportSpecifier node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ExportSpecifier node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ExportSpecifier> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ExportSpecifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ExportSpecifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ExportSpecifier node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛExportableBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ExportableBase> ExportableData(this ж<ExportableBase> Ꮡnode) => ast_package.ExportableData⁔(Ꮡnode);
 }
 partial class astᴛExpressionStatement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ExpressionStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ExpressionStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ExpressionStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ExpressionStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ExpressionStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ExpressionStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref ExpressionStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛExpressionWithTypeArguments {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ExpressionWithTypeArguments node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ExpressionWithTypeArguments node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ExpressionWithTypeArguments> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ExpressionWithTypeArguments> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ExpressionWithTypeArguments> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛExternalModuleReference {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ExternalModuleReference node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ExternalModuleReference node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ExternalModuleReference> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ExternalModuleReference> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ExternalModuleReference node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ExternalModuleReference> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref ExternalModuleReference node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛFlowNodeBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<FlowNodeBase> FlowNodeData(this ж<FlowNodeBase> Ꮡnode) => ast_package.FlowNodeData⁔(Ꮡnode);
@@ -1719,12 +1718,12 @@ partial class astᴛForInOrOfStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ForInOrOfStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ForInOrOfStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ForInOrOfStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ForInOrOfStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ForInOrOfStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛForStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ForStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ForStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ForStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ForStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ForStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛFunctionDeclaration {
@@ -1732,7 +1731,7 @@ partial class astᴛFunctionDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref FunctionDeclaration node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref FunctionDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<FunctionDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<FunctionDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<FunctionDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref FunctionDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛFunctionExpression {
@@ -1740,7 +1739,7 @@ partial class astᴛFunctionExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref FunctionExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref FunctionExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<FunctionExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<FunctionExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<FunctionExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref FunctionExpression node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛFunctionLikeBase {
@@ -1755,48 +1754,48 @@ partial class astᴛFunctionLikeWithBodyBase {
 partial class astᴛFunctionTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref FunctionTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<FunctionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<FunctionTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<FunctionTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛGetAccessorDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref GetAccessorDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<GetAccessorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<GetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<GetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref GetAccessorDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛHeritageClause {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref HeritageClause node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref HeritageClause node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<HeritageClause> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<HeritageClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<HeritageClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛIdentifier {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref Identifier node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<Identifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<Identifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛIfStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref IfStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<IfStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<IfStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<IfStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref IfStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛImportAttribute {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ImportAttribute node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ImportAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ImportAttribute> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ImportAttribute> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ImportAttribute node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ImportAttribute node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛImportAttributes {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ImportAttributes node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ImportAttributes> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ImportAttributes> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ImportAttributes> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ImportAttributes node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛImportClause {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ImportClause node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ImportClause node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ImportClause> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ImportClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ImportClause> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ImportClause node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛImportDeclaration {
@@ -1809,305 +1808,305 @@ partial class astᴛImportEqualsDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ImportEqualsDeclaration node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ImportEqualsDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ImportEqualsDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ImportEqualsDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ImportEqualsDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ImportEqualsDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛImportSpecifier {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ImportSpecifier node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ImportSpecifier node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ImportSpecifier> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ImportSpecifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ImportSpecifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ImportSpecifier node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛImportTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ImportTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ImportTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ImportTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ImportTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛIndexSignatureDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref IndexSignatureDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<IndexSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<IndexSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<IndexSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛIndexedAccessTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref IndexedAccessTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<IndexedAccessTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<IndexedAccessTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<IndexedAccessTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛInferTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref InferTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref InferTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<InferTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<InferTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<InferTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛInterfaceDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref InterfaceDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<InterfaceDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<InterfaceDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<InterfaceDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref InterfaceDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛIntersectionTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref IntersectionTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<IntersectionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<IntersectionTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<IntersectionTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDoc {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDoc node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDoc> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDoc> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDoc> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocAllType {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocAllType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocAllType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocAugmentsTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocAugmentsTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocAugmentsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocAugmentsTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocAugmentsTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocCallbackTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocCallbackTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocCallbackTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocCallbackTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocCallbackTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JSDocCallbackTag node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJSDocDeprecatedTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocDeprecatedTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocDeprecatedTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocDeprecatedTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocDeprecatedTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocImplementsTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocImplementsTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocImplementsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocImplementsTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocImplementsTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocImportTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocImportTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocImportTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocImportTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocImportTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocLink {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocLink node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocLink node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocLink> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocLink> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocLink> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JSDocLink node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJSDocLinkCode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocLinkCode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocLinkCode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocLinkCode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocLinkCode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocLinkCode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JSDocLinkCode node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJSDocLinkPlain {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocLinkPlain node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocLinkPlain node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocLinkPlain> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocLinkPlain> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocLinkPlain> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JSDocLinkPlain node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJSDocNameReference {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocNameReference node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocNameReference node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocNameReference> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocNameReference> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocNameReference> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JSDocNameReference node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJSDocNonNullableType {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocNonNullableType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocNonNullableType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocNonNullableType> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocNonNullableType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocNonNullableType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocNullableType {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocNullableType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocNullableType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocNullableType> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocNullableType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocNullableType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocOptionalType {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocOptionalType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocOptionalType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocOptionalType> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocOptionalType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocOptionalType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocOverloadTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocOverloadTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocOverloadTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocOverloadTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocOverloadTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocOverrideTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocOverrideTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocOverrideTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocOverrideTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocOverrideTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocParameterOrPropertyTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ж<JSDocParameterOrPropertyTag> Ꮡnode, Visitor v) => ast_package.ForEachChild⁔(Ꮡnode, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocParameterOrPropertyTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocParameterOrPropertyTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocParameterOrPropertyTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JSDocParameterOrPropertyTag node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJSDocPrivateTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocPrivateTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocPrivateTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocPrivateTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocPrivateTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocProtectedTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocProtectedTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocProtectedTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocProtectedTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocProtectedTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocPublicTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocPublicTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocPublicTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocPublicTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocPublicTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocReadonlyTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocReadonlyTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocReadonlyTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocReadonlyTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocReadonlyTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocReturnTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocReturnTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocReturnTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocReturnTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocReturnTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocSatisfiesTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocSatisfiesTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocSatisfiesTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocSatisfiesTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocSatisfiesTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocSeeTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocSeeTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocSeeTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocSeeTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocSeeTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocSignature {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocSignature node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocSignature> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocSignature> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocSignature> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocTemplateTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocTemplateTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocTemplateTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocTemplateTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocTemplateTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocText {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocText> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocText> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocThisTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocThisTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocThisTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocThisTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocThisTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocThrowsTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocThrowsTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocThrowsTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocThrowsTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocThrowsTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocTypeExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocTypeExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocTypeExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocTypeExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocTypeExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocTypeExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocTypeLiteral {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocTypeLiteral node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocTypeLiteral> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocTypeLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocTypeLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocTypeTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocTypeTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocTypeTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocTypeTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocTypeTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocTypedefTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocTypedefTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocTypedefTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocTypedefTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocTypedefTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JSDocTypedefTag node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJSDocUnknownTag {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocUnknownTag node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocUnknownTag> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocUnknownTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocUnknownTag> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJSDocVariadicType {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JSDocVariadicType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JSDocVariadicType node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JSDocVariadicType> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JSDocVariadicType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JSDocVariadicType> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxAttribute {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxAttribute node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxAttribute node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxAttribute> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxAttribute> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JsxAttribute node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJsxAttributes {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxAttributes node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxAttributes node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxAttributes> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxAttributes> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxAttributes> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxClosingElement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxClosingElement node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxClosingElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JsxClosingElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxClosingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxClosingElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxClosingElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxClosingFragment {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxClosingFragment node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxClosingFragment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxClosingFragment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxElement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxElement node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxElement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxFragment {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxFragment node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxFragment node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxFragment> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxFragment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxFragment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxNamespacedName {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxNamespacedName node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxNamespacedName node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxNamespacedName> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxNamespacedName> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxNamespacedName> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref JsxNamespacedName node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛJsxOpeningElement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxOpeningElement node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxOpeningElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxOpeningElement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxOpeningElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxOpeningElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxOpeningFragment {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxOpeningFragment node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxOpeningFragment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxOpeningFragment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxSelfClosingElement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxSelfClosingElement node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxSelfClosingElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxSelfClosingElement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxSelfClosingElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxSelfClosingElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxSpreadAttribute {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxSpreadAttribute node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref JsxSpreadAttribute node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref JsxSpreadAttribute node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<JsxSpreadAttribute> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxSpreadAttribute> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxSpreadAttribute> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛJsxText {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref JsxText node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<JsxText> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<JsxText> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛKeywordExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref KeywordExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<KeywordExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<KeywordExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛKeywordTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<KeywordTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<KeywordTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛKind {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this Kind i) => ast_package.String⁔(i);
@@ -2115,16 +2114,16 @@ partial class astᴛKind {
 partial class astᴛLabeledStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref LabeledStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<LabeledStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<LabeledStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<LabeledStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref LabeledStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛLiteralLikeNodeBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<LiteralLikeNodeBase> LiteralLikeData(this ж<LiteralLikeNodeBase> Ꮡnode) => ast_package.LiteralLikeData⁔(Ꮡnode);
 }
 partial class astᴛLiteralTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref LiteralTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref LiteralTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<LiteralTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<LiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<LiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛLocalsContainerBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<LocalsContainerBase> LocalsContainerData(this ж<LocalsContainerBase> Ꮡnode) => ast_package.LocalsContainerData⁔(Ꮡnode);
@@ -2132,13 +2131,13 @@ partial class astᴛLocalsContainerBase {
 partial class astᴛMappedTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref MappedTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<MappedTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<MappedTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<MappedTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛMetaProperty {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref MetaProperty node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref MetaProperty node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref MetaProperty node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<MetaProperty> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<MetaProperty> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<MetaProperty> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref MetaProperty node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛMethodDeclaration {
@@ -2146,19 +2145,19 @@ partial class astᴛMethodDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref MethodDeclaration node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref MethodDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<MethodDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<MethodDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<MethodDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref MethodDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛMethodSignatureDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref MethodSignatureDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<MethodSignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<MethodSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<MethodSignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref MethodSignatureDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛMissingDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref MissingDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<MissingDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<MissingDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<MissingDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛModifierList {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ModifierList> Clone(this ref ModifierList list, ж<NodeFactory> Ꮡf) => ast_package.Clone⁔(ref list, Ꮡf);
@@ -2170,7 +2169,7 @@ partial class astᴛModifiersBase {
 partial class astᴛModuleBlock {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ModuleBlock node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ModuleBlock> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ModuleBlock> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ModuleBlock> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ModuleBlock node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛModuleDeclaration {
@@ -2178,11 +2177,11 @@ partial class astᴛModuleDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ModuleDeclaration node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ModuleDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ModuleDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ModuleDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ModuleDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ModuleDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛMutableNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetModifiers(this ref MutableNode n, ж<ModifierList> Ꮡmodifiers) => ast_package.SetModifiers⁔(ref n, Ꮡmodifiers);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static void SetModifiers(this ref MutableNode n, ж<ModifierList> Ꮡmodifiers) => ast_package.SetModifiers⁔(ref n, Ꮡmodifiers);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetExpression(this ж<MutableNode> Ꮡm, ж<Node> Ꮡexpr) => ast_package.SetExpression⁔(Ꮡm, Ꮡexpr);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetType(this ж<MutableNode> Ꮡm, ж<Node> Ꮡt) => ast_package.SetType⁔(Ꮡm, Ꮡt);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetInitializer(this ж<MutableNode> Ꮡm, ж<Node> Ꮡinitializer) => ast_package.SetInitializer⁔(Ꮡm, Ꮡinitializer);
@@ -2190,13 +2189,13 @@ partial class astᴛMutableNode {
 partial class astᴛNamedExports {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NamedExports node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NamedExports> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NamedExports> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NamedExports> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref NamedExports node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛNamedImports {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NamedImports node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NamedImports> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NamedImports> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NamedImports> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref NamedImports node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛNamedMemberBase {
@@ -2207,27 +2206,27 @@ partial class astᴛNamedMemberBase {
 partial class astᴛNamedTupleMember {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NamedTupleMember node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NamedTupleMember> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NamedTupleMember> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NamedTupleMember> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref NamedTupleMember node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛNamespaceExport {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NamespaceExport node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref NamespaceExport node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NamespaceExport> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NamespaceExport> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref NamespaceExport node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NamespaceExport> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref NamespaceExport node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref NamespaceExport node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛNamespaceExportDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NamespaceExportDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NamespaceExportDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NamespaceExportDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NamespaceExportDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref NamespaceExportDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛNamespaceImport {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NamespaceImport node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref NamespaceImport node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NamespaceImport> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NamespaceImport> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref NamespaceImport node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NamespaceImport> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref NamespaceImport node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref NamespaceImport node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛNewExpression {
@@ -2235,34 +2234,34 @@ partial class astᴛNewExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref NewExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NewExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NewExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NewExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NewExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛNoSubstitutionTemplateLiteral {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref NoSubstitutionTemplateLiteral node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NoSubstitutionTemplateLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NoSubstitutionTemplateLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> AsNode(this ж<Node> Ꮡn) => ast_package.AsNode⁔(Ꮡn);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Pos(this ref Node n) => ast_package.Pos⁔(ref n);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint End(this ref Node n) => ast_package.End⁔(ref n);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static iter.Seq<ж<Node>> IterChildren(this ж<Node> Ꮡn) => ast_package.IterChildren⁔(Ꮡn);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ref Node n, NodeFactoryCoercible f) => ast_package.Clone⁔(ref n, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ref Node n, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(ref n, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref Node n) => ast_package.Name⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ModifierList> Modifiers(this ref Node n) => ast_package.Modifiers⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<FlowNodeBase> FlowNodeData(this ref Node n) => ast_package.FlowNodeData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationBase> DeclarationData(this ref Node n) => ast_package.DeclarationData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ExportableBase> ExportableData(this ref Node n) => ast_package.ExportableData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<LocalsContainerBase> LocalsContainerData(this ref Node n) => ast_package.LocalsContainerData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<FunctionLikeBase> FunctionLikeData(this ref Node n) => ast_package.FunctionLikeData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ParameterList> ParameterList(this ref Node n) => ast_package.ParameterList⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ref Node n, NodeFactoryCoercible f) => ast_package.Clone⁔(ref n, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> VisitEachChild(this ref Node n, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(ref n, Ꮡv);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<DeclarationName> Name(this ref Node n) => ast_package.Name⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<ModifierList> Modifiers(this ref Node n) => ast_package.Modifiers⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<FlowNodeBase> FlowNodeData(this ref Node n) => ast_package.FlowNodeData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<DeclarationBase> DeclarationData(this ref Node n) => ast_package.DeclarationData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<ExportableBase> ExportableData(this ref Node n) => ast_package.ExportableData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<LocalsContainerBase> LocalsContainerData(this ref Node n) => ast_package.LocalsContainerData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<FunctionLikeBase> FunctionLikeData(this ref Node n) => ast_package.FunctionLikeData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<ParameterList> ParameterList(this ref Node n) => ast_package.ParameterList⁔(ref n);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<ж<ParameterDeclarationNode>> Parameters(this ref Node n) => ast_package.Parameters⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ClassLikeBase> ClassLikeData(this ref Node n) => ast_package.ClassLikeData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<BodyBase> BodyData(this ref Node n) => ast_package.BodyData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static SubtreeFacts SubtreeFacts(this ref Node n) => ast_package.SubtreeFacts⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref Node n) => ast_package.propagateSubtreeFacts⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<LiteralLikeNodeBase> LiteralLikeData(this ref Node n) => ast_package.LiteralLikeData⁔(ref n);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData(this ref Node n) => ast_package.TemplateLiteralLikeData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<ClassLikeBase> ClassLikeData(this ref Node n) => ast_package.ClassLikeData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<BodyBase> BodyData(this ref Node n) => ast_package.BodyData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static SubtreeFacts SubtreeFacts(this ref Node n) => ast_package.SubtreeFacts⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts propagateSubtreeFacts(this ref Node n) => ast_package.propagateSubtreeFacts⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<LiteralLikeNodeBase> LiteralLikeData(this ref Node n) => ast_package.LiteralLikeData⁔(ref n);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData(this ref Node n) => ast_package.TemplateLiteralLikeData⁔(ref n);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string KindString(this ref Node n) => ast_package.KindString⁔(ref n);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static int16 KindValue(this ref Node n) => ast_package.KindValue⁔(ref n);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<ж<Node>> Decorators(this ref Node n) => ast_package.Decorators⁔(ref n);
@@ -2528,10 +2527,10 @@ partial class astᴛNodeDefault {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<BodyBase> BodyData(this ref NodeDefault node) => ast_package.BodyData⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<LiteralLikeNodeBase> LiteralLikeData(this ref NodeDefault node) => ast_package.LiteralLikeData⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<TemplateLiteralLikeNodeBase> TemplateLiteralLikeData(this ref NodeDefault node) => ast_package.TemplateLiteralLikeData⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static SubtreeFacts SubtreeFacts(this ref NodeDefault node) => ast_package.SubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts subtreeFactsWorker(this ref NodeDefault node, nodeData self) => ast_package.subtreeFactsWorker⁔(ref node, self);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static SubtreeFacts SubtreeFacts(this ref NodeDefault node) => ast_package.SubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts subtreeFactsWorker(this ref NodeDefault node, nodeData self) => ast_package.subtreeFactsWorker⁔(ref node, self);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref NodeDefault node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref NodeDefault node) => ast_package.propagateSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts propagateSubtreeFacts(this ref NodeDefault node) => ast_package.propagateSubtreeFacts⁔(ref node);
 }
 partial class astᴛNodeFactory {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Node> newNode(this ref NodeFactory f, Kind kind, nodeData data) => ast_package.newNode⁔(ref f, kind, data);
@@ -2904,7 +2903,7 @@ partial class astᴛNodeFactory {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> UpdateJSDocTypeLiteral(this ref NodeFactory f, ж<JSDocTypeLiteral> Ꮡnode, slice<ж<Node>> jsdocPropertyTags, bool isArrayType) => ast_package.UpdateJSDocTypeLiteral⁔(ref f, Ꮡnode, jsdocPropertyTags, isArrayType);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> NewJSDocParameterOrPropertyTag(this ref NodeFactory f, Kind kind, ж<IdentifierNode> ᏑtagName, ж<EntityName> Ꮡname, bool isBracketed, ж<TypeNode> ᏑtypeExpression, bool isNameFirst, ж<NodeList> Ꮡcomment) => ast_package.NewJSDocParameterOrPropertyTag⁔(ref f, kind, ᏑtagName, Ꮡname, isBracketed, ᏑtypeExpression, isNameFirst, Ꮡcomment);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> UpdateJSDocParameterOrPropertyTag(this ref NodeFactory f, ж<JSDocParameterOrPropertyTag> Ꮡnode, ж<IdentifierNode> ᏑtagName, ж<EntityName> Ꮡname, bool isBracketed, ж<TypeNode> ᏑtypeExpression, bool isNameFirst, ж<NodeList> Ꮡcomment) => ast_package.UpdateJSDocParameterOrPropertyTag⁔(ref f, Ꮡnode, ᏑtagName, Ꮡname, isBracketed, ᏑtypeExpression, isNameFirst, Ꮡcomment);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> DeepCloneNode(this ж<NodeFactory> Ꮡf, ж<Node> Ꮡnode) => ast_package.DeepCloneNode⁔(Ꮡf, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> DeepCloneNode(this ж<NodeFactory> Ꮡf, ж<Node> Ꮡnode) => ast_package.DeepCloneNode⁔(Ꮡf, Ꮡnode);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> DeepCloneReparse(this ж<NodeFactory> Ꮡf, ж<Node> Ꮡnode) => ast_package.DeepCloneReparse⁔(Ꮡf, Ꮡnode);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ModifierList> DeepCloneReparseModifiers(this ж<NodeFactory> Ꮡf, ж<ModifierList> Ꮡmodifiers) => ast_package.DeepCloneReparseModifiers⁔(Ꮡf, Ꮡmodifiers);
 }
@@ -2912,81 +2911,81 @@ partial class astᴛNodeList {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Pos(this ref NodeList list) => ast_package.Pos⁔(ref list);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint End(this ref NodeList list) => ast_package.End⁔(ref list);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool HasTrailingComma(this ref NodeList list) => ast_package.HasTrailingComma⁔(ref list);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<NodeList> Clone(this ref NodeList list, NodeFactoryCoercible f) => ast_package.Clone⁔(ref list, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<NodeList> Clone(this ref NodeList list, NodeFactoryCoercible f) => ast_package.Clone⁔(ref list, f);
 }
 partial class astᴛNodeVisitor {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<SourceFile> VisitSourceFile(this ref NodeVisitor v, ж<SourceFile> Ꮡnode) => ast_package.VisitSourceFile⁔(ref v, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitNode(this ref NodeVisitor v, ж<Node> Ꮡnode) => ast_package.VisitNode⁔(ref v, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Statement> VisitEmbeddedStatement(this ref NodeVisitor v, ж<Statement> Ꮡnode) => ast_package.VisitEmbeddedStatement⁔(ref v, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> VisitNode(this ref NodeVisitor v, ж<Node> Ꮡnode) => ast_package.VisitNode⁔(ref v, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Statement> VisitEmbeddedStatement(this ref NodeVisitor v, ж<Statement> Ꮡnode) => ast_package.VisitEmbeddedStatement⁔(ref v, Ꮡnode);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<NodeList> VisitNodes(this ref NodeVisitor v, ж<NodeList> Ꮡnodes) => ast_package.VisitNodes⁔(ref v, Ꮡnodes);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ModifierList> VisitModifiers(this ref NodeVisitor v, ж<ModifierList> Ꮡnodes) => ast_package.VisitModifiers⁔(ref v, Ꮡnodes);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<ж<Node>> result, bool changed) VisitSlice(this ref NodeVisitor v, slice<ж<Node>> nodes) => ast_package.VisitSlice⁔(ref v, nodes);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.VisitEachChild⁔(Ꮡv, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Node> visitNode(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.visitNode⁔(Ꮡv, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Node> visitEmbeddedStatement(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.visitEmbeddedStatement⁔(Ꮡv, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Statement> visitIterationBody(this ж<NodeVisitor> Ꮡv, ж<Statement> Ꮡnode) => ast_package.visitIterationBody⁔(Ꮡv, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<BlockOrExpression> visitFunctionBody(this ж<NodeVisitor> Ꮡv, ж<BlockOrExpression> Ꮡnode) => ast_package.visitFunctionBody⁔(Ꮡv, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Node> visitToken(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.visitToken⁔(Ꮡv, Ꮡnode);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<NodeList> visitNodes(this ж<NodeVisitor> Ꮡv, ж<NodeList> Ꮡnodes) => ast_package.visitNodes⁔(Ꮡv, Ꮡnodes);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ModifierList> visitModifiers(this ж<NodeVisitor> Ꮡv, ж<ModifierList> Ꮡnodes) => ast_package.visitModifiers⁔(Ꮡv, Ꮡnodes);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<ParameterList> visitParameters(this ж<NodeVisitor> Ꮡv, ж<ParameterList> Ꮡnodes) => ast_package.visitParameters⁔(Ꮡv, Ꮡnodes);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<StatementList> visitTopLevelStatements(this ж<NodeVisitor> Ꮡv, ж<StatementList> Ꮡnodes) => ast_package.visitTopLevelStatements⁔(Ꮡv, Ꮡnodes);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> VisitEachChild(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.VisitEachChild⁔(Ꮡv, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<Node> visitNode(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.visitNode⁔(Ꮡv, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<Node> visitEmbeddedStatement(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.visitEmbeddedStatement⁔(Ꮡv, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<Statement> visitIterationBody(this ж<NodeVisitor> Ꮡv, ж<Statement> Ꮡnode) => ast_package.visitIterationBody⁔(Ꮡv, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<BlockOrExpression> visitFunctionBody(this ж<NodeVisitor> Ꮡv, ж<BlockOrExpression> Ꮡnode) => ast_package.visitFunctionBody⁔(Ꮡv, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<Node> visitToken(this ж<NodeVisitor> Ꮡv, ж<Node> Ꮡnode) => ast_package.visitToken⁔(Ꮡv, Ꮡnode);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<NodeList> visitNodes(this ж<NodeVisitor> Ꮡv, ж<NodeList> Ꮡnodes) => ast_package.visitNodes⁔(Ꮡv, Ꮡnodes);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<ModifierList> visitModifiers(this ж<NodeVisitor> Ꮡv, ж<ModifierList> Ꮡnodes) => ast_package.visitModifiers⁔(Ꮡv, Ꮡnodes);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<ParameterList> visitParameters(this ж<NodeVisitor> Ꮡv, ж<ParameterList> Ꮡnodes) => ast_package.visitParameters⁔(Ꮡv, Ꮡnodes);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static ж<StatementList> visitTopLevelStatements(this ж<NodeVisitor> Ꮡv, ж<StatementList> Ꮡnodes) => ast_package.visitTopLevelStatements⁔(Ꮡv, Ꮡnodes);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<Statement> liftToBlock(this ref NodeVisitor v, ж<Statement> Ꮡnode) => ast_package.liftToBlock⁔(ref v, Ꮡnode);
 }
 partial class astᴛNonNullExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref NonNullExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref NonNullExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref NonNullExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<NonNullExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NonNullExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NonNullExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛNotEmittedStatement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NotEmittedStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NotEmittedStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛNotEmittedTypeElement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NotEmittedTypeElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NotEmittedTypeElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛNumericLiteral {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<NumericLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<NumericLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛObjectLiteralExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ObjectLiteralExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ObjectLiteralExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ObjectLiteralExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ObjectLiteralExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ObjectLiteralExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ObjectLiteralExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛOmittedExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<OmittedExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<OmittedExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛOptionalTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref OptionalTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref OptionalTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<OptionalTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<OptionalTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<OptionalTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛParameterDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ParameterDeclaration node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref ParameterDeclaration node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ParameterDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ParameterDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ParameterDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛParenthesizedExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ParenthesizedExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ParenthesizedExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ParenthesizedExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ParenthesizedExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ParenthesizedExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ParenthesizedExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref ParenthesizedExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛParenthesizedTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ParenthesizedTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ParenthesizedTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ParenthesizedTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ParenthesizedTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ParenthesizedTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛPartiallyEmittedExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref PartiallyEmittedExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref PartiallyEmittedExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<PartiallyEmittedExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PartiallyEmittedExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref PartiallyEmittedExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PartiallyEmittedExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref PartiallyEmittedExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛPositionMap {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsAsciiOnly(this ref PositionMap pm) => ast_package.IsAsciiOnly⁔(ref pm);
@@ -2994,37 +2993,37 @@ partial class astᴛPositionMap {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint UTF16ToUTF8(this ref PositionMap pm, nint utf16Offset) => ast_package.UTF16ToUTF8⁔(ref pm, utf16Offset);
 }
 partial class astᴛPostfixUnaryExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref PostfixUnaryExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref PostfixUnaryExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<PostfixUnaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PostfixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref PostfixUnaryExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PostfixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref PostfixUnaryExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛPragmaSpecification {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsTripleSlash(this ref PragmaSpecification spec) => ast_package.IsTripleSlash⁔(ref spec);
 }
 partial class astᴛPrefixUnaryExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref PrefixUnaryExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref PrefixUnaryExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<PrefixUnaryExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PrefixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref PrefixUnaryExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PrefixUnaryExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref PrefixUnaryExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛPrivateIdentifier {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref PrivateIdentifier node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PrivateIdentifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PrivateIdentifier> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛPropertyAccessExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref PropertyAccessExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref PropertyAccessExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref PropertyAccessExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<PropertyAccessExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PropertyAccessExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PropertyAccessExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref PropertyAccessExpression node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛPropertyAssignment {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref PropertyAssignment node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref PropertyAssignment node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<PropertyAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PropertyAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PropertyAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref PropertyAssignment node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛPropertyDeclaration {
@@ -3032,56 +3031,56 @@ partial class astᴛPropertyDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref PropertyDeclaration node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref PropertyDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<PropertyDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PropertyDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PropertyDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref PropertyDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛPropertySignatureDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref PropertySignatureDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<PropertySignatureDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<PropertySignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<PropertySignatureDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref PropertySignatureDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛQualifiedName {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref QualifiedName node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<QualifiedName> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<QualifiedName> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<QualifiedName> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref QualifiedName node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛRegularExpressionLiteral {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<RegularExpressionLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<RegularExpressionLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛRestTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref RestTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref RestTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<RestTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<RestTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<RestTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛReturnStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ReturnStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ReturnStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ReturnStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ReturnStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ReturnStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ReturnStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛSatisfiesExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref SatisfiesExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref SatisfiesExpression node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SatisfiesExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SatisfiesExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SatisfiesExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SatisfiesExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛSemicolonClassElement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SemicolonClassElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SemicolonClassElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛSetAccessorDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SetAccessorDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SetAccessorDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SetAccessorDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref SetAccessorDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛShorthandPropertyAssignment {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ShorthandPropertyAssignment node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ShorthandPropertyAssignment node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ShorthandPropertyAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ShorthandPropertyAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ShorthandPropertyAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref ShorthandPropertyAssignment node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛSourceFile {
@@ -3119,7 +3118,7 @@ partial class astᴛSourceFile {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SourceFile> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsJS(this ж<SourceFile> Ꮡnode) => ast_package.IsJS⁔(Ꮡnode);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void copyFrom(this ref SourceFile node, ж<SourceFile> Ꮡother) => ast_package.copyFrom⁔(ref node, Ꮡother);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SourceFile> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SourceFile> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref SourceFile node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<core.TextPos> ECMALineMap(this ж<SourceFile> Ꮡnode) => ast_package.ECMALineMap⁔(Ꮡnode);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static map<@string, nint> GetNameTable(this ж<SourceFile> Ꮡfile) => ast_package.GetNameTable⁔(Ꮡfile);
@@ -3132,23 +3131,23 @@ partial class astᴛSourceFile {
 }
 partial class astᴛSpreadAssignment {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref SpreadAssignment node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SpreadAssignment node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref SpreadAssignment node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SpreadAssignment> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SpreadAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SpreadAssignment> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛSpreadElement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref SpreadElement node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SpreadElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref SpreadElement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SpreadElement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SpreadElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SpreadElement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛStringLiteral {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<StringLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<StringLiteral> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛSwitchStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SwitchStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SwitchStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SwitchStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SwitchStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref SwitchStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛSymbol {
@@ -3159,34 +3158,34 @@ partial class astᴛSymbol {
 partial class astᴛSyntaxList {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SyntaxList node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SyntaxList> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SyntaxList> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SyntaxList> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛSyntheticExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SyntheticExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref SyntheticExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SyntheticExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SyntheticExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SyntheticExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛSyntheticReferenceExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref SyntheticReferenceExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<SyntheticReferenceExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<SyntheticReferenceExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<SyntheticReferenceExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref SyntheticReferenceExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛTaggedTemplateExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TaggedTemplateExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TaggedTemplateExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TaggedTemplateExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TaggedTemplateExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TaggedTemplateExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTemplateExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TemplateExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TemplateExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TemplateExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TemplateExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TemplateExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛTemplateHead {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TemplateHead node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TemplateHead> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TemplateHead> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTemplateLiteralLikeNodeBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<LiteralLikeNodeBase> LiteralLikeData(this ж<TemplateLiteralLikeNodeBase> Ꮡnode) => ast_package.LiteralLikeData⁔(Ꮡnode);
@@ -3195,50 +3194,50 @@ partial class astᴛTemplateLiteralLikeNodeBase {
 partial class astᴛTemplateLiteralTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TemplateLiteralTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TemplateLiteralTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TemplateLiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TemplateLiteralTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTemplateLiteralTypeSpan {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TemplateLiteralTypeSpan node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TemplateLiteralTypeSpan> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TemplateLiteralTypeSpan> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TemplateLiteralTypeSpan> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTemplateMiddle {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TemplateMiddle node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TemplateMiddle> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TemplateMiddle> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTemplateSpan {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TemplateSpan node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TemplateSpan> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TemplateSpan> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TemplateSpan> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TemplateSpan node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛTemplateTail {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TemplateTail node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TemplateTail> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TemplateTail> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛThisTypeNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ThisTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ThisTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛThrowStatement {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref ThrowStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref ThrowStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<ThrowStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<ThrowStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref ThrowStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<ThrowStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref ThrowStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛToken {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref Token node) => ast_package.computeSubtreeFacts⁔(ref node);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<Token> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<Token> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTryStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TryStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TryStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TryStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TryStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TryStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛTupleTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TupleTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TupleTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TupleTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TupleTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTypeAliasDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeAliasDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
@@ -3251,44 +3250,44 @@ partial class astᴛTypeAssertion {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref TypeAssertion node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeAssertion node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypeAssertion> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypeAssertion> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypeAssertion> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTypeLiteralNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeLiteralNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypeLiteralNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypeLiteralNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypeLiteralNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTypeOfExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeOfExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref TypeOfExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypeOfExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypeOfExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TypeOfExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypeOfExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref TypeOfExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛTypeOperatorNode {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeOperatorNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref TypeOperatorNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypeOperatorNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypeOperatorNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypeOperatorNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTypeParameterDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeParameterDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypeParameterDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypeParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypeParameterDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref TypeParameterDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛTypePredicateNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypePredicateNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypePredicateNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypePredicateNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypePredicateNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTypeQueryNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeQueryNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypeQueryNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypeQueryNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypeQueryNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTypeReferenceNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref TypeReferenceNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<TypeReferenceNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<TypeReferenceNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<TypeReferenceNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛTypeSyntaxBase {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref TypeSyntaxBase node) => ast_package.computeSubtreeFacts⁔(ref node);
@@ -3297,13 +3296,13 @@ partial class astᴛTypeSyntaxBase {
 partial class astᴛUnionTypeNode {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref UnionTypeNode node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<UnionTypeNode> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<UnionTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<UnionTypeNode> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛVariableDeclaration {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref VariableDeclaration node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref VariableDeclaration node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<VariableDeclaration> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<VariableDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<VariableDeclaration> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<DeclarationName> Name(this ref VariableDeclaration node) => ast_package.Name⁔(ref node);
 }
 partial class astᴛVariableDeclarationList {
@@ -3311,37 +3310,37 @@ partial class astᴛVariableDeclarationList {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts propagateSubtreeFacts(this ref VariableDeclarationList node) => ast_package.propagateSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref VariableDeclarationList node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<VariableDeclarationList> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<VariableDeclarationList> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<VariableDeclarationList> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛVariableStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref VariableStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref VariableStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<VariableStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<VariableStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<VariableStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛVoidExpression {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref VoidExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool ForEachChild(this ref VoidExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<VoidExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<VoidExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref VoidExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<VoidExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static SubtreeFacts computeSubtreeFacts(this ref VoidExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛWhileStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref WhileStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<WhileStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<WhileStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<WhileStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref WhileStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛWithStatement {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref WithStatement node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<WithStatement> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<WithStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<WithStatement> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref WithStatement node) => ast_package.computeSubtreeFacts⁔(ref node);
 }
 partial class astᴛYieldExpression {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static SubtreeFacts computeSubtreeFacts(this ref YieldExpression node) => ast_package.computeSubtreeFacts⁔(ref node);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ForEachChild(this ref YieldExpression node, Visitor v) => ast_package.ForEachChild⁔(ref node, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> VisitEachChild(this ж<YieldExpression> Ꮡnode, ж<NodeVisitor> Ꮡv) => ast_package.VisitEachChild⁔(Ꮡnode, Ꮡv);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Node> Clone(this ж<YieldExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static ж<Node> Clone(this ж<YieldExpression> Ꮡnode, NodeFactoryCoercible f) => ast_package.Clone⁔(Ꮡnode, f);
 }
 partial class astᴛhasFileNameImpl {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string FileName(this ref hasFileNameImpl h) => ast_package.FileName⁔(ref h);

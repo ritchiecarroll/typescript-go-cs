@@ -95,7 +95,7 @@ using System.Runtime.CompilerServices;
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/typeacquisition.go", "typeacquisition.cs", "AA0YsoKUgqY=", "", "", "25=Equal/1/2/1,Equal/2/2/2")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/version.go", "version.cs", "AAgUgraCgoKCgpSUlIKUpoI=", "", "", "14=Invoke/1/1/15")]
 [assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/watchoptions.go", "watchoptions.cs", "ACpeooKClA==")]
-[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/workgroup.go", "workgroup.cs", "ABAogoKUAAcQlIKCpoK4goKCAAcQlKKCpoKCgpSCgoKCgpS4ooKCgpSCgoKCAAcUgoIABRCihIKElLqC", "39-41:1;109-117:1;112-115:1.1", "", "", "", "110:61,111:13")]
+[assembly: GoPositionMap("github.com/microsoft/TypeScript/tsc@/internal/core/workgroup.go", "workgroup.cs", "ABAogoKUAAcQlKKCpoK4goKCAAcQlKKCpoKCgpSCgoKCgpS4ooKCgpSCgoKCAAcUgoIABRCihIKElLqC", "39-41:1;109-117:1;112-115:1.1", "", "", "", "112:61,113:13")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.microsoft.TypeScript.tsc.@internal;
@@ -341,8 +341,8 @@ partial class coreᴛTextRange {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Intersects(this TextRange t, TextRange t2) => core_package.Intersects⁔(t, t2);
 }
 partial class coreᴛThrottleGroup {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Go(this ж<ThrottleGroup> Ꮡtg, Func<error> fn) => core_package.Go⁔(Ꮡtg, fn);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Wait(this ref ThrottleGroup tg) => core_package.Wait⁔(ref tg);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static void Go(this ж<ThrottleGroup> Ꮡtg, Func<error> fn) => core_package.Go⁔(Ꮡtg, fn);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Wait(this ref ThrottleGroup tg) => core_package.Wait⁔(ref tg);
 }
 partial class coreᴛTristate {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsTrue(this Tristate t) => core_package.IsTrue⁔(t);

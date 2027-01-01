@@ -198,7 +198,7 @@ internal static nint Pos⁔(/*this*/ ref Node n) { return n.Loc.Pos(); }
 internal static nint End⁔(/*this*/ ref Node n) { return n.Loc.End(); }
 internal static iter.Seq<ж<Node>> IterChildren⁔(/*this*/ ж<Node> Ꮡn) {
     return [GoFunc("(*Node).IterChildren.func1")] (Func<ж<Node>, bool> yield) => {
-        Ꮡn.Value.ForEachChild([GoFunc("(*Node).IterChildren.func1.1")] (ж<Node> child) => !yield(child));
+        Ꮡn.ForEachChild([GoFunc("(*Node).IterChildren.func1.1")] (ж<Node> child) => !yield(child));
     };
 }
 internal static partial ж<Node> Clone⁔(/*this*/ ref Node n, NodeFactoryCoercible f) { return n.data.Clone(f); }
@@ -1938,10 +1938,12 @@ internal static slice<ж<Node>> EagerJSDoc⁔(/*this*/ ж<Node> Ꮡnode, ж<Sour
 }
 
 internal static partial SubtreeFacts subtreeFactsWorker⁔(/*this*/ ж<CompositeBase> Ꮡnode, nodeData self) {
-    var facts = (SubtreeFacts)Ꮡnode.Ꮡfacts.Load();
+    ref var node = ref Ꮡnode.DerefOrNull();
+
+    var facts = (SubtreeFacts)node.facts.Load();
     if ((SubtreeFacts)(facts & SubtreeFactsComputed) == 0) {
         facts |= (SubtreeFacts)((SubtreeFacts)(self.computeSubtreeFacts() | SubtreeFactsComputed));
-        Ꮡnode.Ꮡfacts.Store((uint32)facts);
+        node.facts.Store((uint32)facts);
     }
     return (SubtreeFacts)(facts & ~SubtreeFactsComputed);
 }
@@ -2596,7 +2598,7 @@ public static T GetOrComputeSourceFileData<T>(ж<SourceFile> @file, ж<SourceFil
     var cell = getSourceFileDataCell(@file, key);
     var cellʗ1 = cell;
     cell.Ꮡonce.Do([GoFunc("GetOrComputeSourceFileData[...].func1")] () => {
-        cellʗ1.value = compute(@file);
+        assign(ref cellʗ1.value, compute(@file));
     });
     return cell.value.ΔCopy();
 }
@@ -3041,7 +3043,7 @@ internal static map<@string, nint> GetNameTable⁔(/*this*/ ж<SourceFile> Ꮡfi
             }
             return false;
         };
-        Ꮡfile.Value.ForEachChild((Ꮡwalk.ValueSlot is {} fnᴛ3 ? new Visitor(fnᴛ3) : null));
+        Ꮡfile.ForEachChild((Ꮡwalk.ValueSlot is {} fnᴛ3 ? new Visitor(fnᴛ3) : null));
 
         Ꮡfile.Value.nameTable = nameTable;
     });
@@ -3049,14 +3051,14 @@ internal static map<@string, nint> GetNameTable⁔(/*this*/ ж<SourceFile> Ꮡfi
 }
 
 internal static bool IsBound⁔(/*this*/ ж<SourceFile> Ꮡnode) {
-    return Ꮡnode.ᏑisBound.Load();
+    return Ꮡnode.isBound.Load();
 }
 
 internal static ж<PositionMap> GetPositionMap⁔(/*this*/ ж<SourceFile> Ꮡfile) {
     ref var @file = ref Ꮡfile.DerefOrNull();
 
     Ꮡfile.ᏑpositionMapOnce.Do([GoFunc("(*SourceFile).GetPositionMap.func1")] () => {
-        Ꮡfile.Value.positionMap = ComputePositionMap(Ꮡfile.Value.Text());
+        Ꮡfile.Value.positionMap = ComputePositionMap(Ꮡfile.Text());
     });
     return @file.positionMap;
 }
@@ -3064,7 +3066,7 @@ internal static ж<PositionMap> GetPositionMap⁔(/*this*/ ж<SourceFile> Ꮡfil
 internal static void BindOnce⁔(/*this*/ ж<SourceFile> Ꮡnode, Action bind) {
     Ꮡnode.ᏑbindOnce.Do([GoFunc("(*SourceFile).BindOnce.func1")] () => {
         bind();
-        Ꮡnode.ᏑisBound.Store(true);
+        Ꮡnode.isBound.Store(true);
     });
 }
 

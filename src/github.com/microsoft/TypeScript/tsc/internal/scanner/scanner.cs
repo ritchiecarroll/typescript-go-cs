@@ -2869,7 +2869,7 @@ scan:
 
                     if (collecting) {
                         if (hasPendingCommentRange) {
-                            if (!yield(f.Value.NewCommentRange(pendingKind, pendingPos, pendingEnd, pendingHasTrailingNewLine))) {
+                            if (!yield(f.NewCommentRange(pendingKind, pendingPos, pendingEnd, pendingHasTrailingNewLine))) {
                                 return;
                             }
                         }
@@ -2901,7 +2901,7 @@ continue_scan:;
 break_scan:;
 
         if (hasPendingCommentRange) {
-            yield(f.Value.NewCommentRange(pendingKind, pendingPos, pendingEnd, pendingHasTrailingNewLine));
+            yield(f.NewCommentRange(pendingKind, pendingPos, pendingEnd, pendingHasTrailingNewLine));
         }
     };
 }

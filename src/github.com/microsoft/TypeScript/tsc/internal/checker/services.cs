@@ -640,7 +640,7 @@ internal static ж<ast.Symbol> getLocalSymbolForExportSpecifier⁔(/*this*/ ж<C
 internal static bool isExportSpecifierAlias(ж<ast.Identifier> referenceLocation, ж<ast.ExportSpecifier> ᏑexportSpecifier) {
     ref var exportSpecifier = ref ᏑexportSpecifier.DerefOrNull();
 
-    debug.Assert(exportSpecifier.PropertyName == referenceLocation.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode() || exportSpecifier.Name() == referenceLocation.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), "referenceLocation is not export specifier name or property name");
+    debug.Assert(((referenceLocation.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) is var evalᴛ1 && exportSpecifier.PropertyName == evalᴛ1) || exportSpecifier.Name() == referenceLocation.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode(), "referenceLocation is not export specifier name or property name");
     var propertyName = exportSpecifier.PropertyName;
     if (propertyName != nil) {
         return propertyName == referenceLocation.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
@@ -1103,7 +1103,7 @@ internal static bool IsLibSymbolForHoverVerbosity⁔(/*this*/ ref Checker c, ж<
     }
     foreach (var (_, decl) in range(symbol.Declarations)) {
         var sf = ast.GetSourceFileOfNode(decl);
-        if (sf != nil && c.program.IsSourceFileDefaultLibrary(sf.Path())) {
+        if (sf != nil && ((sf.Path()) is var evalᴛ1 && c.program.IsSourceFileDefaultLibrary(evalᴛ1))) {
             return true;
         }
     }

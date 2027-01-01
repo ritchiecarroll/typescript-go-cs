@@ -11,8 +11,8 @@ test, with native `go test` on the same machine. The module is trimmed to the pa
 Both sides are built with the tags `purego`, `math_big_pure_go`, `safe` and `noasm`. A count is every result
 `go test` reports, tests and subtests together.
 
-The linux/amd64 numbers are measured on 2026-12-26 at go2cs commit `a6dc9887b8` (release 1.26.12.1),
-built from source, with Go 1.26.12. The windows/amd64 numbers are older: go2cs master at `4a56f17a3a`, with Go 1.26.11,
+The linux/amd64 numbers are measured on 2027-01-01 with the go2cs 1.26.12.3 tool, built against that release's
+source tree (commit `f23b0523c3`), with Go 1.26.12. The windows/amd64 numbers are older: go2cs master at `4a56f17a3a`, with Go 1.26.11,
 and they have not been measured again. Both use the .NET 10 SDK and a Release build (tiered JIT off), at TypeScript
 commit `ba29a562991ceb942481e2a00810b4e5e4062e52`.
 These four packages need no change to TypeScript's source. On linux/amd64 the packages are converted with
@@ -22,13 +22,13 @@ with -trimpath", which native `go test -trimpath` also does.
 
 ### linux/amd64
 
-<!-- Source: 2026-12-26 run at a6dc9887b8. go2cs -tests -recurse -test-action all -test-timeout 30m over the trimmed
+<!-- Source: 2027-01-01 run with the published go2cs 1.26.12.3 tool, -go2cspath the tree at f23b0523c3. go2cs -tests -recurse -test-action all -test-timeout 30m over the trimmed
      module (66 module packages), default tags purego,math_big_pure_go,safe,noasm, with -trimpath=false and tsc/testdata
      copied into the module. Each package's go2cs_test_comparison.json reads status
      validated, matched true, errors 0, disclosed 0. Native side: go test -json -count=1 with the same tags and
      -run '^Test'. Exclusions (benchmarks and the one fuzz target): ast 7, checker 1, parser 2, scanner 0. -->
 
-| Package | Native `go test` | Converted, at `a6dc9887b8` | Status |
+| Package | Native `go test` | Converted, at `f23b0523c3` | Status |
 |:--|:--|:--|:--|
 | `internal/scanner` | 16 pass | 16 pass | **matches** |
 | `internal/parser` | 7 pass | 7 pass | **matches** |

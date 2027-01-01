@@ -94,7 +94,7 @@ public static slice<U> Map<T, U>(slice<T> Δslice, Func<T, U> f) {
     }
     var result = new slice<U>(len(Δslice));
     foreach (var (i, value) in range(Δslice)) {
-        result[i] = f(value);
+        assign(ref result[i], f(value));
     }
     return result;
 }
@@ -109,7 +109,7 @@ public static (slice<U>, error) TryMap<T, U>(slice<T> Δslice, Func<T, (U, error
         if (err != nil) {
             return (default, err);
         }
-        result[i] = mapped.ΔCopy();
+        assign(ref result[i], mapped);
     }
     return (result, default);
 }
@@ -120,7 +120,7 @@ public static slice<U> MapIndex<T, U>(slice<T> Δslice, Func<T, nint, U> f) {
     }
     var result = new slice<U>(len(Δslice));
     foreach (var (i, value) in range(Δslice)) {
-        result[i] = f(value, i);
+        assign(ref result[i], f(value, i));
     }
     return result;
 }
@@ -167,9 +167,9 @@ public static slice<T> SameMap<T>(slice<T> Δslice, Func<T, T> f) {
         if (!AreEqual(mapped, value)) {
             var result = new slice<T>(len(Δslice));
             copy(result, Δslice.slice(0, i));
-            result[i] = mapped.ΔCopy();
+            assign(ref result[i], mapped);
             for (nint j = i + 1; j < len(Δslice); j++) {
-                result[j] = f(Δslice[j]);
+                assign(ref result[j], f(Δslice[j]));
             }
             return result;
         }
@@ -185,9 +185,9 @@ public static slice<T> SameMapIndex<T>(slice<T> Δslice, Func<T, nint, T> f) {
         if (!AreEqual(mapped, value)) {
             var result = new slice<T>(len(Δslice));
             copy(result, Δslice.slice(0, i));
-            result[i] = mapped.ΔCopy();
+            assign(ref result[i], mapped);
             for (nint j = i + 1; j < len(Δslice); j++) {
-                result[j] = f(Δslice[j], j);
+                assign(ref result[j], f(Δslice[j], j));
             }
             return result;
         }
@@ -304,7 +304,7 @@ public static T FirstOrNilSeq<T>(iter.Seq<T> seq) {
         nint nextᴛ1 = default;
         seq([GoFunc("FirstOrNilSeq[...]-range1")] (T value) => {
             rangeᴛ1.Enter();
-            Ꮡretᴛ1.ValueSlot = value.ΔCopy();
+            assign(ref Ꮡretᴛ1.ValueSlot, value);
             nextᴛ1 = -1;
             return rangeᴛ1.Break();
         });
@@ -386,7 +386,7 @@ public static slice<T> ReplaceElement<T>(slice<T> Δslice, nint i, T t) {
     t = t.ΔCopy();
 
     var result = slices.Clone<slice<T>, T>(Δslice);
-    result[i] = t.ΔCopy();
+    assign(ref result[i], t);
     return result;
 }
 
@@ -439,7 +439,7 @@ public static Func<T> Memoize<T>(Func<T> create) {
     ref var value = ref heap(builtin.GoZero<T>(), out var Ꮡvalue);
     return [GoFunc("Memoize[...].func1")] () => {
         if (create != nil) {
-            Ꮡvalue.ValueSlot = create();
+            assign(ref Ꮡvalue.ValueSlot, create());
             create = default;
         }
         return Ꮡvalue.ValueSlot.ΔCopy();
@@ -634,7 +634,7 @@ public static T GetSpellingSuggestionWithMaxCandidateCount<T>(@string name, iter
 
 internal static T getSpellingSuggestion<T>(@string name, iter.Seq<T> candidates, Func<T, @string> getName, Func<T, T, nint> compare, nint maxCandidates) { ref var retᴛ1 = ref heap(builtin.GoZero<T>(), out var Ꮡretᴛ1); GoFrame ᒐ = default; try {
     var runeName = slice<rune>(name);
-    nint maximumLengthDifference = max(2, (nint)((float64)len(runeName) * 0.34D));
+    nint maximumLengthDifference = max(2, trunc<nint>((float64)len(runeName) * 0.34D));
     var bestDistance = math.Floor((float64)len(runeName) * 0.4D) + 0.9D;
     var buffers = ᏑlevenshteinBuffersPool.Get()._<ж<levenshteinBuffers>>();
     defer(ᏑlevenshteinBuffersPool.Put, buffers.OrTypedNil(), ref ᒐ);
@@ -652,7 +652,7 @@ internal static T getSpellingSuggestion<T>(@string name, iter.Seq<T> candidates,
         checkedCandidates++;
         if (maxCandidates > 0 && checkedCandidates > maxCandidates) {
             T zero = builtin.GoZero<T>();
-            Ꮡretᴛ1.ValueSlot = zero.ΔCopy();
+            assign(ref Ꮡretᴛ1.ValueSlot, zero);
             nextᴛ1 = -1;
             return rangeᴛ1.Break();
         }
@@ -673,10 +673,10 @@ internal static T getSpellingSuggestion<T>(@string name, iter.Seq<T> candidates,
             debug.Assert(distance <= bestDistance);
             if (distance < bestDistance) {
                 bestDistance = distance;
-                ᏑbestCandidate.ValueSlot = candidate.ΔCopy();
+                assign(ref ᏑbestCandidate.ValueSlot, candidate);
                 hasBest = true;
             } else if (!hasBest || compare(candidate, ᏑbestCandidate.ValueSlot) < 0) {
-                ᏑbestCandidate.ValueSlot = candidate.ΔCopy();
+                assign(ref ᏑbestCandidate.ValueSlot, candidate);
                 hasBest = true;
             }
         }
@@ -717,8 +717,8 @@ internal static float64 levenshteinWithMax(ref levenshteinBuffers buffers, slice
     }
     for (nint i = 1; i <= len(s1); i++) {
         var c1 = s1[i - 1];
-        nint minJ = max((nint)math.Ceil((float64)i - maxValue), 1);
-        nint maxJ = min((nint)math.Floor(maxValue + (float64)i), len(s2));
+        nint minJ = max(trunc<nint>(math.Ceil((float64)i - maxValue)), 1);
+        nint maxJ = min(trunc<nint>(math.Floor(maxValue + (float64)i)), len(s2));
         var colMin = (float64)i;
         current[0] = colMin;
         for (nint j = 1; j < minJ; j++) {

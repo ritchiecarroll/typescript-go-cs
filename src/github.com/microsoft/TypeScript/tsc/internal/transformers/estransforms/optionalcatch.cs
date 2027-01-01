@@ -31,9 +31,16 @@ internal static partial ж<ast.Node> visitCatchClause⁔(/*this*/ ref optionalCa
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if (node.VariableDeclaration == nil) {
-        return ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCatchClause(
-            ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(ch.Transformer.Factory().NewTempVariable(), nil, nil, nil),
-            ch.Transformer.Visitor().Visit(node.Block));
+        var evalᴛ1 = ch.Transformer.Factory();
+        var evalᴛ2 = ch.Transformer.Factory();
+        var evalᴛ3 = ch.Transformer.Factory();
+        var evalᴛ4 = evalᴛ3.NewTempVariable();
+        var evalᴛ5 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(evalᴛ4, nil, nil, nil);
+        var evalᴛ6 = ch.Transformer.Visitor();
+        var evalᴛ7 = evalᴛ6.Visit(node.Block);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewCatchClause(
+            evalᴛ5,
+            evalᴛ7);
     }
     return ch.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.CatchClause.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 }

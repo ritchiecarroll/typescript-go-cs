@@ -256,7 +256,8 @@ internal static void createCheckers⁔(/*this*/ ж<checkerPool> Ꮡp) {
                 if (Ꮡp.Value.tracing != nil) {
                     tracer = checker.NewTracer(Ꮡp.Value.tracing, i);
                 }
-                (Ꮡp.Value.checkers[i], Ꮡp.Value.locks[i]) = checker.NewChecker(new ProgramжProgram(Ꮡp.Value.program), tracer);
+                var (ᴛ1, ᴛ2) = checker.NewChecker(new ProgramжProgram(Ꮡp.Value.program), tracer);
+                (Ꮡp.Value.checkers[i], Ꮡp.Value.locks[i]) = (ᴛ1, ᴛ2);
             });
         }
 
@@ -289,7 +290,7 @@ internal static void createCheckers⁔(/*this*/ ж<checkerPool> Ꮡp) {
                 }
             }
             var fileWeights = getCheckerAssociationWeights(baseWeights, importCounts);
-            var adjacentFiles = Ꮡp.Value.getImportAdjacency();
+            var adjacentFiles = Ꮡp.getImportAdjacency();
             var fileOrder = getCheckerAssociationOrder(fileWeights, isDeclarationFile, policy.prioritizeSourceFiles);
             associations = getCheckerAssociationsInOrder(fileWeights, adjacentFiles, fileOrder, checkerCount, policy.balancePenaltyMultiplier);
         }

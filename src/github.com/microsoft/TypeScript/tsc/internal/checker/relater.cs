@@ -233,13 +233,13 @@ internal static bool isSimpleTypeRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type
     if ((TypeFlags)(s & TypeFlagsStringLike) != 0 && (TypeFlags)(t & TypeFlagsString) != 0) {
         return true;
     }
-    if ((TypeFlags)(s & TypeFlagsStringLiteral) != 0 && (TypeFlags)(s & TypeFlagsEnumLiteral) != 0 && (TypeFlags)(t & TypeFlagsStringLiteral) != 0 && (TypeFlags)(t & TypeFlagsEnumLiteral) == 0 && AreEqual(source.AsLiteralType().value, target.AsLiteralType().value)) {
+    if ((TypeFlags)(s & TypeFlagsStringLiteral) != 0 && (TypeFlags)(s & TypeFlagsEnumLiteral) != 0 && (TypeFlags)(t & TypeFlagsStringLiteral) != 0 && (TypeFlags)(t & TypeFlagsEnumLiteral) == 0 && ((source.AsLiteralType()) is var evalᴛ1 && (target.AsLiteralType()) is var evalᴛ2 && AreEqual(evalᴛ1.value, evalᴛ2.value))) {
         return true;
     }
     if ((TypeFlags)(s & TypeFlagsNumberLike) != 0 && (TypeFlags)(t & TypeFlagsNumber) != 0) {
         return true;
     }
-    if ((TypeFlags)(s & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(s & TypeFlagsEnumLiteral) != 0 && (TypeFlags)(t & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(t & TypeFlagsEnumLiteral) == 0 && AreEqual(source.AsLiteralType().value, target.AsLiteralType().value)) {
+    if ((TypeFlags)(s & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(s & TypeFlagsEnumLiteral) != 0 && (TypeFlags)(t & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(t & TypeFlagsEnumLiteral) == 0 && ((source.AsLiteralType()) is var evalᴛ3 && (target.AsLiteralType()) is var evalᴛ4 && AreEqual(evalᴛ3.value, evalᴛ4.value))) {
         return true;
     }
     if ((TypeFlags)(s & TypeFlagsBigIntLike) != 0 && (TypeFlags)(t & TypeFlagsBigInt) != 0) {
@@ -258,7 +258,7 @@ internal static bool isSimpleTypeRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type
         if ((TypeFlags)(s & TypeFlagsUnion) != 0 && (TypeFlags)(t & TypeFlagsUnion) != 0 && Ꮡc.isEnumTypeRelatedTo(source.symbol, target.symbol, errorReporter)) {
             return true;
         }
-        if ((TypeFlags)(s & TypeFlagsLiteral) != 0 && (TypeFlags)(t & TypeFlagsLiteral) != 0 && AreEqual(source.AsLiteralType().value, target.AsLiteralType().value) && Ꮡc.isEnumTypeRelatedTo(source.symbol, target.symbol, errorReporter)) {
+        if ((TypeFlags)(s & TypeFlagsLiteral) != 0 && (TypeFlags)(t & TypeFlagsLiteral) != 0 && ((source.AsLiteralType()) is var evalᴛ5 && (target.AsLiteralType()) is var evalᴛ6 && AreEqual(evalᴛ5.value, evalᴛ6.value)) && Ꮡc.isEnumTypeRelatedTo(source.symbol, target.symbol, errorReporter)) {
             return true;
         }
     }
@@ -278,7 +278,7 @@ internal static bool isSimpleTypeRelatedTo⁔(/*this*/ ж<Checker> Ꮡc, ж<Type
         if ((TypeFlags)(s & TypeFlagsNumber) != 0 && ((TypeFlags)(t & TypeFlagsEnum) != 0 || (TypeFlags)(t & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(t & TypeFlagsEnumLiteral) != 0)) {
             return true;
         }
-        if ((TypeFlags)(s & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(s & TypeFlagsEnumLiteral) == 0 && ((TypeFlags)(t & TypeFlagsEnum) != 0 || (TypeFlags)(t & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(t & TypeFlagsEnumLiteral) != 0 && AreEqual(source.AsLiteralType().value, target.AsLiteralType().value))) {
+        if ((TypeFlags)(s & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(s & TypeFlagsEnumLiteral) == 0 && ((TypeFlags)(t & TypeFlagsEnum) != 0 || (TypeFlags)(t & TypeFlagsNumberLiteral) != 0 && (TypeFlags)(t & TypeFlagsEnumLiteral) != 0 && ((source.AsLiteralType()) is var evalᴛ7 && (target.AsLiteralType()) is var evalᴛ8 && AreEqual(evalᴛ7.value, evalᴛ8.value)))) {
             return true;
         }
         if (Ꮡc.isUnknownLikeUnionType(Ꮡtarget)) {
@@ -648,7 +648,7 @@ internal static partial bool elaborateElement⁔(/*this*/ ж<Checker> Ꮡc, ж<T
     var issuedElaboration = false;
     if (targetProp == nil) {
         var indexInfo = Ꮡc.getApplicableIndexInfo(Ꮡtarget, ᏑnameType);
-        if (indexInfo != nil && indexInfo.declaration != nil && !c.program.IsSourceFileDefaultLibrary(ast.GetSourceFileOfNode(indexInfo.declaration).Path())) {
+        if (indexInfo != nil && indexInfo.declaration != nil && ((ast.GetSourceFileOfNode(indexInfo.declaration)) is var evalᴛ5 && (evalᴛ5.Path()) is var evalᴛ6 && !c.program.IsSourceFileDefaultLibrary(evalᴛ6))) {
             issuedElaboration = true;
             diagnostic.AddRelatedInfo(createDiagnosticForNode(indexInfo.declaration, diagnostics.The_expected_type_comes_from_this_index_signature));
         }
@@ -663,11 +663,11 @@ internal static partial bool elaborateElement⁔(/*this*/ ж<Checker> Ꮡc, ж<T
         if (propertyName == ""u8 || (TypeFlags)(nameType.flags & TypeFlagsUniqueESSymbol) != 0) {
             propertyName = Ꮡc.TypeToString(ᏑnameType);
         }
-        var evalᴛ5 = ast.GetSourceFileOfNode(targetNode);
-        var evalᴛ6 = evalᴛ5.Path();
-        if (!c.program.IsSourceFileDefaultLibrary(evalᴛ6)) {
-            var evalᴛ7 = Ꮡc.TypeToString(Ꮡtarget);
-            diagnostic.AddRelatedInfo(createDiagnosticForNode(targetNode, diagnostics.The_expected_type_comes_from_property_0_which_is_declared_here_on_type_1, propertyName, evalᴛ7));
+        var evalᴛ7 = ast.GetSourceFileOfNode(targetNode);
+        var evalᴛ8 = evalᴛ7.Path();
+        if (!c.program.IsSourceFileDefaultLibrary(evalᴛ8)) {
+            var evalᴛ9 = Ꮡc.TypeToString(Ꮡtarget);
+            diagnostic.AddRelatedInfo(createDiagnosticForNode(targetNode, diagnostics.The_expected_type_comes_from_property_0_which_is_declared_here_on_type_1, propertyName, evalᴛ9));
         }
     }
     Ꮡc.reportDiagnostic(diagnostic, diagnosticOutput);
@@ -2714,7 +2714,7 @@ internal static Ternary isRelatedToEx⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡ
         return TernaryTrue;
     }
     if ((TypeFlags)(originalSource.flags & TypeFlagsObject) != 0 && (TypeFlags)(originalTarget.flags & TypeFlagsPrimitive) != 0) {
-        if (r.relation == r.c.comparableRelation && (TypeFlags)(originalTarget.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(ᏑoriginalTarget, ᏑoriginalSource, r.relation, default) || r.c.isSimpleTypeRelatedTo(ᏑoriginalSource, ᏑoriginalTarget, r.relation, ((core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default))) is {} fnᴛ1 ? new ErrorReporter(fnᴛ1) : null))) {
+        if (r.relation == r.c.comparableRelation && (TypeFlags)(originalTarget.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(ᏑoriginalTarget, ᏑoriginalSource, r.relation, default) || ((core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default))) is var evalᴛ1 && r.c.isSimpleTypeRelatedTo(ᏑoriginalSource, ᏑoriginalTarget, r.relation, (evalᴛ1 is {} fnᴛ1 ? new ErrorReporter(fnᴛ1) : null)))) {
             return TernaryTrue;
         }
         if (reportErrors) {
@@ -2760,7 +2760,7 @@ internal static Ternary isRelatedToEx⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡ
             }
         }
     }
-    if (r.relation == r.c.comparableRelation && (TypeFlags)(target.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(target, source, r.relation, default) || r.c.isSimpleTypeRelatedTo(source, target, r.relation, ((core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default))) is {} fnᴛ2 ? new ErrorReporter(fnᴛ2) : null))) {
+    if (r.relation == r.c.comparableRelation && (TypeFlags)(target.flags & TypeFlagsNever) == 0 && r.c.isSimpleTypeRelatedTo(target, source, r.relation, default) || ((core.IfElse<Actionꓸꓸꓸ<ж<diagnostics.Message>, any>>(reportErrors, Ꮡr.reportError, (Actionꓸꓸꓸ<ж<diagnostics.Message>, any>)(default))) is var evalᴛ2 && r.c.isSimpleTypeRelatedTo(source, target, r.relation, (evalᴛ2 is {} fnᴛ2 ? new ErrorReporter(fnᴛ2) : null)))) {
         return TernaryTrue;
     }
     if ((TypeFlags)(source.flags & TypeFlagsStructuredOrInstantiable) != 0 || (TypeFlags)(target.flags & TypeFlagsStructuredOrInstantiable) != 0) {
@@ -2777,10 +2777,10 @@ internal static Ternary isRelatedToEx⁔(/*this*/ ж<Relater> Ꮡr, ж<Type> Ꮡ
         var isComparingJsxAttributes = (ObjectFlags)(source.objectFlags & ObjectFlagsJsxAttributes) != 0;
         if (isPerformingCommonPropertyChecks && !r.c.hasCommonProperties(source, target, isComparingJsxAttributes)) {
             if (reportErrors) {
-                var evalᴛ1 = core.IfElse(originalSource.alias != nil, ᏑoriginalSource, source);
-                @string sourceString = r.c.TypeToString(evalᴛ1);
-                var evalᴛ2 = core.IfElse(originalTarget.alias != nil, ᏑoriginalTarget, target);
-                @string targetString = r.c.TypeToString(evalᴛ2);
+                var evalᴛ3 = core.IfElse(originalSource.alias != nil, ᏑoriginalSource, source);
+                @string sourceString = r.c.TypeToString(evalᴛ3);
+                var evalᴛ4 = core.IfElse(originalTarget.alias != nil, ᏑoriginalTarget, target);
+                @string targetString = r.c.TypeToString(evalᴛ4);
                 var calls = r.c.getSignaturesOfType(source, SignatureKindCall);
                 var constructs = r.c.getSignaturesOfType(source, SignatureKindConstruct);
                 if (len(calls) > 0 && Ꮡr.isRelatedTo(r.c.getReturnTypeOfSignature(calls[0]), target, RecursionFlagsSource, false) != TernaryFalse || len(constructs) > 0 && Ꮡr.isRelatedTo(r.c.getReturnTypeOfSignature(constructs[0]), target, RecursionFlagsSource, false) != TernaryFalse) {
@@ -3335,7 +3335,7 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
         }
         if (core.Some(variances, [GoFunc("(*Relater).structuredTypeRelatedToWorker.func1.1")] (VarianceFlags v) => (VarianceFlags)(v & VarianceFlagsAllowsStructuralFallback) != 0)) {
             ᏑoriginalErrorChain.ValueSlot = default;
-            Ꮡr.Value.restoreErrorState(saveErrorStateʗ1);
+            Ꮡr.restoreErrorState(saveErrorStateʗ1);
             return (TernaryFalse, false);
         }
         var allowStructuralFallback = Ꮡr.Value.c.hasCovariantVoidArgument(targetTypeArguments, variances);
@@ -3345,7 +3345,7 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
                 return (TernaryFalse, true);
             }
             ᏑoriginalErrorChain.ValueSlot = Ꮡr.Value.errorChain;
-            Ꮡr.Value.restoreErrorState(saveErrorStateʗ1);
+            Ꮡr.restoreErrorState(saveErrorStateʗ1);
         }
         return (TernaryFalse, false);
     }
@@ -3486,7 +3486,7 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
             return result;
         }
     }
-    if (isSingleElementGenericTupleType(Ꮡtarget) && (target.TargetTupleType().@readonly || r.c.isMutableArrayOrTuple(r.c.getBaseConstraintOrType(Ꮡsource)))) {
+    if (isSingleElementGenericTupleType(Ꮡtarget) && (target.TargetTupleType().@readonly || ((r.c.getBaseConstraintOrType(Ꮡsource)) is var evalᴛ29 && r.c.isMutableArrayOrTuple(evalᴛ29)))) {
         result = Ꮡr.isRelatedTo(Ꮡsource, r.c.getTypeArguments(Ꮡtarget)[0], RecursionFlagsTarget, false);
         if (result != TernaryFalse) {
             return result;
@@ -3497,8 +3497,8 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
         if ((ObjectFlags)(source.objectFlags & ObjectFlagsMapped) != 0 && source.AsMappedType().declaration.NameType == nil && Ꮡr.isRelatedTo(r.c.getIndexType(Ꮡtarget), r.c.getConstraintTypeFromMappedType(Ꮡsource), RecursionFlagsBoth, false) != TernaryFalse) {
             if ((MappedTypeModifiers)(getMappedTypeModifiers(Ꮡsource) & MappedTypeModifiersIncludeOptional) == 0) {
                 var templateType = r.c.getTemplateTypeFromMappedType(Ꮡsource);
-                var evalᴛ29 = r.c.getTypeParameterFromMappedType(Ꮡsource);
-                var indexedAccessType = r.c.getIndexedAccessType(Ꮡtarget, evalᴛ29);
+                var evalᴛ30 = r.c.getTypeParameterFromMappedType(Ꮡsource);
+                var indexedAccessType = r.c.getIndexedAccessType(Ꮡtarget, evalᴛ30);
                 result = Ꮡr.isRelatedTo(templateType, indexedAccessType, RecursionFlagsBoth, reportErrors);
                 if (result != TernaryFalse) {
                     return result;
@@ -3518,14 +3518,14 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
     }
     case {} when (TypeFlags)(target.flags & TypeFlagsIndexedAccess) != 0: {
         if ((TypeFlags)(source.flags & TypeFlagsIndexedAccess) != 0) {
-            var evalᴛ30 = source.AsIndexedAccessType();
-            var evalᴛ31 = target.AsIndexedAccessType();
-            result = Ꮡr.isRelatedTo(evalᴛ30.objectType, evalᴛ31.objectType, RecursionFlagsBoth, reportErrors);
+            var evalᴛ31 = source.AsIndexedAccessType();
+            var evalᴛ32 = target.AsIndexedAccessType();
+            result = Ꮡr.isRelatedTo(evalᴛ31.objectType, evalᴛ32.objectType, RecursionFlagsBoth, reportErrors);
             if (result != TernaryFalse) {
-                var evalᴛ32 = source.AsIndexedAccessType();
-                var evalᴛ33 = target.AsIndexedAccessType();
-                var evalᴛ34 = Ꮡr.isRelatedTo(evalᴛ32.indexType, evalᴛ33.indexType, RecursionFlagsBoth, reportErrors);
-                result &= (Ternary)(evalᴛ34);
+                var evalᴛ33 = source.AsIndexedAccessType();
+                var evalᴛ34 = target.AsIndexedAccessType();
+                var evalᴛ35 = Ꮡr.isRelatedTo(evalᴛ33.indexType, evalᴛ34.indexType, RecursionFlagsBoth, reportErrors);
+                result &= (Ternary)(evalᴛ35);
             }
             if (result != TernaryFalse) {
                 return result;
@@ -3579,8 +3579,8 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
         } else {
             var constraint = r.c.getSimplifiedTypeOrConstraint(targetType);
             if (constraint != nil) {
-                var evalᴛ35 = target.AsIndexType();
-                if (Ꮡr.isRelatedTo(Ꮡsource, r.c.getIndexTypeEx(constraint, (IndexFlags)(evalᴛ35.indexFlags | IndexFlagsNoReducibleCheck)), RecursionFlagsTarget, reportErrors) == TernaryTrue) {
+                var evalᴛ36 = target.AsIndexType();
+                if (Ꮡr.isRelatedTo(Ꮡsource, r.c.getIndexTypeEx(constraint, (IndexFlags)(evalᴛ36.indexFlags | IndexFlagsNoReducibleCheck)), RecursionFlagsTarget, reportErrors) == TernaryTrue) {
                     return TernaryTrue;
                 }
             } else if (r.c.isGenericMappedType(targetType)) {
@@ -3608,10 +3608,10 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
         }
         var c = target.AsConditionalType();
         if (c.root.inferTypeParameters == nil && !r.c.isDistributionDependent(c.root) && !((TypeFlags)(source.flags & TypeFlagsConditional) != 0 && source.AsConditionalType().root == c.root)) {
-            var evalᴛ36 = r.c.getPermissiveInstantiation(c.checkType);
-            var evalᴛ37 = r.c.getPermissiveInstantiation(c.extendsType);
-            var skipTrue = !r.c.isTypeAssignableTo(evalᴛ36, evalᴛ37);
-            var skipFalse = !skipTrue && r.c.isTypeAssignableTo(r.c.getRestrictiveInstantiation(c.checkType), r.c.getRestrictiveInstantiation(c.extendsType));
+            var evalᴛ37 = r.c.getPermissiveInstantiation(c.checkType);
+            var evalᴛ38 = r.c.getPermissiveInstantiation(c.extendsType);
+            var skipTrue = !r.c.isTypeAssignableTo(evalᴛ37, evalᴛ38);
+            var skipFalse = !skipTrue && ((r.c.getRestrictiveInstantiation(c.checkType)) is var evalᴛ39 && (r.c.getRestrictiveInstantiation(c.extendsType)) is var evalᴛ40 && r.c.isTypeAssignableTo(evalᴛ39, evalᴛ40));
             if (skipTrue) {
                 result = TernaryTrue;
             } else {
@@ -3621,9 +3621,9 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
                 if (skipFalse) {
                     result &= (Ternary)(TernaryTrue);
                 } else {
-                    var evalᴛ38 = r.c.getFalseTypeFromConditionalType(Ꮡtarget);
-                    var evalᴛ39 = Ꮡr.isRelatedToEx(Ꮡsource, evalᴛ38, RecursionFlagsTarget, false, nil, intersectionState);
-                    result &= (Ternary)(evalᴛ39);
+                    var evalᴛ41 = r.c.getFalseTypeFromConditionalType(Ꮡtarget);
+                    var evalᴛ42 = Ꮡr.isRelatedToEx(Ꮡsource, evalᴛ41, RecursionFlagsTarget, false, nil, intersectionState);
+                    result &= (Ternary)(evalᴛ42);
                 }
                 if (result != TernaryFalse) {
                     return result;
@@ -3635,17 +3635,17 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
     case {} when (TypeFlags)(target.flags & TypeFlagsTemplateLiteral) != 0: {
         if ((TypeFlags)(source.flags & TypeFlagsTemplateLiteral) != 0) {
             if (r.relation == r.c.comparableRelation) {
-                var evalᴛ40 = source.AsTemplateLiteralType();
-                var evalᴛ41 = target.AsTemplateLiteralType();
-                if (r.c.templateLiteralTypesDefinitelyUnrelated(evalᴛ40, evalᴛ41)) {
+                var evalᴛ43 = source.AsTemplateLiteralType();
+                var evalᴛ44 = target.AsTemplateLiteralType();
+                if (r.c.templateLiteralTypesDefinitelyUnrelated(evalᴛ43, evalᴛ44)) {
                     return TernaryFalse;
                 }
                 return TernaryTrue;
             }
             r.c.instantiateType(Ꮡsource, r.c.reportUnreliableMapper);
         }
-        var evalᴛ42 = target.AsTemplateLiteralType();
-        if (r.c.isTypeMatchedByTemplateLiteralType(Ꮡsource, evalᴛ42, new TypeComparer(Ꮡr.isRelatedToWorker))) {
+        var evalᴛ45 = target.AsTemplateLiteralType();
+        if (r.c.isTypeMatchedByTemplateLiteralType(Ꮡsource, evalᴛ45, new TypeComparer(Ꮡr.isRelatedToWorker))) {
             return TernaryTrue;
         }
         break;
@@ -3663,7 +3663,7 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
         var templateType = r.c.getTemplateTypeFromMappedType(Ꮡtarget);
         var modifiers = getMappedTypeModifiers(Ꮡtarget);
         if ((MappedTypeModifiers)(modifiers & MappedTypeModifiersExcludeOptional) == 0) {
-            if (!keysRemapped && (TypeFlags)(templateType.flags & TypeFlagsIndexedAccess) != 0 && templateType.AsIndexedAccessType().objectType == Ꮡsource && templateType.AsIndexedAccessType().indexType == r.c.getTypeParameterFromMappedType(Ꮡtarget)) {
+            if (!keysRemapped && (TypeFlags)(templateType.flags & TypeFlagsIndexedAccess) != 0 && templateType.AsIndexedAccessType().objectType == Ꮡsource && ((templateType.AsIndexedAccessType()) is var evalᴛ46 && (r.c.getTypeParameterFromMappedType(Ꮡtarget)) is var evalᴛ47 && evalᴛ46.indexType == evalᴛ47)) {
                 return TernaryTrue;
             }
             if (!r.c.isGenericMappedType(Ꮡsource)) {
@@ -3731,11 +3731,11 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
                 return result;
             }
             if (r.c.isMappedTypeGenericIndexedAccess(Ꮡsource)) {
-                var evalᴛ43 = source.AsIndexedAccessType();
-                var indexConstraint = r.c.getConstraintOfType(evalᴛ43.indexType);
+                var evalᴛ48 = source.AsIndexedAccessType();
+                var indexConstraint = r.c.getConstraintOfType(evalᴛ48.indexType);
                 if (indexConstraint != nil) {
-                    var evalᴛ44 = source.AsIndexedAccessType();
-                    result = Ꮡr.isRelatedTo(r.c.getIndexedAccessType(evalᴛ44.objectType, indexConstraint), Ꮡtarget, RecursionFlagsSource, reportErrors);
+                    var evalᴛ49 = source.AsIndexedAccessType();
+                    result = Ꮡr.isRelatedTo(r.c.getIndexedAccessType(evalᴛ49.objectType, indexConstraint), Ꮡtarget, RecursionFlagsSource, reportErrors);
                     if (result != TernaryFalse) {
                         return result;
                     }
@@ -3745,7 +3745,9 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
         break;
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsIndex) != 0: {
-        var isDeferredMappedIndex = r.c.shouldDeferIndexType(source.AsIndexType().target, source.AsIndexType().indexFlags) && (ObjectFlags)(source.AsIndexType().target.objectFlags & ObjectFlagsMapped) != 0;
+        var evalᴛ50 = source.AsIndexType();
+        var evalᴛ51 = source.AsIndexType();
+        var isDeferredMappedIndex = r.c.shouldDeferIndexType(evalᴛ50.target, evalᴛ51.indexFlags) && (ObjectFlags)(source.AsIndexType().target.objectFlags & ObjectFlagsMapped) != 0;
         result = Ꮡr.isRelatedTo(r.c.stringNumberSymbolType, Ꮡtarget, RecursionFlagsSource, reportErrors && !isDeferredMappedIndex);
         if (result != TernaryFalse) {
             return result;
@@ -3778,19 +3780,20 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
             ж<TypeMapper> mapper = default;
             if (len(sourceParams) != 0) {
                 var ctx = r.c.newInferenceContext(sourceParams, nil, InferenceFlagsNone, new TypeComparer(Ꮡr.isRelatedToWorker));
-                var evalᴛ45 = target.AsConditionalType();
-                r.c.inferTypes(ctx.inferences, evalᴛ45.extendsType, sourceExtends, (InferencePriority)(InferencePriorityNoConstraints | InferencePriorityAlwaysStrict), false);
+                var evalᴛ52 = target.AsConditionalType();
+                r.c.inferTypes(ctx.inferences, evalᴛ52.extendsType, sourceExtends, (InferencePriority)(InferencePriorityNoConstraints | InferencePriorityAlwaysStrict), false);
                 sourceExtends = r.c.instantiateType(sourceExtends, ctx.mapper);
                 mapper = ctx.mapper;
             }
-            if (r.c.isTypeIdenticalTo(sourceExtends, target.AsConditionalType().extendsType) && (Ꮡr.isRelatedTo(source.AsConditionalType().checkType, target.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0 || Ꮡr.isRelatedTo(target.AsConditionalType().checkType, source.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0)) {
-                var evalᴛ46 = r.c.getTrueTypeFromConditionalType(Ꮡsource);
-                result = Ꮡr.isRelatedTo(r.c.instantiateType(evalᴛ46, mapper), r.c.getTrueTypeFromConditionalType(Ꮡtarget), RecursionFlagsBoth, reportErrors);
+            var evalᴛ53 = target.AsConditionalType();
+            if (r.c.isTypeIdenticalTo(sourceExtends, evalᴛ53.extendsType) && (((source.AsConditionalType()) is var evalᴛ54 && (target.AsConditionalType()) is var evalᴛ55 && Ꮡr.isRelatedTo(evalᴛ54.checkType, evalᴛ55.checkType, RecursionFlagsBoth, false) != 0) || ((target.AsConditionalType()) is var evalᴛ56 && (source.AsConditionalType()) is var evalᴛ57 && Ꮡr.isRelatedTo(evalᴛ56.checkType, evalᴛ57.checkType, RecursionFlagsBoth, false) != 0))) {
+                var evalᴛ58 = r.c.getTrueTypeFromConditionalType(Ꮡsource);
+                result = Ꮡr.isRelatedTo(r.c.instantiateType(evalᴛ58, mapper), r.c.getTrueTypeFromConditionalType(Ꮡtarget), RecursionFlagsBoth, reportErrors);
                 if (result != TernaryFalse) {
-                    var evalᴛ47 = r.c.getFalseTypeFromConditionalType(Ꮡsource);
-                    var evalᴛ48 = r.c.getFalseTypeFromConditionalType(Ꮡtarget);
-                    var evalᴛ49 = Ꮡr.isRelatedTo(evalᴛ47, evalᴛ48, RecursionFlagsBoth, reportErrors);
-                    result &= (Ternary)(evalᴛ49);
+                    var evalᴛ59 = r.c.getFalseTypeFromConditionalType(Ꮡsource);
+                    var evalᴛ60 = r.c.getFalseTypeFromConditionalType(Ꮡtarget);
+                    var evalᴛ61 = Ꮡr.isRelatedTo(evalᴛ59, evalᴛ60, RecursionFlagsBoth, reportErrors);
+                    result &= (Ternary)(evalᴛ61);
                 }
                 if (result != TernaryFalse) {
                     return result;
@@ -3830,14 +3833,14 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
     }
     case {} when (TypeFlags)(source.flags & TypeFlagsStringMapping) != 0: {
         if ((TypeFlags)(target.flags & TypeFlagsStringMapping) != 0) {
-            var evalᴛ50 = source.AsStringMappingType();
-            var evalᴛ51 = target.AsStringMappingType();
-            if (evalᴛ50.symbol != evalᴛ51.symbol) {
+            var evalᴛ62 = source.AsStringMappingType();
+            var evalᴛ63 = target.AsStringMappingType();
+            if (evalᴛ62.symbol != evalᴛ63.symbol) {
                 return TernaryFalse;
             }
-            var evalᴛ52 = source.AsStringMappingType();
-            var evalᴛ53 = target.AsStringMappingType();
-            result = Ꮡr.isRelatedTo(evalᴛ52.target, evalᴛ53.target, RecursionFlagsBoth, reportErrors);
+            var evalᴛ64 = source.AsStringMappingType();
+            var evalᴛ65 = target.AsStringMappingType();
+            result = Ꮡr.isRelatedTo(evalᴛ64.target, evalᴛ65.target, RecursionFlagsBoth, reportErrors);
             if (result != TernaryFalse) {
                 return result;
             }
@@ -3876,8 +3879,8 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
             if (r.c.isEmptyArrayLiteralType(Ꮡsource)) {
                 return TernaryTrue;
             }
-            var evalᴛ54 = source.Target();
-            var variances = r.c.getVariances(evalᴛ54);
+            var evalᴛ66 = source.Target();
+            var variances = r.c.getVariances(evalᴛ66);
             if (len(variances) == 0) {
                 return TernaryUnknown;
             }
@@ -3908,14 +3911,14 @@ internal static Ternary structuredTypeRelatedToWorker⁔(/*this*/ ж<Relater> �
             var reportStructuralErrors = reportErrors && r.errorChain == saveErrorState.errorChain && !sourceIsPrimitive;
             result = Ꮡr.propertiesRelatedTo(Ꮡsource, Ꮡtarget, reportStructuralErrors, new collections.Set<@string>(), false, intersectionState);
             if (result != TernaryFalse) {
-                var evalᴛ55 = Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindCall, reportStructuralErrors, intersectionState);
-                result &= (Ternary)(evalᴛ55);
+                var evalᴛ67 = Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindCall, reportStructuralErrors, intersectionState);
+                result &= (Ternary)(evalᴛ67);
                 if (result != TernaryFalse) {
-                    var evalᴛ56 = Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindConstruct, reportStructuralErrors, intersectionState);
-                    result &= (Ternary)(evalᴛ56);
+                    var evalᴛ68 = Ꮡr.signaturesRelatedTo(Ꮡsource, Ꮡtarget, SignatureKindConstruct, reportStructuralErrors, intersectionState);
+                    result &= (Ternary)(evalᴛ68);
                     if (result != TernaryFalse) {
-                        var evalᴛ57 = Ꮡr.indexSignaturesRelatedTo(Ꮡsource, Ꮡtarget, sourceIsPrimitive, reportStructuralErrors, intersectionState);
-                        result &= (Ternary)(evalᴛ57);
+                        var evalᴛ69 = Ꮡr.indexSignaturesRelatedTo(Ꮡsource, Ꮡtarget, sourceIsPrimitive, reportStructuralErrors, intersectionState);
+                        result &= (Ternary)(evalᴛ69);
                     }
                 }
             }
@@ -4850,18 +4853,18 @@ internal static void reportRelationError⁔(/*this*/ ref Relater r, ж<diagnosti
     if ((TypeFlags)(targetFlags & TypeFlagsTypeParameter) != 0 && Ꮡtarget != r.c.markerSuperTypeForCheck && Ꮡtarget != r.c.markerSubTypeForCheck) {
         var constraint = r.c.getBaseConstraintOfType(Ꮡtarget);
         switch (ᐧ) {
-        case {} when IsDistributedTypeParameter(Ꮡtarget) && r.c.isTypeAssignableTo(generalizedSource, target.AsTypeParameter().constraint): {
+        case {} when IsDistributedTypeParameter(Ꮡtarget) && ((target.AsTypeParameter()) is var evalᴛ1 && r.c.isTypeAssignableTo(generalizedSource, evalᴛ1.constraint)): {
             r.reportError(diagnostics.X_0_is_only_assignable_to_the_non_distributed_1_but_1_has_been_distributed_here, generalizedSourceType, targetType);
             break;
         }
         case {} when constraint != nil && r.c.isTypeAssignableTo(generalizedSource, constraint): {
-            var evalᴛ1 = r.c.TypeToString(constraint);
-            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, generalizedSourceType, targetType, evalᴛ1);
+            var evalᴛ2 = r.c.TypeToString(constraint);
+            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, generalizedSourceType, targetType, evalᴛ2);
             break;
         }
         case {} when constraint != nil && r.c.isTypeAssignableTo(Ꮡsource, constraint): {
-            var evalᴛ2 = r.c.TypeToString(constraint);
-            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, sourceType, targetType, evalᴛ2);
+            var evalᴛ3 = r.c.TypeToString(constraint);
+            r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, sourceType, targetType, evalᴛ3);
             break;
         }
         default: {
@@ -4889,8 +4892,8 @@ internal static void reportRelationError⁔(/*this*/ ref Relater r, ж<diagnosti
             if ((TypeFlags)(source.flags & TypeFlagsStringLiteral) != 0 && (TypeFlags)(target.flags & TypeFlagsUnion) != 0) {
                 var suggestedType = r.c.getSuggestedTypeForNonexistentStringLiteralType(Ꮡsource, Ꮡtarget);
                 if (suggestedType != nil) {
-                    var evalᴛ3 = r.c.TypeToString(suggestedType);
-                    r.reportError(diagnostics.Type_0_is_not_assignable_to_type_1_Did_you_mean_2, generalizedSourceType, targetType, evalᴛ3);
+                    var evalᴛ4 = r.c.TypeToString(suggestedType);
+                    r.reportError(diagnostics.Type_0_is_not_assignable_to_type_1_Did_you_mean_2, generalizedSourceType, targetType, evalᴛ4);
                     return;
                 }
             }

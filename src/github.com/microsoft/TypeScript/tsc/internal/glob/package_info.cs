@@ -87,7 +87,7 @@ public static partial class glob_package
     // via declarations below.
 
     // <TypeAccessibility>
-    [GoLocalName("element")] internal partial interface elementᴅ {}
+    [GoLocalName("element", Stored = typeof(go.fmt_package.Stringer))] internal partial interface elementᴅ {}
     internal partial struct anyChar {}
     internal partial struct charRange {}
     internal partial struct group {}
@@ -95,7 +95,7 @@ public static partial class glob_package
     internal partial struct slash {}
     internal partial struct star {}
     internal partial struct starStar {}
-    public partial struct Glob {}
+    [GoMemberRecord("elems", GoMemberFact.Descriptor, typeof(slice<elementᴅ>))] public partial struct Glob {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import

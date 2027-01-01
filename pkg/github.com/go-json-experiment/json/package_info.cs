@@ -136,7 +136,7 @@ public static partial class json_package
     internal partial struct makeInterfaceArshaler_iᴛ1 {}
     internal partial struct makeInterfaceArshaler_iᴛ2 {}
     internal partial struct makeInterfaceArshaler_iᴛ3 {}
-    [GoLocalName("member")] internal partial struct makeMapArshaler_member {}
+    [GoLocalName("member", Number = 1)] internal partial struct makeMapArshaler_member {}
     [GoLocalName("queueEntry")] internal partial struct makeStructFields_queueEntry {}
     internal partial struct marshalersOption {}
     internal partial struct nonComparable {}
@@ -233,7 +233,7 @@ partial class jsonᴛSemanticError {
 }
 partial class jsonᴛaddressableValue {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static addressableValue fieldByIndex(this addressableValue va, slice<nint> index, bool mayAlloc) => json_package.fieldByIndex⁔(va, index, mayAlloc);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static addressableValue indirect(this addressableValue va, bool mayAlloc) => json_package.indirect⁔(va, mayAlloc);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static addressableValue indirect(this addressableValue va, bool mayAlloc) => json_package.indirect⁔(va, mayAlloc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static reflect.Value castTo(this addressableValue va, reflect.Type to) => json_package.castTo⁔(va, to);
 }
 partial class jsonᴛdurationArshaler {

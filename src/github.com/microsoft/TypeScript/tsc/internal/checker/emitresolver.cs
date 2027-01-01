@@ -1319,7 +1319,7 @@ internal static bool IsThisPropertyAssignmentDeclarationRedundant⁔(/*this*/ ж
         if ((ast.SymbolFlags)(baseProp.Flags & ((ast.SymbolFlags)((ast.SymbolFlags)(ast.SymbolFlagsAccessor | ast.SymbolFlagsMethod) | ast.SymbolFlagsFunction))) != 0) {
             return true;
         }
-        if (r.checker.isReadonlySymbol(baseProp) == r.checker.isReadonlySymbol(s) && ((ast.SymbolFlags)(s.Flags & ast.SymbolFlagsOptional)) == ((ast.SymbolFlags)(baseProp.Flags & ast.SymbolFlagsOptional)) && r.checker.isTypeIdenticalTo(r.checker.getTypeOfSymbol(s), r.checker.getTypeOfSymbol(baseProp))) {
+        if (r.checker.isReadonlySymbol(baseProp) == r.checker.isReadonlySymbol(s) && ((ast.SymbolFlags)(s.Flags & ast.SymbolFlagsOptional)) == ((ast.SymbolFlags)(baseProp.Flags & ast.SymbolFlagsOptional)) && ((r.checker.getTypeOfSymbol(s)) is var evalᴛ1 && (r.checker.getTypeOfSymbol(baseProp)) is var evalᴛ2 && r.checker.isTypeIdenticalTo(evalᴛ1, evalᴛ2))) {
             return true;
         }
     }

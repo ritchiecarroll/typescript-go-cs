@@ -115,10 +115,10 @@ public static partial class internal_package
 // the body's frame as the Go method.
 // <MethodForwarders>
 partial class internalᴛCommon {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (fs.FS fsys, @string rootName, @string rest) RootAndPath(this ref Common vfs, @string path) => internal_package.RootAndPath⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (fs.FS fsys, @string rootName, @string rest) RootAndPath(this ref Common vfs, @string path) => internal_package.RootAndPath⁔(ref vfs, path);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static fs.FileInfo Stat(this ref Common vfsΔ1, @string path) => internal_package.Stat⁔(ref vfsΔ1, path);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool FileExists(this ref Common vfs, @string path) => internal_package.FileExists⁔(ref vfs, path);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool DirectoryExists(this ref Common vfs, @string path) => internal_package.DirectoryExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool FileExists(this ref Common vfs, @string path) => internal_package.FileExists⁔(ref vfs, path);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static bool DirectoryExists(this ref Common vfs, @string path) => internal_package.DirectoryExists⁔(ref vfs, path);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static vfs.Entries /*result*/ GetAccessibleEntries(this ref Common vfsΔ1, @string path) => internal_package.GetAccessibleEntries⁔(ref vfsΔ1, path);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<fs.DirEntry> getEntries(this ref Common vfsΔ1, @string path) => internal_package.getEntries⁔(ref vfsΔ1, path);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string contents, bool ok) ReadFile(this ref Common vfs, @string path) => internal_package.ReadFile⁔(ref vfs, path);

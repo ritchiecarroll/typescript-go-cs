@@ -1094,11 +1094,11 @@ internal static Func<ж<ast.Symbol>> getGlobalTypeAliasResolver⁔(/*this*/ ж<C
 }
 
 internal static Func<ж<ast.Symbol>> getGlobalValueSymbolResolver⁔(/*this*/ ж<Checker> Ꮡc, @string name, bool reportErrors) {
-    return core.Memoize([MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*Checker).getGlobalValueSymbolResolver.func1")] ж<ast.Symbol> () => Ꮡc.Value.getGlobalSymbol(name, ast.SymbolFlagsValue, core.IfElse(reportErrors, diagnostics.Cannot_find_global_value_0, (ж<diagnostics.Message>)(nil))));
+    return core.Memoize([MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*Checker).getGlobalValueSymbolResolver.func1")] ж<ast.Symbol> () => Ꮡc.getGlobalSymbol(name, ast.SymbolFlagsValue, core.IfElse(reportErrors, diagnostics.Cannot_find_global_value_0, (ж<diagnostics.Message>)(nil))));
 }
 
 internal static Func<ж<ast.Symbol>> getGlobalTypeSymbolResolver⁔(/*this*/ ж<Checker> Ꮡc, @string name, bool reportErrors) {
-    return core.Memoize([MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*Checker).getGlobalTypeSymbolResolver.func1")] ж<ast.Symbol> () => Ꮡc.Value.getGlobalSymbol(name, ast.SymbolFlagsType, core.IfElse(reportErrors, diagnostics.Cannot_find_global_type_0, (ж<diagnostics.Message>)(nil))));
+    return core.Memoize([MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*Checker).getGlobalTypeSymbolResolver.func1")] ж<ast.Symbol> () => Ꮡc.getGlobalSymbol(name, ast.SymbolFlagsType, core.IfElse(reportErrors, diagnostics.Cannot_find_global_type_0, (ж<diagnostics.Message>)(nil))));
 }
 
 internal static Func<slice<ж<Type>>> getGlobalTypesResolver⁔(/*this*/ ж<Checker> Ꮡc, slice<@string> names, nint arity, bool reportErrors) {
@@ -1370,7 +1370,7 @@ internal static void mergeModuleAugmentation⁔(/*this*/ ж<Checker> Ꮡc, ж<as
         if ((ast.SymbolFlags)(mainModule.Flags & ast.SymbolFlagsNamespace) != 0) {
             var mainModuleʗ1 = mainModule;
             if (core.Some(c.patternAmbientModules, [GoFunc("(*Checker).mergeModuleAugmentation.func1")] (ж<ast.PatternAmbientModule> module) => {
-                var evalᴛ1 = Ꮡc.Value.getMergedSymbol(module.Symbol);
+                var evalᴛ1 = Ꮡc.getMergedSymbol(module.Symbol);
                 return mainModuleʗ1 == evalᴛ1;
             })) {
                 var merged = Ꮡc.mergeSymbol((~moduleAugmentation).Symbol, mainModule, true);
@@ -1469,7 +1469,7 @@ internal static bool checkAndReportErrorForInvalidInitializer⁔(/*this*/ ж<Che
             return true;
         }
         var prop = propertyWithInvalidInitializer.AsPropertyDeclaration();
-        var message = core.IfElse(ᏑerrorLocation != nil && (~prop).Type != nil && (~prop).Type.Loc.ContainsInclusive(errorLocation.Pos()),
+        var message = core.IfElse(ᏑerrorLocation != nil && (~prop).Type != nil && ((errorLocation.Pos()) is var evalᴛ1 && (~prop).Type.Loc.ContainsInclusive(evalᴛ1)),
             diagnostics.Type_of_instance_member_variable_0_cannot_reference_identifier_1_declared_in_the_constructor,
             diagnostics.Initializer_of_instance_member_variable_0_cannot_reference_identifier_1_declared_in_the_constructor);
         Ꮡc.error(ᏑerrorLocation, message, scanner.DeclarationNameToString(prop.Name()), name);
@@ -1937,7 +1937,7 @@ internal static bool isUsedInFunctionOrInstanceProperty⁔(/*this*/ ж<Checker> 
             return ast.ToFindAncestorResult(ast.GetImmediatelyInvokedFunctionExpression(current) == nil);
         }
         if (ast.IsClassStaticBlockDeclaration(current)) {
-            return ast.ToFindAncestorResult(declaration.Value.Pos() < usage.Value.Pos());
+            return ast.ToFindAncestorResult(declaration.Pos() < usage.Pos());
         }
 
         if (current.Parent != nil && ast.IsPropertyDeclaration(current.Parent)) {
@@ -1949,7 +1949,7 @@ internal static bool isUsedInFunctionOrInstanceProperty⁔(/*this*/ ж<Checker> 
                         return ast.FindAncestorTrue;
                     }
                     if (ast.IsPropertyDeclaration(declaration) && ast.GetContainingClass(usage) == ast.GetContainingClass(declaration)) {
-                        var propName = declaration.Value.Name();
+                        var propName = declaration.Name();
                         if (ast.IsIdentifier(propName) || ast.IsPrivateIdentifier(propName)) {
                             var t = Ꮡc.getTypeOfSymbol(Ꮡc.getSymbolOfDeclaration(declaration));
                             var staticBlocks = core.Filter<ж<ast.Node>>(declaration.Value.Parent.Members(), ast.IsClassStaticBlockDeclaration);
@@ -2127,7 +2127,7 @@ internal static void checkSourceFile⁔(/*this*/ ж<Checker> Ꮡc, context.Conte
         {
             var tr = c.tracer; if (tr != nil) {
                 var trʗ1 = tr;
-                defer(trʗ1.Push(tracing.PhaseCheck, "checkSourceFile", new map<@string, any>{["path"] = ᏑsourceFile.Value.FileName()}, true), ref ᒐ);
+                defer(trʗ1.Push(tracing.PhaseCheck, "checkSourceFile", new map<@string, any>{["path"] = ᏑsourceFile.FileName()}, true), ref ᒐ);
             }
         }
         Ꮡc.checkGrammarSourceFile(ᏑsourceFile);
@@ -2533,7 +2533,7 @@ internal static void checkDeferredNodes⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Sou
     var rangeᴛ1 = new golib.RangeFuncState();
     seqᴛ1([GoFunc("(*Checker).checkDeferredNodes-range1")] (ж<ast.Node> node) => {
         rangeᴛ1.Enter();
-        if (Ꮡc.Value.isCanceled()) {
+        if (Ꮡc.isCanceled()) {
             return rangeᴛ1.Break();
         }
         Ꮡc.checkDeferredNode(node);
@@ -2550,7 +2550,7 @@ internal static void checkDeferredNode⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node
     {
         var tr = c.tracer; if (tr != nil) {
             var trʗ1 = tr;
-            defer(trʗ1.Push(tracing.PhaseCheck, "checkDeferredNode", new map<@string, any>{["kind"] = Ꮡnode.Value.Kind, ["pos"] = Ꮡnode.Value.Pos(), ["end"] = Ꮡnode.Value.End(), ["path"] = ast.GetSourceFileOfNode(Ꮡnode).FileName()}, false), ref ᒐ);
+            defer(trʗ1.Push(tracing.PhaseCheck, "checkDeferredNode", new map<@string, any>{["kind"] = Ꮡnode.Value.Kind, ["pos"] = Ꮡnode.Pos(), ["end"] = Ꮡnode.End(), ["path"] = ast.GetSourceFileOfNode(Ꮡnode).FileName()}, false), ref ᒐ);
         }
     }
     var saveCurrentNode = c.currentNode;
@@ -3106,7 +3106,7 @@ internal static void checkTypeReferenceOrImport⁔(/*this*/ ж<Checker> Ꮡc, ж
         }
         var symbol = c.getResolvedSymbolOrNil(Ꮡnode);
         if (symbol != nil) {
-            if (core.Some(symbol.Declarations, [GoFunc("(*Checker).checkTypeReferenceOrImport.func1")] (ж<ast.Node> d) => ast.IsTypeDeclaration(d) && Ꮡc.Value.IsDeprecatedDeclaration(d))) {
+            if (core.Some(symbol.Declarations, [GoFunc("(*Checker).checkTypeReferenceOrImport.func1")] (ж<ast.Node> d) => ast.IsTypeDeclaration(d) && Ꮡc.IsDeprecatedDeclaration(d))) {
                 Ꮡc.addDeprecatedSuggestion(c.getDeprecatedSuggestionNode(Ꮡnode), symbol.Declarations, symbol.Name);
             }
         }
@@ -3126,7 +3126,7 @@ internal static bool checkTypeArgumentConstraints⁔(/*this*/ ж<Checker> Ꮡc, 
                 typeArguments = Ꮡc.getEffectiveTypeArguments(Ꮡnode, typeParameters);
                 mapper = newTypeMapper(typeParameters, typeArguments);
             }
-            result = result && Ꮡc.checkTypeAssignableTo(typeArguments[i], Ꮡc.instantiateType(constraint, mapper), core.ElementOrNil(node.TypeArguments(), i), diagnostics.Type_0_does_not_satisfy_the_constraint_1);
+            result = result && ((Ꮡc.instantiateType(constraint, mapper)) is var evalᴛ1 && (node.TypeArguments()) is var evalᴛ2 && (core.ElementOrNil(evalᴛ2, i)) is var evalᴛ3 && Ꮡc.checkTypeAssignableTo(typeArguments[i], evalᴛ1, evalᴛ3, diagnostics.Type_0_does_not_satisfy_the_constraint_1));
         }
     }
     return result;
@@ -3613,17 +3613,17 @@ internal static void checkFunctionOrConstructorSymbolWorker⁔(/*this*/ ж<Check
     [GoFunc("(*Checker).checkFunctionOrConstructorSymbolWorker.func2")] void checkFlagAgreementBetweenOverloads(slice<ж<ast.Node>> overloads, ж<ast.Node> implementation, ast.ModifierFlags flagsToCheckΔ1, ast.ModifierFlags someOverloadFlags, ast.ModifierFlags allOverloadFlags) {
         var someButNotAllOverloadFlags = (ast.ModifierFlags)(someOverloadFlags ^ allOverloadFlags);
         if (someButNotAllOverloadFlags != 0) {
-            var canonicalFlags = Ꮡc.Value.getEffectiveDeclarationFlags(getCanonicalOverloadʗ1(overloads, implementation), flagsToCheckΔ1);
+            var canonicalFlags = Ꮡc.getEffectiveDeclarationFlags(getCanonicalOverloadʗ1(overloads, implementation), flagsToCheckΔ1);
             var groups = new map<ж<ast.SourceFile>, slice<ж<ast.Node>>>();
             foreach (var (_, overload) in range(overloads)) {
                 var sourceFile = ast.GetSourceFileOfNode(overload);
                 groups[sourceFile] = append(groups[sourceFile], overload);
             }
             foreach (var (_, overloadsInFile) in groups) {
-                var canonicalFlagsForFile = Ꮡc.Value.getEffectiveDeclarationFlags(getCanonicalOverloadʗ1(overloadsInFile, implementation), flagsToCheckΔ1);
+                var canonicalFlagsForFile = Ꮡc.getEffectiveDeclarationFlags(getCanonicalOverloadʗ1(overloadsInFile, implementation), flagsToCheckΔ1);
                 foreach (var (_, overload) in range(overloadsInFile)) {
-                    var deviation = (ast.ModifierFlags)(Ꮡc.Value.getEffectiveDeclarationFlags(overload, flagsToCheckΔ1) ^ canonicalFlags);
-                    var deviationInFile = (ast.ModifierFlags)(Ꮡc.Value.getEffectiveDeclarationFlags(overload, flagsToCheckΔ1) ^ canonicalFlagsForFile);
+                    var deviation = (ast.ModifierFlags)(Ꮡc.getEffectiveDeclarationFlags(overload, flagsToCheckΔ1) ^ canonicalFlags);
+                    var deviationInFile = (ast.ModifierFlags)(Ꮡc.getEffectiveDeclarationFlags(overload, flagsToCheckΔ1) ^ canonicalFlagsForFile);
                     switch (ᐧ) {
                     case {} when (ast.ModifierFlags)(deviationInFile & ast.ModifierFlagsExport) != 0: {
                         Ꮡc.error(ast.GetNameOfDeclaration(overload), diagnostics.Overload_signatures_must_all_be_exported_or_non_exported);
@@ -4827,9 +4827,9 @@ internal static bool arePropertiesAbstractOrInterface⁔(/*this*/ ж<Checker> �
     ref var @base = ref Ꮡbase.DerefOrNull();
 
     if ((ast.CheckFlags)(@base.CheckFlags & ast.CheckFlagsSynthetic) != 0) {
-        return core.Some(@base.Declarations, [GoFunc("(*Checker).arePropertiesAbstractOrInterface.func1")] (ж<ast.Node> d) => Ꮡc.Value.isPropertyAbstractOrInterface(d, baseDeclarationFlags));
+        return core.Some(@base.Declarations, [GoFunc("(*Checker).arePropertiesAbstractOrInterface.func1")] (ж<ast.Node> d) => Ꮡc.isPropertyAbstractOrInterface(d, baseDeclarationFlags));
     }
-    return core.Every(@base.Declarations, [GoFunc("(*Checker).arePropertiesAbstractOrInterface.func2")] (ж<ast.Node> d) => Ꮡc.Value.isPropertyAbstractOrInterface(d, baseDeclarationFlags));
+    return core.Every(@base.Declarations, [GoFunc("(*Checker).arePropertiesAbstractOrInterface.func2")] (ж<ast.Node> d) => Ꮡc.isPropertyAbstractOrInterface(d, baseDeclarationFlags));
 }
 
 internal static bool isPropertyAbstractOrInterface⁔(/*this*/ ref Checker c, ж<ast.Node> Ꮡdeclaration, ast.ModifierFlags baseDeclarationFlags) {
@@ -5091,7 +5091,8 @@ internal static void checkIndexConstraintForIndexSignature⁔(/*this*/ ж<Checke
 internal static void checkClassOrInterfaceForDuplicateIndexSignatures⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node> node) {
     ref var c = ref Ꮡc.DerefOrNull();
 
-    var links = c.declaredTypeLinks.Get(Ꮡc.getSymbolOfDeclaration(node)); if (!links.indexSignaturesChecked) {
+    var evalᴛ1 = Ꮡc.getSymbolOfDeclaration(node);
+    var links = c.declaredTypeLinks.Get(evalᴛ1); if (!links.indexSignaturesChecked) {
         links.indexSignaturesChecked = true;
         Ꮡc.checkTypeForDuplicateIndexSignatures(node);
     }
@@ -5162,7 +5163,8 @@ internal static bool isPropertyInitializedInStaticBlocks⁔(/*this*/ ж<Checker>
 
     foreach (var (_, staticBlock) in range(staticBlocks)) {
         if (staticBlock.Pos() >= startPos && staticBlock.Pos() <= endPos) {
-            var reference = c.factory.NewPropertyAccessExpression(c.factory.NewKeywordExpression(ast.KindThisKeyword), nil, propName, ast.NodeFlagsNone);
+            var evalᴛ1 = c.factory.NewKeywordExpression(ast.KindThisKeyword);
+            var reference = c.factory.NewPropertyAccessExpression(evalᴛ1, nil, propName, ast.NodeFlagsNone);
             reference.Expression().Parent = reference;
             reference.Parent = staticBlock;
             reference.FlowNodeData().FlowNode = staticBlock.AsClassStaticBlockDeclaration().ReturnFlowNode;
@@ -5182,9 +5184,12 @@ internal static bool isPropertyInitializedInConstructor⁔(/*this*/ ж<Checker> 
 
     ж<ast.Node> reference = default;
     if (ast.IsComputedPropertyName(ᏑpropName)) {
-        reference = c.factory.NewElementAccessExpression(c.factory.NewKeywordExpression(ast.KindThisKeyword), nil, propName.Expression(), ast.NodeFlagsNone);
+        var evalᴛ1 = c.factory.NewKeywordExpression(ast.KindThisKeyword);
+        var evalᴛ2 = propName.Expression();
+        reference = c.factory.NewElementAccessExpression(evalᴛ1, nil, evalᴛ2, ast.NodeFlagsNone);
     } else {
-        reference = c.factory.NewPropertyAccessExpression(c.factory.NewKeywordExpression(ast.KindThisKeyword), nil, ᏑpropName, ast.NodeFlagsNone);
+        var evalᴛ3 = c.factory.NewKeywordExpression(ast.KindThisKeyword);
+        reference = c.factory.NewPropertyAccessExpression(evalᴛ3, nil, ᏑpropName, ast.NodeFlagsNone);
     }
     reference.Expression().Parent = reference;
     reference.Parent = Ꮡconstructor;
@@ -5397,7 +5402,7 @@ internal static void checkModuleDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast
                 }
             }
         }
-        if (c.compilerOptions.VerbatimModuleSyntax.IsTrue() && ast.IsSourceFile(node.Parent) && (ast.ModifierFlags)(node.ModifierFlags() & ast.ModifierFlagsExport) != 0 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(node.Parent.AsSourceFile())) == core.ModuleKindCommonJS) {
+        if (c.compilerOptions.VerbatimModuleSyntax.IsTrue() && ast.IsSourceFile(node.Parent) && (ast.ModifierFlags)(node.ModifierFlags() & ast.ModifierFlagsExport) != 0 && ((node.Parent.AsSourceFile()) is var evalᴛ3 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ3)) == core.ModuleKindCommonJS)) {
             var exportModifier = core.Find(node.ModifierNodes(), [GoFunc("(*Checker).checkModuleDeclaration.func1")] (ж<ast.Node> m) => m.Kind == ast.KindExportKeyword);
             Ꮡc.error(exportModifier, diagnostics.A_top_level_export_modifier_cannot_be_used_on_value_declarations_in_a_CommonJS_module_when_verbatimModuleSyntax_is_enabled);
         }
@@ -5571,13 +5576,13 @@ internal static void checkImportDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<ast
                     }
                 }
             }
-            if (importClause.Name() != nil && !needsImportStar && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindCommonJS) {
+            if (importClause.Name() != nil && !needsImportStar && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ2 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ2)) == core.ModuleKindCommonJS)) {
                 Ꮡc.checkExternalEmitHelpers(Ꮡnode, ExternalEmitHelpersImportDefault);
             }
 
             if (!importClause.IsTypeOnly() && core.ModuleKindNode18 <= c.moduleKind && c.moduleKind <= core.ModuleKindNodeNext && Ꮡc.isOnlyImportableAsDefault(moduleSpecifier, resolvedModule, Ꮡc.getTypeFromImportAttributes(attributes)) && !hasTypeJsonImportAttribute(Ꮡnode)) {
-                var evalᴛ2 = c.moduleKind.String();
-                Ꮡc.error(moduleSpecifier, diagnostics.Importing_a_JSON_file_into_an_ECMAScript_module_requires_a_type_Colon_json_import_attribute_when_module_is_set_to_0, evalᴛ2);
+                var evalᴛ3 = c.moduleKind.String();
+                Ꮡc.error(moduleSpecifier, diagnostics.Importing_a_JSON_file_into_an_ECMAScript_module_requires_a_type_Colon_json_import_attribute_when_module_is_set_to_0, evalᴛ3);
             }
         } else if (c.compilerOptions.NoUncheckedSideEffectImports.IsTrueOrUnknown() && importClause == nil) {
             var ignoreErrors = c.compilerOptions.NoCheck.IsTrue();
@@ -5632,7 +5637,7 @@ internal static partial void checkImportBinding⁔(/*this*/ ж<Checker> Ꮡc, ж
     Ꮡc.checkAliasSymbol(Ꮡnode);
     if (ast.IsImportSpecifier(Ꮡnode)) {
         Ꮡc.checkModuleExportName(node.PropertyName(), true);
-        if (ast.ModuleExportNameIsDefault(node.PropertyNameOrName()) && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindCommonJS) {
+        if (ast.ModuleExportNameIsDefault(node.PropertyNameOrName()) && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ1 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ1)) == core.ModuleKindCommonJS)) {
             Ꮡc.checkExternalEmitHelpers(Ꮡnode, ExternalEmitHelpersImportDefault);
         }
     }
@@ -5876,8 +5881,11 @@ internal static partial void checkExportSpecifier⁔(/*this*/ ж<Checker> Ꮡc, 
         } else {
             Ꮡc.markLinkedReferences(Ꮡnode, ReferenceHintExportSpecifier, nil, nil);
         }
-    } else if (c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindCommonJS && ast.ModuleExportNameIsDefault(node.PropertyNameOrName())) {
-        Ꮡc.checkExternalEmitHelpers(Ꮡnode, ExternalEmitHelpersImportDefault);
+    } else {
+        var evalᴛ2 = ast.GetSourceFileOfNode(Ꮡnode);
+        if (c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ2)) == core.ModuleKindCommonJS && ast.ModuleExportNameIsDefault(node.PropertyNameOrName())) {
+            Ꮡc.checkExternalEmitHelpers(Ꮡnode, ExternalEmitHelpersImportDefault);
+        }
     }
 }
 
@@ -5915,7 +5923,7 @@ internal static partial void checkExportAssignment⁔(/*this*/ ж<Checker> Ꮡc,
     if (!Ꮡc.checkGrammarModifiers(Ꮡnode) && ast.IsExportAssignment(Ꮡnode) && node.AsExportAssignment().of(ast.ExportAssignment.ᏑModifiersBase).Modifiers() != nil) {
         Ꮡc.grammarErrorOnFirstToken(Ꮡnode, diagnostics.An_export_assignment_cannot_have_modifiers);
     }
-    var isIllegalExportDefaultInCJS = !isExportEquals && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && c.compilerOptions.VerbatimModuleSyntax.IsTrue() && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindCommonJS;
+    var isIllegalExportDefaultInCJS = !isExportEquals && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && c.compilerOptions.VerbatimModuleSyntax.IsTrue() && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ1 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ1)) == core.ModuleKindCommonJS);
     if (ast.IsIdentifier(node.Expression())) {
         var id = node.Expression();
         var sym = c.getExportSymbolOfValueSymbolIfExported(Ꮡc.resolveEntityName(id, ast.SymbolFlagsAll, true, true, Ꮡnode));
@@ -5967,7 +5975,7 @@ internal static partial void checkExportAssignment⁔(/*this*/ ж<Checker> Ꮡc,
         Ꮡc.grammarErrorOnNode(node.Expression(), diagnostics.The_expression_of_an_export_assignment_must_be_an_identifier_or_qualified_name_in_an_ambient_context);
     }
     if (isExportEquals) {
-        if (c.moduleKind >= core.ModuleKindES2015 && c.moduleKind != core.ModuleKindPreserve && (((ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) != 0 && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindESNext) || ((ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) != core.ModuleKindCommonJS))) {
+        if (c.moduleKind >= core.ModuleKindES2015 && c.moduleKind != core.ModuleKindPreserve && (((ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) != 0 && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ2 && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(evalᴛ2)) == core.ModuleKindESNext)) || ((ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ3 && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(evalᴛ3)) != core.ModuleKindCommonJS)))) {
             Ꮡc.grammarErrorOnNode(Ꮡnode, diagnostics.Export_assignment_cannot_be_used_when_targeting_ECMAScript_modules_Consider_using_export_default_or_another_module_format_instead);
         } else if (c.moduleKind == core.ModuleKindSystem && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0) {
             Ꮡc.grammarErrorOnNode(Ꮡnode, diagnostics.Export_assignment_is_not_supported_when_module_flag_is_system);
@@ -6082,7 +6090,7 @@ internal static void checkVariableDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<a
     {
         var tr = c.tracer; if (tr != nil) {
             var trʗ1 = tr;
-            defer(trʗ1.Push(tracing.PhaseCheck, "checkVariableDeclaration", new map<@string, any>{["kind"] = Ꮡnode.Value.Kind, ["pos"] = Ꮡnode.Value.Pos(), ["end"] = Ꮡnode.Value.End(), ["path"] = ast.GetSourceFileOfNode(Ꮡnode).FileName()}, false), ref ᒐ);
+            defer(trʗ1.Push(tracing.PhaseCheck, "checkVariableDeclaration", new map<@string, any>{["kind"] = Ꮡnode.Value.Kind, ["pos"] = Ꮡnode.Pos(), ["end"] = Ꮡnode.End(), ["path"] = ast.GetSourceFileOfNode(Ꮡnode).FileName()}, false), ref ᒐ);
         }
     }
     Ꮡc.checkGrammarVariableDeclaration(node.AsVariableDeclaration());
@@ -6207,7 +6215,7 @@ internal static void checkVariableLikeDeclaration⁔(/*this*/ ж<Checker> Ꮡc, 
             }
         }
         if (len(symbol.Declarations) > 1) {
-            if (core.Some(symbol.Declarations, [GoFunc("(*Checker).checkVariableLikeDeclaration.func2")] (ж<astꓸDeclaration> d) => d != Ꮡnode && ast.IsVariableLike(d) && !Ꮡc.Value.areDeclarationFlagsIdentical(d, Ꮡnode))) {
+            if (core.Some(symbol.Declarations, [GoFunc("(*Checker).checkVariableLikeDeclaration.func2")] (ж<astꓸDeclaration> d) => d != Ꮡnode && ast.IsVariableLike(d) && !Ꮡc.areDeclarationFlagsIdentical(d, Ꮡnode))) {
                 var evalᴛ1 = scanner.DeclarationNameToString(name);
                 Ꮡc.error(name, diagnostics.All_declarations_of_0_must_have_identical_modifiers, evalᴛ1);
             }
@@ -7040,20 +7048,20 @@ internal static void checkAliasSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.Node>
             }}
 
         }
-        if (c.compilerOptions.VerbatimModuleSyntax.IsTrue() && !ast.IsImportEqualsDeclaration(Ꮡnode) && !ast.IsInJSFile(Ꮡnode) && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindCommonJS) {
+        if (c.compilerOptions.VerbatimModuleSyntax.IsTrue() && !ast.IsImportEqualsDeclaration(Ꮡnode) && !ast.IsInJSFile(Ꮡnode) && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ8 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ8)) == core.ModuleKindCommonJS)) {
             Ꮡc.error(Ꮡnode, getVerbatimModuleSyntaxErrorMessage(Ꮡnode));
-        } else if (c.moduleKind == core.ModuleKindPreserve && !ast.IsImportEqualsDeclaration(Ꮡnode) && !ast.IsVariableDeclaration(Ꮡnode) && !ast.IsBindingElement(Ꮡnode) && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡnode))) == core.ModuleKindCommonJS) {
+        } else if (c.moduleKind == core.ModuleKindPreserve && !ast.IsImportEqualsDeclaration(Ꮡnode) && !ast.IsVariableDeclaration(Ꮡnode) && !ast.IsBindingElement(Ꮡnode) && ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ9 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ9)) == core.ModuleKindCommonJS)) {
             Ꮡc.error(Ꮡnode, diagnostics.ECMAScript_module_syntax_is_not_allowed_in_a_CommonJS_module_when_module_is_set_to_preserve);
         }
         if (c.compilerOptions.VerbatimModuleSyntax.IsTrue() && !ast.IsTypeOnlyImportOrExportDeclaration(Ꮡnode) && (ast.NodeFlags)(node.Flags & ast.NodeFlagsAmbient) == 0 && (ast.SymbolFlags)(targetFlags & ast.SymbolFlagsConstEnum) != 0) {
             var constEnumDeclaration = target.ValueDeclaration;
             if (constEnumDeclaration != nil && (ast.NodeFlags)(constEnumDeclaration.Flags & ast.NodeFlagsAmbient) != 0) {
-                var evalᴛ8 = ast.GetSourceFileOfNode(constEnumDeclaration);
-                var evalᴛ9 = evalᴛ8.Path();
-                var redirect = c.program.GetProjectReferenceFromOutputDts(evalᴛ9);
+                var evalᴛ10 = ast.GetSourceFileOfNode(constEnumDeclaration);
+                var evalᴛ11 = evalᴛ10.Path();
+                var redirect = c.program.GetProjectReferenceFromOutputDts(evalᴛ11);
                 if (redirect == nil || !redirect.Resolved.CompilerOptions().ShouldPreserveConstEnums()) {
-                    var evalᴛ10 = c.getIsolatedModulesLikeFlagName();
-                    Ꮡc.error(Ꮡnode, diagnostics.Cannot_access_ambient_const_enums_when_0_is_enabled, evalᴛ10);
+                    var evalᴛ12 = c.getIsolatedModulesLikeFlagName();
+                    Ꮡc.error(Ꮡnode, diagnostics.Cannot_access_ambient_const_enums_when_0_is_enabled, evalᴛ12);
                 }
             }
         }
@@ -7095,7 +7103,7 @@ internal static void checkTypeAliasDeclaration⁔(/*this*/ ж<Checker> Ꮡc, ж<
     var typeParameters = node.TypeParameters();
     Ꮡc.checkTypeParameters(typeParameters);
     if (typeNode != nil && typeNode.Kind == ast.KindIntrinsicKeyword) {
-        if (!(len(typeParameters) == 0 && node.Name().Text() == "BuiltinIteratorReturn"u8 || len(typeParameters) == 1 && intrinsicTypeKinds[node.Name().Text()] != IntrinsicTypeKindUnknown)) {
+        if (!(len(typeParameters) == 0 && node.Name().Text() == "BuiltinIteratorReturn"u8 || len(typeParameters) == 1 && ((node.Name()) is var evalᴛ1 && (evalᴛ1.Text()) is var evalᴛ2 && intrinsicTypeKinds[evalᴛ2] != IntrinsicTypeKindUnknown))) {
             Ꮡc.error(typeNode, diagnostics.The_intrinsic_keyword_can_only_be_used_to_declare_compiler_provided_intrinsic_types);
         }
         return;
@@ -7495,7 +7503,8 @@ internal static bool isUnreferencedVariableDeclaration⁔(/*this*/ ж<Checker> �
     if (ast.IsBindingPattern(name)) {
         return core.Every<ж<ast.Node>>(node.Name().Elements(), Ꮡc.isUnreferencedVariableDeclaration);
     }
-    if ((ast.SymbolFlags)(c.symbolReferenceLinks.Get(Ꮡc.getSymbolOfDeclaration(Ꮡnode)).referenceKinds & ast.SymbolFlagsVariable) != 0) {
+    var evalᴛ1 = Ꮡc.getSymbolOfDeclaration(Ꮡnode);
+    if ((ast.SymbolFlags)(c.symbolReferenceLinks.Get(evalᴛ1).referenceKinds & ast.SymbolFlagsVariable) != 0) {
         return false;
     }
     if (ast.IsBindingElement(Ꮡnode) && ast.IsObjectBindingPattern(node.Parent)) {
@@ -7595,7 +7604,9 @@ internal static void checkUnusedTypeParameters⁔(/*this*/ ж<Checker> Ꮡc, ж<
 internal static bool isUnreferencedTypeParameter⁔(/*this*/ ref Checker c, ж<ast.Node> ᏑtypeParameter) {
     ref var typeParameter = ref ᏑtypeParameter.DerefOrNull();
 
-    return (ast.SymbolFlags)(c.symbolReferenceLinks.Get(c.getMergedSymbol(typeParameter.Symbol())).referenceKinds & ast.SymbolFlagsTypeParameter) == 0 && !isIdentifierThatStartsWithUnderscore(typeParameter.Name());
+    var evalᴛ1 = typeParameter.Symbol();
+    var evalᴛ2 = c.getMergedSymbol(evalᴛ1);
+    return (ast.SymbolFlags)(c.symbolReferenceLinks.Get(evalᴛ2).referenceKinds & ast.SymbolFlagsTypeParameter) == 0 && !isIdentifierThatStartsWithUnderscore(typeParameter.Name());
 }
 
 internal static void checkUnusedRenamedBindingElements⁔(/*this*/ ж<Checker> Ꮡc) {
@@ -7866,7 +7877,7 @@ internal static ж<Type> checkExpressionEx⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.
     {
         var tr = c.tracer; if (tr != nil) {
             var trʗ1 = tr;
-            defer(trʗ1.Push(tracing.PhaseCheck, "checkExpression", new map<@string, any>{["kind"] = node.Value.Kind, ["pos"] = node.Value.Pos(), ["end"] = node.Value.End(), ["path"] = ast.GetSourceFileOfNode(node).FileName()}, false), ref ᒐ);
+            defer(trʗ1.Push(tracing.PhaseCheck, "checkExpression", new map<@string, any>{["kind"] = node.Value.Kind, ["pos"] = node.Pos(), ["end"] = node.End(), ["path"] = ast.GetSourceFileOfNode(node).FileName()}, false), ref ᒐ);
         }
     }
     var saveCurrentNode = c.currentNode;
@@ -9959,7 +9970,7 @@ internal static void reportCallResolutionErrors⁔(/*this*/ ж<Checker> Ꮡc, ж
         break;
     }
     case {} when !ast.IsJsxOpeningFragment(Ꮡnode): {
-        var signaturesWithCorrectTypeArgumentArity = core.Filter(signatures, [GoFunc("(*Checker).reportCallResolutionErrors.func1")] (ж<Signature> sig) => Ꮡc.Value.hasCorrectTypeArgumentArity(sig, Ꮡs.Value.typeArguments));
+        var signaturesWithCorrectTypeArgumentArity = core.Filter(signatures, [GoFunc("(*Checker).reportCallResolutionErrors.func1")] (ж<Signature> sig) => Ꮡc.hasCorrectTypeArgumentArity(sig, Ꮡs.Value.typeArguments));
         if (len(signaturesWithCorrectTypeArgumentArity) == 0) {
             Ꮡc.addDiagnostic(c.getTypeArgumentArityError(s.node, signatures, s.typeArguments, headMessage));
         } else {
@@ -10771,7 +10782,8 @@ internal static void assignBindingElementTypes⁔(/*this*/ ж<Checker> Ꮡc, ж<
         if (name != nil) {
             var t = Ꮡc.getBindingElementTypeFromParentType(element, parentType, false);
             if (ast.IsIdentifier(name)) {
-                c.valueSymbolLinks.Get(Ꮡc.getSymbolOfDeclaration(element)).resolvedType = t;
+                var evalᴛ1 = Ꮡc.getSymbolOfDeclaration(element);
+                c.valueSymbolLinks.Get(evalᴛ1).resolvedType = t;
             } else {
                 Ꮡc.assignBindingElementTypes(name, t);
             }
@@ -10831,10 +10843,10 @@ internal static partial void checkCollisionWithGlobalObjectInGeneratedCode⁔(/*
         return;
     }
     var parent = ast.GetDeclarationContainer(node);
-    if (ast.IsSourceFile(parent) && ast.IsExternalOrCommonJSModule(parent.AsSourceFile()) && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(parent.AsSourceFile())) == core.ModuleKindCommonJS) {
-        var evalᴛ1 = scanner.DeclarationNameToString(name);
+    if (ast.IsSourceFile(parent) && ast.IsExternalOrCommonJSModule(parent.AsSourceFile()) && ((parent.AsSourceFile()) is var evalᴛ1 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ1)) == core.ModuleKindCommonJS)) {
         var evalᴛ2 = scanner.DeclarationNameToString(name);
-        Ꮡc.errorSkippedOnNoEmit(name, diagnostics.Duplicate_identifier_0_Compiler_reserves_name_1_in_top_level_scope_of_a_module, evalᴛ1, evalᴛ2);
+        var evalᴛ3 = scanner.DeclarationNameToString(name);
+        Ꮡc.errorSkippedOnNoEmit(name, diagnostics.Duplicate_identifier_0_Compiler_reserves_name_1_in_top_level_scope_of_a_module, evalᴛ2, evalᴛ3);
     }
 }
 
@@ -10966,9 +10978,9 @@ internal static partial void checkClassNameCollisionWithObject⁔(/*this*/ ж<Ch
     ref var c = ref Ꮡc.DerefOrNull();
     ref var name = ref Ꮡname.DerefOrNull();
 
-    if (name.Text() == "Object"u8 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(ast.GetSourceFileOfNode(Ꮡname))) < core.ModuleKindES2015) {
-        var evalᴛ1 = c.moduleKind.String();
-        Ꮡc.error(Ꮡname, diagnostics.Class_name_cannot_be_Object_when_targeting_ES5_and_above_with_module_0, evalᴛ1);
+    if (name.Text() == "Object"u8 && ((ast.GetSourceFileOfNode(Ꮡname)) is var evalᴛ1 && c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ1)) < core.ModuleKindES2015)) {
+        var evalᴛ2 = c.moduleKind.String();
+        Ꮡc.error(Ꮡname, diagnostics.Class_name_cannot_be_Object_when_targeting_ES5_and_above_with_module_0, evalᴛ2);
     }
 }
 
@@ -11040,7 +11052,7 @@ internal static ж<Type> getInstantiationExpressionType⁔(/*this*/ ж<Checker> 
     var typeArgumentsʗ1 = typeArguments;
     [GoFunc("(*Checker).getInstantiationExpressionType.func1")] slice<ж<Signature>> getInstantiatedSignatures(slice<ж<Signature>> signatures) {
         var typeArgumentsʗ2 = typeArgumentsʗ1;
-        var applicableSignatures = core.Filter(signatures, [GoFunc("(*Checker).getInstantiationExpressionType.func1.1")] (ж<Signature> sig) => len(sig.typeParameters) != 0 && Ꮡc.Value.hasCorrectTypeArgumentArity(sig, typeArgumentsʗ2.Nodes));
+        var applicableSignatures = core.Filter(signatures, [GoFunc("(*Checker).getInstantiationExpressionType.func1.1")] (ж<Signature> sig) => len(sig.typeParameters) != 0 && Ꮡc.hasCorrectTypeArgumentArity(sig, typeArgumentsʗ2.Nodes));
         var typeArgumentsʗ3 = typeArgumentsʗ1;
         return core.SameMap(applicableSignatures, [GoFunc("(*Checker).getInstantiationExpressionType.func1.2")] ж<Signature> (ж<Signature> sig) => {
             var typeArgumentTypes = Ꮡc.checkTypeArguments(sig, typeArgumentsʗ3.Nodes, true, nil);
@@ -11065,7 +11077,7 @@ internal static ж<Type> getInstantiationExpressionType⁔(/*this*/ ж<Checker> 
                 hasSignatures = hasSignatures || len(resolved.CallSignatures()) != 0 || len(resolved.ConstructSignatures()) != 0;
                 hasApplicableSignature = hasApplicableSignature || len(callSignatures) != 0 || len(constructSignatures) != 0;
                 if (!core.Same(callSignatures, resolved.CallSignatures()) || !core.Same(constructSignatures, resolved.ConstructSignatures())) {
-                    var symbol = Ꮡc.Value.newSymbol(ast.SymbolFlagsNone, ast.InternalSymbolNameInstantiationExpression);
+                    var symbol = Ꮡc.newSymbol(ast.SymbolFlagsNone, ast.InternalSymbolNameInstantiationExpression);
                     debug.Assert(tΔ1.symbol != nil, "Instantiation expression source type must have a symbol");
                     symbol.Declarations = tΔ1.symbol.Declarations;
                     var resultΔ1 = Ꮡc.newObjectType((ObjectFlags)(ObjectFlagsAnonymous | (uint32)ObjectFlagsInstantiationExpressionType), symbol);
@@ -12174,7 +12186,7 @@ internal static bool isUncalledFunctionReference⁔(/*this*/ ж<Checker> Ꮡc, �
         if (ast.IsCallLikeExpression(parent)) {
             return ast.IsCallOrNewExpression(parent) && ast.IsIdentifier(Ꮡnode) && Ꮡc.hasMatchingArgument(parent, Ꮡnode);
         }
-        return core.Every(symbol.Declarations, [GoFunc("(*Checker).isUncalledFunctionReference.func2")] (ж<ast.Node> d) => !ast.IsFunctionLike(d) || Ꮡc.Value.IsDeprecatedDeclaration(d));
+        return core.Every(symbol.Declarations, [GoFunc("(*Checker).isUncalledFunctionReference.func2")] (ж<ast.Node> d) => !ast.IsFunctionLike(d) || Ꮡc.IsDeprecatedDeclaration(d));
     }
     return true;
 }
@@ -12697,7 +12709,7 @@ internal static void checkThisInStaticClassFieldInitializerInDecoratedClass⁔(/
 
     if (ast.IsPropertyDeclaration(Ꮡcontainer) && ast.HasStaticModifier(Ꮡcontainer) && c.legacyDecorators) {
         var initializer = container.Initializer();
-        if (initializer != nil && initializer.Loc.ContainsInclusive(thisExpression.Pos()) && ast.HasDecorators(container.Parent)) {
+        if (initializer != nil && ((thisExpression.Pos()) is var evalᴛ1 && initializer.Loc.ContainsInclusive(evalᴛ1)) && ast.HasDecorators(container.Parent)) {
             Ꮡc.error(ᏑthisExpression, diagnostics.Cannot_use_this_in_a_static_property_initializer_of_a_decorated_class);
         }
     }
@@ -13584,7 +13596,7 @@ internal static slice<ж<ast.Symbol>> getExactOptionalUnassignableProperties⁔(
     if (isTupleType(source) && isTupleType(target)) {
         return default;
     }
-    return core.Filter(Ꮡc.getPropertiesOfType(target), [MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*Checker).getExactOptionalUnassignableProperties.func1")] (ж<ast.Symbol> targetProp) => Ꮡc.Value.isExactOptionalPropertyMismatch(Ꮡc.getTypeOfPropertyOfType(source, targetProp.Name), Ꮡc.getTypeOfSymbol(targetProp)));
+    return core.Filter(Ꮡc.getPropertiesOfType(target), [MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*Checker).getExactOptionalUnassignableProperties.func1")] (ж<ast.Symbol> targetProp) => Ꮡc.isExactOptionalPropertyMismatch(Ꮡc.getTypeOfPropertyOfType(source, targetProp.Name), Ꮡc.getTypeOfSymbol(targetProp)));
 }
 
 internal static partial bool isExactOptionalPropertyMismatch⁔(/*this*/ ref Checker c, ж<Type> source, ж<Type> target) {
@@ -13662,7 +13674,7 @@ internal static ж<Type> checkObjectLiteral⁔(/*this*/ ж<Checker> Ꮡc, ж<ast
         if (hasComputedSymbolProperty) {
             indexInfos = append(indexInfos, Ꮡc.getObjectLiteralIndexInfo(isReadonly, ᏑpropertiesArray.ValueSlot.slice(offset), Ꮡc.Value.esSymbolType));
         }
-        var result = Ꮡc.newAnonymousType(Ꮡnode.Value.Symbol(), ᏑpropertiesTable.ValueSlot, default, default, indexInfos);
+        var result = Ꮡc.newAnonymousType(Ꮡnode.Symbol(), ᏑpropertiesTable.ValueSlot, default, default, indexInfos);
         result.objectFlags |= (ObjectFlags)((ObjectFlags)((ObjectFlags)(objectFlags | ObjectFlagsObjectLiteral) | ObjectFlagsContainsObjectOrArrayLiteral));
         if (contextualTypeʗ1 == nil && ast.IsInJSFile(Ꮡnode) && !ast.IsInJsonFile(Ꮡnode)) {
             result.objectFlags |= (ObjectFlags)(ObjectFlagsJSLiteral);
@@ -13952,7 +13964,7 @@ internal static ж<Type> getSpreadType⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> �
             members[leftProp.Name] = evalᴛ2;
         }
     }
-    var spreadIndexInfos = core.SameMap(indexInfos, [GoFunc("(*Checker).getSpreadType.func3")] ж<IndexInfo> (ж<IndexInfo> info) => Ꮡc.Value.getIndexInfoWithReadonly(info, @readonly));
+    var spreadIndexInfos = core.SameMap(indexInfos, [GoFunc("(*Checker).getSpreadType.func3")] ж<IndexInfo> (ж<IndexInfo> info) => Ꮡc.getIndexInfoWithReadonly(info, @readonly));
     var spread = Ꮡc.newAnonymousType(symbol, members, default, default, spreadIndexInfos);
     spread.objectFlags |= (ObjectFlags)((ObjectFlags)((ObjectFlags)((ObjectFlags)(ObjectFlagsObjectLiteral | ObjectFlagsContainsObjectOrArrayLiteral) | (uint32)ObjectFlagsContainsSpread) | objectFlags));
     return spread;
@@ -14632,7 +14644,8 @@ internal static ж<ast.Symbol> mergeSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.
     ref var target = ref Ꮡtarget.DerefOrNull();
     ref var source = ref Ꮡsource.DerefOrNull();
 
-    if ((ast.SymbolFlags)(target.Flags & getExcludedSymbolFlags(source.Flags)) == 0 || (ast.SymbolFlags)(((ast.SymbolFlags)(source.Flags | target.Flags)) & ast.SymbolFlagsAssignment) != 0) {
+    var evalᴛ1 = getExcludedSymbolFlags(source.Flags);
+    if ((ast.SymbolFlags)(target.Flags & evalᴛ1) == 0 || (ast.SymbolFlags)(((ast.SymbolFlags)(source.Flags | target.Flags)) & ast.SymbolFlagsAssignment) != 0) {
         if (Ꮡsource == Ꮡtarget) {
             return Ꮡtarget;
         }
@@ -14641,7 +14654,8 @@ internal static ж<ast.Symbol> mergeSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.
             if (resolvedTarget == c.unknownSymbol) {
                 return Ꮡsource;
             }
-            if ((ast.SymbolFlags)(resolvedTarget.Flags & getExcludedSymbolFlags(source.Flags)) == 0 || (ast.SymbolFlags)(((ast.SymbolFlags)(source.Flags | resolvedTarget.Flags)) & ast.SymbolFlagsAssignment) != 0) {
+            var evalᴛ2 = getExcludedSymbolFlags(source.Flags);
+            if ((ast.SymbolFlags)(resolvedTarget.Flags & evalᴛ2) == 0 || (ast.SymbolFlags)(((ast.SymbolFlags)(source.Flags | resolvedTarget.Flags)) & ast.SymbolFlagsAssignment) != 0) {
                 Ꮡtarget = c.cloneSymbol(resolvedTarget); target = ref Ꮡtarget.DerefOrNull();
             } else {
                 Ꮡc.reportMergeSymbolError(Ꮡtarget, Ꮡsource);
@@ -14671,10 +14685,10 @@ internal static ж<ast.Symbol> mergeSymbol⁔(/*this*/ ж<Checker> Ꮡc, ж<ast.
         }
     } else if ((ast.SymbolFlags)(target.Flags & ast.SymbolFlagsNamespaceModule) != 0) {
         if (Ꮡtarget != c.globalThisSymbol) {
-            var evalᴛ1 = getFirstDeclaration(ref (Ꮡsource).DerefOrNull());
-            var evalᴛ2 = ast.GetNameOfDeclaration(evalᴛ1);
-            var evalᴛ3 = Ꮡc.symbolToString(Ꮡtarget);
-            Ꮡc.error(evalᴛ2, diagnostics.Cannot_augment_module_0_with_value_exports_because_it_resolves_to_a_non_module_entity, evalᴛ3);
+            var evalᴛ3 = getFirstDeclaration(ref (Ꮡsource).DerefOrNull());
+            var evalᴛ4 = ast.GetNameOfDeclaration(evalᴛ3);
+            var evalᴛ5 = Ꮡc.symbolToString(Ꮡtarget);
+            Ꮡc.error(evalᴛ4, diagnostics.Cannot_augment_module_0_with_value_exports_because_it_resolves_to_a_non_module_entity, evalᴛ5);
         }
     } else {
         Ꮡc.reportMergeSymbolError(Ꮡtarget, Ꮡsource);
@@ -15051,7 +15065,7 @@ internal static partial ж<ast.Symbol> getTargetOfModuleDefault⁔(/*this*/ ж<C
     ж<ast.Symbol> exportDefaultSymbol = default;
     ж<ast.Symbol> exportModuleDotExportsSymbol = default;
     if (isShorthandAmbientModuleSymbol(ref (ᏑmoduleSymbol).DerefOrNull())) {
-    } else if (@file != nil && specifier != nil && core.ModuleKindNode20 <= c.moduleKind && c.moduleKind <= core.ModuleKindNodeNext && c.getEmitSyntaxForModuleSpecifierExpression(specifier) == core.ModuleKindCommonJS && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(@file.AsSourceFile())) == core.ModuleKindESNext) {
+    } else if (@file != nil && specifier != nil && core.ModuleKindNode20 <= c.moduleKind && c.moduleKind <= core.ModuleKindNodeNext && c.getEmitSyntaxForModuleSpecifierExpression(specifier) == core.ModuleKindCommonJS && ((@file.AsSourceFile()) is var evalᴛ1 && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(evalᴛ1)) == core.ModuleKindESNext)) {
         exportModuleDotExportsSymbol = Ꮡc.resolveExportByName(ᏑmoduleSymbol, ast.InternalSymbolNameModuleExports, Ꮡnode, dontResolveAlias);
     }
     if (exportModuleDotExportsSymbol != nil) {
@@ -15101,15 +15115,15 @@ internal static void reportNonDefaultExport⁔(/*this*/ ж<Checker> Ꮡc, ж<ast
     ref var moduleSymbol = ref ᏑmoduleSymbol.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    if (moduleSymbol.Exports != nil && moduleSymbol.Exports[node.Symbol().Name] != nil) {
-        var evalᴛ1 = Ꮡc.symbolToString(ᏑmoduleSymbol);
-        var evalᴛ2 = node.Symbol();
-        var evalᴛ3 = Ꮡc.symbolToString(evalᴛ2);
-        Ꮡc.error(Ꮡnode, diagnostics.Module_0_has_no_default_export_Did_you_mean_to_use_import_1_from_0_instead, evalᴛ1, evalᴛ3);
+    if (moduleSymbol.Exports != nil && ((node.Symbol()) is var evalᴛ1 && moduleSymbol.Exports[evalᴛ1.Name] != nil)) {
+        var evalᴛ2 = Ꮡc.symbolToString(ᏑmoduleSymbol);
+        var evalᴛ3 = node.Symbol();
+        var evalᴛ4 = Ꮡc.symbolToString(evalᴛ3);
+        Ꮡc.error(Ꮡnode, diagnostics.Module_0_has_no_default_export_Did_you_mean_to_use_import_1_from_0_instead, evalᴛ2, evalᴛ4);
     } else {
-        var evalᴛ4 = node.Name();
-        var evalᴛ5 = Ꮡc.symbolToString(ᏑmoduleSymbol);
-        var diagnostic = Ꮡc.error(evalᴛ4, diagnostics.Module_0_has_no_default_export, evalᴛ5);
+        var evalᴛ5 = node.Name();
+        var evalᴛ6 = Ꮡc.symbolToString(ᏑmoduleSymbol);
+        var diagnostic = Ꮡc.error(evalᴛ5, diagnostics.Module_0_has_no_default_export, evalᴛ6);
         ж<ast.Symbol> exportStar = default;
         if (moduleSymbol.Exports != nil) {
             exportStar = moduleSymbol.Exports[ast.InternalSymbolNameExportStar];
@@ -15352,9 +15366,10 @@ internal static partial bool canHaveSyntheticDefault⁔(/*this*/ ж<Checker> Ꮡ
             return false;
         }
         if (targetMode == core.ModuleKindNone && @file.AsSourceFile().IsDeclarationFile) {
-            if (c.program.GetRedirectForResolution(new ast.SourceFileжHasFileName(@file.AsSourceFile())) != nil || c.program.GetProjectReferenceFromOutputDts(@file.AsSourceFile().Path()) != nil) {
-                var evalᴛ2 = @file.AsSourceFile();
-                var targetModuleKind = c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ2));
+            var evalᴛ2 = @file.AsSourceFile();
+            if (c.program.GetRedirectForResolution(new ast.SourceFileжHasFileName(evalᴛ2)) != nil || ((@file.AsSourceFile()) is var evalᴛ3 && (evalᴛ3.Path()) is var evalᴛ4 && c.program.GetProjectReferenceFromOutputDts(evalᴛ4) != nil)) {
+                var evalᴛ5 = @file.AsSourceFile();
+                var targetModuleKind = c.program.GetEmitModuleFormatOfFile(new ast.SourceFileжHasFileName(evalᴛ5));
                 if (usageMode == core.ModuleKindESNext && core.ModuleKindES2015 <= targetModuleKind && targetModuleKind <= core.ModuleKindESNext) {
                     return false;
                 }
@@ -15774,7 +15789,7 @@ internal static ж<ast.Symbol> resolveExternalModule⁔(/*this*/ ж<Checker> Ꮡ
                         diagnostics.A_declaration_file_cannot_be_imported_without_import_type_Did_you_mean_to_import_an_implementation_file_0_instead,
                         evalᴛ1);
                 }
-            } else if (resolvedModule.ResolvedUsingTsExtension && !c.compilerOptions.AllowImportingTsExtensionsFrom(importingSourceFile.FileName())) {
+            } else if (resolvedModule.ResolvedUsingTsExtension && ((importingSourceFile.FileName()) is var evalᴛ2 && !c.compilerOptions.AllowImportingTsExtensionsFrom(evalᴛ2))) {
                 if (ast.FindAncestor(Ꮡlocation, ast.IsEmittableImport) != nil) {
                     @string tsExtension = tspath.TryExtractTSExtension(moduleReference);
                     if (tsExtension == ""u8) {
@@ -15796,28 +15811,28 @@ internal static ж<ast.Symbol> resolveExternalModule⁔(/*this*/ ж<Checker> Ꮡ
             } else if (c.compilerOptions.RewriteRelativeImportExtensions.IsTrue() && (ast.NodeFlags)(location.Flags & ast.NodeFlagsAmbient) == 0 && !tspath.IsDeclarationFileName(moduleReference) && !ast.IsLiteralImportTypeNode(Ꮡlocation) && !ast.IsPartOfTypeOnlyImportOrExportDeclaration(Ꮡlocation)) {
                 var shouldRewrite = core.ShouldRewriteModuleSpecifier(moduleReference, c.compilerOptions);
                 if (!resolvedModule.ResolvedUsingTsExtension && shouldRewrite) {
-                    var evalᴛ2 = importingSourceFile.FileName();
-                    var evalᴛ3 = c.program.GetCurrentDirectory();
-                    var evalᴛ4 = tspath.GetNormalizedAbsolutePath(evalᴛ2, evalᴛ3);
-                    var evalᴛ5 = c.program.UseCaseSensitiveFileNames();
-                    var evalᴛ6 = c.program.GetCurrentDirectory();
+                    var evalᴛ3 = importingSourceFile.FileName();
+                    var evalᴛ4 = c.program.GetCurrentDirectory();
+                    var evalᴛ5 = tspath.GetNormalizedAbsolutePath(evalᴛ3, evalᴛ4);
+                    var evalᴛ6 = c.program.UseCaseSensitiveFileNames();
+                    var evalᴛ7 = c.program.GetCurrentDirectory();
                     @string relativeToSourceFile = tspath.GetRelativePathFromFile(
-                        evalᴛ4,
+                        evalᴛ5,
                         resolvedModule.ResolvedFileName,
                         new tspath.ComparePathsOptions(
-                            UseCaseSensitiveFileNames: evalᴛ5,
-                            CurrentDirectory: evalᴛ6
+                            UseCaseSensitiveFileNames: evalᴛ6,
+                            CurrentDirectory: evalᴛ7
                         ));
                     Ꮡc.error(
                         errorNode,
                         diagnostics.This_relative_import_path_is_unsafe_to_rewrite_because_it_looks_like_a_file_name_but_actually_resolves_to_0,
                         relativeToSourceFile);
                 } else if (resolvedModule.ResolvedUsingTsExtension && !shouldRewrite && c.program.SourceFileMayBeEmitted(sourceFile, false)) {
-                    var evalᴛ7 = tspath.GetAnyExtensionFromPath(moduleReference, default, false);
+                    var evalᴛ8 = tspath.GetAnyExtensionFromPath(moduleReference, default, false);
                     Ꮡc.error(
                         errorNode,
                         diagnostics.This_import_uses_a_0_extension_to_resolve_to_an_input_TypeScript_file_but_will_not_be_rewritten_during_emit_because_it_is_not_a_relative_path,
-                        evalᴛ7);
+                        evalᴛ8);
                 } else if (resolvedModule.ResolvedUsingTsExtension && shouldRewrite) {
                     var redirect = c.program.GetRedirectForResolution(new ast.SourceFileжHasFileName(sourceFile)); if (redirect != nil) {
                         @string ownRootDir = c.program.CommonSourceDirectory();
@@ -15918,10 +15933,10 @@ internal static ж<ast.Symbol> resolveExternalModule⁔(/*this*/ ж<Checker> Ꮡ
 
     if (moduleNotFoundError != nil) {
         if (resolvedModule.IsResolved()) {
-            var evalᴛ8 = c.program.GetCurrentDirectory();
-            var evalᴛ9 = c.program.UseCaseSensitiveFileNames();
-            var evalᴛ10 = tspath.ToPath(resolvedModule.ResolvedFileName, evalᴛ8, evalᴛ9);
-            var redirect = c.program.GetProjectReferenceFromSource(evalᴛ10);
+            var evalᴛ9 = c.program.GetCurrentDirectory();
+            var evalᴛ10 = c.program.UseCaseSensitiveFileNames();
+            var evalᴛ11 = tspath.ToPath(resolvedModule.ResolvedFileName, evalᴛ9, evalᴛ10);
+            var redirect = c.program.GetProjectReferenceFromSource(evalᴛ11);
             if (redirect != nil && redirect.OutputDts != ""u8) {
                 Ꮡc.error(
                     errorNode,
@@ -16160,7 +16175,7 @@ internal static slice<ж<ast.Symbol>> GetAmbientModules⁔(/*this*/ ж<Checker> 
             }
         }
         foreach (var (_, module) in range(Ꮡc.Value.patternAmbientModules)) {
-            var symbol = Ꮡc.Value.getMergedSymbol(module.Symbol);
+            var symbol = Ꮡc.getMergedSymbol(module.Symbol);
             var (_, ok) = seen[symbol, ꟷ]; if (!ok) {
                 Ꮡc.Value.ambientModules = append(Ꮡc.Value.ambientModules, symbol);
                 seen[symbol] = new EmptyStruct();
@@ -16214,7 +16229,7 @@ internal static partial ж<ast.Symbol> resolveESModuleSymbol⁔(/*this*/ ж<Chec
             var targetFile = core.Find<ж<ast.Node>>(moduleSymbol.Declarations, ast.IsSourceFile);
             var usageMode = c.getEmitSyntaxForModuleSpecifierExpression(reference);
             ж<ast.Symbol> exportModuleDotExportsSymbol = default;
-            if (namespaceImport != nil && targetFile != nil && core.ModuleKindNode20 <= c.moduleKind && c.moduleKind <= core.ModuleKindNodeNext && usageMode == core.ModuleKindCommonJS && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(targetFile.AsSourceFile())) == core.ModuleKindESNext) {
+            if (namespaceImport != nil && targetFile != nil && core.ModuleKindNode20 <= c.moduleKind && c.moduleKind <= core.ModuleKindNodeNext && usageMode == core.ModuleKindCommonJS && ((targetFile.AsSourceFile()) is var evalᴛ1 && c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(evalᴛ1)) == core.ModuleKindESNext)) {
                 exportModuleDotExportsSymbol = Ꮡc.getExportOfModule(symbol, ast.InternalSymbolNameModuleExports, namespaceImport, true);
             }
             if (exportModuleDotExportsSymbol != nil) {
@@ -16224,7 +16239,7 @@ internal static partial ж<ast.Symbol> resolveESModuleSymbol⁔(/*this*/ ж<Chec
                 return exportModuleDotExportsSymbol;
             }
 
-            var isEsmCjsRef = targetFile != nil && isESMFormatImportImportingCommonjsFormatFile(usageMode, c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(targetFile.AsSourceFile())));
+            var isEsmCjsRef = targetFile != nil && ((targetFile.AsSourceFile()) is var evalᴛ2 && isESMFormatImportImportingCommonjsFormatFile(usageMode, c.program.GetImpliedNodeFormatForEmit(new ast.SourceFileжHasFileName(evalᴛ2))));
             if (Ꮡc.hasSignatures(typ) || Ꮡc.getPropertyOfTypeEx(typ, ast.InternalSymbolNameDefault, true, false) != nil || isEsmCjsRef) {
                 ж<Type> moduleType = default;
                 if ((TypeFlags)(typ.Flags() & TypeFlagsStructuredType) != 0) {
@@ -16738,7 +16753,8 @@ internal static void addDeclarationToLateBoundSymbol⁔(/*this*/ ref Checker c, 
     ref var member = ref Ꮡmember.DerefOrNull();
 
     debug.Assert((ast.CheckFlags)(symbol.CheckFlags & ast.CheckFlagsLate) != 0, "Expected a late-bound symbol.");
-    c.lateBoundLinks.Get(member.Symbol()).lateSymbol = Ꮡsymbol;
+    var evalᴛ1 = member.Symbol();
+    c.lateBoundLinks.Get(evalᴛ1).lateSymbol = Ꮡsymbol;
     if (len(symbol.Declarations) == 0 || (ast.SymbolFlags)(member.Symbol().Flags & ast.SymbolFlagsReplaceableByMethod) == 0) {
         symbol.Flags |= (ast.SymbolFlags)(symbolFlags);
         symbol.Declarations = append(symbol.Declarations, Ꮡmember);
@@ -16747,8 +16763,8 @@ internal static void addDeclarationToLateBoundSymbol⁔(/*this*/ ref Checker c, 
         var oldFlags = symbol.Flags;
         symbol.Flags = ast.SymbolFlagsNone;
         foreach (var (_, d) in range(symbol.Declarations)) {
-            var evalᴛ1 = d.Symbol();
-            symbol.Flags |= (ast.SymbolFlags)(evalᴛ1.Flags);
+            var evalᴛ2 = d.Symbol();
+            symbol.Flags |= (ast.SymbolFlags)(evalᴛ2.Flags);
         }
         if ((ast.SymbolFlags)(oldFlags & ast.SymbolFlagsAccessor) != 0) {
             symbol.Flags |= (ast.SymbolFlags)(ast.SymbolFlagsAccessor);
@@ -18131,7 +18147,7 @@ internal static bool writeGenericTypeReferences⁔(/*this*/ ж<keyBuilder> Ꮡb,
     ref var typeParameters = ref heap<slice<ж<Type>>>(new slice<ж<Type>>(0, 8), out var ᏑtypeParameters);
     ref var writeTypeReference = ref heap<Action<ж<Type>, nint>>(out var ᏑwriteTypeReference);
     writeTypeReference = [GoFunc("(*keyBuilder).writeGenericTypeReferences.func1")] (ж<Type> @ref, nint depth) => {
-        Ꮡb.Value.writeType(@ref.Target());
+        Ꮡb.writeType(@ref.Target());
         foreach (var (_, t) in range(@ref.AsTypeReference().resolvedTypeArguments)) {
             if ((TypeFlags)(t.flags & TypeFlagsTypeParameter) != 0) {
                 if (ignoreConstraints || t.checker.getConstraintOfTypeParameter(t) == nil) {
@@ -18140,19 +18156,19 @@ internal static bool writeGenericTypeReferences⁔(/*this*/ ж<keyBuilder> Ꮡb,
                         index = len(ᏑtypeParameters.ValueSlot);
                         ᏑtypeParameters.ValueSlot = append(ᏑtypeParameters.ValueSlot, t);
                     }
-                    Ꮡb.Value.writeByte((byte)'=');
-                    Ꮡb.Value.writeInt(index);
+                    Ꮡb.writeByte((byte)'=');
+                    Ꮡb.writeInt(index);
                     continue;
                 }
                 constrained = true;
             } else if (depth < 4 && isTypeReferenceWithGenericArguments(t)) {
-                Ꮡb.Value.writeByte((byte)'<');
+                Ꮡb.writeByte((byte)'<');
                 ᏑwriteTypeReference.ValueSlot(t, depth + 1);
-                Ꮡb.Value.writeByte((byte)'>');
+                Ꮡb.writeByte((byte)'>');
                 continue;
             }
-            Ꮡb.Value.writeByte((byte)'-');
-            Ꮡb.Value.writeType(t);
+            Ꮡb.writeByte((byte)'-');
+            Ꮡb.writeType(t);
         }
     };
     writeTypeReference(source, 0);
@@ -18672,7 +18688,7 @@ internal static ж<Type> getTypeFromArrayBindingPattern⁔(/*this*/ ж<Checker> 
         return c.anyArrayType;
     }
     var restElementʗ1 = restElement;
-    nint minLength = core.FindLastIndex(elements, [GoFunc("(*Checker).getTypeFromArrayBindingPattern.func1")] (ж<ast.Node> e) => !(e == restElementʗ1 || e.Name() == nil || Ꮡc.Value.hasDefaultValue(e))) + 1;
+    nint minLength = core.FindLastIndex(elements, [GoFunc("(*Checker).getTypeFromArrayBindingPattern.func1")] (ж<ast.Node> e) => !(e == restElementʗ1 || e.Name() == nil || Ꮡc.hasDefaultValue(e))) + 1;
     var elementTypes = new slice<ж<Type>>(len(elements));
     var elementInfos = new slice<TupleElementInfo>(len(elements));
     foreach (var (i, e) in range(elements)) {
@@ -18956,7 +18972,7 @@ internal static ж<Type> widenTypeForVariableLikeDeclaration⁔(/*this*/ ж<Chec
             Ꮡc.reportErrorsFromWidening(Ꮡdeclaration, Ꮡt, WideningKindNormal);
         }
 
-        if ((TypeFlags)(t.flags & TypeFlagsUniqueESSymbol) != 0 && (ast.IsBindingElement(Ꮡdeclaration) || declaration.Type() == nil) && t.symbol != Ꮡc.getSymbolOfDeclaration(Ꮡdeclaration)) {
+        if ((TypeFlags)(t.flags & TypeFlagsUniqueESSymbol) != 0 && (ast.IsBindingElement(Ꮡdeclaration) || declaration.Type() == nil) && ((Ꮡc.getSymbolOfDeclaration(Ꮡdeclaration)) is var evalᴛ1 && t.symbol != evalᴛ1)) {
             Ꮡt = c.esSymbolType; t = ref Ꮡt.DerefOrNull();
         }
         return Ꮡc.getWidenedType(Ꮡt);
@@ -19164,7 +19180,7 @@ internal static ж<Type> getWidenedTypeOfObjectLiteral⁔(/*this*/ ж<Checker> �
     var evalᴛ3 = Ꮡc.getIndexInfosOfType(Ꮡt);
     var evalᴛ5 = core.SameMap(evalᴛ3, [GoFunc("(*Checker).getWidenedTypeOfObjectLiteral.func1")] ж<IndexInfo> (ж<IndexInfo> info) => {
         var evalᴛ4 = Ꮡc.getWidenedType(info.valueType);
-        return Ꮡc.Value.newIndexInfo(info.keyType, evalᴛ4, info.isReadonly, info.declaration, info.components);
+        return Ꮡc.newIndexInfo(info.keyType, evalᴛ4, info.isReadonly, info.declaration, info.components);
     });
     var result = Ꮡc.newAnonymousType(t.symbol, members, default, default, evalᴛ5);
     result.objectFlags |= (ObjectFlags)((ObjectFlags)(t.objectFlags & ((ObjectFlags)(ObjectFlagsJSLiteral | ObjectFlagsNonInferrableType))));
@@ -20118,7 +20134,7 @@ internal static slice<ж<Signature>> getInstantiatedConstructorsForTypeArguments
 
 internal static slice<ж<Signature>> getConstructorsForTypeArguments⁔(/*this*/ ж<Checker> Ꮡc, ж<Type> t, slice<ж<ast.Node>> typeArgumentNodes, ж<ast.Node> location) {
     nint typeArgCount = len(typeArgumentNodes);
-    return core.Filter(Ꮡc.getSignaturesOfType(t, SignatureKindConstruct), [GoFunc("(*Checker).getConstructorsForTypeArguments.func1")] (ж<Signature> sig) => typeArgCount >= Ꮡc.Value.getMinTypeArgumentCount(sig.typeParameters) && typeArgCount <= len(sig.typeParameters));
+    return core.Filter(Ꮡc.getSignaturesOfType(t, SignatureKindConstruct), [GoFunc("(*Checker).getConstructorsForTypeArguments.func1")] (ж<Signature> sig) => typeArgCount >= Ꮡc.getMinTypeArgumentCount(sig.typeParameters) && typeArgCount <= len(sig.typeParameters));
 }
 
 internal static ж<Signature> getSignatureInstantiation⁔(/*this*/ ж<Checker> Ꮡc, ж<Signature> Ꮡsig, slice<ж<Type>> typeArguments, bool isJavaScript, slice<ж<Type>> inferredTypeParameters) {
@@ -20503,7 +20519,7 @@ internal static slice<ж<IndexInfo>> getIndexInfosOfIndexSymbol⁔(/*this*/ ж<C
                     forEachType(Ꮡc.getTypeFromTypeNode(typeNode), [GoFunc("(*Checker).getIndexInfosOfIndexSymbol.func1")] (ж<Type> keyType) => {
                         if (Ꮡc.isValidIndexKeyType(keyType) && findIndexInfo(ᏑindexInfos.ValueSlot, keyType) == nil) {
                             var evalᴛ1 = ast.HasModifier(declarationʗ1, ast.ModifierFlagsReadonly);
-                            var indexInfo = Ꮡc.Value.newIndexInfo(keyType, ᏑvalueType.ValueSlot, evalᴛ1, declarationʗ1, default);
+                            var indexInfo = Ꮡc.newIndexInfo(keyType, ᏑvalueType.ValueSlot, evalᴛ1, declarationʗ1, default);
                             ᏑindexInfos.ValueSlot = append(ᏑindexInfos.ValueSlot, indexInfo);
                         }
                     });
@@ -21152,7 +21168,7 @@ internal static (slice<ж<Type>>, bool) checkAndAggregateReturnExpressionTypes�
         if ((ast.FunctionFlags)(functionFlags & ast.FunctionFlagsAsync) != 0 && ast.IsAwaitExpression(expr)) {
             expr = ast.SkipParentheses(expr.Expression());
         }
-        if (ast.IsCallExpression(expr) && ast.IsIdentifier(expr.Expression()) && Ꮡc.checkExpressionCached(expr.Expression()).symbol == Ꮡc.Value.getMergedSymbol(Ꮡfn.Value.Symbol()) && (!ast.IsFunctionExpressionOrArrowFunction(Ꮡfn.Value.Symbol().ValueDeclaration) || Ꮡc.isConstantReference(expr.Expression()))) {
+        if (ast.IsCallExpression(expr) && ast.IsIdentifier(expr.Expression()) && ((expr.Expression()) is var evalᴛ1 && (Ꮡc.checkExpressionCached(evalᴛ1)) is var evalᴛ2 && (Ꮡfn.Symbol()) is var evalᴛ3 && (Ꮡc.getMergedSymbol(evalᴛ3)) is var evalᴛ4 && evalᴛ2.symbol == evalᴛ4) && (!ast.IsFunctionExpressionOrArrowFunction(Ꮡfn.Symbol().ValueDeclaration) || Ꮡc.isConstantReference(expr.Expression()))) {
             hasReturnOfTypeNever = true;
             return false;
         }
@@ -21834,7 +21850,7 @@ internal static void resolveMappedTypeMembers⁔(/*this*/ ж<Checker> Ꮡc, ж<T
                 if (modifiersProp != nil) {
                     lateFlag = (ast.CheckFlags)(modifiersProp.CheckFlags & ast.CheckFlagsLate);
                 }
-                var prop = Ꮡc.Value.newSymbol((ast.SymbolFlags)(ast.SymbolFlagsProperty | core.IfElse(isOptional, ast.SymbolFlagsOptional, (ast.SymbolFlags)0)), propName);
+                var prop = Ꮡc.newSymbol((ast.SymbolFlags)(ast.SymbolFlagsProperty | core.IfElse(isOptional, ast.SymbolFlagsOptional, (ast.SymbolFlags)0)), propName);
                 prop.CheckFlags = (ast.CheckFlags)((ast.CheckFlags)((ast.CheckFlags)(lateFlag | ast.CheckFlagsMapped) | core.IfElse(isReadonly, ast.CheckFlagsReadonly, (ast.CheckFlags)0)) | core.IfElse(stripOptional, ast.CheckFlagsStripOptional, (ast.CheckFlags)0));
                 var valueLinks = Ꮡc.Value.valueSymbolLinks.Get(prop);
                 valueLinks.containingType = Ꮡt;
@@ -21861,10 +21877,10 @@ internal static void resolveMappedTypeMembers⁔(/*this*/ ж<Checker> Ꮡc, ж<T
                 break;
             }}
 
-            var propType = Ꮡc.instantiateType(templateTypeʗ1, appendTypeMapping(Ꮡt.Value.AsMappedType().mapper, typeParameterʗ1, keyType));
+            var propType = Ꮡc.instantiateType(templateTypeʗ1, appendTypeMapping(Ꮡt.AsMappedType().mapper, typeParameterʗ1, keyType));
             var modifiersIndexInfo = Ꮡc.getApplicableIndexInfo(modifiersTypeʗ1, propNameType);
             var isReadonly = (MappedTypeModifiers)(templateModifiers & MappedTypeModifiersIncludeReadonly) != 0 || (MappedTypeModifiers)(templateModifiers & MappedTypeModifiersExcludeReadonly) == 0 && modifiersIndexInfo != nil && modifiersIndexInfo.isReadonly;
-            var indexInfo = Ꮡc.Value.newIndexInfo(indexKeyType, propType, isReadonly, nil, default);
+            var indexInfo = Ꮡc.newIndexInfo(indexKeyType, propType, isReadonly, nil, default);
             ᏑindexInfos.ValueSlot = Ꮡc.appendIndexInfo(ᏑindexInfos.ValueSlot, indexInfo, true);
         }
     }
@@ -21874,7 +21890,7 @@ internal static void resolveMappedTypeMembers⁔(/*this*/ ж<Checker> Ꮡc, ж<T
     var addMemberForKeyType = [GoFunc("(*Checker).resolveMappedTypeMembers.func2")] (ж<Type> keyType) => {
         var propNameType = keyType;
         if (nameTypeʗ1 != nil) {
-            propNameType = Ꮡc.instantiateType(nameTypeʗ1, appendTypeMapping(Ꮡt.Value.AsMappedType().mapper, typeParameterʗ2, keyType));
+            propNameType = Ꮡc.instantiateType(nameTypeʗ1, appendTypeMapping(Ꮡt.AsMappedType().mapper, typeParameterʗ2, keyType));
         }
         var addMemberForKeyTypeWorkerʗ2 = addMemberForKeyTypeWorkerʗ1;
         forEachType(propNameType, [GoFunc("(*Checker).resolveMappedTypeMembers.func2.1")] (ж<Type> tΔ1) => {
@@ -22240,7 +22256,7 @@ internal static void resolveIntersectionTypeMembers⁔(/*this*/ ж<Checker> Ꮡc
                 var mixinFlagsʗ1 = mixinFlags;
                 var typesʗ1 = types;
                 signatures = core.Map(signatures, [GoFunc("(*Checker).resolveIntersectionTypeMembers.func1")] ж<Signature> (ж<Signature> s) => {
-                    var clone = Ꮡc.Value.cloneSignature(s);
+                    var clone = Ꮡc.cloneSignature(s);
                     clone.resolvedReturnType = Ꮡc.includeMixinType(Ꮡc.getReturnTypeOfSignature(s), typesʗ1, mixinFlagsʗ1, i);
                     return clone;
                 });
@@ -22731,7 +22747,7 @@ internal static ж<Type> getResolvedApparentTypeOfMappedType⁔(/*this*/ ж<Chec
         } else {
             baseConstraint = Ꮡc.getBaseConstraintOfType(modifiersType);
         }
-        if (baseConstraint != nil && everyType(baseConstraint, [GoFunc("(*Checker).getResolvedApparentTypeOfMappedType.func1")] (ж<Type> tΔ1) => Ꮡc.Value.isArrayOrTupleType(tΔ1) || Ꮡc.isArrayOrTupleOrIntersection(tΔ1))) {
+        if (baseConstraint != nil && everyType(baseConstraint, [GoFunc("(*Checker).getResolvedApparentTypeOfMappedType.func1")] (ж<Type> tΔ1) => Ꮡc.isArrayOrTupleType(tΔ1) || Ꮡc.isArrayOrTupleOrIntersection(tΔ1))) {
             return Ꮡc.instantiateType(target, prependTypeMapping(typeVariable, baseConstraint, t.AsMappedType().mapper));
         }
     }
@@ -23403,10 +23419,10 @@ internal static bool isTypeParameterPossiblyReferenced⁔(/*this*/ ж<Checker> �
     containsReference = [GoFunc("(*Checker).isTypeParameterPossiblyReferenced.func1")] (ж<ast.Node> nodeΔ1) => {
         switch (nodeΔ1.Kind) {
         case var ᴛ when ᴛ == ast.KindThisType: {
-            return Ꮡtp.Value.AsTypeParameter().isThisType;
+            return Ꮡtp.AsTypeParameter().isThisType;
         }
         case var ᴛ when ᴛ == ast.KindTypeReference: {
-            if (!Ꮡtp.Value.AsTypeParameter().isThisType && len(nodeΔ1.TypeArguments()) == 0 && Ꮡc.getSymbolFromTypeReference(nodeΔ1) == Ꮡtp.Value.symbol) {
+            if (!Ꮡtp.AsTypeParameter().isThisType && len(nodeΔ1.TypeArguments()) == 0 && Ꮡc.getSymbolFromTypeReference(nodeΔ1) == Ꮡtp.Value.symbol) {
                 return true;
             }
             break;
@@ -23415,7 +23431,7 @@ internal static bool isTypeParameterPossiblyReferenced⁔(/*this*/ ж<Checker> �
             var entityName = nodeΔ1.AsTypeQueryNode().ExprName;
             var firstIdentifier = ast.GetFirstIdentifier(entityName);
             if (!ast.IsThisIdentifier(firstIdentifier)) {
-                var firstIdentifierSymbol = Ꮡc.Value.getResolvedSymbol(firstIdentifier);
+                var firstIdentifierSymbol = Ꮡc.getResolvedSymbol(firstIdentifier);
                 var tpDeclaration = Ꮡtp.Value.symbol.Declarations[0];
                 ж<ast.Node> tpScope = default;
                 switch (ᐧ) {
@@ -23423,7 +23439,7 @@ internal static bool isTypeParameterPossiblyReferenced⁔(/*this*/ ж<Checker> �
                     tpScope = tpDeclaration.Parent;
                     break;
                 }
-                case {} when Ꮡtp.Value.AsTypeParameter().isThisType: {
+                case {} when Ꮡtp.AsTypeParameter().isThisType: {
                     tpScope = tpDeclaration;
                     break;
                 }}
@@ -23549,11 +23565,11 @@ internal static ж<Type> instantiateMappedType⁔(/*this*/ ж<Checker> Ꮡc, ж<
     var dʗ1 = d;
     var typeVariableʗ1 = typeVariable;
     instantiateConstituent = [GoFunc("(*Checker).instantiateMappedType.func1")] (ж<Type> s) => {
-        if ((TypeFlags)(s.flags & ((TypeFlags)((TypeFlags)((TypeFlags)(TypeFlagsAnyOrUnknown | TypeFlagsInstantiableNonPrimitive) | TypeFlagsObject) | TypeFlagsIntersection))) == 0 || s == Ꮡc.Value.wildcardType || Ꮡc.Value.isErrorType(s)) {
+        if ((TypeFlags)(s.flags & ((TypeFlags)((TypeFlags)((TypeFlags)(TypeFlagsAnyOrUnknown | TypeFlagsInstantiableNonPrimitive) | TypeFlagsObject) | TypeFlagsIntersection))) == 0 || s == Ꮡc.Value.wildcardType || Ꮡc.isErrorType(s)) {
             return s;
         }
         if (dʗ1.declaration.NameType == nil) {
-            if (Ꮡc.Value.isArrayType(s) || (TypeFlags)(s.flags & TypeFlagsAny) != 0 && Ꮡc.Value.findResolutionCycleStartIndex(typeVariableʗ1.OrTypedNil(), TypeSystemPropertyNameResolvedBaseConstraint) < 0 && Ꮡc.hasArrayOrTypeTypeConstraint(typeVariableʗ1)) {
+            if (Ꮡc.isArrayType(s) || (TypeFlags)(s.flags & TypeFlagsAny) != 0 && Ꮡc.findResolutionCycleStartIndex(typeVariableʗ1.OrTypedNil(), TypeSystemPropertyNameResolvedBaseConstraint) < 0 && Ꮡc.hasArrayOrTypeTypeConstraint(typeVariableʗ1)) {
                 return Ꮡc.instantiateMappedArrayType(s, Ꮡt, prependTypeMapping(typeVariableʗ1, s, m));
             }
             if (isTupleType(s)) {
@@ -23747,7 +23763,7 @@ internal static ж<Type> getApparentMappedTypeKeys⁔(/*this*/ ж<Checker> Ꮡc,
     var modifiersType = Ꮡc.getApparentType(Ꮡc.getModifiersTypeFromMappedType(targetType));
     ref var mappedKeys = ref heap<slice<ж<Type>>>(out var ᏑmappedKeys);
     Ꮡc.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(modifiersType, TypeFlagsStringOrNumberLiteralOrUnique, false, [GoFunc("(*Checker).getApparentMappedTypeKeys.func1")] (ж<Type> t) => {
-        var evalᴛ1 = targetType.Value.Mapper();
+        var evalᴛ1 = targetType.Mapper();
         var evalᴛ2 = Ꮡc.getTypeParameterFromMappedType(targetType);
         var evalᴛ3 = appendTypeMapping(evalᴛ1, evalᴛ2, t);
         var evalᴛ4 = Ꮡc.instantiateType(nameType, evalᴛ3);
@@ -23827,9 +23843,9 @@ internal static slice<T> instantiateList<T>(ж<Checker> c, slice<T> values, ж<T
         if (!AreEqual(mapped, value)) {
             var result = new slice<T>(len(values));
             copy(result, values.slice(0, i));
-            result[i] = mapped.ΔCopy();
+            assign(ref result[i], mapped);
             for (nint j = i + 1; j < len(values); j++) {
-                result[j] = instantiator(c, values[j], m);
+                assign(ref result[j], instantiator(c, values[j], m));
             }
             return result;
         }
@@ -25667,7 +25683,8 @@ internal static ж<Type> getConditionalType⁔(/*this*/ ж<Checker> Ꮡc, ж<Con
                 var falseType = Ꮡc.getTypeFromTypeNode(root.node.FalseType);
                 if ((TypeFlags)(falseType.flags & TypeFlagsConditional) != 0) {
                     var newRoot = falseType.AsConditionalType().root;
-                    if (newRoot.node.Parent == root.node.of(ast.ConditionalTypeNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode() && (!newRoot.isDistributive || newRoot.checkType == root.checkType)) {
+                    var evalᴛ1 = root.node.of(ast.ConditionalTypeNode.ᏑTypeNodeBase).of(ast.TypeNodeBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+                    if (newRoot.node.Parent == evalᴛ1 && (!newRoot.isDistributive || newRoot.checkType == root.checkType)) {
                         Ꮡroot = newRoot; root = ref Ꮡroot.DerefOrNull();
                         continue;
                     }
@@ -27223,7 +27240,7 @@ internal static (slice<ж<Type>>, TypeFlags) addTypesToUnion⁔(/*this*/ ж<Chec
         if (t == Ꮡc.Value.wildcardType) {
             includes |= (TypeFlags)(TypeFlagsIncludesWildcard);
         }
-        if (Ꮡc.Value.isErrorType(t)) {
+        if (Ꮡc.isErrorType(t)) {
             includes |= (TypeFlags)(TypeFlagsIncludesError);
         }
         if (!Ꮡc.Value.strictNullChecks && (TypeFlags)(flags & TypeFlagsNullable) != 0) {
@@ -27356,7 +27373,7 @@ internal static slice<ж<Type>> removeConstrainedTypeVariables⁔(/*this*/ ж<Ch
                     if ((TypeFlags)(t.AsIntersectionType().types[0].flags & TypeFlagsTypeVariable) == 0) {
                         index = 1;
                     }
-                    if (t.AsIntersectionType().types[index] == typeVariable && containsType(primitives, t.AsIntersectionType().types[1 - index])) {
+                    if (t.AsIntersectionType().types[index] == typeVariable && ((t.AsIntersectionType()) is var evalᴛ2 && containsType(primitives, evalᴛ2.types[1 - index]))) {
                         types = slices.Delete<slice<ж<Type>>, ж<Type>>(types, i, i + 1);
                     }
                 }
@@ -27377,7 +27394,7 @@ internal static slice<ж<Type>> removeSubtypes⁔(/*this*/ ж<Checker> Ꮡc, sli
     var cached = c.subtypeReductionCache[key]; if (cached != nil) {
         return cached;
     }
-    var hasEmptyObject = hasObjectTypes && core.Some(types, [GoFunc("(*Checker).removeSubtypes.func1")] (ж<Type> t) => (TypeFlags)(t.flags & TypeFlagsObject) != 0 && !Ꮡc.isGenericMappedType(t) && Ꮡc.Value.isEmptyResolvedType(Ꮡc.resolveStructuredTypeMembers(t)));
+    var hasEmptyObject = hasObjectTypes && core.Some(types, [GoFunc("(*Checker).removeSubtypes.func1")] (ж<Type> t) => (TypeFlags)(t.flags & TypeFlagsObject) != 0 && !Ꮡc.isGenericMappedType(t) && Ꮡc.isEmptyResolvedType(Ꮡc.resolveStructuredTypeMembers(t)));
     nint length = len(types);
     nint i = length;
     nint count = 0;
@@ -28173,7 +28190,8 @@ internal static ж<Type> getLiteralTypeFromProperty⁔(/*this*/ ж<Checker> Ꮡc
     ref var prop = ref Ꮡprop.DerefOrNull();
 
     if (includeNonPublic || (ast.ModifierFlags)(getDeclarationModifierFlagsFromSymbol(ref (Ꮡprop).DerefOrNull()) & ast.ModifierFlagsNonPublicAccessibilityModifier) == 0) {
-        var t = c.valueSymbolLinks.Get(Ꮡc.getLateBoundSymbol(Ꮡprop)).nameType;
+        var evalᴛ1 = Ꮡc.getLateBoundSymbol(Ꮡprop);
+        var t = c.valueSymbolLinks.Get(evalᴛ1).nameType;
         if (t == nil) {
             if (prop.Name == ast.InternalSymbolNameDefault) {
                 t = Ꮡc.getStringLiteralType("default");
@@ -28315,7 +28333,7 @@ internal static ж<Type> getIndexTypeForMappedType⁔(/*this*/ ж<Checker> Ꮡc,
     var addMemberForKeyType = [GoFunc("(*Checker).getIndexTypeForMappedType.func1")] (ж<Type> keyType) => {
         var propNameType = keyType;
         if (nameTypeʗ1 != nil) {
-            propNameType = Ꮡc.instantiateType(nameTypeʗ1, appendTypeMapping(Ꮡt.Value.AsMappedType().mapper, typeParameterʗ1, keyType));
+            propNameType = Ꮡc.instantiateType(nameTypeʗ1, appendTypeMapping(Ꮡt.AsMappedType().mapper, typeParameterʗ1, keyType));
         }
         var evalᴛ1 = core.IfElse(propNameType == Ꮡc.Value.stringType, Ꮡc.Value.stringOrNumberType, propNameType);
         ᏑkeyTypes.ValueSlot = append(ᏑkeyTypes.ValueSlot, evalᴛ1);
@@ -29071,7 +29089,7 @@ internal static ж<Type> computeBaseConstraint⁔(/*this*/ ж<Checker> Ꮡc, ж<
             var newElement = v;
             if ((TypeFlags)(v.flags & TypeFlagsTypeParameter) != 0 && (ElementFlags)(elementInfos[i].flags & ElementFlagsVariadic) != 0) {
                 var constraint = Ꮡc.getNextBaseConstraint(v, stack);
-                if (constraint != nil && constraint != v && everyType(constraint, [GoFunc("(*Checker).computeBaseConstraint.func1")] (ж<Type> n) => Ꮡc.Value.isArrayOrTupleType(n) && !Ꮡc.Value.isGenericTupleType(n))) {
+                if (constraint != nil && constraint != v && everyType(constraint, [GoFunc("(*Checker).computeBaseConstraint.func1")] (ж<Type> n) => Ꮡc.isArrayOrTupleType(n) && !Ꮡc.isGenericTupleType(n))) {
                     newElement = constraint;
                 }
             }
@@ -30344,7 +30362,7 @@ internal static ж<ast.Node> getEntityNameForDecoratorMetadataFromTypeList⁔(/*
         if (commonEntityName == nil) {
             commonEntityName = individualEntityName;
         } else {
-            if (!ast.IsIdentifier(commonEntityName) || !ast.IsIdentifier(individualEntityName) || (~commonEntityName.AsIdentifier()).Text != (~individualEntityName.AsIdentifier()).Text) {
+            if (!ast.IsIdentifier(commonEntityName) || !ast.IsIdentifier(individualEntityName) || ((commonEntityName.AsIdentifier()) is var evalᴛ1 && (individualEntityName.AsIdentifier()) is var evalᴛ2 && (~evalᴛ1).Text != (~evalᴛ2).Text)) {
                 return default;
             }
         }
@@ -30722,7 +30740,7 @@ internal static ж<Type> getTemplateLiteralType⁔(/*this*/ ж<Checker> Ꮡc, sl
         foreach (var (i, tΔ3) in range(typesΔ1)) {
             switch (ᐧ) {
             case {} when (TypeFlags)(tΔ3.flags & ((TypeFlags)((TypeFlags)(TypeFlagsLiteral | TypeFlagsNull) | TypeFlagsUndefined))) != 0: {
-                Ꮡsb.WriteString(Ꮡc.Value.getTemplateStringForType(tΔ3));
+                Ꮡsb.WriteString(Ꮡc.getTemplateStringForType(tΔ3));
                 Ꮡsb.WriteString(textsΔ1[i + 1]);
                 break;
             }
@@ -31584,7 +31602,7 @@ internal static ж<Type> getContextualTypeForElementExpression⁔(/*this*/ ж<Ch
                 fixedEndLength = getEndElementCount(ref (tΔ1.TargetTupleType()).DerefOrNull(), ElementFlagsFixed);
             }
             if (offset > 0 && offset <= fixedEndLength) {
-                return Ꮡc.getTypeArguments(tΔ1)[Ꮡc.Value.getTypeReferenceArity(tΔ1) - offset];
+                return Ꮡc.getTypeArguments(tΔ1)[Ꮡc.getTypeReferenceArity(tΔ1) - offset];
             }
             nint tupleIndex = tΔ1.TargetTupleType().fixedLength;
             if (firstSpreadIndex >= 0) {
@@ -32070,7 +32088,8 @@ internal static ж<Type> newSetterFunctionType⁔(/*this*/ ж<Checker> Ꮡc, ж<
 }
 
 internal static ж<Signature> newCallSignature⁔(/*this*/ ref Checker c, slice<ж<Type>> typeParameters, ж<ast.Symbol> thisParameter, slice<ж<ast.Symbol>> parameters, ж<Type> returnType) {
-    var decl = c.factory.NewFunctionTypeNode(nil, nil, c.factory.NewKeywordTypeNode(ast.KindAnyKeyword));
+    var evalᴛ1 = c.factory.NewKeywordTypeNode(ast.KindAnyKeyword);
+    var decl = c.factory.NewFunctionTypeNode(nil, nil, evalᴛ1);
     return c.newSignature(SignatureFlagsNone, decl, typeParameters, thisParameter, parameters, returnType, nil, len(parameters));
 }
 
@@ -32126,7 +32145,7 @@ internal static ж<Type> getTypeOfPropertyOfContextualTypeEx⁔(/*this*/ ж<Chec
                 }
                 if (Ꮡc.isGenericMappedType(constituentType) && Ꮡc.getMappedTypeNameTypeKind(constituentType) != MappedTypeNameTypeKindRemapping) {
                     var substitutedType = Ꮡc.getIndexedMappedTypeSubstitutedTypeOfContextualType(constituentType, name, nameType);
-                    types = Ꮡc.Value.appendContextualPropertyTypeConstituent(types, substitutedType);
+                    types = Ꮡc.appendContextualPropertyTypeConstituent(types, substitutedType);
                     continue;
                 }
                 var propertyType = Ꮡc.getTypeOfConcretePropertyOfContextualType(constituentType, name);
@@ -32138,11 +32157,11 @@ internal static ж<Type> getTypeOfPropertyOfContextualTypeEx⁔(/*this*/ ж<Chec
                 }
                 ignoreIndexInfos = true;
                 indexInfoCandidates = default;
-                types = Ꮡc.Value.appendContextualPropertyTypeConstituent(types, propertyType);
+                types = Ꮡc.appendContextualPropertyTypeConstituent(types, propertyType);
             }
             foreach (var (_, candidate) in range(indexInfoCandidates)) {
                 var indexInfoType = Ꮡc.getTypeFromIndexInfosOfContextualType(candidate, name, nameType);
-                types = Ꮡc.Value.appendContextualPropertyTypeConstituent(types, indexInfoType);
+                types = Ꮡc.appendContextualPropertyTypeConstituent(types, indexInfoType);
             }
             if (len(types) == 0) {
                 return default;
@@ -32340,14 +32359,14 @@ internal static ж<Type> discriminateContextualTypeByObjectMembers⁔(/*this*/ �
                 return false;
             }
             if (ast.IsPropertyAssignment(p)) {
-                return Ꮡc.Value.isPossiblyDiscriminantValue(p.Initializer()) && Ꮡc.isDiscriminantProperty(ᏑcontextualType, symbol.Name);
+                return Ꮡc.isPossiblyDiscriminantValue(p.Initializer()) && Ꮡc.isDiscriminantProperty(ᏑcontextualType, symbol.Name);
             }
             if (ast.IsShorthandPropertyAssignment(p)) {
                 return Ꮡc.isDiscriminantProperty(ᏑcontextualType, symbol.Name);
             }
             return false;
         });
-        var discriminantMembers = core.Filter(Ꮡc.getPropertiesOfType(ᏑcontextualType), [GoFunc("(*Checker).discriminateContextualTypeByObjectMembers.func2")] (ж<ast.Symbol> s) => (ast.SymbolFlags)(s.Flags & ast.SymbolFlagsOptional) != 0 && Ꮡnode.Value.Symbol().Members[s.Name] == nil && Ꮡc.isDiscriminantProperty(ᏑcontextualType, s.Name));
+        var discriminantMembers = core.Filter(Ꮡc.getPropertiesOfType(ᏑcontextualType), [GoFunc("(*Checker).discriminateContextualTypeByObjectMembers.func2")] (ж<ast.Symbol> s) => (ast.SymbolFlags)(s.Flags & ast.SymbolFlagsOptional) != 0 && Ꮡnode.Symbol().Members[s.Name] == nil && Ꮡc.isDiscriminantProperty(ᏑcontextualType, s.Name));
         var discriminator = Ꮡ(new ObjectLiteralDiscriminator(c: Ꮡc, props: discriminantProperties, members: discriminantMembers));
         discriminated = Ꮡc.discriminateTypeByDiscriminableItems(ᏑcontextualType, new ObjectLiteralDiscriminatorжDiscriminator(discriminator));
     }
@@ -32360,7 +32379,7 @@ internal static ж<Type> getMatchingUnionConstituentForObjectLiteral⁔(/*this*/
 
     @string keyPropertyName = Ꮡc.getKeyPropertyName(unionType);
     if (keyPropertyName != ""u8) {
-        var propNode = core.Find(node.Properties(), [GoFunc("(*Checker).getMatchingUnionConstituentForObjectLiteral.func1")] (ж<ast.Node> p) => p.Symbol() != nil && ast.IsPropertyAssignment(p) && p.Symbol().Name == keyPropertyName && Ꮡc.Value.isPossiblyDiscriminantValue(p.Initializer()));
+        var propNode = core.Find(node.Properties(), [GoFunc("(*Checker).getMatchingUnionConstituentForObjectLiteral.func1")] (ж<ast.Node> p) => p.Symbol() != nil && ast.IsPropertyAssignment(p) && p.Symbol().Name == keyPropertyName && Ꮡc.isPossiblyDiscriminantValue(p.Initializer()));
         if (propNode != nil) {
             var propType = Ꮡc.getContextFreeTypeOfExpression(propNode.Initializer());
             return Ꮡc.getConstituentTypeForKeyType(unionType, propType);
@@ -33688,7 +33707,7 @@ internal static bool containsArgumentsReference⁔(/*this*/ ж<Checker> Ꮡc, ж
         }
         switch (nodeΔ1.Kind) {
         case var ᴛ when ᴛ == ast.KindIdentifier: {
-            return nodeΔ1.Text() == Ꮡc.Value.argumentsSymbol.Name && Ꮡc.Value.IsArgumentsSymbol(Ꮡc.Value.getResolvedSymbol(nodeΔ1));
+            return nodeΔ1.Text() == Ꮡc.Value.argumentsSymbol.Name && Ꮡc.IsArgumentsSymbol(Ꮡc.getResolvedSymbol(nodeΔ1));
         }
         case var ᴛ when ᴛ == ast.KindPropertyDeclaration || ᴛ == ast.KindMethodDeclaration || ᴛ == ast.KindGetAccessor || ᴛ == ast.KindSetAccessor: {
             if (ast.IsComputedPropertyName(nodeΔ1.Name())) {

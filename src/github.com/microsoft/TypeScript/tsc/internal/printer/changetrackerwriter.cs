@@ -40,32 +40,32 @@ internal static PrintHandlers GetPrintHandlers⁔(/*this*/ ж<ChangeTrackerWrite
     return new PrintHandlers(
         OnBeforeEmitNode: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func1")] (ж<ast.Node> nodeOpt) => {
             if (nodeOpt != nil) {
-                Ꮡct.Value.setPos(new ast_NodeжtriviaPositionKey(nodeOpt));
+                Ꮡct.setPos(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
         },
         OnAfterEmitNode: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func2")] (ж<ast.Node> nodeOpt) => {
             if (nodeOpt != nil) {
-                Ꮡct.Value.setEnd(new ast_NodeжtriviaPositionKey(nodeOpt));
+                Ꮡct.setEnd(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
         },
         OnBeforeEmitNodeList: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func3")] (ж<ast.NodeList> nodesOpt) => {
             if (nodesOpt != nil) {
-                Ꮡct.Value.setPos(new ast_NodeListжtriviaPositionKey(nodesOpt));
+                Ꮡct.setPos(new ast_NodeListжtriviaPositionKey(nodesOpt));
             }
         },
         OnAfterEmitNodeList: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func4")] (ж<ast.NodeList> nodesOpt) => {
             if (nodesOpt != nil) {
-                Ꮡct.Value.setEnd(new ast_NodeListжtriviaPositionKey(nodesOpt));
+                Ꮡct.setEnd(new ast_NodeListжtriviaPositionKey(nodesOpt));
             }
         },
         OnBeforeEmitToken: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func5")] (ж<astꓸTokenNode> nodeOpt) => {
             if (nodeOpt != nil) {
-                Ꮡct.Value.setPos(new ast_NodeжtriviaPositionKey(nodeOpt));
+                Ꮡct.setPos(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
         },
         OnAfterEmitToken: [GoFunc("(*ChangeTrackerWriter).GetPrintHandlers.func6")] (ж<astꓸTokenNode> nodeOpt) => {
             if (nodeOpt != nil) {
-                Ꮡct.Value.setEnd(new ast_NodeжtriviaPositionKey(nodeOpt));
+                Ꮡct.setEnd(new ast_NodeжtriviaPositionKey(nodeOpt));
             }
         }
     );
@@ -108,7 +108,7 @@ internal static ж<ast.Node> AssignPositionsToNode⁔(/*this*/ ж<ChangeTrackerW
 
     ref var visitor = ref heap<ж<ast.NodeVisitor>>(out var Ꮡvisitor);
     visitor = Ꮡ(new ast.NodeVisitor(
-        Visit: [GoFunc("(*ChangeTrackerWriter).AssignPositionsToNode.func1")] (ж<ast.Node> n) => Ꮡct.Value.assignPositionsToNodeWorker(n, Ꮡvisitor.ValueSlot),
+        Visit: [GoFunc("(*ChangeTrackerWriter).AssignPositionsToNode.func1")] (ж<ast.Node> n) => Ꮡct.assignPositionsToNodeWorker(n, Ꮡvisitor.ValueSlot),
         Factory: factory,
         Hooks: new ast.NodeVisitorHooks(
             VisitNode: Ꮡct.assignPositionsToNodeWorker,
@@ -116,8 +116,8 @@ internal static ж<ast.Node> AssignPositionsToNode⁔(/*this*/ ж<ChangeTrackerW
             VisitToken: Ꮡct.assignPositionsToNodeWorker,
             VisitModifiers: [GoFunc("(*ChangeTrackerWriter).AssignPositionsToNode.func2")] (ж<ast.ModifierList> modifiers, ж<ast.NodeVisitor> v) => {
                 if (modifiers != nil) {
-                    var newNodeList = Ꮡct.Value.assignPositionsToNodeArray(modifiers.ᏑNodeList, v);
-                    return factory.Value.NewModifierList(newNodeList.Nodes);
+                    var newNodeList = Ꮡct.assignPositionsToNodeArray(modifiers.ᏑNodeList, v);
+                    return factory.NewModifierList(newNodeList.Nodes);
                 }
                 return modifiers;
             }

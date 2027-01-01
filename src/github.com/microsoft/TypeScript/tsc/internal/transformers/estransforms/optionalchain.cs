@@ -69,7 +69,10 @@ internal static ж<ast.Node> visitParenthesizedExpression⁔(/*this*/ ref option
     var expr = ch.visitNonOptionalExpression(node.Expression, captureThisArg, isDelete);
     if (ast.IsSyntheticReferenceExpression(expr)) {
         var synth = expr.AsSyntheticReferenceExpression();
-        var res = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntheticReferenceExpression(ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParenthesizedExpression(Ꮡnode, (~synth).Expression), synth.ThisArg);
+        var evalᴛ1 = ch.Transformer.Factory();
+        var evalᴛ2 = ch.Transformer.Factory();
+        var evalᴛ3 = evalᴛ2.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateParenthesizedExpression(Ꮡnode, (~synth).Expression);
+        var res = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewSyntheticReferenceExpression(evalᴛ3, synth.ThisArg);
         ch.Transformer.EmitContext().SetOriginal(res, Ꮡnode.of(ast.ParenthesizedExpression.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return res;
     }
@@ -98,10 +101,18 @@ internal static ж<astꓸExpression> visitPropertyOrElementAccessExpression⁔(/
 
     if (node.Kind == ast.KindPropertyAccessExpression) {
         var p = node.AsPropertyAccessExpression();
-        expression = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyAccessExpression(p, expression, nil, ch.Transformer.Visitor().VisitNode(p.Name()), p.Flags);
+        var evalᴛ1 = ch.Transformer.Factory();
+        var evalᴛ2 = ch.Transformer.Visitor();
+        var evalᴛ3 = p.Name();
+        var evalᴛ4 = evalᴛ2.VisitNode(evalᴛ3);
+        expression = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdatePropertyAccessExpression(p, expression, nil, evalᴛ4, p.Flags);
     } else {
         var p = node.AsElementAccessExpression();
-        expression = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateElementAccessExpression(p, expression, nil, ch.Transformer.Visitor().VisitNode(p.of(ast.ElementAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).AsElementAccessExpression().ArgumentExpression), p.Flags);
+        var evalᴛ5 = ch.Transformer.Factory();
+        var evalᴛ6 = ch.Transformer.Visitor();
+        var evalᴛ7 = p.of(ast.ElementAccessExpression.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).AsElementAccessExpression();
+        var evalᴛ8 = evalᴛ6.VisitNode(evalᴛ7.ArgumentExpression);
+        expression = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateElementAccessExpression(p, expression, nil, evalᴛ8, p.Flags);
     }
 
     if (thisArg != nil) {
@@ -206,9 +217,18 @@ internal static ж<ast.Node> visitOptionalExpression⁔(/*this*/ ref optionalCha
                 }
             }
             if (segment.Kind == ast.KindElementAccessExpression) {
-                rightExpression = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(rightExpression, nil, ch.Transformer.Visitor().VisitNode(segment.AsElementAccessExpression().ArgumentExpression), ast.NodeFlagsNone);
+                var evalᴛ1 = ch.Transformer.Factory();
+                var evalᴛ2 = ch.Transformer.Visitor();
+                var evalᴛ3 = segment.AsElementAccessExpression();
+                var evalᴛ4 = evalᴛ2.VisitNode(evalᴛ3.ArgumentExpression);
+                rightExpression = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewElementAccessExpression(rightExpression, nil, evalᴛ4, ast.NodeFlagsNone);
             } else {
-                rightExpression = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(rightExpression, nil, ch.Transformer.Visitor().VisitNode(segment.AsPropertyAccessExpression().Name()), ast.NodeFlagsNone);
+                var evalᴛ5 = ch.Transformer.Factory();
+                var evalᴛ6 = ch.Transformer.Visitor();
+                var evalᴛ7 = segment.AsPropertyAccessExpression();
+                var evalᴛ8 = evalᴛ7.Name();
+                var evalᴛ9 = evalᴛ6.VisitNode(evalᴛ8);
+                rightExpression = evalᴛ5.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(rightExpression, nil, evalᴛ9, ast.NodeFlagsNone);
             }
             break;
         }
@@ -224,11 +244,15 @@ internal static ж<ast.Node> visitOptionalExpression⁔(/*this*/ ref optionalCha
                 }
                 rightExpression = ch.Transformer.Factory().NewFunctionCallCall(rightExpression, callThisArg, ch.Transformer.Visitor().VisitNodes(segment.ArgumentList()).Nodes);
             } else {
-                rightExpression = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
+                var evalᴛ10 = ch.Transformer.Factory();
+                var evalᴛ11 = ch.Transformer.Visitor();
+                var evalᴛ12 = segment.ArgumentList();
+                var evalᴛ13 = evalᴛ11.VisitNodes(evalᴛ12);
+                rightExpression = evalᴛ10.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
                     rightExpression,
                     nil,
                     nil,
-                    ch.Transformer.Visitor().VisitNodes(segment.ArgumentList()),
+                    evalᴛ13,
                     ast.NodeFlagsNone);
             }
             break;
@@ -239,18 +263,38 @@ internal static ж<ast.Node> visitOptionalExpression⁔(/*this*/ ref optionalCha
 
     ж<ast.Node> target = default;
     if (isDelete) {
-        target = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
-            createNotNullCondition(ref (ch.Transformer.EmitContext()).DerefOrNull(), leftExpression, capturedLeft, true),
-            ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken),
-            ch.Transformer.Factory().NewTrueExpression(),
-            ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken),
-            ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewDeleteExpression(rightExpression));
+        var evalᴛ14 = ch.Transformer.Factory();
+        var evalᴛ15 = ch.Transformer.EmitContext();
+        var evalᴛ16 = createNotNullCondition(ref (evalᴛ15).DerefOrNull(), leftExpression, capturedLeft, true);
+        var evalᴛ17 = ch.Transformer.Factory();
+        var evalᴛ18 = evalᴛ17.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken);
+        var evalᴛ19 = ch.Transformer.Factory();
+        var evalᴛ20 = evalᴛ19.NewTrueExpression();
+        var evalᴛ21 = ch.Transformer.Factory();
+        var evalᴛ22 = evalᴛ21.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken);
+        var evalᴛ23 = ch.Transformer.Factory();
+        var evalᴛ24 = evalᴛ23.of(printer.NodeFactory.ᏑΔNodeFactory).NewDeleteExpression(rightExpression);
+        target = evalᴛ14.of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
+            evalᴛ16,
+            evalᴛ18,
+            evalᴛ20,
+            evalᴛ22,
+            evalᴛ24);
     } else {
-        target = ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
-            createNotNullCondition(ref (ch.Transformer.EmitContext()).DerefOrNull(), leftExpression, capturedLeft, true),
-            ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken),
-            ch.Transformer.Factory().NewVoidZeroExpression(),
-            ch.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken),
+        var evalᴛ25 = ch.Transformer.Factory();
+        var evalᴛ26 = ch.Transformer.EmitContext();
+        var evalᴛ27 = createNotNullCondition(ref (evalᴛ26).DerefOrNull(), leftExpression, capturedLeft, true);
+        var evalᴛ28 = ch.Transformer.Factory();
+        var evalᴛ29 = evalᴛ28.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindQuestionToken);
+        var evalᴛ30 = ch.Transformer.Factory();
+        var evalᴛ31 = evalᴛ30.NewVoidZeroExpression();
+        var evalᴛ32 = ch.Transformer.Factory();
+        var evalᴛ33 = evalᴛ32.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindColonToken);
+        target = evalᴛ25.of(printer.NodeFactory.ᏑΔNodeFactory).NewConditionalExpression(
+            evalᴛ27,
+            evalᴛ29,
+            evalᴛ31,
+            evalᴛ33,
             rightExpression);
     }
     target.Loc = node.Loc;

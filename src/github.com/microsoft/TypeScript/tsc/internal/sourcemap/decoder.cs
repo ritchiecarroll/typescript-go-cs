@@ -68,7 +68,7 @@ internal static ж<Mapping> State⁔(/*this*/ ref MappingsDecoder d) {
 
 internal static iter.Seq<ж<Mapping>> Values⁔(/*this*/ ж<MappingsDecoder> Ꮡd) {
     return [GoFunc("(*MappingsDecoder).Values.func1")] (Func<ж<Mapping>, bool> yield) => {
-        for (var (value, done) = Ꮡd.Value.Next(); !done; (value, done) = Ꮡd.Value.Next()) {
+        for (var (value, done) = Ꮡd.Next(); !done; (value, done) = Ꮡd.Next()) {
             if (!yield(value)) {
                 break;
             }

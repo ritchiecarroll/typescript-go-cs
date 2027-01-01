@@ -131,14 +131,14 @@ public static ж<diagnostics.Message> GetResolutionDiagnostic(ж<core.CompilerOp
     }
 
     [GoFunc("GetResolutionDiagnostic.func2")] ж<diagnostics.Message> needAllowJs() {
-        if (options.Value.GetAllowJS() || !options.Value.NoImplicitAny.DefaultIfUnknown(options.Value.Strict).IsTrue()) {
+        if (options.GetAllowJS() || !options.Value.NoImplicitAny.DefaultIfUnknown(options.Value.Strict).IsTrue()) {
             return default;
         }
         return diagnostics.Could_not_find_a_declaration_file_for_module_0_1_implicitly_has_an_any_type;
     }
 
     [GoFunc("GetResolutionDiagnostic.func3")] ж<diagnostics.Message> needResolveJsonModule() {
-        if (options.Value.GetResolveJsonModule()) {
+        if (options.GetResolveJsonModule()) {
             return default;
         }
         return diagnostics.Module_0_was_resolved_to_1_but_resolveJsonModule_is_not_used;

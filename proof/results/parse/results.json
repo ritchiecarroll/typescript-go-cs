@@ -25,13 +25,13 @@
   "classes": {},
   "rechecked_by_unit": [],
   "native": {
-   "seconds": 2.4,
+   "seconds": 1.4,
    "runs": [
     {
      "from": "00000",
      "rc": 0,
      "lines": 17422,
-     "seconds": 2.4,
+     "seconds": 1.4,
      "stderr_tail": ""
     }
    ],
@@ -39,13 +39,13 @@
    "sha256": "098ec1ba7a084ea95abdc50f04bfaebc955127c2d7a3e17c72117cdf7161408a"
   },
   "converted": {
-   "seconds": 18.8,
+   "seconds": 16.4,
    "runs": [
     {
      "from": "00000",
      "rc": 0,
      "lines": 17422,
-     "seconds": 18.8,
+     "seconds": 16.4,
      "stderr_tail": ""
     }
    ],

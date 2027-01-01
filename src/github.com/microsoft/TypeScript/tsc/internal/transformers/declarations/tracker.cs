@@ -76,7 +76,7 @@ internal static bool isChildOfBoundExpando⁔(/*this*/ ж<SymbolTrackerImpl> Ꮡ
         if (ast.IsSourceFile(n) || ast.IsBlock(n)) {
             return ast.FindAncestorQuit;
         }
-        return ast.ToFindAncestorResult(Ꮡs.Value.isBoundExpando(n));
+        return ast.ToFindAncestorResult(Ꮡs.isBoundExpando(n));
     }) != nil;
 }
 

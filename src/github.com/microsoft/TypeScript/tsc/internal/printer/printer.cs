@@ -184,7 +184,7 @@ internal static @string getTextOfNode⁔(/*this*/ ж<Printer> Ꮡp, ж<ast.Node>
 
     switch (node.Kind) {
     case var ᴛ when ᴛ == ast.KindIdentifier || ᴛ == ast.KindPrivateIdentifier || ᴛ == ast.KindJsxNamespacedName: {
-        if (!canUseSourceFile || ast.GetSourceFileOfNode(Ꮡnode) != p.emitContext.MostOriginal(p.currentSourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()).AsSourceFile()) {
+        if (!canUseSourceFile || ((ast.GetSourceFileOfNode(Ꮡnode)) is var evalᴛ1 && (p.currentSourceFile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) is var evalᴛ2 && evalᴛ1 != p.emitContext.MostOriginal(evalᴛ2).AsSourceFile())) {
             return node.Text();
         }
         break;
@@ -474,8 +474,8 @@ internal static nint getLeadingLineTerminatorCount⁔(/*this*/ ж<Printer> Ꮡp,
             if (p.Options.PreserveSourceNewlines) {
                 return p.getEffectiveLines(
                     [GoFunc("(*Printer).getLeadingLineTerminatorCount.func1")] (bool includeComments) => getLinesBetweenPositionAndPrecedingNonWhitespaceCharacter(
-                            ᏑfirstChild.Value.Pos(),
-                            ᏑparentNode.Value.Pos(),
+                            ᏑfirstChild.Pos(),
+                            ᏑparentNode.Pos(),
                             Ꮡp.Value.currentSourceFile,
                             includeComments));
             }
@@ -538,7 +538,7 @@ internal static nint getClosingLineTerminatorCount⁔(/*this*/ ж<Printer> Ꮡp,
                 return p.getEffectiveLines(
                     [GoFunc("(*Printer).getClosingLineTerminatorCount.func1")] (bool includeComments) => getLinesBetweenPositionAndNextNonWhitespaceCharacter(
                             end,
-                            ᏑparentNode.Value.End(),
+                            ᏑparentNode.End(),
                             Ꮡp.Value.currentSourceFile,
                             includeComments));
             }
@@ -1036,24 +1036,24 @@ internal static void emitIdentifierReference⁔(/*this*/ ж<Printer> Ꮡp, ж<as
     ref var p = ref Ꮡp.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    if ((p.externalHelpersModuleName != nil || p.uniqueHelperNames != nil) && (EmitFlags)(p.emitContext.EmitFlags(Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) & EFHelperName) != 0) {
+    if ((p.externalHelpersModuleName != nil || p.uniqueHelperNames != nil) && ((Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) is var evalᴛ1 && (EmitFlags)(p.emitContext.EmitFlags(evalᴛ1) & EFHelperName) != 0)) {
         if (p.externalHelpersModuleName != nil) {
-            var evalᴛ1 = p.externalHelpersModuleName.Clone(new NodeFactoryжNodeFactoryCoercible(p.emitContext.Factory));
-            var evalᴛ2 = Ꮡnode.Clone(new NodeFactoryжNodeFactoryCoercible(p.emitContext.Factory));
+            var evalᴛ2 = p.externalHelpersModuleName.Clone(new NodeFactoryжNodeFactoryCoercible(p.emitContext.Factory));
+            var evalᴛ3 = Ꮡnode.Clone(new NodeFactoryжNodeFactoryCoercible(p.emitContext.Factory));
             var helper = p.emitContext.Factory.of(NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(
-                evalᴛ1,
-                nil,
                 evalᴛ2,
+                nil,
+                evalᴛ3,
                 ast.NodeFlagsNone);
-            var evalᴛ3 = Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-            p.emitContext.AssignCommentAndSourceMapRanges(helper, evalᴛ3);
+            var evalᴛ4 = Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            p.emitContext.AssignCommentAndSourceMapRanges(helper, evalᴛ4);
             Ꮡp.emitPropertyAccessExpression(helper.AsPropertyAccessExpression());
             return;
         }
         if (p.uniqueHelperNames != nil) {
             var helperName = Ꮡp.getUniqueHelperName(node.Text);
-            var evalᴛ4 = Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-            p.emitContext.AssignCommentAndSourceMapRanges(helperName, evalᴛ4);
+            var evalᴛ5 = Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+            p.emitContext.AssignCommentAndSourceMapRanges(helperName, evalᴛ5);
             Ꮡnode = helperName.AsIdentifier(); node = ref Ꮡnode.DerefOrNull();
         }
     }
@@ -1067,10 +1067,10 @@ internal static void emitBindingIdentifier⁔(/*this*/ ж<Printer> Ꮡp, ж<ast.
     ref var p = ref Ꮡp.DerefOrNull();
     ref var node = ref Ꮡnode.DerefOrNull();
 
-    if (p.uniqueHelperNames != nil && (EmitFlags)(p.emitContext.EmitFlags(Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) & EFHelperName) != 0) {
+    if (p.uniqueHelperNames != nil && ((Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) is var evalᴛ1 && (EmitFlags)(p.emitContext.EmitFlags(evalᴛ1) & EFHelperName) != 0)) {
         var helperName = Ꮡp.getUniqueHelperName(node.Text);
-        var evalᴛ1 = Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
-        p.emitContext.AssignCommentAndSourceMapRanges(helperName, evalᴛ1);
+        var evalᴛ2 = Ꮡnode.of(ast.Identifier.ᏑPrimaryExpressionBase).of(ast.PrimaryExpressionBase.ᏑMemberExpressionBase).of(ast.MemberExpressionBase.ᏑLeftHandSideExpressionBase).of(ast.LeftHandSideExpressionBase.ᏑUpdateExpressionBase).of(ast.UpdateExpressionBase.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode();
+        p.emitContext.AssignCommentAndSourceMapRanges(helperName, evalᴛ2);
         Ꮡnode = helperName.AsIdentifier(); node = ref Ꮡnode.DerefOrNull();
     }
 
@@ -3147,10 +3147,10 @@ internal static void emitBinaryExpression⁔(/*this*/ ж<Printer> Ꮡp, ж<ast.B
     ref var node = ref Ꮡnode.DerefOrNull();
 
     var (leftPrec, rightPrec) = p.getBinaryExpressionPrecedence(Ꮡnode);
-    var emittedLeft = ast.SkipPartiallyEmittedExpressions(node.Left); if (ast.NodeIsSynthesized(emittedLeft) && emittedLeft.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedLeft.AsBinaryExpression().OperatorToken.Kind)) {
+    var emittedLeft = ast.SkipPartiallyEmittedExpressions(node.Left); if (ast.NodeIsSynthesized(emittedLeft) && emittedLeft.Kind == ast.KindBinaryExpression && ((emittedLeft.AsBinaryExpression()) is var evalᴛ1 && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, evalᴛ1.OperatorToken.Kind))) {
         leftPrec = ast.OperatorPrecedenceHighest;
     }
-    var emittedRight = ast.SkipPartiallyEmittedExpressions(node.Right); if (ast.NodeIsSynthesized(emittedRight) && emittedRight.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedRight.AsBinaryExpression().OperatorToken.Kind)) {
+    var emittedRight = ast.SkipPartiallyEmittedExpressions(node.Right); if (ast.NodeIsSynthesized(emittedRight) && emittedRight.Kind == ast.KindBinaryExpression && ((emittedRight.AsBinaryExpression()) is var evalᴛ2 && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, evalᴛ2.OperatorToken.Kind))) {
         rightPrec = ast.OperatorPrecedenceHighest;
     }
     var state = Ꮡp.enterNode(Ꮡnode.of(ast.BinaryExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -3387,7 +3387,7 @@ internal static bool willEmitLeadingNewLine⁔(/*this*/ ж<Printer> Ꮡp, ж<ast
     seqᴛ1([GoFunc("(*Printer).willEmitLeadingNewLine-range1")] (ast.CommentRange comment) => {
         rangeᴛ1.Enter();
         hasLeadingCommentRanges = true;
-        if (Ꮡp.Value.commentWillEmitNewLine(comment)) {
+        if (Ꮡp.commentWillEmitNewLine(comment)) {
             hasNewLineComment = true;
         }
         return rangeᴛ1.Continue();
@@ -3414,7 +3414,7 @@ internal static bool willEmitLeadingNewLine⁔(/*this*/ ж<Printer> Ꮡp, ж<ast
             nint nextᴛ1 = default;
             seqᴛ2([GoFunc("(*Printer).willEmitLeadingNewLine-range2")] (ast.CommentRange comment) => {
                 rangeᴛ2.Enter();
-                if (Ꮡp.Value.commentWillEmitNewLine(comment)) {
+                if (Ꮡp.commentWillEmitNewLine(comment)) {
                     retᴛ1 = true;
                     nextᴛ1 = -1;
                     return rangeᴛ2.Break();
@@ -5056,7 +5056,7 @@ internal static void emitJsxExpression⁔(/*this*/ ж<Printer> Ꮡp, ж<ast.JsxE
 
     var state = Ꮡp.enterNode(Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
     if (node.Expression != nil || !p.commentsDisabled && !ast.NodeIsSynthesized(Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && p.hasCommentsAtPosition(Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).Pos())) {
-        var indented = p.currentSourceFile != nil && !ast.NodeIsSynthesized(Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && GetLinesBetweenPositions(p.currentSourceFile, Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).Pos(), Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).End()) != 0;
+        var indented = p.currentSourceFile != nil && !ast.NodeIsSynthesized(Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode()) && ((Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).Pos()) is var evalᴛ1 && (Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).End()) is var evalᴛ2 && GetLinesBetweenPositions(p.currentSourceFile, evalᴛ1, evalᴛ2) != 0);
         p.increaseIndentIf(indented);
         nint end = Ꮡp.emitToken(ast.KindOpenBraceToken, Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).of(ast.NodeDefault.ᏑNode).Pos(), WriteKindPunctuation, Ꮡnode.of(ast.JsxExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         Ꮡp.emitTokenNode(node.DotDotDotToken);
@@ -6425,7 +6425,7 @@ internal static bool emitLeadingComments⁔(/*this*/ ж<Printer> Ꮡp, nint pos,
     var rangeᴛ1 = new golib.RangeFuncState();
     seqᴛ1([GoFunc("(*Printer).emitLeadingComments-range1")] (ast.CommentRange comment) => {
         rangeᴛ1.Enter();
-        if (Ꮡp.Value.shouldWriteComment(comment) && Ꮡp.Value.shouldEmitCommentIfTripleSlash(comment, tripleSlash)) {
+        if (Ꮡp.shouldWriteComment(comment) && Ꮡp.shouldEmitCommentIfTripleSlash(comment, tripleSlash)) {
             Ꮡcomments.ValueSlot = append(Ꮡcomments.ValueSlot, comment);
         }
         return rangeᴛ1.Continue();
@@ -6483,7 +6483,7 @@ internal static void emitTrailingComments⁔(/*this*/ ж<Printer> Ꮡp, nint pos
     var rangeᴛ1 = new golib.RangeFuncState();
     seqᴛ1([GoFunc("(*Printer).emitTrailingComments-range1")] (ast.CommentRange comment) => {
         rangeᴛ1.Enter();
-        if (Ꮡp.Value.shouldWriteComment(comment)) {
+        if (Ꮡp.shouldWriteComment(comment)) {
             Ꮡcomments.ValueSlot = append(Ꮡcomments.ValueSlot, comment);
         }
         return rangeᴛ1.Continue();
@@ -6865,11 +6865,13 @@ internal static bool shouldReuseTempVariableScope⁔(/*this*/ ref Printer p, ж<
 }
 
 internal static void pushNameGenerationScope⁔(/*this*/ ref Printer p, ж<ast.Node> node) {
-    p.nameGenerator.PushScope(p.shouldReuseTempVariableScope(node));
+    var evalᴛ1 = p.shouldReuseTempVariableScope(node);
+    p.nameGenerator.PushScope(evalᴛ1);
 }
 
 internal static void popNameGenerationScope⁔(/*this*/ ref Printer p, ж<ast.Node> node) {
-    p.nameGenerator.PopScope(p.shouldReuseTempVariableScope(node));
+    var evalᴛ1 = p.shouldReuseTempVariableScope(node);
+    p.nameGenerator.PopScope(evalᴛ1);
 }
 
 internal static void generateAllNames⁔(/*this*/ ж<Printer> Ꮡp, ж<ast.NodeList> Ꮡnodes) {

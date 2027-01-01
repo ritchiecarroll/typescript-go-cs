@@ -101,7 +101,7 @@ internal static error marshalEmbeddedFallbackAll(ж<jsontext.Encoder> Ꮡenc, ad
         var mv = newAddressableValue(m.Value.Type().Elem());
         var mʗ1 = m;
         [GoFunc("marshalEmbeddedFallbackAll.func1")] error marshalKey(addressableValue mkΔ1) {
-            var (b, err) = jsonwire.AppendQuote(Ꮡenc.Value.AvailableBuffer(), slice<byte>(mkΔ1.Value.String()), Ꮡmo.ᏑFlags);
+            var (b, err) = jsonwire.AppendQuote(Ꮡenc.AvailableBuffer(), slice<byte>(mkΔ1.Value.String()), Ꮡmo.ᏑFlags);
             if (err != nil) {
                 return newMarshalErrorBefore(Ꮡenc, mʗ1.Value.Type().Key(), err);
             }
@@ -109,7 +109,7 @@ internal static error marshalEmbeddedFallbackAll(ж<jsontext.Encoder> Ꮡenc, ad
                 var isVerbatim = bytes.IndexByte(b, (byte)'\\') < 0;
                 var name = jsonwire.UnquoteMayCopy(b, isVerbatim);
                 if (!insertUnquotedName(name)) {
-                    return newDuplicateNameError(Ꮡenc.Value.StackPointer().Parent(), b, Ꮡenc.Value.OutputOffset());
+                    return newDuplicateNameError(Ꮡenc.StackPointer().Parent(), b, Ꮡenc.OutputOffset());
                 }
             }
             return Ꮡenc.WriteValue(b);

@@ -11,15 +11,18 @@ partial struct nodeLinkStore<V> {
 }
 
 internal static ж<V> Get⁔<V>(/*this*/ ref nodeLinkStore<V> s, ж<ast.Node> node) {
-    return s.store.Get((uint64)ast.GetNodeId(node));
+    var evalᴛ1 = ast.GetNodeId(node);
+    return s.store.Get((uint64)evalᴛ1);
 }
 
 internal static bool Has⁔<V>(/*this*/ ref nodeLinkStore<V> s, ж<ast.Node> node) {
-    return s.store.Has((uint64)ast.GetNodeId(node));
+    var evalᴛ1 = ast.GetNodeId(node);
+    return s.store.Has((uint64)evalᴛ1);
 }
 
 internal static ж<V> TryGet⁔<V>(/*this*/ ref nodeLinkStore<V> s, ж<ast.Node> node) {
-    return s.store.TryGet((uint64)ast.GetNodeId(node));
+    var evalᴛ1 = ast.GetNodeId(node);
+    return s.store.TryGet((uint64)evalᴛ1);
 }
 
 partial struct symbolArenaLinkStore<V> {
@@ -28,7 +31,8 @@ partial struct symbolArenaLinkStore<V> {
 }
 
 internal static ж<V> Get⁔<V>(/*this*/ ref symbolArenaLinkStore<V> s, ж<ast.Symbol> symbol) {
-    var link = s.store.Get((uint64)ast.GetSymbolId(symbol));
+    var evalᴛ1 = ast.GetSymbolId(symbol);
+    var link = s.store.Get((uint64)evalᴛ1);
     if (link.ValueSlot == nil) {
         link.ValueSlot = s.arena.New();
     }
@@ -40,7 +44,8 @@ internal static bool Has⁔<V>(/*this*/ ref symbolArenaLinkStore<V> s, ж<ast.Sy
 }
 
 internal static ж<V> TryGet⁔<V>(/*this*/ ref symbolArenaLinkStore<V> s, ж<ast.Symbol> symbol) {
-    var link = s.store.TryGet((uint64)ast.GetSymbolId(symbol)); if (link != nil) {
+    var evalᴛ1 = ast.GetSymbolId(symbol);
+    var link = s.store.TryGet((uint64)evalᴛ1); if (link != nil) {
         return link.ValueSlot;
     }
     return default;

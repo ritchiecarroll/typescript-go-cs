@@ -17,7 +17,7 @@ internal static void collectExternalModuleReferences(ж<ast.SourceFile> Ꮡfile)
 
     if ((ast.NodeFlags)(@file.Flags & ast.NodeFlagsPossiblyContainsDynamicImport) != 0 || ast.IsInJSFile(Ꮡfile.of(ast.SourceFile.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode())) {
         ast.ForEachDynamicImportOrRequireCall(Ꮡfile, true, true, [GoFunc("collectExternalModuleReferences.func1")] (ж<ast.Node> node, ж<astꓸExpression> moduleSpecifier) => {
-            ast.SetImportsOfSourceFile(Ꮡfile, append(Ꮡfile.Value.Imports(), moduleSpecifier));
+            ast.SetImportsOfSourceFile(Ꮡfile, append(Ꮡfile.Imports(), moduleSpecifier));
             return false;
         });
     }

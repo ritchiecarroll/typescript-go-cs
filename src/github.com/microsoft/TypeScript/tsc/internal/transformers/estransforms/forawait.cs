@@ -214,9 +214,14 @@ internal static ж<ast.Node> visitAwaitExpression⁔(/*this*/ ref forawaitTransf
     ref var node = ref Ꮡnode.DerefOrNull();
 
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsAsync) != 0 && (ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
-        var result = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewYieldExpression(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = tx.Transformer.Visitor();
+        var evalᴛ4 = evalᴛ3.VisitNode(node.Expression);
+        var evalᴛ5 = evalᴛ2.NewAwaitHelper(evalᴛ4);
+        var result = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewYieldExpression(
             nil,
-            tx.Transformer.Factory().NewAwaitHelper(tx.Transformer.Visitor().VisitNode(node.Expression)));
+            evalᴛ5);
         result.Loc = node.Loc;
         tx.Transformer.EmitContext().SetOriginal(result, Ꮡnode.of(ast.AwaitExpression.ᏑUnaryExpressionBase).of(ast.UnaryExpressionBase.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return result;
@@ -259,9 +264,11 @@ internal static ж<ast.Node> visitYieldExpression⁔(/*this*/ ref forawaitTransf
             innerExpression = tx.Transformer.Factory().NewVoidZeroExpression();
         }
 
-        var result = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewYieldExpression(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.createDownlevelAwait(innerExpression);
+        var result = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewYieldExpression(
             nil,
-            tx.createDownlevelAwait(innerExpression));
+            evalᴛ2);
         result.Loc = node.Loc;
         tx.Transformer.EmitContext().SetOriginal(result, Ꮡnode.of(ast.YieldExpression.ᏑExpressionBase).of(ast.ExpressionBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
         return result;
@@ -280,9 +287,11 @@ internal static ж<ast.Node> visitReturnStatement⁔(/*this*/ ref forawaitTransf
         } else {
             expression = tx.Transformer.Factory().NewVoidZeroExpression();
         }
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateReturnStatement(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.createDownlevelAwait(expression);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateReturnStatement(
             Ꮡnode,
-            tx.createDownlevelAwait(expression));
+            evalᴛ2);
     }
 
     return tx.Transformer.Visitor().VisitEachChild(Ꮡnode.of(ast.ReturnStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
@@ -373,9 +382,12 @@ internal static ж<ast.Node> convertForOfStatementHead⁔(/*this*/ ref forawaitT
 
 internal static ж<ast.Node> createDownlevelAwait⁔(/*this*/ ref forawaitTransformer tx, ж<ast.Node> expression) {
     if ((ast.FunctionFlags)(tx.enclosingFunctionFlags & ast.FunctionFlagsGenerator) != 0) {
-        return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewYieldExpression(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = evalᴛ2.NewAwaitHelper(expression);
+        return evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewYieldExpression(
             nil,
-            tx.Transformer.Factory().NewAwaitHelper(expression));
+            evalᴛ3);
     }
     return tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewAwaitExpression(expression);
 }
@@ -408,13 +420,18 @@ internal static ж<ast.Node> transformForAwaitOfStatement⁔(/*this*/ ref forawa
     var returnMethod = f.NewTempVariable();
     var callValues = f.NewAsyncValuesHelper(expression);
     callValues.Loc = node.Expression.Loc;
+    var evalᴛ1 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("next");
+    var evalᴛ2 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(iterator, nil, evalᴛ1, ast.NodeFlagsNone);
+    var evalᴛ3 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]);
     var callNext = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewCallExpression(
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(iterator, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("next"), ast.NodeFlagsNone),
+        evalᴛ2,
         nil, nil,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([]),
+        evalᴛ3,
         ast.NodeFlagsNone);
-    var getDone = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(result, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("done"), ast.NodeFlagsNone);
-    var getValue = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(result, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value"), ast.NodeFlagsNone);
+    var evalᴛ4 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("done");
+    var getDone = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(result, nil, evalᴛ4, ast.NodeFlagsNone);
+    var evalᴛ5 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("value");
+    var getValue = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(result, nil, evalᴛ5, ast.NodeFlagsNone);
     var callReturn = f.NewFunctionCallCall(returnMethod, iterator, []);
 
     tx.Transformer.EmitContext().AddVariableDeclaration(errorRecord);
@@ -432,11 +449,15 @@ internal static ж<ast.Node> transformForAwaitOfStatement⁔(/*this*/ ref forawa
 
     var iteratorDecl = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(iterator, nil, nil, initializer);
     iteratorDecl.Loc = node.Expression.Loc;
-    var varDeclList = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(nonUserCode, nil, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindTrueKeyword)),
+    var evalᴛ6 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindTrueKeyword);
+    var evalᴛ7 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(nonUserCode, nil, nil, evalᴛ6);
+    var evalᴛ8 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(result, nil, nil, nil);
+    var evalᴛ9 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ7,
         iteratorDecl,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(result, nil, nil, nil)
-    ])), ast.NodeFlagsNone);
+        evalᴛ8
+    ]));
+    var varDeclList = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclarationList(evalᴛ9, ast.NodeFlagsNone);
     varDeclList.Loc = node.Expression.Loc;
 
     var condition = f.InlineExpressions(slice<ж<ast.Node>>([
@@ -447,64 +468,91 @@ internal static ж<ast.Node> transformForAwaitOfStatement⁔(/*this*/ ref forawa
 
     var incrementor = f.NewAssignmentExpression(nonUserCode, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewKeywordExpression(ast.KindTrueKeyword));
 
+    var evalᴛ10 = tx.convertForOfStatementHead(Ꮡnode, getValue, nonUserCode);
     var forStatement = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewForStatement(
         varDeclList,
         condition,
         incrementor,
-        tx.convertForOfStatementHead(Ꮡnode, getValue, nonUserCode));
+        evalᴛ10);
     forStatement.Loc = node.Loc;
     tx.Transformer.EmitContext().AddEmitFlags(forStatement, printer.EFNoTokenTrailingSourceMaps);
     tx.Transformer.EmitContext().SetOriginal(forStatement, Ꮡnode.of(ast.ForInOrOfStatement.ᏑStatementBase).of(ast.StatementBase.ᏑNodeBase).of(ast.NodeBase.ᏑNodeDefault).AsNode());
 
-    var tryBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-        f.RestoreEnclosingLabel(forStatement, outermostLabeledStatement)
-    ])), true);
+    var evalᴛ11 = f.RestoreEnclosingLabel(forStatement, outermostLabeledStatement);
+    var evalᴛ12 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ11
+    ]));
+    var tryBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ12, true);
 
-    var catchBody = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
-            f.NewAssignmentExpression(
-                errorRecord,
-                f.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
-                    f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("error"), nil, nil, catchVariable)
-                ])), false)))
-    ])), false);
+    var evalᴛ13 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("error");
+    var evalᴛ14 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAssignment(nil, evalᴛ13, nil, nil, catchVariable);
+    var evalᴛ15 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ14
+    ]));
+    var evalᴛ16 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewObjectLiteralExpression(evalᴛ15, false);
+    var evalᴛ17 = f.NewAssignmentExpression(
+        errorRecord,
+        evalᴛ16);
+    var evalᴛ18 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(
+        evalᴛ17);
+    var evalᴛ19 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(slice<ж<ast.Node>>([
+        evalᴛ18
+    ]));
+    var catchBody = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ19, false);
     tx.Transformer.EmitContext().AddEmitFlags(catchBody, printer.EFSingleLine);
+    var evalᴛ20 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(catchVariable, nil, nil, nil);
     var catchClause = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewCatchClause(
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewVariableDeclaration(catchVariable, nil, nil, nil),
+        evalᴛ20,
         catchBody);
 
+    var evalᴛ21 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindExclamationToken, nonUserCode);
+    var evalᴛ22 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindAmpersandAmpersandToken);
+    var evalᴛ23 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindExclamationToken, done);
+    var evalᴛ24 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
+        nil,
+        evalᴛ21,
+        nil,
+        evalᴛ22,
+        evalᴛ23);
+    var evalᴛ25 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindAmpersandAmpersandToken);
+    var evalᴛ26 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("return");
+    var evalᴛ27 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(iterator, nil, evalᴛ26, ast.NodeFlagsNone);
+    var evalᴛ28 = f.NewAssignmentExpression(
+        returnMethod,
+        evalᴛ27);
     var innerIfCondition = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
         nil,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBinaryExpression(
-            nil,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindExclamationToken, nonUserCode),
-            nil,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindAmpersandAmpersandToken),
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPrefixUnaryExpression(ast.KindExclamationToken, done)),
+        evalᴛ24,
         nil,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindAmpersandAmpersandToken),
-        f.NewAssignmentExpression(
-            returnMethod,
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(iterator, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("return"), ast.NodeFlagsNone)));
+        evalᴛ25,
+        evalᴛ28);
+    var evalᴛ29 = tx.createDownlevelAwait(callReturn);
+    var evalᴛ30 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(evalᴛ29);
     var innerIfStatement = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIfStatement(
         innerIfCondition,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewExpressionStatement(tx.createDownlevelAwait(callReturn)),
+        evalᴛ30,
         nil);
     tx.Transformer.EmitContext().AddEmitFlags(innerIfStatement, printer.EFSingleLine);
 
-    var innerTryBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([innerIfStatement]), false);
+    var evalᴛ31 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([innerIfStatement]);
+    var innerTryBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ31, false);
 
+    var evalᴛ32 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("error");
+    var evalᴛ33 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(errorRecord, nil, evalᴛ32, ast.NodeFlagsNone);
+    var evalᴛ34 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewThrowStatement(
+        evalᴛ33);
     var innerFinallyIf = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIfStatement(
         errorRecord,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewThrowStatement(
-            f.of(printer.NodeFactory.ᏑΔNodeFactory).NewPropertyAccessExpression(errorRecord, nil, f.of(printer.NodeFactory.ᏑΔNodeFactory).NewIdentifier("error"), ast.NodeFlagsNone)),
+        evalᴛ34,
         nil);
     tx.Transformer.EmitContext().AddEmitFlags(innerFinallyIf, printer.EFSingleLine);
-    var innerFinallyBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([innerFinallyIf]), false);
+    var evalᴛ35 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([innerFinallyIf]);
+    var innerFinallyBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ35, false);
     tx.Transformer.EmitContext().AddEmitFlags(innerFinallyBlock, printer.EFSingleLine);
 
     var innerTryStatement = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewTryStatement(innerTryBlock, nil, innerFinallyBlock);
-    var finallyBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([innerTryStatement]), true);
+    var evalᴛ36 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList([innerTryStatement]);
+    var finallyBlock = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewBlock(evalᴛ36, true);
 
     return f.of(printer.NodeFactory.ᏑΔNodeFactory).NewTryStatement(tryBlock, catchClause, finallyBlock);
 }
@@ -519,14 +567,19 @@ internal static ж<ast.Node> visitConstructorDeclaration⁔(/*this*/ ref forawai
     var evalᴛ2 = decl.of(ast.ConstructorDeclaration.ᏑModifiersBase).Modifiers();
     var evalᴛ3 = tx.Transformer.EmitContext();
     var evalᴛ4 = tx.Transformer.Visitor();
+    var evalᴛ5 = evalᴛ3.VisitParameters((~decl).Parameters, evalᴛ4);
+    var evalᴛ6 = tx.Transformer.EmitContext();
+    var evalᴛ7 = node.Body();
+    var evalᴛ8 = tx.Transformer.Visitor();
+    var evalᴛ9 = evalᴛ6.VisitFunctionBody(evalᴛ7, evalᴛ8);
     var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateConstructorDeclaration(
         decl,
         evalᴛ2,
         nil,
-        evalᴛ3.VisitParameters((~decl).Parameters, evalᴛ4),
+        evalᴛ5,
         nil,
         nil,
-        tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor()));
+        evalᴛ9);
     tx.enclosingFunctionFlags = savedEnclosingFunctionFlags;
     return updated;
 }
@@ -544,15 +597,20 @@ internal static ж<ast.Node> visitGetAccessorDeclaration⁔(/*this*/ ref forawai
     var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
     var evalᴛ6 = tx.Transformer.EmitContext();
     var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ6.VisitParameters((~decl).Parameters, evalᴛ7);
+    var evalᴛ9 = tx.Transformer.EmitContext();
+    var evalᴛ10 = node.Body();
+    var evalᴛ11 = tx.Transformer.Visitor();
+    var evalᴛ12 = evalᴛ9.VisitFunctionBody(evalᴛ10, evalᴛ11);
     var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateGetAccessorDeclaration(
         decl,
         evalᴛ2,
         evalᴛ5,
         nil,
-        evalᴛ6.VisitParameters((~decl).Parameters, evalᴛ7),
+        evalᴛ8,
         nil,
         nil,
-        tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor()));
+        evalᴛ12);
     tx.enclosingFunctionFlags = savedEnclosingFunctionFlags;
     return updated;
 }
@@ -570,15 +628,20 @@ internal static ж<ast.Node> visitSetAccessorDeclaration⁔(/*this*/ ref forawai
     var evalᴛ5 = evalᴛ3.VisitNode(evalᴛ4);
     var evalᴛ6 = tx.Transformer.EmitContext();
     var evalᴛ7 = tx.Transformer.Visitor();
+    var evalᴛ8 = evalᴛ6.VisitParameters((~decl).Parameters, evalᴛ7);
+    var evalᴛ9 = tx.Transformer.EmitContext();
+    var evalᴛ10 = node.Body();
+    var evalᴛ11 = tx.Transformer.Visitor();
+    var evalᴛ12 = evalᴛ9.VisitFunctionBody(evalᴛ10, evalᴛ11);
     var updated = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateSetAccessorDeclaration(
         decl,
         evalᴛ2,
         evalᴛ5,
         nil,
-        evalᴛ6.VisitParameters((~decl).Parameters, evalᴛ7),
+        evalᴛ8,
         nil,
         nil,
-        tx.Transformer.EmitContext().VisitFunctionBody(node.Body(), tx.Transformer.Visitor()));
+        evalᴛ12);
     tx.enclosingFunctionFlags = savedEnclosingFunctionFlags;
     return updated;
 }
@@ -617,11 +680,15 @@ internal static ж<ast.Node> visitMethodDeclaration⁔(/*this*/ ж<forawaitTrans
         body = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().VisitFunctionBody(node.Body(), Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor());
     }
 
-    var updated = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
+    var evalᴛ3 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory();
+    var evalᴛ4 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor();
+    var evalᴛ5 = decl.Name();
+    var evalᴛ6 = evalᴛ4.VisitNode(evalᴛ5);
+    var updated = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateMethodDeclaration(
         decl,
         modifiers,
         asteriskToken,
-        Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor().VisitNode(decl.Name()),
+        evalᴛ6,
         nil,
         nil,
         parameters,
@@ -666,11 +733,13 @@ internal static ж<ast.Node> visitFunctionDeclaration⁔(/*this*/ ж<forawaitTra
         body = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().VisitFunctionBody(node.Body(), Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor());
     }
 
-    var updated = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
+    var evalᴛ3 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory();
+    var evalᴛ4 = decl.Name();
+    var updated = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionDeclaration(
         decl,
         modifiers,
         asteriskToken,
-        decl.Name(),
+        evalᴛ4,
         nil,
         parameters,
         nil,
@@ -742,11 +811,13 @@ internal static ж<ast.Node> visitFunctionExpression⁔(/*this*/ ж<forawaitTran
         body = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().VisitFunctionBody(node.Body(), Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor());
     }
 
-    var updated = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory().of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionExpression(
+    var evalᴛ3 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Factory();
+    var evalᴛ4 = decl.Name();
+    var updated = evalᴛ3.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateFunctionExpression(
         decl,
         modifiers,
         asteriskToken,
-        decl.Name(),
+        evalᴛ4,
         nil,
         parameters,
         nil,
@@ -768,10 +839,14 @@ internal static ж<ast.NodeList> transformAsyncGeneratorFunctionParameterList⁔
         if ((~param).Initializer != nil || param.DotDotDotToken != nil) {
             break;
         }
-        var newParameter = tx.Transformer.Factory().of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(
+        var evalᴛ1 = tx.Transformer.Factory();
+        var evalᴛ2 = tx.Transformer.Factory();
+        var evalᴛ3 = param.Name();
+        var evalᴛ4 = evalᴛ2.NewGeneratedNameForNodeEx(evalᴛ3, new printer.AutoGenerateOptions(Flags: printer.GeneratedIdentifierFlagsReservedInNestedScopes));
+        var newParameter = evalᴛ1.of(printer.NodeFactory.ᏑΔNodeFactory).NewParameterDeclaration(
             nil,
             nil,
-            tx.Transformer.Factory().NewGeneratedNameForNodeEx(param.Name(), new printer.AutoGenerateOptions(Flags: printer.GeneratedIdentifierFlagsReservedInNestedScopes)),
+            evalᴛ4,
             nil,
             nil,
             nil);
@@ -803,14 +878,27 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody⁔(/*this*/ ж<
     tx.superBinding = f.NewUniqueNameEx("_super", new printer.AutoGenerateOptions(Flags: (printer.GeneratedIdentifierFlags)((nint)printer.GeneratedIdentifierFlagsOptimistic | (nint)printer.GeneratedIdentifierFlagsFileLevel)));
     tx.superIndexBinding = f.NewUniqueNameEx("_superIndex", new printer.AutoGenerateOptions(Flags: (printer.GeneratedIdentifierFlags)((nint)printer.GeneratedIdentifierFlagsOptimistic | (nint)printer.GeneratedIdentifierFlagsFileLevel)));
 
+    var evalᴛ1 = node.Body();
+    var evalᴛ2 = evalᴛ1.AsBlock();
+    var evalᴛ3 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor();
+    var evalᴛ4 = node.Body();
+    var evalᴛ5 = evalᴛ4.StatementList();
+    var evalᴛ6 = evalᴛ3.VisitNodes(evalᴛ5);
+    var evalᴛ7 = node.Body();
+    var evalᴛ8 = evalᴛ7.AsBlock();
     var asyncBody = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(
-        node.Body().AsBlock(),
-        Ꮡtx.of(forawaitTransformer.ᏑTransformer).Visitor().VisitNodes(node.Body().StatementList()),
-        node.Body().AsBlock().MultiLine);
+        evalᴛ2,
+        evalᴛ6,
+        evalᴛ8.MultiLine);
+    var evalᴛ9 = asyncBody.AsBlock();
+    var evalᴛ10 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext();
+    var evalᴛ11 = asyncBody.StatementList();
+    var evalᴛ12 = evalᴛ10.EndAndMergeVariableEnvironmentList(evalᴛ11);
+    var evalᴛ13 = asyncBody.AsBlock();
     asyncBody = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(
-        asyncBody.AsBlock(),
-        Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().EndAndMergeVariableEnvironmentList(asyncBody.StatementList()),
-        asyncBody.AsBlock().MultiLine);
+        evalᴛ9,
+        evalᴛ12,
+        evalᴛ13.MultiLine);
 
     var emitSuperHelpers = tx.capturedSuperProperties.Size() > 0 || tx.hasSuperElementAccess;
     if (emitSuperHelpers) {
@@ -829,9 +917,10 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody⁔(/*this*/ ж<
         name = f.NewGeneratedNameForNode(node.Name());
     }
 
+    var evalᴛ14 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindAsteriskToken);
     var generatorFunc = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewFunctionExpression(
         nil,
-        f.of(printer.NodeFactory.ᏑΔNodeFactory).NewToken(ast.KindAsteriskToken),
+        evalᴛ14,
         name,
         nil,
         innerParams,
@@ -839,10 +928,11 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody⁔(/*this*/ ж<
         nil,
         asyncBody);
 
+    var evalᴛ15 = f.NewAsyncGeneratorHelper(
+        generatorFunc,
+        (forAwaitHierarchyFacts)(tx.forAwaitHierarchyFacts & forAwaitHierarchyFactsHasLexicalThis) != 0);
     var returnStatement = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewReturnStatement(
-        f.NewAsyncGeneratorHelper(
-            generatorFunc,
-            (forAwaitHierarchyFacts)(tx.forAwaitHierarchyFacts & forAwaitHierarchyFactsHasLexicalThis) != 0));
+        evalᴛ15);
 
     Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().StartVariableEnvironment();
     if (emitSuperHelpers) {
@@ -853,10 +943,17 @@ internal static ж<ast.Node> transformAsyncGeneratorFunctionBody⁔(/*this*/ ж<
 
     var outerStatements = slice<ж<ast.Node>>([returnStatement]);
 
+    var evalᴛ16 = node.Body();
+    var evalᴛ17 = evalᴛ16.AsBlock();
+    var evalᴛ18 = Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext();
+    var evalᴛ19 = f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(outerStatements);
+    var evalᴛ20 = evalᴛ18.EndAndMergeVariableEnvironmentList(evalᴛ19);
+    var evalᴛ21 = node.Body();
+    var evalᴛ22 = evalᴛ21.AsBlock();
     var block = f.of(printer.NodeFactory.ᏑΔNodeFactory).UpdateBlock(
-        node.Body().AsBlock(),
-        Ꮡtx.of(forawaitTransformer.ᏑTransformer).EmitContext().EndAndMergeVariableEnvironmentList(f.of(printer.NodeFactory.ᏑΔNodeFactory).NewNodeList(outerStatements)),
-        node.Body().AsBlock().MultiLine);
+        evalᴛ17,
+        evalᴛ20,
+        evalᴛ22.MultiLine);
 
     if (emitSuperHelpers && tx.hasSuperElementAccess) {
         if (tx.hasSuperPropertyAssignment) {
